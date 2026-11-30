@@ -170,4 +170,13 @@ export const communityApi = {
     ),
   creator: (client: Client, userId: string) =>
     request<CreatorProfile>(client, "GET", `/community/creators/${id(userId)}`),
+  /**
+   * The maker deletes their design for good, with its image (web
+   * communityApi.remove). Not while a reviewer has it taken down.
+   */
+  remove: (client: Client, itemId: string) =>
+    request<unknown>(client, "DELETE", `/community/items/${id(itemId)}`),
 };
+
+/** A maker may delete any design of theirs except one a reviewer took down (web studioModel actionsOf) */
+export const makerMayDelete = (item: Pick<CommunityItem, "status">) => item.status !== "Suspended";

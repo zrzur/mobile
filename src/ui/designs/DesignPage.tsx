@@ -4,6 +4,7 @@
  * of the same kind under it. Built-in designs (look-…, decoration-…,
  * nameplate-…, colours-…) and community ones (their id) share it.
  */
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -29,6 +30,7 @@ import {
   communityApi,
   communityFramesOpen,
   hasOpenPage,
+  makerMayDelete,
 } from "./api";
 import { CreatorChip, fieldOf, useWearDesign } from "./DesignSheet";
 import { type DesignRef, designSlug, parseDesignSlug } from "./designSlug";
@@ -49,6 +51,7 @@ import {
   wearsAll,
 } from "./style";
 import { radius } from "@/theme/tokens";
+import { ConfirmDialog } from "@/ui/settings/parts";
 
 /** The web app's address of a design: shared links open it in the app or on the web */
 export const designLink = (slug: string) =>
@@ -92,6 +95,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
   const [copied, setCopied] = useState(false);
   const [replay, setReplay] = useState(0);
   const [version, setVersion] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -278,7 +282,9 @@ export function DesignPageScreen({ slug }: { slug: string }) {
       ? effectFileUrl(cdn, design.community.item.file._id)
       : undefined;
 
+  const item = design?.community?.item;
   return (
+    <>
     <DesignsScreen
       testID="designs-design"
       onLayout={pane.onLayout}
@@ -588,6 +594,16 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                           testID="design-copy"
                         />
                       )}
+                      {/* the maker deletes their own design (web Creator Studio), unless a reviewer took it down */}
+                      {design.community && mine && makerMayDelete(design.community.item) ? (
+                        <Ghost
+                          icon="trash"
+                          danger
+                          label={t`Delete`}
+                          onPress={() => setDeleting(true)}
+                          testID="design-delete"
+                        />
+                      ) : null}
                       {/* nobody reports their own design, or one not out yet */}
                       {design.community && !mine && !unpublished ? (
                         <Ghost
@@ -659,6 +675,28 @@ export function DesignPageScreen({ slug }: { slug: string }) {
               ]
       }
     </DesignsScreen>
+    {item && mine ? (
+      <ConfirmDialog
+        visible={deleting}
+        title={t`Delete this design for good?`}
+        text={t`The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it.`}
+        confirm={t`Delete`}
+        onClose={() => setDeleting(false)}
+        onConfirm={async () => {
+          await communityApi.remove(client, item._id);
+          setDeleting(false);
+          if (router.canGoBack()) router.back();
+          else router.replace("/designs" as never);
+        }}
+      >
+        {item.popularity > 0 ? (
+          <AText variant="body" color={palette.fg2} testID="design-delete-count">
+            {plural(item.popularity, { one: "# person has used this design.", other: "# people have used this design." })}
+          </AText>
+        ) : null}
+      </ConfirmDialog>
+    ) : null}
+    </>
   );
 }
 
@@ -688,13 +726,16 @@ function Ghost({
   label,
   onPress,
   testID,
+  danger,
 }: {
-  icon: "play" | "check" | "link" | "flag";
+  icon: "play" | "check" | "link" | "flag" | "trash";
   label: string;
   onPress: () => void;
   testID?: string;
+  danger?: boolean;
 }) {
   const { palette } = useTheme();
+  const ink = danger ? palette.danger : palette.fg2;
   return (
     <PressScale
       testID={testID}
@@ -711,8 +752,8 @@ function Ghost({
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name={icon} size="menu" color={palette.fg2} />
-      <AText variant="label" color={palette.fg2}>
+      <Icon name={icon} size="menu" color={ink} />
+      <AText variant="label" color={ink}>
         {label}
       </AText>
     </PressScale>

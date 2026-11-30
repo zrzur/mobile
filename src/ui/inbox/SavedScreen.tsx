@@ -89,6 +89,11 @@ export function SavedScreen() {
       () => {
         if (run !== latest.current) return false;
         if (!append) setState("error");
+        else {
+          // the list stays; say the next page didn't come
+          haptics.error();
+          showToast(t`That didn't work. Try again in a moment.`);
+        }
         setLoadingMore(false);
         return false;
       },
@@ -128,7 +133,22 @@ export function SavedScreen() {
 
   const body = () => {
     if (state === "loading") return <SkeletonRows count={6} avatar={36} testID="saved-loading" />;
-    if (state === "error") return <CenterNote icon="warning-circle">{t`Saved messages couldn't load. Try again soon.`}</CenterNote>;
+    if (state === "error")
+      return (
+        <View testID="saved-error" style={{ alignItems: "center", paddingBottom: 24 }}>
+          <CenterNote icon="warning-circle">{t`Saved messages couldn't load. Try again soon.`}</CenterNote>
+          <Button
+            size="md"
+            variant="tonal"
+            label={t`Try again`}
+            testID="saved-retry"
+            onPress={() => {
+              setState("loading");
+              void load(false, []);
+            }}
+          />
+        </View>
+      );
     if (!entries.length && query) return <CenterNote icon="magnifying-glass">{t`No saved message matches your search.`}</CenterNote>;
     if (!entries.length)
       return (

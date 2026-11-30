@@ -146,3 +146,23 @@ export function seekRatio(x: number, width: number, rtl: boolean) {
   const ratio = Math.min(1, Math.max(0, x / width));
   return rtl ? 1 - ratio : ratio;
 }
+
+/** How far the finger slides towards the start of the line to throw a held recording away */
+export const HOLD_CANCEL_DISTANCE = 110;
+/** How far the finger slides up to lock a held recording (it then records without the finger) */
+export const HOLD_LOCK_DISTANCE = 72;
+
+export type HoldPhase = "idle" | "held" | "cancel" | "locked";
+
+/**
+ * Where a held recording is after the finger moved `dx`/`dy` from where it
+ * went down. Towards the start of the line (left, or right in Arabic)
+ * cancels; up locks. A decided phase stays decided.
+ */
+export function nextHoldPhase(phase: HoldPhase, dx: number, dy: number, rtl: boolean): HoldPhase {
+  if (phase !== "held") return phase;
+  const towardStart = rtl ? dx : -dx;
+  if (towardStart >= HOLD_CANCEL_DISTANCE) return "cancel";
+  if (-dy >= HOLD_LOCK_DISTANCE) return "locked";
+  return "held";
+}

@@ -51,6 +51,7 @@ import { FieldLabel as Label, Loading, Note, Notice as Banner, SelectField as Se
 import { vanityLevel } from "../wings";
 import { PickerSheet } from "./Channels";
 import { useBillingPlans } from "./Wings";
+import { eligibilityFromError, fetchVanityEligibility, needsMet, type VanityEligibility } from "./vanityEligibility";
 import { openExternal } from "@/ui/kit/openLink";
 import { copyToClipboard } from "@/ui/kit/share";
 import { editServer } from "@/ui/server/serverEdit";
@@ -433,7 +434,6 @@ export function InvitesSharingSection({ server }: { server: Server }) {
   const manage = server.havePermission("ManageServer");
   const free = !!plans && !plans.available;
   const required = plans ? vanityLevel(plans.levels) : undefined;
-  if (plans && !free && !required) return null;
   return (
     <SettingsSection title={t`Invites and sharing`} description={t`A short link people remember.`} readOnly={manage ? undefined : t`Manage server`}>
       {error ? <InlineError message={error} /> : !plans ? <Loading /> : <VanityInvite server={server} free={free} required={required} />}
@@ -444,6 +444,26 @@ export function InvitesSharingSection({ server }: { server: Server }) {
 function VanityInvite({ server, free, required }: { server: Server; free: boolean; required?: { level: number; supercharges: number } }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const client = useClient();
+  // the rule: enough members and recent activity (web: fetchVanityEligibility);
+  // an API without it (older backend) falls back to the Wings check
+  const [eligibility, setEligibility] = useState<VanityEligibility>();
+  const [noRule, setNoRule] = useState(false);
+  const [checks, setChecks] = useState(0);
+  useEffect(() => {
+    let live = true;
+    fetchVanityEligibility(client, server.id).then(
+      (value) => {
+        if (!live) return;
+        setEligibility(value);
+        setNoRule(false);
+      },
+      () => live && setNoRule(true),
+    );
+    return () => {
+      live = false;
+    };
+  }, [client, server.id, checks]);
   const locale = intlLocale(i18n.locale);
   const s = useFields(server, (v) => ({
     code: v.vanityInvite?.code ?? "",
@@ -476,7 +496,13 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
 
   if (!s) return null;
   const level = s.level;
-  const unlocked = free || (!!required && level >= required.level);
+  const legacyUnlocked = free || (!!required && level >= required.level);
+  const unlocked = noRule ? legacyUnlocked : !!eligibility?.eligible;
+  const checking = !noRule && !eligibility;
+  /** with billing on, the Wings level that unlocks it is a second way in */
+  const wingsPath = !free && !!required;
+  const met = needsMet(eligibility);
+  const number = (value: number) => new Intl.NumberFormat(locale).format(value);
   const typed = code ?? s.code;
   const pickedChannel = channel ?? s.channel;
   const name = vanityName(typed);
@@ -497,7 +523,11 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
       await server.claimVanityInvite(name, pickedChannel || undefined);
       setCode(null);
       setChannel(null);
+      setChecks((n) => n + 1);
     } catch (err) {
+      // the server says what is missing: the panel shows it too
+      const refused = eligibilityFromError(err, eligibility);
+      if (refused) setEligibility(refused);
       setError(describeError(err));
     } finally {
       setPending(false);
@@ -542,11 +572,53 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
           ) : null}
         </View>
         <AText variant="small" color={palette.muted}>
-          {free ? t`One short, memorable link for your server, like zrzur.cc/your-name.` : t`One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level ${requiredLevel}.`}
+          {free || !required ? t`One short, memorable link for your server, like zrzur.cc/your-name.` : t`One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level ${requiredLevel}.`}
         </AText>
       </View>
 
-      {!unlocked && !s.exists ? (
+      {checking && !s.exists ? (
+        <RowGroup>
+          <ControlRow first icon="hourglass" title={t`Checking this server…`} control={null} />
+        </RowGroup>
+      ) : !noRule && !unlocked && !s.exists ? (
+        <View testID="vanity-why" style={{ gap: 12 }}>
+          <RowGroup>
+            <ControlRow first title={t`This server can't have a custom link yet`} control={null} />
+            <ControlRow
+              icon={met.members ? "check-circle" : "x-circle"}
+              control={null}
+              title={(() => {
+                const have = number(eligibility?.members ?? 0);
+                const need = number(eligibility?.minMembers ?? 1000);
+                return t`Members: ${have} of ${need}`;
+              })()}
+            />
+            <ControlRow
+              icon={met.activity ? "check-circle" : "x-circle"}
+              control={null}
+              title={(() => {
+                const messages = number(eligibility?.messages ?? 0);
+                const minMessages = number(eligibility?.minMessages ?? 100);
+                const authors = number(eligibility?.authors ?? 0);
+                const minAuthors = number(eligibility?.minAuthors ?? 20);
+                const days = number(eligibility?.days ?? 30);
+                return t`Activity: ${messages} of ${minMessages} messages from ${authors} of ${minAuthors} members in the last ${days} days`;
+              })()}
+            />
+          </RowGroup>
+          {wingsPath ? (
+            <RowGroup>
+              <ControlRow
+                first
+                icon="lock-simple"
+                title={t`Or reach Wings level ${requiredLevel} (${supercharges} Wings)`}
+                description={t`This server is at level ${level} with ${count} Wings.`}
+                control={<SmallButton label={t`See levels`} onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: server.id, section: "wings" } })} />}
+              />
+            </RowGroup>
+          ) : null}
+        </View>
+      ) : noRule && !legacyUnlocked && !s.exists && required ? (
         <RowGroup>
           <ControlRow
             first
@@ -558,6 +630,17 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
         </RowGroup>
       ) : (
         <View style={{ gap: 12 }}>
+          {!noRule && eligibility?.linkEndsAt && !(state.kind === "grace") ? (
+            <Banner
+              icon="warning"
+              tone={palette.warningText}
+              strong={(() => {
+                const date = medium(eligibility.linkEndsAt!);
+                const minMembers = number(eligibility.minMembers);
+                return t`This server no longer meets the rule for a custom link. The link works until ${date}, then the name is released. Reach ${minMembers} members and stay active to keep it.`;
+              })()}
+            />
+          ) : null}
           {state.kind === "grace" ? (
             <Banner
               icon="warning"

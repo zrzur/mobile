@@ -114,7 +114,22 @@ export function RemindersScreen() {
   const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>{children}</View>;
 
   const body = () => {
-    if (failed) return <CenterNote icon="warning-circle">{t`Reminders couldn't load. Try again soon.`}</CenterNote>;
+    if (failed)
+      return (
+        <View testID="reminders-error" style={{ alignItems: "center", paddingBottom: 24 }}>
+          <CenterNote icon="warning-circle">{t`Reminders couldn't load. Try again soon.`}</CenterNote>
+          <Button
+            size="md"
+            variant="tonal"
+            label={t`Try again`}
+            testID="reminders-retry"
+            onPress={() => {
+              setFailed(false);
+              void load();
+            }}
+          />
+        </View>
+      );
     if (!answer) return <SkeletonRows count={5} avatar={36} testID="reminders-loading" />;
     if (!answer.reminders.length)
       return (

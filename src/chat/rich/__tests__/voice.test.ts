@@ -1,6 +1,9 @@
 import { toSheetFile } from "../sheetFiles";
 import {
   barPlayed,
+  HOLD_CANCEL_DISTANCE,
+  HOLD_LOCK_DISTANCE,
+  nextHoldPhase,
   fileNameOf,
   isEarlyPhoneRecordingName,
   isOpusContainer,
@@ -113,5 +116,22 @@ describe("playing a voice note on a phone", () => {
     expect(playableVoiceSrc(`${url}?x=1`, { name: "voice-message-1.webm" }, "ios")).toBe(`${url}?x=1&format=m4a`);
     expect(playableVoiceSrc(url, { contentType: "audio/mp4" }, "ios")).toBe(url);
     expect(playableVoiceSrc(url, { contentType: "audio/ogg" }, "android")).toBe(url);
+  });
+});
+
+describe("nextHoldPhase", () => {
+  it("cancels when the finger slides to the start of the line", () => {
+    expect(nextHoldPhase("held", -HOLD_CANCEL_DISTANCE, 0, false)).toBe("cancel");
+    expect(nextHoldPhase("held", HOLD_CANCEL_DISTANCE, 0, true)).toBe("cancel");
+    expect(nextHoldPhase("held", HOLD_CANCEL_DISTANCE, 0, false)).toBe("held");
+  });
+  it("locks when the finger slides up", () => {
+    expect(nextHoldPhase("held", 0, -HOLD_LOCK_DISTANCE, false)).toBe("locked");
+    expect(nextHoldPhase("held", -20, -10, false)).toBe("held");
+  });
+  it("keeps a decided phase", () => {
+    expect(nextHoldPhase("locked", -500, 0, false)).toBe("locked");
+    expect(nextHoldPhase("cancel", 0, -500, false)).toBe("cancel");
+    expect(nextHoldPhase("idle", -500, -500, false)).toBe("idle");
   });
 });

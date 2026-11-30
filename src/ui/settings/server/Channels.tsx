@@ -15,6 +15,7 @@ import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog, ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
+import { ChannelOrderList } from "./ChannelOrder";
 import { EmptyCard, PickerSheet, RadioDot, RowTool as Tool, SelectPill } from "./controls";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
@@ -146,6 +147,7 @@ export function ChannelsPage({ server }: { server: Server }) {
   const [categoryName, setCategoryName] = useState("");
   const [deletingCategory, setDeletingCategory] = useState<string | null>(null);
   const [categoryError, setCategoryError] = useState<string>();
+  const [reordering, setReordering] = useState(false);
 
   const create = async () => {
     if (!name.trim()) return setError(t`Please fill in this field.`);
@@ -209,6 +211,7 @@ export function ChannelsPage({ server }: { server: Server }) {
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
             <Button testID="new-category" label={t`New category`} icon="folder-plus" variant="tonal" onPress={() => setNewCategory(true)} />
             <Button testID="new-channel" label={t`New channel`} icon="plus" onPress={() => setCreating({})} />
+            {reordering ? null : <Button testID="reorder-channels" label={t`Reorder`} icon="arrows-down-up" variant="tonal" onPress={() => setReordering(true)} />}
           </View>
         ) : null}
         {stats ? (
@@ -231,7 +234,13 @@ export function ChannelsPage({ server }: { server: Server }) {
         ) : null}
       </SettingsSection>
 
-      {categories.map((cat) => {
+      {reordering && canManage ? (
+        <SettingsSection title={t`Order`}>
+          <ChannelOrderList server={server} onDone={() => setReordering(false)} />
+        </SettingsSection>
+      ) : null}
+
+      {reordering ? null : categories.map((cat) => {
         const title = cat.id === "default" ? t`Without category` : cat.title;
         return (
           <SettingsSection

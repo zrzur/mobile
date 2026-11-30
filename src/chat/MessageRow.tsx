@@ -24,11 +24,12 @@ import { useReduceMotion } from "@/ui/kit/motion";
 import { PressableRow } from "@/ui/kit/Press";
 import { BACK_EDGE } from "@/ui/kit/swipeMath";
 
-import { emojiUrl, MessageContent } from "./MessageContent";
+import { MessageContent } from "./MessageContent";
 import { openLink, openViewer, type ViewerItem } from "./overlays";
 import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./rich";
 import { MessageBlocks } from "./slots";
 import { PULL_ARMED, PULL_START, pullDistance, rowOffset, SCROLL_SLOP } from "./swipe";
+import { ReactionEmoji } from "@/chat/reactions/ReactionEmoji";
 import { WhoReactedSheet } from "./reactions/WhoReactedSheet";
 import { SystemLine } from "./SystemLine";
 import { isolate } from "./inlineRun";
@@ -90,8 +91,6 @@ function BouncyEmoji({ bounce, children }: { bounce: number; children: React.Rea
 function Reactions({ message, selfId, serverId, onAdd }: { message: Message; selfId?: string; serverId?: string; onAdd?: (message: Message) => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
-  const client = useClient();
-  const cdn = client.configuration?.features?.autumn?.url;
   const list = useFields(message, (m) =>
     [...m.reactions.entries()].filter(([, users]) => users.size > 0).map(([emoji, users]) => ({ emoji, count: users.size, mine: !!selfId && users.has(selfId) })),
   );
@@ -102,7 +101,6 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 4 }}>
       {list.map((r) => {
-        const custom = /^[0-9A-Z]{26}$/.test(r.emoji);
         return (
           <Pressable
             key={r.emoji}
@@ -145,13 +143,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
             })}
           >
             <BouncyEmoji bounce={bounce[r.emoji] ?? 0}>
-              {custom ? (
-                <Image source={{ uri: emojiUrl(cdn, r.emoji) }} style={{ width: 18, height: 18 }} contentFit="contain" cachePolicy="memory-disk" />
-              ) : (
-                <Text style={{ fontSize: 16, lineHeight: 18 }} allowFontScaling={false}>
-                  {r.emoji}
-                </Text>
-              )}
+              <ReactionEmoji emoji={r.emoji} size={18} />
             </BouncyEmoji>
             <View style={{ minWidth: 8, alignItems: "center" }}>
               <RollingCount value={r.count} color={r.mine ? palette.accentText : palette.fg2} />

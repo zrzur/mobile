@@ -2,7 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { router } from "expo-router";
-import { memo, type ReactElement, useCallback, useEffect, useState } from "react";
+import { memo, type ReactElement, useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -24,6 +24,9 @@ import { startAccess } from "@/ui/threads/threadAccess";
 
 import { channelRoute } from "./channelRoute";
 import { activity, forumPosts } from "./posts";
+import { newestActivity, postUnread } from "./unreadRules";
+import { channelMuted } from "@/notifications/levels";
+import { useNotificationOptions } from "@/notifications/hooks";
 import { radius } from "@/theme/tokens";
 
 type TagInfo = { id: string; name: string; emoji?: string };
@@ -34,10 +37,39 @@ function agoText(locale: string, date: Date, now = Date.now()) {
   return new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto" }).format(rel.value, rel.unit);
 }
 
-const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[] }) {
+/** What was new when the forum opened: the forum's read mark then, once the unread state is known */
+type Seen = { mark?: string } | null;
+
+const PostRow = memo(function PostRow({ id, tags, seen }: { id: string; tags: TagInfo[]; seen: Seen }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const client = useClient();
   const post = useChannel(id);
+  const { options, now } = useNotificationOptions();
+  // new and mentions (web ForumChannel data-unread / data-mentions)
+  const news = useSolid(
+    useCallback(() => {
+      const c = client.channels.get(id);
+      if (!c) return "0:0";
+      const entry = client.channelUnreads.get(id);
+      const mentions = entry?.messageMentionIds.size ?? 0;
+      const read = {
+        id: c.id,
+        lastMessageId: c.lastMessageId,
+        archived: !!c.thread?.archived,
+        readUpTo: entry?.lastMessageId,
+        mentions,
+        ownLastMessage: !!client.user && c.lastMessage?.authorId === client.user.id,
+        muted: false,
+      };
+      return `${postUnread(read, seen?.mark) ? 1 : 0}:${mentions}`;
+    }, [client, id, seen]),
+  );
+  const [unreadFlag, mentionText] = news.split(":");
+  const mentions = Number(mentionText);
+  const muted = !!post && (channelMuted(options, id, post.serverId, now) || (!!post.parentId && channelMuted(options, post.parentId, post.serverId, now)));
+  // a muted post is new only with a mention (web postUnread)
+  const isNew = !!seen && unreadFlag === "1" && (!muted || mentions > 0);
   const f = useFields(post, (c) => ({
     name: c.name ?? "",
     locked: !!c.thread?.locked,
@@ -47,10 +79,12 @@ const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[
   }));
   if (!f) return null;
   const count = f.count;
+  const mentionLabel = t`${plural(mentions, { one: "# mention", other: "# mentions" })}`;
   return (
     <Pressable
       testID={`forum-post-${id}`}
       accessibilityRole="button"
+      accessibilityLabel={[f.name, isNew ? t`New` : "", seen && mentions ? mentionLabel : ""].filter(Boolean).join(", ")}
       onPress={() => router.push(channelRoute({ id, isThread: true }))}
       style={({ pressed }) => ({
         marginHorizontal: 16,
@@ -72,6 +106,21 @@ const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[
         </AText>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+        {isNew ? (
+          <View testID="forum-post-new" style={{ paddingHorizontal: 8, minHeight: 24, justifyContent: "center", borderRadius: radius.full, backgroundColor: palette.unread }}>
+            <AText variant="caption" weight="semibold" color={palette.frame}>
+              {t`New`}
+            </AText>
+          </View>
+        ) : null}
+        {seen && mentions > 0 ? (
+          // "@2" reads the same way in Arabic
+          <View style={{ paddingHorizontal: 8, minHeight: 24, justifyContent: "center", borderRadius: radius.full, backgroundColor: palette.mentionBadge }}>
+            <AText variant="caption" weight="semibold" color={palette.onAccent} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
+              {`@${mentions}`}
+            </AText>
+          </View>
+        ) : null}
         {f.tags.map((tagId) => {
           const tag = tags.find((entry) => entry.id === tagId);
           if (!tag) return null;
@@ -143,6 +192,34 @@ export function ForumScreen({ id }: { id: string }) {
   const ids = joined ? joined.split(",") : [];
   const tags = head?.tags ?? [];
 
+  // the forum's read mark when it opened: what was new then stays marked
+  // this visit. Taken once the unread state has loaded (a mark read too
+  // early made every post look new)
+  const loaded = useSolid(useCallback(() => client.channelUnreads.loaded, [client]));
+  const [seen, setSeen] = useState<{ id: string; value: Seen }>({ id: "", value: null });
+  if (loaded && seen.id !== id) setSeen({ id, value: { mark: client.channelUnreads.get(id)?.lastMessageId } });
+  const seenNow = seen.id === id ? seen.value : null;
+  const tagList = head?.tags;
+  const extra = useMemo(() => ({ tags: tagList, seen: seenNow }), [tagList, seenNow]);
+  // then the forum's own mark moves to its newest post, at once (a reload right after must find it)
+  const newest = useSolid(
+    useCallback(
+      () =>
+        newestActivity(
+          client.channels
+            .toList()
+            .filter((c) => c.parentId === id && !!c.thread)
+            .map((c) => ({ id: c.id, lastMessageId: c.lastMessageId })),
+        ) ?? "",
+      [client, id],
+    ),
+  );
+  useEffect(() => {
+    if (!loaded || !newest || !channel) return;
+    const mark = client.channelUnreads.get(id)?.lastMessageId;
+    if (!mark || mark.localeCompare(newest) < 0) channel.ack(newest, true).catch(() => undefined);
+  }, [loaded, newest, channel, client, id]);
+
   const top = (
     <View style={{ gap: 8, paddingTop: 12, paddingBottom: 8 }}>
       {head?.access === "allowed" ? (
@@ -206,11 +283,11 @@ export function ForumScreen({ id }: { id: string }) {
         testID="forum-posts"
         data={ids}
         keyExtractor={(postId) => postId}
-        extraData={tags}
+        extraData={extra}
         ListHeaderComponent={top}
         ListEmptyComponent={empty}
         contentContainerStyle={{ paddingBottom: 32 }}
-        renderItem={({ item }) => <PostRow id={item} tags={tags} />}
+        renderItem={({ item }) => <PostRow id={item} tags={tags} seen={seenNow} />}
       />
       <StartThreadHost channelId={id} />
     </SafeAreaView>
