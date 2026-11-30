@@ -2,7 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { type ReactNode, useState } from "react";
-import { Pressable, View, useWindowDimensions } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
@@ -15,6 +15,7 @@ import { mixColours } from "@/ui/profile/theme";
 import { useDiscoverLabels, useTierName } from "./labels";
 import { type DiscoverKind, type Listing, categoryIcon, isPaidListing, isPaidMark, listingBadge, listingMark, plainDescription } from "./logic";
 import { radius } from "@/theme/tokens";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /** Card height: the fullest one (three lines of words, two of tags); every card takes it */
 export const CARD_HEIGHT = 360;
@@ -234,7 +235,7 @@ export function ListingCard({ listing, cdn, onOpen, action }: { listing: Listing
   const badge = listingBadge(listing);
   const paid = isPaidListing(listing);
   const bot = listing.kind === "bots";
-  const phone = useWindowDimensions().width <= 600;
+  const phone = usePaneWidth().width <= 600;
   return (
     <View
       testID={`discover-card-${listing.id}`}
@@ -326,7 +327,7 @@ export function SectionHead({ icon, title, onMore }: { icon: IconName; title: st
 /** Cards that hold the place while the list loads */
 export function CardSkeletons({ count }: { count: number }) {
   const { palette } = useTheme();
-  const phone = useWindowDimensions().width <= 600;
+  const phone = usePaneWidth().width <= 600;
   return (
     <View style={{ gap: 12 }} testID="discover-loading">
       {Array.from({ length: count }, (_, i) => (

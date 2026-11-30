@@ -17,6 +17,8 @@ import { Avatar } from "@/ui/Avatar";
 import { usePermissionTitles } from "@/ui/discover/labels";
 import { SENSITIVE, askedGroups, askedPermissions, hasBit, inviteQuery, toggleBit, ulidTime } from "@/ui/discover/logic";
 import { AText, Icon, KeyboardFooter, ScreenHeader, SearchField, Skeleton, keyboardScrollProps } from "@/ui/kit";
+import { botDmsOn } from "@/ui/botdm/botLinks";
+import { BotStartLink } from "@/ui/botdm/BotStartLink";
 import { BotLabel } from "@/ui/profile/parts";
 import { radius } from "@/theme/tokens";
 
@@ -71,7 +73,15 @@ function Tick({ checked }: { checked: boolean }) {
  * one untickable, and what we know about the bot. A group has no
  * permissions, so it is added from the first step.
  */
-export default function AddBot() {
+export default function BotLink() {
+  const { id, start } = useLocalSearchParams<{ id: string; start?: string }>();
+  const client = useClient();
+  // with bots in DMs on, `?start` opens the conversation; else the Add bot page, as before (web)
+  if (start !== undefined && botDmsOn(client)) return <BotStartLink id={String(id ?? "")} start={String(start)} />;
+  return <AddBot />;
+}
+
+function AddBot() {
   const { id, permissions } = useLocalSearchParams<{ id: string; permissions?: string }>();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();

@@ -26,7 +26,7 @@ import { Icon } from "../Icon";
 import { ChromeScale } from "../kit/fontScale";
 import { Logo } from "../Logo";
 
-import { MentionDot, StateBar, UnreadDot } from "./railMarks";
+import { MentionDot, StateBar, UnreadDot, type VoiceMark, VoiceDot } from "./railMarks";
 import { radius } from "@/theme/tokens";
 
 /** Mentions in a server's channels that are not muted */
@@ -49,6 +49,7 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
     icon: s.iconURL,
     unread: s.unread,
     mentions: serverMentions(s),
+    voice: s.voiceStatus as VoiceMark,
   }));
   const openMenu = useCallback(() => setMenu(true), []);
   const a11y = useRailA11y(id, openMenu);
@@ -78,6 +79,7 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
           <StateBar state={selected ? "selected" : fields.unread ? "unread" : null} />
           <Avatar url={fields.icon} name={fields.name} size={48} square />
           <MentionDot count={fields.mentions} />
+          <VoiceDot status={fields.voice} />
         </PressScale>
       </RailDraggable>
       {menu ? <ServerSheet serverId={id} visible onClose={() => setMenu(false)} /> : null}

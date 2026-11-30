@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { ServerBadges } from "./ServerBadges";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
@@ -61,6 +62,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
     server,
     (s) => ({
       name: s.name,
+      flags: Number(s.flags ?? 0),
       banner: s.bannerURL,
       icon: s.animatedIconURL ?? s.iconURL,
       created: s.createdAt.getTime(),
@@ -100,9 +102,12 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16 }}>
             <Avatar url={f.icon} name={f.name} size={48} square />
             <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-              <AText variant="subheadingTight" weight="bold" color={palette.header}>
-                {f.name}
-              </AText>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <ServerBadges flags={f.flags} />
+                <AText variant="subheadingTight" weight="bold" color={palette.header} style={{ flexShrink: 1 }}>
+                  {f.name}
+                </AText>
+              </View>
               <AText variant="small" color={palette.muted}>
                 {`${t`Created`} · ${new Date(f.created).toLocaleDateString(i18n.locale, { year: "numeric", month: "long", day: "numeric" })}`}
               </AText>

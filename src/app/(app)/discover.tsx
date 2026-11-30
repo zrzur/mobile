@@ -6,6 +6,8 @@ import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } fro
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
+
 import { toAuthError } from "@/auth/flow";
 import { errorDetails, errorText } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -16,7 +18,6 @@ import { PhoneTabs } from "@/ui/app/PhoneTabs";
 import { YouSheet } from "@/ui/app/YouSheet";
 import { ErrorBox } from "@/ui/auth/parts";
 import { discoverApi } from "@/ui/discover/api";
-import { BotDetail } from "@/ui/discover/BotDetail";
 import { CardSkeletons, ListingCard, SectionHead } from "@/ui/discover/Cards";
 import { useDiscoverLabels } from "@/ui/discover/labels";
 import { CATEGORIES, type DiscoverKind, type DiscoverQuery, type Listing, PAGE_SIZE, browsePage, findLocal, fromBot, fromServer, mergeResults } from "@/ui/discover/logic";
@@ -37,8 +38,8 @@ const APP = "https://app.zrzur.com";
  * Discover (web: src/interface/Discover.tsx at phone width): Servers and
  * Bots, a search that answers on the keystroke, topics as chips, the
  * headline and paid top row (each marked "Ad"), hand-picked, then all;
- * results with Popular / New and Load more. A server opens its own page, a
- * bot opens its details as a sheet.
+ * results with Popular / New and Load more. A server and a bot each open
+ * their own page.
  */
 export default function Discover() {
   const { t, i18n } = useLingui();
@@ -47,6 +48,7 @@ export default function Discover() {
   const cdn = useCdn();
   const joined = useServerIds();
   const labels = useDiscoverLabels();
+  const pane = usePaneWidth();
 
   const [kind, setKind] = useState<DiscoverKind>("servers");
   const [filters, setFilters] = useState<Filters>({ sort: "popular" });
@@ -64,7 +66,6 @@ export default function Discover() {
   const [hasMore, setHasMore] = useState(false);
   const [busy, setBusy] = useState<string>();
   const [joinError, setJoinError] = useState<ReturnType<typeof toAuthError> | null>(null);
-  const [bot, setBot] = useState<Listing | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
   const [you, setYou] = useState(false);
   const listRef = useRef<FlashListRef<Row>>(null);
@@ -186,11 +187,6 @@ export default function Discover() {
     setTyped("");
     setFilters((f) => ({ sort: f.sort, category: id && f.category !== id ? id : undefined }));
   };
-  const pickTag = (tag: string) => {
-    setBot(null);
-    setTyped("");
-    setFilters((f) => ({ sort: f.sort, tag }));
-  };
   const clearAll = () => {
     setTyped("");
     setFilters({ sort: "popular" });
@@ -198,7 +194,8 @@ export default function Discover() {
 
   const openListing = (item: Listing) => {
     if (item.promoted) discoverApi.event(client, item.kind, item.id, "click").catch(() => undefined);
-    if (item.kind === "bots") setBot(item);
+    // a bot has its own page, like a server (web 11-27)
+    if (item.kind === "bots") router.push({ pathname: "/discover/bots/[id]", params: { id: item.id } });
     else router.push({ pathname: "/discover/[id]", params: { id: item.link ?? item.id } });
   };
 
@@ -219,7 +216,6 @@ export default function Discover() {
   }
 
   const addBot = (id: string) => {
-    setBot(null);
     router.push({ pathname: "/bot/[id]", params: { id } });
   };
 
@@ -456,7 +452,9 @@ export default function Discover() {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    // the cards lay themselves out from this pane's width, not the window's (iPad wide layout)
+    <PaneWidthProvider width={pane.width}>
+    <SafeAreaView onLayout={pane.onLayout} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <FlashList
         ref={listRef}
         testID="discover-list"
@@ -486,18 +484,8 @@ export default function Discover() {
       />
       <PhoneTabs current="discover" onYou={() => setYou(true)} />
       <YouSheet visible={you} onClose={() => setYou(false)} />
-      <BotDetail
-        listing={bot}
-        cdn={cdn}
-        onClose={() => setBot(null)}
-        onTag={pickTag}
-        onAdd={addBot}
-        onReport={(item) => {
-          setBot(null);
-          setReport({ kind: "DiscoverBot", id: item.id, label: item.name });
-        }}
-      />
       <ReportSheet spec={report} onClose={() => setReport(null)} />
     </SafeAreaView>
+    </PaneWidthProvider>
   );
 }

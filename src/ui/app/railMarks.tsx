@@ -120,3 +120,44 @@ export function UnreadDot() {
     />
   );
 }
+
+/** What is going on in a server's voice channels (SDK `server.voiceStatus`) */
+export type VoiceMark = "none" | "voice" | "video" | "screenshare";
+
+const VOICE_ICON = { voice: "speaker-high", video: "video-camera", screenshare: "screencast" } as const;
+
+/**
+ * The voice mark at the bottom end of a rail tile while people talk in the
+ * server: a speaker, a camera, or a shared screen (web: VoiceStatus.Graphic
+ * on the server list)
+ */
+export function VoiceDot({ status }: { status: VoiceMark }) {
+  if (status === "none") return null;
+  return <VoiceDotFace status={status} />;
+}
+
+function VoiceDotFace({ status }: { status: Exclude<VoiceMark, "none"> }) {
+  const { palette } = useTheme();
+  const pop = usePop();
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[
+        {
+          position: "absolute",
+          bottom: -2,
+          end: 1,
+          width: 18,
+          height: 18,
+          borderRadius: radius.full,
+          backgroundColor: palette.frame,
+          alignItems: "center",
+          justifyContent: "center",
+        },
+        pop,
+      ]}
+    >
+      <Icon name={VOICE_ICON[status]} size="xs" color={palette.fg} />
+    </Animated.View>
+  );
+}

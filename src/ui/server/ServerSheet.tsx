@@ -1,4 +1,5 @@
 import { plural } from "@lingui/core/macro";
+import { ServerBadges } from "./ServerBadges";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -147,6 +148,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
     server,
     (s) => ({
       name: s.name,
+      flags: Number(s.flags ?? 0),
       icon: s.animatedIconURL ?? s.iconURL,
       members: s.approximateMemberCount,
       unread: s.unread,
@@ -208,9 +210,12 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
           <Avatar url={f.icon} name={f.name} size={54} square />
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <AText autoDir variant="subheadingTight" weight="bold" color={palette.fg} numberOfLines={1}>
-            {f.name}
-          </AText>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <ServerBadges flags={f.flags} />
+            <AText autoDir variant="subheadingTight" weight="bold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+              {f.name}
+            </AText>
+          </View>
           {f.members ? (
             <AText variant="small" color={palette.muted}>
               {t`${plural(f.members, { one: "# member", other: "# members" })}`}

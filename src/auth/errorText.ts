@@ -45,6 +45,54 @@ const BY_TYPE = {
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;
 
+/** The creation caps (web 11-28: i18n/errors.tsx), each with its own sentence */
+function capText(
+  i18n: I18n,
+  type: string,
+  body: Record<string, unknown>,
+  max: number | undefined,
+): string | undefined {
+  switch (type) {
+    case "TooManyServerCreations": {
+      if (max === undefined) return undefined;
+      if (body.days === 1) {
+        return i18n._(msg`You've made ${max} servers today, the most for one day. Try again tomorrow.`);
+      }
+      if (typeof body.resets_at === "number") {
+        const date = new Date(body.resets_at).toLocaleDateString(i18n.locale, { dateStyle: "long" });
+        return i18n._(msg`You've made ${max} servers this week, the most for one week. You can make another on ${date}.`);
+      }
+      return i18n._(msg`You've made ${max} servers this week, the most for one week. Try again in a few days.`);
+    }
+    case "TooManyOwnedServers":
+      return max === undefined
+        ? undefined
+        : i18n._(msg`You own ${max} servers, the most one person can own. Delete one or give it to someone else first.`);
+    case "TooManyFriends": {
+      const limit = max ?? 1000;
+      return i18n._(msg`You have ${limit} friends, the most one person can have. Remove a friend first.`);
+    }
+    case "FriendHasTooManyFriends": {
+      const limit = max ?? 1000;
+      return i18n._(msg`They have ${limit} friends already, the most one person can have.`);
+    }
+    case "TooManyInvites": {
+      const limit = max ?? 999;
+      return i18n._(msg`This server has ${limit} invite links already. Delete an old one first.`);
+    }
+    case "TooManyCategories": {
+      const limit = max ?? 50;
+      return i18n._(msg`This server has ${limit} categories already, the most it can have.`);
+    }
+    case "TooManyCategoryChannels": {
+      const limit = max ?? 50;
+      return i18n._(msg`This category has ${limit} channels already. Put the channel in another category.`);
+    }
+    default:
+      return undefined;
+  }
+}
+
 /** The plain-words message for an error, in the current language */
 export function errorText(i18n: I18n, error: AuthError): string {
   if (error.type === "FailedValidation") {
@@ -56,6 +104,8 @@ export function errorText(i18n: I18n, error: AuthError): string {
   }
   // limits name their maximum (web: i18n/errors.tsx)
   const max = typeof error.body.max === "number" ? error.body.max : undefined;
+  const capped = capText(i18n, error.type, error.body, max);
+  if (capped) return capped;
   if (max !== undefined) {
     if (error.type === "TooManyServers") return i18n._(msg`You can't be in more than ${max} servers, please leave one and try again.`);
     if (error.type === "TooManyChannels") return i18n._(msg`You can't have more than ${max} channels on this server.`);

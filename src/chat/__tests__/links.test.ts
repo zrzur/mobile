@@ -1,0 +1,51 @@
+import { ownLinkTarget, specialSystemPath } from "../links";
+
+const BOT = "01HZZZZZZZZZZZZZZZZZZZZZZZ";
+
+describe("own links open in the app (web ownLink.ts, 11-28)", () => {
+  it.each([
+    ["https://zrzur.cc/abc", "/invite-preview/abc"],
+    ["https://zrzur.cc/b/" + BOT, `/bot/${BOT}`],
+    ["https://app.zrzur.com/bot/" + BOT + "?permissions=8", `/bot/${BOT}?permissions=8`],
+    ["https://beta.zrzur.com/invite/abc", "/invite-preview/abc"],
+    ["https://zrzur.com/server/" + BOT, `/server/${BOT}`],
+    ["https://app.zrzur.com/settings/sessions", "/user-settings/sessions"],
+    ["https://app.zrzur.com/settings/my-data/", "/user-settings/my-data"],
+    ["https://app.zrzur.com/settings/Sessions", "/settings"],
+    ["https://app.zrzur.com/settings/keybinds", "/settings"],
+    ["https://app.zrzur.com/settings", "/settings"],
+    ["https://app.zrzur.com/discover/bots/" + BOT, `/discover/bots/${BOT}`],
+    ["https://app.zrzur.com/b/" + BOT + "?start=ref_1", `/bot/${BOT}?start=ref_1`],
+    ["https://zrzur.cc/b/" + BOT + "?start", `/bot/${BOT}?start=`],
+    ["https://app.zrzur.com/b/" + BOT + "?start=bad%20one", `/bot/${BOT}?start=`],
+  ])("%s opens %s", (href, path) => {
+    expect(ownLinkTarget(href)).toEqual({ kind: "app", href: path });
+  });
+
+  it("other zrzur.com addresses open without the warning", () => {
+    expect(ownLinkTarget("https://docs.zrzur.com/guide")).toEqual({ kind: "site" });
+    expect(ownLinkTarget("https://zrzur.com/legal/terms")).toEqual({ kind: "site" });
+    expect(ownLinkTarget("https://cdn.zrzur.com/a.png")).toEqual({ kind: "site" });
+  });
+
+  it("anything else keeps the warning", () => {
+    expect(ownLinkTarget("https://zrzur.cc/a/b/c")).toBeUndefined();
+    expect(ownLinkTarget("http://app.zrzur.com/settings/sessions")).toBeUndefined();
+    expect(ownLinkTarget("https://user:pw@app.zrzur.com/")).toBeUndefined();
+    expect(ownLinkTarget("https://zrzur.com.evil.example/")).toBeUndefined();
+    expect(ownLinkTarget("https://evilzrzur.com/")).toBeUndefined();
+    expect(ownLinkTarget("not a link")).toBeUndefined();
+  });
+
+  it("the system's links reach the same pages", () => {
+    expect(specialSystemPath("/settings/sessions")).toBe("/user-settings/sessions");
+    expect(specialSystemPath("zrzur://settings/support")).toBe("/user-settings/support");
+    expect(specialSystemPath("https://app.zrzur.com/settings/subscriptions")).toBe("/user-settings/subscriptions");
+    expect(specialSystemPath(`https://zrzur.cc/b/${BOT}?start=ref`)).toBe(`/bot/${BOT}?start=ref`);
+    expect(specialSystemPath(`/discover/bots/${BOT}`)).toBe(`/discover/bots/${BOT}`);
+    // everything else is left to the shared reader
+    expect(specialSystemPath(`/bot/${BOT}`)).toBeUndefined();
+    expect(specialSystemPath("/invite/abc")).toBeUndefined();
+    expect(specialSystemPath("https://zrzur.cc/settings/sessions")).toBeUndefined();
+  });
+});

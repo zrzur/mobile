@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { FlashList, type FlashListRef, type ViewToken } from "@shopify/flash-list";
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
-import { router } from "expo-router";
+import { router, usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
@@ -14,7 +14,11 @@ import { useClient } from "@/client/ClientProvider";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { CategoryMenu, CreateChannelSheet } from "@/ui/server/CreateSheets";
 import { PinnedRows } from "@/ui/server/PinnedRows";
+import { ServerBadges } from "@/ui/server/ServerBadges";
+import { routeChannelId } from "@/ui/server/routeChannel";
 import { ServerStats } from "@/ui/server/ServerStats";
+import { UnreadCalloutPill } from "@/ui/server/UnreadCallout";
+import { calloutFor, jumpTarget, type UnreadRow, type Visible, visibleRange } from "@/ui/server/calloutLogic";
 import { Button } from "@/ui/kit/Button";
 
 import { AText } from "../auth/parts";
@@ -24,6 +28,7 @@ import { ChannelMenu } from "./ChannelMenu";
 import { MENU_DELAY } from "../kit/ContextMenu";
 import { haptics } from "../kit/haptics";
 import { PressableRow } from "../kit/Press";
+import { useReduceMotion } from "../kit/motion";
 import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
@@ -174,7 +179,32 @@ function ChannelItem(props: { id: string; serverId: string; rulesId?: string; se
   );
 }
 
+/**
+ * The row to mark as open: the channel the current route shows when it is in
+ * this server (a thread marks its parent), so a channel opened from a link or
+ * a notification is marked too; else the one opened last from this list.
+ */
+function useSelectedChannel(serverId: string): string | undefined {
+  const client = useClient();
+  const pathname = usePathname();
+  const tapped = useLastOpened(serverId);
+  const routeId = routeChannelId(pathname);
+  const fromRoute = useSolid(
+    useCallback(() => {
+      if (!routeId) return undefined;
+      const channel = client.channels.get(routeId);
+      if (!channel) return undefined;
+      const row = channel.isThread ? (channel.parent ?? (channel.parentId ? client.channels.get(channel.parentId) : undefined)) : channel;
+      return row && row.serverId === serverId ? row.id : undefined;
+    }, [client, routeId, serverId]),
+  );
+  return fromRoute ?? tapped;
+}
+
 type Row = { kind: "category"; id: string; title: string; open: boolean } | { kind: "channel"; id: string };
+
+/** A row counts as on screen once half of it shows (the callout) */
+const VIEWABILITY = { itemVisiblePercentThreshold: 50 };
 
 /** Open/closed categories, kept for the session */
 const closedSections = new Set<string>();
@@ -210,8 +240,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const [menuFor, setMenuFor] = useState<string>();
   const [category, setCategory] = useState<string>();
   const client = useClient();
-  // the channel opened last from this list stays marked (web: the open channel's row)
-  const openedChannel = useLastOpened(serverId);
+  // the open channel's row stays marked (web): from the route, else the one tapped last
+  const openedChannel = useSelectedChannel(serverId);
   const list = useRef<FlashListRef<Row>>(null);
   useScrollToTop("servers", list);
   // pull to refresh: ask the server for its channels again
@@ -224,6 +254,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
 
   const head = useFields(server, (s) => ({
     name: s.name,
+    flags: Number(s.flags ?? 0),
     banner: s.bannerURL,
     rules: (s as unknown as { rulesChannelId?: string }).rulesChannelId,
     canInvite: s.channels.some((c) => !c.isVoice && c.havePermission("InviteOthers")),
@@ -266,6 +297,36 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     return out;
   }, [sections, query, serverId, t]);
 
+  // unread and mentioned channels by row, for the callout (web: data-unread rows)
+  const unreadKey = useSolid(
+    useCallback(() => {
+      if (!server) return "";
+      const out: string[] = [];
+      for (const c of server.channels) if (c.unread && !c.muted) out.push(`${c.id}:${c.mentions?.size ?? 0}`);
+      return out.join(",");
+    }, [server]),
+  );
+  const unreadRows = useMemo<UnreadRow[]>(() => {
+    const byId = new Map(unreadKey ? unreadKey.split(",").map((pair) => { const [id, n] = pair.split(":"); return [id, Number(n)] as const; }) : []);
+    const out: UnreadRow[] = [];
+    rows.forEach((row, index) => {
+      // the open channel is read as you look at it
+      if (row.kind === "channel" && byId.has(row.id) && row.id !== openedChannel) out.push({ index, mentions: byId.get(row.id) ?? 0 });
+    });
+    return out;
+  }, [rows, unreadKey, openedChannel]);
+  const [visible, setVisible] = useState<Visible>();
+  const onViewable = useCallback(({ viewableItems }: { viewableItems: ViewToken<Row>[] }) => {
+    const next = visibleRange(viewableItems);
+    setVisible((prev) => (prev?.first === next?.first && prev?.last === next?.last ? prev : next));
+  }, []);
+  const callout = calloutFor(unreadRows, visible);
+  const reduce = useReduceMotion();
+  const jump = () => {
+    const index = jumpTarget(unreadRows, visible, callout);
+    if (index !== undefined) list.current?.scrollToIndex({ index, animated: !reduce, viewPosition: 0.5 });
+  };
+
   // the server is still loading: rows shaped like channels
   if (!head) return <SkeletonRows count={10} avatar={20} lines={1} gap={4} testID="channel-list-loading" />;
 
@@ -283,7 +344,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
           <View style={{ aspectRatio: 16 / 9, justifyContent: "flex-end", paddingHorizontal: 8, paddingBottom: 8, backgroundColor: palette.frame }}>
             <Image source={{ uri: head.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" cachePolicy="memory-disk" />
             <BannerFade colour={palette.frame} />
-            <View style={{ flexDirection: "row", alignItems: "center", minHeight: 44, paddingHorizontal: 8 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 8 }}>
+              <ServerBadges flags={head.flags} />
               <AText autoDir variant="bodyTight" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flex: 1, textShadowColor: palette.overlayTextShadow, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }}>
                 {head.name}
               </AText>
@@ -291,7 +353,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </View>
           </View>
         ) : (
-          <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center" }}>
+          <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <ServerBadges flags={head.flags} />
             <AText autoDir variant="bodyTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
               {head.name}
             </AText>
@@ -339,7 +402,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     ) : null;
 
   return (
-    <>
+    <View style={{ flex: 1 }}>
     <FlashList
       ref={list}
       testID="channel-list"
@@ -354,6 +417,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
       contentContainerStyle={{ paddingBottom: 96 }}
       {...keyboardScrollProps}
       extraData={openedChannel}
+      onViewableItemsChanged={onViewable}
+      viewabilityConfig={VIEWABILITY}
       renderItem={({ item }) =>
         item.kind === "category" ? (
           <PressableRow
@@ -386,9 +451,10 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         )
       }
     />
+    <UnreadCalloutPill callout={callout} onPress={jump} />
     {menuFor ? <ChannelMenu channelId={menuFor} visible onClose={() => setMenuFor(undefined)} /> : null}
     {creating ? <CreateChannelSheet serverId={serverId} onClose={() => setCreating(false)} /> : null}
     {category ? <CategoryMenu serverId={serverId} categoryId={category.startsWith("default-") ? "default" : category} onClose={() => setCategory(undefined)} /> : null}
-    </>
+    </View>
   );
 }

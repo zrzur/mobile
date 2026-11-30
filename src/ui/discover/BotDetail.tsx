@@ -6,7 +6,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { fileUrl } from "@/ui/invite/media";
-import { AText, Button, Icon, ParagraphText, Sheet, copyToClipboard, openExternal } from "@/ui/kit";
+import { AText, Icon, ParagraphText, copyToClipboard, openExternal } from "@/ui/kit";
 import { BadgeMark, BotLabel } from "@/ui/profile/parts";
 
 import { discoverApi } from "./api";
@@ -20,7 +20,7 @@ function Part({ title, children, testID }: { title: string; children: React.Reac
   const { palette } = useTheme();
   return (
     <View style={{ gap: 8 }} testID={testID}>
-      <AText variant="body" weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {children}
@@ -59,24 +59,20 @@ export function useNumber() {
 }
 
 /**
- * A bot's page over Discover, as a sheet from the bottom (web ListingDetail
- * on phones): how it shows up in a chat, its commands, what it is about, the
- * facts, and in plain words what it may do on a server. A part with nothing
- * true to say is left out. "Add to server" opens the add-bot page.
+ * What a bot's own page says (web: discover/Detail, 11-27): how it shows up
+ * in a chat, its commands, what it is about, the facts, and in plain words
+ * what it may do on a server. A part with nothing true to say is left out.
+ * The page around it (app/(app)/discover/bots/[id]) holds the ways in.
  */
-export function BotDetail({
+export function BotDetailBody({
   listing,
   cdn,
-  onClose,
   onTag,
-  onAdd,
   onReport,
 }: {
   listing: Listing | null;
   cdn?: string;
-  onClose: () => void;
   onTag?: (tag: string) => void;
-  onAdd: (id: string) => void;
   onReport: (listing: Listing) => void;
 }) {
   const { t, i18n } = useLingui();
@@ -117,10 +113,9 @@ export function BotDetail({
     const link = `https://app.zrzur.com/discover/bots/${listing.id}`;
     return (
       <>
-        <View style={{ marginHorizontal: -16, marginTop: -12 }}>
-          <ListingBanner listing={listing} cdn={cdn} height={120} />
-        </View>
-        <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: -56, gap: 8 }}>
+        <ListingBanner listing={listing} cdn={cdn} height={140} />
+        <View style={{ paddingHorizontal: 16, gap: 24 }}>
+        <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: -52, gap: 8 }}>
           <View style={{ padding: 4, borderRadius: radius.full, backgroundColor: palette.frame }}>
             <Avatar url={avatar} name={listing.name} size={88} />
           </View>
@@ -272,34 +267,40 @@ export function BotDetail({
           </Part>
         ) : null}
 
-        <View style={{ gap: 8, marginTop: 8 }}>
-          <Button testID="bot-add" icon="plus" label={t`Add to server`} onPress={() => onAdd(listing.id)} fill />
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <View style={{ flex: 1 }}>
-              <Button
-                fill
-                variant="tonal"
-                icon={copied ? "check" : "link"}
-                label={copied ? t`Copied` : t`Copy link`}
-                onPress={async () => {
-                  await copyToClipboard(link);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 2000);
-                }}
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Button fill variant="tonal" icon="flag" label={t`Report`} testID="bot-report" onPress={() => onReport(listing)} />
-            </View>
-          </View>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginStart: -8 }}>
+          <QuietButton
+            icon={copied ? "check" : "link"}
+            label={copied ? t`Copied` : t`Copy link`}
+            onPress={async () => {
+              await copyToClipboard(link);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+          />
+          <QuietButton icon="flag" label={t`Report bot`} testID="bot-report" onPress={() => onReport(listing)} />
+        </View>
         </View>
       </>
     );
   })();
 
+  return content;
+}
+
+/** A plain button in the page's flow (web QuietButton: Report bot) */
+function QuietButton({ icon, label, onPress, testID }: { icon: "link" | "check" | "flag"; label: string; onPress: () => void; testID?: string }) {
+  const { palette } = useTheme();
   return (
-    <Sheet visible={!!listing} onClose={onClose} testID="bot-detail" detents={[0.7, 1]}>
-      {content}
-    </Sheet>
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}
+    >
+      <Icon name={icon} size="md" color={palette.fg2} />
+      <AText variant="label" weight="semibold" color={palette.fg2}>
+        {label}
+      </AText>
+    </Pressable>
   );
 }
