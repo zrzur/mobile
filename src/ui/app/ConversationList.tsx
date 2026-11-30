@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel, User } from "@zrzur/sdk/solid";
-import { router } from "expo-router";
+import { router, usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -33,6 +33,7 @@ import { SkeletonRows } from "../kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/SwipeRow";
 import { ChannelMenu } from "./ChannelMenu";
 import { lastOpened, useLastOpened } from "./lastServer";
+import { routeChannelId } from "@/ui/server/routeChannel";
 import { HeaderButton, SearchField, ToolButton } from "./parts";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
@@ -292,7 +293,10 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const openMenu = useCallback((id: string, page?: "mute" | "close") => setMenuFor({ id, page }), []);
   const list = useRef<FlashListRef<string>>(null);
   // the conversation opened last from this list
-  const opened = useLastOpened("home");
+  // the conversation on screen (an iPad shows it beside the list), else the one opened last from here
+  const pathname = usePathname();
+  const lastHome = useLastOpened("home");
+  const opened = routeChannelId(pathname) ?? lastHome;
   useScrollToTop("messages", list);
   const ready = useSolid(useCallback(() => client.ready(), [client]));
   const firstRun = useFirstRun();

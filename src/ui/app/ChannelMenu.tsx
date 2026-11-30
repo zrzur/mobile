@@ -15,6 +15,7 @@ import { shareText } from "@/ui/kit/share";
 import type { ReportStep } from "@/ui/profile/logic";
 
 import { GroupRow, RowGroup, Sheet } from "./parts";
+import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
 
 /**
  * A channel's menu, opened by a long press on its row (web:
@@ -37,6 +38,7 @@ export function ChannelMenu({
 }) {
   const { t } = useLingui();
   const channel = useChannel(channelId);
+  const dmBot = useDmBot(channel);
   const firstPage: MenuPage = startPage === "close" ? "main" : startPage;
   const [page, setPage] = useState<MenuPage | "report">(firstPage);
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
@@ -213,6 +215,12 @@ export function ChannelMenu({
           onPress={() => setPage("level")}
         />
       </RowGroup>
+      {/* a bot's conversation: Stop bot / Restart bot (web) */}
+      {dmBot ? (
+        <RowGroup>
+          <BotMenuRows channel={channel} onDone={onClose} first />
+        </RowGroup>
+      ) : null}
       {fields.manage ? (
         <RowGroup>
           <GroupRow

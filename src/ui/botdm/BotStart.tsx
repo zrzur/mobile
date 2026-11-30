@@ -16,7 +16,7 @@ import { buzz, haptics } from "@/ui/kit/haptics";
 import { botDmsOn, dmBot, runStart, startPlace, useBotStart, waitingPayload } from "./botLinks";
 
 /** The bot of a DM, as the bar needs it, kept up to date */
-function useDmBot(channel: Channel | undefined) {
+export function useDmBot(channel: Channel | undefined) {
   return useFields(channel, (c) => {
     const bot = dmBot(c);
     return bot ? { id: bot.id, name: bot.displayName ?? bot.username, avatar: bot.avatarURL, blocked: bot.relationship === "Blocked" } : null;

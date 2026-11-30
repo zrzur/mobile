@@ -111,6 +111,11 @@ msgstr "{0, plural, one {# message sera supprimé pour tout le monde. Cette acti
 msgid "{0, plural, one {# new member} other {# new members}}"
 msgstr "{0, plural, one {# nouveau membre} other {# nouveaux membres}}"
 
+#. placeholder {0}: callout.mentions
+#: src/ui/server/UnreadCallout.tsx
+msgid "{0, plural, one {# new mention} other {# new mentions}}"
+msgstr "{0, plural, one {# nouvelle mention} other {# nouvelles mentions}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -166,12 +171,15 @@ msgstr "{0} abonnés"
 
 #. placeholder {0}: number(games.game_count ?? 0)
 #: src/ui/profile/ProfileSections.tsx
+#: src/ui/profile/SteamGames.tsx
 msgid "{0} games"
 msgstr "{0} jeux"
 
 #. placeholder {0}: number(g.hours)
 #. placeholder {0}: number(games.total_hours ?? 0)
+#. placeholder {0}: number(item.hours)
 #: src/ui/profile/ProfileSections.tsx
+#: src/ui/profile/SteamGames.tsx
 msgid "{0} h"
 msgstr "{0} h"
 
@@ -179,6 +187,11 @@ msgstr "{0} h"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "{0} hex"
 msgstr "{0} hex"
+
+#. placeholder {0}: number(games.total_hours ?? 0)
+#: src/ui/profile/SteamGames.tsx
+msgid "{0} hours played"
+msgstr "{0} heures de jeu"
 
 #. placeholder {0}: lobbyNumber(inVoice, i18n.locale)
 #. placeholder {0}: room.voiceUsers.length
@@ -223,6 +236,12 @@ msgstr "{0} membres"
 msgid "{0} moved to position {1} of {2}"
 msgstr "{0} a été déplacé à la position {1} sur {2}"
 
+#. placeholder {0}: number(item.achievements_unlocked ?? 0)
+#. placeholder {1}: number(item.achievements_total)
+#: src/ui/profile/SteamGames.tsx
+msgid "{0} of {1} achievements"
+msgstr "{0} succès sur {1}"
+
 #. placeholder {0}: seats.left ?? 0
 #. placeholder {1}: seats.capacity
 #: src/ui/events/EventAnswer.tsx
@@ -263,6 +282,11 @@ msgstr "{0} personnes ont rejoint en {1} min. Il peut s’agir d’un raid."
 #: src/ui/settings/server/Channels.tsx
 msgid "{0} person"
 msgstr "{0} personne"
+
+#. placeholder {0}: number(all.length)
+#: src/ui/profile/SteamGames.tsx
+msgid "{0} recent achievements"
+msgstr "{0} succès récents"
 
 #. placeholder {0}: number(connection!.public_repos)
 #: src/ui/profile/ProfileSections.tsx
@@ -996,6 +1020,7 @@ msgstr "La couleur d'accent colore les actions et la sélection. Les icônes en 
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "Accepter"
@@ -1113,6 +1138,10 @@ msgstr "Testeur actif"
 msgid "Activities"
 msgstr "Activités"
 
+#: src/ui/profile/ProfileActivity.tsx
+msgid "Activity"
+msgstr ""
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "Actual"
 msgstr "Réel"
@@ -1212,6 +1241,7 @@ msgid "Add at least two answers."
 msgstr "Ajoute au moins deux réponses."
 
 #: src/app/(app)/bot/[id].tsx
+#: src/ui/profile/ProfileView.tsx
 msgid "Add bot"
 msgstr "Ajouter le bot"
 
@@ -1305,7 +1335,7 @@ msgid "Add to folder"
 msgstr "Ajouter au dossier"
 
 #: src/app/(app)/bot/[id].tsx
-#: src/ui/discover/BotDetail.tsx
+#: src/app/(app)/discover/bots/[id].tsx
 msgid "Add to server"
 msgstr "Ajouter au serveur"
 
@@ -1377,6 +1407,10 @@ msgstr "Adresse ou documents"
 #: src/ui/events/EventEditor.tsx
 msgid "Address or link"
 msgstr "Adresse ou lien"
+
+#: src/chat/Suggestions.tsx
+msgid "Adds {face} to your message."
+msgstr ""
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -1468,6 +1502,10 @@ msgstr "Tous les créateurs"
 #: src/app/(app)/friends.tsx
 msgid "All friends"
 msgstr "Tous les amis"
+
+#: src/ui/profile/SteamGames.tsx
+msgid "All games"
+msgstr "Tous les jeux"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "All good"
@@ -2052,6 +2090,12 @@ msgstr "Retour aux auditeurs"
 msgid "Back to sign in"
 msgstr "Retour à la connexion"
 
+#. placeholder {0}: dbText(take.noise)
+#. placeholder {1}: dbText(take.voice)
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Background {0} · voice {1}"
+msgstr "Fond {0} · voix {1}"
+
 #: src/ui/settings/user/Profile.tsx
 msgid "Badges"
 msgstr "Badges"
@@ -2146,6 +2190,10 @@ msgstr "Battle.net nous permet de le garder 30 jours. Confirme sur Battle.net av
 msgid "BattleTag from Battle.net. Disconnecting deletes it at once."
 msgstr "BattleTag de Battle.net. La déconnexion le supprime immédiatement."
 
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Be careful with links and never share personal information or photos."
+msgstr ""
+
 #: src/ui/designs/packLabels.ts
 msgid "Beach Day"
 msgstr "Journée à la plage"
@@ -2216,6 +2264,10 @@ msgstr "Oreilles de chat noir"
 #: src/ui/designs/packLabels.ts
 msgid "Blizzard"
 msgstr "Blizzard"
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Block"
+msgstr ""
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
@@ -2353,6 +2405,7 @@ msgid "Browse Designs"
 msgstr "Parcourir les Designs"
 
 #: src/app/(app)/discover/[id].tsx
+#: src/app/(app)/discover/bots/[id].tsx
 msgid "Browse Discover"
 msgstr "Parcourir Découvrir"
 
@@ -3384,6 +3437,7 @@ msgid "Coloured name"
 msgstr "Nom en couleur"
 
 #: src/ui/designs/labels.ts
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/user/Appearance.tsx
 msgid "Colours"
@@ -3416,6 +3470,7 @@ msgstr "Comic"
 #: src/chat/Composer.tsx
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
+#: src/chat/Suggestions.tsx
 #: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/BotSections.tsx
 msgid "Commands"
@@ -3424,6 +3479,14 @@ msgstr "Commandes"
 #: src/ui/settings/server/Apps.tsx
 msgid "Commands and who can use them"
 msgstr "Commandes et qui peut les utiliser"
+
+#: src/ui/settings/server/Safety.tsx
+msgid "Commonly flagged words"
+msgstr "Mots fréquemment signalés"
+
+#: src/ui/settings/server/Safety.tsx
+msgid "Commonly flagged words (Zrzur Shield)"
+msgstr "Mots fréquemment signalés (Zrzur Shield)"
 
 #: src/app/(app)/discover.tsx
 msgid "Communities their owners run and the Zrzur team checks. Look around before you join."
@@ -3478,6 +3541,11 @@ msgstr "Compact"
 #: src/ui/designs/packLabels.ts
 msgid "Compass"
 msgstr "Boussole"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Competing"
+msgstr ""
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Complete every button label and channel."
@@ -4149,6 +4217,10 @@ msgstr "Refuser"
 msgid "Declined. Nothing was changed."
 msgstr "Refusé. Rien n’a été modifié."
 
+#: src/ui/profile/ProfileTiles.tsx
+msgid "Decoration"
+msgstr "Décoration"
+
 #: src/ui/designs/labels.ts
 msgid "Decorations"
 msgstr "Décorations"
@@ -4570,6 +4642,7 @@ msgid "Disconnecting deletes everything Zrzur copied from Steam at once."
 msgstr "La déconnexion supprime immédiatement tout ce que Zrzur a copié depuis Steam."
 
 #: src/app/(app)/discover/[id].tsx
+#: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/SideMenu.tsx
 msgid "Discover"
@@ -4887,6 +4960,10 @@ msgstr "a modifié le webhook {name}"
 msgid "Education"
 msgstr "Éducation"
 
+#: src/ui/profile/ProfileTiles.tsx
+msgid "Effect"
+msgstr "Effet"
+
 #: src/ui/notices/PolicySheet.tsx
 msgid "Effective <0/> (<1/>)"
 msgstr "Effectif <0/> (<1/>)"
@@ -5025,6 +5102,10 @@ msgstr "Fin"
 #: src/chat/rich/PollCard.tsx
 msgid "Ends {0}"
 msgstr "Se termine {0}"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgid "Ends {ends}"
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "England"
@@ -5214,9 +5295,17 @@ msgstr "Tout le monde sur le serveur peut le voir."
 msgid "Everyone in the server, and its invites."
 msgstr "Tout le monde sur le serveur, et ses invitations."
 
+#: src/chat/Suggestions.tsx
+msgid "Everyone in this channel"
+msgstr ""
+
 #: src/voice/ui/StagePanel.tsx
 msgid "Everyone leaves the stage."
 msgstr "Tout le monde quitte la scène."
+
+#: src/chat/Suggestions.tsx
+msgid "Everyone online in this channel"
+msgstr ""
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Everyone who joins would be able to manage or moderate"
@@ -5257,6 +5346,10 @@ msgstr "Tout ce qu'il faut pour discuter est gratuit et le restera. Feather t'of
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Exceptional bug and security contributions, recognised by the team."
 msgstr "Contributions exceptionnelles sur les bugs et la sécurité, reconnues par l'équipe."
+
+#: src/voice/ui/ScreenStage.tsx
+msgid "Exit full screen"
+msgstr "Quitter le plein écran"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -5687,6 +5780,7 @@ msgid "Fraudulent links"
 msgstr "Liens frauduleux"
 
 #: src/ui/designs/DesignPage.tsx
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Feather.tsx
 msgid "Free"
 msgstr "Gratuit"
@@ -5769,10 +5863,13 @@ msgstr "De Battle.net"
 msgid "From GitHub"
 msgstr "De GitHub"
 
+#: src/ui/profile/ProfileActivity.tsx
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Steam"
 msgstr "De Steam"
 
+#: src/ui/profile/ProfileActivity.tsx
+#: src/ui/profile/SteamGames.tsx
 #: src/ui/settings/user/Connections.tsx
 msgid "From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners."
 msgstr "Depuis Steam. Steam est une marque de Valve Corporation ; Zrzur n'est pas affilié à Valve. Les images de jeux, noms de succès et icônes appartiennent à leurs propriétaires."
@@ -5788,6 +5885,10 @@ msgstr "Complet"
 #: src/ui/designs/packLabels.ts
 msgid "Full HUD"
 msgstr "HUD complet"
+
+#: src/voice/ui/ScreenStage.tsx
+msgid "Full screen"
+msgstr "Plein écran"
 
 #: src/ui/settings/user/Language.tsx
 msgid "Fully translated"
@@ -5805,6 +5906,10 @@ msgstr "D'autres infractions peuvent entraîner une suspension."
 msgid "Gallery"
 msgstr "Galerie"
 
+#: src/ui/profile/SteamGames.tsx
+msgid "Game"
+msgstr "Jeu"
+
 #: src/ui/events/EventEditor.tsx
 msgid "Game night"
 msgstr "Soirée jeux"
@@ -5818,6 +5923,10 @@ msgstr "Étagère de jeux"
 #: src/ui/settings/user/Profile.tsx
 msgid "Games"
 msgstr "Jeux"
+
+#: src/ui/profile/SteamGames.tsx
+msgid "Games from Steam"
+msgstr "Jeux de Steam"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -6237,6 +6346,10 @@ msgstr "Barre de vie"
 msgid "Hear other people and see their video"
 msgstr "Écouter les autres et regarder leur flux vidéo"
 
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Hear what others hear"
+msgstr "Écoute ce que les autres entendent"
+
 #: src/ui/designs/packLabels.ts
 msgid "Heart Chain"
 msgstr "Chaîne de cœurs"
@@ -6317,6 +6430,10 @@ msgstr "Masquer ce salon à {role}"
 #: src/ui/settings/user/Account.tsx
 msgid "Hides your email, your tag, invite links and codes, and message previews from DMs in notifications, so they never show on stream."
 msgstr "Masque ton e-mail, ton tag, les liens et codes d'invitation et les aperçus de messages privés dans les notifications, pour qu'ils n'apparaissent jamais en stream."
+
+#: src/chat/Suggestions.tsx
+msgid "Hides your message until someone clicks it."
+msgstr ""
 
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -6438,6 +6555,7 @@ msgstr "Si tu as envoyé beaucoup de messages"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "Ignorer"
 
@@ -6581,6 +6699,14 @@ msgstr "Statistiques"
 msgid "Insults"
 msgstr "Insultes"
 
+#: src/ui/settings/server/Safety.tsx
+msgid "Insults and slurs"
+msgstr "Insultes et injures"
+
+#: src/ui/settings/server/Safety.tsx
+msgid "Insults, slurs and hateful names for people."
+msgstr "Insultes, injures et termes haineux visant des personnes."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Insultes, harcèlement ciblé, contact non désiré ou raids"
@@ -6723,6 +6849,7 @@ msgid "Its newest message is the latest news. Empty: your first announcement cha
 msgstr "Son message le plus récent est la dernière actualité. Vide : ton premier canal d'annonces."
 
 #: src/app/(app)/discover/[id].tsx
+#: src/app/(app)/discover/bots/[id].tsx
 msgid "Its owner may have taken it off, or the link is mistyped."
 msgstr "Son propriétaire l’a peut-être retiré, ou le lien contient une faute de frappe."
 
@@ -7022,6 +7149,10 @@ msgstr "Protection durable"
 msgid "Latest"
 msgstr "Récents"
 
+#: src/ui/profile/SteamGames.tsx
+msgid "Latest achievements"
+msgstr "Derniers succès"
+
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Latest news"
@@ -7280,6 +7411,11 @@ msgstr "Écouter {label}"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Listen to {soundName}"
 msgstr "Écouter {soundName}"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Listening"
+msgstr ""
 
 #. placeholder {0}: String(roles.audience.length)
 #: src/voice/ui/StagePanel.tsx
@@ -7788,6 +7924,10 @@ msgstr "Peut-être"
 msgid "Media"
 msgstr "Médias"
 
+#: src/ui/shield/ShieldedMedia.tsx
+msgid "Media hidden by Zrzur Shield"
+msgstr ""
+
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/Safety.tsx
 msgid "Medium"
@@ -7989,7 +8129,9 @@ msgstr "Impossible de charger les mentions. Réessaie bientôt."
 msgid "Mentions only"
 msgstr "Mentions uniquement"
 
+#: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
+#: src/ui/botdm/BotStartLink.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -8024,6 +8166,14 @@ msgstr "Message reçu"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Message removed"
 msgstr "Message supprimé"
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Message request"
+msgstr ""
+
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Message requests"
+msgstr ""
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
@@ -8103,6 +8253,10 @@ msgstr "L'accès au micro est bloqué. Autorise-le dans les réglages de ton té
 #: src/lib/permissions.ts
 msgid "Microphone access is blocked. You joined muted. Allow it in your phone's settings to talk."
 msgstr "L'accès au micro est bloqué. Tu as rejoint en sourdine. Autorise-le dans les réglages de ton téléphone pour parler."
+
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Microphone test"
+msgstr "Test du micro"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Midnight"
@@ -8244,6 +8398,10 @@ msgstr "Plus de personnes"
 msgid "Most mentions in one message"
 msgstr "Maximum de mentions dans un message"
 
+#: src/ui/profile/SteamGames.tsx
+msgid "Most played"
+msgstr "Les plus joués"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Most played games"
 msgstr "Jeux les plus joués"
@@ -8345,6 +8503,7 @@ msgstr "Couper la table de sons"
 
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "Muet"
 
@@ -8405,6 +8564,7 @@ msgstr "Nom de l'entrée"
 msgid "Name of the rooms"
 msgstr "Nom des salons"
 
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Name style"
 msgstr "Style du nom"
@@ -8414,6 +8574,7 @@ msgid "Named in the bot's description."
 msgstr "Nommé dans la description du bot."
 
 #: src/ui/designs/DesignPage.tsx
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Nameplate"
 msgstr "Plaque de nom"
@@ -8557,6 +8718,10 @@ msgstr "Nouveau cette semaine"
 #: src/ui/threads/ThreadsList.tsx
 msgid "New thread"
 msgstr "Nouveau fil"
+
+#: src/ui/server/UnreadCallout.tsx
+msgid "New unreads"
+msgstr "Nouveaux messages non lus"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "New webhook"
@@ -9235,6 +9400,7 @@ msgstr "Désactivé : chaque site comme YouTube ou Spotify vous demande une fois
 msgid "Off. Nothing is posted when someone joins."
 msgstr "Désactivé. Rien n'est publié quand quelqu'un rejoint."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "Official"
 msgstr "Officiel"
@@ -9576,6 +9742,10 @@ msgstr "Ouvrir dans l'app d'authentification"
 msgid "Open in the Creator Studio"
 msgstr "Ouvrir dans le Creator Studio"
 
+#: src/ui/profile/SteamGames.tsx
+msgid "Open in the Steam store"
+msgstr "Ouvrir dans le magasin Steam"
+
 #: src/ui/events/EventCard.tsx
 msgid "Open link"
 msgstr "Ouvrir le lien"
@@ -9600,6 +9770,11 @@ msgstr "Ouvrir les paramètres du serveur"
 #: src/notifications/PushSettings.tsx
 msgid "Open settings"
 msgstr "Ouvrir les réglages"
+
+#. placeholder {0}: page.host
+#: src/ui/profile/ProfileActivity.tsx
+msgid "Open the official page: {0}"
+msgstr ""
 
 #: src/ui/threads/ThreadChip.tsx
 msgid "Open thread"
@@ -9662,6 +9837,10 @@ msgstr "Organisateurs"
 #: src/ui/events/EventEditor.tsx
 msgid "Organisers only"
 msgstr "Organisateurs uniquement"
+
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Original"
+msgstr "Original"
 
 #: src/ui/designs/packLabels.ts
 msgid "Orontes Ring"
@@ -10227,9 +10406,15 @@ msgstr "Rang Platine"
 
 #: src/chat/rich/media.tsx
 #: src/chat/rich/VoiceMessage.tsx
+#: src/ui/settings/user/VoiceMicTest.tsx
 #: src/ui/viewer/MediaPlayers.tsx
 msgid "Play"
 msgstr "Lecture"
+
+#. placeholder {0}: t`Original`
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Play {0}"
+msgstr "Écouter {0}"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Play again"
@@ -10242,6 +10427,11 @@ msgstr "Jouer les sons du serveur dans un appel vocal"
 #: src/chat/rich/VoiceMessage.tsx
 msgid "Playback position"
 msgstr "Position de lecture"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Playing"
+msgstr ""
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Plays once when someone opens your profile, for up to 4 seconds."
@@ -10454,6 +10644,7 @@ msgid "Profile effect"
 msgstr "Effet de profil"
 
 #: src/ui/designs/DesignPage.tsx
+#: src/ui/profile/ProfileTiles.tsx
 msgid "Profile frame"
 msgstr "Cadre de profil"
 
@@ -10765,13 +10956,25 @@ msgstr "Reconnecté"
 msgid "Reconnecting…"
 msgstr "Reconnexion…"
 
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Record"
+msgstr "Enregistrer"
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Record a voice message"
 msgstr "Enregistrer un message vocal"
 
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Record again"
+msgstr "Réenregistrer"
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Recording stopped"
 msgstr "Enregistrement arrêté"
+
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back. It stays on this device."
+msgstr ""
 
 #: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
@@ -11173,9 +11376,9 @@ msgstr "Répondre à"
 
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/designs/DesignSheet.tsx
-#: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerInfo.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Report"
 msgstr "Signaler"
 
@@ -11198,6 +11401,7 @@ msgstr "Signaler l'application"
 msgid "Report attachment"
 msgstr "Signaler la pièce jointe"
 
+#: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report bot"
 msgstr "Signaler le bot"
@@ -11247,6 +11451,10 @@ msgstr "Signaler le webhook"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Reported a security issue responsibly."
 msgstr "A signalé un problème de sécurité de façon responsable."
+
+#: src/ui/profile/ProfileActivity.tsx
+msgid "Reported by the app"
+msgstr ""
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Reporting doesn't remove anything by itself. A reviewer checks the report against the Zrzur guidelines."
@@ -11319,6 +11527,10 @@ msgstr "Redimensionner"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Responsible Disclosure"
 msgstr "Divulgation responsable"
+
+#: src/ui/botdm/BotStart.tsx
+msgid "Restart bot"
+msgstr ""
 
 #: src/ui/find/FindScreen.tsx
 msgid "Results"
@@ -11643,6 +11855,10 @@ msgstr "Sécurité"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Safety and reports"
 msgstr "Sécurité et signalements"
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Safety tips"
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Sagittarius"
@@ -12020,6 +12236,7 @@ msgid "Security issue (private)"
 msgstr "Problème de sécurité (privé)"
 
 #: src/ui/discover/Cards.tsx
+#: src/ui/profile/ProfileTiles.tsx
 msgid "See all"
 msgstr "Tout voir"
 
@@ -12050,6 +12267,10 @@ msgstr "Voir qui a changé quoi sur le serveur"
 #: src/chat/rich/PollCard.tsx
 msgid "See who voted"
 msgstr "Voir qui a voté"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgid "Seen by the Zrzur desktop app"
+msgstr ""
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Select all"
@@ -12193,6 +12414,10 @@ msgstr "Envoi…"
 msgid "Sends spam DMs"
 msgstr "Envoie des MP de spam"
 
+#: src/chat/Suggestions.tsx
+msgid "Sends your message in italics, as something you do."
+msgstr ""
+
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Sent"
 msgstr "Envoyé"
@@ -12239,6 +12464,10 @@ msgstr "Serveur"
 #: src/ui/settings/user/profile-identity.tsx
 msgid "Server avatar"
 msgstr "Avatar du serveur"
+
+#: src/ui/server/ServerBadges.tsx
+msgid "Server badges"
+msgstr "Badges du serveur"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/Overview.tsx
@@ -12393,10 +12622,22 @@ msgstr "Paramètres"
 msgid "Several people are typing…"
 msgstr "Plusieurs personnes sont en train d'écrire…"
 
+#: src/ui/settings/server/Safety.tsx
+msgid "Severe profanity"
+msgstr "Grossièretés graves"
+
+#: src/ui/settings/server/Safety.tsx
+msgid "Sexual content"
+msgstr "Contenu sexuel"
+
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Sexual or exploitative content"
 msgstr "Contenu sexuel ou d'exploitation"
+
+#: src/ui/settings/server/Safety.tsx
+msgid "Sexual words and phrases."
+msgstr "Mots et expressions à caractère sexuel."
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/chat/MessageSheet.tsx
@@ -12420,6 +12661,10 @@ msgstr "Partager l'écran"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Shared without consent"
 msgstr "Partagé sans consentement"
+
+#: src/voice/ui/ScreenStage.tsx
+msgid "Sharing"
+msgstr ""
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -12447,6 +12692,11 @@ msgstr "Courts sons que les gens jouent dans un appel vocal, sur ton appareil."
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "Courtes vibrations quand tu changes d'onglet, actives un interrupteur, balaies une ligne, ouvres un menu ou envoies un message. Enregistré sur cet appareil."
 
+#: src/chat/rich/media.tsx
+#: src/ui/shield/ShieldedMedia.tsx
+msgid "Show"
+msgstr "Afficher"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Show accounts you have on other services on your profile. You choose what shows, and you can hide or disconnect them at any time."
 msgstr "Affiche sur ton profil tes comptes d'autres services. Tu choisis ce qui s'affiche et tu peux les masquer ou les déconnecter à tout moment."
@@ -12467,6 +12717,7 @@ msgstr "Afficher le badge Feather"
 #: src/chat/rich/Embed.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/profile/ProfileSections.tsx
+#: src/ui/profile/ProfileTiles.tsx
 msgid "Show less"
 msgstr "Afficher moins"
 
@@ -12481,6 +12732,7 @@ msgstr "Afficher les membres séparément"
 #: src/ui/inbox/SavedScreen.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/profile/ProfileSections.tsx
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Show more"
@@ -12976,6 +13228,10 @@ msgstr "Chasseur stellaire"
 msgid "Stars in orbit"
 msgstr "Étoiles en orbite"
 
+#: src/ui/botdm/BotStart.tsx
+msgid "Start"
+msgstr ""
+
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/CallOverlay.tsx
@@ -13063,6 +13319,11 @@ msgstr "Commence par # pour les salons, @ pour les personnes ou * pour les serve
 msgid "Started {0}"
 msgstr "Démarré {0}"
 
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Started {started}"
+msgstr ""
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Starting the microphone…"
 msgstr "Démarrage du micro…"
@@ -13112,6 +13373,19 @@ msgstr "Ça ne charge toujours pas."
 msgid "Stitch Ring"
 msgstr "Anneau cousu"
 
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Stop"
+msgstr "Arrêter"
+
+#. placeholder {0}: t`Original`
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Stop {0}"
+msgstr "Arrêter {0}"
+
+#: src/ui/botdm/BotStart.tsx
+msgid "Stop bot"
+msgstr ""
+
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "Couper la caméra"
@@ -13155,6 +13429,11 @@ msgstr "Volume du stream"
 #: src/ui/settings/user/Account.tsx
 msgid "Streamer mode"
 msgstr "Mode streamer"
+
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Streaming"
+msgstr ""
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Strikes count for this many days"
@@ -13367,6 +13646,11 @@ msgstr "Prendre le ticket"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Takes people straight to the conversation."
 msgstr "Amène directement les gens à la conversation."
+
+#. placeholder {0}: Math.max(0, Math.ceil(MIC_TEST_SECONDS - elapsed))
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "Talk normally, with the noise around you on. {0} s"
+msgstr "Parle normalement, avec le bruit autour de toi. {0} s"
 
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -13683,9 +13967,17 @@ msgstr "Le membre voit le nom de la règle comme motif."
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
 msgstr "Le membre qui l’a ouvert ne le verra plus. Vous pourrez le rouvrir ou le supprimer plus tard."
 
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "The microphone could not be recorded. Check access to it."
+msgstr "Impossible d’enregistrer le micro. Vérifie l’accès au micro."
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "The microphone could not be started."
 msgstr "Impossible de démarrer le micro."
+
+#: src/ui/settings/user/VoiceMicTest.tsx
+msgid "The microphone test can't run during a call."
+msgstr ""
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
@@ -13847,6 +14139,10 @@ msgstr "Impossible de charger les sons. Ferme-les et rouvre-les."
 msgid "The start time has passed. Choose a later time."
 msgstr "L'heure de début est passée. Choisis une heure plus tardive."
 
+#: src/ui/settings/server/Safety.tsx
+msgid "The strongest swear words; mild cursing is fine."
+msgstr "Les jurons les plus forts ; les gros mots légers restent permis."
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "The team will let you know when you are in."
 msgstr "L'équipe te préviendra quand tu seras admis."
@@ -13875,6 +14171,7 @@ msgstr "L'équipe Zrzur a confirmé qui gère ce serveur."
 msgid "The Zrzur team reviewed this bot."
 msgstr "L'équipe Zrzur a examiné ce bot."
 
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Their creations"
 msgstr "Leurs créations"
@@ -13904,6 +14201,10 @@ msgstr "Ces rôles sont au-dessus de l’Assistant"
 #: src/ui/settings/user/Account.tsx
 msgid "These settings aren't available yet."
 msgstr "Ces paramètres ne sont pas encore disponibles."
+
+#: src/auth/errorText.ts
+msgid "They have {limit} friends already, the most one person can have."
+msgstr ""
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
@@ -13945,6 +14246,10 @@ msgstr "Ce bot n’est pas disponible dans ce salon."
 msgid "This bot is not verified by Zrzur."
 msgstr "Ce bot n’est pas vérifié par Zrzur."
 
+#: src/app/(app)/discover/bots/[id].tsx
+msgid "This bot isn't on Discover."
+msgstr ""
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
 msgstr "Impossible de le signaler. Il a peut-être été supprimé ou vous ne pouvez plus le voir."
@@ -13952,6 +14257,10 @@ msgstr "Impossible de le signaler. Il a peut-être été supprimé ou vous ne po
 #: src/ui/settings/server/Assistant.tsx
 msgid "This can't be undone."
 msgstr "Cette action est irréversible."
+
+#: src/auth/errorText.ts
+msgid "This category has {limit} channels already. Put the channel in another category."
+msgstr ""
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "This category is no longer here."
@@ -14155,6 +14464,7 @@ msgid "This morning"
 msgstr "Ce matin"
 
 #: src/app/(app)/discover/[id].tsx
+#: src/app/(app)/discover/bots/[id].tsx
 msgid "This page couldn't be loaded right now."
 msgstr "Cette page n’a pas pu être chargée pour le moment."
 
@@ -14181,6 +14491,14 @@ msgstr "Ce salon est à toi tant que tu y es. Il est supprimé quand tout le mon
 #: src/ui/invite/InviteCard.tsx
 msgid "This server asks before letting people in"
 msgstr "Ce serveur demande avant de laisser entrer"
+
+#: src/auth/errorText.ts
+msgid "This server has {limit} categories already, the most it can have."
+msgstr ""
+
+#: src/auth/errorText.ts
+msgid "This server has {limit} invite links already. Delete an old one first."
+msgstr ""
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -14577,6 +14895,7 @@ msgstr "Essayez un autre mot ou parcourez les catégories."
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/discover/[id].tsx
+#: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/notifications.tsx
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
@@ -14881,6 +15200,10 @@ msgstr "Jusqu'à {size}"
 msgid "Up to 10 from: filters are used, so \"{value}\" was left out."
 msgstr "Jusqu'à 10 filtres from: sont utilisés, donc « {value} » a été ignoré."
 
+#: src/ui/settings/server/Safety.tsx
+msgid "Up to 100 words, each up to 60 letters."
+msgstr "Jusqu'à 100 mots, de 60 lettres au plus chacun."
+
 #: src/ui/events/EventEditor.tsx
 msgid "Up to 3. Each person can switch reminders off for themselves."
 msgstr "Jusqu'à 3. Chacun peut désactiver les rappels pour lui-même."
@@ -15056,6 +15379,10 @@ msgstr "Utiliser les heures de support"
 msgid "Use the Hijri calendar"
 msgstr "Utiliser le calendrier hégirien"
 
+#: src/chat/MessageContent.tsx
+msgid "Use this command"
+msgstr "Utiliser cette commande"
+
 #: src/ui/designs/DesignPage.tsx
 msgid "Use this design"
 msgstr "Utiliser ce design"
@@ -15152,6 +15479,11 @@ msgstr "Les utilisateurs ne devront plus confirmer leur âge avant de rejoindre 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Consomme moins de données mobiles. Tu peux tout charger d'un appui."
+
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Using"
+msgstr ""
 
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/user/profile-identity.tsx
@@ -15266,6 +15598,11 @@ msgstr "Voir sur {0}"
 msgid "View on Discover"
 msgstr "Voir dans Découvrir"
 
+#: src/ui/profile/SteamGames.tsx
+msgid "View on Steam"
+msgstr "Voir sur Steam"
+
+#: src/ui/botdm/BotStart.tsx
 #: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignSheet.tsx
 msgid "View profile"
@@ -15461,6 +15798,11 @@ msgstr "a été bloqué par la règle AutoMod {rule} dans {channel}"
 msgid "Watch party"
 msgstr "Soirée visionnage"
 
+#: src/ui/profile/ProfileActivity.tsx
+msgctxt "activity"
+msgid "Watching"
+msgstr ""
+
 #: src/ui/designs/packLabels.ts
 msgid "Water Wheel"
 msgstr "Roue à eau"
@@ -15588,6 +15930,7 @@ msgstr "Connexion faible"
 msgid "Weak connection. Video is lowered to keep the call."
 msgstr "Connexion faible. La vidéo est réduite pour garder l'appel."
 
+#: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Wearing"
 msgstr "Équipé"
@@ -16086,6 +16429,10 @@ msgid "Woods Frame"
 msgstr "Cadre des bois"
 
 #: src/ui/settings/server/Safety.tsx
+msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
+msgstr "Des listes de mots tenues par Zrzur Shield. Elles ne s'appliquent que dans les salons de ce serveur, jamais dans les messages privés, et ne font que ce que vous choisissez ici. Ensemble, elles comptent pour une règle."
+
+#: src/ui/settings/server/Safety.tsx
 msgid "Words and phrases"
 msgstr "Mots et phrases"
 
@@ -16173,12 +16520,17 @@ msgstr "Hier"
 #: src/ui/settings/user/Support.tsx
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
+#: src/voice/ui/ScreenStage.tsx
 msgid "You"
 msgstr "Toi"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You already reported this. Your earlier report is still being handled."
 msgstr "Vous avez déjà signalé ceci. Votre signalement précédent est toujours en cours de traitement."
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "You and {name} aren't friends. Accept to move this conversation to your direct messages."
+msgstr ""
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -16354,6 +16706,10 @@ msgstr "Vous n'avez pas la permission d'envoyer des messages dans ce salon."
 msgid "You don't have permission."
 msgstr "Vous n'avez pas la permission."
 
+#: src/auth/errorText.ts
+msgid "You have {limit} friends, the most one person can have. Remove a friend first."
+msgstr ""
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have a recent violation. Keep to the guidelines and it will expire."
 msgstr "Vous avez une infraction récente. Respectez les règles et elle expirera."
@@ -16434,9 +16790,23 @@ msgstr "Vous avez besoin de la permission Attribuer des rôles pour modifier ces
 msgid "You need Manage Server on that server."
 msgstr "Il te faut « Gérer le serveur » sur ce serveur."
 
+#. placeholder {0}: bot.name
+#: src/ui/botdm/BotStart.tsx
+msgid "You opened a link to {0}."
+msgstr ""
+
+#: src/auth/errorText.ts
+msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
+msgstr "Tu possèdes {max} serveurs, le maximum pour une personne. Supprimes-en un ou transfère-le à quelqu'un d'autre d'abord."
+
 #: src/ui/settings/user/Account.tsx
 msgid "You sign in with this address and we use it for account security notices. Enter your current password to confirm."
 msgstr "Vous vous connectez avec cette adresse et nous l'utilisons pour les alertes de sécurité du compte. Saisissez votre mot de passe actuel pour confirmer."
+
+#. placeholder {0}: bot.name
+#: src/ui/botdm/BotStart.tsx
+msgid "You stopped {0}. It can't send you messages."
+msgstr ""
 
 #: src/voice/ui/text.ts
 msgid "You were disconnected from voice."
@@ -16497,6 +16867,18 @@ msgstr "Tu portes ceci. Tout le monde le voit sur ton profil."
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"
 msgstr "Vous avez été déconnecté(e)"
+
+#: src/auth/errorText.ts
+msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
+msgstr "Tu as créé {max} serveurs cette semaine, le maximum pour une semaine. Réessaie dans quelques jours."
+
+#: src/auth/errorText.ts
+msgid "You've made {max} servers this week, the most for one week. You can make another on {date}."
+msgstr "Tu as créé {max} serveurs cette semaine, le maximum pour une semaine. Tu pourras en créer un autre le {date}."
+
+#: src/auth/errorText.ts
+msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
+msgstr "Tu as créé {max} serveurs aujourd'hui, le maximum pour une journée. Réessaie demain."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
@@ -16842,6 +17224,23 @@ msgstr "Ascension pixel Zrzur"
 #: src/ui/settings/server/Roles.tsx
 msgid "Zrzur rocks!"
 msgstr "Zrzur, c'est génial !"
+
+#: src/chat/rich/media.tsx
+#: src/ui/shield/ShieldedMedia.tsx
+msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
+msgstr ""
+
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
+msgstr ""
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Zrzur Shield: message request"
+msgstr ""
+
+#: src/ui/shield/MessageRequestBar.tsx
+msgid "Zrzur Shield: you haven't talked with this person before"
+msgstr ""
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Zrzur since {since}"

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { Modal, Platform, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -13,9 +13,10 @@ import { KeyboardSafeScreen } from "@/ui/kit/keyboard";
 import { useWide } from "@/ui/app/useWide";
 import { ServerIdentitySheet } from "@/ui/settings/user/profile-identity";
 
+import { attachActivities } from "./activity";
 import { useTargetMember, useTargetUser } from "./data";
 import type { ReportStep } from "./logic";
-import { ProfileView } from "./ProfileView";
+import { ProfileView, useProfileFrame } from "./ProfileView";
 import { ReportFlow, type ReportSpec } from "./ReportFlow";
 import { type ProfileTarget, closeProfile, leaveLayer, profileStore } from "./store";
 import { ModerationPanel, RolesPanel, UserMenu } from "./UserMenu";
@@ -67,6 +68,41 @@ function Layer({ target, onReportStep }: { target: ProfileTarget; onReportStep: 
 }
 
 /**
+ * The profile as a tall sheet. A framed profile stands in from the screen's
+ * edges as a card with its frame round it, 12 px clear of the edges (web
+ * UserProfile `data-framed` on a phone): the sheet itself is then clear.
+ */
+function ProfileSheetCard({ target, width }: { target: ProfileTarget; width: number }) {
+  const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
+  const window = useWindowDimensions();
+  const framed = !!useProfileFrame(target.userId);
+  return (
+    <View
+      testID="profile-sheet"
+      style={
+        framed
+          ? { width, height: window.height - insets.top - insets.bottom - 24, marginBottom: insets.bottom + 12 }
+          : { width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }
+      }
+    >
+      <ProfileView
+        key={`${target.userId}:${target.serverId ?? ""}`}
+        userId={target.userId}
+        serverId={target.serverId}
+        width={width}
+        onLeave={closeProfile}
+        wrap={(children, surface) => (
+          <ScrollView style={{ flex: 1, backgroundColor: surface }} contentContainerStyle={{ paddingBottom: framed ? 0 : insets.bottom }} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
+        )}
+      />
+    </View>
+  );
+}
+
+/**
  * The profile sheet and everything it opens, one modal at a time. Render
  * once, inside the signed-in layout. On a phone the profile is a tall
  * sheet edge to edge (web: the full profile on every tap of a name); on a
@@ -80,6 +116,8 @@ export function ProfileSheetHost() {
   const window = useWindowDimensions();
   const wide = useWide();
   const target = useProfileTarget();
+  // rich presence arrives on the gateway (Ready, UserUpdate): listen from the start
+  useEffect(() => attachActivities(client), [client]);
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
   // iOS cannot present a sheet while this one is still leaving
   const [gone, setGone] = useState<string | null>(null);
@@ -114,22 +152,7 @@ export function ProfileSheetHost() {
           <View style={{ flex: 1, backgroundColor: palette.sheetScrim, justifyContent: "flex-end", alignItems: "center" }}>
             <Pressable style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} accessibilityLabel={t`Close`} testID="profile-sheet-scrim" />
             {target && layer === "profile" ? (
-              <View testID="profile-sheet" style={{ width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }}>
-                <ProfileView
-                  key={`${target.userId}:${target.serverId ?? ""}`}
-                  userId={target.userId}
-                  serverId={target.serverId}
-                  width={width}
-                  onLeave={closeProfile}
-                  wrap={(children, surface) => (
-                    <ScrollView style={{ flex: 1, backgroundColor: surface }} contentContainerStyle={{ paddingBottom: insets.bottom }} keyboardShouldPersistTaps="handled">
-                      {children}
-                    </ScrollView>
-                  )}
-                />
-                {/* over the banner: a light grabber reads on any picture or theme */}
-                <View pointerEvents="none" style={{ position: "absolute", top: 8, alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent" }} />
-              </View>
+              <ProfileSheetCard target={target} width={width} />
             ) : target ? (
               <View testID="profile-layer-sheet" style={{ width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 12, paddingBottom: 16 + insets.bottom }}>
                 <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />

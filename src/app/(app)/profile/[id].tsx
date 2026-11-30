@@ -37,7 +37,8 @@ export default function ProfilePage() {
         onLeave={() => (router.canGoBack() ? router.back() : router.replace("/home"))}
         wrap={(children, surface) => (
           <ScrollView style={{ flex: 1, backgroundColor: surface }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ alignItems: "center" }}>
-            <View testID="profile-page" style={{ width }}>
+            {/* a framed profile is narrower than the page: its card gives the width */}
+            <View testID="profile-page" style={{ width: "100%", maxWidth: width }}>
               {children}
             </View>
           </ScrollView>

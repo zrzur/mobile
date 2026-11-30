@@ -11,6 +11,7 @@ import type { TextStyle } from "react-native";
 
 import { luminance } from "@/theme/presets";
 import type { UserStyle } from "@/ui/designs/style";
+import { contrast, mixColours } from "@/ui/profile/theme";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 const NAME_EFFECTS = ["halo", "edge", "lifted", "sheen"] as const;
@@ -58,24 +59,78 @@ function darken(colour: string, share: number) {
 
 export type AuthorInk = { color: string; effect?: TextStyle };
 
+export type NameEffect = (typeof NAME_EFFECTS)[number];
+
+/** The effect a style asks for, if it is one the app knows */
+export function nameEffectOf(style: UserStyle | undefined): NameEffect | undefined {
+  const effect = style?.name_effect;
+  return effect && (NAME_EFFECTS as readonly string[]).includes(effect) ? (effect as NameEffect) : undefined;
+}
+
+/**
+ * A name effect as React Native's one text shadow, round each letter (web
+ * nameStyle `text-shadow`; owner, 2026-11-29: "only on the letters").
+ * `glow` is the colour the letters are drawn in (an edge and a lift come
+ * from it), `shine` the colour as chosen (a halo is light: on a light
+ * surface it keeps the bright colour, not the darkened letters), `ring` an
+ * edge's second colour. A sheen passes over clipped letters, which a text
+ * shadow cannot draw: it shows its first colour only.
+ */
+export function effectShadow(effect: NameEffect | undefined, colours: { glow: string; shine?: string; ring?: string; light: boolean }): TextStyle | undefined {
+  const { glow, light } = colours;
+  // web: 0 0 6px near, 0 0 14px far; the one shadow keeps the near one
+  if (effect === "halo") return { textShadowColor: alpha(colours.shine ?? glow, light ? 0.6 : 0.7), textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } };
+  if (effect === "edge") return { textShadowColor: colours.ring ?? darken(glow, 0.4), textShadowRadius: 1, textShadowOffset: { width: 0, height: 0 } };
+  // web: 0 1px 0 and 0 2px 0 in the colour mixed with black
+  if (effect === "lifted") return { textShadowColor: darken(glow, 0.45), textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } };
+  return undefined;
+}
+
 /**
  * The colour and shadow of a name. `role` is the member's role colour (or
  * gradient); `style` the person's own name style (none for a masquerade).
+ * A role colour comes first and keeps their effect, drawn on each letter in
+ * the role's own colour, never the ink round it (web Username, d1096efe,
+ * fb9b259f); else their own colours with their effect; else the text
+ * colour, the effect drawn in it (web `currentColor`).
  */
 export function authorInk(role: string | null | undefined, style: UserStyle | undefined, fallback: string, dark: boolean): AuthorInk {
   const ink = roleInk(role);
-  const own = style?.name_colour?.[0];
-  const ownColour = !ink && own && HEX.test(own) ? (dark ? own : nameColourForLight(own)) : undefined;
-  const color = ink ?? ownColour ?? fallback;
-  const effect = (NAME_EFFECTS as readonly string[]).includes(style?.name_effect ?? "") ? style?.name_effect : undefined;
-  // the effect is drawn in the role's ink, or the person's own first colour as chosen
-  const glow = ink ?? (own && HEX.test(own) ? own : undefined);
-  if (!effect || !glow) return { color };
-  if (effect === "halo") return { color, effect: { textShadowColor: alpha(glow, dark ? 0.7 : 0.6), textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } } };
-  if (effect === "edge") {
-    const ring = style?.name_colour?.[1] && HEX.test(style.name_colour[1]) ? style.name_colour[1] : darken(glow, 0.4);
-    return { color, effect: { textShadowColor: ring, textShadowRadius: 1, textShadowOffset: { width: 0, height: 0 } } };
+  const chosen = (style?.name_colour ?? []).filter((c) => HEX.test(c));
+  const list = ink ? [] : dark ? chosen : chosen.map(nameColourForLight);
+  const color = ink ?? list[0] ?? fallback;
+  const effect = effectShadow(nameEffectOf(style), { glow: color, shine: ink ?? chosen[0] ?? fallback, ring: list[1], light: !dark });
+  return effect ? { color, effect } : { color };
+}
+
+/**
+ * The name on a profile (web profileNameStyle): one name on screen. A themed
+ * profile is a dark surface whatever the app's theme: each chosen colour that
+ * does not read on it is lightened until it does, so a blue stays blue; only
+ * when no shade of one reads does the name take the profile's ink. The
+ * effect stays either way. Without a theme the name is drawn as anywhere
+ * else in the app.
+ */
+export function profileNameInk(style: UserStyle | undefined, surface: { themed?: string[]; ink: string; dark: boolean }): AuthorInk {
+  if (!surface.themed?.length) return authorInk(undefined, style, surface.ink, surface.dark);
+  const chosen = (style?.name_colour ?? []).filter((c) => HEX.test(c));
+  const shades = chosen.map((c) => readableNameColour(c, surface.themed!));
+  const reads = shades.every((s): s is string => !!s);
+  const color = reads ? (shades[0] ?? surface.ink) : surface.ink;
+  const effect = effectShadow(nameEffectOf(style), { glow: color, shine: color, ring: reads ? shades[1] : undefined, light: false });
+  return effect ? { color, effect } : { color };
+}
+
+/**
+ * A name colour that reads at 4.5:1 on every one of these dark surfaces:
+ * the colour itself when it does, else the same hue lightened step by step
+ * toward white (web readableNameColour). Undefined when no shade reads.
+ */
+export function readableNameColour(hex: string, surfaces: string[]): string | undefined {
+  if (!HEX.test(hex) || !surfaces.every((s) => HEX.test(s))) return undefined;
+  for (let lift = 0; lift <= 1.0001; lift += 0.02) {
+    const shade = mixColours(hex, "#ffffff", Math.min(lift, 1));
+    if (surfaces.every((surface) => contrast(shade, surface) >= 4.5)) return shade;
   }
-  if (effect === "lifted") return { color, effect: { textShadowColor: darken(glow, 0.45), textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } } };
-  return { color };
+  return undefined;
 }

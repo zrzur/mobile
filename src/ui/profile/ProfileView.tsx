@@ -20,9 +20,14 @@ import { useFullProfile, useTargetMember, useTargetUser } from "./data";
 import { nameRowBadges, profileBadgeIds, statusLine } from "./logic";
 import { BadgeMark, BotLabel, EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, ProfileButton, useInk, useProfileInkFor } from "./parts";
 import { ProfileBody } from "./ProfileSections";
+import { usePublicBot } from "./BotSections";
+import { FrameArt, ProfileEffect, useEffectUrl, useFrameUrl } from "./ProfileFrame";
+import { frameRoom, framedCardWidth } from "./frame";
+import { userStyleOf } from "@/ui/designs/style";
 import { openLayer } from "./store";
 import { AttachmentViewer } from "@/ui/viewer/AttachmentViewer";
-import { HEX, contrast } from "./theme";
+import { along } from "./theme";
+import { profileNameInk } from "@/chat/nameInk";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 
@@ -49,6 +54,9 @@ type Facts = {
   theme?: string[];
   font?: string;
   colours?: string[];
+  effect?: string;
+  profileEffect?: string;
+  profileEffectFile?: string;
   decoration?: string;
 };
 
@@ -87,13 +95,26 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
     }
     if (f.relationship === "Outgoing") buttons.push({ key: "cancel", label: t`Cancel request`, onPress: () => run(() => user.removeFriend()) });
   }
+  // a public bot: Add bot leads, Message turns tonal beside it (web ProfilePrimaryActions)
+  const { bot: publicBot } = usePublicBot(f.bot ? user.id : undefined);
   const message = !f.self && f.relationship !== "Blocked";
   const addFriend = !f.self && !f.bot && f.relationship === "None";
-  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + 1;
+  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + (publicBot ? 1 : 0) + 1;
+  const addBot = () => {
+    onLeave();
+    router.push({ pathname: "/bot/[id]", params: { id: user.id } });
+  };
   return (
     <View style={{ gap: 4, maxWidth: "100%", marginStart: "auto" }}>
       <View style={{ flexDirection: "row", flexWrap: count >= 4 ? "wrap" : "nowrap", gap: 8, alignItems: "center", justifyContent: "flex-end" }}>
-        {message ? (
+        {publicBot ? (
+          <View style={{ flexShrink: 1, minWidth: 44 }}>
+            <Button testID="profile-add-bot" label={t`Add bot`} icon="plus" onPress={addBot} />
+          </View>
+        ) : null}
+        {message && publicBot ? (
+          <ProfileButton testID="profile-message" label={t`Message`} icon="chat-circle" iconOnly={count >= 4} busy={busy} onPress={() => void openDm()} />
+        ) : message ? (
           <View style={{ flexShrink: 1, minWidth: 44 }}>
             <Button testID="profile-message" label={t`Message`} icon="chat-circle" status={busy ? "submitting" : "ready"} onPress={() => void openDm()} />
           </View>
@@ -202,9 +223,8 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
   const name = memberName ?? f.name;
   const pronouns = memberPronouns ?? f.pronouns;
   const badges = nameRowBadges(profileBadgeIds(f.badges, f.bot), "full");
-  // a picked name colour only where it reads (web readableName)
-  const picked = f.colours?.[0];
-  const colour = !ink.themed && picked && HEX.test(picked) && HEX.test(ink.surface) && contrast(picked, ink.surface) >= 4.5 ? picked : ink.ink;
+  // their colours and effect as the profile draws them (web profileNameStyle)
+  const look = profileNameInk({ name_colour: f.colours, name_effect: f.effect }, { themed: ink.themed && ink.top && ink.bottom ? along(ink.top, ink.bottom) : undefined, ink: ink.ink, dark: palette.dark });
   const copy = async () => {
     await copyToClipboard(`${f.username}#${f.discriminator}`);
     setCopied(true);
@@ -214,7 +234,7 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
   return (
     <View style={{ gap: 4, minWidth: 0 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
-        <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={colour} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font)]}>
+        <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
           {name}
         </AText>
         {f.official ? (
@@ -415,6 +435,21 @@ function ProfileId({ id }: { id: string }) {
 }
 
 /**
+ * The frame a person wears on their profile, as this viewer sees it (its
+ * still under reduced motion), or none. The sheet asks too: a framed profile
+ * stands in from the screen's edges.
+ */
+export function useProfileFrame(userId: string): { frame: string; url: string } | undefined {
+  const user = useTargetUser(userId);
+  const style = useFields(user, (u) => {
+    const s = userStyleOf(u);
+    return { frame: s.profile_frame, file: s.profile_frame_file };
+  });
+  const url = useFrameUrl(style?.frame, style?.file);
+  return url && style?.frame ? { frame: style.frame, url } : undefined;
+}
+
+/**
  * The full profile (web UserProfileModal, which a phone opens on every tap
  * of a name): banner, avatar, actions, name, sections, roles in this
  * server, in common, note, then the message box and the ID. A themed
@@ -457,21 +492,46 @@ export function ProfileView({
     theme: u.style?.theme,
     font: u.style?.name_font,
     colours: u.style?.name_colour,
+    effect: userStyleOf(u).name_effect,
+    profileEffect: userStyleOf(u).effect,
+    profileEffectFile: userStyleOf(u).effect_file,
     decoration: u.style?.decoration,
   }));
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
   const ink = useProfileInkFor(f?.theme);
-  const surface = (children: React.ReactNode) => (
-    <InkProvider ink={ink}>
-      {/* profile-themed: drawn in the owner's colours (the design audit reads them as user content) */}
+  // a frame stands the profile in from the edges as a card, drawn round it (web UserProfile data-framed)
+  const frame = useProfileFrame(userId);
+  const card = frame ? framedCardWidth(width) : width;
+  const room = frameRoom(frame?.frame, card);
+  const [cardHeight, setCardHeight] = useState(0);
+  const effect = useEffectUrl(f?.profileEffect, f?.profileEffectFile);
+  const surface = (children: React.ReactNode) => {
+    const body = (
+      /* profile-themed: drawn in the owner's colours (the design audit reads them as user content) */
       <View testID={ink.themed ? "profile-themed" : undefined} style={{ flex: 1, backgroundColor: ink.surface }}>
         <ProfileBackdrop />
         {wrap(children, "transparent")}
+        {/* over the whole profile, once as it opens (web ProfileEffect) */}
+        <ProfileEffect url={effect} />
       </View>
-    </InkProvider>
-  );
-  if (!user || !f) return surface(<LoadingHead width={width} />);
+    );
+    return (
+      <InkProvider ink={ink}>
+        {frame ? (
+          <View testID="profile-framed" style={{ flex: 1, alignItems: "center", paddingTop: room.top, paddingBottom: room.bottom }}>
+            <View style={{ width: card, flex: 1 }} onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}>
+              <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>{body}</View>
+              {cardHeight ? <FrameArt url={frame.url} width={card} height={cardHeight} /> : null}
+            </View>
+          </View>
+        ) : (
+          body
+        )}
+      </InkProvider>
+    );
+  };
+  if (!user || !f) return surface(<LoadingHead width={card} />);
   const name = mf?.name ?? f.name;
   // your own profile: this server's identity, or the Profile settings page
   const edit = () => {
@@ -483,7 +543,7 @@ export function ProfileView({
   };
   return surface(
     <>
-      <Header user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} width={width} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
+      <Header user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} width={card} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
       <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: 16, paddingBottom: 12 }}>
         <Identity f={f} memberName={mf?.name} memberPronouns={mf?.pronouns} />
         <ProfileBody user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={onLeave} onRetry={profile.reload} />

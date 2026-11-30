@@ -6,6 +6,7 @@ import { Image } from "expo-image";
 import { Pressable, Text, TextInput, View } from "react-native";
 
 import { longDate } from "@/chat/time";
+import { formatTimestamp } from "@/chat/format/timestamps";
 import { type Inline, parseMessage } from "@/chat/markdown";
 import { directionText } from "@/chat/paragraphs";
 import { openLink } from "@/chat/overlays";
@@ -24,6 +25,9 @@ import type { FullProfile, ProfileConnection, ProfileGames } from "./data";
 import { type Mutual, interestsAt, linkDomain, linkName, mutualFor, safeProfileLinks, serviceUrl, visibleSections } from "./logic";
 import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
 import { BotAbout, BotCommands } from "./BotSections";
+import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
+import { ProfileActivity, useActivities } from "./ProfileActivity";
+import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { openProfile } from "./store";
 import { openExternal } from "@/ui/kit/openLink";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
@@ -142,6 +146,15 @@ function BioText({ content, lines, onLayout }: { content: string; lines?: number
         }
         case "role":
           return `@…`;
+        // as the web's bio: plain words, no ping and no command run from a profile
+        case "everyone":
+          return "@everyone";
+        case "here":
+          return "@here";
+        case "command":
+          return isolate(`/${p.name}`);
+        case "time":
+          return isolate(formatTimestamp(p.seconds, p.format, i18n.locale));
         case "channel": {
           const channel = client.channels.get(p.id);
           return `#${channel?.name ?? "…"}`;
@@ -236,42 +249,6 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
   );
 }
 
-const STEAM_IMAGE_HOSTS = new Set(["media.steampowered.com", "cdn.cloudflare.steamstatic.com"]);
-
-/**
- * A Steam picture through Zrzur's media proxy (web SteamTile): only Steam's
- * own image hosts, so viewers never contact Steam. Without one, or when it
- * fails, the name's first letter stands in its place.
- */
-function SteamTile({ url, name, size, round }: { url?: string; name: string; size: number; round?: boolean }) {
-  const client = useClient();
-  const ink = useInk();
-  const [failed, setFailed] = useState(false);
-  let src: string | undefined;
-  try {
-    const parsed = url ? new URL(url) : undefined;
-    if (parsed && parsed.protocol === "https:" && STEAM_IMAGE_HOSTS.has(parsed.hostname) && !failed) src = client.proxyFile(url!);
-  } catch {
-    src = undefined;
-  }
-  const letter = Array.from(name.trim())[0]?.toUpperCase() ?? "?";
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{ width: size, height: size, borderRadius: round ? radius.full : radius.xs, overflow: "hidden", backgroundColor: ink.chipPressed, alignItems: "center", justifyContent: "center" }}
-    >
-      {src ? (
-        <Image source={{ uri: src }} style={{ width: size, height: size }} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setFailed(true)} />
-      ) : (
-        <AText variant={size >= 32 ? "bodyTight" : "micro"} weight="semibold" color={ink.ink2}>
-          {letter}
-        </AText>
-      )}
-    </View>
-  );
-}
-
 const SERVICE_NAMES: Record<string, string> = { twitch: "Twitch", github: "GitHub", battlenet: "Battle.net", steam: "Steam" };
 
 /** One Interests panel: name, facts ending in the source, View, then rows */
@@ -280,6 +257,10 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
   const ink = useInk();
   const { palette } = useTheme();
   const [all, setAll] = useState(false);
+  // the latest achievements stay folded until asked for; View opens the games sheet
+  const [more, setMore] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const strip = games?.achievements ?? [];
   const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
   const service = games ? "steam" : connection!.service;
   const name = games ? games.display_name : connection!.display_name;
@@ -318,7 +299,11 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
                 {t`Live now`}
               </AText>
             ) : null}
-            {url ? (
+            {games ? (
+              <Chip testID="profile-interest-view" label={t`View`} onPress={() => setSheet(true)}>
+                <ChipText>{t`View`}</ChipText>
+              </Chip>
+            ) : url ? (
               <Chip testID="profile-interest-view" label={t`View on ${SERVICE_NAMES[service]}`} onPress={() => void openExternal(url)}>
                 <ChipText>{t`View`}</ChipText>
               </Chip>
@@ -340,18 +325,31 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
                 </View>
               ))}
             </View>
-          ) : games ? (
+          ) : games && !strip.length ? (
             <AText variant="smallLoose" color={ink.ink2}>
               {t`No games to show.`}
             </AText>
           ) : null}
-          {rows.length > 3 ? (
-            <Pressable accessibilityRole="button" accessibilityState={{ expanded: all }} onPress={() => setAll((v) => !v)} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -12 }}>
-              <AText variant="smallLoose" weight="semibold" color={ink.ink}>
-                {all ? t`Show less` : t`Show all ${rows.length}`}
-              </AText>
-            </Pressable>
+          {rows.length > 3 || strip.length ? (
+            <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16 }}>
+              {rows.length > 3 ? (
+                <Pressable accessibilityRole="button" accessibilityState={{ expanded: all }} onPress={() => setAll((v) => !v)} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -10 }}>
+                  <AText variant="smallLoose" weight="semibold" color={ink.ink}>
+                    {all ? t`Show less` : t`Show all ${rows.length}`}
+                  </AText>
+                </Pressable>
+              ) : null}
+              {strip.length ? (
+                <Pressable testID="profile-games-more" accessibilityRole="button" accessibilityState={{ expanded: more }} onPress={() => setMore((v) => !v)} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -10 }}>
+                  <AText variant="smallLoose" weight="semibold" color={ink.ink}>
+                    {more ? t`Show less` : t`Show more`}
+                  </AText>
+                </Pressable>
+              ) : null}
+            </View>
           ) : null}
+          {more && strip.length ? <AchievementStrip achievements={strip} /> : null}
+          {games ? <SteamGamesSheet games={games} visible={sheet} onClose={() => setSheet(false)} /> : null}
         </>
       )}
     </View>
@@ -628,6 +626,7 @@ export function ProfileBody({
 }) {
   const { t } = useLingui();
   const ink = useInk();
+  const activities = useActivities(user);
   if (state === "loading") return <ProfileSkeleton />;
   const sections = visibleSections(profile?.sections);
   const interests = interestsAt(sections);
@@ -645,10 +644,14 @@ export function ProfileBody({
         </View>
       ),
     });
+  // what they are doing right now, above everything else (web ProfileActivity)
+  if (activities.length) parts.push({ key: "activity", draw: (first) => <ProfileActivity activities={activities} first={first} /> });
   // the person's sections in their order; Member since always goes last (web ProfileBody)
   for (const id of sections) {
     if (id === "about" && profile?.content) parts.push({ key: id, draw: (first) => <Bio content={profile.content} first={first} /> });
     else if (id === "links" && profile && safeProfileLinks(profile.links).length) parts.push({ key: id, draw: (first) => <Links links={profile.links} first={first} /> });
+    else if (id === "creations" && profile?.creator) parts.push({ key: id, draw: (first) => <CommunityCreations user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
+    else if (id === "wearing" && profile?.creator) parts.push({ key: id, draw: (first) => <ProfileWearing user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
   if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });

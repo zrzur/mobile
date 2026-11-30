@@ -26,7 +26,15 @@ describe("authorInk (web Username)", () => {
     const halo = authorInk("#ff0000", { name_effect: "halo" }, "#fff", true).effect;
     expect(halo?.textShadowColor).toBe("rgba(255,0,0,0.7)");
     expect(authorInk(undefined, { name_effect: "lifted", name_colour: ["#ffffff"] }, "#000", true).effect?.textShadowOffset).toEqual({ width: 0, height: 2 });
-    expect(authorInk(undefined, { name_effect: "halo" }, "#fff", true).effect).toBeUndefined();
+    // no colour of their own: the effect is drawn in the text colour (web currentColor)
+    expect(authorInk(undefined, { name_effect: "halo" }, "#ffffff", true).effect?.textShadowColor).toBe("rgba(255,255,255,0.7)");
+    expect(authorInk(undefined, { name_effect: "sheen" }, "#fff", true).effect).toBeUndefined();
+  });
+
+  it("draws a role-coloured edge from the role, never from their own second colour", () => {
+    const edge = authorInk("#ff0000", { name_effect: "edge", name_colour: ["#00ff00", "#0000ff"] }, "#fff", true).effect;
+    expect(edge?.textShadowColor).toBe("#660000");
+    expect(authorInk(undefined, { name_effect: "edge", name_colour: ["#00ff00", "#0000ff"] }, "#fff", true).effect?.textShadowColor).toBe("#0000ff");
   });
 });
 

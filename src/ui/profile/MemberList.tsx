@@ -21,6 +21,7 @@ import { PressableRow } from "@/ui/kit/Press";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
+import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
@@ -44,6 +45,10 @@ type Person = {
   font?: string;
   /** the person's own first name colour (no role colour) */
   ownColour?: string;
+  /** an edge's second colour, with their own colours */
+  ownRing?: string;
+  /** halo, edge, lifted or sheen */
+  effect?: string;
   presence?: string;
   status: string;
   colour?: string;
@@ -74,7 +79,11 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
   const role = online && p.colour && HEX.test(p.colour) ? p.colour : undefined;
   const own = !role && online && p.ownColour ? p.ownColour : undefined;
   const name = role ?? own ?? ink?.color ?? base;
-  const nameHalo = own ? undefined : halo;
+  // their effect on each letter, in the colour the name is drawn in (a
+  // role's own, never the plate's ink round it: web d1096efe, fb9b259f);
+  // it takes the place of the plate's halo
+  const effect = online ? effectShadow(nameEffectOf({ name_effect: p.effect }), { glow: name, ring: own ? p.ownRing : undefined, light: !palette.dark }) : undefined;
+  const nameHalo = effect ?? (own ? undefined : halo);
   const menu = () => openUserMenu(p.id, p.server);
   return (
     <View style={{ height: MEMBER_ROW }}>
@@ -145,6 +154,8 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
     font: style.name_font,
     // a name in its own colours: its first colour on dark themes (light themes keep the ink, which always reads)
     ownColour: dark && own && HEX.test(own) ? own : undefined,
+    ownRing: dark && style.name_colour?.[1] && HEX.test(style.name_colour[1]) ? style.name_colour[1] : undefined,
+    effect: style.name_effect,
     presence: user?.presence as string | undefined,
     status: statusLine(user?.statusEmoji, user?.status?.text),
     bot: !!user?.bot,

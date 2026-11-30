@@ -22,6 +22,8 @@ import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
 import { showToast } from "@/chat/overlays";
 import { RemindSheet } from "@/chat/RemindSheet";
 import { RichComposer } from "@/chat/RichComposer";
+import { BotStartBar, BotStopped, useBotStopped } from "@/ui/botdm/BotStart";
+import { markStarted } from "@/ui/botdm/botLinks";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { BULK_DELETE_MAX, pickAll, splitByAge, toggleSelected, ulidTime } from "@/chat/selection";
 import { intlLocale, longDate } from "@/chat/time";
@@ -171,6 +173,8 @@ export default function ChannelScreen() {
   const client = useClient();
   const selfId = useSelfId();
   const channel = useChannel(id);
+  // a bot the person stopped: it can't send messages until it is restarted (web)
+  const botStopped = useBotStopped(channel);
   // Zrzur Shield: a conversation someone who isn't a friend started (web MessageRequestBar)
   const messageRequest = useIsRequest(channel);
   const head = useFields(channel, (c) => ({
@@ -483,10 +487,13 @@ export default function ChannelScreen() {
             <>
               {channel && messageRequest && !head?.official ? <MessageRequestBar channel={channel} /> : null}
               {head?.official ? null : <ComposerInfo channel={channel} onToast={showToast} />}
+              {channel && !messageRequest ? <BotStartBar channel={channel} onStart={() => void toPresent()} /> : null}
               {channel && head?.official ? (
                 <OfficialBanner channel={channel} />
               ) : channel && head?.serverId && mustAcceptRules ? (
                 <RulesGate serverId={head.serverId} />
+              ) : channel && botStopped ? (
+                <BotStopped channel={channel} />
               ) : channel ? (
                 <RichComposer
                   key={mode?.kind === "edit" ? `edit-${mode.message.id}` : `compose-${id}`}
@@ -496,6 +503,7 @@ export default function ChannelScreen() {
                   onClearMode={() => setMode(null)}
                   onToggleMention={() => setMode((m) => (m?.kind === "reply" ? { ...m, mention: !m.mention } : m))}
                   onSent={() => {
+                    markStarted(id);
                     setLastRead({ known: true });
                     pinned.current = true;
                     void toPresent();

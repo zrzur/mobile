@@ -10,6 +10,7 @@ import "@/sdk/rawSystem";
 import { callStore } from "@/voice/call";
 
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground } from "./connection";
+import { attachActivities } from "@/ui/profile/activity";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
 
@@ -32,6 +33,8 @@ type GatewayStateEvents = { state: [state: ConnectionState] };
 function newClient(session: Session): Client {
   const client = new Client({ baseURL: session.apiUrl, autoReconnect: true, syncUnreads: true });
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
+  // current activities come only in raw gateway events: listen before the first Ready
+  attachActivities(client);
   return client;
 }
 

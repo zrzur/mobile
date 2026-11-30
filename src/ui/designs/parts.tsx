@@ -43,7 +43,9 @@ import {
   Skeleton,
 } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
+import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
+import { authorInk } from "@/chat/nameInk";
 
 import type { CommunityCreator } from "./api";
 import { crystalCave } from "./crystalCave";
@@ -53,7 +55,6 @@ import {
   ART,
   NAMEPLATE_RATIO,
   type UserStyle,
-  communityFileUrl,
   decorationUrl,
   isCommunityRef,
   nameplateUrl,
@@ -268,7 +269,14 @@ export function WornAvatar({
 export const nameColour = (style: UserStyle | undefined, fallback: string) =>
   style?.name_colour?.[0] ?? fallback;
 
-/** A display name in a style's font and colour */
+/**
+ * A display name in a style's font, colour and effect (web nameStyle). The
+ * effect is one text shadow on each letter, in the colour the name is drawn
+ * in (its own, or `color` when `colour` is off: a plate's ink, a role's
+ * colour). Designs are shown on the dark art ground, so it is drawn for a
+ * dark surface. On a plate (`shadow`) an effect takes the place of the
+ * plate's halo, as the web's own text shadow does.
+ */
 export function StyledName({
   text,
   style,
@@ -286,14 +294,15 @@ export function StyledName({
   shadow?: boolean;
   numberOfLines?: number;
 }) {
+  const ink = authorInk(colour ? undefined : color, style, color, true);
   return (
     <AText
       autoDir
       variant={variant}
       weight="bold"
-      color={colour ? nameColour(style, color) : color}
+      color={ink.color}
       numberOfLines={numberOfLines}
-      style={[nameFontStyle(style?.name_font), shadow ? TEXT_SHADOW : null]}
+      style={[nameFontStyle(style?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
     >
       {text}
     </AText>
@@ -441,7 +450,8 @@ export function FramedCard({
   compact?: boolean;
   children: React.ReactNode;
 }) {
-  const cdn = useCdn();
+  // moving, or its still under reduced motion
+  const frameUrl = useFrameUrl(frame, file);
   const [box, setBox] = useState<{ w: number; h: number }>();
   const room = compact ? FRAME_ROOM.compact : FRAME_ROOM.full;
   const onLayout = (e: LayoutChangeEvent) => {
@@ -465,10 +475,7 @@ export function FramedCard({
     };
   }, [box, frame]);
   if (!frame) return <>{children}</>;
-  const community = isCommunityRef(frame)
-    ? communityFileUrl(cdn, file)
-    : undefined;
-  const s = box ? box.w / 340 : 1;
+  const community = isCommunityRef(frame) ? frameUrl : undefined;
   return (
     <View
       style={{
@@ -497,19 +504,8 @@ export function FramedCard({
         </View>
       ) : null}
       {community && box ? (
-        <Image
-          source={{ uri: community }}
-          contentFit="fill"
-          pointerEvents="none"
-          accessibilityIgnoresInvertColors
-          style={{
-            position: "absolute",
-            left: -30 * s,
-            top: -70 * s,
-            width: 400 * s,
-            height: box.h + 110 * s,
-          }}
-        />
+        // the web's nine-slice border-image: corners keep their shape, the sides stretch
+        <FrameArt url={community} width={box.w} height={box.h} />
       ) : null}
     </View>
   );

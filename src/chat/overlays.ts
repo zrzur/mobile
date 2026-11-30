@@ -12,7 +12,7 @@ import { Alert } from "react-native";
 import { i18n } from "@/i18n/i18n";
 import { openExternal } from "@/ui/kit/openLink";
 
-import { cleanOrigins, isOpenable, isOwnHost, parseOwnPath, parseUrl } from "./links";
+import { cleanOrigins, isOpenable, isOwnHost, ownLinkTarget, parseOwnPath, parseUrl } from "./links";
 import { jsonFile } from "./persist";
 
 export type ViewerItem = {
@@ -96,6 +96,16 @@ export function trust(url: URL) {
 export function openLink(href: string, display?: string) {
   const url = parseUrl(href);
   if (!url || !isOpenable(url)) return;
+  // our own addresses: an app page opens here, the website opens without the warning (web)
+  const target = ownLinkTarget(url.toString());
+  if (target?.kind === "app") {
+    router.push(target.href as never);
+    return;
+  }
+  if (target?.kind === "site") {
+    void openExternal(url.toString());
+    return;
+  }
   if (isOwnHost(url.hostname)) {
     const own = parseOwnPath(url.pathname);
     if (own.kind === "channel") {

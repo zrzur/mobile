@@ -22,10 +22,11 @@ type Commands = Awaited<ReturnType<ReturnType<typeof useClient>["bots"]["fetchPu
 const bots = new Map<string, Promise<PublicBot | undefined>>();
 const commandLists = new Map<string, Promise<Commands | undefined>>();
 
-function usePublicBot(id: string): { bot?: PublicBot; loading: boolean } {
+export function usePublicBot(id: string | undefined): { bot?: PublicBot; loading: boolean } {
   const client = useClient();
-  const [state, setState] = useState<{ id: string; bot?: PublicBot; loading: boolean }>({ id, loading: true });
+  const [state, setState] = useState<{ id?: string; bot?: PublicBot; loading: boolean }>({ id, loading: !!id });
   useEffect(() => {
+    if (!id) return;
     let live = true;
     let request = bots.get(id);
     if (!request) {
@@ -37,6 +38,7 @@ function usePublicBot(id: string): { bot?: PublicBot; loading: boolean } {
       live = false;
     };
   }, [client, id]);
+  if (!id) return { loading: false };
   return state.id === id ? state : { loading: true };
 }
 

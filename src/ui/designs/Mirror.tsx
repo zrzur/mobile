@@ -4,7 +4,6 @@
  * a member list. The same picture everywhere in Designs.
  */
 import { useLingui } from "@lingui/react/macro";
-import { Image } from "expo-image";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -12,6 +11,7 @@ import { intlLocale } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Icon, type IconName } from "@/ui/kit";
 import { Segmented } from "@/ui/search/parts";
+import { ProfileEffect } from "@/ui/profile/ProfileFrame";
 
 import { type Person, useCast } from "./labels";
 import {
@@ -68,14 +68,10 @@ export function Mirror({
           <View testID={effect ? "effect-stage" : undefined}>
             <StyleCard style={style} feature testID="mirror-card" />
             {effect ? (
-              <Image
-                key={play}
-                source={{ uri: effect }}
-                contentFit="cover"
-                pointerEvents="none"
-                style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.md }}
-                accessibilityIgnoresInvertColors
-              />
+              // one play from its first frame, again on each new `play`; nothing under reduced motion
+              <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.md, overflow: "hidden" }}>
+                <ProfileEffect url={effect} play={play} />
+              </View>
             ) : null}
           </View>
         ) : place === "chat" ? (
