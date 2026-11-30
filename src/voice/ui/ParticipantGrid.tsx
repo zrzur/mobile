@@ -82,11 +82,11 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
   return (
     <View style={{ width: box.width, height: box.height }}>
       {/* speaking: a 2 px ring in the online colour and a soft 3 px halo (web outline + box-shadow) */}
-      {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: -3, bottom: -3, start: -3, end: -3, borderRadius: radius.full, borderWidth: 3, borderColor: `${palette.online}40` }} /> : null}
+      {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: -3, bottom: -3, start: -3, end: -3, borderRadius: radius.xl + 3, borderWidth: 3, borderColor: `${palette.online}40` }} /> : null}
       <PressScale
         testID={`voice-tile-${tile.id}`}
         accessibilityRole={pressable ? "button" : undefined}
-        accessibilityLabel={label}
+        accessibilityLabel={tile.micMuted ? `${label}, ${t`Muted`}` : label}
         accessibilityState={{ selected: speaking }}
         disabled={!pressable}
         scale={0.98}
@@ -114,7 +114,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
         </View>
         {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.xl, borderWidth: 2, borderColor: palette.online }} /> : null}
         <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: tile.local && tile.camera ? 60 : 10, flexDirection: "row" }}>
-          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.row, backgroundColor: palette.overlayScrim }}>
+          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.md, backgroundColor: palette.overlayScrim }}>
             <AText autoDir variant="small" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
@@ -123,8 +123,10 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
                 <Icon name={tile.weak === "lost" ? "wifi-slash" : "warning"} size="md" color={palette.warningText} />
               </View>
             ) : null}
+            {/* web VoiceStatefulUserIcons: muted, then camera, then a shared screen, in the chip's own white */}
+            {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.onOverlay} /> : null}
+            {tile.camera ? <Icon name="video-camera" size="md" color={palette.onOverlay} /> : null}
             {tile.screen ? <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} /> : null}
-            {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.danger} /> : null}
           </View>
         </View>
       </PressScale>

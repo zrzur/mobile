@@ -273,7 +273,8 @@ class CallController {
     if (attempt !== this.#attempt) return;
     patch({ volumes });
 
-    if (!(await this.#askMicrophone())) {
+    const micRefused = !(await this.#askMicrophone());
+    if (micRefused) {
       // no microphone: join to listen, muted
       patch({ micOn: false });
     }
@@ -320,6 +321,8 @@ class CallController {
       await room.connect(auth.url, auth.token, { autoSubscribe: true });
       if (attempt !== this.#attempt) return;
       this.#connected();
+      // the microphone was refused: the line above the bar says how to allow it (web: the browser's NotAllowedError)
+      if (micRefused) patch({ error: "deviceAccess" });
       if (rejoining) this.#notice({ kind: "reconnected" });
       else this.#cue("userJoinVoice");
       this.#watchNetwork(room);

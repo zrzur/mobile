@@ -4,7 +4,7 @@ import { View } from "react-native";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
 import { useClient } from "@/client/ClientProvider";
-import { useFields } from "@/client/hooks";
+import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
@@ -118,6 +118,17 @@ function PulseRing({ face, color, duration, scale }: { face: number; color: stri
   );
 }
 
+/**
+ * Whether this person hears nothing (web PersonTile: your own deafen, the
+ * others' "not receiving" from the voice state)
+ */
+function useDeafened(tile: Tile): boolean {
+  const own = useStore(callStore, (s) => tile.local && s.deafen);
+  const channelId = useStore(callStore, (s) => s.channelId);
+  const other = useFields(useChannel(tile.local ? undefined : channelId), (c) => c.voiceParticipants.get(tile.id)?.isReceiving() === false, [tile.id]) ?? false;
+  return tile.local ? own : other;
+}
+
 const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile: Tile; connecting: boolean; onOpen?: (id: string) => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -127,6 +138,7 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
   const speaking = useStore(callStore, (s) => s.speaking.includes(tile.id));
   const facing = useStore(callStore, (s) => s.facing);
   const frame = useTileStyle();
+  const deafened = useDeafened(tile);
   const { face, onLayout } = useFaceSize();
   const VideoView = voiceRuntime()?.rn.VideoView;
   const source = tile.screen ? "screen" : tile.camera ? "camera" : undefined;
@@ -138,7 +150,7 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
     <PressScale
       testID={`voice-tile-${tile.id}`}
       accessibilityRole={pressable ? "button" : undefined}
-      accessibilityLabel={tile.micMuted ? `${label}, ${t`Muted`}` : label}
+      accessibilityLabel={[label, tile.micMuted ? t`Muted` : "", deafened ? t`Deafened` : ""].filter(Boolean).join(", ")}
       accessibilityState={{ selected: speaking }}
       disabled={!pressable}
       scale={0.98}
@@ -161,6 +173,7 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
                 {name}
               </AText>
               {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.danger} /> : null}
+              {deafened ? <Icon name="headphones-slash" size="md" color={palette.danger} /> : null}
             </View>
           </View>
           {tile.local && tile.camera ? (
@@ -194,7 +207,7 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
             {speaking ? <PulseRing face={face} color={palette.online} duration={1200} scale={1.18} /> : null}
             <UserAvatar user={user} size={face} />
           </View>
-          <Name name={name} muted={tile.micMuted} />
+          <Name name={name} muted={tile.micMuted} deafened={deafened} />
           {tile.weak ? (
             <View accessible accessibilityRole="image" accessibilityLabel={tile.weak === "lost" ? t`Connection lost` : t`Weak connection`} style={{ position: "absolute", top: 8, end: 8 }}>
               <Icon name={tile.weak === "lost" ? "wifi-slash" : "warning"} size="md" color={palette.warningText} />
@@ -206,8 +219,8 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
   );
 });
 
-/** The name under a face: 13/18 semibold, the muted mark in the danger colour */
-function Name({ name, muted }: { name: string; muted?: boolean }) {
+/** The name under a face: 13/18 semibold, the muted and deafened marks in the danger colour */
+function Name({ name, muted, deafened }: { name: string; muted?: boolean; deafened?: boolean }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
@@ -218,6 +231,11 @@ function Name({ name, muted }: { name: string; muted?: boolean }) {
       {muted ? (
         <View accessible accessibilityRole="image" accessibilityLabel={t`Muted`}>
           <Icon name="microphone-slash" size="md" color={palette.danger} />
+        </View>
+      ) : null}
+      {deafened ? (
+        <View accessible accessibilityRole="image" accessibilityLabel={t`Deafened`}>
+          <Icon name="headphones-slash" size="md" color={palette.danger} />
         </View>
       ) : null}
     </View>

@@ -10,6 +10,7 @@ import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 
 import { callStore } from "../call";
+import { PHONE_MAX_WIDTH } from "../layout";
 import { useStore } from "../store";
 import { useRoomInfo } from "../useRoomInfo";
 import { InCall } from "./InCall";
@@ -43,9 +44,9 @@ export function VoicePage({ id }: { id: string | undefined }) {
         <InCall channel={channel} room={info} onRoomChanged={reload} />
       ) : (
         <View style={{ flex: 1 }}>
-          {/* web: ChannelHeader on a phone, the type glyph then the name */}
+          {/* web: ChannelHeader, the type glyph then the name; a phone shows the name alone */}
           <ScreenHeader back>
-            {server ? <Icon name={stage ? "waveform" : "speaker-high"} size="xl" color={palette.iconMuted} /> : null}
+            {server && pane.width >= PHONE_MAX_WIDTH ? <Icon name={stage ? "waveform" : "speaker-high"} size="xl" color={palette.iconMuted} /> : null}
             <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} numberOfLines={1}>
               {name ?? ""}
             </AText>

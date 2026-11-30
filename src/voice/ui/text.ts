@@ -37,7 +37,8 @@ export function useVoiceText() {
       case "refused":
         return t`You were disconnected from voice.`;
       case "deviceAccess":
-        return t`Allow microphone or camera access in your browser settings.`;
+        // the web says "browser settings": here it is the phone's own settings
+        return t`Allow microphone or camera access in your phone's settings.`;
       case "noDevice":
         return t`No media device was found. Check your device settings.`;
       case "notFriends":
