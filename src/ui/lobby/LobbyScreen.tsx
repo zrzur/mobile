@@ -628,7 +628,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
       ),
     );
   if (snap.canManage) buttons.push(actionButton("edit", t`Edit lobby`, () => router.push({ pathname: "/server-section/[id]/[section]", params: { id: server.id, section: "joining" } }), { quiet: true, icon: "pencil-simple", testID: "lobby-edit" }));
-  if (rules) buttons.push(actionButton("rules", t`Read the rules`, () => open(rules.id), { icon: "book-check" }));
+  if (rules) buttons.push(actionButton("rules", t`Read the rules`, () => open(rules.id), { icon: "rules" }));
   actions.forEach((a, i) => buttons.push(actionButton(`action-${i}`, a.label, () => open(a.channel), { main: !intro && !rules && !snap.mustAccept && i === 0, emoji: a.emoji ?? undefined })));
   if (appearance.show_invite !== false && inviteChannel) buttons.push(actionButton("invite", t`Invite people`, () => router.push({ pathname: "/invite/[serverId]", params: { serverId: server.id } }), { icon: "user-plus" }));
 
@@ -740,7 +740,7 @@ function ChannelTiles({ look, list, rulesId, ago, now, open }: { look: LobbyLook
         <Tile
           key={c.id}
           look={look}
-          icon={<Icon name={c.id === rulesId ? "book-check" : c.announcement ? "megaphone" : "hash"} size="menu" color={ink.heading} />}
+          icon={<Icon name={c.id === rulesId ? "rules" : c.announcement ? "megaphone" : "hash"} size="menu" color={ink.heading} />}
           title={c.name}
           line={ago(c.lastMessageId)}
           lineLive={isLive(c.lastMessageId, now)}

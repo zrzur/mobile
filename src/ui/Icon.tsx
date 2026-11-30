@@ -1,11 +1,20 @@
 import { memo } from "react";
 import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react-native-svg";
 
-import { ICONS, type IconName, type IconShape } from "./icons.generated";
+import { ICONS, type IconName as LineIconName, type IconShape } from "./icons.generated";
 import { isRTL } from "./kit/direction";
 import { type IconSizeToken, iconSize } from "@/theme/tokens";
 
-export type { IconName } from "./icons.generated";
+/** A line icon, or "rules": the one solid glyph (web RulesIcon) */
+export type IconName = LineIconName | "rules";
+
+/**
+ * The rules book (web RulesIcon, drawn for Zrzur): a solid cover with the
+ * tick cut out, its pages running out of the spine. The one solid glyph among
+ * the line icons, so the rules room stands out.
+ */
+const RULES_PATH =
+  "M6 2H14A3 3 0 0 1 17 5V14.5A3 3 0 0 1 14 17.5H5V18A1.5 1.5 0 0 0 6.5 19.5H18.5A0.5 0.5 0 0 0 19 19V5A1 1 0 0 1 21 5V19A2.5 2.5 0 0 1 18.5 21.5H6.5A3.5 3.5 0 0 1 3 18V5A3 3 0 0 1 6 2ZM7.28 8.72L8.9 10.33L12.72 6.52A1.25 1.25 0 0 1 14.48 8.28L8.9 13.87L5.52 10.48A1.25 1.25 0 0 1 7.28 8.72Z";
 
 /**
  * Icons that point somewhere turn around in right-to-left (web: the chevron
@@ -72,9 +81,11 @@ export const Icon = memo(function Icon({ name, size: sizeProp = "lg", color, mir
       style={flip ? { transform: [{ scaleX: -1 }] } : undefined}
       aria-hidden
     >
-      {(ICONS[name] as readonly IconShape[]).map((s, i) => (
-        <Shape key={i} s={s} color={color} />
-      ))}
+      {name === "rules" ? (
+        <Path d={RULES_PATH} fill={color} fillRule="evenodd" />
+      ) : (
+        (ICONS[name] as readonly IconShape[]).map((s, i) => <Shape key={i} s={s} color={color} />)
+      )}
     </Svg>
   );
 });

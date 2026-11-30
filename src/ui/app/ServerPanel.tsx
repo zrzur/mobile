@@ -39,15 +39,11 @@ import { VoiceOccupancy, VoicePeople } from "./VoiceRoom";
 import { alpha } from "@/ui/lobby/lobbyLogic";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
+import { channelGlyph } from "@/ui/channelGlyph";
 
-/** The glyph for a channel row (web: SidebarIcon) */
+/** The glyph for a channel row (web: SidebarIcon, channelGlyph) */
 export function channelIcon(c: Channel, rulesId?: string): IconName {
-  if (c.id === rulesId) return "book-check";
-  if (c.announcement && !c.isVoice) return "megaphone";
-  if (c.isStage) return "waveform";
-  if (c.isVoice) return "speaker-high";
-  if (c.isForum) return "note-pencil";
-  return "hash";
+  return channelGlyph(c, rulesId);
 }
 
 /** A channel's mention count on its row: a 16 px circle, a digit, then a plus for 10 and more (web MenuButton Unreads) */

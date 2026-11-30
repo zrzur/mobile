@@ -15,6 +15,7 @@ import { customEmoji, MASS_MENTIONS, type MassMention, mentionChannel, mentionRo
 import { type BuiltinCommand, builtinMatches } from "./format/builtinCommands";
 import { radius } from "@/theme/tokens";
 import type { IconName } from "@/ui/Icon";
+import { channelGlyph } from "@/ui/channelGlyph";
 
 export type Suggestion =
   | { kind: "user"; id: string; name: string; username: string; avatar?: string; insert: string }
@@ -24,22 +25,7 @@ export type Suggestion =
   | { kind: "builtin"; id: string; name: string; command: BuiltinCommand; insert: string }
   | { kind: "emoji"; key: string; name: string; text?: string; url?: string; insert: string };
 
-/**
- * What kind of room a channel is, as one icon (web texteditor/channelGlyph.ts):
- * the marks of the channel list, so a suggestion tells rooms apart at a glance
- */
-export function channelGlyph(channel: Channel): IconName {
-  const c = channel as Channel & { ticket?: unknown; isRoomMaker?: boolean; voice?: { locked?: boolean } };
-  const rules = (channel.server as { rulesChannelId?: string } | undefined)?.rulesChannelId;
-  if (rules && rules === channel.id) return "book-check";
-  if (c.announcement) return "megaphone";
-  if (c.isForum) return "note-pencil";
-  if (c.ticket) return "ticket";
-  if (c.isRoomMaker) return "speaker-plus";
-  if (c.voice?.locked) return "lock-simple";
-  if (c.isVoice) return c.isStage ? "waveform" : "speaker-high";
-  return "hash";
-}
+export { channelGlyph };
 
 const LIMIT = 6;
 

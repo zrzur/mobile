@@ -713,7 +713,7 @@ export function FeaturesSection({ server }: { server: Server }) {
   const setValue = (key: "rules" | SystemMessageKey, value: string) => setDraft(key === "rules" ? { ...d, rules: value } : { ...d, messages: { ...d.messages, [key]: value } });
 
   const rows: { key: "rules" | SystemMessageKey; icon: IconName; title: string; description?: string }[] = [
-    { key: "rules", icon: "book-check", title: t`Rules channel`, description: t`Pinned at the top of the channel list, with a "Read the rules" button in the Lobby.` },
+    { key: "rules", icon: "rules", title: t`Rules channel`, description: t`Pinned at the top of the channel list, with a "Read the rules" button in the Lobby.` },
     { key: "user_joined", icon: "user-plus", title: t`Member joined` },
     { key: "user_left", icon: "user-minus", title: t`Member left` },
     { key: "user_kicked", icon: "sign-out", title: t`Member kicked` },

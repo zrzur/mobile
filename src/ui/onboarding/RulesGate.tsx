@@ -46,7 +46,7 @@ export function RulesGate({ serverId }: { serverId: string }) {
 
   return (
     <View testID="rules-gate" accessibilityRole="summary" style={{ marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-      <Icon name="book-check" size="menu" color={palette.iconNeutral} />
+      <Icon name="rules" size="menu" color={palette.iconNeutral} />
       <AText variant="label" color={error ? palette.danger : palette.fg} style={{ flex: 1, minWidth: 160 }} accessibilityRole={error ? "alert" : undefined}>
         {error ?? t`Accept the server rules to start writing here.`}
       </AText>
