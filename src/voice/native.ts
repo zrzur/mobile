@@ -5,7 +5,7 @@
  * "Voice isn't available right now" instead of crashing. The web preview
  * uses native.web.ts.
  */
-import { NativeModules, Platform } from "react-native";
+import { type HostComponent, NativeModules, Platform, type ViewProps } from "react-native";
 
 import type * as LiveKitClient from "livekit-client";
 import type * as LiveKitNative from "@livekit/react-native";
@@ -42,4 +42,43 @@ export function voiceRuntime(): VoiceRuntime | null {
     cached = null;
   }
   return cached;
+}
+
+/**
+ * Whether this build can share the screen: Android (MediaProjection), and
+ * iPhone and iPad with the broadcast picker of LiveKit's WebRTC (the
+ * ScreenShareExtension target, plugins/withScreenShareExtension.js)
+ */
+export function canShareScreen(): boolean {
+  if (!hasNativeVoice()) return false;
+  if (Platform.OS === "android") return true;
+  return Platform.OS === "ios" && !!NativeModules.LKRNScreenCapturePickerViewManager;
+}
+
+let picker: HostComponent<ViewProps> | null | undefined;
+
+/** iOS: the system broadcast picker's view (LiveKit's ScreenCapturePickerView), or null */
+export function screenCapturePickerView(): HostComponent<ViewProps> | null {
+  if (picker !== undefined) return picker;
+  picker = null;
+  if (Platform.OS !== "ios" || !canShareScreen() || !voiceRuntime()) return picker;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    picker = (require("@livekit/react-native-webrtc") as { ScreenCapturePickerView: HostComponent<ViewProps> }).ScreenCapturePickerView;
+  } catch (error) {
+    console.warn("[voice] screen picker could not load", error);
+  }
+  return picker;
+}
+
+/**
+ * iOS: opens the system broadcast picker (the one mounted last); false when
+ * there is none. The person then starts the broadcast in it.
+ */
+export function showScreenPicker(tag: number | null | undefined): boolean {
+  const manager = NativeModules.LKRNScreenCapturePickerViewManager as { show?: (tag: number) => void } | undefined;
+  if (tag === undefined || !manager?.show) return false;
+  // the native side presses the picker it made last; the tag is only passed on
+  manager.show(tag ?? 0);
+  return true;
 }

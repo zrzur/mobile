@@ -44,6 +44,7 @@ import { voiceRuntime, type VoiceRuntime } from "./native";
 import { type ConnectionQualityName, GOOD_NETWORK, type NetworkLevel, type NetworkState, nextNetworkState, qualityWarn, rateQuality, remoteVideoFor } from "./network";
 import { type Carried, dropCarried, resumeShare, takeCarried, tracksToStop } from "./carryShare";
 import { clearOutgoingRing, restoreOutgoingRing, rings, startOutgoingRing } from "./ringing";
+import { openScreenPicker } from "./screenPicker";
 import { createStore } from "./store";
 import { clampVolume, NO_VOLUMES, type PersonVolumes, personVolume, readVolumes, VOLUMES_KEY } from "./volumes";
 
@@ -501,14 +502,19 @@ class CallController {
 
   /**
    * Share the screen. Android: a MediaProjection prompt and a foreground
-   * service (the LiveKit plugin's). The bar offers it on Android only: iOS
-   * needs a broadcast extension target first (see the report).
+   * service (the LiveKit plugin's). iPhone and iPad: the system's broadcast
+   * picker opens (ui/ScreenSharePicker.tsx) and the app's ScreenShareExtension
+   * sends the screen once the person starts the broadcast in it. Stopping
+   * here ends the broadcast; iOS's own Stop ends the track, LiveKit then
+   * unpublishes it and LocalTrackUnpublished sets `screenshare` back.
    */
   async toggleScreenshare() {
     const room = this.#room;
     if (!room || room.state !== "connected") return;
     const on = room.localParticipant.isScreenShareEnabled;
     if (!on && !callStore.get().canVideo) return;
+    // iOS: no picker mounted, nothing could start the broadcast
+    if (!on && Platform.OS === "ios" && !openScreenPicker()) return;
     try {
       await room.localParticipant.setScreenShareEnabled(!on);
       patch({ screenshare: room.localParticipant.isScreenShareEnabled });

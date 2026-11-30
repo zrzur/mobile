@@ -26,6 +26,7 @@ import { askToCall, callAsk, callView, closeCallAsk, closeCallView, followCall, 
 import { callStart, screenVisible } from "../viewLogic";
 import { CallPill } from "./CallPill";
 import { InCall } from "./InCall";
+import { ScreenSharePicker } from "./ScreenSharePicker";
 import { useCallName, useCallPhase, useOnCallPage, useOpenChannel } from "./useCall";
 import { radius } from "@/theme/tokens";
 
@@ -142,6 +143,7 @@ export function CallOverlay() {
       <StartCallDialog />
       <IncomingCall />
       <OutgoingRingtone />
+      <ScreenSharePicker />
     </>
   );
 }

@@ -162,6 +162,14 @@
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
+      [
+        "./plugins/withScreenShareExtension",
+        {
+          "appGroup": "group.cc.zrzur.app",
+          "extensionName": "ScreenShareExtension",
+          "bundleSuffix": "ScreenShareExtension"
+        }
+      ],
       "expo-sharing",
       "@react-native-community/datetimepicker",
       [
@@ -175,7 +183,26 @@
       ]
     ],
     "extra": {
-      "supportsRTL": true
+      "supportsRTL": true,
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ScreenShareExtension",
+                  "bundleIdentifier": "cc.zrzur.app.ScreenShareExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.cc.zrzur.app"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
     },
     "experiments": {
       "typedRoutes": true,

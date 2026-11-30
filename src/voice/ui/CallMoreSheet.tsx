@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { Platform } from "react-native";
-
 import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
 
 import { call, callStore } from "../call";
 import { deafenLabel } from "../logic";
+import { canShareScreen } from "../native";
 import { useStoreFields } from "../store";
 import { ROUTE_ICON } from "./OutputSheet";
 import { SheetTitle } from "./parts";
@@ -13,7 +12,7 @@ import { useVoiceText } from "./text";
 /**
  * The call's "more" sheet (the bar's ... and its drag handle): what does not
  * fit the bar. Only what the web call has: sound output (phones), hearing,
- * screen share (Android), the soundboard (server calls) and the room
+ * screen share (Android, iPhone and iPad), the soundboard (server calls) and the room
  * controls of a room you own. Each row closes this sheet first.
  */
 export function CallMoreSheet({
@@ -54,7 +53,7 @@ export function CallMoreSheet({
           selected={s.deafen}
           onPress={!s.canListen && !s.deafen ? undefined : () => void call.toggleDeafen()}
         />
-        {Platform.OS === "android" && live ? (
+        {canShareScreen() && live ? (
           <GroupRow
             testID="call-more-screenshare"
             icon="monitor-arrow-up"

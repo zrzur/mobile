@@ -17,3 +17,15 @@ export function hasNativeVoice(): boolean {
 export function voiceRuntime(): VoiceRuntime | null {
   return null;
 }
+
+export function canShareScreen(): boolean {
+  return false;
+}
+
+export function screenCapturePickerView(): null {
+  return null;
+}
+
+export function showScreenPicker(_tag: number | null | undefined): boolean {
+  return false;
+}
