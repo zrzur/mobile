@@ -20,6 +20,7 @@ import { ServerPanel } from "./ServerPanel";
 import { YouSheet } from "./YouSheet";
 import { radius } from "@/theme/tokens";
 import { openFromMenu } from "./openFromMenu";
+import { useSideMenuSlotNode } from "./sideMenuSlot";
 import { RAIL_WIDTH, SIDEBAR_WIDTH } from "./useWide";
 
 /** Tablets and wide windows get the web's desktop arrangement (menu beside the content) */
@@ -120,6 +121,9 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
   const { t } = useLingui();
   const [you, setYou] = useState(false);
   const [menu, setMenu] = useState(false);
+  // a page's own menu (settings, Discover, Designs) takes the list's place
+  const pageMenu = useSideMenuSlotNode();
+  const panel = !fullPage || pageMenu != null;
   const extra = (icon: "compass" | "at", label: string, open: () => void, testID: string) => (
     <PressScale
       testID={testID}
@@ -144,8 +148,8 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
   // the rail and the list end above the floating account card
   const dockRoom = DOCK_HEIGHT + DOCK_GAP * 2;
   return (
-    <View style={{ width: fullPage ? RAIL_WIDTH : RAIL_WIDTH + SIDEBAR_WIDTH, flexDirection: "row" }}>
-      <View style={{ width: RAIL_WIDTH, paddingBottom: fullPage ? 52 + DOCK_GAP * 2 : dockRoom }}>
+    <View style={{ width: panel ? RAIL_WIDTH + SIDEBAR_WIDTH : RAIL_WIDTH, flexDirection: "row" }}>
+      <View style={{ width: RAIL_WIDTH, paddingBottom: panel ? dockRoom : 52 + DOCK_GAP * 2 }}>
         <View style={{ gap: 8, paddingTop: 12 }}>
           {extra("compass", t`Discover`, () => openFromMenu("/discover"), "tab-discover")}
           {extra("at", t`Mentions`, () => router.push("/notifications"), "tab-mentions")}
@@ -154,7 +158,7 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
           <Rail selected={serverId} />
         </View>
       </View>
-      {fullPage ? null : (
+      {!panel ? null : (
         <View
           style={{
             flex: 1,
@@ -163,12 +167,15 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
             borderTopStartRadius: radius.md,
             borderTopWidth: 1,
             borderStartWidth: 1,
-            borderEndWidth: 1,
+            // a full page draws the hairline between the panel and itself
+            borderEndWidth: fullPage ? 0 : 1,
             borderColor: palette.borderSubtle,
             overflow: "hidden",
           }}
         >
-          {serverId ? (
+          {pageMenu != null ? (
+            pageMenu
+          ) : serverId ? (
             <ServerPanel
               serverId={serverId}
               onServerMenu={() => setMenu(true)}
@@ -179,7 +186,7 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
           )}
         </View>
       )}
-      <AccountRow onPress={() => setYou(true)} compact={fullPage} />
+      <AccountRow onPress={() => setYou(true)} compact={!panel} />
       {serverId ? <ServerSheet serverId={serverId} visible={menu} onClose={() => setMenu(false)} /> : null}
       {/* the server's welcome questions: on a tablet its page is under the channel opened beside the list */}
       {serverId ? <ServerFirstOpen key={serverId} serverId={serverId} /> : null}

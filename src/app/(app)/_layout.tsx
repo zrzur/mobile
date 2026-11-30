@@ -19,6 +19,7 @@ import { radius } from "@/theme/tokens";
 import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
+import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 
 /** The server the open page belongs to (for the side menu on tablets) */
 function useCurrentServer(): string | undefined {
@@ -55,7 +56,9 @@ function Pages() {
   const { palette } = useTheme();
   const wide = useWide();
   const serverId = useCurrentServer();
-  const fullPage = useFullPage();
+  // a full page whose own menu fills the list slot is laid out like any other page
+  const hasPageMenu = useHasSideMenuSlot();
+  const fullPage = useFullPage() && !hasPageMenu;
   const reduce = useReduceMotion();
   const stack = (
     <Stack

@@ -14,7 +14,9 @@ import { useClient } from "@/client/ClientProvider";
 import { useServerIds } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { PageMenu } from "@/ui/app/PageMenu";
 import { PhoneTabs } from "@/ui/app/PhoneTabs";
+import { FULL_PAGE_MENU_MIN_WIDTH, useSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { YouSheet } from "@/ui/app/YouSheet";
 import { ErrorBox } from "@/ui/auth/parts";
 import { discoverApi } from "@/ui/discover/api";
@@ -269,6 +271,37 @@ export default function Discover() {
   // a server of yours not on Discover yet (follows joins, leaves and the setting)
   const unlistedId = useSolid(useCallback(() => client.servers.toList().find((s) => s.ownerId === client.user?.id && !s.discoverable)?.id, [client]));
   const unlisted = unlistedId ? client.servers.get(unlistedId) : undefined;
+
+  // a wide window: Servers, Bots and the topics in the side panel (web Discover sidebar)
+  useSideMenuSlot(
+    <PageMenu
+      testID="discover-menu"
+      title={t`Discover`}
+      groups={[
+        {
+          rows: [
+            { id: "servers", icon: "users-three", label: t`Servers`, selected: kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
+            { id: "bots", icon: "robot", label: t`Bots`, selected: kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+          ],
+        },
+        {
+          title: t`Categories`,
+          rows: [
+            { id: "all", icon: "squares-four", label: t`All`, selected: !filters.category && !filters.tag && !typing, onPress: clearAll, testID: "discover-menu-all" },
+            ...CATEGORIES[kind].map((c) => ({
+              id: c.id,
+              icon: c.icon as IconName,
+              label: labels.category(c.id),
+              selected: filters.category === c.id,
+              onPress: () => (filters.category === c.id ? undefined : pickCategory(c.id)),
+              testID: `discover-menu-${c.id}`,
+            })),
+          ],
+        },
+      ]}
+    />,
+    { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
+  );
 
   const header = (
     <View style={{ gap: 16, paddingTop: 8, paddingBottom: 12 }}>

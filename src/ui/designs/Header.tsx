@@ -24,7 +24,7 @@ import { radius } from "@/theme/tokens";
 
 export type Chapter = "gallery" | "creators" | "favourites";
 
-const CHAPTER_PATH: Record<Chapter, string> = {
+export const CHAPTER_PATH: Record<Chapter, string> = {
   gallery: "/designs",
   creators: "/designs/creators",
   favourites: "/designs/favourites",

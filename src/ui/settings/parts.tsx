@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { type ComponentProps, type ReactNode, isValidElement, useEffect, useState } from "react";
+import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -14,6 +14,16 @@ import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
 import { border, hit, layout, radius } from "@/theme/tokens";
+import { useLayoutKind } from "@/ui/app/useWide";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
+
+import { useReportDirty, useSettingsShellContext } from "./shell";
+
+/** The settings column's widest measure in two panes (web settings content column) */
+export const SETTINGS_COLUMN = 740;
+
+/** Two panes: where the page's column sits, for the save bar to line up with it */
+const ColumnContext = createContext<{ start: number; width: number } | null>(null);
 
 /**
  * A settings page as the web shows it on a phone: "← Settings" on top, the
@@ -41,36 +51,53 @@ export function SettingsPage({
   const { palette } = useTheme();
   const { t } = useLingui();
   const insets = useSafeAreaInsets();
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+  // two panes (a wide window, the list in the side panel): the web's content
+  // column, 16 px in on a tablet, 32 / 40 on a desktop-sized window, 740 at most
+  const shell = useSettingsShellContext();
+  const kind = useLayoutKind();
+  const pane = usePaneWidth();
+  const twoPane = !!shell && kind !== "phone";
+  const padX = twoPane ? (kind === "desktop" ? 40 : 16) : layout.gutter;
+  const padTop = twoPane ? (kind === "desktop" ? 32 : 16) : layout.gutter;
+  const column = Math.max(0, Math.min(SETTINGS_COLUMN, pane.width - padX * 2));
+  // the list beside the page is the way between top-level pages; a nested page keeps its Back
+  const showBack = !twoPane || (!!onBack && onBack !== shell?.rootBack);
+  const page = (
+    <SafeAreaView onLayout={pane.onLayout} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       {/* the page ends above the keyboard (both platforms: SDK 58 Android is edge-to-edge); the save bar rides with it */}
       <KeyboardSafeScreen inset={insets.bottom}>
         {/* Return moves through the page's fields; the focused one stays above the keyboard and the save bar */}
-        <KeyboardScrollView testID={testID} revealMargin={footer ? 88 : 24} contentContainerStyle={{ padding: layout.gutter, paddingBottom: 96, gap: layout.sectionGap }}>
+        <KeyboardScrollView
+          testID={testID}
+          revealMargin={footer ? 88 : 24}
+          contentContainerStyle={{ paddingHorizontal: padX, paddingTop: padTop, paddingBottom: 96, gap: layout.sectionGap, maxWidth: twoPane ? column + padX * 2 : undefined }}
+        >
           <View style={{ gap: 4 }}>
-            <Pressable
-              testID="settings-back"
-              accessibilityRole="button"
-              onPress={() => (onBack ? onBack() : router.canGoBack() ? router.back() : router.replace("/home"))}
-              style={({ pressed }) => ({
-                minHeight: 44,
-                paddingStart: 8,
-                paddingEnd: 12,
-                marginStart: -8,
-                borderRadius: radius.md,
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 8,
-                alignSelf: "flex-start",
-                marginBottom: 12,
-                backgroundColor: pressed ? palette.field : "transparent",
-              })}
-            >
-              <Icon name="arrow-left" size="lg" color={palette.muted} />
-              <AText variant="bodyTight" weight="semibold" color={palette.muted}>
-                {backLabel ?? t`Settings`}
-              </AText>
-            </Pressable>
+            {showBack ? (
+              <Pressable
+                testID="settings-back"
+                accessibilityRole="button"
+                onPress={() => (onBack ? onBack() : router.canGoBack() ? router.back() : router.replace("/home"))}
+                style={({ pressed }) => ({
+                  minHeight: 44,
+                  paddingStart: 8,
+                  paddingEnd: 12,
+                  marginStart: -8,
+                  borderRadius: radius.md,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  alignSelf: "flex-start",
+                  marginBottom: 12,
+                  backgroundColor: pressed ? palette.field : "transparent",
+                })}
+              >
+                <Icon name="arrow-left" size="lg" color={palette.muted} />
+                <AText variant="bodyTight" weight="semibold" color={palette.muted}>
+                  {backLabel ?? t`Settings`}
+                </AText>
+              </Pressable>
+            ) : null}
             <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
               {title}
             </AText>
@@ -85,6 +112,13 @@ export function SettingsPage({
         {footer}
       </KeyboardSafeScreen>
     </SafeAreaView>
+  );
+  // two panes: the page's parts size from the column, not the window (the same tree either way,
+  // so a Split View resize across the breakpoint keeps what was typed)
+  return (
+    <ColumnContext.Provider value={twoPane ? { start: padX, width: column } : null}>
+      <PaneWidthProvider width={twoPane ? column : 0}>{page}</PaneWidthProvider>
+    </ColumnContext.Provider>
   );
 }
 
@@ -362,14 +396,17 @@ export function SaveBar({
   const { t } = useLingui();
   // every settings form with a save bar: leaving with unsaved changes asks first (web SettingsForm)
   useLeaveGuard(dirty && !saving);
+  // two panes: another page from the list beside it asks first too
+  useReportDirty(dirty && !saving);
+  // two panes: as wide as the page's column, not the pane
+  const column = useContext(ColumnContext);
   if (!dirty && !saving) return null;
   return (
     <View
       testID="save-bar"
       style={{
         position: "absolute",
-        start: 16,
-        end: 16,
+        ...(column ? { start: column.start, width: column.width } : { start: 16, end: 16 }),
         bottom: 16,
         borderRadius: radius.md,
         paddingVertical: 10,

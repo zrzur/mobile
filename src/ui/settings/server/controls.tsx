@@ -362,13 +362,18 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
  */
 
 /** The whole list screen: frame background, 12 px gutters, 16 between blocks */
-export function ListScreen({ children, testID }: { children: ReactNode; testID?: string }) {
+export function ListScreen({ children, testID, menu }: { children: ReactNode; testID?: string; menu?: boolean }) {
   const { palette } = useTheme();
+  const list = (
+    <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
+      {children}
+    </ScrollView>
+  );
+  // two panes: the list is the side panel's (ui/settings/shell), already inside the safe area
+  if (menu) return list;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: 48, gap: 16 }} {...keyboardScrollProps}>
-        {children}
-      </ScrollView>
+      {list}
     </SafeAreaView>
   );
 }
@@ -454,6 +459,7 @@ export function ListRow({
   danger,
   external,
   testID,
+  selected,
 }: {
   icon: IconName;
   title: string;
@@ -464,8 +470,10 @@ export function ListRow({
   /** opens a page outside the app */
   external?: boolean;
   testID?: string;
+  /** two panes: the page shown beside the list (the row then swaps the page, no arrow) */
+  selected?: boolean;
 }) {
-  return <GroupRow icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} chevron />;
+  return <GroupRow icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} selected={selected} chevron={selected === undefined || external} />;
 }
 
 /** A labelled row of radio chips (one choice), used inside sheets and dialogs instead of a second sheet */

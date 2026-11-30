@@ -4,7 +4,8 @@
  * flow any tile can open. On an iPad the page keeps the web's measure
  * (1200 px at most, side padding 3 % of the width between 16 and 40 px).
  */
-import { router } from "expo-router";
+import { useLingui } from "@lingui/react/macro";
+import { router, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useCallback, useState } from "react";
 import { type LayoutChangeEvent, ScrollView, View } from "react-native";
 import {
@@ -13,6 +14,9 @@ import {
 } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
+import { PageMenu } from "@/ui/app/PageMenu";
+import { FULL_PAGE_MENU_MIN_WIDTH, useSideMenuSlot } from "@/ui/app/sideMenuSlot";
+import type { IconName } from "@/ui/Icon";
 import { usePullRefresh } from "@/ui/kit";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
@@ -21,7 +25,9 @@ import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import type { CommunityItem } from "./api";
 import { DesignSheet } from "./DesignSheet";
 import { DOCK_ROOM, Dock } from "./Dock";
-import { type Chapter, DesignsHeader } from "./Header";
+import { isWallFilter, WALL_FILTERS, type WallFilter } from "./gallery";
+import { CHAPTER_PATH, type Chapter, DesignsHeader } from "./Header";
+import { useKindLabels } from "./labels";
 import { useDesignsSession } from "./hooks";
 import type { WallActions } from "./Wall";
 
@@ -31,6 +37,63 @@ export type ScreenActions = WallActions & {
   /** lists that may have changed (a design applied, a favourite saved) */
   version: number;
 };
+
+const KIND_ICONS: Record<WallFilter, IconName> = {
+  all: "squares-four",
+  looks: "sparkle",
+  decorations: "star",
+  nameplates: "identification-card",
+  effects: "lightning",
+  frames: "user-circle",
+  colours: "palette",
+  name: "text-aa",
+  community: "users-three",
+};
+
+/**
+ * A wide window: the chapters and the kinds in the side panel (web Designs
+ * sidebar). The kind lit is the one in the address (/designs/<kind>).
+ */
+function useDesignsMenu(chapter: Chapter | undefined) {
+  const { t } = useLingui();
+  const labels = useKindLabels();
+  const { slug } = useLocalSearchParams<{ slug?: string }>();
+  const kind: WallFilter | undefined = chapter !== "gallery" ? undefined : isWallFilter(slug) ? slug : "all";
+  const go = (path: string, on: boolean) => {
+    if (!on) router.replace(path as never);
+  };
+  const chapters: { id: Chapter; icon: IconName; label: string }[] = [
+    { id: "gallery", icon: "compass", label: t`Gallery` },
+    { id: "creators", icon: "paint-brush", label: t`Creators` },
+    { id: "favourites", icon: "heart", label: t`Favourites` },
+  ];
+  useSideMenuSlot(
+    <PageMenu
+      testID="designs-menu"
+      title={t`Designs`}
+      groups={[
+        {
+          rows: chapters.map((c) => {
+            const on = c.id === chapter && (c.id !== "gallery" || kind === "all");
+            return { id: c.id, icon: c.icon, label: c.label, selected: c.id === chapter, onPress: () => go(CHAPTER_PATH[c.id], on), testID: `designs-menu-${c.id}` };
+          }),
+        },
+        {
+          title: t`Kinds of designs`,
+          rows: WALL_FILTERS.map((k) => ({
+            id: k,
+            icon: KIND_ICONS[k],
+            label: labels[k],
+            selected: kind === k,
+            onPress: () => go(k === "all" ? "/designs" : `/designs/${k}`, kind === k),
+            testID: `designs-menu-kind-${k}`,
+          })),
+        },
+      ]}
+    />,
+    { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
+  );
+}
 
 /** Side padding of a Designs page this wide (its pane, not the window) */
 export const pagePadding = (width: number) =>
@@ -72,6 +135,7 @@ export function DesignsScreen({
   const pane = usePaneWidth();
   const width = pane.width;
   useDesignsSession();
+  useDesignsMenu(chapter);
   const [open, setOpen] = useState<CommunityItem | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
   const [version, setVersion] = useState(0);
