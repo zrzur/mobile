@@ -3,7 +3,7 @@ import * as ImagePicker from "expo-image-picker";
 import { Image } from "expo-image";
 import { router, Stack } from "expo-router";
 import { type ReactNode, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { errorDetails, errorText } from "@/auth/errorText";
@@ -12,7 +12,8 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthButton, BackButton, ErrorBox } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
-import { AText, Button, Icon, KeyboardFooter, PressableRow, ScreenHeader, TextField, Toggle, keyboardScrollProps, openExternal, useLeaveGuard } from "@/ui/kit";
+import { AText, Button, Icon, KeyboardFooter, PressableRow, ScreenHeader, TextField, Toggle, openExternal, useLeaveGuard } from "@/ui/kit";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 
 import { FlowArt, type FlowArtName } from "./FlowArt";
 import { InviteCard } from "./InviteCard";
@@ -301,7 +302,7 @@ export function AddServerFlow({ code }: { code?: string }) {
         <InviteCard code={inviteCode} />
       ) : (
         <>
-          <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 16, paddingBottom: 24 + (step === "start" ? insets.bottom : 0) }} {...keyboardScrollProps}>
+          <KeyboardScrollView contentContainerStyle={{ flexGrow: 1, padding: 16, paddingBottom: 24 + (step === "start" ? insets.bottom : 0) }}>
             {step === "start" ? (
               <View style={{ flexGrow: 1 }} testID="create-start">
                 <AText variant="body" color={palette.fg2} style={{ marginBottom: 16 }}>
@@ -488,7 +489,7 @@ export function AddServerFlow({ code }: { code?: string }) {
                 />
               </View>
             )}
-          </ScrollView>
+          </KeyboardScrollView>
           {step === "yours" ? (
             <Footer onBack={busy ? undefined : goBack}>
               <AuthButton status={busy ? "submitting" : "ready"} disabled={!busy && (!typed || !agreed)} onPress={() => void create()} testID="create-submit">

@@ -4,7 +4,7 @@ import type { Message } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -15,7 +15,7 @@ import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { type ExtraRow, extraRows } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
-import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
+import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
 import { showToast } from "@/chat/overlays";
 import { RichComposer } from "@/chat/RichComposer";
@@ -87,6 +87,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   const [highlight, setHighlight] = useState<string>();
   const list = useRef<FlashListRef<ListRow>>(null);
   const pinned = useRef(true);
+  // the newest message stays on the box frame by frame while the keyboard or the "+" panel moves it
+  const pin = useChatPin(list, useSafeAreaInsets().bottom);
   useOutboxFlush();
   useInteractions(client);
   const outbox = useOutbox(id);
@@ -112,6 +114,18 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
     const last = metas[metas.length - 1];
     return [...built, ...extraRows(visibleEntries(outbox, new Set(ids)), interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
   }, [ids, atStart, atEnd, client, outbox, interactions, selfId]);
+
+  // the first frames after opening (the cached page, then the fresh one): the list settles at its
+  // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    if (!atEnd || !pinned.current || Date.now() - openedAt.current > 3000) return;
+    const frame = requestAnimationFrame(() => pin.settleAtEnd());
+    return () => cancelAnimationFrame(frame);
+  }, [rows, atEnd, pin]);
 
   // mark as read while the newest messages are on screen
   const lastId = ids[ids.length - 1];
@@ -143,13 +157,23 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   const toPresent = useCallback(async () => {
     if (!atEnd) await present();
     pinned.current = true;
+    pin.setPinned(true);
     requestAnimationFrame(() => list.current?.scrollToEnd({ animated: true }));
-  }, [atEnd, present]);
+  }, [atEnd, present, pin]);
   const unseen = away ? countNewer(ids, seen) : 0;
 
   const onLongPress = useCallback((m: Message) => setSheet(m), []);
   const onReply = useCallback((m: Message) => setMode({ kind: "reply", message: m, mention: true }), []);
   const [reactTo, setReactTo] = useState<Message | null>(null);
+  // Up in an empty box (a hardware keyboard): edit your last message, as on the web
+  const editLast = useCallback(() => {
+    for (let i = ids.length - 1; i >= 0; i--) {
+      const m = client.messages.get(ids[i]);
+      if (!m || m.authorId !== selfId || m.systemMessage || !m.content) continue;
+      setMode({ kind: "edit", message: m });
+      return;
+    }
+  }, [ids, client, selfId]);
 
   const canWrite = !!head && head.access === "allowed" && (!head.locked || head.moderator);
   let notice: string | null = null;
@@ -211,16 +235,25 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               onStartReachedThreshold={0.5}
               onEndReached={atEnd ? undefined : loadNewer}
               onEndReachedThreshold={0.5}
-              onLayout={() => {
-                // the keyboard (or the "+" panel) changed the list's height: keep the newest in view
+              onLoad={pin.settleAtEnd}
+              onLayout={(e) => {
+                pin.onListHeight(e.nativeEvent.layout.height);
+                pin.attach();
+                // the list's height changed (the box grew, a notice came): keep the newest in view
                 if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
               }}
-              onScrollBeginDrag={dismissComposerPanel}
+              onContentSizeChange={pin.onContentSizeChange}
+              onScrollBeginDrag={() => {
+                dismissComposerPanel();
+                pin.onScrollBeginDrag();
+              }}
+              onScrollEndDrag={pin.onScrollEndDrag}
               contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8 }}
               onScroll={(e) => {
                 const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
                 const gap = contentSize.height - contentOffset.y - layoutMeasurement.height;
                 pinned.current = gap < 48;
+                pin.setPinned(gap < 48 && atEnd);
                 const far = gap > 600;
                 if (far !== away) {
                   setAway(far);
@@ -283,6 +316,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             placeholder={t`Message ${head ? head.name : ""}`}
             mode={mode}
             onClearMode={() => setMode(null)}
+            onEditLast={editLast}
+            pin={pin}
             onSent={() => void toPresent()}
           />
         ) : notice ? (

@@ -190,6 +190,8 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
                         aria-invalid={!!labelError}
                         value={o.label}
                         maxLength={80}
+                      keyboardAppearance={palette.dark ? "dark" : "light"}
+                      returnKeyType="done"
                         placeholder={t`Gaming`}
                         placeholderTextColor={palette.muted}
                         editable={!disabled}

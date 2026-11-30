@@ -614,6 +614,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
                 spellCheck={false}
                 autoComplete="off"
                 returnKeyType="done"
+                keyboardAppearance={palette.dark ? "dark" : "light"}
                 onSubmitEditing={() => void save()}
                 onFocus={() => setFocused(true)}
                 onBlur={() => {

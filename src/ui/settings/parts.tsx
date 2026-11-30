@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ComponentProps, type ReactNode, isValidElement, useEffect, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
@@ -10,7 +10,7 @@ import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { haptics } from "@/ui/kit/haptics";
-import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
 import { border, hit, layout, radius } from "@/theme/tokens";
@@ -45,7 +45,8 @@ export function SettingsPage({
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       {/* the page ends above the keyboard (both platforms: SDK 58 Android is edge-to-edge); the save bar rides with it */}
       <KeyboardSafeScreen inset={insets.bottom}>
-        <ScrollView testID={testID} contentContainerStyle={{ padding: layout.gutter, paddingBottom: 96, gap: layout.sectionGap }} {...keyboardScrollProps}>
+        {/* Return moves through the page's fields; the focused one stays above the keyboard and the save bar */}
+        <KeyboardScrollView testID={testID} revealMargin={footer ? 88 : 24} contentContainerStyle={{ padding: layout.gutter, paddingBottom: 96, gap: layout.sectionGap }}>
           <View style={{ gap: 4 }}>
             <Pressable
               testID="settings-back"
@@ -80,7 +81,7 @@ export function SettingsPage({
             ) : null}
           </View>
           <View style={{ gap: 32 }}>{children}</View>
-        </ScrollView>
+        </KeyboardScrollView>
         {footer}
       </KeyboardSafeScreen>
     </SafeAreaView>

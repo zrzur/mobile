@@ -11,7 +11,9 @@
  *   dismisses (a soft tap);
  * - `detents` (fractions of the height, e.g. [0.5, 1]) give a resizable
  *   sheet; without them it is as tall as its content, at most 78 %;
- * - rides up with the keyboard on its curve; never under the home indicator;
+ * - rides up with the keyboard on its curve, and gets shorter so its top stays
+ *   on screen; the focused field scrolls into view and Return moves to the
+ *   next field (kit/keyboard FormScope); never under the home indicator;
  * - closes on a scrim tap, Android Back and the VoiceOver escape gesture;
  * - hides while its screen is not in front (`visible && focused`): a page
  *   that lost focus cannot re-render its own state, so a sheet left open
@@ -35,7 +37,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 
 import { GestureRoot } from "./GestureRoot";
 import { haptics } from "./haptics";
-import { KEYBOARD_OPTIONS, keyboardScrollProps } from "./keyboard";
+import { FormScope, KEYBOARD_OPTIONS, keyboardScrollProps, useRevealInScroll } from "./keyboard";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
 import { radius } from "@/theme/tokens";
@@ -164,6 +166,7 @@ function SheetBody({
   const base = useSharedValue(0);
   const scrollY = useSharedValue(0);
   const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const { scroll: revealScroll, onScroll: revealOnScroll, reveal: revealField } = useRevealInScroll();
 
   // in and out
   useEffect(() => {
@@ -248,11 +251,20 @@ function SheetBody({
     opacity: fade.get() * interpolate(y.get(), [top, closed], [1, 0], Extrapolation.CLAMP),
   }));
   const frame = useAnimatedStyle(() => ({ paddingBottom: keyboard.height.get() }));
-  const panel = useAnimatedStyle(() => ({
-    opacity: fade.get(),
-    transform: [{ translateY: y.get() }],
-    paddingBottom: keyboard.height.get() > 0 ? 12 : 16 + insets.bottom,
-  }));
+  const tallest = panelHeight ?? Math.round(windowHeight * maxShare);
+  const topRoom = windowHeight - insets.top - 8;
+  const panel = useAnimatedStyle(() => {
+    const k = keyboard.height.get();
+    // with the keyboard up the sheet gets shorter, so its top stays under the status bar
+    const cap = k > 0 ? Math.max(120, Math.min(tallest, topRoom - k)) : tallest;
+    return {
+      opacity: fade.get(),
+      transform: [{ translateY: y.get() }],
+      paddingBottom: k > 0 ? 12 : 16 + insets.bottom,
+      maxHeight: cap,
+      ...(panelHeight ? { height: Math.min(panelHeight, cap) } : null),
+    };
+  });
 
   const canStep = points.length > 1;
   const handle = !!handleOnly && !scroll;
@@ -295,6 +307,7 @@ function SheetBody({
             style={{ alignSelf: "stretch", height: 16 }}
           />
           <GHScrollView
+            ref={revealScroll}
             simultaneousWith={pan}
             contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
             bounces={false}
@@ -302,13 +315,14 @@ function SheetBody({
             scrollEventThrottle={16}
             onScroll={(e) => {
               scrollY.set(e.nativeEvent.contentOffset.y);
+              revealOnScroll(e);
             }}
           >
-            {children}
+            <FormScope reveal={revealField}>{children}</FormScope>
           </GHScrollView>
         </>
       ) : (
-        children
+        <FormScope>{children}</FormScope>
       )}
       {handle ? (
         <GestureDetector gesture={pan}>

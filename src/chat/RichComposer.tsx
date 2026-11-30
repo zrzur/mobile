@@ -49,7 +49,8 @@ export function RichComposer(props: Props) {
       icon: "gif",
       label: t`GIF picker`,
       onPress: (tools) => {
-        tools.closePanel();
+        // the sheet opens over the box; the space under it keeps its height meanwhile
+        tools.holdSpace();
         setGif(true);
       },
     });
@@ -72,7 +73,7 @@ export function RichComposer(props: Props) {
       icon: "list-checks",
       label: t`Create poll`,
       onPress: (tools) => {
-        tools.closePanel();
+        tools.holdSpace();
         setPoll(true);
       },
     });
@@ -115,13 +116,24 @@ export function RichComposer(props: Props) {
       {rules?.gifs ? (
         <GifPickerSheet
           visible={gif}
-          onClose={() => setGif(false)}
+          onClose={() => {
+            setGif(false);
+            tools.current?.releaseSpace();
+          }}
           onSend={(url) => {
             void tools.current?.sendNow(url);
           }}
         />
       ) : null}
-      {poll ? <PollCreateSheet channel={channel} visible onClose={() => setPoll(false)} onPosted={props.onSent} /> : null}
+      {poll ? <PollCreateSheet
+          channel={channel}
+          visible
+          onClose={() => {
+            setPoll(false);
+            tools.current?.releaseSpace(false);
+          }}
+          onPosted={props.onSent}
+        /> : null}
     </>
   );
 }

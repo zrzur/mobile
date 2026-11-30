@@ -4,12 +4,12 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-native";
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/ui/kit/Chip";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
-import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { confirmDiscard } from "@/ui/kit/leaveGuard";
 
 import { describeError } from "@/auth/errorText";
@@ -282,7 +282,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
             </AText>
             <HeaderButton icon="x" label={t`Close`} onPress={close} />
           </View>
-          <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 32 }} {...keyboardScrollProps}>
+          <KeyboardScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 32 }}>
             <Section title={t`Details`}>
               {!existing ? (
                 <Choices
@@ -492,7 +492,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 </AText>
               </View>
             ) : null}
-          </ScrollView>
+          </KeyboardScrollView>
           <View style={{ flexDirection: "row", gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             {footerButton(t`Cancel`, close, "text", "server-event-cancel")}
             {!existing ? footerButton(t({ message: "Save draft", context: "event editor" }), () => void save(true), "secondary", "server-event-draft") : null}

@@ -313,6 +313,8 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     value={value}
                     onChangeText={(v) => setColour(f.key, v)}
                     maxLength={7}
+                keyboardAppearance={palette.dark ? "dark" : "light"}
+                returnKeyType="done"
                     placeholder={t`Automatic`}
                     placeholderTextColor={palette.muted}
                     autoCapitalize="none"
@@ -625,6 +627,8 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               value={colourOf(colourSheet.key)}
               onChangeText={(v) => setColour(colourSheet.key, v)}
               maxLength={7}
+                keyboardAppearance={palette.dark ? "dark" : "light"}
+                returnKeyType="done"
               placeholder={t`Automatic`}
               placeholderTextColor={palette.muted}
               autoCapitalize="none"

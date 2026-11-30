@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { type ReactNode, forwardRef, useEffect, useState } from "react";
+import { type ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import {
   Pressable,
   Text,
@@ -18,6 +18,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
+import { useFormField } from "../kit/keyboard";
 import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
@@ -222,6 +223,12 @@ export function FieldError({ children }: { children: string }) {
  * starts on the right even in the English app); fields that only hold Latin
  * text (password, email, URL, numbers, one-time codes, or `latin`) run left
  * to right once typed.
+ *
+ * In a form (kit/keyboard FormScope: sheets, settings pages,
+ * KeyboardScrollView) Return says Next and moves to the field below, the
+ * last says Done, and the focused field scrolls into view above the
+ * keyboard. Email, URL and password fields are never capitalised or
+ * corrected, and passwords tell the system what they are (autofill).
  */
 export const TextField = forwardRef<
   TextInputInstance,
@@ -239,6 +246,19 @@ export const TextField = forwardRef<
   const { t, i18n } = useLingui();
   const [focused, setFocused] = useState(false);
   const [shown, setShown] = useState(false);
+  // the field itself, for the form (Next, scroll into view), and the caller's ref
+  const own = useRef<TextInputInstance | null>(null);
+  const setRef = useCallback(
+    (node: TextInputInstance | null) => {
+      own.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
+  );
+  // the form moves on with Return unless the screen says what Return does
+  const form = useFormField(own, !multiline && rest.returnKeyType === undefined && rest.onSubmitEditing === undefined && rest.editable !== false);
+  const plain = password || rest.keyboardType === "email-address" || rest.keyboardType === "url" || rest.inputMode === "email" || rest.inputMode === "url";
   // an uncontrolled field (no value) still follows what is typed
   const [typed, setTyped] = useState<string | undefined>(undefined);
   const dirStyle = inputDirStyle(rest.value ?? typed ?? rest.defaultValue, { latin: latin || password || isLatinInput(rest) });
@@ -260,7 +280,7 @@ export const TextField = forwardRef<
         }}
       >
         <TextInput
-          ref={ref}
+          ref={setRef}
           accessibilityLabel={label}
           aria-invalid={!!error}
           placeholderTextColor={palette.muted}
@@ -271,11 +291,17 @@ export const TextField = forwardRef<
           // the keyboard follows the app's theme; passwords are never corrected or capitalised;
           // single-line fields close with Done unless the form asks for Next or Go
           keyboardAppearance={palette.dark ? "dark" : "light"}
-          autoCapitalize={password ? "none" : undefined}
-          autoCorrect={password ? false : undefined}
-          returnKeyType={multiline ? undefined : "done"}
+          autoCapitalize={plain ? "none" : undefined}
+          autoCorrect={plain ? false : undefined}
+          spellCheck={plain ? false : undefined}
+          textContentType={password ? "password" : undefined}
+          autoComplete={password ? "current-password" : undefined}
+          returnKeyType={multiline ? undefined : (form.returnKeyType ?? "done")}
+          submitBehavior={multiline ? undefined : form.submitBehavior}
+          onSubmitEditing={form.onSubmit}
           onFocus={(e) => {
             setFocused(true);
+            form.scope?.reveal?.(own);
             onFocus?.(e);
           }}
           onBlur={(e) => {

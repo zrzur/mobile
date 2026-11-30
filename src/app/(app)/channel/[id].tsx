@@ -6,13 +6,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, I18nManager, Pressable, useWindowDimensions, View } from "react-native";
 import Animated, { Easing, FadeIn, Keyframe } from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
-import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
+import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
@@ -203,6 +203,8 @@ export default function ChannelScreen() {
   const list = useRef<FlashListRef<ListRow>>(null);
   // the reader is at the very bottom: the list stays there while the keyboard moves it
   const pinned = useRef(true);
+  // …frame by frame, on the UI thread, while the keyboard or the "+" panel moves the box
+  const pin = useChatPin(list, useSafeAreaInsets().bottom);
   const scrollTarget = useRef<string | undefined>(undefined);
   // which message rows are on screen: media in rows that left it pauses
   const [visibleRows] = useState(createVisibleRows);
@@ -246,6 +248,18 @@ export default function ChannelScreen() {
     return [...built, ...extraRows(pending, interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
   }, [ids, atStart, atEnd, client, lastRead.id, outbox, interactions, selfId]);
 
+  // the first frames after opening (the cached page, then the fresh one): the list settles at its
+  // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    if (!atEnd || !pinned.current || Date.now() - openedAt.current > 3000) return;
+    const frame = requestAnimationFrame(() => pin.settleAtEnd());
+    return () => cancelAnimationFrame(frame);
+  }, [rows, atEnd, pin]);
+
   // mark as read while the newest messages are on screen
   const lastId = ids[ids.length - 1];
   // only while the app is in front: a locked screen or the app switcher keeps the socket open, but nobody reads
@@ -277,6 +291,11 @@ export default function ChannelScreen() {
     return () => clearTimeout(timer);
   }, [highlight]);
 
+  // the rows through a ref: `jump` goes to every row, and must not change with each new message
+  const rowsRef = useRef(rows);
+  useEffect(() => {
+    rowsRef.current = rows;
+  });
   const jump = useCallback(
     async (target: string) => {
       const landing = await jumpTo(target);
@@ -284,14 +303,26 @@ export default function ChannelScreen() {
       scrollTarget.current = landing;
       setHighlight(landing);
       // already loaded: the rows don't change, so scroll now
-      const index = rows.findIndex((r) => r.kind === "message" && r.id === landing);
+      const index = rowsRef.current.findIndex((r) => r.kind === "message" && r.id === landing);
       if (index >= 0) {
         scrollTarget.current = undefined;
         list.current?.scrollToIndex({ index, viewPosition: 0.4, animated: true });
       }
     },
-    [jumpTo, rows],
+    [jumpTo],
   );
+
+  // Up in an empty box (a hardware keyboard): edit your last message, as on the web
+  const editLast = useCallback(() => {
+    for (let i = ids.length - 1; i >= 0; i--) {
+      const m = client.messages.get(ids[i]);
+      if (!m || m.authorId !== selfId || m.systemMessage || !m.content) continue;
+      setMode({ kind: "edit", message: m });
+      const index = rowsRef.current.findIndex((r) => r.kind === "message" && r.id === m.id);
+      if (index >= 0) requestAnimationFrame(() => list.current?.scrollToIndex({ index, viewPosition: 0.8, animated: true }));
+      return;
+    }
+  }, [ids, client, selfId]);
 
   const toPresent = useCallback(async () => {
     if (!atEnd) await present();
@@ -395,11 +426,19 @@ export default function ChannelScreen() {
                 }
                 keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
-                onLayout={() => {
-                  // the keyboard (or the "+" panel) changed the list's height: keep the newest in view
+                onLoad={pin.settleAtEnd}
+                onLayout={(e) => {
+                  pin.onListHeight(e.nativeEvent.layout.height);
+                  pin.attach();
+                  // the list's height changed (the box grew, a bar came): keep the newest in view
                   if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
                 }}
-                onScrollBeginDrag={dismissComposerPanel}
+                onContentSizeChange={pin.onContentSizeChange}
+                onScrollBeginDrag={() => {
+                  dismissComposerPanel();
+                  pin.onScrollBeginDrag();
+                }}
+                onScrollEndDrag={pin.onScrollEndDrag}
                 maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
                 onStartReached={loadOlder}
                 onStartReachedThreshold={0.5}
@@ -410,6 +449,7 @@ export default function ChannelScreen() {
                   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
                   const gap = contentSize.height - contentOffset.y - layoutMeasurement.height;
                   pinned.current = gap < 48;
+                  pin.setPinned(gap < 48 && atEnd);
                   const far = gap > 600;
                   if (far !== away) {
                     setAway(far);
@@ -501,11 +541,14 @@ export default function ChannelScreen() {
                   placeholder={placeholder}
                   mode={mode}
                   onClearMode={() => setMode(null)}
+                  onEditLast={editLast}
+                  pin={pin}
                   onToggleMention={() => setMode((m) => (m?.kind === "reply" ? { ...m, mention: !m.mention } : m))}
                   onSent={() => {
                     markStarted(id);
                     setLastRead({ known: true });
                     pinned.current = true;
+                    pin.setPinned(true);
                     void toPresent();
                   }}
                 />

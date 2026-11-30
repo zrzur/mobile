@@ -7,7 +7,8 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { Keyframe, useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { KeyboardState, Keyframe, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
@@ -22,6 +23,8 @@ import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
 import { AText, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
+import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
 
@@ -37,7 +40,8 @@ import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState
 import type { OutboxFile } from "./outbox/rules";
 import { sendMessage as queueMessage } from "./outbox/store";
 import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
-import { type Suggestion, Suggestions } from "./Suggestions";
+import { type Suggestion, Suggestions, suggestionsFor } from "./Suggestions";
+import type { ChatPin } from "./keyboardPin";
 import type { PickedFile } from "./upload";
 import { radius } from "@/theme/tokens";
 import { isRTL } from "@/ui/kit/direction";
@@ -143,6 +147,14 @@ export type ComposerTools = {
   sendFile: (file: PickedFile) => void;
   /** Close the "+" panel */
   closePanel: () => void;
+  /**
+   * A sheet opens over the box (GIFs, a poll): the space under the box keeps
+   * its height (the keyboard's or the panel's) while the sheet is up, so the
+   * box does not drop behind it; `releaseSpace` when it closes (the keyboard
+   * comes back if it was up).
+   */
+  holdSpace: () => void;
+  releaseSpace: (refocus?: boolean) => void;
 };
 
 type DraftFile = OutboxFile & { id: string };
@@ -180,8 +192,11 @@ function useKeyboardHeight() {
   );
 }
 
-/** The panel's height: the keyboard's, so swapping them moves nothing */
-const panelHeight = (bottomInset: number) => Math.max(260, (lastKeyboard || 300) - bottomInset);
+/** The panel's height: the keyboard's last height over the safe area, so swapping them moves nothing */
+const panelHeight = (keyboardSpace: number, bottomInset: number) => Math.max(260, keyboardSpace > 0 ? keyboardSpace : (lastKeyboard || 300) - bottomInset);
+
+/** A sheet's exit (SheetModal, 250 ms) before the keyboard may come back */
+const AFTER_SHEET_MS = 300;
 
 /** The image on the clipboard, saved as a PNG in the cache (undefined when there is none) */
 async function clipboardImageFile(): Promise<PickedFile | undefined> {
@@ -514,6 +529,8 @@ export function Composer({
   replacement,
   idleButton,
   onTools,
+  onEditLast,
+  pin,
 }: {
   channel: Channel;
   placeholder: string;
@@ -528,6 +545,10 @@ export function Composer({
   /** drawn in Send's place while the box is empty and has no files (web: the microphone) */
   idleButton?: ReactNode;
   onTools?: (tools: ComposerTools) => void;
+  /** Up arrow in an empty box (a hardware keyboard): edit your last message (web onEditLastMessage) */
+  onEditLast?: () => void;
+  /** the chat list's pin (chat/keyboardPin): it follows the space under the box frame by frame */
+  pin?: ChatPin;
 }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
@@ -613,30 +634,112 @@ export function Composer({
   );
   const showBotCommands = query !== undefined && focused && !(builtinTrigger && commands.status !== "loading" && commands.status !== "error" && !botMatches);
 
-  // the keyboard's space under the box, frame by frame; the panel takes it when open
-  const keyboard = useAnimatedKeyboard();
-  const panel = useSharedValue(0);
+  // the keyboard's space under the box, frame by frame; the panel takes it when open.
+  // Android is edge-to-edge (SDK 58): the same options as every other keyboard reader,
+  // so the height counts from the screen bottom like on iOS and the window is left alone
+  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const ownPanel = useSharedValue(0);
+  const panel = pin?.panel ?? ownPanel;
   const bottomInset = insets.bottom;
-  const space = useAnimatedStyle(() => ({ height: Math.max(keyboard.height.get() - bottomInset, panel.get()) }));
-  const panelH = panelHeight(bottomInset);
+  const space = useAnimatedStyle(() => ({ height: composerSpace(keyboard.height.get(), panel.get(), bottomInset) }));
+  // the keyboard's last settled height over the safe area (the panel takes exactly that)
+  const keyboardSpace = useSharedValue(0);
+  // the keyboard is coming up in the panel's place: the panel's space goes once it is covered
+  const handOver = useSharedValue(false);
+  // the tiles stay drawn while their space closes, so it does not go blank first
+  const [lingering, setLingering] = useState(false);
+  const OPEN = KeyboardState.OPEN;
+  useAnimatedReaction(
+    () => ({ h: keyboard.height.get(), open: keyboard.state.get() === OPEN }),
+    ({ h, open }) => {
+      if (open && h - bottomInset > 0) keyboardSpace.set(h - bottomInset);
+      if (!handOver.get()) return;
+      if (keyboardCoversPanel(h, bottomInset, panel.get(), open)) {
+        handOver.set(false);
+        // covered: drop it at once; a smaller keyboard (a hardware keyboard's bar): ease down to it
+        panel.set(h - bottomInset >= panel.get() - 0.5 || reduceMotion ? 0 : withTiming(0, { duration: 250 }));
+        scheduleOnRN(setLingering, false);
+      }
+    },
+    [bottomInset, reduceMotion],
+  );
+  const [panelH, setPanelH] = useState(() => panelHeight(0, bottomInset));
 
   const openPanel = () => {
     setPasteHidden(false);
     void Clipboard.hasImageAsync().then(setClipboardImage, () => setClipboardImage(false));
+    handOver.set(false);
+    const h = panelHeight(keyboardSpace.get(), bottomInset);
+    setPanelH(h);
     if (Keyboard.isVisible()) {
       // the panel takes the keyboard's place without a jump
-      panel.set(panelH);
+      panel.set(h);
       Keyboard.dismiss();
-    } else panel.set(reduceMotion ? panelH : withTiming(panelH, { duration: 250 }));
+    } else panel.set(reduceMotion ? h : withTiming(h, { duration: 250 }));
     setAdding(true);
   };
   const closePanel = useCallback(
     (forKeyboard = false) => {
       setAdding(false);
-      // when the keyboard comes up in its place, the space shrinks once it is there
-      if (!forKeyboard) panel.set(reduceMotion ? 0 : withTiming(0, { duration: 250 }));
+      if (panel.get() <= 0) return;
+      setLingering(true);
+      if (forKeyboard) {
+        // the keyboard comes up in its place: the space goes once the keyboard covers it
+        handOver.set(true);
+        return;
+      }
+      handOver.set(false);
+      if (reduceMotion) {
+        panel.set(0);
+        setLingering(false);
+      } else {
+        panel.set(
+          withTiming(0, { duration: 250 }, (done) => {
+            if (done) scheduleOnRN(setLingering, false);
+          }),
+        );
+      }
     },
-    [panel, reduceMotion],
+    [panel, handOver, reduceMotion],
+  );
+
+  // a sheet over the box (emoji, GIFs, commands, a poll): the space under the box keeps its height
+  // while it is up, and the keyboard comes back afterwards if it was up
+  const heldFrom = useRef<"keyboard" | "panel" | null>(null);
+  const holdSpace = useCallback(() => {
+    const keyboardUp = Keyboard.isVisible();
+    const now = composerSpace(keyboard.height.get(), panel.get(), bottomInset);
+    setAdding(false);
+    handOver.set(false);
+    if (now <= 0) {
+      heldFrom.current = null;
+      return;
+    }
+    heldFrom.current = keyboardUp ? "keyboard" : "panel";
+    setLingering(!keyboardUp);
+    panel.set(now);
+    if (keyboardUp) Keyboard.dismiss();
+  }, [keyboard, panel, handOver, bottomInset]);
+  const releaseSpace = useCallback(
+    (refocus = true) => {
+      const from = heldFrom.current;
+      heldFrom.current = null;
+      if (!from) return;
+      if (from === "keyboard" && refocus) {
+        // after the sheet's exit (one Modal at a time on iOS); the keyboard takes the held space over
+        setTimeout(() => {
+          handOver.set(true);
+          input.current?.focus();
+          // the keyboard did not come (the screen moved on): let the space go
+          setTimeout(() => {
+            if (!Keyboard.isVisible() && heldFrom.current === null) closePanel();
+          }, 700);
+        }, AFTER_SHEET_MS);
+        return;
+      }
+      closePanel();
+    },
+    [handOver, closePanel],
   );
   useEffect(() => {
     const listener = () => closePanel();
@@ -645,10 +748,6 @@ export function Composer({
       panelListeners.delete(listener);
     };
   }, [closePanel]);
-  useEffect(() => {
-    // the keyboard is up: the panel's space is not needed any more
-    if (keyboardHeight > 0) panel.set(0);
-  }, [keyboardHeight, panel]);
 
   function change(value: string) {
     setText(value);
@@ -784,6 +883,39 @@ export function Composer({
     }
   }
 
+  /**
+   * A hardware keyboard, as on the web (TextEditor2): Enter sends (inside a
+   * ``` code block it starts a new line), Shift+Enter starts a new line, Up
+   * in an empty box edits your last message, Escape leaves a reply or an
+   * edit, Tab takes the first suggestion. Only the web build gets these
+   * keys: on iOS and Android a TextInput reports only the typed character
+   * (Return is "Enter" from the on-screen keyboard too, without Shift), and
+   * no Escape, arrows or Tab, so there Return keeps starting a new line.
+   */
+  function onHardwareKey(e: { nativeEvent: unknown; preventDefault?: () => void }) {
+    const key = e.nativeEvent as { key: string; shiftKey?: boolean; isComposing?: boolean; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean };
+    if (key.isComposing) return;
+    const stop = () => (e as { preventDefault?: () => void }).preventDefault?.();
+    if (key.key === "Enter" && !key.shiftKey) {
+      const before = text.slice(0, selection.start);
+      if ((before.match(/```/g)?.length ?? 0) % 2 === 1) return;
+      stop();
+      void send();
+    } else if (key.key === "ArrowUp" && !text && !editing && onEditLast && !key.shiftKey) {
+      stop();
+      onEditLast();
+    } else if (key.key === "Escape" && mode) {
+      stop();
+      if (mode.kind === "edit") setText("");
+      onClearMode();
+    } else if (key.key === "Tab" && !key.shiftKey && trigger) {
+      const first = suggestionsFor(client, channel, trigger)[0];
+      if (!first) return;
+      stop();
+      pickSuggestion(first);
+    }
+  }
+
   function insertText(value: string) {
     const at = Math.min(selection.start, text.length);
     const end = Math.min(selection.end, text.length);
@@ -813,6 +945,8 @@ export function Composer({
     },
     sendFile: (file) => void send([file]),
     closePanel: () => closePanel(),
+    holdSpace,
+    releaseSpace,
   };
 
   useEffect(() => {
@@ -837,7 +971,7 @@ export function Composer({
 
   /** The commands sheet (the "+" tile and the row button); typing "/" keeps the list above the box */
   function openCommands() {
-    closePanel();
+    holdSpace();
     Keyboard.dismiss();
     setCommandSheet(true);
   }
@@ -845,6 +979,8 @@ export function Composer({
   /** A command picked in the sheet: the sheet leaves first, then it runs or its form opens */
   function pickFromSheet(c: ApplicationCommand) {
     setCommandSheet(false);
+    // a command runs or its form opens: the keyboard does not come back
+    releaseSpace(false);
     // one Modal at a time on iOS: the form opens once the sheet's exit ran (MessageSheet afterSheet)
     setTimeout(() => chooseCommand(c), 280);
   }
@@ -1055,18 +1191,8 @@ export function Composer({
                   submitBehavior="newline"
                   autoCapitalize="sentences"
                   keyboardAppearance={palette.dark ? "dark" : "light"}
-                  // a hardware keyboard in the web build: Enter sends, Shift+Enter starts a new line
-                  onKeyPress={
-                    Platform.OS === "web"
-                      ? (e) => {
-                          const key = e.nativeEvent as unknown as { key: string; shiftKey?: boolean };
-                          if (key.key === "Enter" && !key.shiftKey) {
-                            (e as unknown as { preventDefault?: () => void }).preventDefault?.();
-                            void send();
-                          }
-                        }
-                      : undefined
-                  }
+                  // a hardware keyboard (web build): see onHardwareKey
+                  onKeyPress={Platform.OS === "web" ? onHardwareKey : undefined}
                   rows={Platform.OS === "web" ? 1 : undefined}
                   onFocus={() => {
                     setFocused(true);
@@ -1108,7 +1234,8 @@ export function Composer({
                   accessibilityRole="button"
                   accessibilityLabel={t`Open emoji picker`}
                   onPress={() => {
-                    closePanel();
+                    // the picker opens over the box; the box stays where it is behind it
+                    holdSpace();
                     setEmoji(true);
                   }}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
@@ -1135,7 +1262,7 @@ export function Composer({
       </View>
       {/* the keyboard's place: follows it frame by frame; the "+" panel lives here */}
       <Animated.View style={[{ overflow: "hidden" }, space]}>
-        {adding ? (
+        {adding || lingering ? (
           <ScrollView
             testID="composer-add-panel"
             style={{ height: panelH }}
@@ -1148,8 +1275,25 @@ export function Composer({
           </ScrollView>
         ) : null}
       </Animated.View>
-      <EmojiPicker visible={emoji} onClose={() => setEmoji(false)} testID="composer-emoji-picker" onPick={(entry: EmojiEntry) => insertText(entryText(entry))} />
-      <CommandSheet visible={commandSheet} load={commands} nsfw={rules?.nsfw} onClose={() => setCommandSheet(false)} onPick={pickFromSheet} />
+      <EmojiPicker
+        visible={emoji}
+        onClose={() => {
+          setEmoji(false);
+          releaseSpace();
+        }}
+        testID="composer-emoji-picker"
+        onPick={(entry: EmojiEntry) => insertText(entryText(entry))}
+      />
+      <CommandSheet
+        visible={commandSheet}
+        load={commands}
+        nsfw={rules?.nsfw}
+        onClose={() => {
+          setCommandSheet(false);
+          releaseSpace();
+        }}
+        onPick={pickFromSheet}
+      />
       {command ? (
         <CommandForm
           channel={channel}

@@ -266,6 +266,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
             onChangeText={setText}
             onSubmitEditing={() => setQuery(text)}
             returnKeyType="search"
+                keyboardAppearance={palette.dark ? "dark" : "light"}
             autoFocus={!initialQuery}
             autoCorrect={false}
             autoCapitalize="none"

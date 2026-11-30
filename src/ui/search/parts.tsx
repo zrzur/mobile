@@ -240,6 +240,8 @@ export function SheetField({
         onChangeText={onChange}
         maxLength={max}
         multiline={!!lines}
+        keyboardAppearance={palette.dark ? "dark" : "light"}
+        returnKeyType={lines ? undefined : "done"}
         numberOfLines={lines}
         autoFocus={autoFocus}
         placeholder={placeholder}
