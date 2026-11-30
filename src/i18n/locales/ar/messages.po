@@ -27,11 +27,11 @@ msgstr "يحتاج «{name}» إلى رقم."
 
 #: src/chat/rich/PollEnded.tsx
 msgid "“{text}”"
-msgstr "“{text}”"
+msgstr "«{text}»"
 
 #: src/ui/search/searchLabels.ts
 msgid "\"{value}\" is not a day. Write it like 2026-11-09."
-msgstr "\"{value}\" ليس يوماً صالحاً. اكتبه هكذا: 2026-11-09."
+msgstr "\"{value}\" ليس تاريخ يوم. اكتبه هكذا: 2026-11-09."
 
 #: src/chat/MessageRow.tsx
 msgid "(edited)"
@@ -60,17 +60,17 @@ msgstr "[أمس الساعة] LT"
 #. placeholder {0}: seats.waiting
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, =0 {Full} one {Full · # on the waiting list} other {Full · # on the waiting list}}"
-msgstr "{0, plural, =0 {ممتلئة} one {ممتلئة · # في قائمة الانتظار} two {ممتلئة · # في قائمة الانتظار} few {ممتلئة · # في قائمة الانتظار} many {ممتلئة · # في قائمة الانتظار} other {ممتلئة · # في قائمة الانتظار}}"
+msgstr "{0, plural, =0 {ممتلئة} one {ممتلئة · واحد في قائمة الانتظار} two {ممتلئة · اثنان في قائمة الانتظار} few {ممتلئة · # في قائمة الانتظار} many {ممتلئة · # في قائمة الانتظار} other {ممتلئة · # في قائمة الانتظار}}"
 
 #. placeholder {0}: seats.waiting
 #: src/ui/events/EventCard.tsx
 msgid "{0, plural, =0 {Full} one {Full · # waiting} other {Full · # waiting}}"
-msgstr "{0, plural, =0 {ممتلئة} one {ممتلئة · # ينتظر} two {ممتلئة · # ينتظران} few {ممتلئة · # ينتظرون} many {ممتلئة · # ينتظرون} other {ممتلئة · # ينتظرون}}"
+msgstr "{0, plural, =0 {ممتلئة} one {ممتلئة · واحد ينتظر} two {ممتلئة · اثنان ينتظران} few {ممتلئة · # ينتظرون} many {ممتلئة · # ينتظرون} other {ممتلئة · # ينتظرون}}"
 
 #. placeholder {0}: seats.waiting
 #: src/ui/events/EventAnswer.tsx
 msgid "{0, plural, =0 {Nobody is waiting yet. Seats go to whoever came first.} one {# person is waiting before you. Seats go to whoever came first.} other {# people are waiting before you. Seats go to whoever came first.}}"
-msgstr "{0, plural, =0 {لا أحد في الانتظار بعد. المقاعد لمن سبق.} one {شخص واحد ينتظر قبلك. المقاعد لمن سبق.} two {شخصان ينتظران قبلك. المقاعد لمن سبق.} few {# أشخاص ينتظرون قبلك. المقاعد لمن سبق.} many {# شخصاً ينتظرون قبلك. المقاعد لمن سبق.} other {# شخص ينتظرون قبلك. المقاعد لمن سبق.}}"
+msgstr "{0, plural, =0 {لا أحد ينتظر بعد. المقعد يذهب للأسبق.} one {شخص واحد ينتظر قبلك. المقعد يذهب للأسبق.} two {شخصان ينتظران قبلك. المقعد يذهب للأسبق.} few {# أشخاص ينتظرون قبلك. المقعد يذهب للأسبق.} many {# شخصًا ينتظرون قبلك. المقعد يذهب للأسبق.} other {# شخص ينتظرون قبلك. المقعد يذهب للأسبق.}}"
 
 #. placeholder {0}: Number(count)
 #. placeholder {0}: bot.serverCount
@@ -99,12 +99,12 @@ msgstr "{0, plural, zero {لا يوجد أعضاء} one {عضو واحد} two {�
 #. placeholder {0}: bulk.tooOld.length
 #: src/app/(app)/channel/[id].tsx
 msgid "{0, plural, one {# message is older than 7 days and stays; delete it on its own.} other {# messages are older than 7 days and stay; delete them one by one.}}"
-msgstr "{0, plural, one {رسالة واحدة أقدم من 7 أيام وستبقى؛ احذفها وحدها.} two {رسالتان أقدم من 7 أيام وستبقيان؛ احذفهما واحدة تلو الأخرى.} few {# رسائل أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.} many {# رسالة أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.} other {# رسالة أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.}}"
+msgstr "{0, plural, zero {لا توجد رسائل أقدم من 7 أيام.} one {رسالة واحدة أقدم من 7 أيام وستبقى؛ احذفها وحدها.} two {رسالتان أقدم من 7 أيام وستبقيان؛ احذفهما واحدة تلو الأخرى.} few {# رسائل أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.} many {# رسالة أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.} other {# رسالة أقدم من 7 أيام وستبقى؛ احذفها واحدة تلو الأخرى.}}"
 
 #. placeholder {0}: bulk.deletable.length
 #: src/app/(app)/channel/[id].tsx
 msgid "{0, plural, one {# message will be deleted for everyone. This cannot be undone.} other {# messages will be deleted for everyone. This cannot be undone.}}"
-msgstr "{0, plural, one {سيتم حذف رسالة واحدة للجميع. لا يمكن التراجع عن هذا.} two {سيتم حذف رسالتين للجميع. لا يمكن التراجع عن هذا.} few {سيتم حذف # رسائل للجميع. لا يمكن التراجع عن هذا.} many {سيتم حذف # رسالة للجميع. لا يمكن التراجع عن هذا.} other {سيتم حذف # رسالة للجميع. لا يمكن التراجع عن هذا.}}"
+msgstr "{0, plural, zero {لن تُحذف أي رسالة.} one {ستُحذف رسالة واحدة لدى الجميع. لا يمكن التراجع عن ذلك.} two {ستُحذف رسالتان لدى الجميع. لا يمكن التراجع عن ذلك.} few {ستُحذف # رسائل لدى الجميع. لا يمكن التراجع عن ذلك.} many {ستُحذف # رسالة لدى الجميع. لا يمكن التراجع عن ذلك.} other {ستُحذف # رسالة لدى الجميع. لا يمكن التراجع عن ذلك.}}"
 
 #. placeholder {0}: arrivals.length
 #: src/ui/lobby/LobbyScreen.tsx
@@ -131,7 +131,7 @@ msgstr "{0, plural, zero {لا نتائج} one {نتيجة واحدة} two {نت
 #. placeholder {0}: seats.left ?? 0
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
-msgstr "{0, plural, one {بقي مقعد واحد} two {بقي مقعدان} few {بقيت # مقاعد} many {بقي # مقعداً} other {بقي # مقعد}}"
+msgstr "{0, plural, zero {لا مقاعد متاحة} one {مقعد واحد متاح} two {مقعدان متاحان} few {# مقاعد متاحة} many {# مقعدًا متاحًا} other {# مقعد متاح}}"
 
 #. placeholder {0}: answer.count ?? 0
 #. placeholder {0}: message.total
@@ -139,7 +139,7 @@ msgstr "{0, plural, one {بقي مقعد واحد} two {بقي مقعدان} few
 #: src/chat/rich/PollCard.tsx
 #: src/chat/rich/PollEnded.tsx
 msgid "{0, plural, one {# vote} other {# votes}}"
-msgstr "{0, plural, one {صوت واحد} two {صوتان} few {# أصوات} many {# صوتاً} other {# صوت}}"
+msgstr "{0, plural, zero {لا أصوات} one {صوت واحد} two {صوتان} few {# أصوات} many {# صوتًا} other {# صوت}}"
 
 #. placeholder {0}: price(plans.plus_price)
 #. placeholder {0}: price(plans.supercharge_price)
@@ -172,7 +172,7 @@ msgstr "{0} ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّ�
 #. placeholder {0}: number(connection.followers)
 #: src/ui/profile/ProfileSections.tsx
 msgid "{0} followers"
-msgstr "{0} متابع"
+msgstr "المتابعون: {0}"
 
 #. placeholder {0}: number(account.game_count ?? 0)
 #. placeholder {0}: number(games.game_count ?? 0)
@@ -259,7 +259,7 @@ msgstr "{0} من {1} إنجازًا"
 #. placeholder {1}: seats.capacity
 #: src/ui/events/EventAnswer.tsx
 msgid "{0} of {1} seats are free."
-msgstr "{0} من {1} مقعداً متاح."
+msgstr "المتاح {0} من {1} مقعدًا."
 
 #. placeholder {0}: chosen.length
 #. placeholder {1}: Number(max)
@@ -309,14 +309,14 @@ msgstr "{0} إنجازًا حديثًا"
 #. placeholder {0}: number(connection.public_repos)
 #: src/ui/profile/ProfileSections.tsx
 msgid "{0} repositories"
-msgstr "{0} مستودع"
+msgstr "المستودعات: {0}"
 
 #. placeholder {0}: number(r.stars)
 #. placeholder {0}: number(repo.stars)
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
-msgstr "{0} نجمة"
+msgstr "النجوم: {0}"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: String(list.length)
@@ -460,7 +460,7 @@ msgstr "تعذّر فتح {name}."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "{name} is a US company: what we send it and read from it goes to the United States, where your data may be less protected than in the EU (for example, US authorities may be able to access it)."
-msgstr "{name} شركة أمريكية: ما نرسله إليها وما نقرؤه منها يذهب إلى الولايات المتحدة، حيث قد تكون بياناتك أقل حماية مما هي في الاتحاد الأوروبي (فقد تتمكن السلطات الأمريكية مثلًا من الاطلاع عليها)."
+msgstr "{name} شركة أمريكية: ما نرسله إليها ونقرؤه منها يمرّ عبر الولايات المتحدة، وقد تكون حماية بياناتك هناك أضعف منها في الاتحاد الأوروبي (فقد تتمكن السلطات الأمريكية من الوصول إليها مثلًا)."
 
 #: src/chat/interactions/EphemeralRows.tsx
 msgid "{name} is thinking…"
@@ -493,12 +493,12 @@ msgstr "يمكن لـ {names} تغيير السيرفر أو التصرف تجا
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "{other} declined the call."
-msgstr "{other} رفض المكالمة."
+msgstr "رفض {other} المكالمة."
 
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "{other} didn't answer."
-msgstr "{other} لم يرد."
+msgstr "لم يُجب {other}."
 
 #: src/chat/Composer.tsx
 msgid "{over, plural, one {This message is too long. Remove # character to send it (up to {maxLength}).} other {This message is too long. Remove # characters to send it (up to {maxLength}).}}"
@@ -819,11 +819,11 @@ msgstr "قناة"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
-msgstr "تتبع القناة صلاحيات الفئة إلى أن تغيّر صلاحيات القناة نفسها."
+msgstr "تتبع القناة صلاحيات الفئة إلى أن تغيّر الصلاحيات على القناة نفسها."
 
 #: src/app/(app)/forward/[messageId].tsx
 msgid "A copy goes to the place you choose. Nobody it mentions is notified."
-msgstr "تذهب نسخة إلى المكان الذي تختاره. لا يتم إشعار أحد ممن ذُكروا."
+msgstr "تُرسَل نسخة إلى المكان الذي تختاره، ولا يُنبَّه أحد ممن ذُكروا فيها."
 
 #: src/ui/settings/user/MyData.tsx
 msgid "A copy of your data"
@@ -867,7 +867,7 @@ msgstr "عضو في فريق زرزور الرسمي. مشرفو السيرفر�
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "A member who left"
-msgstr "عضو غادر"
+msgstr "عضو غادر السيرفر"
 
 #: src/ui/notices/NoticeCenter.tsx
 msgid "A message from the Zrzur team"
@@ -915,7 +915,7 @@ msgstr "دور"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "A seat came free for you"
-msgstr "تحرّر مقعد لك"
+msgstr "أصبح لك مقعد"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "A short link people remember."
@@ -967,7 +967,7 @@ msgstr "يرسل الويب هوك رسائل إلى قناة واحدة عبر 
 
 #: src/ui/settings/server/Overview.tsx
 msgid "A welcome page; a Lobby row shows for everyone and the server opens on it."
-msgstr "صفحة ترحيب؛ يظهر صف اللوبي للجميع ويُفتح السيرفر عليه."
+msgstr "صفحة ترحيب؛ يظهر صف «الردهة» للجميع ويُفتح السيرفر عليها."
 
 #: src/ui/invite/CreateServer.tsx
 msgid "A wider community"
@@ -1077,7 +1077,7 @@ msgstr "الدخول"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Access was not revoked."
-msgstr "لم يُسحب الوصول."
+msgstr "لم يُلغَ الوصول."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Account banned"
@@ -1165,7 +1165,7 @@ msgstr "النشاط: {messages} من {minMessages} رسالة من {authors} م
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Actual"
-msgstr "ما حدث فعلاً"
+msgstr "ما حدث فعلًا"
 
 #. js-lingui-explicit-id
 #: src/ui/discover/Cards.tsx
@@ -1235,7 +1235,7 @@ msgstr "أضف أيقونة للسيرفر"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Add a sound"
-msgstr "أضف صوتًا"
+msgstr "إضافة صوت"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Add a tag"
@@ -1251,7 +1251,7 @@ msgstr "إضافة أصوات السيرفر وإزالتها"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Add answer"
-msgstr "إضافة إجابة"
+msgstr "أضف إجابة"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Add at least one word or phrase."
@@ -1319,7 +1319,7 @@ msgstr "أضف وسمًا ليتمكن الأعضاء من تصنيف المنش
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Add people"
-msgstr "أضف أشخاصًا"
+msgstr "إضافة أشخاص"
 
 #: src/app/(app)/friends.tsx
 msgid "Add people by their username to chat, call and play together."
@@ -1341,7 +1341,7 @@ msgstr "أضف بعض الأصدقاء أولًا، أو شارك الرابط �
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Add sound"
-msgstr "أضف صوتًا"
+msgstr "أضف الصوت"
 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Add tag"
@@ -1391,7 +1391,7 @@ msgstr "أُضيف في {date}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Added before Zrzur kept a record of who adds apps."
-msgstr "أُضيف قبل أن يبدأ زرزور بتسجيل من يضيف التطبيقات."
+msgstr "أُضيف قبل أن يحتفظ زرزور بسجلّ لمن يضيف التطبيقات."
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Added by {by}"
@@ -1440,19 +1440,19 @@ msgstr "مسؤول"
 
 #: src/ui/settings/permissions.ts
 msgid "Administrator"
-msgstr "مدير"
+msgstr "مسؤول"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Administrator: sees every category"
-msgstr "مدير: يرى كل فئة"
+msgstr "مسؤول: يرى كل الفئات"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Administrator: sees every channel"
-msgstr "مدير: يرى كل قناة"
+msgstr "مسؤول: يرى كل القنوات"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Affiliate"
-msgstr "شريك"
+msgstr "تابع"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -1461,7 +1461,7 @@ msgstr "بعد"
 
 #: src/ui/events/EventEditor.tsx
 msgid "After it, people join a waiting list in order."
-msgstr "بعد ذلك ينضم الناس إلى قائمة انتظار بالترتيب."
+msgstr "بعده يدخل الناس قائمة الانتظار بالترتيب."
 
 #: src/ui/designs/packLabels.ts
 msgid "After the Rain"
@@ -1556,7 +1556,7 @@ msgstr "لكل الأدوار صلاحيات مخصصة."
 
 #: src/ui/events/EventAnswer.tsx
 msgid "All seats are taken"
-msgstr "جميع المقاعد محجوزة"
+msgstr "المقاعد ممتلئة"
 
 #: src/app/(app)/discover.tsx
 msgid "All servers"
@@ -1593,7 +1593,7 @@ msgstr "السماح بأكثر من إجابة"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Allow or deny"
-msgstr "السماح أو الرفض"
+msgstr "سماح أو رفض"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Allow or deny {name}"
@@ -1625,7 +1625,7 @@ msgstr "AMOLED"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
-msgstr "يمكن أن تصل الإجابة إلى {ANSWER_MAX} حرفاً كحد أقصى."
+msgstr "يمكن أن تتكون الإجابة من {ANSWER_MAX} حرفًا على الأكثر."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "An app that misrepresents what it does or where its links go"
@@ -1641,7 +1641,7 @@ msgstr "فعالية فارغة"
 
 #: src/ui/events/EventEditor.tsx
 msgid "An event can last up to 31 days."
-msgstr "يمكن أن تستمر الفعالية حتى 31 يوماً."
+msgstr "يمكن أن تستمر الفعالية 31 يومًا على الأكثر."
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -1675,7 +1675,7 @@ msgstr "الحيوانات والطبيعة"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Animated decorations, nameplates and profile effects stay still."
-msgstr "تبقى الزخارف المتحركة وألواح الأسماء وتأثيرات الملف الشخصي ثابتة."
+msgstr "الإطارات المتحركة ولوحات الاسم وتأثيرات الملف الشخصي تبقى ثابتة."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Animations"
@@ -1705,7 +1705,7 @@ msgstr "الإعلانات"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answer"
-msgstr "الجواب"
+msgstr "أجب"
 
 #: src/ui/events/EventCard.tsx
 msgctxt "event answer"
@@ -1755,7 +1755,7 @@ msgstr "أجوبة عمّا يسأل عنه الأعضاء الجدد أكثر �
 
 #: src/ui/settings/user/Connections.tsx
 msgid "anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends. You see a preview first and can hide any game; a hidden game and its achievements show nowhere."
-msgstr "أي شخص يستطيع فتح ملفك الشخصي في زرزور. إن كان عمرك أقل من 18، أو لا نعرف عمرك، فأصدقاؤك فقط. ترى معاينة أولًا ويمكنك إخفاء أي لعبة؛ اللعبة المخفية وإنجازاتها لا تظهر في أي مكان."
+msgstr "كل من يستطيع فتح ملفك الشخصي في زرزور. إن كان عمرك أقل من 18 عامًا، أو لم نكن نعرف عمرك، فأصدقاؤك فقط. ترى معاينة أولًا ويمكنك إخفاء أي لعبة، واللعبة المخفية لا تظهر هي ولا إنجازاتها في أي مكان."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Anyone with a join link will join right away, without approval. Requests that are still waiting stay in Join requests."
@@ -1803,7 +1803,7 @@ msgstr "الطعن قيد النظر"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appealing doesn't lift anything by itself. A person looks at the decision again; where we can, it is someone other than the person who made it."
-msgstr "الاستئناف لا يرفع شيئًا من تلقاء نفسه. يعيد شخص النظر في القرار؛ وحيثما أمكن يكون شخصًا غير الذي اتخذه."
+msgstr "الاعتراض لا يرفع شيئاً بمفرده. ينظر شخص في القرار من جديد، ويكون حيثما أمكن غير من اتخذه."
 
 #: src/ui/settings/user/Appearance.tsx
 #: src/ui/settings/userSections.ts
@@ -1935,7 +1935,7 @@ msgstr "فن وإبداع"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Ask a question and let people vote. Results update live."
-msgstr "اطرح سؤالاً ودع الناس يصوّتون. تتحدث النتائج مباشرة."
+msgstr "اطرح سؤالًا ودع الآخرين يصوّتون. تتحدّث النتائج مباشرةً."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Ask anything. Write your questions in the channel before the start."
@@ -1960,7 +1960,7 @@ msgstr "اطلب الانضمام"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Ask to speak"
-msgstr "اطلب التحدث"
+msgstr "اطلب الكلمة"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Asked {when}"
@@ -1972,7 +1972,7 @@ msgstr "جارٍ طلب الاقتراحات من البوت…"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Asking to speak"
-msgstr "تطلب التحدث"
+msgstr "يطلبون الكلمة"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Asks for too many permissions"
@@ -2070,7 +2070,7 @@ msgstr "زينة الصورة"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Avatars, server icons and banners load as previews, never as the animated original."
-msgstr "تُحمَّل الصور الرمزية وأيقونات السيرفرات واللافتات كمعاينات، وليس كنسخة متحركة أصلية."
+msgstr "الصور الرمزية وأيقونات السيرفرات والبانرات تُحمَّل كمعاينات، لا كأصل متحرك."
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2197,11 +2197,11 @@ msgstr "تعذّر تحميل قائمة الحظر"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Battle.net lets us keep it for 30 days. Confirm on Battle.net before then to keep it; otherwise we delete it. We keep no Battle.net sign-in."
-msgstr "يتيح لنا Battle.net الاحتفاظ به 30 يومًا. أكّد على Battle.net قبل ذلك للإبقاء عليه؛ وإلا نحذفه. لا نحتفظ بأي تسجيل دخول إلى Battle.net."
+msgstr "تسمح Battle.net بالاحتفاظ به ٣٠ يومًا. أكّد عبر Battle.net قبل انقضائها لتحتفظ به، وإلا حذفناه. لا نحتفظ بتسجيل دخولك في Battle.net."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "BattleTag from Battle.net. Disconnecting deletes it at once."
-msgstr "BattleTag من Battle.net. فصل الربط يحذفه فورًا."
+msgstr "BattleTag من Battle.net. إلغاء الربط يحذفه فورًا."
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Be careful with links and never share personal information or photos."
@@ -2230,7 +2230,7 @@ msgstr "دون الحد الأدنى للعمر: حسابك مقيّد وقد ت
 
 #: src/ui/settings/user/Voice.tsx
 msgid "Below the threshold, others hear silence."
-msgstr "تحت العتبة، يسمع الآخرون صمتًا."
+msgstr "تحت العتبة يسمع الآخرون صمتًا."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Beta feature"
@@ -2250,11 +2250,11 @@ msgstr "البرنامج التجريبي"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Beta Tester"
-msgstr "مختبِر النسخة التجريبية"
+msgstr "مختبر النسخة التجريبية"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Beta Veteran"
-msgstr "مختبِر مخضرم"
+msgstr "مختبر مخضرم"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Big Community"
@@ -2472,7 +2472,7 @@ msgstr "آذان أرنب"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Busiest channels"
-msgstr "أكثر القنوات نشاطًا"
+msgstr "أنشط القنوات"
 
 #: src/ui/app/ConversationList.tsx
 #: src/ui/profile/MemberList.tsx
@@ -2552,16 +2552,16 @@ msgstr "ليلة المخيّم"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Can manage or moderate"
-msgstr "يمكنه الإدارة أو الإشراف"
+msgstr "يستطيع الإدارة أو الإشراف"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Can see this category"
-msgstr "يستطيع رؤية هذه الفئة"
+msgstr "يرى هذه الفئة"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Can see this channel"
-msgstr "يستطيع رؤية هذه القناة"
+msgstr "يرى هذه القناة"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Can't get discover request status right now"
@@ -2580,12 +2580,12 @@ msgstr "لا يمكن الوصول إلى زرزور. تحقّق من اتصال
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Can't see this category"
-msgstr "لا يستطيع رؤية هذه الفئة"
+msgstr "لا يرى هذه الفئة"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Can't see this channel"
-msgstr "لا يستطيع رؤية هذه القناة"
+msgstr "لا يرى هذه القناة"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/channel/[id].tsx
@@ -2646,7 +2646,7 @@ msgstr "إلغاء طلب الصداقة"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel or delete"
-msgstr "إلغاء أو حذف"
+msgstr "الإلغاء والحذف"
 
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "Cancel reminder"
@@ -2660,23 +2660,23 @@ msgstr "إلغاء الطلب"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel the whole series"
-msgstr "إلغاء السلسلة كاملة"
+msgstr "إلغاء السلسلة كلها"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel this event? The people who answered see that it is off."
-msgstr "هل تريد إلغاء هذه الفعالية؟ سيرى من ردّوا أنها ألغيت."
+msgstr "إلغاء هذه الفعالية؟ يرى من أجابوا أنها أُلغيت."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel this one and every one after it? Nothing more of this series is scheduled."
-msgstr "هل تريد إلغاء هذه الفعالية وكل ما بعدها؟ لن يبقى شيء مجدول من هذه السلسلة."
+msgstr "أتريد إلغاء هذه المرة وكل ما بعدها؟ لن تُجدول أي مرة أخرى من هذه السلسلة."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel this time"
-msgstr "إلغاء هذا الموعد"
+msgstr "إلغاء هذه المرة"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel this time only? The next one stays scheduled."
-msgstr "هل تريد إلغاء هذا الموعد فقط؟ يبقى الموعد التالي مجدولاً."
+msgstr "أتريد إلغاء هذه المرة فقط؟ تبقى المرة التالية مجدولة."
 
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventScreen.tsx
@@ -2835,7 +2835,7 @@ msgstr "تغيير كلمة المرور"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Change picture"
-msgstr "تغيير الصورة"
+msgstr "غيّر الصورة"
 
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/user/profile-identity.tsx
@@ -2852,7 +2852,7 @@ msgstr "تغيير أيقونة السيرفر"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Change the cover"
-msgstr "تغيير الغلاف"
+msgstr "غيّر الغلاف"
 
 #. placeholder {0}: tag.name
 #: src/ui/settings/channel/ForumTags.tsx
@@ -2870,7 +2870,7 @@ msgstr "غيّر الوقت"
 
 #: src/ui/events/EventAnswer.tsx
 msgid "Change your answer any time."
-msgstr "يمكنك تغيير إجابتك في أي وقت."
+msgstr "غيّر إجابتك متى شئت."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Change your card, download invoices and see past payments on our payment partner's secure page."
@@ -2910,7 +2910,7 @@ msgstr "غيّر أدوار {user}"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Changed or called off"
-msgstr "غُيّر أو أُلغي"
+msgstr "تغيّرت أو أُلغيت"
 
 #: src/ui/settings/auditText.ts
 msgid "changed permissions of {member} in {channel}"
@@ -2995,7 +2995,7 @@ msgstr "القنوات المخفية عنك هنا: {hidden}"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Channels in this category"
-msgstr "القنوات في هذه الفئة"
+msgstr "قنوات هذه الفئة"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Channels of posts with a title and tags in this server."
@@ -3165,7 +3165,7 @@ msgstr "اختر إجراءً واحدًا على الأقل."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
-msgstr "اختر دوراً واحداً على الأقل يرى هذه الفعالية."
+msgstr "اختر دورًا واحدًا على الأقل يرى هذه الفعالية."
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
@@ -3203,7 +3203,7 @@ msgstr "اختر إحدى القيم المعروضة لـ«{name}»."
 #: src/chat/rich/PollCard.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Choose one or more answers"
-msgstr "اختر إجابة أو أكثر"
+msgstr "اختر إجابة واحدة أو أكثر"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Choose text and background colours with at least 4.5:1 contrast."
@@ -3223,7 +3223,7 @@ msgstr "اختر ما تعرضه الردهة وبأي ترتيب. الأقسا�
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose when it starts."
-msgstr "اختر وقت البدء."
+msgstr "اختر موعد البدء."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose where it takes place."
@@ -3235,7 +3235,7 @@ msgstr "اختر اسم المستخدم"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Choosing these roles needs the Manage Roles permission."
-msgstr "اختيار هذه الأدوار يتطلب صلاحية إدارة الأدوار."
+msgstr "اختيار هذه الأدوار يحتاج إلى صلاحية إدارة الأدوار."
 
 #. placeholder {0}: shots.length
 #: src/ui/settings/user/Feedback.tsx
@@ -3615,7 +3615,7 @@ msgstr "تأكيد كلمة المرور الجديدة"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Confirm on Battle.net"
-msgstr "أكّد على Battle.net"
+msgstr "التأكيد عبر Battle.net"
 
 #. placeholder {0}: number(days)
 #: src/ui/settings/user/Connections.tsx
@@ -3676,7 +3676,7 @@ msgstr "انقطع الاتصال"
 
 #: src/voice/ui/text.ts
 msgid "Connection lost. Reconnecting…"
-msgstr "انقطع الاتصال. جارٍ إعادة الاتصال…"
+msgstr "انقطع الاتصال. تجري إعادة الاتصال…"
 
 #: src/ui/settings/user/Connections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -3774,7 +3774,7 @@ msgstr "نسخ العنوان"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Copy as a draft"
-msgstr "نسخ كمسودة"
+msgstr "انسخها كمسودة"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Copy BattleTag"
@@ -4004,7 +4004,7 @@ msgstr "أنشئ سيرفرًا أو انضم إلى سيرفر"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/chat/RichComposer.tsx
 msgid "Create poll"
-msgstr "إنشاء تصويت"
+msgstr "أنشئ استطلاعًا"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Create role"
@@ -4126,7 +4126,7 @@ msgstr "رابط دعوة مخصص zrzur.cc/your-name"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Custom link"
-msgstr "رابط مخصص"
+msgstr "الرابط المخصص"
 
 #: src/app/(app)/settings-status.tsx
 msgid "Custom status"
@@ -4392,7 +4392,7 @@ msgstr "حذف السيرفر"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Delete the whole series"
-msgstr "حذف السلسلة كاملة"
+msgstr "حذف السلسلة كلها"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Delete this design for good?"
@@ -4400,7 +4400,7 @@ msgstr "هل تريد حذف هذا التصميم نهائياً؟"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Delete this event and its answers for good?"
-msgstr "هل تريد حذف هذه الفعالية وإجاباتها نهائياً؟"
+msgstr "حذف هذه الفعالية وإجاباتها نهائيًا؟"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
@@ -4412,7 +4412,7 @@ msgstr "هل تحذف بيانات هذه الوحدة؟"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Delete this one and every one after it for good? Nothing more of this series is scheduled."
-msgstr "هل تريد حذف هذه الفعالية وكل ما بعدها نهائياً؟ لن يبقى شيء مجدول من هذه السلسلة."
+msgstr "أتريد حذف هذه المرة وكل ما يليها نهائيًا؟ لن يُجدول شيء آخر من هذه السلسلة."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Delete this rule?"
@@ -4420,11 +4420,11 @@ msgstr "حذف هذه القاعدة؟"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Delete this time"
-msgstr "حذف هذا الموعد"
+msgstr "حذف هذه المرة"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Delete this time and its answers for good? The next one stays scheduled."
-msgstr "هل تريد حذف هذا الموعد وإجاباته نهائياً؟ يبقى الموعد التالي مجدولاً."
+msgstr "حذف هذه المرة وإجاباتها نهائيًا؟ المرة التالية تبقى في موعدها."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Delete this webhook?"
@@ -4625,7 +4625,7 @@ msgstr "تعطيل الحساب"
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
-msgstr "تجاهل"
+msgstr "تجاهل التغييرات"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -4648,11 +4648,11 @@ msgstr "غير متصل"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Disconnecting deletes everything we copied."
-msgstr "فصل الربط يحذف كل ما نسخناه."
+msgstr "إلغاء الربط يحذف كل ما نسخناه."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Disconnecting deletes everything Zrzur copied from Steam at once."
-msgstr "فصل الربط يحذف فورًا كل ما نسخه زرزور من Steam."
+msgstr "يؤدي فصل الحساب إلى حذف كل ما نسخه زرزور من Steam فورًا."
 
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/discover/[id].tsx
@@ -4728,7 +4728,7 @@ msgstr "لا يتبع {categoryTitle}"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Does not repeat"
-msgstr "لا يتكرر"
+msgstr "لا تتكرر"
 
 #: src/chat/ChatOverlays.tsx
 msgid "Don't ask me again for "
@@ -4769,7 +4769,7 @@ msgstr "مسودة"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Draft: only organisers see it"
-msgstr "مسودة: يراها المنظمون فقط"
+msgstr "مسودة: يراها المنظِّمون فقط"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Drafts"
@@ -4823,7 +4823,7 @@ msgstr "مثلًا: هي، هو"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
-msgstr "يمكن لكل عضو أن يختار إعداده الخاص."
+msgstr "يظل بإمكان كل عضو اختيار إعداده الخاص."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
@@ -5015,7 +5015,7 @@ msgstr "تضمين"
 
 #: src/app/(app)/forward/[messageId].tsx
 msgid "Embed only"
-msgstr "التضمينات فقط"
+msgstr "محتوى مضمَّن فقط"
 
 #: src/ui/designs/labels.ts
 msgid "Ember"
@@ -5048,7 +5048,7 @@ msgstr "إيموجي (اختياري)"
 #. placeholder {0}: index + 1
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
-msgstr "إيموجي للإجابة {0}"
+msgstr "الرمز التعبيري للإجابة {0}"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -5084,7 +5084,7 @@ msgstr "مفعّل"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "End now"
-msgstr "أنهِ الآن"
+msgstr "إنهاء الآن"
 
 #: src/ui/events/EventScreen.tsx
 msgctxt "scheduled events"
@@ -5098,11 +5098,11 @@ msgstr "إنهاء الآن: {label}"
 #: src/chat/MessageSheet.tsx
 #: src/chat/rich/PollCard.tsx
 msgid "End poll"
-msgstr "إنهاء التصويت"
+msgstr "أنهِ الاستطلاع"
 
 #: src/chat/rich/PollCard.tsx
 msgid "End poll now?"
-msgstr "هل تريد إنهاء التصويت الآن؟"
+msgstr "هل تريد إنهاء الاستطلاع الآن؟"
 
 #: src/ui/settings/auditText.ts
 msgid "ended {user}'s timeout"
@@ -5114,7 +5114,7 @@ msgstr "ينتهي قريبًا"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Ends"
-msgstr "ينتهي"
+msgstr "تنتهي"
 
 #: src/ui/events/EventEditor.tsx
 msgctxt "scheduled events"
@@ -5201,7 +5201,7 @@ msgstr "حلقة الإيقاع"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Events"
-msgstr "الأحداث"
+msgstr "الفعاليات"
 
 #: src/ui/settings/user/Notifications.tsx
 msgctxt "notification settings"
@@ -5217,7 +5217,7 @@ msgstr "الأحداث"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Events and lobby"
-msgstr "الأحداث واللوبي"
+msgstr "الفعاليات والردهة"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Events are off in this server."
@@ -5229,11 +5229,11 @@ msgstr "تظهر هنا فعاليات التسعين يومًا القادمة 
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Events that are over or were called off show up here."
-msgstr "الفعاليات المنتهية أو الملغاة تظهر هنا."
+msgstr "تظهر هنا الفعاليات التي انتهت أو أُلغيت."
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Events you answer Going or Maybe to are kept here."
-msgstr "الفعاليات التي ترد عليها بـ سأحضر أو ربما تُحفظ هنا."
+msgstr "تُحفظ هنا الفعاليات التي أجبت عنها «سأحضر» أو «ربما»."
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -5284,7 +5284,7 @@ msgstr "كل منشور يحتاج وسمًا"
 
 #: src/ui/settings/permissions.ts
 msgid "Every right in every channel, private ones too, whatever their settings say. Only an administrator or the owner can give it."
-msgstr "كل الصلاحيات في كل القنوات، حتى الخاصة منها، مهما كانت إعداداتها. لا يمنحها إلا مدير أو المالك."
+msgstr "كل الحقوق في كل القنوات، والخاصة منها أيضًا، مهما كانت إعداداتها. لا يمنحه إلا مسؤول أو المالك."
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -5312,7 +5312,7 @@ msgstr "كل من في السيرفر"
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Everyone in the server can see it."
-msgstr "يستطيع كل من في السيرفر رؤيته."
+msgstr "يراها كل من في السيرفر."
 
 #: src/ui/settings/server/Members.tsx
 msgid "Everyone in the server, and its invites."
@@ -5324,7 +5324,7 @@ msgstr "كل من في هذه القناة"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Everyone leaves the stage."
-msgstr "يغادر الجميع المنصة."
+msgstr "سيغادر الجميع المنصة."
 
 #: src/chat/Suggestions.tsx
 msgid "Everyone online in this channel"
@@ -5340,7 +5340,7 @@ msgstr "كل من يرى مكانها"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Everyone who sees its place sees it"
-msgstr "كل من يرى مكانها يراها"
+msgstr "يراها كل من يرى مكانها"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Everyone who sees the event"
@@ -5477,7 +5477,7 @@ msgstr "أقل"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Fewer people"
-msgstr "أشخاص أقل"
+msgstr "عدد أقل"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "fewer than 5"
@@ -5504,7 +5504,7 @@ msgstr "الملفات"
 
 #: src/app/(app)/forward/[messageId].tsx
 msgid "Files only"
-msgstr "الملفات فقط"
+msgstr "ملفات فقط"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Files or links that try to harm devices"
@@ -5670,7 +5670,7 @@ msgstr "هل تتبع {categoryTitle}؟"
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Follow category"
-msgstr "اتبع الفئة"
+msgstr "اتباع الفئة"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Follow device"
@@ -5678,7 +5678,7 @@ msgstr "حسب الجهاز"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Follow the category?"
-msgstr "هل تتبع الفئة؟"
+msgstr "اتباع الفئة؟"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Follows {categoryTitle}"
@@ -5686,7 +5686,7 @@ msgstr "يتبع {categoryTitle}"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Follows the category"
-msgstr "يتبع الفئة"
+msgstr "تتبع الفئة"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Food & drink"
@@ -5714,7 +5714,7 @@ msgstr "لمدة 8 ساعات"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "For events you are going to, or maybe going to."
-msgstr "للفعاليات التي ستحضرها أو قد تحضرها."
+msgstr "للفعاليات التي ستحضرها أو ربما تحضرها."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "For example: Windows 11, Firefox"
@@ -5722,7 +5722,7 @@ msgstr "مثال: Windows 11، Firefox"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "For music: 128 kbps stereo, with the processing below turned off."
-msgstr "للموسيقى: 128 كيلوبت/ث ستريو، مع إيقاف المعالجة أدناه."
+msgstr "للموسيقى: ستيريو بمعدل 128 كيلوبت في الثانية، مع إيقاف المعالجة أدناه."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "For the people who keep Zrzur flying."
@@ -5781,7 +5781,7 @@ msgstr "رسالة مُعاد توجيهها"
 #. placeholder {0}: label(chosen.channel)
 #: src/app/(app)/forward/[messageId].tsx
 msgid "Forwarded to {0}"
-msgstr "تمت إعادة التوجيه إلى {0}"
+msgstr "أُعيد توجيهها إلى {0}"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Found a real bug that the Zrzur team verified."
@@ -5797,7 +5797,7 @@ msgstr "آذان ثعلب"
 
 #: src/ui/designs/labels.ts
 msgid "Frames"
-msgstr "الإطارات"
+msgstr "إطارات البطاقة"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Fraudulent links"
@@ -5892,7 +5892,7 @@ msgstr "من Steam"
 #: src/ui/profile/SteamGames.tsx
 #: src/ui/settings/user/Connections.tsx
 msgid "From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners."
-msgstr "من Steam. Steam علامة تجارية لشركة Valve Corporation؛ زرزور غير تابع لـ Valve. صور الألعاب وأسماء الإنجازات وأيقوناتها ملك لأصحابها."
+msgstr "من Steam. ‏Steam علامة تجارية لشركة Valve Corporation، وزرزور غير تابع لـ Valve. صور الألعاب وأسماء الإنجازات وأيقوناتها ملك لأصحابها."
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Twitch"
@@ -6032,7 +6032,7 @@ msgstr "منتقي GIF"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "GIFs and videos do not load or play until you tap them."
-msgstr "لا تُحمَّل ملفات GIF والفيديو ولا تُشغَّل حتى تنقر عليها."
+msgstr "صور GIF ومقاطع الفيديو لا تُحمَّل ولا تعمل حتى تضغط عليها."
 
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "GIFs aren't available yet"
@@ -6275,7 +6275,7 @@ msgstr "هالة"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Hand over the room"
-msgstr "سلّم الغرفة"
+msgstr "تسليم الغرفة"
 
 #: src/app/(app)/discover.tsx
 #: src/ui/discover/Cards.tsx
@@ -6298,7 +6298,7 @@ msgstr "جلسة"
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
 msgid "Happening now"
-msgstr "يحدث الآن"
+msgstr "تجري الآن"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Haptics"
@@ -6324,7 +6324,7 @@ msgstr "مضت عليه ثلاثة أعوام في زرزور."
 
 #: src/ui/search/searchLabels.ts
 msgid "has: takes link, file, image, video, embed or sound."
-msgstr "has: يقبل رابطاً أو ملفاً أو صورة أو فيديو أو تضميناً أو صوتاً."
+msgstr "has: يقبل link أو file أو image أو video أو embed أو sound."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -6426,7 +6426,7 @@ msgstr "مخفي"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
-msgstr "مخفية عن الجميع إلا الأدوار التي تسمح لها أدناه. يبقى اسمها ظاهرًا لمن يرى قناة بداخلها، ولمن يدير القنوات أو الصلاحيات أو يقرأ سجل التدقيق."
+msgstr "مخفية عن الجميع ما عدا الأدوار التي تسمح لها أدناه. يبقى اسمها ظاهرًا لمن يرى قناة بداخلها، ولمن يدير القنوات أو الصلاحيات أو يقرأ سجل التدقيق."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
@@ -6531,7 +6531,7 @@ msgstr "أوافق على <0>شروط الخدمة</0> و<1>إرشادات ال�
 
 #: src/ui/settings/user/Connections.tsx
 msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with {name} in the United States."
-msgstr "أوافق على أن ينسخ زرزور هذا ويعرضه في ملفي الشخصي، بما في ذلك أي شيء قد يكشفه عني، وأن يتبادل هذه البيانات مع {name} في الولايات المتحدة."
+msgstr "أوافق على أن ينسخ زرزور هذه البيانات ويعرضها في ملفي الشخصي، بما في ذلك ما قد تكشفه عني، وأن يتبادلها مع {name} في الولايات المتحدة."
 
 #: src/ui/invite/CreateServer.tsx
 msgid "I agree to <0>Zrzur's rules for server owners</0>"
@@ -6651,11 +6651,11 @@ msgstr "داخل السيرفر يتقدّم لون الدور على لونك،
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "In calls your voice is sent at a lower bitrate, and other people's cameras and screens wait for a tap."
-msgstr "في المكالمات يُرسل صوتك بمعدل بت أقل، وتنتظر كاميرات الآخرين وشاشاتهم نقرة منك."
+msgstr "في المكالمات يُرسَل صوتك بمعدل بت أقل، وكاميرات الآخرين وشاشاتهم تنتظر ضغطة منك."
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "In common"
-msgstr "المشترك"
+msgstr "مشترك بينكما"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -6704,7 +6704,7 @@ msgstr "حساسية الإدخال"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "Input sensitivity threshold"
-msgstr "حد حساسية الإدخال"
+msgstr "عتبة حساسية الإدخال"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "Input volume"
@@ -6750,7 +6750,7 @@ msgstr "مخفي"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Invitations to events"
-msgstr "دعوات الفعاليات"
+msgstr "الدعوات إلى الفعاليات"
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -6795,7 +6795,7 @@ msgstr "مدعو"
 
 #: src/ui/events/EventCard.tsx
 msgid "Invited only"
-msgstr "بالدعوة فقط"
+msgstr "للمدعوين فقط"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Invites"
@@ -6861,13 +6861,13 @@ msgstr "انتهت أو أُزيلت. اطلب من المنظّم دعوة جد
 #: src/app/(app)/forward/[messageId].tsx
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "It was deleted, or you can no longer see it."
-msgstr "تم حذفه، أو لم يعد بإمكانك رؤيته."
+msgstr "حُذفت، أو لم يعد بإمكانك رؤيتها."
 
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Its channels stay, and the same people keep seeing them. Once the category is deleted, there's no going back."
-msgstr "ستبقى قنواتها ويظل الأشخاص أنفسهم يرونها. بعد حذف الفئة لا يمكن التراجع."
+msgstr "تبقى قنواتها، ويستمر الأشخاص أنفسهم في رؤيتها. بعد حذف الفئة لا يمكن التراجع."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Its newest message is the latest news. Empty: your first announcement channel."
@@ -6981,7 +6981,7 @@ msgstr "عدد الانضمامات الذي يُعد غارة"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Joins, messages and activity, day by day."
-msgstr "الانضمامات والرسائل والنشاط، يومًا بيوم."
+msgstr "الانضمام والرسائل والنشاط، يومًا بيوم."
 
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Jump back in"
@@ -7035,7 +7035,7 @@ msgstr "إبقاء اشتراك ريشة"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Keep in mind:"
-msgstr "ضع في اعتبارك:"
+msgstr "تذكّر:"
 
 #: src/ui/events/EventScreen.tsx
 msgctxt "scheduled events"
@@ -7153,7 +7153,7 @@ msgstr "فوانيس"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Large pictures wait for a tap. Small ones load as usual."
-msgstr "الصور الكبيرة تنتظر نقرة. الصغيرة تُحمَّل كالمعتاد."
+msgstr "الصور الكبيرة تنتظر ضغطة منك. الصور الصغيرة تُحمَّل كالمعتاد."
 
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
@@ -7252,16 +7252,16 @@ msgstr "الأسد"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Let {role} see this category"
-msgstr "السماح للدور {role} برؤية هذه الفئة"
+msgstr "السماح لـ {role} برؤية هذه الفئة"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Let {role} see this channel"
-msgstr "السماح للدور {role} برؤية هذه القناة"
+msgstr "السماح لـ {role} برؤية هذه القناة"
 
 #: src/ui/settings/channel/Visibility.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Let in"
-msgstr "السماح بالدخول"
+msgstr "سماح"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Let its commands be used in the server"
@@ -7369,7 +7369,7 @@ msgstr "الرابط {n}"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Link copied"
-msgstr "تم نسخ الرابط"
+msgstr "نُسخ الرابط"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Link name"
@@ -7377,7 +7377,7 @@ msgstr "اسم الرابط"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Link previews show their text. Their pictures wait for a tap."
-msgstr "تظهر نصوص معاينات الروابط، أما صورها فتنتظر نقرة."
+msgstr "معاينات الروابط تعرض نصها. صورها تنتظر ضغطة منك."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Link spam"
@@ -7446,7 +7446,7 @@ msgstr "يستمع"
 #. placeholder {0}: String(roles.audience.length)
 #: src/voice/ui/StagePanel.tsx
 msgid "Listening: {0}"
-msgstr "يستمع إلى: {0}"
+msgstr "المستمعون: {0}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Live counters at the top of the channel list. They update by themselves and nobody can open them."
@@ -7461,7 +7461,7 @@ msgstr "مباشر الآن"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Live status updates by itself. Disconnecting deletes everything Zrzur copied from Twitch at once."
-msgstr "يتحدّث البث المباشر تلقائيًا. فصل الربط يحذف فورًا كل ما نسخه زرزور من Twitch."
+msgstr "حالة البث تتحدّث وحدها. إلغاء الربط يحذف فورًا كل ما نسخه زرزور من Twitch."
 
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load"
@@ -7500,7 +7500,7 @@ msgstr "جارٍ تحميل صور GIF"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Loading insights…"
-msgstr "جارٍ تحميل الإحصائيات…"
+msgstr "جارٍ تحميل الإحصاءات…"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Loading invites…"
@@ -7558,7 +7558,7 @@ msgstr "جارٍ التحميل…"
 #: src/ui/server/PinnedRows.tsx
 #: src/ui/settings/server/Overview.tsx
 msgid "Lobby"
-msgstr "اللوبي"
+msgstr "الردهة"
 
 #: src/ui/settings/server/Joining.tsx
 msgctxt "server-settings"
@@ -7696,11 +7696,11 @@ msgstr "من صنع <0>{0}</0>"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Made by bots"
-msgstr "من صنع البوتات"
+msgstr "أنشأتها البوتات"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Made by people"
-msgstr "من صنع الأشخاص"
+msgstr "أنشأها أشخاص"
 
 #: src/ui/designs/labels.ts
 msgid "Made for the late shift."
@@ -7750,7 +7750,7 @@ msgstr "اختر من القائمة"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Make all follow"
-msgstr "جعل الكل يتبع"
+msgstr "اجعل الكل يتبع"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Make it yours"
@@ -7854,7 +7854,7 @@ msgstr "إدارة الويب هوك"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Managed by the app. Change what it may do in the role."
-msgstr "يديره التطبيق. غيّر ما يُسمح له به من الدور."
+msgstr "يديره التطبيق. غيّر ما يُسمح له به من خلال الدور."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Manager"
@@ -7898,7 +7898,7 @@ msgstr "يدعم تنسيق Markdown."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Markdown works here."
-msgstr "يعمل Markdown هنا."
+msgstr "يمكنك استخدام Markdown هنا."
 
 #: src/ui/designs/packLabels.ts
 msgid "Marquee Bulbs"
@@ -8042,11 +8042,11 @@ msgstr "الأعضاء والحظر"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Members are notified about every message."
-msgstr "يُشعَر الأعضاء بكل رسالة."
+msgstr "يُنبَّه الأعضاء إلى كل رسالة."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Members are notified only when someone mentions them."
-msgstr "يُشعَر الأعضاء فقط عندما يشير إليهم أحد."
+msgstr "يُنبَّه الأعضاء فقط عندما يشير إليهم أحد."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Members can invite"
@@ -8231,11 +8231,11 @@ msgstr "صانع الرسائل"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages after a day"
-msgstr "الرسائل بعد يوم"
+msgstr "رسائل بعد يوم محدد"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages before a day"
-msgstr "الرسائل قبل يوم"
+msgstr "رسائل قبل يوم محدد"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages from a member"
@@ -8243,11 +8243,11 @@ msgstr "رسائل من عضو"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages in a channel, across the server"
-msgstr "رسائل في قناة، عبر السيرفر"
+msgstr "رسائل في قناة، على مستوى السيرفر"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages on a day"
-msgstr "رسائل في يوم معيّن"
+msgstr "رسائل في يوم محدد"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages that mention a member"
@@ -8424,7 +8424,7 @@ msgstr "تصاميم مشابهة"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "More people"
-msgstr "المزيد من الأشخاص"
+msgstr "عدد أكثر"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Most mentions in one message"
@@ -8650,7 +8650,7 @@ msgstr "لا تنتهي صلاحيته"
 #: src/app/(app)/discover.tsx
 #: src/ui/forum/ForumScreen.tsx
 msgid "New"
-msgstr "الأحدث"
+msgstr "جديد"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "New address"
@@ -8833,11 +8833,11 @@ msgstr "لا توجد دعوات نشطة"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "No apps are connected to your account."
-msgstr "لا توجد تطبيقات متصلة بحسابك."
+msgstr "لا توجد تطبيقات مرتبطة بحسابك."
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "No archived threads"
-msgstr "لا توجد خيوط مؤرشفة"
+msgstr "لا خيوط مؤرشفة"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No badges yet. Each one below says how to earn it."
@@ -8899,7 +8899,7 @@ msgstr "لا توجد محادثة تطابق بحثك."
 
 #: src/ui/events/EventEditor.tsx
 msgid "No cover yet"
-msgstr "لا توجد صورة غلاف بعد"
+msgstr "لا غلاف بعد"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "No custom emojis yet"
@@ -8921,7 +8921,7 @@ msgstr "لا يوجد وصف بعد."
 
 #: src/ui/events/EventsScreen.tsx
 msgid "No drafts"
-msgstr "لا توجد مسودات"
+msgstr "لا مسودات"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "No effect"
@@ -8938,11 +8938,11 @@ msgstr "لم يُعثر على إيموجي"
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
 msgid "No event matches. Try other words or another place."
-msgstr "لا توجد فعالية مطابقة. جرّب كلمات أخرى أو مكانًا آخر."
+msgstr "لا فعالية مطابقة. جرّب كلمات أخرى أو مكانًا آخر."
 
 #: src/ui/events/EventsScreen.tsx
 msgid "No events planned yet"
-msgstr "لا توجد فعاليات مخطط لها بعد"
+msgstr "لا فعاليات مخططة بعد"
 
 #: src/ui/designs/Favourites.tsx
 msgid "No favourites yet"
@@ -8950,7 +8950,7 @@ msgstr "لا توجد مفضلة بعد"
 
 #: src/ui/search/FindsList.tsx
 msgid "No files yet"
-msgstr "لا توجد ملفات بعد"
+msgstr "لا ملفات بعد"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "No friends match your search."
@@ -8962,7 +8962,7 @@ msgstr "لا يوجد أصدقاء متصلون الآن"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "No games to show."
-msgstr "لا توجد ألعاب لعرضها."
+msgstr "لا توجد ألعاب للعرض."
 
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "No GIFs found"
@@ -8986,7 +8986,7 @@ msgstr "بدون حد"
 
 #: src/ui/search/FindsList.tsx
 msgid "No links yet"
-msgstr "لا توجد روابط بعد"
+msgstr "لا روابط بعد"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "No links yet."
@@ -9019,7 +9019,7 @@ msgstr "لا توجد رسائل في هذه القناة تطابق بحثك."
 
 #: src/ui/settings/server/Insights.tsx
 msgid "No messages in this range yet."
-msgstr "لا توجد رسائل في هذه الفترة بعد."
+msgstr "لا رسائل في هذه المدة بعد."
 
 #: src/ui/search/MessageSearch.tsx
 msgid "No messages in this server match your search."
@@ -9065,11 +9065,11 @@ msgstr "لم تُمنح أي صلاحيات عند إضافته."
 
 #: src/ui/search/FindsList.tsx
 msgid "No pictures or videos yet"
-msgstr "لا توجد صور أو فيديوهات بعد"
+msgstr "لا صور ولا فيديوهات بعد"
 
 #: src/ui/search/PinsList.tsx
 msgid "No pinned messages yet"
-msgstr "لا توجد رسائل مثبّتة بعد"
+msgstr "لا رسائل مثبتة بعد"
 
 #: src/ui/events/EventEditor.tsx
 msgid "No plan. Drop in and talk."
@@ -9114,7 +9114,7 @@ msgstr "لا توجد قواعد بعد"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "No rules: everyone who has the permissions the bot asks for can use it, in every channel."
-msgstr "لا قواعد: يمكن لكل من يملك الصلاحيات التي يطلبها البوت استخدامه في كل قناة."
+msgstr "لا قواعد: يستطيع استخدامه كل من يملك الصلاحيات التي يطلبها البوت، في كل القنوات."
 
 #: src/ui/inbox/SavedScreen.tsx
 msgid "No saved message matches your search."
@@ -9126,11 +9126,11 @@ msgstr "لا توجد سيرفرات معروضة بعد."
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "No servers or friends in common."
-msgstr "لا توجد سيرفرات أو أصدقاء مشتركون."
+msgstr "لا سيرفرات ولا أصدقاء مشتركون بينكما."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "No sounds match your search."
-msgstr "لا توجد أصوات تطابق بحثك."
+msgstr "لا أصوات تطابق بحثك."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "No sounds yet."
@@ -9138,7 +9138,7 @@ msgstr "لا توجد أصوات بعد."
 
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
-msgstr "لا توجد أصوات بعد. من يدير لوحة الأصوات يضيفها من إعدادات السيرفر، لوحة الأصوات."
+msgstr "لا توجد أصوات بعد. يضيفها من يديرون لوحة الأصوات من إعدادات السيرفر، لوحة الأصوات."
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "No suggestions match. You can still type a value."
@@ -9150,7 +9150,7 @@ msgstr "لا توجد وسوم بعد."
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "No threads yet"
-msgstr "لا توجد خيوط بعد"
+msgstr "لا خيوط بعد"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "No topic yet"
@@ -9163,7 +9163,7 @@ msgstr "لا توجد مخالفة"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "No webhooks match this filter."
-msgstr "لا توجد خطافات ويب تطابق هذا المرشح."
+msgstr "لا يوجد ويب هوك يطابق هذه التصفية."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "No webhooks yet."
@@ -9212,7 +9212,7 @@ msgstr "لا أحد في الغرفة"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "nobody until you switch it on. Then anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends."
-msgstr "لا أحد حتى تفعّله. بعدها يراه كل من يستطيع فتح ملفك الشخصي في زرزور. إن كان عمرك أقل من 18 عامًا أو لا نعرف عمرك، فيراه أصدقاؤك فقط."
+msgstr "لا أحد حتى تفعّله. بعدها كل من يستطيع فتح ملفك الشخصي في زرزور. وإن كان عمرك دون ١٨ عامًا أو لم نعرف عمرك، فأصدقاؤك فقط."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Nobody yet."
@@ -9266,7 +9266,7 @@ msgstr "غير معروض."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Not live right now."
-msgstr "ليس مباشرًا الآن."
+msgstr "لا يبث الآن."
 
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/settings/user/Connections.tsx
@@ -9279,7 +9279,7 @@ msgstr "ليست على سيرفر بعد"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Not on your profile"
-msgstr "ليس في ملفك الشخصي"
+msgstr "غير معروض في ملفك الشخصي"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Not published yet"
@@ -9308,7 +9308,7 @@ msgstr "ملاحظة"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Note (optional)"
-msgstr "رسالة (اختياري)"
+msgstr "ملاحظة (اختيارية)"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Note from {giverName}"
@@ -9320,7 +9320,7 @@ msgstr "لن يتغيّر شيء إلا إذا أكّدت. إذا لم تطلب 
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Nothing counted yet. Joins show at once, messages within an hour."
-msgstr "لا شيء محسوب بعد. تظهر الانضمامات فورًا والرسائل خلال ساعة."
+msgstr "لم يُحسب شيء بعد. يظهر الانضمام فورًا، والرسائل خلال ساعة."
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/settings/server/ServerSettingsPanes.tsx
@@ -9330,7 +9330,7 @@ msgstr "لا توجد نتائج"
 #: src/app/(app)/forward/[messageId].tsx
 #: src/ui/find/FindScreen.tsx
 msgid "Nothing found. Try another name."
-msgstr "لم يُعثر على شيء. جرّب اسمًا آخر."
+msgstr "لم يُعثَر على شيء. جرّب اسمًا آخر."
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Nothing here yet"
@@ -9346,11 +9346,11 @@ msgstr "لا شيء في السرب يطابق بحثك"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Nothing in the last three months"
-msgstr "لا شيء في آخر ثلاثة أشهر"
+msgstr "لا شيء في الأشهر الثلاثة الأخيرة"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Nothing is downloaded ahead for screens you have not opened."
-msgstr "لا يُنزَّل شيء مسبقًا للشاشات التي لم تفتحها."
+msgstr "لا يُحمَّل شيء مسبقًا لشاشات لم تفتحها."
 
 #: src/ui/events/MyEventsScreen.tsx
 msgid "Nothing is planned in your servers"
@@ -9397,7 +9397,7 @@ msgstr "الإشعارات"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Notify members about"
-msgstr "إشعار الأعضاء بشأن"
+msgstr "تنبيه الأعضاء إلى"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Now: {levelName}. Raise it during a raid."
@@ -9408,7 +9408,7 @@ msgstr "الآن: {levelName}. ارفعه أثناء الغارة."
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "Number {0} in line"
-msgstr "الرقم {0} في الانتظار"
+msgstr "ترتيبك {0} في الانتظار"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Objects"
@@ -9433,7 +9433,7 @@ msgstr "متوقف"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Off. Nothing is posted when someone joins."
-msgstr "متوقف. لا يُنشر شيء عند انضمام أحد."
+msgstr "متوقفة. لا يُنشر شيء عند انضمام أحد."
 
 #: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileView.tsx
@@ -9493,7 +9493,7 @@ msgstr "مفعّل"
 
 #: src/ui/search/SearchFilters.tsx
 msgid "On a day"
-msgstr "في يوم معيّن"
+msgstr "في يوم"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/discover/BotDetail.tsx
@@ -9516,7 +9516,7 @@ msgstr "على هذا الجهاز"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "On your profile"
-msgstr "في ملفك الشخصي"
+msgstr "معروض في ملفك الشخصي"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "On your profile now"
@@ -9524,11 +9524,11 @@ msgstr "على ملفك الشخصي الآن"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "On: everyone sees a Lobby row and the server opens on it. Off: nobody sees it; you can still edit and preview it here."
-msgstr "مفعّل: يرى الجميع صف اللوبي ويُفتح السيرفر عليه. معطّل: لا يراه أحد؛ ويمكنك تعديله ومعاينته هنا."
+msgstr "عند التشغيل: يرى الجميع صف «الردهة» ويُفتح السيرفر عليها. عند الإيقاف: لا يراها أحد، ويمكنك مع ذلك تعديلها ومعاينتها هنا."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "On. When many people join at once, the first ten of each minute are welcomed."
-msgstr "مفعّل. عندما ينضم كثيرون دفعة واحدة، يُرحَّب بأول عشرة في كل دقيقة."
+msgstr "مفعّلة. إذا انضم كثيرون دفعة واحدة، يُرحَّب بأول عشرة في كل دقيقة."
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/settings/channel/ChannelSettings.tsx
@@ -9551,7 +9551,7 @@ msgstr "واحدة في كل سطر. ضع * في البداية أو النها�
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "One short line about this category"
-msgstr "سطر قصير عن هذه الفئة"
+msgstr "سطر قصير واحد عن هذه الفئة"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name."
@@ -9604,7 +9604,7 @@ msgstr "على الأجهزة القوية فقط. هذا الجهاز قوي ب
 
 #: src/ui/search/searchLabels.ts
 msgid "Only one mentions: filter is used, so \"{value}\" was left out."
-msgstr "يُستخدم مرشّح mentions: واحد فقط، لذلك تم استبعاد \"{value}\"."
+msgstr "يُستخدم عامل mentions:‎ واحد فقط، لذلك تُرك \"{value}\"."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Only ordinary member roles can be offered: no managed roles and none with moderation or admin permissions."
@@ -9624,7 +9624,7 @@ msgstr "الرسائل المثبّتة فقط"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Only public repositories. Refresh reads GitHub again; it never runs by itself."
-msgstr "المستودعات العامة فقط. التحديث يقرأ GitHub من جديد ولا يعمل تلقائيًا."
+msgstr "المستودعات العامة فقط. التحديث يقرأ GitHub من جديد، ولا يعمل من تلقاء نفسه."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Only public servers can be listed."
@@ -9640,7 +9640,7 @@ msgstr "هذا الخيار متاح لأشخاص محددين فقط."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only some roles see it"
-msgstr "بعض الأدوار فقط تراه"
+msgstr "تراها أدوار محددة فقط"
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Only the first 64 characters are searched."
@@ -9648,15 +9648,15 @@ msgstr "يُبحث في أول 64 حرفًا فقط."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the invited people see it"
-msgstr "المدعوون فقط يرونه"
+msgstr "يراها المدعوون فقط"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Only the invited people see this event."
-msgstr "المدعوون فقط يرون هذه الفعالية."
+msgstr "لا يرى هذه الفعالية إلا المدعوون."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the organisers see the names."
-msgstr "المنظّمون فقط يرون الأسماء."
+msgstr "الأسماء يراها المنظِّمون فقط."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Only the owner of the server can change how it appears in Discover."
@@ -9664,23 +9664,23 @@ msgstr "وحده مالك السيرفر يستطيع تغيير ظهوره في
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the people taking part see the names."
-msgstr "المشاركون فقط يرون الأسماء."
+msgstr "الأسماء يراها المشاركون فقط."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Only the people you let in can join. People already inside stay."
-msgstr "المسموح لهم فقط يمكنهم الانضمام. من هم بالداخل يبقون."
+msgstr "لا ينضم إلا من تسمح لهم. مَن في الداخل يبقون."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Only the people you let in can see the room."
-msgstr "المسموح لهم فقط يمكنهم رؤية الغرفة."
+msgstr "لا يرى الغرفة إلا من تسمح لهم."
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Only the roles you let in below can see it."
-msgstr "الأدوار التي تسمح لها بالدخول أدناه فقط يمكنها رؤيتها."
+msgstr "لا يراها إلا الأدوار التي تسمح لها أدناه."
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
-msgstr "مجاميع فقط، ولا أسماء. كل عدد من 1 إلى 4 عدا إجمالي الأعضاء يظهر “أقل من 5”، ولا تُحتسب البوتات أعضاءً نشطين ولا في وقت الصوت، وتُحتسب الرسائل في القنوات التي تراها فقط. تُحفظ الأعداد 90 يومًا."
+msgstr "مجاميع فقط، لا أسماء أبدًا. كل عدد من 1 إلى 4 ما عدا مجموع الأعضاء يظهر «أقل من 5»، ولا تُحسب البوتات ضمن الأعضاء النشطين ولا في وقت الصوت، وتُحسب الرسائل في القنوات التي تراها فقط. تُحفظ الأعداد 90 يومًا."
 
 #: src/app/(app)/forward/[messageId].tsx
 #: src/ui/find/FindScreen.tsx
@@ -9787,7 +9787,7 @@ msgstr "فتح في متجر Steam"
 
 #: src/ui/events/EventCard.tsx
 msgid "Open link"
-msgstr "فتح الرابط"
+msgstr "افتح الرابط"
 
 #: src/ui/inbox/ReminderNotices.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -9884,15 +9884,15 @@ msgstr "الترتيب"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Organiser tools"
-msgstr "أدوات المنظّم"
+msgstr "أدوات المنظِّم"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Organisers"
-msgstr "المنظّمون"
+msgstr "المنظِّمون"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Organisers only"
-msgstr "للمنظّمين فقط"
+msgstr "المنظِّمون فقط"
 
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "Original"
@@ -9909,7 +9909,7 @@ msgstr "أخرى"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Other access"
-msgstr "وصول آخر"
+msgstr "صلاحيات أخرى"
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "Other devices"
@@ -9953,11 +9953,11 @@ msgstr "خارج السيرفر"
 
 #: src/ui/events/EventCard.tsx
 msgid "Over"
-msgstr "تجاوز"
+msgstr "انتهت"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Over its limit: an organiser seated more people than there are seats."
-msgstr "تجاوز الحد: أجلس منظّم عددًا أكبر من المقاعد المتاحة."
+msgstr "فوق حدّها: أجلس أحد المنظِّمين أكثر من عدد المقاعد."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
@@ -10145,11 +10145,11 @@ msgstr "يطلب الناس الانضمام، ويقبلهم من تسمح له
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "People at most"
-msgstr "الحد الأقصى للأشخاص"
+msgstr "أقصى عدد"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "People can pick several answers."
-msgstr "يمكن للأشخاص اختيار عدة إجابات."
+msgstr "يمكن اختيار عدة إجابات."
 
 #: src/ui/events/EventEditor.tsx
 msgid "People taking part"
@@ -10165,7 +10165,7 @@ msgstr "من لا يستطيعون العودة."
 
 #: src/ui/settings/server/Insights.tsx
 msgid "people who wrote, a day on average"
-msgstr "أشخاص كتبوا، في المتوسط يوميًا"
+msgstr "أشخاص كتبوا، يوميًا في المتوسط"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "People with a join link can send requests again, including the custom link."
@@ -10173,7 +10173,7 @@ msgstr "سيتمكن من لديه رابط الانضمام من إرسال ا�
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "People you add here can see it, whatever their roles."
-msgstr "الأشخاص الذين تضيفهم هنا يرونه مهما كانت أدوارهم."
+msgstr "الأشخاص الذين تضيفهم هنا يرون القناة، أيًّا كانت أدوارهم."
 
 #: src/ui/settings/server/Bans.tsx
 msgid "People you ban from the member list show up here."
@@ -10181,7 +10181,7 @@ msgstr "يظهر هنا من تحظرهم من قائمة الأعضاء."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "People you let in"
-msgstr "الأشخاص الذين تسمح لهم"
+msgstr "من سمحت لهم بالدخول"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Perk"
@@ -10354,7 +10354,7 @@ msgstr "pinned: يقبل true أو false."
 
 #: src/app/(app)/channel-details/[id].tsx
 msgid "Pins"
-msgstr "المثبّتات"
+msgstr "المثبتة"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Pisces"
@@ -10438,11 +10438,11 @@ msgstr "وادي البكسل"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Plan a game night, a tournament or a meetup. Members answer once and keep their place."
-msgstr "خطّط لليلة ألعاب أو بطولة أو لقاء. يرد الأعضاء مرة واحدة ويحتفظون بمكانهم."
+msgstr "نظّم سهرة ألعاب أو بطولة أو لقاء. يجيب الأعضاء مرة واحدة ويُحفظ مكانهم."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Plan game nights and meetups; an Events row shows for everyone."
-msgstr "خطّط لليالي الألعاب واللقاءات؛ يظهر صف الأحداث للجميع."
+msgstr "خطّط لأمسيات الألعاب واللقاءات؛ يظهر صف «الفعاليات» للجميع."
 
 #: src/ui/designs/packLabels.ts
 msgid "Planet Rings"
@@ -10565,7 +10565,7 @@ msgstr "انشر رسالة ترحيب"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Post poll"
-msgstr "نشر التصويت"
+msgstr "انشر الاستطلاع"
 
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Post text"
@@ -10573,7 +10573,7 @@ msgstr "نص المنشور"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Posted by Zrzur in a channel you pick when someone joins. Nobody is notified."
-msgstr "ينشرها زرزور في قناة تختارها عند انضمام أحد. لا يتم إشعار أحد."
+msgstr "ينشرها زرزور في قناة تختارها عند انضمام أحد. لا يصل إشعار لأحد."
 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Posting"
@@ -10706,7 +10706,7 @@ msgstr "مؤثر الملف الشخصي"
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/profile/ProfileTiles.tsx
 msgid "Profile frame"
-msgstr "إطار الملف الشخصي"
+msgstr "إطار البطاقة"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Profile look"
@@ -10803,7 +10803,7 @@ msgstr "الإشعارات الفورية"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Put hand down"
-msgstr "خفض اليد"
+msgstr "أنزل يدك"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Quarantine"
@@ -10956,7 +10956,7 @@ msgstr "جاهزة"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like."
-msgstr "أصوات جاهزة ومجانية للجميع (CC0، من Kenney). استمع ثم أضف ما يعجبك."
+msgstr "أصوات جاهزة ومجانية للجميع (CC0، من Kenney). استمع إليها، ثم أضف ما يعجبك منها."
 
 #: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -11082,7 +11082,7 @@ msgstr "رفض طلب الصداقة"
 
 #: src/voice/ui/InCall.tsx
 msgid "Rejoin"
-msgstr "إعادة الانضمام"
+msgstr "انضم مجددًا"
 
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/SearchFilters.tsx
@@ -11101,7 +11101,7 @@ msgstr "ذكّرني في"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Remind the people who are coming"
-msgstr "ذكّر القادمين"
+msgstr "ذكّر الحاضرين"
 
 #: src/ui/inbox/ReminderNotices.tsx
 msgid "Reminder"
@@ -11110,7 +11110,7 @@ msgstr "تذكير"
 #. placeholder {0}: messageTime(i18n, time)
 #: src/chat/RemindSheet.tsx
 msgid "Reminder set for {0}."
-msgstr "تم ضبط التذكير على {0}."
+msgstr "ضُبط التذكير: {0}."
 
 #. placeholder {0}: words.slice(0, 80)
 #: src/ui/inbox/ReminderNotices.tsx
@@ -11226,7 +11226,7 @@ msgstr "إزالة الفلتر {0}"
 #. placeholder {0}: item.label
 #: src/ui/search/MessageSearch.tsx
 msgid "Remove filter: {0}"
-msgstr "إزالة المرشّح: {0}"
+msgstr "إزالة التصفية: {0}"
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Remove filter: {label}"
@@ -11251,7 +11251,7 @@ msgstr "إزالة من المجلد"
 #: src/chat/MessageSheet.tsx
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Remove from saved"
-msgstr "إزالة من المحفوظات"
+msgstr "أزل من المحفوظات"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Remove link {n}"
@@ -11531,7 +11531,7 @@ msgstr "البلاغات التي أرسلتها إلى فريق الثقة وا
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Repositories to show (up to {MAX_SHOWN_REPOS})"
-msgstr "المستودعات المعروضة (حتى {MAX_SHOWN_REPOS})"
+msgstr "المستودعات التي تظهر (حتى {MAX_SHOWN_REPOS})"
 
 #: src/ui/settings/user/MyData.tsx
 msgid "Request a copy"
@@ -11816,7 +11816,7 @@ msgstr "المسافة بين البطاقات وداخلها."
 #: src/voice/ui/CallMoreSheet.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Room controls"
-msgstr "عناصر التحكم بالغرفة"
+msgstr "التحكم بالغرفة"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Room maker"
@@ -11844,7 +11844,7 @@ msgstr "مستدير"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Rows at the top of the channel list. Both start off."
-msgstr "صفوف في أعلى قائمة القنوات. كلاهما معطّل في البداية."
+msgstr "صفوف في أعلى قائمة القنوات. كلاهما متوقف في البداية."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Rule for"
@@ -11872,11 +11872,11 @@ msgstr "قواعد {commandName}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Rules for all commands"
-msgstr "قواعد لكل الأوامر"
+msgstr "قواعد كل الأوامر"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Rules for one command come before the rules for the whole app. A rule for a member beats their roles, a Deny on any of their roles beats an Allow on another, and Everyone counts last."
-msgstr "قواعد الأمر الواحد تسبق قواعد التطبيق كله. القاعدة الخاصة بعضو تتغلب على أدواره، والمنع على أي من أدواره يتغلب على السماح في دور آخر، ويأتي الجميع أخيرًا."
+msgstr "قواعد الأمر الواحد تسبق قواعد التطبيق كله. قاعدة العضو تتقدّم على أدواره، والرفض على أي دور من أدواره يتقدّم على السماح في دور آخر، و«الجميع» يُحتسب أخيرًا."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Rules that stop spam, bad words and unwanted links."
@@ -11908,7 +11908,7 @@ msgstr "نسيج السدو"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Safety"
-msgstr "الحماية"
+msgstr "الأمان"
 
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/serverSections.ts
@@ -11969,7 +11969,7 @@ msgstr "حفظ"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Save an event as a draft to finish it later. Only organisers see drafts."
-msgstr "احفظ الفعالية كمسودة لإكمالها لاحقًا. المنظّمون فقط يرون المسودات."
+msgstr "احفظ الفعالية كمسودة لتكملها لاحقًا. المسودات يراها المنظِّمون فقط."
 
 #: src/app/(auth)/verify/[token].tsx
 msgid "Save and continue"
@@ -12007,7 +12007,7 @@ msgstr "حفظ الملف"
 
 #: src/chat/MessageSheet.tsx
 msgid "Save message"
-msgstr "حفظ الرسالة"
+msgstr "احفظ الرسالة"
 
 #: src/ui/kit/leaveGuard.ts
 msgid "Save or reset your changes first."
@@ -12072,7 +12072,7 @@ msgstr "حُفظ في ملفك الشخصي."
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved. Only you see your saved messages."
-msgstr "تم الحفظ. أنت فقط ترى رسائلك المحفوظة."
+msgstr "حُفظت. لا يرى رسائلك المحفوظة أحد سواك."
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Saving the new order…"
@@ -12181,7 +12181,7 @@ msgstr "ابحث في المحادثات"
 
 #: src/app/(app)/forward/[messageId].tsx
 msgid "Search conversations and channels"
-msgstr "البحث في المحادثات والقنوات"
+msgstr "ابحث في المحادثات والقنوات"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Search decorations"
@@ -12198,7 +12198,7 @@ msgstr "ابحث في المؤثرات"
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
 msgid "Search events"
-msgstr "البحث في الفعاليات"
+msgstr "ابحث في الفعاليات"
 
 #: src/chat/interactions/CommandSheet.tsx
 msgid "Search for a command"
@@ -12260,7 +12260,7 @@ msgstr "ابحث في الإعدادات"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Search sounds"
-msgstr "ابحث عن أصوات"
+msgstr "ابحث في الأصوات"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -12272,7 +12272,7 @@ msgstr "جارٍ البحث…"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Seat limit"
-msgstr "حد المقاعد"
+msgstr "حدّ للمقاعد"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Seats"
@@ -12330,7 +12330,7 @@ msgstr "معرفة من غيّر ماذا في السيرفر"
 
 #: src/chat/rich/PollCard.tsx
 msgid "See who voted"
-msgstr "عرض من صوّت"
+msgstr "اعرض من صوّت"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Seen by the Zrzur desktop app"
@@ -12655,7 +12655,7 @@ msgstr "تعيين لون المجلد إلى {value}"
 
 #: src/chat/RemindSheet.tsx
 msgid "Set reminder"
-msgstr "ضبط التذكير"
+msgstr "اضبط التذكير"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Set up"
@@ -12746,7 +12746,7 @@ msgstr "دفّة السفينة"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Short sounds members play in voice calls."
-msgstr "أصوات قصيرة يشغّلها الأعضاء في المكالمات الصوتية."
+msgstr "أصوات قصيرة يشغلها الأعضاء في المكالمات الصوتية."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
@@ -12761,7 +12761,7 @@ msgstr "إظهار"
 #. placeholder {0}: repos.length
 #: src/ui/profile/ProfileSections.tsx
 msgid "Show all {0}"
-msgstr "عرض كل {0}"
+msgstr "عرض الكل ({0})"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Show as a card"
@@ -12801,7 +12801,7 @@ msgstr "إظهار الإشعارات والتطبيق مفتوح أو في ال
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
-msgstr "إظهار في ملفي الشخصي"
+msgstr "اعرضه في ملفي الشخصي"
 
 #: src/ui/auth/parts.tsx
 msgid "Show password"
@@ -12825,11 +12825,11 @@ msgstr "إظهار التاريخ الهجري"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Show the lobby"
-msgstr "إظهار اللوبي"
+msgstr "إظهار الردهة"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Show webhooks made by"
-msgstr "عرض الخطافات التي أنشأها"
+msgstr "عرض الويب هوك الذي أنشأه"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -12875,7 +12875,7 @@ msgstr "سجّل الدخول برمز لمرة واحدة من هاتفك."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
-msgstr "سجّل بالضغط على \"سأحضر\" لحجز مكان. القواعد والجداول قبل البدء."
+msgstr "سجّل بـ«سأحضر» لتحجز مكانًا. القواعد وجدول المباريات تُنشر قبل البداية."
 
 #: src/ui/designs/packLabels.ts
 msgid "Silver Rank"
@@ -13030,7 +13030,7 @@ msgstr "لون واحد"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Some channels here can be seen by people outside this category"
-msgstr "بعض القنوات هنا يمكن لأشخاص خارج هذه الفئة رؤيتها"
+msgstr "بعض القنوات هنا يراها أشخاص من خارج هذه الفئة"
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
@@ -13044,7 +13044,7 @@ msgstr "بعض الصلاحيات ناقصة"
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventEditor.tsx
 msgid "Some roles"
-msgstr "بعض الأدوار"
+msgstr "أدوار محددة"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "someone"
@@ -13190,7 +13190,7 @@ msgstr "المتحدثون"
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Speakers talk, everyone else listens and can ask to speak."
-msgstr "يتحدث المتحدثون ويستمع الجميع ويمكنهم طلب التحدث."
+msgstr "المتحدثون يتكلمون، والبقية يستمعون ويمكنهم طلب الكلمة."
 
 #. placeholder {0}: String(roles.speakers.length)
 #: src/voice/ui/StagePanel.tsx
@@ -13254,7 +13254,7 @@ msgstr "قناة صندوق الفريق"
 #: src/ui/settings/server/Channels.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Stage"
-msgstr "المسرح"
+msgstr "منصة"
 
 #: src/ui/server/CreateSheets.tsx
 msgctxt "channel-type"
@@ -13301,7 +13301,7 @@ msgstr "تشغيل الكاميرا"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Start from"
-msgstr "البدء من"
+msgstr "ابدأ من"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Start from scratch"
@@ -13323,7 +13323,7 @@ msgstr "ابدأ الآن"
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "Start one from a message, or with New thread."
-msgstr "ابدأ واحدًا من رسالة، أو بـ \"خيط جديد\"."
+msgstr "ابدأ خيطًا من رسالة، أو من «خيط جديد»."
 
 #: src/ui/settings/overrides.ts
 msgid "Start posts in the forums of this category"
@@ -13375,7 +13375,7 @@ msgstr "جارٍ تشغيل الميكروفون…"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Starts"
-msgstr "يبدأ"
+msgstr "تبدأ"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Stated by you, not verified."
@@ -13412,7 +13412,7 @@ msgstr "خطوات إعادة الإنتاج"
 
 #: src/ui/search/FindsList.tsx
 msgid "Still not loading."
-msgstr "ما زال لا يُحمَّل."
+msgstr "ما زال التحميل متعذرًا."
 
 #: src/ui/designs/packLabels.ts
 msgid "Stitch Ring"
@@ -13605,11 +13605,11 @@ msgstr "يدعم زرزور باشتراك ريشة فعّال."
 
 #: src/notifications/NotificationRows.tsx
 msgid "Suppress @everyone and @here"
-msgstr "كتم @everyone و @here"
+msgstr "كتم ‎@everyone و‎@here"
 
 #: src/notifications/NotificationRows.tsx
 msgid "Suppress role mentions"
-msgstr "كتم إشارات الأدوار"
+msgstr "كتم الإشارات إلى الأدوار"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Surprise me"
@@ -13889,7 +13889,7 @@ msgstr "البوت غير متصل حاليًا."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The bot leaves the server. Its role, its commands here and their rules go too. You can add it again later."
-msgstr "يغادر البوت السيرفر. ويُحذف دوره وأوامره هنا وقواعدها. يمكنك إضافته مجددًا لاحقًا."
+msgstr "سيغادر البوت السيرفر، ويُزال معه دوره وأوامره هنا وقواعدها. يمكنك إضافته مرة أخرى لاحقًا."
 
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/discover/BotDetail.tsx
@@ -13936,7 +13936,7 @@ msgstr "تعذّر إرسال البريد. حاول مجددًا بعد بضع 
 
 #: src/ui/events/EventEditor.tsx
 msgid "The end must be after the start."
-msgstr "يجب أن تكون النهاية بعد البداية."
+msgstr "يجب أن يكون الانتهاء بعد البدء."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "The European Commission publishes the list of certified bodies on its website."
@@ -14035,7 +14035,7 @@ msgstr "الاسم والصورة والوصف كما يراها الناس."
 
 #: src/ui/events/EventScreen.tsx
 msgid "The names were removed 12 months after the event. The numbers stay."
-msgstr "أُزيلت الأسماء بعد 12 شهرًا من الفعالية. تبقى الأعداد."
+msgstr "حُذفت الأسماء بعد 12 شهرًا من الفعالية، وبقيت الأعداد."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
@@ -14052,7 +14052,7 @@ msgstr "البوت الرسمي: الأمان والمجتمع والدعم في
 
 #: src/ui/events/EventScreen.tsx
 msgid "The organisers choose when they come."
-msgstr "ينضم المنظمون وقتما يشاؤون."
+msgstr "يحدد المنظِّمون موعدها."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner and the roles you pick."
@@ -14107,7 +14107,7 @@ msgstr "انتهى الاستطلاع «{0}»: فازت «{1}» بـ{2} من {3}
 
 #: src/chat/rich/MessageEmbeds.tsx
 msgid "The previews under this message will be removed for everyone. The link stays in the message."
-msgstr "ستُزال المعاينات أسفل هذه الرسالة للجميع. يبقى الرابط في الرسالة."
+msgstr "ستُزال المعاينات أسفل هذه الرسالة لدى الجميع. ويبقى الرابط في الرسالة."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The reasons couldn't be loaded."
@@ -14119,7 +14119,7 @@ msgstr "الأدوار التي ترى التذاكر وتردّ عليها."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The roles you choose, and the organisers."
-msgstr "الأدوار التي تختارها، والمنظمون."
+msgstr "الأدوار التي تختارها، والمنظِّمون."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "The rules channel, system messages and counters."
@@ -14131,7 +14131,7 @@ msgstr "تعذّر تحميل القواعد، لذا لا يمكن تغييره
 
 #: src/ui/events/EventAnswer.tsx
 msgid "The seat becomes yours by itself when one is free."
-msgstr "يصبح المقعد لك تلقائيًا عندما يتوفر مقعد."
+msgstr "تحصل على المقعد تلقائيًا حين يتوفر."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The seat limit is a number from 1 to {MAX_SEATS}."
@@ -14155,7 +14155,7 @@ msgstr "مالك السيرفر ومن يدير القنوات أو الصلاح
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "The server owner sees every channel."
-msgstr "مالك السيرفر يرى كل القنوات."
+msgstr "يرى مالك السيرفر كل القنوات."
 
 #: src/ui/settings/server/Wings.tsx
 msgid "The server's level and its perks."
@@ -14171,15 +14171,15 @@ msgstr "الإيموجي الخاصة بالسيرفر."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف أجنحة للسيرفر للحصول على المزيد."
+msgstr "لوحة الأصوات ممتلئة. أزل صوتًا، أو أضف أجنحة إلى السيرفر لمزيد من الأصوات."
 
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
-msgstr "تعذّر تحميل الأصوات. أغلقها ثم افتحها من جديد."
+msgstr "تعذّر تحميل الأصوات. أغلقها ثم افتحها مرة أخرى."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
-msgstr "انقضى وقت البدء. اختر وقتًا لاحقًا."
+msgstr "مضى وقت البدء. اختر وقتًا لاحقًا."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
@@ -14233,7 +14233,7 @@ msgstr "لا توجد قناة يمكنك فيها إدارة الويب هوك.
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
-msgstr "هؤلاء لا يستطيعون رؤيته مهما سمحت أدوارهم."
+msgstr "لا يرى هؤلاء الأشخاص القناة، مهما سمحت لهم أدوارهم."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "These roles are above the Assistant"
@@ -14278,7 +14278,7 @@ msgstr "يستخدم هذا العنوان أحرفًا خاصة قد تقلّد
 
 #: src/ui/settings/server/Apps.tsx
 msgid "This app has no commands here."
-msgstr "لا أوامر لهذا التطبيق هنا."
+msgstr "ليس لهذا التطبيق أوامر هنا."
 
 #: src/chat/interactions/errorText.ts
 msgid "This bot is not available in this channel."
@@ -14358,11 +14358,11 @@ msgstr "لا يمكن استخدام عنوان البريد هذا."
 
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
-msgstr "ليست لهذه الفعالية قائمة انتظار."
+msgstr "لا قائمة انتظار لهذه الفعالية."
 
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
-msgstr "هذه الفعالية لم تعد موجودة، أو لا يمكنك رؤية مكان إقامتها."
+msgstr "لم تعد هذه الفعالية موجودة، أو لا يمكنك رؤية مكان إقامتها."
 
 #: src/ui/events/EventLinkScreen.tsx
 #: src/ui/events/EventScreen.tsx
@@ -14553,7 +14553,7 @@ msgstr "لا توجد قنوات في هذا السيرفر بعد"
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "This server has no roles yet. Make one in Roles first."
-msgstr "لا توجد أدوار في هذا السيرفر بعد. أنشئ دورًا أولًا من الأدوار."
+msgstr "لا توجد أدوار في هذا السيرفر بعد. أنشئ دورًا في «الأدوار» أولًا."
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "This server has no roles yet. Until it does, only people who can see every channel answer tickets."
@@ -14601,7 +14601,7 @@ msgstr "لم يعد هذا الخادم يستوفي شروط الرابط ال�
 
 #: src/ui/settings/server/Apps.tsx
 msgid "This server only"
-msgstr "هذا السيرفر فقط"
+msgstr "لهذا السيرفر فقط"
 
 #: src/auth/errorText.ts
 msgid "This sign up is marked as spam."
@@ -14625,7 +14625,7 @@ msgstr "حساب Steam هذا خاص."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "This Steam account or its game details are private. Make them public on Steam, then press Refresh."
-msgstr "حساب Steam هذا أو تفاصيل ألعابه خاصة. اجعلها عامة على Steam ثم اضغط تحديث."
+msgstr "حساب Steam هذا أو تفاصيل ألعابه خاصة. اجعلها عامة في Steam، ثم اضغط «تحديث»."
 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
@@ -14637,7 +14637,7 @@ msgstr "يتبع هذا الموضوع من يمكنه رؤية #{parentName}."
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This thread follows who can see its channel."
-msgstr "يتبع هذا الموضوع من يمكنه رؤية قناته."
+msgstr "يتبع هذا الخيط إعدادات من يرى قناته."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "This thread is archived. A new message reopens it."
@@ -14661,7 +14661,7 @@ msgstr "هذا يربط حساب {name} بحساب زرزور الخاص بك."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
-msgstr "هذا يربط حساب Steam الخاص بك بحساب زرزور. تظهر أيام الفتح متى لعبت."
+msgstr "هذا يربط حسابك على Steam بحسابك في زرزور. أيام تحقيق الإنجازات تُظهر متى كنت تلعب."
 
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
@@ -14719,7 +14719,7 @@ msgstr "تعذّر تحميل الخيوط."
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "Threads that were archived show here."
-msgstr "تظهر هنا الخيوط التي تمت أرشفتها."
+msgstr "تظهر هنا الخيوط التي أُرشفت."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Threat of violence"
@@ -14731,7 +14731,7 @@ msgstr "ثلاثة أعوام في زرزور"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "Threshold"
-msgstr "الحد"
+msgstr "العتبة"
 
 #: src/auth/validate.ts
 msgid "Tick the box to accept before you continue."
@@ -14789,7 +14789,7 @@ msgstr "اكتم مؤقتًا لمدة"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Time range"
-msgstr "النطاق الزمني"
+msgstr "المدة الزمنية"
 
 #: src/ui/events/DateTimeField.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -14835,7 +14835,7 @@ msgstr "تكتم مؤقتًا"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Tip: hold any emoji to add it to your favorites."
-msgstr "نصيحة: اضغط مطولًا على أي إيموجي لإضافته إلى المفضلة."
+msgstr "نصيحة: اضغط مطوّلًا على أي إيموجي لإضافته إلى المفضلة."
 
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/threads/StartThreadSheet.tsx
@@ -14883,7 +14883,7 @@ msgstr "إجراءات كثيرة جدًا. انتظر لحظة وحاول مر�
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Too many searches. Wait a moment, then try again."
-msgstr "عمليات بحث كثيرة جدًا. انتظر قليلًا ثم حاول مجددًا."
+msgstr "عمليات بحث كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى."
 
 #: src/app/(app)/discover.tsx
 #: src/ui/discover/labels.ts
@@ -15028,7 +15028,7 @@ msgstr "إيقاف التحقق بخطوتين؟"
 
 #: src/ui/notices/SaveDataOffer.tsx
 msgid "Turn on"
-msgstr "تفعيل"
+msgstr "تشغيل"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Turn them on or off for this server."
@@ -15036,11 +15036,11 @@ msgstr "شغّلها أو أوقفها في هذا السيرفر."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Turning one off hides its row and keeps what you made: planned events and the lobby design stay saved."
-msgstr "إيقاف أحدهما يخفي صفه ويحتفظ بما أنشأته: تبقى الأحداث المخططة وتصميم اللوبي محفوظين."
+msgstr "إيقاف أحدهما يخفي صفه ويحتفظ بما صنعته: تبقى الفعاليات المخطط لها وتصميم الردهة محفوظة."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Twitch, GitHub and Battle.net are trademarks of their owners. Zrzur is not affiliated with them or endorsed by them."
-msgstr "Twitch وGitHub وBattle.net علامات تجارية لأصحابها. زرزور غير تابع لها ولا معتمد منها."
+msgstr "Twitch وGitHub وBattle.net علامات تجارية لأصحابها. زرزور غير تابع لهم ولا يحظى بتأييدهم."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
@@ -15066,7 +15066,7 @@ msgstr "اكتب اسمًا"
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Type words, or choose filters with the button beside the field."
-msgstr "اكتب كلمات، أو اختر عوامل التصفية بالزر المجاور للحقل."
+msgstr "اكتب كلمات، أو اختر التصفية من الزر بجانب الحقل."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Typewriter"
@@ -15117,7 +15117,7 @@ msgstr "إلغاء كتم السماعة"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Under 18, only friends can start a direct message with you. Anyone you write to first can reply."
-msgstr "قبل سن 18، يمكن للأصدقاء فقط بدء رسالة خاصة معك. ومن تراسله أولًا يمكنه الرد."
+msgstr "دون سن ١٨ عامًا، لا يستطيع بدء رسالة مباشرة معك إلا أصدقاؤك. ويمكن لكل من تراسله أولًا أن يردّ عليك."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -15255,7 +15255,7 @@ msgstr "حتى {size}"
 
 #: src/ui/search/searchLabels.ts
 msgid "Up to 10 from: filters are used, so \"{value}\" was left out."
-msgstr "يُستخدم حتى 10 من عوامل التصفية from:، لذلك تم تجاهل \"{value}\"."
+msgstr "يُستخدم 10 عوامل from:‎ على الأكثر، لذلك تُرك \"{value}\"."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Up to 100 words, each up to 60 letters."
@@ -15263,11 +15263,11 @@ msgstr "حتى 100 كلمة، وكل كلمة حتى 60 حرفًا."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Up to 3. Each person can switch reminders off for themselves."
-msgstr "حتى 3. يمكن لكل شخص إيقاف التذكيرات لنفسه."
+msgstr "حتى 3. يستطيع كل شخص إيقاف التذكيرات لنفسه."
 
 #: src/ui/search/searchLabels.ts
 msgid "Up to 50 in: filters are used, so \"{value}\" was left out."
-msgstr "يُستخدم حتى 50 من عوامل التصفية in:، لذلك تم تجاهل \"{value}\"."
+msgstr "يُستخدم 50 عامل in:‎ على الأكثر، لذلك تُرك \"{value}\"."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Up to five questions with up to eight answers each."
@@ -15317,7 +15317,7 @@ msgstr "رفع"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Upload a cover picture"
-msgstr "ارفع صورة غلاف"
+msgstr "ارفع صورة للغلاف"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Upload a file for \"{name}\"."
@@ -15329,7 +15329,7 @@ msgstr "ارفع صورة"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
-msgstr "ارفع صورتك الخاصة؛ تُقصّ بنسبة 16:9. الأغلفة الجاهزة متاحة إن لم تكن لديك صورة."
+msgstr "ارفع صورة من عندك، وتُقَصّ بنسبة 16:9. والأغلفة الجاهزة متاحة إن لم تكن لديك صورة."
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload emoji"
@@ -15385,7 +15385,7 @@ msgstr "استخدم رمز استرداد بدلًا من ذلك"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Use a single emoji."
-msgstr "استخدم إيموجي واحدًا فقط."
+msgstr "استخدم إيموجي واحدًا."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Use a six-digit colour such as #E0195F."
@@ -15503,7 +15503,7 @@ msgstr "إعدادات المستخدم"
 
 #: src/app/(app)/friends.tsx
 msgid "username"
-msgstr "اسم المستخدم"
+msgstr "اسم_المستخدم"
 
 #: src/app/(app)/friends.tsx
 #: src/app/(setup)/username.tsx
@@ -15515,7 +15515,7 @@ msgstr "اسم المستخدم"
 #. placeholder {0}: h.handle
 #: src/ui/settings/user/Account.tsx
 msgid "Usernames no longer have a number tag. Choose a username that will be yours alone; you can keep <0>{currentUsername}</0> if nobody has taken it. Until then you stay <1>{0}</1>."
-msgstr "لم تعد أسماء المستخدمين تحمل رقمًا. اختر اسم مستخدم يكون لك وحدك؛ ويمكنك الاحتفاظ بـ <0>{currentUsername}</0> إن لم يأخذه أحد. وحتى ذلك الحين تبقى <1>{0}</1>."
+msgstr "لم يعد لأسماء المستخدمين رقم. اختر اسم مستخدم يكون لك وحدك؛ يمكنك الاحتفاظ بالاسم <0>{currentUsername}</0> إن لم يأخذه أحد. وحتى ذلك الحين تبقى <1>{0}</1>."
 
 #: src/auth/errorText.ts
 msgid "Usernames take letters, digits and _ . - only, with no spaces or vowel marks."
@@ -15535,7 +15535,7 @@ msgstr "لن يُطلب من المستخدمين تأكيد أعمارهم قب
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "Uses less mobile data. You can load anything with a tap."
-msgstr "يستهلك بيانات جوال أقل. يمكنك تحميل أي شيء بنقرة."
+msgstr "يستهلك بيانات أقل. يمكنك تحميل أي شيء بضغطة."
 
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
@@ -15557,7 +15557,7 @@ msgstr "أدوات"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Verification"
-msgstr "التحقق"
+msgstr "التوثيق"
 
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -15693,7 +15693,7 @@ msgstr "فتح"
 #: src/ui/settings/user/Voice.tsx
 #: src/ui/settings/userSections.ts
 msgid "Voice"
-msgstr "صوت"
+msgstr "صوتية"
 
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
@@ -15786,11 +15786,11 @@ msgstr "الأصوات"
 
 #: src/chat/rich/PollCard.tsx
 msgid "Voting stops for everyone and the results become final. This can't be undone."
-msgstr "سيتوقف التصويت للجميع وتصبح النتائج نهائية. لا يمكن التراجع عن ذلك."
+msgstr "يتوقف التصويت للجميع وتصبح النتائج نهائية. لا يمكن التراجع عن ذلك."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Waiting"
-msgstr "في الانتظار"
+msgstr "ينتظرون"
 
 #: src/app/(app)/discover/[id].tsx
 #: src/ui/settings/user/profile-badges.tsx
@@ -15803,7 +15803,7 @@ msgstr "بانتظار الفريق"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Waiting for Twitch: the name shows again once Twitch answers."
-msgstr "بانتظار Twitch: يظهر الاسم مجددًا عندما يردّ Twitch."
+msgstr "بانتظار Twitch: يظهر الاسم من جديد حين يجيب Twitch."
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Waiting for voice state…"
@@ -15885,15 +15885,15 @@ msgstr "نُرفق المحتوى المُبلَّغ عنه تلقائيًا، �
 
 #: src/ui/settings/user/Connections.tsx
 msgid "we copy it again only when you press Refresh. Private on Steam means nothing shows here. You can hide or disconnect at any time in Settings; disconnecting deletes this copy."
-msgstr "ولا ننسخها مجددًا إلا عندما تضغط تحديث. الخاص على Steam يعني ألا يظهر شيء هنا. يمكنك الإخفاء أو إلغاء الربط في أي وقت من الإعدادات؛ وإلغاء الربط يحذف هذه النسخة."
+msgstr "لا ننسخها مجددًا إلا عندما تضغط «تحديث». إن كان حسابك خاصًا في Steam فلن يظهر شيء هنا. يمكنك الإخفاء أو الفصل في أي وقت من الإعدادات، ويحذف الفصل هذه النسخة."
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "We could not load your connected apps."
-msgstr "تعذّر تحميل تطبيقاتك المتصلة."
+msgstr "تعذّر تحميل تطبيقاتك المرتبطة."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We could not load your connections."
-msgstr "تعذّر تحميل اتصالاتك."
+msgstr "تعذّر تحميل حساباتك المرتبطة."
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "We could not load your sessions."
@@ -15913,23 +15913,23 @@ msgstr "تعذّر إعداد نسختك. اطلبها مرة أخرى، أو ا
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We give Twitch your channel id so it tells us when you go live or offline; people who can see your profile then see that you are live. We read your name again once a day and keep nothing from Twitch older than 24 hours. We keep no Twitch sign-in."
-msgstr "نعطي Twitch معرّف قناتك ليخبرنا عندما تبدأ البث أو تنهيه؛ ثم يرى من يمكنه رؤية ملفك أنك في بث مباشر. نقرأ اسمك مجددًا مرة في اليوم ولا نحتفظ بأي شيء من Twitch أقدم من 24 ساعة. لا نحتفظ بأي تسجيل دخول إلى Twitch."
+msgstr "نعطي Twitch معرّف قناتك ليخبرنا عند بدء البث وانتهائه، فيرى من يستطيع رؤية ملفك الشخصي أنك تبث الآن. نقرأ اسمك من جديد مرة في اليوم ولا نحتفظ بشيء من Twitch أقدم من ٢٤ ساعة. لا نحتفظ بتسجيل دخولك في Twitch."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We have updated what you agree to when you link Battle.net: it now names where your data goes. You agree to it the next time you confirm on Battle.net."
-msgstr "حدّثنا ما توافق عليه عند ربط Battle.net: أصبح يذكر الآن وجهة بياناتك. توافق عليه عند تأكيدك التالي على Battle.net."
+msgstr "حدّثنا ما توافق عليه عند ربط Battle.net: فهو يذكر الآن أين تذهب بياناتك. وتوافق عليه في المرة القادمة التي تؤكّد فيها عبر Battle.net."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We have updated what you agree to when you link GitHub: it now names where your data goes. Until you agree, your GitHub account does not show on your profile and Refresh stays off."
-msgstr "حدّثنا ما توافق عليه عند ربط GitHub: أصبح يذكر الآن وجهة بياناتك. إلى أن توافق، لا يظهر حساب GitHub في ملفك ويبقى التحديث متوقفًا."
+msgstr "حدّثنا ما توافق عليه عند ربط GitHub: فهو يذكر الآن أين تذهب بياناتك. وإلى أن توافق، لا يظهر حسابك في GitHub في ملفك الشخصي ولا يعمل «تحديث»."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We have updated what you agree to when you link Steam: it now covers game pictures and up to 60 of your latest achievements with the day you unlocked them (no time of day), and it names where your data goes. Until you agree, Refresh stays off and nothing new shows."
-msgstr "حدّثنا ما توافق عليه عند ربط Steam: أصبح يشمل الآن صور الألعاب وحتى 60 من أحدث إنجازاتك مع يوم فتحها (دون وقت اليوم)، ويذكر وجهة بياناتك. إلى أن توافق يبقى التحديث متوقفًا ولا يظهر أي جديد."
+msgstr "حدّثنا ما توافق عليه عند ربط Steam: فهو يشمل الآن صور الألعاب وما يصل إلى 60 من أحدث إنجازاتك مع اليوم الذي حققتها فيه (من دون الساعة)، ويذكر أين تذهب بياناتك. وإلى أن توافق، لا يعمل «تحديث» ولا يظهر شيء جديد."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We have updated what you agree to when you link Twitch: it now names where your data goes. Until you agree, your channel does not show on your profile and we exchange no data with Twitch about it."
-msgstr "حدّثنا ما توافق عليه عند ربط Twitch: أصبح يذكر الآن وجهة بياناتك. إلى أن توافق، لا تظهر قناتك في ملفك ولا نتبادل أي بيانات مع Twitch بشأنها."
+msgstr "حدّثنا ما توافق عليه عند ربط Twitch: فهو يذكر الآن أين تذهب بياناتك. وإلى أن توافق، لا تظهر قناتك في ملفك الشخصي ولا نتبادل أي بيانات عنها مع Twitch."
 
 #: src/ui/auth/BirthMonthField.tsx
 msgid "We keep only the month and year. They decide which content you can see."
@@ -15946,7 +15946,7 @@ msgstr "نلعب معًا في القناة الصوتية. أحضر لعبة ت
 
 #: src/ui/settings/user/Connections.tsx
 msgid "we read your repositories again only when you press Refresh. We keep no GitHub sign-in."
-msgstr "ولا نقرأ مستودعاتك مجددًا إلا عندما تضغط تحديث. لا نحتفظ بأي تسجيل دخول إلى GitHub."
+msgstr "نقرأ مستودعاتك من جديد فقط حين تضغط «تحديث». لا نحتفظ بتسجيل دخولك في GitHub."
 
 #. placeholder {0}: s.email
 #: src/ui/settings/user/Account.tsx
@@ -15955,7 +15955,7 @@ msgstr "أرسلنا رابط تأكيد إلى <0>{0}</0>. يتغيّر بري�
 
 #: src/ui/events/EventEditor.tsx
 msgid "We watch together and talk about it in voice. Come a few minutes early."
-msgstr "نشاهد معًا ونتحدث عنه في القناة الصوتية. تعال قبل الموعد بدقائق."
+msgstr "نشاهد معًا ونتحدث في القناة الصوتية. احضر قبل الموعد بدقائق."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We will copy:"
@@ -16006,7 +16006,7 @@ msgstr "اسم الويب هوك"
 
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "Webhooks"
-msgstr "الخطافات"
+msgstr "الويب هوك"
 
 #: src/ui/settings/server/Apps.tsx
 msgctxt "server-settings"
@@ -16093,7 +16093,7 @@ msgstr "ما الذي أتى بك إلى هنا؟"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "What changes while it is on"
-msgstr "ما الذي يتغير أثناء التشغيل"
+msgstr "ما الذي يتغيّر عند تفعيله"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "What do you want to ask?"
@@ -16129,7 +16129,7 @@ msgstr "ما موضوعها؟"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "What it can do"
-msgstr "ما يمكنه فعله"
+msgstr "ما يستطيع فعله"
 
 #. placeholder {0}: place?.name
 #: src/app/(app)/bot/[id].tsx
@@ -16138,7 +16138,7 @@ msgstr "ما يمكنه فعله في <0>{0}</0>"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "What members are notified about until they choose for themselves."
-msgstr "ما يُشعَر به الأعضاء إلى أن يختاروا بأنفسهم."
+msgstr "ما يُنبَّه إليه الأعضاء إلى أن يختاروا بأنفسهم."
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "What members see in the server's menu. Empty: \"Open a ticket\"."
@@ -16167,7 +16167,7 @@ msgstr "ما سبق هذا القرار"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
-msgstr "ما تلعبه أو تنشره هناك قد يكشف شيئًا عن معتقداتك أو صحتك أو ميولك الجنسية."
+msgstr "وقد يكشف ما تلعبه أو تنشره هناك شيئًا عن معتقداتك أو صحتك أو ميولك الجنسية."
 
 #: src/ui/notices/ChangelogSheet.tsx
 msgid "What's new"
@@ -16195,7 +16195,7 @@ msgstr "متى"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "When an organiser invites you to an event."
-msgstr "عندما يدعوك منظّم إلى فعالية."
+msgstr "حين يدعوك منظّم إلى فعالية."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "When it matches"
@@ -16215,15 +16215,15 @@ msgstr "حين يفتح أحدهم رابط انضمام إلى هذا السي�
 
 #: src/ui/events/EventsScreen.tsx
 msgid "When the organisers plan something, it shows up here."
-msgstr "عندما يخطط المنظمون لشيء ما، يظهر هنا."
+msgstr "عندما ينظّم المنظِّمون شيئًا يظهر هنا."
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "When the time or place of an event you answered changes."
-msgstr "عندما يتغير وقت أو مكان فعالية أجبت عنها."
+msgstr "حين يتغيّر وقت أو مكان فعالية أجبت عليها."
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "When you move up from the waiting list."
-msgstr "عندما تنتقل من قائمة الانتظار."
+msgstr "حين تنتقل من قائمة الانتظار إلى مقعد."
 
 #: src/app/(app)/friends.tsx
 msgid "When your friends come online, they show up here."
@@ -16246,7 +16246,7 @@ msgstr "نطاق التطبيق"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Where joins came from"
-msgstr "من أين جاءت الانضمامات"
+msgstr "من أين جاء المنضمون"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Where new members say hello. Empty: the first button."
@@ -16262,11 +16262,11 @@ msgstr "حيث يلتقي محبّو الألعاب"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Where the message appears."
-msgstr "مكان ظهور الرسالة."
+msgstr "حيث تظهر الرسالة."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Where the sound comes from"
-msgstr "من أين يأتي الصوت"
+msgstr "مصدر الصوت"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Where tickets open"
@@ -16278,7 +16278,7 @@ msgstr "مكان المعاينة"
 
 #: src/ui/search/SearchFilters.tsx
 msgid "Where to search"
-msgstr "أين تبحث"
+msgstr "مكان البحث"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Where to talk, with how busy each one is."
@@ -16335,11 +16335,11 @@ msgstr "من يمكنه مراسلتك"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Who can see this category"
-msgstr "من يمكنه رؤية هذه الفئة"
+msgstr "من يرى هذه الفئة"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Who can see this channel"
-msgstr "من يمكنه رؤية هذه القناة"
+msgstr "من يرى هذه القناة"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Who changed what, and when."
@@ -16368,7 +16368,7 @@ msgstr "من يراها"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Who sees it:"
-msgstr "من يراه:"
+msgstr "من يراها:"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Who sees the names of the people coming"
@@ -16380,7 +16380,7 @@ msgstr "من سيجتمع هنا؟"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Whoever joins this channel gets a voice room of their own next to it. The room is removed when everyone has left it."
-msgstr "كل من ينضم إلى هذه القناة يحصل على غرفة صوتية خاصة به بجانبها. تُزال الغرفة عندما يغادرها الجميع."
+msgstr "من ينضم إلى هذه القناة يحصل على غرفة صوتية خاصة به بجانبها. تُحذف الغرفة عندما يغادرها الجميع."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Whoever runs this Zrzur server can turn them on in its configuration."
@@ -16389,7 +16389,7 @@ msgstr "يستطيع مَن يدير سيرفر زرزور هذا تشغيله �
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/SearchFilters.tsx
 msgid "Whole server"
-msgstr "السيرفر بأكمله"
+msgstr "السيرفر كله"
 
 #: src/ui/discover/Cards.tsx
 msgid "Why am I seeing this?"
@@ -16417,7 +16417,7 @@ msgstr "إطار الجناحين"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Wings"
-msgstr "الأجنحة"
+msgstr "أجنحة"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Wings.tsx
@@ -16462,7 +16462,7 @@ msgstr "خلال هذا العدد من الثواني"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Without an end time it ends 12 hours after it starts, or when a manager ends it."
-msgstr "بدون وقت نهاية، تنتهي بعد 12 ساعة من بدايتها، أو عندما يُنهيها مدير."
+msgstr "دون وقت انتهاء، تنتهي الفعالية بعد 12 ساعة من بدئها أو حين ينهيها أحد المشرفين."
 
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -16556,7 +16556,7 @@ msgstr "نعم"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Yes, revoke"
-msgstr "نعم، إلغاء"
+msgstr "نعم، ألغِ الوصول"
 
 #: src/app/(app)/notifications.tsx
 #: src/chat/time.ts
@@ -16680,7 +16680,7 @@ msgstr "لا يمكنك أن تكون في أكثر من {max} سيرفر، غا
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "You can't change access for someone ranked the same as you or above you."
-msgstr "لا يمكنك تغيير الوصول لمن رتبته مثل رتبتك أو أعلى منك."
+msgstr "لا يمكنك تغيير وصول شخص رتبته مثل رتبتك أو أعلى منها."
 
 #: src/ui/settings/server/Roles.tsx
 msgid "You can't change this role"
@@ -16692,7 +16692,7 @@ msgstr "لا يمكنك تنفيذ هذا الإجراء على مالك الس�
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "You can't give permissions you don't have yourself."
-msgstr "لا يمكنك منح صلاحيات لا تملكها بنفسك."
+msgstr "لا يمكنك منح صلاحيات لا تملكها أنت."
 
 #: src/auth/errorText.ts
 msgid "You can't have more than {max} channels on this server."
@@ -16765,11 +16765,11 @@ msgstr "لديك مخالفة حديثة. التزم بالإرشادات وست
 
 #: src/ui/events/EventCard.tsx
 msgid "You have a seat"
-msgstr "لديك مقعد"
+msgstr "لك مقعد"
 
 #: src/ui/events/EventAnswer.tsx
 msgid "You have a seat. Change your answer any time."
-msgstr "لديك مقعد. يمكنك تغيير إجابتك في أي وقت."
+msgstr "لك مقعد محفوظ. غيّر إجابتك متى شئت."
 
 #: src/auth/errorText.ts
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
@@ -16781,7 +16781,7 @@ msgstr "لا يوجد لديك سيرفر لإضافته إليه: تحتاج إ
 
 #: src/ui/events/EventsScreen.tsx
 msgid "You have not answered any event here"
-msgstr "لم تردّ على أي فعالية هنا"
+msgstr "لم تُجب عن أي فعالية هنا"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have several recent violations."
@@ -16821,7 +16821,7 @@ msgstr "انضممت إلى الصوت من علامة تبويب أخرى أو 
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "You need “Manage permissions” to change who can see this channel."
-msgstr "تحتاج إلى «إدارة الصلاحيات» لتغيير من يمكنه رؤية هذه القناة."
+msgstr "تحتاج إلى صلاحية «إدارة الصلاحيات» لتغيير من يرى هذه القناة."
 
 #: src/auth/errorText.ts
 msgid "You need an invite to sign up."
@@ -16871,7 +16871,7 @@ msgstr "ستسجّل الدخول في صفحة {name} نفسها. زرزور ل
 
 #: src/ui/settings/user/Connections.tsx
 msgid "You will sign in on Steam's own page. Zrzur never sees that password."
-msgstr "ستسجّل الدخول في صفحة Steam نفسها. زرزور لا يرى كلمة المرور تلك أبدًا."
+msgstr "ستسجّل الدخول في صفحة Steam نفسها. لا يرى زرزور كلمة المرور تلك أبدًا."
 
 #: src/ui/settings/user/Account.tsx
 msgid "You won't be able to access your account unless you contact support - however, your data will not be deleted."
@@ -16991,7 +16991,7 @@ msgstr "شاراتك"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your BattleTag, and nothing else, and keep it in the EU."
-msgstr "BattleTag الخاص بك، ولا شيء غيره، ونحتفظ به داخل الاتحاد الأوروبي."
+msgstr "BattleTag الخاص بك فقط، ونحفظه في الاتحاد الأوروبي."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your BattleTag, so friends can add you."
@@ -17055,7 +17055,7 @@ msgstr "حسابك على GitHub وأفضل مستودعاتك العامة."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your GitHub username, name, picture, bio and link, your follower and repository counts, and up to 12 of your most starred own public repositories with their description, language and stars, and keep them in the EU."
-msgstr "اسم مستخدم GitHub واسمك وصورتك ونبذتك ورابطك، وعدد متابعيك ومستودعاتك، وحتى 12 من أكثر مستودعاتك العامة حصولًا على النجوم مع وصفها ولغتها ونجومها، ونحتفظ بها داخل الاتحاد الأوروبي."
+msgstr "اسم المستخدم والاسم والصورة والنبذة والرابط في GitHub، وعدد المتابعين والمستودعات، وحتى ١٢ من مستودعاتك العامة الأكثر نجومًا مع وصفها ولغتها وعدد نجومها، ونحفظها في الاتحاد الأوروبي."
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Your interests"
@@ -17137,7 +17137,7 @@ msgstr "مكانك هنا"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Steam name and link, your game count, hours played, your 10 most played games with their achievement counts, and up to 60 of your latest achievements in those games with their name, description and the day you unlocked them (no time of day). We take this from what Steam shows publicly and keep it in the EU. Game pictures and achievement icons come from Steam and load through Zrzur's servers, so Steam does not see who views your profile."
-msgstr "اسمك ورابطك على Steam، وعدد ألعابك، وساعات اللعب، وأكثر 10 ألعاب لعبًا مع عدد إنجازات كل منها، وحتى 60 من أحدث إنجازاتك في تلك الألعاب باسمها ووصفها ويوم فتحها (دون وقت اليوم). نأخذ هذا مما يعرضه Steam علنًا ونحتفظ به داخل الاتحاد الأوروبي. صور الألعاب وأيقونات الإنجازات تأتي من Steam وتُحمَّل عبر خوادم زرزور، فلا يرى Steam من يشاهد ملفك."
+msgstr "اسمك على Steam ورابط حسابك، وعدد ألعابك، وساعات اللعب، وألعابك العشر الأكثر لعبًا مع عدد إنجازاتها، وما يصل إلى 60 من أحدث إنجازاتك في هذه الألعاب مع اسم كل إنجاز ووصفه واليوم الذي حققته فيه (من دون الساعة). نأخذ ذلك مما يعرضه Steam للعامة ونحفظه في الاتحاد الأوروبي. صور الألعاب وأيقونات الإنجازات مصدرها Steam، وتُحمَّل عبر سيرفرات زرزور، فلا يعرف Steam من يشاهد ملفك الشخصي."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
@@ -17165,7 +17165,7 @@ msgstr "قناتك على Twitch، ومتى تكون في بث مباشر."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Twitch name, picture, bio and channel link, whether you are a partner or affiliate, the category of your last stream, and whether you are live now with the stream title, and keep them in the EU."
-msgstr "اسمك وصورتك ونبذتك ورابط قناتك على Twitch، وهل أنت شريك أو تابع، وفئة آخر بث لك، وهل أنت في بث مباشر الآن مع عنوان البث، ونحتفظ بها داخل الاتحاد الأوروبي."
+msgstr "اسمك وصورتك ونبذتك ورابط قناتك في Twitch، وهل أنت شريك أو تابع، وفئة آخر بث لك، وهل تبث الآن مع عنوان البث، ونحفظها في الاتحاد الأوروبي."
 
 #: src/auth/errorText.ts
 msgid "Your user has already been created? Try logging in again or refreshing the app."
@@ -17173,7 +17173,7 @@ msgstr "تم إنشاء حسابك بالفعل؟ جرّب تسجيل الدخو
 
 #: src/ui/settings/user/Account.tsx
 msgid "Your username is yours alone, and friends use it to find you. Enter your current password to confirm."
-msgstr "اسم المستخدم لك وحدك، ويستخدمه أصدقاؤك للعثور عليك. أدخل كلمة مرورك الحالية للتأكيد."
+msgstr "اسم المستخدم لك وحدك، ويستخدمه الأصدقاء للعثور عليك. أدخل كلمة المرور الحالية للتأكيد."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Your welcome text."
