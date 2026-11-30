@@ -63,9 +63,10 @@ function TabButton({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        gap: 8,
-        paddingStart: active ? 12 : 8,
-        paddingEnd: active ? 16 : 8,
+        // web Tab: 6 px to the label; a resting tab is its 44 px box alone
+        gap: 6,
+        paddingStart: active ? 12 : 0,
+        paddingEnd: active ? 14 : 0,
         backgroundColor: active ? palette.pill : "transparent",
         flexShrink: active ? 1 : 0,
       }}
@@ -80,7 +81,8 @@ function TabButton({
       >
         <Icon name={icon} size="xxl" color={active ? palette.accent : palette.fg2} />
         {badge ? (
-          <View style={{ position: "absolute", top: -8, start: "62%" }}>
+          // web Badge: top -7 at 62 %; the 2 px ring sits outside the 18 px face
+          <View style={{ position: "absolute", top: -9, start: "62%", marginStart: -2 }}>
             <CountBadge count={badge} ring />
           </View>
         ) : null}
@@ -245,7 +247,7 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           style={{
             flex: 1,
             minHeight: 56,
-            paddingHorizontal: 4,
+            paddingHorizontal: 6,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
             flexDirection: "row",

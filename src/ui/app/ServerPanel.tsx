@@ -5,6 +5,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import { memo, useCallback, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { useChannel, useFields, useServer } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
@@ -27,7 +28,10 @@ import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
 import { foldSearch } from "./ConversationList";
-import { CountBadge, SearchField, ToolButton } from "./parts";
+import { useLastOpened, lastOpened } from "./lastServer";
+import { SearchField, ToolButton } from "./parts";
+import { VoiceOccupancy, VoicePeople } from "./VoiceRoom";
+import { alpha } from "@/ui/lobby/lobbyLogic";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
@@ -41,7 +45,27 @@ export function channelIcon(c: Channel, rulesId?: string): IconName {
   return "hash";
 }
 
-const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: { id: string; rulesId?: string; selected?: boolean; onMenu?: (id: string) => void }) {
+/** A channel's mention count on its row: a 16 px circle, a digit, then a plus for 10 and more (web MenuButton Unreads) */
+function MentionCount({ count }: { count: number }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
+  return (
+    <View
+      accessibilityLabel={t`${count} unread`}
+      style={{ minWidth: 16, height: 16, borderRadius: radius.full, paddingHorizontal: 3, backgroundColor: palette.mentionBadge, alignItems: "center", justifyContent: "center" }}
+    >
+      {count < 10 ? (
+        <AText variant="tiny" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+          {String(count)}
+        </AText>
+      ) : (
+        <Icon name="plus" size="xxs" color={palette.onAccent} />
+      )}
+    </View>
+  );
+}
+
+const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, onMenu }: { id: string; serverId: string; rulesId?: string; selected?: boolean; onMenu?: (id: string) => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   const channel = useChannel(id);
@@ -59,7 +83,8 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
     locked: c.isVoice ? !c.havePermission("Connect") : !c.havePermission("SendMessage"),
   }));
   if (!fields) return null;
-  const state = selected ? "selected" : fields.unread ? "active" : fields.muted ? "muted" : "normal";
+  // a channel closed to you reads as muted (web ServerSidebar attention)
+  const state = selected ? "selected" : fields.unread ? "active" : fields.muted || fields.locked ? "muted" : "normal";
   const text = state === "selected" || state === "active" ? palette.fg : state === "muted" ? palette.muted : palette.fg2;
   return (
     // the highlight is drawn on the inner pill (delayed, so a scroll never flashes it); a long press lifts the row
@@ -69,7 +94,10 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       accessibilityState={{ selected: !!selected }}
-      onPress={() => router.push(fields.voice ? { pathname: "/voice/[id]", params: { id } } : channelRoute({ id, isForum: fields.forum, isThread: fields.thread }))}
+      onPress={() => {
+        lastOpened.set(serverId, id);
+        router.push(fields.voice ? { pathname: "/voice/[id]", params: { id } } : channelRoute({ id, isForum: fields.forum, isThread: fields.thread }));
+      }}
       onLongPress={onMenu ? () => onMenu(id) : undefined}
       delayLongPress={MENU_DELAY}
       accessibilityActions={onMenu ? [{ name: "longpress" }] : undefined}
@@ -81,7 +109,7 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
           style={{
             minHeight: 36,
             borderRadius: radius.md,
-            paddingStart: 12,
+            paddingStart: 14,
             paddingEnd: 8,
             flexDirection: "row",
             alignItems: "center",
@@ -122,10 +150,11 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
           <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
             {fields.name}
           </AText>
+          {fields.voice ? <VoiceOccupancy channel={channel} /> : null}
           {!selected && fields.mentions > 0 ? (
-            <CountBadge count={fields.mentions} />
+            <MentionCount count={fields.mentions} />
           ) : !selected && fields.unread ? (
-            <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.unread }} />
+            <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: palette.unread }} />
           ) : null}
         </View>
       )}
@@ -133,10 +162,42 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
   );
 });
 
+/** A channel row, and who is in it when it is a voice channel (web: VoiceChannelPreview under the row) */
+function ChannelItem(props: { id: string; serverId: string; rulesId?: string; selected?: boolean; onMenu?: (id: string) => void }) {
+  const channel = useChannel(props.id);
+  const voice = useFields(channel, (c) => c.isVoice);
+  return (
+    <>
+      <ChannelRow {...props} />
+      {voice ? <VoicePeople channel={channel} /> : null}
+    </>
+  );
+}
+
 type Row = { kind: "category"; id: string; title: string; open: boolean } | { kind: "channel"; id: string };
 
 /** Open/closed categories, kept for the session */
 const closedSections = new Set<string>();
+
+/**
+ * The banner's fade into the list (web Header image): the frame colour at
+ * 15% down to 45%, 70% at 78%, solid at the bottom.
+ */
+function BannerFade({ colour }: { colour: string }) {
+  return (
+    <Svg style={{ position: "absolute", top: 0, start: 0, end: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
+      <Defs>
+        <LinearGradient id="server-banner-fade" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor={colour} stopOpacity={0.15} />
+          <Stop offset="0.45" stopColor={colour} stopOpacity={0.15} />
+          <Stop offset="0.78" stopColor={colour} stopOpacity={0.7} />
+          <Stop offset="1" stopColor={colour} stopOpacity={1} />
+        </LinearGradient>
+      </Defs>
+      <Rect x="0" y="0" width="100%" height="100%" fill="url(#server-banner-fade)" />
+    </Svg>
+  );
+}
 
 /** The server's channel list on the menu side (web: ServerSidebar + ServerPhoneTools) */
 export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: string; onServerMenu: () => void; onInvite: () => void }) {
@@ -149,6 +210,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const [menuFor, setMenuFor] = useState<string>();
   const [category, setCategory] = useState<string>();
   const client = useClient();
+  // the channel opened last from this list stays marked (web: the open channel's row)
+  const openedChannel = useLastOpened(serverId);
   const list = useRef<FlashListRef<Row>>(null);
   useScrollToTop("servers", list);
   // pull to refresh: ask the server for its channels again
@@ -213,17 +276,18 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         accessibilityRole="button"
         accessibilityLabel={t`Server menu`}
         onPress={onServerMenu}
-        style={{ borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}
+        // a banner melts into the list; only the plain header keeps its hairline
+        style={head.banner ? undefined : { borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}
       >
         {head.banner ? (
-          <View style={{ aspectRatio: 16 / 9, justifyContent: "flex-end", padding: 8 }}>
+          <View style={{ aspectRatio: 16 / 9, justifyContent: "flex-end", paddingHorizontal: 8, paddingBottom: 8, backgroundColor: palette.frame }}>
             <Image source={{ uri: head.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" cachePolicy="memory-disk" />
-            <View style={{ position: "absolute", inset: 0, backgroundColor: palette.overlayShade }} />
+            <BannerFade colour={palette.frame} />
             <View style={{ flexDirection: "row", alignItems: "center", minHeight: 44, paddingHorizontal: 8 }}>
               <AText autoDir variant="bodyTight" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flex: 1, textShadowColor: palette.overlayTextShadow, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }}>
                 {head.name}
               </AText>
-              <Icon name="caret-down" size="menu" color={palette.onOverlay} />
+              <Icon name="caret-down" size="menu" color={alpha(palette.onOverlay, 0.9)} />
             </View>
           </View>
         ) : (
@@ -247,7 +311,6 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
           paddingHorizontal: 16,
           borderBottomWidth: 1,
           borderBottomColor: palette.borderSubtle,
-          marginBottom: 4,
         }}
       >
         {/* web ServerPhoneTools: the compact field and the invite tool (the
@@ -290,6 +353,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
       ListEmptyComponent={empty}
       contentContainerStyle={{ paddingBottom: 96 }}
       {...keyboardScrollProps}
+      extraData={openedChannel}
       renderItem={({ item }) =>
         item.kind === "category" ? (
           <PressableRow
@@ -318,7 +382,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </AText>
           </PressableRow>
         ) : (
-          <ChannelRow id={item.id} rulesId={head.rules} onMenu={setMenuFor} />
+          <ChannelItem id={item.id} serverId={serverId} rulesId={head.rules} selected={item.id === openedChannel} onMenu={setMenuFor} />
         )
       }
     />

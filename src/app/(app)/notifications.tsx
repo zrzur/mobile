@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { clock, shortDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
+import { mixHex } from "@/client/connection";
 import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -104,7 +105,7 @@ export default function Notifications() {
   const chip = (value: Filter, label: string) => <Chip key={value} testID={`notifications-filter-${value}`} radio selected={filter === value} label={label} onPress={() => setFilter(value)} />;
 
   const title = (label: string) => (
-    <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 8 }}>
+    <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 10, paddingHorizontal: 16, paddingBottom: 4 }}>
       {label}
     </AText>
   );
@@ -123,8 +124,11 @@ export default function Notifications() {
       .then((dm) => router.replace({ pathname: "/channel/[id]", params: { id: dm.id } }))
       .catch(() => haptics.error());
 
+  // not opened yet: the accent at 7 % over the group (web NotificationsPhone data-new)
+  const wash = mixHex(palette.accent, palette.field, 7);
+
   const requestRow = (user: User, first: boolean) => (
-    <View key={user.id} style={{ paddingBottom: 12, backgroundColor: palette.mentionBg, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View key={user.id} style={{ paddingBottom: 12, backgroundColor: wash, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
       {/* who sent it: one target that opens their profile; "Open profile" is said after the sentence */}
       <PressableRow
         testID="friend-request-profile"
@@ -142,9 +146,9 @@ export default function Notifications() {
         </AText>
       </PressableRow>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingStart: 70, paddingEnd: 14, marginTop: 4, marginBottom: -4 }}>
-        <Button size="sm" label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
-        <Button size="sm" variant="tonal" label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
-        <Button size="sm" variant="tonal" label={t`Send message`} onPress={() => sendMessage(user)} />
+        <Button size="lg" label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
+        <Button size="lg" variant="tonal" label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
+        <Button size="lg" variant="tonal" label={t`Send message`} onPress={() => sendMessage(user)} />
       </View>
     </View>
   );
@@ -155,7 +159,7 @@ export default function Notifications() {
     const where = placeParts(m.channel ?? undefined, { directMessage: t`Direct message`, savedNotes: t`Saved notes` }).join(" · ");
     const today = dayGroup(m.createdAt) === "today";
     // not opened yet: a light wash of the action colour and a dot
-    const fresh = !!m.channel?.mentions?.has(m.id);
+    const isNew = !!m.channel?.mentions?.has(m.id);
     // swipe toward the start: Mark as read (full swipe) and Dismiss
     const actions: SwipeAction[] = [
       {
@@ -188,7 +192,7 @@ export default function Notifications() {
           gap: 12,
           borderTopWidth: first ? 0 : 1,
           borderTopColor: palette.divider,
-          backgroundColor: fresh ? palette.mentionBg : palette.field,
+          backgroundColor: isNew ? wash : palette.field,
         }}
       >
         <Avatar url={m.avatarURL} name={name} size={44} />
@@ -208,7 +212,7 @@ export default function Notifications() {
           <AText variant="caption" color={palette.muted}>
             {today ? clock(m.createdAt, i18n.locale) : shortDate(m.createdAt, i18n.locale)}
           </AText>
-          {fresh ? <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
+          {isNew ? <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
         </View>
       </PressableRow>
       </SwipeRow>

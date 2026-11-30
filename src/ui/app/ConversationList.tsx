@@ -26,7 +26,8 @@ import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/SwipeRow";
 import { ChannelMenu } from "./ChannelMenu";
-import { CountBadge, HeaderButton, SearchField, ToolButton } from "./parts";
+import { lastOpened, useLastOpened } from "./lastServer";
+import { HeaderButton, SearchField, ToolButton } from "./parts";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
@@ -56,11 +57,11 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
       }}
       style={({ pressed }) => ({
         // 8 px inside the tile: the name never touches the tile's edge
-        width: 80,
+        width: 76,
         alignItems: "center",
-        gap: 4,
+        gap: 6,
         paddingTop: 12,
-        paddingHorizontal: 8,
+        paddingHorizontal: 6,
         paddingBottom: 8,
         borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
@@ -74,7 +75,23 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
   );
 });
 
-const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { id: string; selfId?: string; onMenu: (id: string, page?: "mute" | "close") => void }) {
+/** A conversation's mention count: 20 px, 6 px sides, 11/700 (web HomeSidebarPhone Unread) */
+function ConversationCount({ count }: { count: number }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
+  return (
+    <View
+      accessibilityLabel={t`${count} unread`}
+      style={{ minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: radius.full, backgroundColor: palette.mentionBadge, alignItems: "center", justifyContent: "center" }}
+    >
+      <AText variant="micro" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+        {count > 99 ? "99+" : String(count)}
+      </AText>
+    </View>
+  );
+}
+
+const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMenu }: { id: string; selfId?: string; active?: boolean; onMenu: (id: string, page?: "mute" | "close") => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(id);
@@ -147,7 +164,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       highlight={palette.field}
-      onPress={() => router.push({ pathname: "/channel/[id]", params: { id } })}
+      accessibilityState={{ selected: !!active }}
+      onPress={() => {
+        lastOpened.set("home", id);
+        router.push({ pathname: "/channel/[id]", params: { id } });
+      }}
       // web ChannelContextMenu: a long press lifts the row and opens the conversation's menu
       onLongPress={() => onMenu(id)}
       delayLongPress={MENU_DELAY}
@@ -156,11 +177,13 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        minHeight: 60,
+        minHeight: 62,
         marginHorizontal: 8,
-        paddingVertical: 8,
+        paddingVertical: 9,
         paddingHorizontal: 8,
         borderRadius: radius.lg,
+        // the conversation opened last stays marked (web data-active: the raised fill)
+        backgroundColor: active ? palette.field : "transparent",
       }}
     >
       <Avatar url={fields.icon} name={fields.name} size={44} square={!fields.dm} presence={fields.dm ? (fields.presence as never) : undefined} />
@@ -179,7 +202,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
           </AText>
           {fields.unread ? (
             fields.mentions > 0 ? (
-              <CountBadge count={fields.mentions} />
+              <ConversationCount count={fields.mentions} />
             ) : (
               <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
             )
@@ -220,6 +243,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const [menuFor, setMenuFor] = useState<{ id: string; page?: "mute" | "close" }>();
   const openMenu = useCallback((id: string, page?: "mute" | "close") => setMenuFor({ id, page }), []);
   const list = useRef<FlashListRef<string>>(null);
+  // the conversation opened last from this list
+  const opened = useLastOpened("home");
   useScrollToTop("messages", list);
   const ready = useSolid(useCallback(() => client.ready(), [client]));
   const firstRun = useFirstRun();
@@ -273,7 +298,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
         <HeaderButton icon="magnifying-glass" label={t`Go to`} onPress={() => router.push("/find")} testID="conversations-find" />
       </View>
       {/* web: 36 px search and tools, 12/16 padding; each keeps a 44 px tap box */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 16 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
         <SearchField compact value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
         <ToolButton icon="user-plus" label={t`Add friend`} onPress={onAddFriend} testID="conversations-add-friend" />
         <ToolButton icon="plus" label={t`Create a new group`} onPress={onCreateGroup} primary testID="conversations-new-group" />
@@ -281,17 +306,17 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}
       {!query && online.length > 0 ? (
         <>
-          <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
             {t`Online now`}
           </AText>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16, paddingBottom: 10 }}>
             {online.map((user) => (
               <OnlineFriend key={user.id} user={user} />
             ))}
           </ScrollView>
         </>
       ) : null}
-      <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+      <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
         {t`Conversations`}
       </AText>
       {shown.length === 0 && !(firstRun && !query) ? (
@@ -311,7 +336,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
         testID="conversation-list"
         data={shown}
         keyExtractor={(id) => id}
-        renderItem={({ item }) => <ConversationRow id={item} selfId={selfId} onMenu={openMenu} />}
+        renderItem={({ item }) => <ConversationRow id={item} selfId={selfId} active={item === opened} onMenu={openMenu} />}
+        extraData={opened}
         ListHeaderComponent={header}
         ListEmptyComponent={!ready ? <SkeletonRows count={8} testID="conversation-list-loading" /> : null}
         contentContainerStyle={{ paddingBottom: 96 }}

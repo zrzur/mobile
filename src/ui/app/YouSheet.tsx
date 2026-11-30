@@ -2,6 +2,13 @@ import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, View } from "react-native";
+import type { User } from "@zrzur/sdk/solid";
+import { Image } from "expo-image";
+
+import { useFullProfile } from "@/ui/profile/data";
+import { Gradient, ProfileAvatar, useProfileInkFor } from "@/ui/profile/parts";
+import { StyledName } from "@/ui/designs/parts";
+import type { UserStyle } from "@/ui/designs/style";
 
 import { savedRemindersEnabled } from "@/chat/keep";
 import { useClient } from "@/client/ClientProvider";
@@ -13,7 +20,7 @@ import { useBillingAvailable } from "@/ui/inbox/InboxPage";
 import { startDesigns } from "@/ui/designs/hooks";
 import { eventsEnabled } from "@/ui/server/home";
 
-import { Avatar, presenceColour } from "../Avatar";
+import { presenceColour } from "../Avatar";
 import { Icon } from "../Icon";
 import { Button } from "../kit/Button";
 import { AText } from "../kit/Text";
@@ -21,6 +28,60 @@ import { GroupRow, RowGroup, Sheet } from "./parts";
 import { radius } from "@/theme/tokens";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
+
+/**
+ * Your profile at the top of the sheet, edge to edge (web You.tsx phone:
+ * Card data-flat, Profile.Banner and Profile.Identity at "card" size): the
+ * banner in the profile's colours with the avatar over its edge (a tap opens
+ * profile settings), your name in its style, username#tag, status, and the
+ * accent Edit profile button.
+ */
+function YouHeader({ user, name, username, tag, status, onEdit }: { user: User; name: string; username: string; tag: string; status?: string; onEdit: () => void }) {
+  const { t } = useLingui();
+  const look = useFields(user, (u) => ({ theme: u.style?.theme, style: u.style as UserStyle | undefined, avatar: u.animatedAvatarURL, presence: u.presence as string, decoration: u.style?.decoration }));
+  const profile = useFullProfile(user.id, true);
+  const ink = useProfileInkFor(look?.theme);
+  const banner = profile.data?.bannerURL;
+  return (
+    <View testID="you-profile" style={{ marginHorizontal: -16, backgroundColor: ink.themed ? ink.surface : "transparent" }}>
+      {ink.themed && ink.top && ink.bottom ? <Gradient from={ink.top} to={ink.bottom} /> : null}
+      {/* above the body, so the half of the avatar hanging over it still takes the tap */}
+      <View style={{ aspectRatio: 3, zIndex: 1 }}>
+        <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, overflow: "hidden", backgroundColor: ink.bannerBg }}>
+          {!banner && ink.bannerTo ? <Gradient from={ink.bannerBg} to={ink.bannerTo} diagonal /> : null}
+          {banner ? <Image source={{ uri: banner }} style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+        </View>
+        <Pressable
+          testID="you-avatar"
+          accessibilityRole="button"
+          accessibilityLabel={t`Edit profile`}
+          onPress={onEdit}
+          style={{ position: "absolute", start: 16, bottom: -AVATAR_RING / 2, width: AVATAR_RING, height: AVATAR_RING, borderRadius: radius.full, backgroundColor: ink.ring, alignItems: "center", justifyContent: "center" }}
+        >
+          <ProfileAvatar url={look?.avatar} name={name} size={AVATAR_RING - 8} decoration={look?.decoration} presence={look?.presence} />
+        </Pressable>
+      </View>
+      <View style={{ paddingTop: AVATAR_RING / 2 + 4, paddingHorizontal: 16, paddingBottom: 16, gap: 14 }}>
+        <View style={{ gap: 2 }}>
+          <StyledName text={name} style={look?.style} variant="headingTight" color={ink.ink} />
+          <AText autoDir variant="label" color={ink.ink} numberOfLines={1}>
+            {username}
+            <AText variant="label" color={ink.muted}>{`#${tag}`}</AText>
+          </AText>
+          {status ? (
+            <AText autoDir variant="label" color={ink.ink2} numberOfLines={2}>
+              {status}
+            </AText>
+          ) : null}
+        </View>
+        <Button testID="you-edit-profile" label={t`Edit profile`} icon="pencil-simple" onPress={onEdit} fill />
+      </View>
+    </View>
+  );
+}
+
+/** The avatar's ring (web Profile.Banner at card size) */
+const AVATAR_RING = 80;
 
 /**
  * The "You" sheet (web: You.tsx, phone design pack of 2026-11-17): the
@@ -42,7 +103,6 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
     name: u.displayName ?? u.username,
     username: u.username,
     tag: u.discriminator,
-    url: u.avatarURL,
     presence: u.presence,
     status: u.status?.text,
   }));
@@ -63,27 +123,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="you-sheet">
-      {me ? (
-        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <Avatar url={me.url} name={me.name} size={64} presence={me.presence as never} />
-            <View style={{ flex: 1 }}>
-              <AText autoDir variant="subheadingTight" weight="bold" color={palette.header} numberOfLines={1}>
-                {me.name}
-              </AText>
-              <AText autoDir variant="label" color={palette.muted} numberOfLines={1}>
-                {me.username}#{me.tag}
-              </AText>
-              {me.status ? (
-                <AText autoDir variant="label" color={palette.fg2} numberOfLines={2}>
-                  {me.status}
-                </AText>
-              ) : null}
-            </View>
-          </View>
-          <Button testID="you-edit-profile" label={t`Edit profile`} icon="pencil-simple" onPress={() => go("/settings-profile")} fill />
-        </View>
-      ) : null}
+      {self && me ? <YouHeader user={self} name={me.name} username={me.username} tag={me.tag} status={me.status ?? undefined} onEdit={() => go("/settings-profile")} /> : null}
 
       <RowGroup>
         <GroupRow
@@ -105,22 +145,24 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                   setStatusOpen(false);
                   await self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never);
                 }}
+                // web inner rows: indented, the status dot in a 22 px slot, a plain check, no hairlines
                 style={({ pressed }) => ({
-                  minHeight: 52,
-                  // lines up with the row labels: 16 padding + 24 icon slot + 12 gap
-                  paddingStart: 16 + 24 + 12,
-                  paddingEnd: 16,
+                  minHeight: 48,
+                  paddingStart: 28,
+                  paddingEnd: 14,
+                  gap: 10,
                   flexDirection: "row",
                   alignItems: "center",
-                  borderTopWidth: 1,
-                  borderTopColor: palette.divider,
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <AText variant="bodyLarge" color={palette.fg} style={{ flex: 1 }}>
+                <View style={{ width: 22, alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: presenceColour(palette, p) }} />
+                </View>
+                <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {label[p]}
                 </AText>
-                {me?.presence === p ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
+                {me?.presence === p ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
               </Pressable>
             ))
           : null}

@@ -11,6 +11,7 @@ import { NotificationsController } from "@/notifications/NotificationsController
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SideMenu } from "@/ui/app/SideMenu";
+import { ConnectionPill } from "@/ui/ConnectionBanner";
 import { SCREEN_KINDS, screenMotion } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useWide } from "@/ui/app/useWide";
@@ -97,6 +98,8 @@ export default function AppLayout() {
       <NotificationsController />
       <ProfileSheetHost />
       <CallOverlay />
+      {/* the connection state, floating over every screen (web phone Titlebar status) */}
+      <ConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}

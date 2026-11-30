@@ -8,7 +8,6 @@ import { useLingui } from "@lingui/react/macro";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { AText } from "../auth/parts";
-import { ConnectionBanner } from "../ConnectionBanner";
 import { Logo } from "../Logo";
 
 import { PhoneTabs, type Tab } from "./PhoneTabs";
@@ -39,7 +38,6 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
   }
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ConnectionBanner />
       <View style={{ flex: 1, flexDirection: "row" }}>
         <Rail selected={serverId} />
         <View

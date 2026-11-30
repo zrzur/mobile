@@ -24,8 +24,9 @@ import { newUlid } from "@/ui/server/ulid";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
 import { ChromeScale } from "../kit/fontScale";
-import { AText } from "../kit/Text";
 import { Logo } from "../Logo";
+
+import { MentionDot, StateBar, UnreadDot } from "./railMarks";
 import { radius } from "@/theme/tokens";
 
 /** Mentions in a server's channels that are not muted */
@@ -35,80 +36,6 @@ export function serverMentions(server: Server): number {
     if (!channel.muted) count += channel.mentions?.size ?? 0;
   }
   return count;
-}
-
-/** The 3 px bar on the inline-start edge: 8 tall unread, 32 tall selected */
-function StateBar({ state }: { state: "selected" | "unread" | null }) {
-  const { palette } = useTheme();
-  if (!state) return null;
-  return (
-    <View
-      style={{
-        position: "absolute",
-        start: -9,
-        top: "50%",
-        width: 3,
-        height: state === "selected" ? 32 : 8,
-        marginTop: state === "selected" ? -16 : -4,
-        borderTopEndRadius: radius.xs,
-        borderBottomEndRadius: radius.xs,
-        backgroundColor: state === "selected" ? palette.accent : palette.unread,
-      }}
-    />
-  );
-}
-
-/** The mention count dot at the top end of a rail tile */
-function MentionDot({ count }: { count: number }) {
-  const { palette } = useTheme();
-  if (count <= 0) return null;
-  return (
-    <View
-      style={{
-        position: "absolute",
-        top: -2,
-        end: -2,
-        minWidth: 16,
-        height: 16,
-        paddingHorizontal: 4,
-        borderRadius: radius.row,
-        backgroundColor: palette.mentionBadge,
-        borderWidth: 2,
-        borderColor: palette.frame,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {count < 10 ? (
-        // a fixed 16 px dot: the digit stops growing at 1.2×
-        <AText variant="tiny" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
-          {String(count)}
-        </AText>
-      ) : (
-        <Icon name="plus" size="xxs" color={palette.onAccent} />
-      )}
-    </View>
-  );
-}
-
-/** The white unread dot at the top end of a rail tile (no mentions) */
-function UnreadDot() {
-  const { palette } = useTheme();
-  return (
-    <View
-      style={{
-        position: "absolute",
-        top: 0,
-        end: 0,
-        width: 12,
-        height: 12,
-        borderRadius: radius.sm,
-        backgroundColor: palette.unread,
-        borderWidth: 2,
-        borderColor: palette.frame,
-      }}
-    />
-  );
 }
 
 const ServerTile = memo(function ServerTile({ id, selected }: { id: string; selected: boolean }) {

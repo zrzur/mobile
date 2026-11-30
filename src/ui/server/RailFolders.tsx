@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useCallback, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -9,6 +10,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, AuthButton, TextField } from "@/ui/auth/parts";
+import { MentionDot, StateBar } from "@/ui/app/railMarks";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { alpha } from "@/ui/lobby/lobbyLogic";
@@ -70,17 +72,16 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
   const [edit, setEdit] = useState(false);
   const collapsed = folder.collapsed ?? false;
   const name = folder.name || t`Folder`;
-  const colour = isHex(folder.colour) ? folder.colour : undefined;
+  const colour = isHex(folder.colour) ? folder.colour : palette.accent;
   const holdsSelected = !!selected && servers.includes(selected);
   const bar = collapsed && holdsSelected ? "selected" : collapsed && state.unread ? "unread" : null;
-  const size = state.icons.length > 2 ? 14 : 17;
   const drag = useRailDrag();
   const openMenu = useCallback(() => setMenu(true), []);
   const a11y = useRailA11y(folder.id, openMenu);
   const label = useCallback(() => name, [name]);
 
   return (
-    <View testID={`rail-folder-${folder.id}`} style={{ alignItems: "center", gap: 8, paddingVertical: collapsed ? 0 : 6, borderRadius: radius.tile, backgroundColor: collapsed ? "transparent" : colour ? alpha(colour, 0.18) : palette.navHover }}>
+    <View testID={`rail-folder-${folder.id}`} style={{ alignItems: "center", gap: 8, paddingVertical: collapsed ? 0 : 6, borderRadius: radius.card, backgroundColor: collapsed ? "transparent" : tint(colour, 0.14) }}>
       {/* a resting finger lifts the folder to drag it; resting longer, or letting go, opens its menu */}
       <RailDraggable id={folder.id} label={label} onMenu={openMenu}>
       <Pressable
@@ -94,25 +95,11 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
         }}
         style={{ width: 54, height: 48, alignItems: "center", justifyContent: "center" }}
       >
-        {bar ? <View style={{ position: "absolute", start: -9, top: "50%", width: 3, height: bar === "selected" ? 32 : 8, marginTop: bar === "selected" ? -16 : -4, borderTopEndRadius: radius.xs, borderBottomEndRadius: radius.xs, backgroundColor: bar === "selected" ? palette.accent : palette.unread }} /> : null}
-        <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: collapsed ? (colour ? alpha(colour, 0.3) : palette.field) : "transparent" }}>
-          {collapsed && state.icons.length ? (
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, width: size * 2 + 2, justifyContent: "center", alignContent: "center" }}>
-              {state.icons.map((s) => (
-                <Avatar key={s.id} url={s.url} name={s.name} size={size} square />
-              ))}
-            </View>
-          ) : (
-            <Icon name="folder" size="xxl" color={colour ?? palette.fg} />
-          )}
+        <StateBar state={bar} />
+        <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: collapsed ? tint(colour, 0.28) : "transparent" }}>
+          {collapsed && state.icons.length ? <FolderPreview icons={state.icons} /> : <FolderGlyph colour={colour} />}
         </View>
-        {collapsed && state.mentions > 0 ? (
-          <View style={{ position: "absolute", top: -2, end: -2, minWidth: 16, height: 16, paddingHorizontal: 3, borderRadius: radius.full, backgroundColor: palette.mentionBadge, borderWidth: 2, borderColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
-            <AText variant="tiny" weight="bold" color={palette.onAccent}>
-              {state.mentions < 10 ? String(state.mentions) : "9+"}
-            </AText>
-          </View>
-        ) : null}
+        {collapsed ? <MentionDot count={state.mentions} /> : null}
       </Pressable>
       </RailDraggable>
       {!collapsed ? servers.map((id) => <View key={id}>{renderServer(id)}</View>) : null}
@@ -137,20 +124,40 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
 export function FolderGhost({ folder, servers }: { folder: ServerFolder; servers: string[] }) {
   const { palette } = useTheme();
   const state = useFolderState(servers);
-  const colour = isHex(folder.colour) ? folder.colour : undefined;
-  const size = state.icons.length > 2 ? 14 : 17;
+  const colour = isHex(folder.colour) ? folder.colour : palette.accent;
   return (
-    <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: colour ? alpha(colour, 0.3) : palette.field }}>
-      {state.icons.length ? (
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, width: size * 2 + 2, justifyContent: "center", alignContent: "center" }}>
-          {state.icons.map((s) => (
-            <Avatar key={s.id} url={s.url} name={s.name} size={size} square />
-          ))}
-        </View>
-      ) : (
-        <Icon name="folder" size="xxl" color={colour ?? palette.fg} />
-      )}
+    <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: tint(colour, 0.28) }}>
+      {state.icons.length ? <FolderPreview icons={state.icons} /> : <FolderGlyph colour={colour} />}
     </View>
+  );
+}
+
+/** A folder colour at a share over nothing (web: folderTint); the accent may come as any colour string */
+const tint = (colour: string, share: number) => (isHex(colour) ? alpha(colour, share) : colour);
+
+/**
+ * A closed folder's servers: a 2 × 2 grid of 16 px icons with 3 px gaps
+ * (web: 11 units of the 32-unit Avatar box, at 48 px); one or two servers
+ * sit side by side on one row, centred.
+ */
+function FolderPreview({ icons }: { icons: { id: string; url?: string; name: string }[] }) {
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 3, width: PREVIEW * 2 + 3, justifyContent: "center", alignContent: "center" }}>
+      {icons.map((s) => (
+        <Avatar key={s.id} url={s.url} name={s.name} size={PREVIEW} square />
+      ))}
+    </View>
+  );
+}
+const PREVIEW = 16;
+
+/** The open folder: a filled folder with its front flap tilted open, in the folder colour (web: FolderGlyph) */
+function FolderGlyph({ colour }: { colour: string }) {
+  return (
+    <Svg width={24} height={24} viewBox="0 0 24 24" accessible={false}>
+      <Path fill={colour} d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.6c.66 0 1.3.26 1.77.73L12.4 6.3h6.1A2.5 2.5 0 0 1 21 8.8V9.5H8.2a3 3 0 0 0-2.8 1.94L3 17.9z" />
+      <Path fill={colour} d="M7.3 11.9A1.8 1.8 0 0 1 9 10.75h12.2a1.2 1.2 0 0 1 1.12 1.63l-2.6 6.75A2.2 2.2 0 0 1 17.67 20.5H4.3a.8.8 0 0 1-.75-1.08z" />
+    </Svg>
   );
 }
 

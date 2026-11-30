@@ -3,8 +3,9 @@
  *
  * A finger rests on a server or folder for 350 ms: the tile lifts (scale and
  * shadow, a medium haptic). Moving it then drags a copy that follows the
- * finger while the original stays faded in place; an accent line shows where
- * the drop lands, a ring shows the server or folder it would fold into. The
+ * finger while its place stays open as an empty slot (web: railHeld); an
+ * accent line shows where the drop lands, a tinted ring shows the server or
+ * folder it would fold into, and the copy shrinks over it. The
  * rail scrolls by itself near its top and bottom. Resting still a little
  * longer (500 ms in all), or letting go without moving, opens the entry's
  * menu instead, as a long press does everywhere else. A quick tap still
@@ -16,7 +17,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, type AccessibilityActionEvent, type HostInstance } from "react-native";
+import { AccessibilityInfo, type AccessibilityActionEvent, type HostInstance, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { type AnimatedRef, scrollTo, type SharedValue, useAnimatedStyle, useFrameCallback, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -24,6 +25,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useTheme } from "@/theme/ThemeProvider";
 import { buzz } from "@/ui/kit/haptics";
 import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { alpha } from "@/ui/lobby/lobbyLogic";
 
 import { CANCEL_MARGIN_PX, DRAG_PX, edgeScrollStep, HOLD_MS, indicatorAt, intentAt, isNoop, MENU_MS, type RailBox, type RailIntent, type RailItem } from "./railReorder";
 import { radius } from "@/theme/tokens";
@@ -320,8 +322,8 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
     const dragging = phase.get() === DRAGGING && held.get() === id;
     return {
       transform: [{ scale: phase.get() === LIFTED && held.get() === id ? lift.get() : 1 }],
-      // the original stays in place, faded, while its copy follows the finger
-      opacity: dragging ? 0.35 : 1,
+      // its place stays open as an empty slot while the copy follows the finger (web: railHeld)
+      opacity: dragging ? 0 : 1,
       shadowOpacity: phase.get() === LIFTED && held.get() === id ? 0.3 * lifted.get() : 0,
     };
   });
@@ -372,8 +374,12 @@ export function RailDropIndicator() {
   if (!drag) return null;
   return (
     <>
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 6, end: 6, height: 4, borderRadius: radius.full, backgroundColor: palette.accent }, line]} />
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 10, width: 52, height: 52, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.accent }, ring]} />
+      {/* the frame-coloured edge keeps the line readable over an icon (web: railDropLine) */}
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 4, end: 4, height: 8, borderRadius: radius.full, borderWidth: 2, borderColor: palette.frame, backgroundColor: palette.accent }, line]} />
+      {/* web railFoldRing: 2 px accent, then 2 px of frame, an accent tint inside */}
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 8, width: 56, height: 56, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.frame }, ring]}>
+        <View style={{ flex: 1, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.accent, backgroundColor: alpha(palette.accent, 0.22) }} />
+      </Animated.View>
     </>
   );
 }
@@ -391,15 +397,26 @@ export function RailGhost({ children }: { children: ReactNode }) {
   const startX = drag?.startX ?? zero;
   const grab = drag?.grab ?? zero;
   const frame = drag?.frame ?? box;
-  const style = useAnimatedStyle(() => ({
-    opacity: phase.get() === DRAGGING ? 0.92 : 0,
-    transform: [{ translateX: pointerX.get() - startX.get() }, { translateY: pointerY.get() - frame.get().top - grab.get() }, { scale: reduce ? 1 : 1.06 }],
-  }));
+  const noIntent = useSharedValue<RailIntent | undefined>(undefined);
+  const intent = drag?.intent ?? noIntent;
+  const style = useAnimatedStyle(() => {
+    // over a folding target it shrinks as if going inside, and lets the ring read through (web: railGhost)
+    const folding = intent.get()?.type === "fold";
+    const scale = reduce ? 1 : folding ? 0.6 : 1.04;
+    return {
+      opacity: phase.get() === DRAGGING ? (folding ? 0.5 : 0.95) : 0,
+      transform: [
+        { translateX: pointerX.get() - startX.get() },
+        { translateY: pointerY.get() - frame.get().top - grab.get() },
+        { scale: reduce ? scale : withTiming(scale, { duration: 120 }) },
+      ],
+    };
+  });
   if (!drag?.ghost) return null;
   return (
     <Animated.View
       pointerEvents="none"
-      style={[{ position: "absolute", top: 0, left: 9, width: 54, height: 48, alignItems: "center", justifyContent: "center", shadowColor: palette.shadow, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8, zIndex: 10 }, style]}
+      style={[{ position: "absolute", top: 0, left: 9, width: 54, height: 48, alignItems: "center", justifyContent: "center", shadowColor: palette.shadow, shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 8, zIndex: 10 }, style]}
     >
       {children}
     </Animated.View>

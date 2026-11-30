@@ -90,17 +90,18 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         flexDirection: "row",
         alignItems: "center",
         height: 62,
-        paddingStart: 16,
+        // web Friends row: 14 px in; the end keeps 8 so the 44 px buttons overhang their 36 px faces
+        paddingStart: 14,
         paddingEnd: 8,
         gap: 12,
         backgroundColor: down ? palette.navSelected : palette.field,
-        borderTopLeftRadius: first ? 14 : 0,
-        borderTopRightRadius: first ? 14 : 0,
-        borderBottomLeftRadius: last ? 14 : 0,
-        borderBottomRightRadius: last ? 14 : 0,
+        borderTopStartRadius: first ? radius.lg : 0,
+        borderTopEndRadius: first ? radius.lg : 0,
+        borderBottomStartRadius: last ? radius.lg : 0,
+        borderBottomEndRadius: last ? radius.lg : 0,
       }}
     >
-      {first ? null : <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 64, end: 16, height: 1, backgroundColor: palette.divider }} />}
+      {first ? null : <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 62, end: 14, height: 1, backgroundColor: palette.divider }} />}
       <Pressable
         testID="friend-row"
         accessibilityRole="button"

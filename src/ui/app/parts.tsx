@@ -23,9 +23,10 @@ export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
     <View
       accessibilityLabel={t`${count} unread`}
       style={{
-        minWidth: 18,
-        height: 18,
-        paddingHorizontal: 4,
+        // a ring is drawn outside the 18 px face (web: box-shadow 0 0 0 2px frame)
+        minWidth: ring ? 22 : 18,
+        height: ring ? 22 : 18,
+        paddingHorizontal: ring ? 5 : 4,
         borderRadius: radii.full,
         backgroundColor: palette.mentionBadge,
         alignItems: "center",
@@ -81,7 +82,8 @@ export function SearchField({
           bottom: compact ? 4 : 0,
           borderRadius: radius,
           backgroundColor: palette.field,
-          borderWidth: compact && !focused ? 0 : 1,
+          // web: a 2 px focus ring (box-shadow 0 0 0 2px --z-focus)
+          borderWidth: focused ? 2 : compact ? 0 : 1,
           borderColor: focused ? palette.focus : palette.fieldBorder,
         }}
       />
@@ -277,8 +279,9 @@ export function RowGroup({ children }: { children: ReactNode }) {
 }
 
 /**
- * The one list row inside a RowGroup: 52 px, 12/16 padding, 20 px icon in a
- * 24 px slot, 16/500 label, value and chevron (or another end icon).
+ * The one list row inside a RowGroup (web phone settings list, SidebarButton
+ * `_phone`): 50 px, 14 px side padding, 20 px icon in a 24 px slot, 10 px to
+ * a 15/500 label, value and a muted 16 px chevron (or another end icon).
  */
 export function GroupRow({
   icon,
@@ -321,12 +324,12 @@ export function GroupRow({
       highlight={palette.navSelected}
       onPress={onPress}
       style={{
-        minHeight: 52,
+        minHeight: 50,
         paddingVertical: 12,
-        paddingHorizontal: 16,
+        paddingHorizontal: 14,
         flexDirection: "row",
         alignItems: "center",
-        gap: 12,
+        gap: 10,
         borderTopWidth: first ? 0 : 1,
         borderTopColor: palette.divider,
         backgroundColor: selected ? palette.navSelected : "transparent",
@@ -337,7 +340,7 @@ export function GroupRow({
           {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : palette.iconNeutral} />}
         </View>
       ) : null}
-      <AText variant="bodyLarge" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyTight" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </AText>
       {value ? (
@@ -345,7 +348,7 @@ export function GroupRow({
           {value}
         </AText>
       ) : null}
-      {endIcon ? <Icon name={endIcon} size="md" color={palette.muted} /> : null}
+      {endIcon ? <Icon name={endIcon} size="md" color={palette.iconMuted} /> : null}
     </PressableRow>
   );
 }
