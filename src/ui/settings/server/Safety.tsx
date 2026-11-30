@@ -14,7 +14,27 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button, Chip } from "@/ui/kit";
 
-import { DEFAULTS, MAX_RULES, newRule, parseList, PRESET_ID, PRESET_WORDS, problemOf, type Rule, type Trigger, TRIGGER_ICON, type TriggerType, upsertRule } from "../automod";
+import {
+  DEFAULTS,
+  MAX_RULES,
+  SHIELD_PRESET_ICON,
+  SHIELD_PRESETS,
+  type ShieldPreset,
+  findPresetRule,
+  newRule,
+  parseList,
+  PRESET_ID,
+  PRESET_WORDS,
+  presetTrigger,
+  problemOf,
+  type Rule,
+  type Trigger,
+  TRIGGER_ICON,
+  type TriggerType,
+  togglePreset,
+  upsertRule,
+  withPresetAllow,
+} from "../automod";
 
 import { ConfirmDialog, ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { ChipChoice, LoadError, Loading, PickerSheet, SelectPill } from "./controls";
@@ -210,7 +230,7 @@ function RuleSheet({
       <TextField label={t`Name`} value={d.name} onChangeText={(v) => setD({ ...d, name: v })} maxLength={64} testID="rule-name" />
       <ChipChoice
         label={t`Looks for`}
-        value={tr.type}
+        value={tr.type as TriggerType}
         options={types}
         onChange={(v) => {
           if (v === tr.type) return;
@@ -363,11 +383,14 @@ function Filters({ server }: { server: Server }) {
   };
 
   const summary = (r: Rule) => {
+    if (r.trigger.type === "Preset") return t`Commonly flagged words`;
     const type = { Keywords: t`Blocked words`, MentionSpam: t`Mention spam`, LinkSpam: t`Link spam`, RepeatedMessages: t`Repeated messages` }[r.trigger.type];
     const parts = [r.actions.block ? t`blocks` : null, r.actions.alert_channel ? t`alerts` : null, r.actions.timeout_minutes ? t`times out` : null].filter(Boolean);
     return [type, ...parts].join(" · ");
   };
   const full = (rules?.length ?? 0) >= MAX_RULES;
+  // the rule that holds the Zrzur Shield presets has its own section (web)
+  const listed = (rules ?? []).filter((r) => !presetTrigger(r));
   const presetName = t`Arabic insults`;
   const deletingName = deleting?.name ?? "";
 
@@ -399,14 +422,14 @@ function Filters({ server }: { server: Server }) {
         <RowGroup>
           {(
             <>
-              {rules.length === 0 ? (
+              {listed.length === 0 ? (
                 <ControlRow first icon="shield-check" title={t`No rules yet`} description={t`Block words, mention spam, links from new members or the same message in many channels.`} control={null} />
               ) : (
-                rules.map((r, i) => (
+                listed.map((r, i) => (
                   <Pressable key={r.id} testID={`rule-${r.id}`} accessibilityRole="button" onPress={() => setEditing({ rule: r, isNew: false })}>
                     <ControlRow
                       first={i === 0}
-                      icon={TRIGGER_ICON[r.trigger.type]}
+                      icon={r.trigger.type === "Preset" ? "shield-check" : TRIGGER_ICON[r.trigger.type]}
                       title={r.name}
                       description={summary(r)}
                       control={<Toggle label={r.name} value={r.enabled !== false} disabled={saving} onChange={() => void save(rules.map((x) => (x.id === r.id ? { ...x, enabled: x.enabled === false } : x)))} />}
@@ -435,6 +458,7 @@ function Filters({ server }: { server: Server }) {
         )}
         {!editing && !deleting ? <InlineError message={error} /> : null}
       </View>
+      {rules ? <View style={{ marginTop: 24 }}><ShieldPresets server={server} rules={rules} saving={saving} full={full} save={save} onProblem={setError} /></View> : null}
       {editing && rules ? (
         <RuleSheet
           server={server}
@@ -469,6 +493,126 @@ function Filters({ server }: { server: Server }) {
           setEditing(null);
         }}
       />
+    </SettingsSection>
+  );
+}
+
+/**
+ * Commonly flagged words (web: the Zrzur Shield section of AutoMod): three
+ * word lists kept by Zrzur Shield, switched on and off here; together they
+ * are one rule with its own actions and an allow list. Saved on change.
+ */
+function ShieldPresets({
+  server,
+  rules,
+  saving,
+  full,
+  save,
+  onProblem,
+}: {
+  server: Server;
+  rules: Rule[];
+  saving: boolean;
+  full: boolean;
+  save: (next: Rule[]) => Promise<boolean>;
+  onProblem: (text: string) => void;
+}) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const rule = findPresetRule(rules);
+  const chosen = rule ? (presetTrigger(rule)?.presets ?? []) : [];
+  const allowKey = rule ? (presetTrigger(rule)?.allow ?? []).join("\n") : "";
+  // what is typed, kept while it belongs to the saved list it started from
+  const [draft, setDraft] = useState<{ from: string; text: string } | null>(null);
+  const allow = draft && draft.from === allowKey ? draft.text : allowKey;
+  const setAllow = (text: string) => setDraft({ from: allowKey, text });
+  const channelsJson = useSolid(useCallback(() => JSON.stringify(server.channels.filter((c) => c.type === "TextChannel").map((c) => ({ id: c.id, name: c.name }))), [server]));
+  const channels = useMemo(() => JSON.parse(channelsJson) as { id: string; name: string }[], [channelsJson]);
+
+  const names: Record<ShieldPreset, string> = { InsultsAndSlurs: t`Insults and slurs`, SexualContent: t`Sexual content`, SevereProfanity: t`Severe profanity` };
+  const texts: Record<ShieldPreset, string> = {
+    InsultsAndSlurs: t`Insults, slurs and hateful names for people.`,
+    SexualContent: t`Sexual words and phrases.`,
+    SevereProfanity: t`The strongest swear words; mild cursing is fine.`,
+  };
+  const timeoutOptions = [
+    { value: 0, label: t`Off` },
+    { value: 1, label: t`1 minute` },
+    { value: 10, label: t`10 minutes` },
+    { value: 60, label: t`1 hour` },
+    { value: 1440, label: t`1 day` },
+    { value: 10080, label: t`7 days` },
+  ];
+  const alertOptions = [{ value: "", label: t`Off` }, ...channels.map((c) => ({ value: c.id, label: `#${c.name}` }))];
+
+  /** save the preset rule after a change, when it still has an action */
+  const change = (edit: (r: Rule) => Rule) => {
+    if (!rule) return;
+    const next = edit({ ...rule, actions: { ...rule.actions } });
+    if (problemOf({ ...next, name: next.name || "x" }) === "action") {
+      onProblem(t`Choose at least one action.`);
+      return;
+    }
+    void save(upsertRule(rules, next));
+  };
+
+  return (
+    <SettingsSection
+      title={t`Commonly flagged words (Zrzur Shield)`}
+      description={t`Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule.`}
+    >
+      <View style={{ gap: 16 }}>
+        <RowGroup>
+          {SHIELD_PRESETS.map((preset, i) => (
+            <ControlRow
+              key={preset}
+              first={i === 0}
+              icon={SHIELD_PRESET_ICON[preset]}
+              title={names[preset]}
+              description={texts[preset]}
+              control={
+                <Toggle
+                  testID={`automod-preset-${preset}`}
+                  label={names[preset]}
+                  value={chosen.includes(preset)}
+                  disabled={saving || (!rule && full)}
+                  onChange={() => void save(togglePreset(rules, preset, t`Commonly flagged words`))}
+                />
+              }
+            />
+          ))}
+        </RowGroup>
+        {rule ? (
+          <>
+            <RowGroup>
+              <ControlRow
+                first
+                title={t`Block the message`}
+                description={t`The member sees the rule's name as the reason.`}
+                control={<Toggle label={t`Block the message`} value={!!rule.actions.block} disabled={saving} onChange={() => change((r) => ({ ...r, actions: { ...r.actions, block: !r.actions.block } }))} />}
+              />
+            </RowGroup>
+            <ChipChoice label={t`Send an alert to`} value={rule.actions.alert_channel ?? ""} options={alertOptions} onChange={(v) => change((r) => ({ ...r, actions: { ...r.actions, alert_channel: v || null } }))} />
+            <ChipChoice label={t`Time out for`} value={rule.actions.timeout_minutes ?? 0} options={timeoutOptions} onChange={(v) => change((r) => ({ ...r, actions: { ...r.actions, timeout_minutes: v || null } }))} />
+            <View style={{ gap: 4 }}>
+              <TextField
+                label={t`Always allowed`}
+                placeholder={t`Words that are fine, one per line`}
+                multiline
+                value={allow}
+                onChangeText={setAllow}
+                onBlur={() => {
+                  if (allow !== allowKey) change((r) => withPresetAllow(r, parseList(allow)));
+                }}
+                testID="automod-preset-allow"
+              />
+              <AText variant="small" color={palette.muted}>
+                {t`Up to 100 words, each up to 60 letters.`}
+              </AText>
+            </View>
+          </>
+        ) : null}
+      </View>
     </SettingsSection>
   );
 }
