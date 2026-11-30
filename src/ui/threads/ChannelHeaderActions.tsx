@@ -30,7 +30,21 @@ import { writeAccess } from "./threadAccess";
  * a very narrow phone (under 360 px) does the video call move into one
  * (`videoCall`), so the name keeps its room.
  */
-export function ChannelHeaderActions({ channelId, onNotifications, videoCall }: { channelId: string; onNotifications?: () => void; videoCall?: () => void }) {
+export function ChannelHeaderActions({
+  channelId,
+  onNotifications,
+  videoCall,
+  wide,
+  members,
+}: {
+  channelId: string;
+  onNotifications?: () => void;
+  videoCall?: () => void;
+  /** a tablet: every action is its own icon, as the web's wider header (settings, threads, pins, members, search); no More sheet */
+  wide?: boolean;
+  /** the member list button, placed before Search */
+  members?: ReactNode;
+}) {
   const { t } = useLingui();
   const selfId = useSelfId();
   const channel = useChannel(channelId);
@@ -86,8 +100,27 @@ export function ChannelHeaderActions({ channelId, onNotifications, videoCall }: 
       node: (first) => <GroupRow first={first} testID="header-more-settings" icon="gear-six" label={t`Channel settings`} chevron onPress={fromMore(() => router.push({ pathname: "/channel-settings/[id]", params: { id: channelId } }))} />,
     });
 
+  if (wide) {
+    const settings = () => router.push({ pathname: "/channel-settings/[id]", params: { id: channelId } });
+    return (
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        {f.settings ? <HeaderButton testID="header-settings" icon="gear-six" label={t`Channel settings`} onPress={settings} /> : null}
+        {canManageThread ? (
+          <HeaderButton testID="header-archive" icon="archive" label={f.archived ? t`Reopen thread` : t`Archive thread`} onPress={() => edit({ archived: !f.archived })} />
+        ) : null}
+        {canLock ? <HeaderButton testID="header-lock" icon="lock-simple" label={f.locked ? t`Unlock thread` : t`Lock thread`} onPress={() => edit({ locked: !f.locked })} /> : null}
+        {canListThreads ? <HeaderButton testID="header-threads" icon="chat-circle" label={t`Threads`} onPress={() => details("threads")} /> : null}
+        {!dm ? <HeaderButton testID="header-pins" icon="push-pin" label={t`Pinned messages`} onPress={() => details("pins")} /> : null}
+        {members}
+        <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id: channelId } })} />
+        {canListThreads ? <StartThreadHost channelId={channelId} /> : null}
+      </View>
+    );
+  }
+
   return (
     <View style={{ flexDirection: "row", alignItems: "center" }}>
+      {members}
       <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id: channelId } })} />
       {canListThreads ? <HeaderButton testID="header-threads" icon="chat-circle" label={t`Threads`} onPress={() => details("threads")} /> : null}
       {rows.length ? (

@@ -70,6 +70,16 @@ function MentionCount({ count }: { count: number }) {
   );
 }
 
+/** A small tool on a channel row (web ChannelEntry data-channel-tools: 24 px, 16 px icon) */
+function RowTool({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6} style={{ width: 26, height: 26, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" }}>
+      {({ hovered }) => <Icon name={icon} size="md" color={hovered ? palette.fg : palette.iconMuted} />}
+    </Pressable>
+  );
+}
+
 const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, onMenu }: { id: string; serverId: string; rulesId?: string; selected?: boolean; onMenu?: (id: string) => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
@@ -87,7 +97,12 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     thread: c.isThread,
     // visible but closed to you: read-only text, or a voice room you can't join (web ServerSidebar)
     locked: c.isVoice ? !c.havePermission("Connect") : !c.havePermission("SendMessage"),
+    // web ChannelEntry tools: invite and settings, on the open channel (touch) or under the pointer
+    canInvite: c.havePermission("InviteOthers"),
+    canEdit: (["ManageChannel", "ManagePermissions", "ManageWebhooks"] as const).some((perm) => c.havePermission(perm)),
   }));
+  const wide = useWide();
+  const [pointer, setPointer] = useState(false);
   if (!fields) return null;
   // web ServerSidebar: a room maker (speaker-plus) and a locked room (lock) come before the plain voice marks;
   // the SDK leaves both out of the channel, so they come from the raw data (roomMarks)
@@ -100,13 +115,18 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
           : fields.icon
       : fields.icon;
   // a channel closed to you reads as muted (web ServerSidebar attention)
+  const tools = wide && (fields.canInvite || fields.canEdit);
   const state = selected ? "selected" : fields.unread ? "active" : fields.muted || fields.locked ? "muted" : "normal";
   const text = state === "selected" || state === "active" ? palette.fg : state === "muted" ? palette.muted : palette.fg2;
+  const showTools = !!tools && (selected || pointer);
   return (
-    // the highlight is drawn on the inner pill (delayed, so a scroll never flashes it); a long press lifts the row
+    <View>
+    {/* the highlight is drawn on the inner pill (delayed, so a scroll never flashes it); a long press lifts the row */}
     <PressableRow
       highlight="transparent"
       hover="transparent"
+      onHoverIn={tools ? () => setPointer(true) : undefined}
+      onHoverOut={tools ? () => setPointer(false) : undefined}
       testID={`channel-${id}`}
       accessibilityRole="button"
       accessibilityLabel={fields.name}
@@ -119,15 +139,17 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
       delayLongPress={MENU_DELAY}
       accessibilityActions={onMenu ? [{ name: "longpress" }] : undefined}
       onAccessibilityAction={onMenu ? (e) => e.nativeEvent.actionName === "longpress" && onMenu(id) : undefined}
-      style={{ marginHorizontal: 8, minHeight: 44, paddingVertical: 4 }}
+      // web: 34 px rows on a tablet (--z-row-height), 44 px on a phone
+      style={{ marginHorizontal: 8, minHeight: wide ? 34 : 44, paddingVertical: wide ? 1 : 4 }}
     >
       {({ pressed, hovered }) => (
         <View
           style={{
-            minHeight: 36,
+            minHeight: wide ? 32 : 36,
             borderRadius: radius.md,
             paddingStart: 14,
-            paddingEnd: 8,
+            // the tools take the end of the row (web paddingInlineEnd 64px)
+            paddingEnd: showTools ? 64 : 8,
             flexDirection: "row",
             alignItems: "center",
             gap: 8,
@@ -135,9 +157,6 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
             backgroundColor: selected ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
           }}
         >
-          {selected ? (
-            <View style={{ position: "absolute", start: 2, width: 3, height: 16, borderRadius: radius.full, backgroundColor: palette.accent }} />
-          ) : null}
           <View>
             {fields.custom ? (
               <Image source={{ uri: fields.custom }} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
@@ -168,7 +187,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
           <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
             {fields.name}
           </AText>
-          {fields.voice ? <VoiceOccupancy channel={channel} /> : null}
+          {fields.voice && !showTools ? <VoiceOccupancy channel={channel} /> : null}
           {!selected && fields.mentions > 0 ? (
             <MentionCount count={fields.mentions} />
           ) : !selected && fields.unread ? (
@@ -177,6 +196,18 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
         </View>
       )}
     </PressableRow>
+    {showTools ? (
+      // beside the row, not inside it: a button never holds another
+      <View style={{ position: "absolute", top: 0, bottom: 0, end: 14, flexDirection: "row", alignItems: "center", gap: 2 }}>
+        {fields.canInvite ? (
+          <RowTool icon="user-plus" label={t`Create invite`} onPress={() => openFromMenu({ pathname: "/invite/[serverId]", params: { serverId } })} />
+        ) : null}
+        {fields.canEdit ? (
+          <RowTool icon="gear-six" label={t`Open channel settings`} onPress={() => openFromMenu({ pathname: "/channel-settings/[id]", params: { id } })} />
+        ) : null}
+      </View>
+    ) : null}
+    </View>
   );
 });
 

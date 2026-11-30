@@ -189,6 +189,8 @@ export default function ChannelScreen() {
     canReact: c.type === "SavedMessages" || c.type === "DirectMessage" || c.type === "Group" || c.havePermission("React"),
     serverId: c.serverId,
     official: c.type === "DirectMessage" && !!c.recipient?.official,
+    // web ChannelHeader: the description's first line after the name, off phones
+    topic: c.description?.split("\n").shift()?.trim() || undefined,
   }));
   const history = useHistory(channel, linked);
   const { ids, atStart, atEnd, loading, error, loadOlder, loadNewer, jumpTo, present } = history;
@@ -371,9 +373,18 @@ export default function ChannelScreen() {
             >
               {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
               {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
-              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: head?.topic && layoutKind !== "phone" ? 0 : 1, maxWidth: "70%" }} testID="chat-title">
                 {title}
               </AText>
+              {head?.topic && layoutKind !== "phone" ? (
+                <>
+                  {/* web Divider: a 1 × 24 hairline between the name and the topic */}
+                  <View aria-hidden style={{ width: 1, height: 24, marginHorizontal: 4, backgroundColor: palette.borderSubtle }} />
+                  <AText autoDir variant="label" color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+                    {head.topic}
+                  </AText>
+                </>
+              ) : null}
               {head?.type === "DirectMessage" ? (
                 // web: the presence mark after the name (a ring while offline)
                 <View
@@ -395,17 +406,20 @@ export default function ChannelScreen() {
                 {narrow ? null : <HeaderButton testID="header-video-call" icon="video-camera" label={t`Start a video call`} onPress={() => startCall(channel, true)} />}
               </>
             ) : null}
-            {members ? (
-              <HeaderButton
-                testID="header-members"
-                icon="users"
-                label={t`Member list`}
-                active={membersShown}
-                onPress={() => (layoutKind === "desktop" ? memberColumn.toggle() : setMembersOver((v) => !v))}
-              />
-            ) : null}
             <ChannelHeaderActions
               channelId={id}
+              wide={layoutKind !== "phone"}
+              members={
+                members ? (
+                  <HeaderButton
+                    testID="header-members"
+                    icon="users"
+                    label={t`Member list`}
+                    active={membersShown}
+                    onPress={() => (layoutKind === "desktop" ? memberColumn.toggle() : setMembersOver((v) => !v))}
+                  />
+                ) : null
+              }
               onNotifications={head && head.type !== "SavedMessages" ? () => afterSheet(() => setBell(true)) : undefined}
               videoCall={callable && channel && narrow ? () => afterSheet(() => startCall(channel, true)) : undefined}
             />

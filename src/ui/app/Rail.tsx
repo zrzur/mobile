@@ -11,6 +11,7 @@ import { lastOpened } from "./lastServer";
 
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useServer } from "@/client/hooks";
+import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ServerSheet } from "@/ui/server/ServerSheet";
 import { buzz } from "@/ui/kit/haptics";
@@ -206,6 +207,9 @@ export function Rail({ selected }: { selected?: string }) {
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.set(e.contentOffset.y);
   });
+  const wide = useWide();
+  const client = useClient();
+  const requests = useSolid(useCallback(() => client.users.filter((u) => u.relationship === "Incoming").length, [client]));
   const ghostEntry = drag.ghost ? entries.find((e) => e.id === drag.ghost) : undefined;
   return (
     <ChromeScale>
@@ -247,6 +251,8 @@ export function Rail({ selected }: { selected?: string }) {
                     >
                       <Logo size={44} color={palette.mark} />
                     </View>
+                    {/* pending friend requests on the logo; phones count them on the bottom bar (web HomeBadge) */}
+                    {wide && requests > 0 ? <MentionDot count={requests} /> : null}
                     {/* a beta release says so, quietly, over the logo's bottom edge (web ReleaseBadge overlay) */}
                     {RELEASE_CHANNEL === "beta" ? (
                     <View
@@ -301,6 +307,26 @@ export function Rail({ selected }: { selected?: string }) {
               >
                 {({ hovered }) => <Icon name="plus" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
               </PressScale>
+              {/* Zrzur's own Discover; phones reach it from the bottom bar (web ServerList, hidden on _phone) */}
+              {wide ? (
+                <PressScale
+                  testID="tab-discover"
+                  accessibilityRole="button"
+                  accessibilityLabel={t`Find new servers to join`}
+                  scale={0.94}
+                  onPress={() => openFromMenu("/discover")}
+                  style={({ pressed, hovered }) => ({
+                    width: 48,
+                    height: 48,
+                    borderRadius: radius.lg,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: pressed ? palette.navSelected : hovered ? palette.field : "transparent",
+                  })}
+                >
+                  {({ hovered }) => <Icon name="compass" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
+                </PressScale>
+              ) : null}
               <RailDropIndicator />
             </View>
           </Animated.ScrollView>
