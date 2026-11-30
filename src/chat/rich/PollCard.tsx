@@ -99,10 +99,10 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
       style={{ gap: 8, width: "100%", maxWidth: 480, marginVertical: 4, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}
     >
       {/* people's words: each line reads and sits in its own direction (Arabic on the right in the English app) */}
-      <ParagraphText size={15} line={22} weight="semibold" color={palette.fg} accessibilityRole="header">
+      <ParagraphText variant="body" weight="semibold" color={palette.fg} accessibilityRole="header">
         {poll.question}
       </ParagraphText>
-      <RText size={12} line={16} color={palette.muted}>
+      <RText variant="caption" color={palette.muted}>
         {multiple ? t`Choose one or more answers` : t`Choose one answer`}
       </RText>
       <View accessibilityRole={multiple ? undefined : "radiogroup"} style={{ gap: 8 }}>
@@ -156,17 +156,17 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
                   justifyContent: "center",
                 }}
               >
-                {mine ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+                {mine ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
               </View>
               {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
-              <AText autoDir size={14} line={20} color={palette.fg} style={{ flex: 1, minWidth: 0 }}>
+              <AText autoDir variant="label" color={palette.fg} style={{ flex: 1, minWidth: 0 }}>
                 {answer.text}
               </AText>
               <View style={{ alignItems: "flex-end" }}>
-                <RText size={13} line={18} weight="semibold" color={palette.fg} style={{ fontVariant: ["tabular-nums"] }}>
+                <RText variant="small" weight="semibold" color={palette.fg} style={{ fontVariant: ["tabular-nums"] }}>
                   {`${share}%`}
                 </RText>
-                <RText size={12} line={16} color={palette.muted}>
+                <RText variant="caption" color={palette.muted}>
                   {t`${plural(answer.count ?? 0, { one: "# vote", other: "# votes" })}`}
                 </RText>
               </View>
@@ -175,7 +175,7 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
         })}
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <RText testID="poll-status" size={12} line={16} color={palette.muted}>
+        <RText testID="poll-status" variant="caption" color={palette.muted}>
           {closed ? `${votes} · ${t`Final results`}` : `${votes} · ${t`Ends ${String(ends)}`}`}
         </RText>
         {total > 0 ? (
@@ -185,14 +185,14 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
             onPress={() => setVoters(true)}
             style={{ minHeight: 44, paddingHorizontal: 4, justifyContent: "center" }}
           >
-            <RText size={12} line={16} weight="semibold" color={palette.accentText}>
+            <RText variant="caption" weight="semibold" color={palette.accentText}>
               {t`See who voted`}
             </RText>
           </Pressable>
         ) : null}
       </View>
       {error ? (
-        <RText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <RText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}
         </RText>
       ) : null}

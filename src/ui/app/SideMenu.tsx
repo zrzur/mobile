@@ -16,6 +16,7 @@ import { Rail } from "./Rail";
 import { ServerSheet } from "../server/ServerSheet";
 import { ServerPanel } from "./ServerPanel";
 import { YouSheet } from "./YouSheet";
+import { radius } from "@/theme/tokens";
 
 /** Tablets and wide windows get the web's desktop arrangement (menu beside the content) */
 export { useWide } from "./useWide";
@@ -41,20 +42,20 @@ function AccountRow({ onPress }: { onPress: () => void }) {
         paddingVertical: 8,
         paddingHorizontal: 12,
         margin: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
       })}
     >
       <UserAvatar user={self} size={36} showPresence />
       <View style={{ flex: 1 }}>
-        <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+        <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
           {me?.name ?? ""}
         </AText>
-        <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1}>
+        <AText autoDir variant="caption" color={palette.muted} numberOfLines={1}>
           {me?.username ?? ""}
         </AText>
       </View>
-      <Icon name="gear-six" size={20} color={palette.iconMuted} />
+      <Icon name="gear-six" size="lg" color={palette.iconMuted} />
     </Pressable>
   );
 }
@@ -77,14 +78,14 @@ export function SideMenu({ serverId }: { serverId?: string }) {
       style={({ pressed }) => ({
         width: 48,
         height: 48,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         alignItems: "center",
         justifyContent: "center",
         alignSelf: "center",
         backgroundColor: pressed ? palette.navSelected : palette.field,
       })}
     >
-      <Icon name={icon} size={24} color={palette.iconNeutral} />
+      <Icon name={icon} size="xxl" color={palette.iconNeutral} />
     </Pressable>
   );
   return (

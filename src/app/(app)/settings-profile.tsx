@@ -58,14 +58,14 @@ export default function ProfileSettings() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <AText size={16} line={20} weight="semibold" color={palette.header} style={{ flex: 1 }}>
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }}>
           {t`Edit profile`}
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} {...keyboardScrollProps}>
         <Pressable accessibilityRole="button" accessibilityLabel={t`Change avatar`} onPress={pickAvatar} style={{ alignSelf: "center", alignItems: "center", gap: 8 }}>
           <Avatar url={me?.url} name={me?.name || me?.username} size={96} />
-          <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+          <AText variant="label" weight="semibold" color={palette.accentText}>
             {t`Change avatar`}
           </AText>
         </Pressable>

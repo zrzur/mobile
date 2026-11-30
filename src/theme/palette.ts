@@ -209,5 +209,5 @@ export const LIGHT: Palette = {
   ...OVERLAY,
 };
 
-/** Radius used everywhere in the auth flows (`--z-radius`) */
-export const RADIUS = 10;
+/** Radius of controls (`--z-radius`); same as `radius.md` in ./tokens */
+export { CONTROL_RADIUS as RADIUS } from "./tokens";

@@ -18,6 +18,7 @@ import { Avatar } from "@/ui/Avatar";
 import { Button } from "@/ui/kit/Button";
 import { KeyboardFooter, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Create a group with friends (web: create_group), or with `?group=<id>`
@@ -87,7 +88,7 @@ export default function NewGroup() {
   return (
     <SafeAreaView testID={adding ? "add-members" : "new-group"} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back modal>
-        <AText size={16} line={20} weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
           {adding ? t`Add friends to group` : t`Create a new group`}
         </AText>
       </ScreenHeader>
@@ -122,19 +123,19 @@ export default function NewGroup() {
                 minHeight: 56,
                 marginHorizontal: 8,
                 paddingHorizontal: 8,
-                borderRadius: 10,
+                borderRadius: radius.md,
                 backgroundColor: pressed ? palette.navSelected : "transparent",
               })}
             >
               <Avatar url={item.avatarURL} name={item.displayName ?? item.username} size={40} />
-              <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+              <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                 {item.displayName ?? item.username}
               </AText>
               <View
                 style={{
                   width: 20,
                   height: 20,
-                  borderRadius: 6,
+                  borderRadius: radius.sm,
                   borderWidth: 1,
                   borderColor: on ? "transparent" : palette.borderStrong,
                   backgroundColor: on ? palette.accent : palette.field,

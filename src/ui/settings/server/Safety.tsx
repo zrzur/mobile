@@ -18,6 +18,7 @@ import { DEFAULTS, MAX_RULES, newRule, parseList, PRESET_ID, PRESET_WORDS, probl
 
 import { ConfirmDialog, ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { ChipChoice, LoadError, Loading, PickerSheet, SelectPill } from "./controls";
+import { radius } from "@/theme/tokens";
 
 type Hours = 0 | 1 | 6 | 12 | 24;
 
@@ -65,7 +66,7 @@ function Emergency({ server }: { server: Server }) {
     <>
       <SettingsSection title={t`Emergency`} description={t`Pause invites or messages during a raid.`}>
         <View style={{ gap: 8 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Pauses`}
           </AText>
           <RowGroup>
@@ -97,12 +98,12 @@ function Emergency({ server }: { server: Server }) {
             })}
           </RowGroup>
           <InlineError message={error} />
-          <AText size={13} line={20} weight="semibold" color={palette.fg2} style={{ marginTop: 8 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ marginTop: 8 }}>
             {t`Lasting protection`}
           </AText>
           <RowGroup>
             <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: server.id, section: "joining" } })}>
-              <ControlRow first icon="seal-check" title={t({ message: "Verification", context: "server-settings" })} description={t`Now: ${levelName}. Raise it during a raid.`} control={<Icon name="caret-right" size={16} color={palette.iconMuted} />} />
+              <ControlRow first icon="seal-check" title={t({ message: "Verification", context: "server-settings" })} description={t`Now: ${levelName}. Raise it during a raid.`} control={<Icon name="caret-right" size="md" color={palette.iconMuted} />} />
             </Pressable>
           </RowGroup>
         </View>
@@ -203,7 +204,7 @@ function RuleSheet({
 
   return (
     <Sheet visible onClose={onClose} testID="rule-sheet">
-      <AText size={18} line={26} weight="bold" color={palette.header}>
+      <AText variant="subheading" weight="bold" color={palette.header}>
         {isNew ? t`New rule` : t`Edit rule`}
       </AText>
       <TextField label={t`Name`} value={d.name} onChangeText={(v) => setD({ ...d, name: v })} maxLength={64} testID="rule-name" />
@@ -244,7 +245,7 @@ function RuleSheet({
             multiline
             style={{ minHeight: 56, textAlignVertical: "top" }}
           />
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`Arabic matches with or without hamza, tashkeel and tatweel, and ة / ه, ى / ي alike.`}
           </AText>
         </>
@@ -281,7 +282,7 @@ function RuleSheet({
         </View>
       ) : null}
 
-      <AText size={15} line={22} weight="semibold" color={palette.header}>
+      <AText variant="body" weight="semibold" color={palette.header}>
         {t`When it matches`}
       </AText>
       <RowGroup>
@@ -295,7 +296,7 @@ function RuleSheet({
       <ChipChoice label={t`Send an alert to`} value={d.actions.alert_channel ?? ""} options={alertOptions} onChange={(v) => setD({ ...d, actions: { ...d.actions, alert_channel: v || null } })} />
       <ChipChoice label={t`Time out for`} value={d.actions.timeout_minutes ?? 0} options={timeoutOptions} onChange={(v) => setD({ ...d, actions: { ...d.actions, timeout_minutes: v || null } })} />
 
-      <AText size={15} line={22} weight="semibold" color={palette.header}>
+      <AText variant="body" weight="semibold" color={palette.header}>
         {t`Not checked`}
       </AText>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -310,8 +311,8 @@ function RuleSheet({
       <InlineError message={hint} />
       <View style={{ flexDirection: "row", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
         {!isNew ? (
-          <Pressable testID="rule-delete" accessibilityRole="button" onPress={onDelete} style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, borderRadius: 10, justifyContent: "center", marginEnd: "auto", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-            <AText size={14} line={20} weight="semibold" color={palette.danger}>
+          <Pressable testID="rule-delete" accessibilityRole="button" onPress={onDelete} style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.md, justifyContent: "center", marginEnd: "auto", backgroundColor: pressed ? palette.navHover : "transparent" })}>
+            <AText variant="label" weight="semibold" color={palette.danger}>
               {t`Delete`}
             </AText>
           </Pressable>
@@ -375,10 +376,10 @@ function Filters({ server }: { server: Server }) {
       <View style={{ gap: 8 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <View style={{ flex: 1 }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Rules`}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`Bots and the owner are not checked.`}
             </AText>
           </View>

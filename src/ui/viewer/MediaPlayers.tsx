@@ -9,6 +9,7 @@ import { prepareAudio } from "@/media/playback";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { radius } from "@/theme/tokens";
 
 /** m:ss */
 export function clock(seconds: number) {
@@ -80,25 +81,25 @@ function Row({
   palette: ReturnType<typeof useTheme>["palette"];
 }) {
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 8, paddingEnd: 12, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 8, paddingEnd: 12, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
       <Pressable
         testID="audio-play"
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}
+        style={{ width: 44, height: 44, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}
       >
-        <Icon name={playing ? "pause" : "play"} size={20} color={palette.onAccent} />
+        <Icon name={playing ? "pause" : "play"} size="lg" color={palette.onAccent} />
       </Pressable>
       <View style={{ flex: 1, gap: 4 }}>
-        <AText autoDir size={14} line={18} weight="medium" color={palette.fg} numberOfLines={1}>
+        <AText autoDir variant="labelTight" weight="medium" color={palette.fg} numberOfLines={1}>
           {name ?? ""}
         </AText>
-        <View style={{ height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, overflow: "hidden" }}>
+        <View style={{ height: 4, borderRadius: radius.full, backgroundColor: palette.borderStrong, overflow: "hidden" }}>
           <View style={{ width: `${Math.round(progress * 100)}%`, height: 4, backgroundColor: palette.accent }} />
         </View>
         {detail ? (
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {detail}
           </AText>
         ) : null}

@@ -114,15 +114,15 @@ export function AgeGate({ channelId, children }: { channelId: string; children: 
 
   return (
     <ScrollView testID="age-gate" contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 16 }}>
-      <Icon name="warning" size={64} color={palette.warningText} />
-      <AText size={20} line={28} weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
+      <Icon name="warning" size="artLarge" color={palette.warningText} />
+      <AText variant="heading" weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
         {f?.name ?? ""}
       </AText>
-      <AText size={16} line={24} color={palette.fg} style={{ textAlign: "center" }}>
+      <AText variant="bodyLarge" color={palette.fg} style={{ textAlign: "center" }}>
         {text}
       </AText>
       {state === "notice" ? (
-        <AText size={13} line={18} color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="small" color={palette.fg2} style={{ textAlign: "center" }}>
           {t`It is open to you because you stated that you are 18 or over. Zrzur does not verify ages.`}
         </AText>
       ) : null}
@@ -183,20 +183,20 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
     <Sheet visible onClose={onClose} testID="age-prompt">
       {step === "refused" ? (
         <>
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {t`Sorry, we can't create your account`}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             {t`Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up.`}
           </AText>
           <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>{action(t`OK`, () => void signOut(), true)}</View>
         </>
       ) : step === "confirm" ? (
         <>
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {t`The date you entered is under 16`}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             {t`Zrzur is only for people aged 16 and older. If you continue, a new account is removed. An account that already exists is limited and our team reviews it; entering an older age afterwards does not lift the limit. If you made a mistake, go back.`}
           </AText>
           <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8 }}>
@@ -206,25 +206,25 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
         </>
       ) : step === "restricted" ? (
         <>
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {t`Your account is limited`}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             {t`The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com.`}
           </AText>
           <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>{action(t`OK`, onClose, true)}</View>
         </>
       ) : (
         <>
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {t`Add your month and year of birth`}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             {t`Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed.`}
           </AText>
           <BirthMonthField month={month} year={year} onMonth={setMonth} onYear={setYear} error={check} />
           {error ? (
-            <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+            <AText variant="small" color={palette.danger} accessibilityRole="alert">
               {error}
             </AText>
           ) : null}

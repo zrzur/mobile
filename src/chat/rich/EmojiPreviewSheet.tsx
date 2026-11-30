@@ -10,6 +10,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 
 import { emojiUrl } from "../emojiUrl";
 import { RText, RichSheet, SheetButton } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /**
  * A custom emoji, large (web: modals/EmojiPreview): a tap on one in a
@@ -33,13 +34,13 @@ export function EmojiPreviewSheet({ id, onClose }: { id: string; onClose: () => 
   return (
     <RichSheet visible onClose={onClose} testID="emoji-preview">
       <View style={{ paddingHorizontal: 16, gap: 12, alignItems: "center" }}>
-        {url ? <Image source={{ uri: url }} style={{ width: 128, height: 128, borderRadius: 14 }} contentFit="contain" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
+        {url ? <Image source={{ uri: url }} style={{ width: 128, height: 128, borderRadius: radius.lg }} contentFit="contain" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
         <View style={{ alignItems: "center", gap: 4 }}>
-          <RText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <RText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {`:${info?.name ?? "…"}:`}
           </RText>
           {info?.server ? (
-            <RText size={14} line={20} color={palette.fg2} numberOfLines={1}>
+            <RText variant="label" color={palette.fg2} numberOfLines={1}>
               {info.server}
             </RText>
           ) : null}

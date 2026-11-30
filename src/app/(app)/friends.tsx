@@ -26,6 +26,7 @@ import { StepButton, StepError } from "@/ui/profile/StepPanel";
 import { HEX, contrast } from "@/ui/profile/theme";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
 type Row = { type: "heading"; key: string; title: string; count: number; first: boolean } | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean };
@@ -39,9 +40,9 @@ function RowIcon({ icon, label, onPress, testID }: { icon: IconName; label: stri
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
-      <Icon name={icon} size={18} color={palette.iconNeutral} />
+      <Icon name={icon} size="menu" color={palette.iconNeutral} />
     </Pressable>
   );
 }
@@ -113,10 +114,10 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
       >
         <ProfileAvatar url={f.avatar} name={f.name} size={36} decoration={f.decoration} presence={kind === "friend" ? f.presence : undefined} />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <AText autoDir size={15} line={20} weight="semibold" color={nameColour} numberOfLines={1} style={nameFontStyle(f.font)}>
+          <AText autoDir variant="bodyTight" weight="semibold" color={nameColour} numberOfLines={1} style={nameFontStyle(f.font)}>
             {f.name}
           </AText>
-          <AText autoDir testID="friend-status" size={13} line={16} color={palette.muted} numberOfLines={1}>
+          <AText autoDir testID="friend-status" variant="small" color={palette.muted} numberOfLines={1}>
             {status}
           </AText>
         </View>
@@ -173,8 +174,8 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
   return (
     <Sheet visible={visible} onClose={close} testID="add-friend-sheet">
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="user-plus" size={20} color={palette.accentText} />
-        <AText size={18} line={24} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <Icon name="user-plus" size="lg" color={palette.accentText} />
+        <AText variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Add a new friend`}
         </AText>
       </View>
@@ -207,11 +208,11 @@ function Empty({ mood, title, description, action, onAction }: { mood: Mood; tit
       <View style={{ marginBottom: 12 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <SvgXml xml={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="${palette.header}" fill-rule="evenodd" d="${MOODS[mood]}"/></svg>`} width={64} height={64} />
       </View>
-      <AText size={15} line={24} weight="semibold" color={palette.fg} style={{ textAlign: "center", maxWidth: 420 }}>
+      <AText variant="bodyLoose" weight="semibold" color={palette.fg} style={{ textAlign: "center", maxWidth: 420 }}>
         {title}
       </AText>
       {description ? (
-        <AText size={13} line={20} color={palette.fg2} style={{ textAlign: "center", maxWidth: 420 }}>
+        <AText variant="smallLoose" color={palette.fg2} style={{ textAlign: "center", maxWidth: 420 }}>
           {description}
         </AText>
       ) : null}
@@ -239,7 +240,7 @@ function TabChip({ label, selected, count, onPress, testID }: { label: string; s
         minHeight: 44,
         minWidth: 44,
         paddingHorizontal: 16,
-        borderRadius: 999,
+        borderRadius: radius.full,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -248,7 +249,7 @@ function TabChip({ label, selected, count, onPress, testID }: { label: string; s
       })}
     >
       <ChromeScale>
-        <AText size={14} line={20} weight={selected ? "semibold" : "medium"} color={selected ? palette.fg : palette.fg2} numberOfLines={1}>
+        <AText variant="label" weight={selected ? "semibold" : "medium"} color={selected ? palette.fg : palette.fg2} numberOfLines={1}>
           {label}
         </AText>
         {count ? <CountBadge count={count} /> : null}
@@ -332,7 +333,7 @@ export default function Friends() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <AText size={16} line={20} weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
           {t`Friends`}
         </AText>
         <ToolButton icon="user-plus" label={t`Add friend`} onPress={openAdd} primary testID="friends-add" />
@@ -372,7 +373,7 @@ export default function Friends() {
           renderItem={({ item }) =>
             item.type === "heading" ? (
               <View style={{ paddingTop: item.first ? 16 : 24, paddingBottom: 8, paddingHorizontal: 20 }}>
-                <AText size={12} line={16} weight="semibold" color={palette.muted} accessibilityRole="header">
+                <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">
                   {`${item.title} — ${item.count}`}
                 </AText>
               </View>

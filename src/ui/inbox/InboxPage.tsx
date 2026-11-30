@@ -28,7 +28,7 @@ export function InboxPage({ title, testID, children }: { title: string; testID: 
   return (
     <SafeAreaView testID={testID} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 12, paddingEnd: 8, paddingStart: 16 }}>
-        <AText size={22} line={28} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {title}
         </AText>
         <HeaderButton icon="x" label={t`Close`} size={22} onPress={closePage} testID={`${testID}-close`} />

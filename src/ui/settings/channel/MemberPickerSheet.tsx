@@ -67,7 +67,7 @@ export function MemberPickerSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       <View style={{ flexDirection: "row" }}>
@@ -77,7 +77,7 @@ export function MemberPickerSheet({
       {!all ? (
         <ActivityIndicator color={palette.accent} />
       ) : candidates.length === 0 ? (
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center", paddingVertical: 16 }}>
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 16 }}>
           {t`No members found.`}
         </AText>
       ) : (
@@ -92,10 +92,10 @@ export function MemberPickerSheet({
               style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
             >
               <Avatar url={member.avatarURL ?? member.user?.avatarURL} name={name} size={32} />
-              <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+              <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                 {name}
               </AText>
-              {busy === id ? <ActivityIndicator size="small" color={palette.accent} /> : <Icon name="plus" size={18} color={palette.iconMuted} />}
+              {busy === id ? <ActivityIndicator size="small" color={palette.accent} /> : <Icon name="plus" size="menu" color={palette.iconMuted} />}
             </Pressable>
           ))}
         </RowGroup>

@@ -11,6 +11,7 @@ import { readPrefs, SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "@/ui/settings/user
 
 import { useRowVisible } from "./hooks";
 import { createPosterQueue, type Poster, posterClock } from "./posterQueue";
+import { radius as radii } from "@/theme/tokens";
 
 /**
  * The poster of a video before it plays (web: <video preload="metadata">
@@ -94,19 +95,19 @@ export function useVideoPoster(uri: string): Poster<VideoThumbnail> | undefined 
  * A video before it plays: the poster (or the plain frame), a round play
  * badge in the middle and the length at the bottom end corner.
  */
-export function VideoPoster({ uri, width, height, radius = 14 }: { uri: string; width: number; height: number; radius?: number }) {
+export function VideoPoster({ uri, width, height, radius = radii.lg }: { uri: string; width: number; height: number; radius?: number }) {
   const { palette } = useTheme();
   const poster = useVideoPoster(uri);
   const length = posterClock(poster?.seconds);
   return (
     <View testID="video-poster" style={{ width, height, borderRadius: radius, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
       {poster ? <Image source={poster.image} style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} contentFit="cover" transition={120} /> : null}
-      <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="play" size={24} color={palette.knob} />
+      <View style={{ width: 52, height: 52, borderRadius: radii.full, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
+        <Icon name="play" size="xxl" color={palette.knob} />
       </View>
       {length ? (
-        <View style={{ position: "absolute", bottom: 8, end: 8, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: palette.scrim }}>
-          <AText size={12} line={16} weight="semibold" color={palette.knob} style={{ fontVariant: ["tabular-nums"] }}>
+        <View style={{ position: "absolute", bottom: 8, end: 8, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radii.row, backgroundColor: palette.scrim }}>
+          <AText variant="caption" weight="semibold" color={palette.knob} style={{ fontVariant: ["tabular-nums"] }}>
             {length}
           </AText>
         </View>

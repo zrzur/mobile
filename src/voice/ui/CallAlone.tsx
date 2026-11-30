@@ -54,16 +54,16 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
           ))}
           {more ? (
             <View style={{ width: FACE, height: FACE, borderRadius: FACE / 2, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal, opacity: 0.6 }}>
-              <AText size={13} line={18} weight="semibold" color={palette.fg2}>{`+${more}`}</AText>
+              <AText variant="small" weight="semibold" color={palette.fg2}>{`+${more}`}</AText>
             </View>
           ) : null}
         </View>
       ) : null}
-      <AText testID="call-alone-line" size={15} line={22} weight="medium" color={palette.fg2} style={{ textAlign: "center", maxWidth: 360 }}>
+      <AText testID="call-alone-line" variant="body" weight="medium" color={palette.fg2} style={{ textAlign: "center", maxWidth: 360 }}>
         {line}
       </AText>
       {calling ? (
-        <AText size={13} line={18} weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="small" weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
           {t`Calling…`}
         </AText>
       ) : null}

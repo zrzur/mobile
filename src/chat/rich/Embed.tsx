@@ -14,6 +14,7 @@ import { FOLD_AT, cardDirection, fieldRows, isGif, isOpenableUrl, isPlayerEmbed 
 import { FreeImage, LazyVideo, SizedImage, Thumb } from "./media";
 import { BOX_RADIUS, RText } from "./parts";
 import { SpecialEmbed } from "./SpecialEmbed";
+import { radius } from "@/theme/tokens";
 
 export type EmbedActions = {
   /** Opens a web address (the chat's link-warning flow) */
@@ -59,7 +60,7 @@ function LongDescription({ text }: { text: string }) {
           hitSlop={{ top: 12, bottom: 12 }}
           style={{ marginTop: 4, minHeight: 24, justifyContent: "center", alignSelf: "flex-start" }}
         >
-          <RText size={12} line={16} weight="semibold" color={palette.link}>
+          <RText variant="caption" weight="semibold" color={palette.link}>
             {open ? t`Show less` : t`Show more`}
           </RText>
         </Pressable>
@@ -119,8 +120,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             {rich.proxiedAuthorIconURL ? <SmallIcon uri={rich.proxiedAuthorIconURL} size={20} /> : null}
             <RText
-              size={13}
-              line={18}
+              variant="small"
               weight="semibold"
               color={palette.fg}
               dir={dir}
@@ -136,7 +136,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
         {site?.siteName ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             {site.proxiedIconURL ? <SmallIcon uri={site.proxiedIconURL} size={14} /> : null}
-            <RText size={12} line={16} weight="medium" color={palette.fg2} dir={dir} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <RText variant="caption" weight="medium" color={palette.fg2} dir={dir} numberOfLines={1} style={{ flexShrink: 1 }}>
               {site.siteName}
             </RText>
           </View>
@@ -147,8 +147,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
             {rich?.proxiedIconURL ? <SmallIcon uri={rich.proxiedIconURL} size={14} /> : null}
             <RText
               testID="embed-title"
-              size={15}
-              line={20}
+              variant="bodyTight"
               weight="semibold"
               color={embed.url ? palette.link : palette.fg}
               dir={dir}
@@ -167,7 +166,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
           rich ? (
             <LongDescription text={embed.description} />
           ) : (
-            <RText size={14} line={20} color={palette.fg2} dir={dir}>
+            <RText variant="label" color={palette.fg2} dir={dir}>
               {embed.description}
             </RText>
           )
@@ -177,7 +176,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
           <View key={r} style={{ flexDirection: "row", gap: 16 }}>
             {row.map((field, f) => (
               <View key={f} style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <RText size={13} line={18} weight="semibold" color={palette.fg} dir={dir}>
+                <RText variant="small" weight="semibold" color={palette.fg} dir={dir}>
                   {field.name}
                 </RText>
                 <MessageContent content={field.value} />
@@ -204,7 +203,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
             width={site.image.width}
             height={site.image.height}
             room={contentWidth}
-            radius={10}
+            radius={radius.md}
             onPress={() => openImage({ url: site.image!.url, width: site.image!.width, height: site.image!.height })}
             onLongPress={onLongPress}
           />
@@ -213,7 +212,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
         {footer || at ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             {rich?.proxiedFooterIconURL ? <SmallIcon uri={rich.proxiedFooterIconURL} size={20} /> : null}
-            <RText size={12} line={16} color={palette.muted} dir={dir} style={{ flexShrink: 1 }}>
+            <RText variant="caption" color={palette.muted} dir={dir} style={{ flexShrink: 1 }}>
               {[footer, at ? messageTime(i18n, at) : undefined].filter(Boolean).join(" · ")}
             </RText>
           </View>
@@ -249,7 +248,7 @@ function FileMedia({
         width={meta.width ?? 320}
         height={meta.height ?? 180}
         room={room}
-        radius={10}
+        radius={radius.md}
         onPress={() => onOpenImage({ url: file.originalUrl, width: meta.width, height: meta.height })}
         onLongPress={onLongPress}
       />
@@ -266,9 +265,9 @@ function FileMedia({
       style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: BOX_RADIUS, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.frame }}
     >
       <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="file" size={24} color={palette.iconNeutral} />
+        <Icon name="file" size="xxl" color={palette.iconNeutral} />
       </View>
-      <RText size={14} line={18} weight="medium" color={palette.fg} numberOfLines={1} style={[{ flexShrink: 1 }, autoDirStyle(file.filename ?? file.id)]}>
+      <RText variant="labelTight" weight="medium" color={palette.fg} numberOfLines={1} style={[{ flexShrink: 1 }, autoDirStyle(file.filename ?? file.id)]}>
         {file.filename ?? file.id}
       </RText>
     </Pressable>

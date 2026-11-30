@@ -9,6 +9,7 @@ import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Small controls the server, channel and category settings share. They are
@@ -37,7 +38,7 @@ export function PickerSheet<T extends string | number>({
   const { palette } = useTheme();
   return (
     <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText size={16} line={22} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       <RowGroup>
@@ -66,10 +67,10 @@ export function PickerSheet<T extends string | number>({
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <AText size={16} line={22} weight={on ? "semibold" : "medium"} color={palette.fg} style={{ flex: 1 }}>
+                <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={{ flex: 1 }}>
                   {o.label}
                 </AText>
-                {on ? <Icon name="check-circle" size={20} color={palette.accentText} /> : null}
+                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );
           })}
@@ -127,11 +128,11 @@ export function SelectPill({
               gap: 4,
             }}
           >
-            {icon ? <Icon name={icon} size={16} color={palette.fg2} /> : null}
-            <AText size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
+            <AText variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {value}
             </AText>
-            <Icon name="caret-down" size={16} color={palette.iconMuted} />
+            <Icon name="caret-down" size="md" color={palette.iconMuted} />
           </View>
         </ChromeScale>
       )}
@@ -176,10 +177,10 @@ export function SelectField({
         borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder,
       })}
     >
-      <AText size={16} line={20} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyLargeTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
         {value}
       </AText>
-      <Icon name="caret-down" size={16} color={palette.iconMuted} />
+      <Icon name="caret-down" size="md" color={palette.iconMuted} />
     </Pressable>
   );
 }
@@ -188,13 +189,13 @@ export function SelectField({
 export function EmptyCard({ icon, title, text, children }: { icon: IconName; title: string; text?: string; children?: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <View style={{ paddingVertical: 24, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field, alignItems: "center", gap: 8 }}>
-      <Icon name={icon} size={24} color={palette.iconMuted} />
-      <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+    <View style={{ paddingVertical: 24, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "center", gap: 8 }}>
+      <Icon name={icon} size="xxl" color={palette.iconMuted} />
+      <AText variant="label" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText size={13} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="smallLoose" color={palette.muted} style={{ textAlign: "center" }}>
           {text}
         </AText>
       ) : null}
@@ -209,7 +210,7 @@ export function Loading({ text }: { text?: string }) {
   const { t } = useLingui();
   return (
     <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ paddingVertical: 16, gap: 8 }}>
-      <AText size={13} line={20} color={palette.muted} style={{ paddingHorizontal: 16 }}>
+      <AText variant="smallLoose" color={palette.muted} style={{ paddingHorizontal: 16 }}>
         {text ?? t`Loading…`}
       </AText>
       <SkeletonRows count={4} avatar={32} label={false} />
@@ -222,10 +223,10 @@ export function LoadError({ text, onRetry, testID }: { text: string; onRetry?: (
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 12 }}>
+    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-        <Icon name="warning-circle" size={20} color={palette.danger} />
-        <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+        <Icon name="warning-circle" size="lg" color={palette.danger} />
+        <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
           {text}
         </AText>
       </View>
@@ -248,22 +249,22 @@ export function Notice({ icon, tone, strong, text, extra, testID }: { icon: Icon
     <View
       testID={testID}
       accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: 14, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}
     >
       <View style={{ width: 36, height: 36, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
-        <Icon name={icon} size={20} color={tone} />
+        <Icon name={icon} size="lg" color={tone} />
       </View>
       <View style={{ flex: 1, gap: 4, paddingTop: 2 }}>
-        <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="label" weight="semibold" color={palette.fg}>
           {strong}
         </AText>
         {text ? (
-          <AText size={13} line={20} color={palette.fg2}>
+          <AText variant="smallLoose" color={palette.fg2}>
             {text}
           </AText>
         ) : null}
         {extra ? (
-          <AText size={13} line={20} color={palette.fg}>
+          <AText variant="smallLoose" color={palette.fg}>
             {extra}
           </AText>
         ) : null}
@@ -277,8 +278,8 @@ export function Note({ children, icon = "info" }: { children: string; icon?: Ico
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
-      <Icon name={icon} size={16} color={palette.iconMuted} />
-      <AText size={13} line={20} color={palette.muted} style={{ flex: 1 }}>
+      <Icon name={icon} size="md" color={palette.iconMuted} />
+      <AText variant="smallLoose" color={palette.muted} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -291,17 +292,17 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
   return (
     <View style={{ gap: 4 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
           {children}
         </AText>
         {counter ? (
-          <AText size={12} line={20} color={palette.muted}>
+          <AText variant="captionLoose" color={palette.muted}>
             {counter}
           </AText>
         ) : null}
       </View>
       {hint ? (
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {hint}
         </AText>
       ) : null}
@@ -313,8 +314,8 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
 export function RadioDot({ on }: { on: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-      {on ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+    <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+      {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
     </View>
   );
 }
@@ -323,8 +324,8 @@ export function RadioDot({ on }: { on: boolean }) {
 export function CheckBox({ on }: { on: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-      {on ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+    <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
+      {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
     </View>
   );
 }
@@ -342,7 +343,7 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
       onPress={onPress}
       style={({ pressed }) => ({ width: 44, height: 44, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
-      <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconMuted} />
+      <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconMuted} />
     </Pressable>
   );
 }
@@ -397,18 +398,18 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
           backgroundColor: pressed ? palette.navHover : "transparent",
         })}
       >
-        <Icon name="arrow-left" size={20} color={palette.fg2} />
-        <AText size={15} line={20} weight="medium" color={palette.fg2}>
+        <Icon name="arrow-left" size="lg" color={palette.fg2} />
+        <AText variant="bodyTight" weight="medium" color={palette.fg2}>
           {t`Back`}
         </AText>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, padding: 8 }}>
         {leading}
         <View style={{ flex: 1, minWidth: 0 }}>
-          <AText autoDir size={14} line={18} weight="semibold" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
             {name}
           </AText>
-          <AText autoDir size={12} line={16} weight="medium" color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="caption" weight="medium" color={palette.muted} numberOfLines={1}>
             {sub}
           </AText>
         </View>
@@ -423,11 +424,11 @@ export function ListCategory({ title, children }: { title?: string; children: Re
   return (
     <View style={{ gap: 12 }}>
       {title ? (
-        <AText size={13} line={20} weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 8 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 8 }}>
           {title}
         </AText>
       ) : null}
-      <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
+      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
     </View>
   );
 }
@@ -465,7 +466,7 @@ export function ChipChoice<T extends string | number>({ label, value, options, o
   const { palette } = useTheme();
   return (
     <View style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {label}
       </AText>
       <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

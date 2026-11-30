@@ -27,13 +27,14 @@ import { BotSections } from "./BotSections";
 import { openProfile } from "./store";
 import { openExternal } from "@/ui/kit/openLink";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 /** Placeholder bars while the profile loads (web ProfileSkeleton) */
 export function ProfileSkeleton() {
   const ink = useInk();
-  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: 6, backgroundColor: ink.chip }} />;
+  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: radius.sm, backgroundColor: ink.chip }} />;
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
       {bar("40%")}
@@ -62,7 +63,7 @@ function Joined({ user, member, first }: { user: User; member?: ServerMember; fi
           <View style={{ marginTop: 2 }}>
             <Logo size={16} color={ink.ink2} />
           </View>
-          <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }}>
+          <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }}>
             {t`Zrzur since ${since}`}
           </AText>
         </View>
@@ -71,7 +72,7 @@ function Joined({ user, member, first }: { user: User; member?: ServerMember; fi
             <View style={{ marginTop: 2 }}>
               <Avatar url={m.icon} name={server} size={16} square />
             </View>
-            <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }}>
+            <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }}>
               {t`in ${server} since ${joined}`}
             </AText>
           </View>
@@ -164,8 +165,7 @@ function BioText({ content, lines, onLayout }: { content: string; lines?: number
   const own = paragraphDirStyle(blocks.map((b) => (b.t === "codeblock" ? "" : directionText(b.c))).join(" "));
   return (
     <AText
-      size={13}
-      line={20}
+      variant="smallLoose"
       color={ink.ink2}
       numberOfLines={lines}
       onLayout={onLayout ? (e) => onLayout(e.nativeEvent.layout.height) : undefined}
@@ -203,7 +203,7 @@ function Bio({ content, first }: { content?: string; first: boolean }) {
           onPress={() => setOpen((v) => !v)}
           style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -12 }}
         >
-          <AText size={13} line={20} weight="semibold" color={ink.ink}>
+          <AText variant="smallLoose" weight="semibold" color={ink.ink}>
             {open ? t`Show less` : t`Show more`}
           </AText>
         </Pressable>
@@ -222,10 +222,10 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
     <Section first={first} title={t`Links`}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {safe.map((l, i) => (
-          <Chip key={`${l.href}-${i}`} testID="profile-link" label={l.href} onPress={() => openLink(l.href)} leading={<Icon name="link" size={14} color={ink.ink} />}>
+          <Chip key={`${l.href}-${i}`} testID="profile-link" label={l.href} onPress={() => openLink(l.href)} leading={<Icon name="link" size="sm" color={ink.ink} />}>
             <ChipText strong>{linkName(l.host)}</ChipText>
             {safe.length === 1 && linkName(l.host) !== linkDomain(l.host) ? (
-              <AText size={12} line={16} color={ink.ink2} numberOfLines={1}>
+              <AText variant="caption" color={ink.ink2} numberOfLines={1}>
                 {linkDomain(l.host)}
               </AText>
             ) : null}
@@ -260,24 +260,24 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
     : (connection!.repos ?? []).map((r) => ({ key: String(r.id), name: r.name, end: t`${number(r.stars)} stars` }));
   const shown = all ? rows : rows.slice(0, 3);
   return (
-    <View style={{ gap: 12, padding: 12, borderRadius: 10, backgroundColor: ink.chip }}>
+    <View style={{ gap: 12, padding: 12, borderRadius: radius.md, backgroundColor: ink.chip }}>
       {games?.private ? (
-        <AText size={13} line={20} color={ink.ink2}>
+        <AText variant="smallLoose" color={ink.ink2}>
           {t`This Steam account is private.`}
         </AText>
       ) : (
         <>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <View style={{ flex: 1, minWidth: 0 }}>
-              <AText autoDir size={14} line={20} weight="semibold" color={ink.ink} numberOfLines={1}>
+              <AText autoDir variant="label" weight="semibold" color={ink.ink} numberOfLines={1}>
                 {name}
               </AText>
-              <AText size={12} line={16} color={ink.ink2} numberOfLines={2}>
+              <AText variant="caption" color={ink.ink2} numberOfLines={2}>
                 {facts.filter(Boolean).join(" · ")}
               </AText>
             </View>
             {connection?.live ? (
-              <AText size={12} line={16} weight="semibold" color={ink.themed ? ink.ink : palette.danger}>
+              <AText variant="caption" weight="semibold" color={ink.themed ? ink.ink : palette.danger}>
                 {t`Live now`}
               </AText>
             ) : null}
@@ -291,11 +291,11 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
             <View style={{ gap: 4 }}>
               {shown.map((r) => (
                 <View key={r.key} style={{ flexDirection: "row", gap: 8 }}>
-                  <AText autoDir size={13} line={20} color={ink.ink} numberOfLines={1} style={{ flex: 1 }}>
+                  <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1} style={{ flex: 1 }}>
                     {r.name}
                   </AText>
                   {r.end ? (
-                    <AText size={12} line={20} color={ink.ink2}>
+                    <AText variant="captionLoose" color={ink.ink2}>
                       {r.end}
                     </AText>
                   ) : null}
@@ -303,13 +303,13 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
               ))}
             </View>
           ) : games ? (
-            <AText size={13} line={20} color={ink.ink2}>
+            <AText variant="smallLoose" color={ink.ink2}>
               {t`No games to show.`}
             </AText>
           ) : null}
           {rows.length > 3 ? (
             <Pressable accessibilityRole="button" accessibilityState={{ expanded: all }} onPress={() => setAll((v) => !v)} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -12 }}>
-              <AText size={13} line={20} weight="semibold" color={ink.ink}>
+              <AText variant="smallLoose" weight="semibold" color={ink.ink}>
                 {all ? t`Show less` : t`Show all ${rows.length}`}
               </AText>
             </Pressable>
@@ -340,9 +340,9 @@ function Interests({ profile, first }: { profile: FullProfile; first: boolean })
               accessibilityRole="tab"
               accessibilityState={{ selected: current === i.id }}
               onPress={() => setPicked(i.id)}
-              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 6, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? ink.ink2 : ink.line, backgroundColor: current === i.id ? ink.chipPressed : "transparent" }}
+              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.sm, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? ink.ink2 : ink.line, backgroundColor: current === i.id ? ink.chipPressed : "transparent" }}
             >
-              <AText size={12} line={16} weight="semibold" color={ink.ink}>
+              <AText variant="caption" weight="semibold" color={ink.ink}>
                 {i.label}
               </AText>
             </Pressable>
@@ -368,7 +368,7 @@ function Roles({ member, first }: { member?: ServerMember; first: boolean }) {
     <Section first={first} title={server ? t`Roles in ${server}` : t`Roles`}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {[...f.roles].reverse().map((r) => (
-          <Chip key={r.id} leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: r.colour && HEX.test(r.colour) ? r.colour : ink.ink2 }} />}>
+          <Chip key={r.id} leading={<View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: r.colour && HEX.test(r.colour) ? r.colour : ink.ink2 }} />}>
             <ChipText>{r.name}</ChipText>
           </Chip>
         ))}
@@ -422,7 +422,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   const f = JSON.parse(friends) as { id: string; name: string; avatar?: string }[];
   const count = (text: string) => (
     <Pressable testID="profile-mutual-open" accessibilityRole="button" accessibilityState={{ expanded: false }} onPress={() => setOpened(true)} style={{ minHeight: 44, justifyContent: "center", marginVertical: -12 }}>
-      <AText size={13} line={20} weight="medium" color={ink.ink} style={{ textDecorationLine: "underline" }}>
+      <AText variant="smallLoose" weight="medium" color={ink.ink} style={{ textDecorationLine: "underline" }}>
         {text}
       </AText>
     </Pressable>
@@ -430,7 +430,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   return (
     <Section first={first} title={t`In common`} label={t`Servers and friends in common`}>
       {!s.length && !f.length ? (
-        <AText testID="mutual-none" size={13} line={20} color={ink.ink2}>
+        <AText testID="mutual-none" variant="smallLoose" color={ink.ink2}>
           {t`No servers or friends in common.`}
         </AText>
       ) : !opened ? (
@@ -439,7 +439,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
             <>
               <View style={{ flexDirection: "row", paddingStart: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 {s.slice(0, 3).map((x) => (
-                  <View key={x.id} style={{ marginStart: -8, borderRadius: 8, borderWidth: 2, borderColor: ink.ring }}>
+                  <View key={x.id} style={{ marginStart: -8, borderRadius: radius.row, borderWidth: 2, borderColor: ink.ring }}>
                     <Avatar url={x.icon} name={x.name} size={20} square />
                   </View>
                 ))}
@@ -448,7 +448,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
             </>
           ) : null}
           {s.length && f.length ? (
-            <AText size={13} line={20} color={ink.muted} accessibilityElementsHidden>
+            <AText variant="smallLoose" color={ink.muted} accessibilityElementsHidden>
               ·
             </AText>
           ) : null}
@@ -458,7 +458,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
         <>
           {s.length ? (
             <View testID="mutual-servers" style={{ gap: 4 }}>
-              <AText size={12} line={16} weight="medium" color={ink.muted}>
+              <AText variant="caption" weight="medium" color={ink.muted}>
                 {t`Servers`}
               </AText>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -480,7 +480,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
           ) : null}
           {f.length ? (
             <View testID="mutual-friends" style={{ gap: 4 }}>
-              <AText size={12} line={16} weight="medium" color={ink.muted}>
+              <AText variant="caption" weight="medium" color={ink.muted}>
                 {t`Friends`}
               </AText>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -547,7 +547,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           minHeight: 64,
           paddingVertical: 8,
           paddingHorizontal: 12,
-          borderRadius: 10,
+          borderRadius: radius.md,
           borderWidth: 1,
           borderColor: focused ? (ink.themed ? ink.ink : palette.focus) : ink.line,
           backgroundColor: ink.chip,
@@ -559,7 +559,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           ...inputDirStyle(text),
         }}
       />
-      <AText size={12} line={16} color={ink.muted}>
+      <AText variant="caption" color={ink.muted}>
         {t`Only you can see this. It stays on this device.`}
       </AText>
     </Section>
@@ -599,7 +599,7 @@ export function ProfileBody({
       key: "error",
       draw: () => (
         <View testID="profile-load-error" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+          <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }} accessibilityLiveRegion="polite">
             {t`Couldn't load this profile.`}
           </AText>
           <ProfileButton testID="profile-retry" label={t`Try again`} onPress={onRetry} />

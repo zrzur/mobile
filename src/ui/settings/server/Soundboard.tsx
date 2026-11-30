@@ -20,6 +20,7 @@ import { Button } from "@/ui/kit";
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { DEFAULT_SOUND_BYTES, LIBRARY_PAGE, MAX_SOUND_MS, SOUND_EMOJI_MAX, SOUND_NAME_MAX, type SoundProblem, applySoundEvent, isFull, isSingleEmoji, kilobytes, nameFromFile, seconds, soundProblem, soundsLeft } from "../soundboard";
 import { EmptyCard, LoadError, Loading, PickerSheet, SelectField } from "./controls";
+import { radius } from "@/theme/tokens";
 
 type Picked = { uri: string; name: string; type: string; size?: number };
 
@@ -64,9 +65,9 @@ function RoundButton({ icon, label, onPress, color, testID, disabled }: { icon: 
       accessibilityLabel={label}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
-      <Icon name={icon} size={20} color={color ?? palette.iconNeutral} />
+      <Icon name={icon} size="lg" color={color ?? palette.iconNeutral} />
     </Pressable>
   );
 }
@@ -76,12 +77,12 @@ function SoundRow({ glyph, name, detail, first, children }: { glyph?: string | n
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <View style={{ width: 28, alignItems: "center" }}>{glyph ? <AText size={20} line={26} color={palette.fg}>{glyph}</AText> : <Icon name="music-note" size={20} color={palette.iconNeutral} />}</View>
+      <View style={{ width: 28, alignItems: "center" }}>{glyph ? <AText variant="headingTight" color={palette.fg}>{glyph}</AText> : <Icon name="music-note" size="lg" color={palette.iconNeutral} />}</View>
       <View style={{ flex: 1, gap: 2 }}>
-        <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+        <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
           {name}
         </AText>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {detail}
         </AText>
       </View>
@@ -298,8 +299,8 @@ export function SoundboardPage({ server }: { server: Server }) {
           <RoundButton icon={playing === key ? "speaker-high" : "play"} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
           {added.has(s.id) ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12 }}>
-              <Icon name="check-circle" size={16} color={palette.onlineText} />
-              <AText size={14} line={20} color={palette.fg2}>
+              <Icon name="check-circle" size="md" color={palette.onlineText} />
+              <AText variant="label" color={palette.fg2}>
                 {t`Added`}
               </AText>
             </View>
@@ -324,7 +325,7 @@ export function SoundboardPage({ server }: { server: Server }) {
     <SettingsPage title={t`Soundboard`} description={t`Short sounds members play in voice calls.`} testID="server-soundboard">
       <SettingsSection title={t`Add a sound`} description={description} readOnly={readOnly}>
         <View style={{ gap: 16 }}>
-          <View accessibilityRole="radiogroup" accessibilityLabel={t`Where the sound comes from`} style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: 12, backgroundColor: palette.field }}>
+          <View accessibilityRole="radiogroup" accessibilityLabel={t`Where the sound comes from`} style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.card, backgroundColor: palette.field }}>
             {(
               [
                 ["upload", t`Upload`, "upload-simple"],
@@ -340,10 +341,10 @@ export function SoundboardPage({ server }: { server: Server }) {
                   accessibilityState={{ checked: on }}
                   aria-checked={on}
                   onPress={() => setMode(value)}
-                  style={{ flex: 1, minHeight: 44, borderRadius: 10, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.tonal : "transparent" }}
+                  style={{ flex: 1, minHeight: 44, borderRadius: radius.md, flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.tonal : "transparent" }}
                 >
-                  <Icon name={icon} size={18} color={on ? palette.fg : palette.fg2} />
-                  <AText size={14} line={20} weight="semibold" color={on ? palette.fg : palette.fg2}>
+                  <Icon name={icon} size="menu" color={on ? palette.fg : palette.fg2} />
+                  <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
                     {label}
                   </AText>
                 </Pressable>
@@ -358,16 +359,16 @@ export function SoundboardPage({ server }: { server: Server }) {
                 accessibilityRole="button"
                 disabled={full || busy}
                 onPress={() => void pick()}
-                style={({ pressed }) => ({ minHeight: 44, borderRadius: 10, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 8, opacity: full || busy ? 0.5 : 1, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: pressed ? palette.tonalHover : palette.tonal })}
+                style={({ pressed }) => ({ minHeight: 44, borderRadius: radius.md, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 8, opacity: full || busy ? 0.5 : 1, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: pressed ? palette.tonalHover : palette.tonal })}
               >
-                <Icon name="upload-simple" size={18} color={palette.fg} />
-                <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                <Icon name="upload-simple" size="menu" color={palette.fg} />
+                <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                   {file?.name ?? t`Choose a sound`}
                 </AText>
               </Pressable>
               <TextField label={t`Name`} value={name} onChangeText={setName} maxLength={SOUND_NAME_MAX} helper={`${[...name].length}/${SOUND_NAME_MAX}`} testID="soundboard-name" />
               <TextField label={t`Emoji (optional)`} value={emoji} onChangeText={setEmoji} maxLength={SOUND_EMOJI_MAX} testID="soundboard-emoji" />
-              <AText size={13} line={18} color={hintIsProblem ? palette.danger : palette.muted} accessibilityRole={hintIsProblem ? "alert" : undefined} testID="soundboard-hint">
+              <AText variant="small" color={hintIsProblem ? palette.danger : palette.muted} accessibilityRole={hintIsProblem ? "alert" : undefined} testID="soundboard-hint">
                 {hint}
               </AText>
               <View style={{ alignSelf: "flex-end" }}>
@@ -376,11 +377,11 @@ export function SoundboardPage({ server }: { server: Server }) {
             </View>
           ) : (
             <View style={{ gap: 12 }} testID="soundboard-library">
-              <AText size={14} line={20} color={palette.fg2}>
+              <AText variant="label" color={palette.fg2}>
                 {t`Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like.`}
               </AText>
               <View style={{ gap: 8 }}>
-                <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                   {t`Category`}
                 </AText>
                 <SelectField testID="library-category" label={t`Category`} value={categories.find((c) => c.value === category)?.label ?? t`All sounds`} onPress={() => setCategoryPicker(true)} />
@@ -397,7 +398,7 @@ export function SoundboardPage({ server }: { server: Server }) {
                 />
               </View>
               {full ? (
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {t`The soundboard is full. Remove a sound, or add Wings to the server for more.`}
                 </AText>
               ) : null}

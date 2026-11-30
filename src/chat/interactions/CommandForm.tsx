@@ -102,11 +102,11 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
     <SheetModal visible onClose={onClose} grabber handleOnly testID="command-form" detents={[0.75]}>
       <View style={{ flex: 1 }}>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, gap: 2 }}>
-          <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header" style={{ writingDirection: "ltr" }}>
+          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ writingDirection: "ltr" }}>
             {`/${[commandName(command, i18n.locale), ...path.map(label)].join(" ")}`}
           </AText>
           {description ? (
-            <AText autoDir size={13} line={18} color={palette.muted}>
+            <AText autoDir variant="small" color={palette.muted}>
               {description}
             </AText>
           ) : null}
@@ -114,7 +114,7 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
           {level.subs.length ? (
             <View style={{ gap: 8 }}>
-              <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+              <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                 {t`Choose a sub-command`}
               </AText>
               <RowGroup>
@@ -245,7 +245,7 @@ function OptionField({
       <View style={{ gap: 8 }}>
         <FieldLabel label={label} description={description} optional={optional} />
         {field?.label ? (
-          <AText autoDir size={14} line={20} color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="label" color={palette.fg} numberOfLines={1}>
             {field.label}
           </AText>
         ) : null}
@@ -286,19 +286,19 @@ function OptionField({
       />
       {autocomplete && field?.value === undefined ? (
         suggest.state === "asking" ? (
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {t`Asking the bot for suggestions…`}
           </AText>
         ) : suggest.state === "timeout" ? (
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {t`The bot did not answer. Type a value yourself.`}
           </AText>
         ) : suggest.state === "error" ? (
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {t`Couldn't get suggestions. Type a value yourself.`}
           </AText>
         ) : suggest.state === "ready" && !suggest.choices.length && text ? (
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {t`No suggestions match. You can still type a value.`}
           </AText>
         ) : suggest.choices.length ? (

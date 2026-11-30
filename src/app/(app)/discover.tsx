@@ -25,6 +25,7 @@ import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Chip, HeaderButton, Icon, SearchField, openExternal, usePullRefresh, useScrollToTop } from "@/ui/kit";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row = { key: string; kind: "card"; listing: Listing } | { key: string; kind: "head"; icon: IconName; title: string; onMore?: () => void } | { key: string; kind: "skeleton" };
@@ -305,24 +306,24 @@ export default function Discover() {
 
       {!showResults ? (
         <View style={{ gap: 8, paddingTop: 8 }}>
-          <AText size={28} line={36} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="display" weight="bold" color={palette.header} accessibilityRole="header">
             {kind === "servers" ? (
               <Trans>
                 Find your{" "}
-                <AText size={28} line={36} weight="bold" color={palette.accentText}>
+                <AText variant="display" weight="bold" color={palette.accentText}>
                   community
                 </AText>
               </Trans>
             ) : (
               <Trans>
                 Find the right{" "}
-                <AText size={28} line={36} weight="bold" color={palette.accentText}>
+                <AText variant="display" weight="bold" color={palette.accentText}>
                   bot
                 </AText>
               </Trans>
             )}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             {kind === "servers"
               ? t`Communities their owners run and the Zrzur team checks. Look around before you join.`
               : t`Bots people built for their servers. See what each one does and which permissions it asks for.`}
@@ -346,11 +347,11 @@ export default function Discover() {
       {showResults ? (
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <View style={{ flexShrink: 1 }}>
-            <AText autoDir={resultsTitle} size={17} line={24} weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
+            <AText autoDir={resultsTitle} variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
               {resultsTitle}
             </AText>
             {shown.length ? (
-              <AText size={13} line={18} color={palette.muted} accessibilityLiveRegion="polite">
+              <AText variant="small" color={palette.muted} accessibilityLiveRegion="polite">
                 {t`${plural(shown.length, { one: "# result", other: "# results" })}`}
               </AText>
             ) : null}
@@ -368,7 +369,7 @@ export default function Discover() {
     <View style={{ gap: 16, paddingTop: 12 }}>
       {failed ? (
         <View testID="discover-error" style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {t`Discover couldn't be loaded right now.`}
           </AText>
           {failed.type !== "Network" ? <ErrorBox message={errorText(i18n, failed)} details={errorDetails(failed)} /> : null}
@@ -378,10 +379,10 @@ export default function Discover() {
 
       {showResults && !waiting && !failed && !shown.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {t`Nothing matches your search.`}
           </AText>
-          <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
             {t`Try another word, tag or category.`}
           </AText>
           <Button variant="tonal" label={t`Clear filters`} onPress={clearAll} testID="discover-clear" />
@@ -401,10 +402,10 @@ export default function Discover() {
 
       {!showResults && !loading && !failed && !popular.length && !featured.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {kind === "servers" ? t`No servers are listed yet.` : t`No bots are listed yet.`}
           </AText>
-          <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
             {kind === "servers" ? t`Server owners can submit theirs from Server settings → Discover.` : t`Bot owners can submit theirs from the bot's settings.`}
           </AText>
         </View>
@@ -412,13 +413,13 @@ export default function Discover() {
 
       {!showResults ? (
         // for owners: how to get listed
-        <View testID="discover-owners" style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
-          <Icon name={kind === "servers" ? "users-three" : "robot"} size={24} color={palette.accentText} />
+        <View testID="discover-owners" style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+          <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.accentText} />
           <View style={{ flex: 1, gap: 8 }}>
-            <AText size={15} line={22} weight="bold" color={palette.header}>
+            <AText variant="body" weight="bold" color={palette.header}>
               {kind === "servers" ? t`Own a server?` : t`Made a bot?`}
             </AText>
-            <AText size={14} line={20} color={palette.fg2}>
+            <AText variant="label" color={palette.fg2}>
               {kind === "servers" ? t`Server owners can submit theirs from Server settings → Discover.` : t`Bot owners can submit theirs from the bot's settings.`}
             </AText>
             {kind === "servers" && unlisted ? (
@@ -426,11 +427,11 @@ export default function Discover() {
                 testID="discover-owners-add"
                 accessibilityRole="button"
                 onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
-                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: 10, justifyContent: "center", alignSelf: "flex-start", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, justifyContent: "center", alignSelf: "flex-start", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
               >
-                <AText size={15} line={20} weight="semibold" color={palette.onAccent} numberOfLines={1}>
+                <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={1}>
                   <Trans>
-                    Add <AText size={15} line={20} weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
+                    Add <AText variant="bodyTight" weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
                   </Trans>
                 </AText>
               </Pressable>
@@ -441,10 +442,10 @@ export default function Discover() {
                 onPress={() => void openExternal(kind === "servers" ? `${WEBSITE}/legal/discover-guidelines` : `${APP}/developers`)}
                 style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start" }}
               >
-                <AText size={14} line={20} weight="semibold" color={palette.link}>
+                <AText variant="label" weight="semibold" color={palette.link}>
                   {kind === "servers" ? t`Discover rules` : t`Developer Portal`}
                 </AText>
-                <Icon name="arrow-square-out" size={16} color={palette.link} />
+                <Icon name="arrow-square-out" size="md" color={palette.link} />
               </Pressable>
             )}
           </View>

@@ -20,6 +20,7 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { Button, KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit";
+import { radius } from "@/theme/tokens";
 
 type Target = TargetLike & { avatar?: string; place: string; channel: Channel };
 
@@ -45,7 +46,7 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
         marginBottom: 4,
         paddingVertical: 8,
         paddingHorizontal: 12,
-        borderRadius: 8,
+        borderRadius: radius.row,
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
@@ -55,23 +56,23 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
       })}
     >
       {item.type === "TextChannel" || item.type === "SavedMessages" ? (
-        <View style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
-          <Icon name={item.type === "SavedMessages" ? "notebook" : channelIcon(item.channel)} size={20} color={mark} />
+        <View style={{ width: 32, height: 32, borderRadius: radius.row, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+          <Icon name={item.type === "SavedMessages" ? "notebook" : channelIcon(item.channel)} size="lg" color={mark} />
         </View>
       ) : (
         <Avatar url={item.avatar} name={item.name} size={32} />
       )}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+        <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
           {item.name}
         </AText>
         {item.place ? (
-          <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="caption" color={palette.muted} numberOfLines={1}>
             {item.place}
           </AText>
         ) : null}
       </View>
-      {on ? <Icon name="check" size={20} color={palette.accent} /> : null}
+      {on ? <Icon name="check" size="lg" color={palette.accent} /> : null}
     </Pressable>
   );
 });
@@ -182,12 +183,12 @@ export default function ForwardScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <KeyboardSafeScreen inset={insets.bottom}>
         <ScreenHeader back modal>
-          <AText size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+          <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
             {t`Forward message`}
           </AText>
         </ScreenHeader>
         <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, gap: 16 }}>
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             <Trans>A copy goes to the place you choose. Nobody it mentions is notified.</Trans>
           </AText>
           <View
@@ -206,16 +207,16 @@ export default function ForwardScreen() {
             {message ? (
               <>
                 {author ? (
-                  <AText autoDir size={12} line={16} weight="semibold" color={palette.muted} numberOfLines={1}>
+                  <AText autoDir variant="caption" weight="semibold" color={palette.muted} numberOfLines={1}>
                     {author}
                   </AText>
                 ) : null}
-                <AText autoDir autoAlign size={14} line={20} color={palette.fg} numberOfLines={2}>
+                <AText autoDir autoAlign variant="label" color={palette.fg} numberOfLines={2}>
                   {preview}
                 </AText>
               </>
             ) : missing ? (
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`It was deleted, or you can no longer see it.`}
               </AText>
             ) : (
@@ -231,7 +232,7 @@ export default function ForwardScreen() {
             ready === 0 ? (
               <ActivityIndicator size="small" color={palette.muted} accessibilityLabel={t`Loading…`} style={{ padding: 24 }} />
             ) : (
-              <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center", padding: 24 }}>
+              <AText variant="label" color={palette.muted} style={{ textAlign: "center", padding: 24 }}>
                 <Trans>Nothing found. Try another name.</Trans>
               </AText>
             )
@@ -258,7 +259,7 @@ export default function ForwardScreen() {
             style={{ maxHeight: 120 }}
           />
           {error ? (
-            <AText size={14} line={20} color={palette.danger} accessibilityRole="alert">
+            <AText variant="label" color={palette.danger} accessibilityRole="alert">
               {error}
             </AText>
           ) : null}

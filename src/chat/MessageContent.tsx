@@ -18,6 +18,7 @@ import { type Block, type Inline, isEmojiOnly, parseMessage } from "./markdown";
 import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
+import { radius } from "@/theme/tokens";
 
 /** The CDN address of a custom emoji (its own file, so sheets can use it without a require cycle) */
 export { emojiUrl };
@@ -167,7 +168,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
   const block = (b: Block, i: number) => {
     if (b.t === "codeblock") {
       return (
-        <View key={i} style={{ backgroundColor: palette.field, borderRadius: 8, padding: 8, marginVertical: 4 }}>
+        <View key={i} style={{ backgroundColor: palette.field, borderRadius: radius.row, padding: 8, marginVertical: 4 }}>
           <Text selectable style={[{ fontFamily: "monospace", fontSize: 13, lineHeight: 19, color: palette.fg }, paragraphSideStyle("ltr")]}>
             {b.v}
           </Text>
@@ -183,7 +184,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
         <View
           key={i}
           style={[
-            { marginVertical: 4, paddingVertical: 4, paddingHorizontal: 8, borderRadius: 4, backgroundColor: palette.field },
+            { marginVertical: 4, paddingVertical: 4, paddingHorizontal: 8, borderRadius: radius.xs, backgroundColor: palette.field },
             atStart ? { borderStartWidth: 4, borderStartColor: palette.borderStrong } : { borderEndWidth: 4, borderEndColor: palette.borderStrong },
           ]}
         >

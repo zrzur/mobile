@@ -28,6 +28,7 @@ import { badgeMeta } from "@/ui/settings/user/profile-logic";
 
 import { BADGE_ART } from "./badgeArt";
 import { HEX, mixColours, profileColours } from "./theme";
+import { radius } from "@/theme/tokens";
 
 /**
  * The colours a profile is drawn in (web: --profile-ink, --profile-line,
@@ -206,8 +207,7 @@ export function Section({
           }}
         >
           <AText
-            size={12}
-            line={16}
+            variant="caption"
             weight="semibold"
             color={ink.muted}
             accessibilityRole="header"
@@ -252,7 +252,7 @@ export function Chip({
         maxWidth: "100%",
         minHeight: onPress ? 44 : 28,
         paddingHorizontal: 12,
-        borderRadius: 6,
+        borderRadius: radius.sm,
         borderWidth: 1,
         borderColor: ink.line,
         backgroundColor: pressed ? ink.chipPressed : ink.chip,
@@ -274,8 +274,7 @@ export function ChipText({
   const ink = useInk();
   return (
     <AText
-      size={12}
-      line={16}
+      variant="caption"
       weight={strong ? "semibold" : "medium"}
       color={ink.ink}
       numberOfLines={1}
@@ -310,7 +309,7 @@ export function EdgeButton({
         width: 44,
         height: 44,
         flexShrink: 0,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: ink.line,
         alignItems: "center",
@@ -318,7 +317,7 @@ export function EdgeButton({
         backgroundColor: pressed ? ink.chipPressed : ink.chip,
       })}
     >
-      <Icon name={icon} size={18} color={ink.ink} />
+      <Icon name={icon} size="menu" color={ink.ink} />
     </Pressable>
   );
 }
@@ -358,7 +357,7 @@ export function ProfileButton({
         minWidth: 44,
         flexShrink: iconOnly ? 0 : 1,
         paddingHorizontal: iconOnly ? 0 : 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: ink.line,
         flexDirection: "row",
@@ -371,12 +370,11 @@ export function ProfileButton({
       {busy ? (
         <ActivityIndicator size="small" color={ink.ink} />
       ) : icon ? (
-        <Icon name={icon} size={16} color={ink.ink} />
+        <Icon name={icon} size="md" color={ink.ink} />
       ) : null}
       {iconOnly ? null : (
         <AText
-          size={15}
-          line={20}
+          variant="bodyTight"
           weight="semibold"
           color={ink.ink}
           numberOfLines={1}
@@ -511,17 +509,16 @@ export function BotLabel({
         gap: 4,
         height: 16,
         paddingHorizontal: 4,
-        borderRadius: 4,
+        borderRadius: radius.xs,
         backgroundColor: palette.accent,
         flexShrink: 0,
       }}
     >
       {verified || official ? (
-        <Icon name="check" size={12} color={palette.onAccent} />
+        <Icon name="check" size="xs" color={palette.onAccent} />
       ) : null}
       <AText
-        size={11}
-        line={14}
+        variant="micro"
         weight="bold"
         color={palette.onAccent}
         style={{ textTransform: "uppercase", letterSpacing: 0.4 }}

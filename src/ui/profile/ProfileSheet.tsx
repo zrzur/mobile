@@ -19,6 +19,7 @@ import { ProfileView } from "./ProfileView";
 import { ReportFlow, type ReportSpec } from "./ReportFlow";
 import { type ProfileTarget, closeProfile, leaveLayer, profileStore } from "./store";
 import { ModerationPanel, RolesPanel, UserMenu } from "./UserMenu";
+import { radius } from "@/theme/tokens";
 
 export { closeProfile, openLayer, openProfile, openUserMenu, useOpenProfile } from "./store";
 export { ReportFlow, ReportSheet, type ReportSpec } from "./ReportFlow";
@@ -113,7 +114,7 @@ export function ProfileSheetHost() {
           <View style={{ flex: 1, backgroundColor: palette.sheetScrim, justifyContent: "flex-end", alignItems: "center" }}>
             <Pressable style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} accessibilityLabel={t`Close`} testID="profile-sheet-scrim" />
             {target && layer === "profile" ? (
-              <View testID="profile-sheet" style={{ width, height: window.height - 48 - insets.top, borderTopLeftRadius: 20, borderTopRightRadius: 20, overflow: "hidden", backgroundColor: palette.frame }}>
+              <View testID="profile-sheet" style={{ width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }}>
                 <ProfileView
                   key={`${target.userId}:${target.serverId ?? ""}`}
                   userId={target.userId}
@@ -127,11 +128,11 @@ export function ProfileSheetHost() {
                   )}
                 />
                 {/* over the banner: a light grabber reads on any picture or theme */}
-                <View pointerEvents="none" style={{ position: "absolute", top: 8, alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.knob, opacity: 0.72 }} />
+                <View pointerEvents="none" style={{ position: "absolute", top: 8, alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.knob, opacity: 0.72 }} />
               </View>
             ) : target ? (
-              <View testID="profile-layer-sheet" style={{ width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: 12, paddingBottom: 16 + insets.bottom }}>
-                <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+              <View testID="profile-layer-sheet" style={{ width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 12, paddingBottom: 16 + insets.bottom }}>
+                <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
                 <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }} bounces={false} keyboardShouldPersistTaps="handled">
                   <Layer key={`${target.userId}:${target.layer}`} target={target} onReportStep={setReportStep} />
                 </ScrollView>

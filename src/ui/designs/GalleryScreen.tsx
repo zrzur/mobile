@@ -141,8 +141,7 @@ function FlockStage({ lit }: { lit: number }) {
         style={{ position: "absolute", bottom: 24, start: 16, end: 16, gap: 8 }}
       >
         <AText
-          size={30}
-          line={38}
+          variant="hero"
           weight="bold"
           color={palette.header}
           accessibilityRole="header"
@@ -151,8 +150,7 @@ function FlockStage({ lit }: { lit: number }) {
           {t`Pick a bird. Wear its colours.`}
         </AText>
         <AText
-          size={15}
-          line={24}
+          variant="bodyLoose"
           color={palette.fg2}
           style={{ maxWidth: 480 }}
         >
@@ -218,8 +216,7 @@ function Kinds({
             })}
           >
             <AText
-              size={18}
-              line={26}
+              variant="subheading"
               weight="bold"
               color={on ? palette.fg : palette.muted}
             >
@@ -242,10 +239,10 @@ function Kinds({
             opacity: pressed ? 0.7 : 1,
           })}
         >
-          <AText size={18} line={26} weight="bold" color={palette.fg}>
+          <AText variant="subheading" weight="bold" color={palette.fg}>
             {vibeText(mood)}
           </AText>
-          <Icon name="x" size={16} color={palette.fg} />
+          <Icon name="x" size="md" color={palette.fg} />
         </Pressable>
       ) : null}
       {sort ? (

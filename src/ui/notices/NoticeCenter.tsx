@@ -88,17 +88,17 @@ export function NoticeCenter() {
   return (
     <SheetModal visible onClose={() => setOpen(null)} testID="notice-dialog" panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name={open.tone === "info" ? "megaphone" : "warning-circle"} size={22} color={open.tone === "info" ? palette.iconNeutral : palette.warningText} />
+        <Icon name={open.tone === "info" ? "megaphone" : "warning-circle"} size="xl" color={open.tone === "info" ? palette.iconNeutral : palette.warningText} />
         <View style={{ flex: 1 }}>
-          <AText autoDir size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText autoDir variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {noticeText(open.title, i18n.locale)}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`A message from the Zrzur team`}
           </AText>
         </View>
       </View>
-      <AText autoDir size={15} line={22} color={palette.fg2} selectable>
+      <AText autoDir variant="body" color={palette.fg2} selectable>
         {noticeText(open.body, i18n.locale)}
       </AText>
       <View style={{ gap: 8 }}>

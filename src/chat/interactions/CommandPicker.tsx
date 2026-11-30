@@ -9,6 +9,7 @@ import { AText, Chip } from "@/ui/kit";
 import { filterCommands } from "./logic";
 import type { CommandsLoad } from "./store";
 import { type ApplicationCommand, type CommandApplication, commandName, localized } from "./types";
+import { radius } from "@/theme/tokens";
 
 /** A bot's picture from the command list */
 function appAvatar(app: CommandApplication | undefined, base?: string) {
@@ -51,17 +52,17 @@ export const CommandPicker = memo(function CommandPicker({
       testID="command-picker"
       accessibilityRole="list"
       accessibilityLabel={t`Commands`}
-      style={{ maxHeight: 300, borderRadius: 14, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder, overflow: "hidden" }}
+      style={{ maxHeight: 300, borderRadius: radius.lg, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder, overflow: "hidden" }}
     >
       {load.status === "loading" ? (
-        <AText size={14} line={20} color={palette.muted} style={{ padding: 12 }}>
+        <AText variant="label" color={palette.muted} style={{ padding: 12 }}>
           {t`Loading the commands…`}
         </AText>
       ) : load.status === "error" ? (
         <Pressable accessibilityRole="button" onPress={load.retry} style={{ minHeight: 44, padding: 12, justifyContent: "center" }}>
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`Couldn't load the commands.`}{" "}
-            <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+            <AText variant="label" weight="semibold" color={palette.accentText}>
               {t`Try again`}
             </AText>
           </AText>
@@ -78,7 +79,7 @@ export const CommandPicker = memo(function CommandPicker({
           ) : null}
           <ScrollView keyboardShouldPersistTaps="always" bounces={false}>
             {list.length === 0 ? (
-              <AText size={14} line={20} color={palette.muted} style={{ padding: 12 }}>
+              <AText variant="label" color={palette.muted} style={{ padding: 12 }}>
                 {t`No commands match`}
               </AText>
             ) : (
@@ -99,15 +100,15 @@ export const CommandPicker = memo(function CommandPicker({
                     <Avatar url={appAvatar(bot, mediaUrl)} name={botName} size={28} />
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                        <AText size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1, writingDirection: "ltr" }}>
+                        <AText variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1, writingDirection: "ltr" }}>
                           {`/${label(c)}`}
                         </AText>
-                        <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+                        <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
                           {botName}
                         </AText>
                       </View>
                       {description ? (
-                        <AText autoDir size={13} line={18} color={palette.fg2} numberOfLines={1}>
+                        <AText autoDir variant="small" color={palette.fg2} numberOfLines={1}>
                           {description}
                         </AText>
                       ) : null}

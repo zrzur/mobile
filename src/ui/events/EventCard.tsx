@@ -17,6 +17,7 @@ import { eventDay, eventPhase, eventTimes, isUpcoming, placeChannel, placeLink, 
 import { useRsvp, useServerEvent } from "./eventsStore";
 import type { ServerEvent } from "./types";
 import { openExternal } from "@/ui/kit/openLink";
+import { radius } from "@/theme/tokens";
 
 export const openEvent = (serverId: string, id: string) => router.push({ pathname: "/event/[id]", params: { id, server: serverId } });
 
@@ -50,9 +51,9 @@ export function Stamp({ text, tone, icon }: { text: string; tone?: "good" | "wai
   const { palette } = useTheme();
   const colour = tone === "good" ? palette.onlineText : tone === "wait" ? palette.warningText : palette.fg2;
   return (
-    <View testID="event-own-answer" style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 28, paddingHorizontal: 10, borderRadius: 999, backgroundColor: palette.tonal }}>
-      {icon ? <Icon name={icon} size={16} color={colour} /> : null}
-      <AText size={13} line={18} weight="semibold" color={colour} numberOfLines={1}>
+    <View testID="event-own-answer" style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 28, paddingHorizontal: 10, borderRadius: radius.full, backgroundColor: palette.tonal }}>
+      {icon ? <Icon name={icon} size="md" color={colour} /> : null}
+      <AText variant="small" weight="semibold" color={colour} numberOfLines={1}>
         {text}
       </AText>
     </View>
@@ -76,11 +77,11 @@ export function DateMark({ startsAt, quiet }: { startsAt: string; quiet?: boolea
   const { palette } = useTheme();
   const day = eventDay(startsAt, i18n.locale);
   return (
-    <View accessible={false} style={{ minWidth: 40, minHeight: 40, paddingHorizontal: 8, borderRadius: 10, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
-      <AText size={16} line={18} weight="bold" color={quiet ? palette.muted : palette.fg}>
+    <View accessible={false} style={{ minWidth: 40, minHeight: 40, paddingHorizontal: 8, borderRadius: radius.md, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+      <AText variant="bodyLargeTight" weight="bold" color={quiet ? palette.muted : palette.fg}>
         {day.day}
       </AText>
-      <AText size={11} line={14} color={palette.fg2}>
+      <AText variant="micro" color={palette.fg2}>
         {day.month}
       </AText>
     </View>
@@ -113,8 +114,8 @@ function Meta({ icon, text }: { icon?: IconName; text: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, maxWidth: "100%" }}>
-      {icon ? <Icon name={icon} size={16} color={palette.muted} /> : null}
-      <AText size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+      {icon ? <Icon name={icon} size="md" color={palette.muted} /> : null}
+      <AText variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {text}
       </AText>
     </View>
@@ -160,24 +161,24 @@ export const EventRow = memo(function EventRow({ id, serverId, now, first, live,
     >
       {live ? (
         <View style={{ width: 40, alignItems: "center" }}>
-          <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.online }} />
+          <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.online }} />
         </View>
       ) : (
         <DateMark startsAt={event.starts_at} quiet={!upcoming} />
       )}
       <View style={{ flex: 1, gap: 4, minWidth: 0 }}>
-        <AText autoDir size={16} line={22} weight="semibold" color={palette.fg} numberOfLines={2}>
+        <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={2}>
           {event.title}
         </AText>
         <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 12, rowGap: 4 }}>
           {showServer ? <ServerMeta serverId={serverId} /> : null}
           {state ? <Meta text={state} /> : null}
           {live ? (
-            <AText size={13} line={18} weight="semibold" color={palette.onlineText}>
+            <AText variant="small" weight="semibold" color={palette.onlineText}>
               {t`Started ${startsIn(event.started_at ?? event.starts_at, now, i18n.locale)}`}
             </AText>
           ) : phase === "soon" ? (
-            <AText size={13} line={18} weight="semibold" color={palette.accentText}>
+            <AText variant="small" weight="semibold" color={palette.accentText}>
               {startsIn(event.starts_at, now, i18n.locale)}
             </AText>
           ) : null}
@@ -185,7 +186,7 @@ export const EventRow = memo(function EventRow({ id, serverId, now, first, live,
           <Meta icon={place.icon} text={place.name} />
           {event.visibility && event.visibility !== "Place" ? <Meta icon="lock-simple" text={event.visibility === "Invited" ? t`Invited only` : t`Some roles`} /> : null}
         </View>
-        <AText testID="event-count-line" size={13} line={18} weight="medium" color={seatState(event).full ? palette.warningText : palette.fg2}>
+        <AText testID="event-count-line" variant="small" weight="medium" color={seatState(event).full ? palette.warningText : palette.fg2}>
           {count}
         </AText>
       </View>
@@ -194,8 +195,8 @@ export const EventRow = memo(function EventRow({ id, serverId, now, first, live,
       ) : mine || !upcoming ? (
         <OwnAnswerMark event={event} />
       ) : (
-        <View testID="event-answer-open" style={{ minHeight: 36, paddingHorizontal: 12, borderRadius: 10, backgroundColor: palette.tonal, justifyContent: "center" }}>
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <View testID="event-answer-open" style={{ minHeight: 36, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.tonal, justifyContent: "center" }}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {t({ message: "Answer", context: "event answer" })}
           </AText>
         </View>

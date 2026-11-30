@@ -22,6 +22,7 @@ import { Toast, useToast } from "@/ui/settings/user/profile-parts";
 import { EntryAction, InboxEntry } from "./InboxEntry";
 import { InboxPage, openMessage } from "./InboxPage";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 const PAGE = 30;
 
@@ -137,7 +138,7 @@ export function SavedScreen() {
       );
     return (
       <>
-        <View style={{ marginHorizontal: 12, borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+        <View style={{ marginHorizontal: 12, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
           {entries.map((entry, i) => {
             const message = messageOf(client, entry);
             return (
@@ -179,7 +180,7 @@ export function SavedScreen() {
   return (
     <InboxPage title={t`Saved messages`} testID="saved-panel">
       <View style={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 12, gap: 12 }}>
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {t`Only you see this list.`}
         </AText>
         <View style={{ flexDirection: "row" }}>

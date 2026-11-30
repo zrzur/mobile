@@ -6,6 +6,7 @@ import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { PressScale } from "@/ui/kit/Press";
+import { radius } from "@/theme/tokens";
 
 export type Tone = "neutral" | "off" | "on" | "danger";
 
@@ -117,14 +118,14 @@ export function TopButton({
         style={{
           width: 44,
           height: 44,
-          borderRadius: 14,
+          borderRadius: radius.lg,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: off ? dangerMuted(palette.danger) : palette.field,
           opacity: disabled ? 0.4 : 1,
         }}
       >
-        <Icon name={icon} size={22} color={off ? palette.danger : palette.fg} />
+        <Icon name={icon} size="xl" color={off ? palette.danger : palette.fg} />
       </View>
     </PressScale>
   );
@@ -165,7 +166,7 @@ export function BigButton({
         <View
           style={{
             minHeight: 52,
-            borderRadius: 16,
+            borderRadius: radius.tile,
             paddingHorizontal: 16,
             flexDirection: "row",
             alignItems: "center",
@@ -175,8 +176,8 @@ export function BigButton({
             backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.tonalHover : palette.tonal,
           }}
         >
-          {busy ? <ActivityIndicator color={primary ? palette.onAccent : palette.fg} /> : icon ? <Icon name={icon} size={20} color={primary ? palette.onAccent : palette.fg} /> : null}
-          <AText size={16} line={22} weight="semibold" color={primary ? palette.onAccent : palette.fg}>
+          {busy ? <ActivityIndicator color={primary ? palette.onAccent : palette.fg} /> : icon ? <Icon name={icon} size="lg" color={primary ? palette.onAccent : palette.fg} /> : null}
+          <AText variant="bodyLarge" weight="semibold" color={primary ? palette.onAccent : palette.fg}>
             {label}
           </AText>
         </View>
@@ -216,7 +217,7 @@ export function SheetTitle({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ paddingBottom: 4 }}>
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {children}
       </AText>
     </View>

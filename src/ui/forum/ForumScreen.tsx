@@ -24,6 +24,7 @@ import { startAccess } from "@/ui/threads/threadAccess";
 
 import { channelRoute } from "./channelRoute";
 import { activity, forumPosts } from "./posts";
+import { radius } from "@/theme/tokens";
 
 type TagInfo = { id: string; name: string; emoji?: string };
 
@@ -57,7 +58,7 @@ const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[
         minHeight: 64,
         paddingHorizontal: 16,
         paddingVertical: 12,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         gap: 4,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
@@ -65,8 +66,8 @@ const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[
       })}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {f.locked ? <Icon name="lock-simple" size={14} color={palette.iconMuted} /> : null}
-        <AText autoDir size={16} line={22} weight="semibold" color={palette.fg} numberOfLines={2} style={{ flexShrink: 1 }}>
+        {f.locked ? <Icon name="lock-simple" size="sm" color={palette.iconMuted} /> : null}
+        <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={2} style={{ flexShrink: 1 }}>
           {f.name}
         </AText>
       </View>
@@ -75,19 +76,19 @@ const PostRow = memo(function PostRow({ id, tags }: { id: string; tags: TagInfo[
           const tag = tags.find((entry) => entry.id === tagId);
           if (!tag) return null;
           return (
-            <View key={tagId} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, minHeight: 24, borderRadius: 999, backgroundColor: palette.tonal }}>
+            <View key={tagId} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, minHeight: 24, borderRadius: radius.full, backgroundColor: palette.tonal }}>
               <TagEmoji emoji={tag.emoji} size={14} />
-              <AText size={12} line={16} weight="medium" color={palette.fg}>
+              <AText variant="caption" weight="medium" color={palette.fg}>
                 {tag.name}
               </AText>
             </View>
           );
         })}
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`${plural(count, { one: "# message", other: "# messages" })}`}
         </AText>
         {f.at ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {`· ${agoText(i18n.locale, new Date(f.at))}`}
           </AText>
         ) : null}
@@ -194,8 +195,8 @@ export function ForumScreen({ id }: { id: string }) {
           onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id } })}
           style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 }}
         >
-          <Icon name="note-pencil" size={18} color={palette.iconMuted} />
-          <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <Icon name="note-pencil" size="menu" color={palette.iconMuted} />
+          <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
             {head?.name ?? ""}
           </AText>
         </Pressable>

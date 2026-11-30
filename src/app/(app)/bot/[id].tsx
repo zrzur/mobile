@@ -18,6 +18,7 @@ import { usePermissionTitles } from "@/ui/discover/labels";
 import { SENSITIVE, askedGroups, askedPermissions, hasBit, inviteQuery, toggleBit, ulidTime } from "@/ui/discover/logic";
 import { AText, Icon, KeyboardFooter, ScreenHeader, SearchField, Skeleton, keyboardScrollProps } from "@/ui/kit";
 import { BotLabel } from "@/ui/profile/parts";
+import { radius } from "@/theme/tokens";
 
 type Place = { id: string; name: string; icon?: string; server: boolean };
 
@@ -32,7 +33,7 @@ function DateText({ value }: { value: number }) {
     text = new Date(value).toDateString();
   }
   return (
-    <AText size={13} line={20} weight="semibold" color={palette.fg}>
+    <AText variant="smallLoose" weight="semibold" color={palette.fg}>
       {text}
     </AText>
   );
@@ -46,7 +47,7 @@ function Tick({ checked }: { checked: boolean }) {
       style={{
         width: 20,
         height: 20,
-        borderRadius: 6,
+        borderRadius: radius.sm,
         borderWidth: 1,
         borderColor: checked ? "transparent" : palette.borderStrong,
         backgroundColor: checked ? palette.accent : palette.field,
@@ -144,7 +145,7 @@ export default function AddBot() {
 
   const header = (
     <ScreenHeader back={step === "permissions" && !busy ? () => setStep("place") : true} modal={step === "place"}>
-      <AText size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
+      <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
         {t`Add bot`}
       </AText>
     </ScreenHeader>
@@ -182,58 +183,58 @@ export default function AddBot() {
           <Avatar url={bot.avatar?.previewUrl} name={bot.username} size={64} />
           <View style={{ flexDirection: "row", gap: 4 }}>
             {[0, 1, 2].map((i) => (
-              <View key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: palette.borderStrong }} />
+              <View key={i} style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: palette.borderStrong }} />
             ))}
           </View>
           <Avatar url={me?.animatedAvatarURL} name={me?.displayName ?? me?.username} size={64} />
         </View>
         <View style={{ alignItems: "center", gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <AText autoDir size={18} line={26} weight="bold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText autoDir variant="subheading" weight="bold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
               {bot.username}
             </AText>
             <BotLabel verified={bot.verified} />
           </View>
-          <AText size={14} line={20} color={palette.fg2} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
             {step === "place" ? (
               t`wants to join one of your servers`
             ) : (
               <Trans>
-                What it may do on <AText size={14} line={20} weight="semibold" color={palette.fg}>{place?.name}</AText>
+                What it may do on <AText variant="label" weight="semibold" color={palette.fg}>{place?.name}</AText>
               </Trans>
             )}
           </AText>
         </View>
 
         {step === "place" ? (
-          <View style={{ gap: 12, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`This lets the bot:`}
             </AText>
             {[t`Join the server you choose`, t`Add its commands there`].map((line) => (
               <View key={line} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Icon name="check-circle" size={18} color={palette.onlineText} />
-                <AText size={14} line={20} color={palette.fg} style={{ flexShrink: 1 }}>
+                <Icon name="check-circle" size="menu" color={palette.onlineText} />
+                <AText variant="label" color={palette.fg} style={{ flexShrink: 1 }}>
                   {line}
                 </AText>
               </View>
             ))}
             {bot.description ? (
-              <View style={{ maxHeight: 96, padding: 12, borderRadius: 10, backgroundColor: palette.frame, overflow: "hidden" }}>
-                <AText autoDir autoAlign size={13} line={20} color={palette.fg2} numberOfLines={4}>
+              <View style={{ maxHeight: 96, padding: 12, borderRadius: radius.md, backgroundColor: palette.frame, overflow: "hidden" }}>
+                <AText autoDir autoAlign variant="smallLoose" color={palette.fg2} numberOfLines={4}>
                   {bot.description}
                 </AText>
               </View>
             ) : null}
             <View style={{ height: 1, backgroundColor: palette.divider }} />
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Add to server`}
             </AText>
             <View style={{ flexDirection: "row" }}>
               <SearchField value={filter} onChange={setFilter} placeholder={t`Search for groups...`} testID="add-bot-search" />
             </View>
             {places.length || filter ? (
-              <View style={{ borderRadius: 10, overflow: "hidden", backgroundColor: palette.frame }}>
+              <View style={{ borderRadius: radius.md, overflow: "hidden", backgroundColor: palette.frame }}>
                 {places.map((p, i) => (
                   <Pressable
                     key={p.id}
@@ -253,43 +254,43 @@ export default function AddBot() {
                     })}
                   >
                     <Avatar url={p.icon} name={p.name} size={24} square={!p.server} />
-                    <AText autoDir size={15} line={20} color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                    <AText autoDir variant="bodyTight" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                       {p.name}
                     </AText>
-                    {chosen === p.id ? <Icon name="check" size={18} color={palette.accentText} /> : null}
+                    {chosen === p.id ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
                   </Pressable>
                 ))}
               </View>
             ) : (
-              <AText size={13} line={20} color={palette.muted}>
+              <AText variant="smallLoose" color={palette.muted}>
                 {t`You have no server to add it to: you need Manage Server there.`}
               </AText>
             )}
-            <AText size={12} line={16} color={palette.muted}>
+            <AText variant="caption" color={palette.muted}>
               {t`You need Manage Server on that server.`}
             </AText>
           </View>
         ) : (
-          <View style={{ gap: 12, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+          <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
             {groups.length ? (
               <>
-                <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                   {t`On a server the bot gets:`}
                 </AText>
-                <AText size={12} line={16} color={palette.muted}>
+                <AText variant="caption" color={palette.muted}>
                   {t`Untick anything you do not want to give it.`}
                 </AText>
                 {SENSITIVE.some((bit) => hasBit(asked, bit)) ? (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <Icon name="warning" size={12} color={palette.warningText} />
-                    <AText size={12} line={16} color={palette.muted} style={{ flexShrink: 1 }}>
+                    <Icon name="warning" size="xs" color={palette.warningText} />
+                    <AText variant="caption" color={palette.muted} style={{ flexShrink: 1 }}>
                       {t`Lets the bot change the server or remove people.`}
                     </AText>
                   </View>
                 ) : null}
                 {groups.map((group) => (
                   <View key={group.id} style={{ gap: 2 }}>
-                    <AText size={11} line={16} weight="bold" color={palette.muted}>
+                    <AText variant="microLoose" weight="bold" color={palette.muted}>
                       {titles.group(group.id)}
                     </AText>
                     {group.bits.map((bit) => (
@@ -302,42 +303,42 @@ export default function AddBot() {
                         style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 10 }}
                       >
                         <Tick checked={hasBit(granted, bit)} />
-                        <AText size={14} line={22} color={palette.fg} style={{ flexShrink: 1 }}>
+                        <AText variant="labelLoose" color={palette.fg} style={{ flexShrink: 1 }}>
                           {titles.name(bit)}
                         </AText>
-                        {SENSITIVE.includes(bit) ? <Icon name="warning" size={14} color={palette.warningText} /> : null}
+                        {SENSITIVE.includes(bit) ? <Icon name="warning" size="sm" color={palette.warningText} /> : null}
                       </Pressable>
                     ))}
                   </View>
                 ))}
               </>
             ) : (
-              <AText size={13} line={20} color={palette.muted}>
+              <AText variant="smallLoose" color={palette.muted}>
                 {t`The bot will not be granted any permissions.`}
               </AText>
             )}
             <View style={{ height: 1, backgroundColor: palette.divider }} />
             <View style={{ gap: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Icon name="shield-check" size={16} color={palette.fg2} />
-                <AText size={13} line={20} color={palette.fg2} style={{ flexShrink: 1 }}>
+                <Icon name="shield-check" size="md" color={palette.fg2} />
+                <AText variant="smallLoose" color={palette.fg2} style={{ flexShrink: 1 }}>
                   {bot.verified ? t`Zrzur verified who runs this bot.` : t`This bot is not verified by Zrzur.`}
                 </AText>
               </View>
               {bot.creator ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <Icon name="user" size={16} color={palette.fg2} />
-                  <AText size={13} line={20} color={palette.fg2} style={{ flexShrink: 1 }}>
+                  <Icon name="user" size="md" color={palette.fg2} />
+                  <AText variant="smallLoose" color={palette.fg2} style={{ flexShrink: 1 }}>
                     <Trans>
-                      Made by <AText size={13} line={20} weight="semibold" color={palette.fg}>{bot.creator.displayName ?? bot.creator.username}</AText>
+                      Made by <AText variant="smallLoose" weight="semibold" color={palette.fg}>{bot.creator.displayName ?? bot.creator.username}</AText>
                     </Trans>
                   </AText>
                 </View>
               ) : null}
               {created ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <Icon name="clock" size={16} color={palette.fg2} />
-                  <AText size={13} line={20} color={palette.fg2} style={{ flexShrink: 1 }}>
+                  <Icon name="clock" size="md" color={palette.fg2} />
+                  <AText variant="smallLoose" color={palette.fg2} style={{ flexShrink: 1 }}>
                     <Trans>
                       Registered since <DateText value={created} />
                     </Trans>

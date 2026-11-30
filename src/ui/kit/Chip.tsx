@@ -6,6 +6,7 @@ import { Icon, type IconName } from "../Icon";
 import { ChromeScale } from "./fontScale";
 import { AText } from "./Text";
 import { PressScale } from "./Press";
+import { radius } from "@/theme/tokens";
 
 /**
  * The one chip (web: friends tabs, search filters, forum tags): a 44 px pill,
@@ -48,7 +49,7 @@ export function Chip({
         minHeight: 44,
         minWidth: 44,
         paddingHorizontal: 16,
-        borderRadius: 999,
+        borderRadius: radius.full,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -58,8 +59,8 @@ export function Chip({
       })}
     >
       <ChromeScale>
-        {icon ? <Icon name={icon} size={16} color={ink} /> : null}
-        <AText size={14} line={20} weight="semibold" color={ink} numberOfLines={1}>
+        {icon ? <Icon name={icon} size="md" color={ink} /> : null}
+        <AText variant="label" weight="semibold" color={ink} numberOfLines={1}>
           {label}
         </AText>
       </ChromeScale>

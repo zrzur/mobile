@@ -32,6 +32,7 @@ import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
+import { radius } from "@/theme/tokens";
 
 type ListRow = ChatRow | ExtraRow<never>;
 
@@ -135,12 +136,12 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
             start: 0,
             end: 0,
             backgroundColor: palette.frame,
-            borderTopLeftRadius: 20,
-            borderTopRightRadius: 20,
+            borderTopLeftRadius: radius.xl,
+            borderTopRightRadius: radius.xl,
             overflow: "hidden",
             paddingBottom: tablet ? 0 : insets.bottom,
           },
-          tablet ? { start: Math.max(24, (width - 600) / 2), end: Math.max(24, (width - 600) / 2), borderRadius: 20, borderWidth: 1, borderColor: palette.popoverBorder } : null,
+          tablet ? { start: Math.max(24, (width - 600) / 2), end: Math.max(24, (width - 600) / 2), borderRadius: radius.xl, borderWidth: 1, borderColor: palette.popoverBorder } : null,
           panel,
         ]}
       >
@@ -163,10 +164,10 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
   const name = useFields(channel, (c) => (c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : (c.name ?? ""))) ?? "";
   return (
     <View style={{ paddingTop: 8, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: palette.divider }}>
-      <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong }} />
+      <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 16, paddingEnd: 8, minHeight: 48 }}>
-        <Icon name="chat-circle" size={18} color={palette.iconMuted} />
-        <AText autoDir size={16} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
+        <Icon name="chat-circle" size="menu" color={palette.iconMuted} />
+        <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {name}
         </AText>
         <PressScale
@@ -176,9 +177,9 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
           onPress={onClose}
           haptic="selection"
           scale={0.94}
-          style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: 14 }}
+          style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: radius.lg }}
         >
-          <Icon name="x" size={20} color={palette.fg} />
+          <Icon name="x" size="lg" color={palette.fg} />
         </PressScale>
       </View>
     </View>
@@ -256,11 +257,11 @@ function CallChat({ channelId }: { channelId: string }) {
             </View>
           ) : error && ids.length === 0 ? (
             <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`Couldn't load messages.`}
               </AText>
               <Pressable accessibilityRole="button" onPress={() => void history.reload()} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12 }}>
-                <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+                <AText variant="label" weight="semibold" color={palette.accentText}>
                   {t`Try again`}
                 </AText>
               </Pressable>
@@ -294,10 +295,10 @@ function CallChat({ channelId }: { channelId: string }) {
                 if (item.kind === "start") {
                   return (
                     <View style={{ paddingVertical: 24, gap: 8 }}>
-                      <AText autoDir size={22} line={29} weight="bold" color={palette.header}>
+                      <AText autoDir variant="title" weight="bold" color={palette.header}>
                         {head?.name ?? ""}
                       </AText>
-                      <AText size={14} line={20} color={palette.muted}>
+                      <AText variant="label" color={palette.muted}>
                         {t`This is the start of your conversation.`}
                       </AText>
                     </View>
@@ -310,7 +311,7 @@ function CallChat({ channelId }: { channelId: string }) {
                   return (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                      <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                      <AText variant="caption" weight="semibold" color={palette.muted}>
                         {longDate(new Date(item.at), i18n.locale)}
                       </AText>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />

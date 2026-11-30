@@ -14,6 +14,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 
 import { lobbyShown, serverEventsOn } from "./home";
 import { canManageEvents } from "@/ui/events/permission";
+import { radius } from "@/theme/tokens";
 
 /** One row pinned above the channels: the same row as a channel (44 px on a phone) */
 function PinnedRow({ icon, label, onPress, aside, testID }: { icon: IconName; label: string; onPress: () => void; aside?: ReactNode; testID: string }) {
@@ -21,9 +22,9 @@ function PinnedRow({ icon, label, onPress, aside, testID }: { icon: IconName; la
   return (
     <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={{ marginHorizontal: 8, minHeight: 44, paddingVertical: 4 }}>
       {({ pressed }) => (
-        <View style={{ minHeight: 36, borderRadius: 10, paddingStart: 12, paddingEnd: 8, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" }}>
-          <Icon name={icon} size={20} color={palette.fg2} />
-          <AText size={15} line={20} weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+        <View style={{ minHeight: 36, borderRadius: radius.md, paddingStart: 12, paddingEnd: 8, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" }}>
+          <Icon name={icon} size="lg" color={palette.fg2} />
+          <AText variant="bodyTight" weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
             {label}
           </AText>
           {aside}
@@ -43,14 +44,14 @@ function LiveBanner({ serverId, eventId }: { serverId: string; eventId: string }
   const channelId = placeChannel(event.place);
   const placeName = channelId ? client.channels.get(channelId)?.name : undefined;
   return (
-    <View testID="event-banner" accessibilityLiveRegion="polite" style={{ marginHorizontal: 8, marginTop: 4, marginBottom: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
+    <View testID="event-banner" accessibilityLiveRegion="polite" style={{ marginHorizontal: 8, marginTop: 4, marginBottom: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
       <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: "/event/[id]", params: { id: eventId, server: serverId } })} style={{ flex: 1, minHeight: 44, justifyContent: "center", gap: 2 }}>
-        <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+        <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1}>
           {event.title}
         </AText>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.online }} />
-          <AText size={13} line={18} color={palette.onlineText} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
+          <AText variant="small" color={palette.onlineText} numberOfLines={1} style={{ flexShrink: 1 }}>
             {placeName ? `${t`Happening now`} · ${placeName}` : t`Happening now`}
           </AText>
         </View>
@@ -94,8 +95,8 @@ export function PinnedRows({ serverId }: { serverId: string }) {
             onPress={() => router.push({ pathname: "/events/[serverId]", params: { serverId } })}
             aside={
               list.length ? (
-                <View testID="events-count" style={{ minWidth: 20, height: 20, paddingHorizontal: 8, borderRadius: 999, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
-                  <AText size={12} line={16} weight="bold" color={palette.fg}>
+                <View testID="events-count" style={{ minWidth: 20, height: 20, paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
+                  <AText variant="caption" weight="bold" color={palette.fg}>
                     {String(list.length)}
                   </AText>
                 </View>

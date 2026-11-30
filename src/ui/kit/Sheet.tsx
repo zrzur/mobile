@@ -38,6 +38,7 @@ import { haptics } from "./haptics";
 import { KEYBOARD_OPTIONS, keyboardScrollProps } from "./keyboard";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
+import { radius } from "@/theme/tokens";
 
 const ORIENTATIONS = ["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"] as const;
 /** Without detents a sheet is as tall as its content, at most this share of the screen */
@@ -270,8 +271,8 @@ function SheetBody({
           maxHeight: panelHeight ?? Math.round(windowHeight * maxShare),
           height: panelHeight,
           backgroundColor: palette.frame,
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
+          borderTopLeftRadius: radius.xl,
+          borderTopRightRadius: radius.xl,
           paddingTop: scroll || grabber ? 12 : 0,
         },
         tablet ? { width: 560, alignSelf: "center" } : null,
@@ -279,7 +280,7 @@ function SheetBody({
         panel,
       ]}
     >
-      {grabber && !scroll ? <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }} /> : null}
+      {grabber && !scroll ? <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} /> : null}
       {scroll ? (
         <>
           <View
@@ -291,7 +292,7 @@ function SheetBody({
               const i = index.get() + (e.nativeEvent.actionName === "increment" ? -1 : 1);
               if (i >= 0 && i < points.length) settle(i);
             }}
-            style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }}
+            style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }}
           />
           <GHScrollView
             simultaneousWith={pan}

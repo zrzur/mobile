@@ -17,6 +17,7 @@ import { DEFAULT_EXPIRY, EXPIRY_CHOICES, USES_CHOICES, inviteLink, inviteRequest
 import { AText, Button, RowGroup, ScreenHeader, SearchField, copyToClipboard, shareText } from "@/ui/kit";
 import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Invite people to a server (web: CreateInvite): send the link straight to a
@@ -123,12 +124,12 @@ export default function Invite() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back modal>
-        <AText autoDir={place} size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText autoDir={place} variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Invite friends to ${server?.name ?? ""}`}
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} {...keyboardScrollProps}>
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {t`Send it straight to a friend, or share the link.`}
         </AText>
         <View style={{ flexDirection: "row" }}>
@@ -141,10 +142,10 @@ export default function Invite() {
               <View key={user.id} style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }} testID={`invite-friend-${user.id}`}>
                 <UserAvatar user={user} size={32} />
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+                  <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1}>
                     {user.displayName ?? user.username}
                   </AText>
-                  <AText size={13} line={18} color={palette.muted} numberOfLines={1}>
+                  <AText variant="small" color={palette.muted} numberOfLines={1}>
                     {`@${user.username}`}
                   </AText>
                 </View>
@@ -161,25 +162,25 @@ export default function Invite() {
             ))}
           </RowGroup>
         ) : (
-          <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center", paddingVertical: 12 }}>
+          <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 12 }}>
             {query.trim() ? t`No friends match your search.` : t`Add some friends first, or share the link below.`}
           </AText>
         )}
 
-        <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
           {t`Or send an invite link to a friend`}
         </AText>
         {error ? <ErrorBox message={errorText(i18n, error)} details={errorDetails(error)} /> : null}
-        <View style={{ minHeight: 44, borderRadius: 10, backgroundColor: palette.field, paddingHorizontal: 12, justifyContent: "center" }}>
+        <View style={{ minHeight: 44, borderRadius: radius.md, backgroundColor: palette.field, paddingHorizontal: 12, justifyContent: "center" }}>
           {link ? (
             // a link reads left to right: in Arabic its start (https://) stays in view
-            <AText size={16} line={22} color={palette.fg} selectable numberOfLines={1} style={{ writingDirection: "ltr", textAlign: "left" }} testID="invite-link">
+            <AText variant="bodyLarge" color={palette.fg} selectable numberOfLines={1} style={{ writingDirection: "ltr", textAlign: "left" }} testID="invite-link">
               {link}
             </AText>
           ) : error ? null : (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <ActivityIndicator color={palette.accent} />
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`Generating invite…`}
               </AText>
             </View>
@@ -208,18 +209,18 @@ export default function Invite() {
 
         {/* web: two selects, one column on phones; each opens its options in a sheet */}
         <View style={{ gap: 4 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Expires after`}
           </AText>
           <SelectField testID="invite-expiry" label={t`Expires after`} value={expiryLabel(expiry)} disabled={!link && !error} onPress={() => setPicking("expiry")} />
         </View>
         <View style={{ gap: 4 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Max uses`}
           </AText>
           <SelectField testID="invite-uses" label={t`Max uses`} value={maxUses ? String(maxUses) : t`No limit`} disabled={!link && !error} onPress={() => setPicking("uses")} />
         </View>
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {expiry !== null ? t`This link expires after ${expiryLabel(expiry)}.` : t`This link never expires.`}
         </AText>
       </ScrollView>

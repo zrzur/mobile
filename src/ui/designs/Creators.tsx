@@ -40,6 +40,7 @@ import { mergePages, rankCreators, type RankedCreator } from "./rank";
 import { DesignsScreen, pagePadding } from "./Screen";
 import { DECORATIONS, communityFileUrl } from "./style";
 import { Wall } from "./Wall";
+import { radius } from "@/theme/tokens";
 
 /** where the pieces sit around a maker, as a share of the nest */
 const orbit = (i: number, count: number) => {
@@ -95,7 +96,7 @@ function Nest({
             bottom: "10%",
             start: "10%",
             end: "10%",
-            borderRadius: 999,
+            borderRadius: radius.full,
             borderWidth: 1,
             borderStyle: "dashed",
             borderColor: palette.borderStrong,
@@ -158,8 +159,7 @@ function Nest({
       >
         <AText
           autoDir
-          size={28}
-          line={34}
+          variant="display"
           weight="bold"
           color={palette.fg}
           numberOfLines={1}
@@ -169,13 +169,12 @@ function Nest({
         </AText>
         {verified ? (
           <View accessibilityLabel={t`Verified creator`}>
-            <Icon name="seal-check" size={20} color={palette.fg2} />
+            <Icon name="seal-check" size="lg" color={palette.fg2} />
           </View>
         ) : null}
       </View>
       <AText
-        size={15}
-        line={24}
+        variant="bodyLoose"
         color={palette.fg2}
         style={{ textAlign: "center" }}
       >
@@ -294,8 +293,7 @@ export function CreatorsScreen() {
             {t`The people behind the designs`}
           </AText>
           <AText
-            size={18}
-            line={26}
+            variant="subheading"
             color={palette.fg2}
             style={{ maxWidth: 480 }}
           >
@@ -447,15 +445,15 @@ export function CreatorScreen({ id }: { id: string }) {
                   minHeight: 44,
                   marginBottom: 8,
                   paddingHorizontal: 12,
-                  borderRadius: 10,
+                  borderRadius: radius.md,
                   flexDirection: "row",
                   alignItems: "center",
                   gap: 4,
                   backgroundColor: "#171925",
                 }}
               >
-                <Icon name="caret-left" size={16} color="#F7F8FC" />
-                <AText size={14} line={20} weight="semibold" color="#F7F8FC">
+                <Icon name="caret-left" size="md" color="#F7F8FC" />
+                <AText variant="label" weight="semibold" color="#F7F8FC">
                   {t`All creators`}
                 </AText>
               </PressScale>
@@ -465,15 +463,14 @@ export function CreatorScreen({ id }: { id: string }) {
                   paddingTop: 8,
                   paddingBottom: 4,
                   paddingHorizontal: 16,
-                  borderTopStartRadius: 14,
-                  borderTopEndRadius: 14,
+                  borderTopStartRadius: radius.lg,
+                  borderTopEndRadius: radius.lg,
                   backgroundColor: palette.frame,
                 }}
               >
                 <AText
                   autoDir
-                  size={48}
-                  line={52}
+                  variant="heroLarge"
                   weight="bold"
                   color={palette.fg}
                   numberOfLines={1}
@@ -494,7 +491,7 @@ export function CreatorScreen({ id }: { id: string }) {
                 key="sign"
                 width="100%"
                 height={signHeight}
-                radius={14}
+                radius={radius.lg}
               />,
             ]
           : failed
@@ -530,15 +527,14 @@ export function CreatorScreen({ id }: { id: string }) {
                     <View style={{ flex: 1, minWidth: 160 }}>
                       <AText
                         autoDir
-                        size={15}
-                        line={24}
+                        variant="bodyLoose"
                         weight="semibold"
                         color={palette.fg}
                         numberOfLines={1}
                       >
                         {creatorName(data!.creator)}
                       </AText>
-                      <AText size={13} line={20} color={palette.fg2}>
+                      <AText variant="smallLoose" color={palette.fg2}>
                         {`${plural(data!.items.length, { one: "# design", other: "# designs" })} · ${t`Worn by ${ranked?.uses ?? 0}`}`}
                       </AText>
                     </View>

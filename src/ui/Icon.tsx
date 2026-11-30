@@ -3,6 +3,7 @@ import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react
 
 import { ICONS, type IconName, type IconShape } from "./icons.generated";
 import { isRTL } from "./kit/direction";
+import { type IconSizeToken, iconSize } from "@/theme/tokens";
 
 export type { IconName } from "./icons.generated";
 
@@ -59,7 +60,8 @@ function Shape({ s, color }: { s: IconShape; color: string }) {
 }
 
 /** The web app's icons (Hugeicons stroke rounded, 1.5 px) */
-export const Icon = memo(function Icon({ name, size = 20, color, mirror }: { name: IconName; size?: number; color: string; /** override the list (true = always flip in RTL) */ mirror?: boolean }) {
+export const Icon = memo(function Icon({ name, size: sizeProp = "lg", color, mirror }: { name: IconName; /** a step of iconSize (src/theme/tokens.ts); a number only for sizes computed from a layout */ size?: IconSizeToken | number; color: string; /** override the list (true = always flip in RTL) */ mirror?: boolean }) {
+  const size = typeof sizeProp === "number" ? sizeProp : iconSize[sizeProp];
   const flip = (mirror ?? MIRRORED.has(name)) && isRTL();
   return (
     <Svg

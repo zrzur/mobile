@@ -12,6 +12,7 @@ import { Icon } from "@/ui/Icon";
 import { searchEmoji } from "@/ui/emoji/data";
 
 import { customEmoji, mentionChannel, mentionRole, mentionUser, rank, type Trigger } from "./autocomplete";
+import { radius } from "@/theme/tokens";
 
 export type Suggestion =
   | { kind: "user"; id: string; name: string; username: string; avatar?: string; insert: string }
@@ -76,7 +77,7 @@ export const Suggestions = memo(function Suggestions({ channel, trigger, onPick 
       testID="composer-suggestions"
       accessibilityRole="list"
       accessibilityLabel={title}
-      style={{ maxHeight: 264, borderRadius: 14, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder, overflow: "hidden" }}
+      style={{ maxHeight: 264, borderRadius: radius.lg, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder, overflow: "hidden" }}
     >
       <ScrollView keyboardShouldPersistTaps="always" bounces={false}>
         {list.map((s, i) => (
@@ -91,19 +92,19 @@ export const Suggestions = memo(function Suggestions({ channel, trigger, onPick 
             {s.kind === "user" ? (
               <Avatar url={s.avatar} name={s.name} size={24} />
             ) : s.kind === "role" ? (
-              <Icon name="at" size={20} color={s.colour ?? palette.iconMuted} />
+              <Icon name="at" size="lg" color={s.colour ?? palette.iconMuted} />
             ) : s.kind === "channel" ? (
-              <Icon name="hash" size={20} color={palette.iconMuted} />
+              <Icon name="hash" size="lg" color={palette.iconMuted} />
             ) : s.url ? (
               <Image source={{ uri: s.url }} style={{ width: 24, height: 24 }} contentFit="contain" cachePolicy="memory-disk" />
             ) : (
               <Text style={{ fontSize: 20, width: 24, textAlign: "center" }}>{s.text}</Text>
             )}
-            <AText autoDir size={15} line={20} weight="medium" color={s.kind === "role" && s.colour ? s.colour : palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText autoDir variant="bodyTight" weight="medium" color={s.kind === "role" && s.colour ? s.colour : palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {s.kind === "emoji" ? `:${s.name}:` : s.name}
             </AText>
             {s.kind === "user" && s.username !== s.name ? (
-              <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+              <AText autoDir variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
                 {s.username}
               </AText>
             ) : null}

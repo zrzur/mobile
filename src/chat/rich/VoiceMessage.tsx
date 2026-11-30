@@ -11,6 +11,7 @@ import { Icon } from "@/ui/Icon";
 
 import { RText, useRoom, withAlpha } from "./parts";
 import { barPlayed, mediaTime, placeholderBars, seekRatio } from "./voice";
+import { radius } from "@/theme/tokens";
 
 type Props = {
   src: string;
@@ -66,7 +67,7 @@ function Wave({
             minWidth: 2,
             maxWidth: 4,
             height: `${Math.round(bar * 100)}%`,
-            borderRadius: 2,
+            borderRadius: radius.bar,
             backgroundColor: barPlayed(i, bars.length, progress) ? palette.accentText : withAlpha(palette.fg, 0.28),
           }}
         />
@@ -204,22 +205,22 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         style={({ pressed }) => ({
           width: track ? 40 : 32,
           height: track ? 40 : 32,
-          borderRadius: 20,
+          borderRadius: radius.xl,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? palette.accentPressed : palette.accent,
         })}
       >
-        <Icon name={time.playing ? "pause" : "play"} size={16} color={palette.onAccent} />
+        <Icon name={time.playing ? "pause" : "play"} size="md" color={palette.onAccent} />
       </Pressable>
       {track ? (
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }}>
-            <RText size={13.5} line={18} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <RText variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {title}
             </RText>
             {detail ? (
-              <RText size={11.5} line={16} color={palette.muted}>
+              <RText variant="microLoose" color={palette.muted}>
                 {detail}
               </RText>
             ) : null}
@@ -229,7 +230,7 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
       ) : (
         wave
       )}
-      <RText size={12} line={16} color={palette.muted} style={{ minWidth: 34, textAlign: "right", fontVariant: ["tabular-nums"] }}>
+      <RText variant="caption" color={palette.muted} style={{ minWidth: 34, textAlign: "right", fontVariant: ["tabular-nums"] }}>
         {shown}
       </RText>
       {download && onOpenLink ? (
@@ -237,9 +238,9 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
           accessibilityRole="button"
           accessibilityLabel={t`Download`}
           onPress={() => onOpenLink(download)}
-          style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}
+          style={{ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }}
         >
-          <Icon name="download-simple" size={18} color={palette.muted} />
+          <Icon name="download-simple" size="menu" color={palette.muted} />
         </Pressable>
       ) : null}
     </Pressable>

@@ -46,6 +46,7 @@ import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 import { TicketBar } from "@/ui/server/tickets/TicketBar";
 import { OfficialBanner } from "@/ui/threads/OfficialBanner";
 import { startCall } from "@/voice";
+import { radius } from "@/theme/tokens";
 
 /** "New" divider where the reader left off (web: MessageDivider unread) */
 function UnreadDivider() {
@@ -56,11 +57,11 @@ function UnreadDivider() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
         {/* web: FlockDots, three birds in a shallow V */}
         <View aria-hidden style={{ flexDirection: "row", alignItems: "flex-end", gap: 2, height: 6 }}>
-          <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: 2, marginBottom: 3, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: palette.accentText }} />
+          <View style={{ width: 3, height: 3, borderRadius: radius.bar, backgroundColor: palette.accentText }} />
+          <View style={{ width: 3, height: 3, borderRadius: radius.bar, marginBottom: 3, backgroundColor: palette.accentText }} />
+          <View style={{ width: 3, height: 3, borderRadius: radius.bar, backgroundColor: palette.accentText }} />
         </View>
-        <AText size={12} line={16} weight="semibold" color={palette.accentText}>
+        <AText variant="caption" weight="semibold" color={palette.accentText}>
           <Trans>New</Trans>
         </AText>
       </View>
@@ -81,15 +82,15 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
         onPress={onJump}
         style={({ pressed }) => ({ flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 12, paddingEnd: 4, opacity: pressed ? 0.85 : 1 })}
       >
-        <AText size={13} line={18} weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flex: 1 }}>
+        <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flex: 1 }}>
           {Number.isFinite(at) ? t`New messages since ${messageTime(i18n, new Date(at))}` : t`New`}
         </AText>
-        <AText size={13} line={18} weight="semibold" color={palette.onAccent} numberOfLines={1}>
+        <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1}>
           {t`Jump to the beginning`}
         </AText>
       </Pressable>
       <Pressable testID="new-messages-dismiss" accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={onDismiss} style={{ minWidth: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x" size={16} color={palette.onAccent} />
+        <Icon name="x" size="md" color={palette.onAccent} />
       </Pressable>
     </View>
   );
@@ -100,9 +101,9 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID="selection-bar" style={{ margin: 12, marginTop: 0, padding: 8, borderRadius: 14, backgroundColor: palette.field, gap: 4 }}>
+    <View testID="selection-bar" style={{ margin: 12, marginTop: 0, padding: 8, borderRadius: radius.lg, backgroundColor: palette.field, gap: 4 }}>
       {/* count on its own line; long words (de, ru) wrap the buttons instead of pushing Delete off the screen */}
-      <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ paddingStart: 4, paddingTop: 4 }} accessibilityLiveRegion="polite">
+      <AText variant="label" weight="semibold" color={palette.fg} style={{ paddingStart: 4, paddingTop: 4 }} accessibilityLiveRegion="polite">
         <Plural value={count} one="# selected" other="# selected" />
       </AText>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
@@ -111,7 +112,7 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
         <Button testID="selection-delete" variant="danger" label={t`Delete`} onPress={onDelete} disabled={count === 0} />
       </View>
       {full ? (
-        <AText size={12} line={16} color={palette.muted} style={{ paddingStart: 4 }}>
+        <AText variant="caption" color={palette.muted} style={{ paddingStart: 4 }}>
           <Trans>Up to {BULK_DELETE_MAX} messages at a time.</Trans>
         </AText>
       ) : null}
@@ -282,8 +283,8 @@ export default function ChannelScreen() {
               onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id } })}
               style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 }}
             >
-              {head && head.type === "TextChannel" ? <Icon name={head.icon} size={18} color={palette.iconMuted} /> : null}
-              <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
+              {head && head.type === "TextChannel" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
                 {title}
               </AText>
               {head?.type === "DirectMessage" ? (
@@ -293,7 +294,7 @@ export default function ChannelScreen() {
                   style={{
                     width: 8,
                     height: 8,
-                    borderRadius: 4,
+                    borderRadius: radius.xs,
                     borderWidth: 1.5,
                     borderColor: presenceColour(palette, head.presence ?? "Invisible"),
                     backgroundColor: head.presence && head.presence !== "Invisible" ? presenceColour(palette, head.presence) : "transparent",
@@ -328,11 +329,11 @@ export default function ChannelScreen() {
               </View>
             ) : error && ids.length === 0 ? (
               <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-                <AText size={14} line={20} color={palette.muted}>
+                <AText variant="label" color={palette.muted}>
                   {t`Couldn't load messages.`}
                 </AText>
                 <Pressable accessibilityRole="button" onPress={() => void history.reload()} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12 }}>
-                  <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+                  <AText variant="label" weight="semibold" color={palette.accentText}>
                     {t`Try again`}
                   </AText>
                 </Pressable>
@@ -376,10 +377,10 @@ export default function ChannelScreen() {
                   if (item.kind === "start") {
                     return (
                       <View style={{ paddingVertical: 24, gap: 8 }}>
-                        <AText size={22} line={29} weight="bold" color={palette.header}>
+                        <AText variant="title" weight="bold" color={palette.header}>
                           {title}
                         </AText>
-                        <AText size={14} line={20} color={palette.muted}>
+                        <AText variant="label" color={palette.muted}>
                           {head?.type === "SavedMessages" ? t`This is the start of your notes.` : t`This is the start of your conversation.`}
                         </AText>
                       </View>
@@ -392,7 +393,7 @@ export default function ChannelScreen() {
                     return (
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
                         <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                        <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                        <AText variant="caption" weight="semibold" color={palette.muted}>
                           {longDate(new Date(item.at), i18n.locale)}
                         </AText>
                         <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
@@ -432,7 +433,7 @@ export default function ChannelScreen() {
                   bottom: 12,
                   width: 44,
                   height: 44,
-                  borderRadius: 14,
+                  borderRadius: radius.lg,
                   backgroundColor: palette.floating,
                   borderWidth: 1,
                   borderColor: palette.popoverBorder,
@@ -445,7 +446,7 @@ export default function ChannelScreen() {
                   elevation: 12,
                 }}
               >
-                <Icon name="caret-down" size={16} color={palette.fg} />
+                <Icon name="caret-down" size="md" color={palette.fg} />
                 {unseen > 0 ? (
                   <View style={{ position: "absolute", top: -6, end: -6 }}>
                     <CountBadge count={unseen} ring />
@@ -531,7 +532,7 @@ export default function ChannelScreen() {
               setSelection(null);
             }}
           >
-            <AText size={15} line={22} color={palette.fg2}>
+            <AText variant="body" color={palette.fg2}>
               <Plural
                 value={bulk.deletable.length}
                 one="# message will be deleted for everyone. This cannot be undone."
@@ -539,7 +540,7 @@ export default function ChannelScreen() {
               />
             </AText>
             {bulk.tooOld.length ? (
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 <Plural
                   value={bulk.tooOld.length}
                   one="# message is older than 7 days and stays; delete it on its own."

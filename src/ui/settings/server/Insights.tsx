@@ -15,6 +15,7 @@ import { channelLabel } from "../discovery";
 import { SettingsPage, SmallButton } from "../parts";
 import { Loading } from "./controls";
 import { type Count, INSIGHT_RANGES, type InsightRange, barAt, barHeights, dayDate, hoursMinutes, isEmptyRange, perDay, shares, signed } from "../insights";
+import { radius } from "@/theme/tokens";
 
 type Insights = Awaited<ReturnType<Server["fetchInsights"]>>;
 type Row = Insights["rows"][number];
@@ -23,7 +24,7 @@ type Row = Insights["rows"][number];
 function Card({ children, testID }: { children: ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
-    <View testID={testID} style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 8 }}>
+    <View testID={testID} style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 8 }}>
       {children}
     </View>
   );
@@ -47,11 +48,11 @@ function Bars({ heights, labels, label }: { heights: number[]; labels: string[];
         style={{ height: 64, flexDirection: "row", alignItems: "flex-end", gap: heights.length > 40 ? 1 : 2 }}
       >
         {heights.map((h, i) => (
-          <View key={i} style={{ flex: 1, height: `${h}%`, minHeight: h ? 2 : 0, borderTopLeftRadius: 2, borderTopRightRadius: 2, backgroundColor: i === picked ? palette.accentText : palette.accent }} />
+          <View key={i} style={{ flex: 1, height: `${h}%`, minHeight: h ? 2 : 0, borderTopLeftRadius: radius.bar, borderTopRightRadius: radius.bar, backgroundColor: i === picked ? palette.accentText : palette.accent }} />
         ))}
       </Pressable>
       {picked >= 0 && labels[picked] ? (
-        <AText size={12} line={16} color={palette.fg2} accessibilityLiveRegion="polite">
+        <AText variant="caption" color={palette.fg2} accessibilityLiveRegion="polite">
           {labels[picked]}
         </AText>
       ) : null}
@@ -157,7 +158,7 @@ export function InsightsPage({ server }: { server: Server }) {
   return (
     <SettingsPage title={t({ message: "Insights", context: "server insights" })} description={t`Joins, messages and activity, day by day.`} testID="server-insights">
       <View style={{ gap: 12 }}>
-        <View accessibilityRole="radiogroup" accessibilityLabel={t`Time range`} style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: 12, backgroundColor: palette.field }}>
+        <View accessibilityRole="radiogroup" accessibilityLabel={t`Time range`} style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.card, backgroundColor: palette.field }}>
           {INSIGHT_RANGES.map((r) => {
             const on = r === days;
             return (
@@ -168,28 +169,28 @@ export function InsightsPage({ server }: { server: Server }) {
                 accessibilityState={{ checked: on }}
                 aria-checked={on}
                 onPress={() => setDays(r)}
-                style={{ flex: 1, minHeight: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.tonal : "transparent" }}
+                style={{ flex: 1, minHeight: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.tonal : "transparent" }}
               >
-                <AText size={14} line={20} weight="semibold" color={on ? palette.fg : palette.fg2}>
+                <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
                   {rangeLabel(r)}
                 </AText>
               </Pressable>
             );
           })}
         </View>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`Days in your time (${time_zone}). Updated every hour.`}
         </AText>
         {date ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`Counted since ${date}.`}
           </AText>
         ) : null}
       </View>
 
       {error ? (
-        <View accessibilityRole="alert" testID="insights-error" style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 12 }}>
-          <AText size={14} line={20} color={palette.fg}>
+        <View accessibilityRole="alert" testID="insights-error" style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12 }}>
+          <AText variant="label" color={palette.fg}>
             {error}
           </AText>
           <View style={{ alignSelf: "flex-start" }}>
@@ -211,7 +212,7 @@ export function InsightsPage({ server }: { server: Server }) {
         <View style={{ gap: 12 }}>
           {isEmptyRange(rows) ? (
             <Card testID="insights-empty">
-              <AText size={14} line={20} color={palette.fg2}>
+              <AText variant="label" color={palette.fg2}>
                 {t`Nothing counted yet. Joins show at once, messages within an hour.`}
               </AText>
             </Card>
@@ -228,21 +229,21 @@ export function InsightsPage({ server }: { server: Server }) {
             });
             return (
               <Card key={`${s.id}-${days}`} testID={`insights-${s.id}`}>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {title}
                 </AText>
-                <AText size={24} line={30} weight="bold" color={palette.header}>
+                <AText variant="headline" weight="bold" color={palette.header}>
                   {value}
                 </AText>
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {s.detail}
                 </AText>
                 <Bars heights={barHeights(s.series, s.fromMin)} labels={labels} label={t`${title}: ${value}, ${firstDay} – ${lastDay}`} />
                 <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                  <AText size={12} line={16} color={palette.muted}>
+                  <AText variant="caption" color={palette.muted}>
                     {firstDay}
                   </AText>
-                  <AText size={12} line={16} color={palette.muted}>
+                  <AText variant="caption" color={palette.muted}>
                     {lastDay}
                   </AText>
                 </View>
@@ -251,32 +252,32 @@ export function InsightsPage({ server }: { server: Server }) {
           })}
 
           <Card testID="insights-sources">
-            <AText size={16} line={22} weight="semibold" color={palette.header}>
+            <AText variant="bodyLarge" weight="semibold" color={palette.header}>
               {t`Where joins came from`}
             </AText>
             {sources.map((s, i) => (
               <View key={s.key} style={{ gap: 8 }}>
                 <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 12 }}>
-                  <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                     {s.label}
                   </AText>
-                  <AText size={14} line={20} weight="semibold" color={palette.fg}>
+                  <AText variant="label" weight="semibold" color={palette.fg}>
                     {count(s.value)}
                   </AText>
                 </View>
-                <View style={{ height: 6, borderRadius: 3, backgroundColor: palette.barFill, overflow: "hidden" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                  <View style={{ width: `${sourceShares[i]}%`, height: 6, borderRadius: 3, backgroundColor: palette.accent }} />
+                <View style={{ height: 6, borderRadius: radius.full, backgroundColor: palette.barFill, overflow: "hidden" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <View style={{ width: `${sourceShares[i]}%`, height: 6, borderRadius: radius.full, backgroundColor: palette.accent }} />
                 </View>
               </View>
             ))}
           </Card>
 
           <Card testID="insights-channels">
-            <AText size={16} line={22} weight="semibold" color={palette.header}>
+            <AText variant="bodyLarge" weight="semibold" color={palette.header}>
               {t`Busiest channels`}
             </AText>
             {data.top_channels.length === 0 ? (
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`No messages in this range yet.`}
               </AText>
             ) : (
@@ -285,10 +286,10 @@ export function InsightsPage({ server }: { server: Server }) {
                 const n = i + 1;
                 return (
                   <View key={c.channel} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 32 }}>
-                    <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+                    <AText variant="label" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
                       {name ? `${num(n)}. ${channelLabel(name)}` : `${num(n)}. ${t`Unknown channel`}`}
                     </AText>
-                    <AText size={14} line={20} weight="semibold" color={palette.fg}>
+                    <AText variant="label" weight="semibold" color={palette.fg}>
                       {count(c.messages)}
                     </AText>
                   </View>
@@ -299,7 +300,7 @@ export function InsightsPage({ server }: { server: Server }) {
         </View>
       )}
 
-      <AText size={13} line={18} color={palette.muted}>
+      <AText variant="small" color={palette.muted}>
         {t`Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days.`}
       </AText>
     </SettingsPage>

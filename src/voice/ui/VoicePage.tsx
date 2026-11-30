@@ -41,8 +41,8 @@ export function VoicePage({ id }: { id: string | undefined }) {
         <View style={{ flex: 1 }}>
           {/* web: ChannelHeader on a phone, the type glyph then the name */}
           <ScreenHeader back>
-            {server ? <Icon name={stage ? "waveform" : "speaker-high"} size={22} color={palette.iconMuted} /> : null}
-            <AText autoDir size={16} line={20} weight="semibold" color={palette.header} style={{ flex: 1 }} numberOfLines={1}>
+            {server ? <Icon name={stage ? "waveform" : "speaker-high"} size="xl" color={palette.iconMuted} /> : null}
+            <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} numberOfLines={1}>
               {name ?? ""}
             </AText>
           </ScreenHeader>

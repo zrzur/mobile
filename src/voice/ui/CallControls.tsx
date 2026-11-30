@@ -12,6 +12,7 @@ import { barButtons, CALL_EDGE } from "../layout";
 import { micLabel } from "../logic";
 import { useStoreFields } from "../store";
 import { ControlButton } from "./parts";
+import { radius as radii } from "@/theme/tokens";
 
 const FIELDS = ["status", "micOn", "deafen", "canSpeak", "canVideo", "camera", "serverMuted"] as const;
 
@@ -71,7 +72,7 @@ export function CallControls({
           scale={0.94}
           style={{ width: 88, height: 24, alignItems: "center", justifyContent: "center" }}
         >
-          <View style={{ width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong }} />
+          <View style={{ width: 36, height: 4, borderRadius: radii.bar, backgroundColor: palette.borderStrong }} />
         </PressScale>
       </GestureDetector>
       <View
@@ -84,7 +85,7 @@ export function CallControls({
           justifyContent: "space-between",
           gap: 8,
           padding: 12,
-          borderRadius: 26,
+          borderRadius: radii.full,
           borderWidth: 1,
           borderColor: palette.borderSubtle,
           backgroundColor: palette.field,

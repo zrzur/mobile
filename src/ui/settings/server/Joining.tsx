@@ -18,6 +18,7 @@ import { Choices, ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage,
 import { EmptyCard, LoadError, Loading, PickerSheet } from "./controls";
 import { LobbyDesignPage } from "./LobbyDesign";
 import { useWelcomeQuestions, WelcomeQuestions } from "./WelcomeQuestions";
+import { radius } from "@/theme/tokens";
 
 type Access = "Open" | "Approval" | "Locked";
 type Level = "None" | "Low" | "Medium" | "High";
@@ -102,10 +103,10 @@ function JoinRequests({ server, onBack }: { server: Server; onBack: () => void }
                 <View key={request.user} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
                   <Avatar url={user?.avatar?.createFileURL?.()} name={user?.username ?? request.user} size={32} />
                   <View style={{ flex: 1, paddingStart: 4 }}>
-                    <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+                    <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
                       {user?.username ?? request.user}
                     </AText>
-                    <AText size={13} line={18} color={palette.muted}>
+                    <AText variant="small" color={palette.muted}>
                       {t`Asked ${when}`}
                     </AText>
                   </View>
@@ -214,14 +215,14 @@ function OnJoinSection({ server }: { server: Server }) {
   return (
     <View style={{ gap: 24 }}>
       <View style={{ gap: 8 }}>
-        <AText size={16} line={22} weight="semibold" color={palette.header}>
+        <AText variant="bodyLarge" weight="semibold" color={palette.header}>
           {t`Roles for everyone who joins`}
         </AText>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to ${max} roles.`}
         </AText>
         {roles.length === 0 ? (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`This server has no roles yet. Make one in Roles first.`}
           </AText>
         ) : (
@@ -240,7 +241,7 @@ function OnJoinSection({ server }: { server: Server }) {
                   style={({ pressed }) => ({
                     minHeight: 44,
                     paddingHorizontal: 16,
-                    borderRadius: 999,
+                    borderRadius: radius.full,
                     flexDirection: "row",
                     alignItems: "center",
                     gap: 8,
@@ -248,13 +249,13 @@ function OnJoinSection({ server }: { server: Server }) {
                     backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : palette.field,
                   })}
                 >
-                  {on ? <Icon name="check" size={16} color={palette.fg} /> : <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />}
-                  <AText size={14} line={20} weight="semibold" color={on ? palette.fg : palette.fg2}>
+                  {on ? <Icon name="check" size="md" color={palette.fg} /> : <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />}
+                  <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
                     {r.name}
                   </AText>
                   {r.powerful ? (
                     <View accessible accessibilityLabel={t`Can manage or moderate`}>
-                      <Icon name="warning" size={16} color={palette.warningText} />
+                      <Icon name="warning" size="md" color={palette.warningText} />
                     </View>
                   ) : null}
                 </Pressable>
@@ -263,36 +264,36 @@ function OnJoinSection({ server }: { server: Server }) {
           </View>
         )}
         {powerful.length ? (
-          <View accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8, borderWidth: 1, borderColor: palette.warningText }}>
+          <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8, borderWidth: 1, borderColor: palette.warningText }}>
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <Icon name="warning" size={20} color={palette.warningText} />
-              <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ flex: 1 }}>
+              <Icon name="warning" size="lg" color={palette.warningText} />
+              <AText variant="label" weight="semibold" color={palette.fg} style={{ flex: 1 }}>
                 {t`Everyone who joins would be able to manage or moderate`}
               </AText>
             </View>
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {t`${names} can change the server or act on other members. A stranger with an invite link gets it too.`}
             </AText>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginStart: -8 }}>
               <Toggle label={t`Give it to everyone anyway`} value={confirmed} onChange={setConfirmed} />
-              <AText size={14} line={20} color={palette.fg}>
+              <AText variant="label" color={palette.fg}>
                 {t`Give it to everyone anyway`}
               </AText>
             </View>
           </View>
         ) : null}
         {!canRoles ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`Choosing these roles needs the Manage Roles permission.`}
           </AText>
         ) : null}
       </View>
 
       <View style={{ gap: 8 }}>
-        <AText size={16} line={22} weight="semibold" color={palette.header}>
+        <AText variant="bodyLarge" weight="semibold" color={palette.header}>
           {t`Welcome message`}
         </AText>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`Posted by Zrzur in a channel you pick when someone joins. Nobody is notified.`}
         </AText>
         <RowGroup>
@@ -331,7 +332,7 @@ function OnJoinSection({ server }: { server: Server }) {
               <SmallButton label={t`The server's name`} disabled={!canMessage || pending} onPress={() => insert("{server}")} />
             </View>
             {problem === "channel" ? (
-              <AText size={13} line={18} color={palette.muted}>
+              <AText variant="small" color={palette.muted}>
                 {t`Choose a channel for the message.`}
               </AText>
             ) : null}
@@ -423,7 +424,7 @@ export function JoiningPage({ server }: { server: Server }) {
             ]}
           />
           <View style={{ gap: 8 }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Invites`}
             </AText>
             <RowGroup>
@@ -443,7 +444,7 @@ export function JoiningPage({ server }: { server: Server }) {
               />
               {s.access === "Approval" && server.havePermission("ManageJoinRequests") ? (
                 <Pressable testID="open-join-requests" accessibilityRole="button" onPress={() => setRequests(true)}>
-                  <ControlRow icon="tray" title={t`Join requests`} description={t`Review who asked to join.`} control={<Icon name="caret-right" size={16} color={palette.iconMuted} />} />
+                  <ControlRow icon="tray" title={t`Join requests`} description={t`Review who asked to join.`} control={<Icon name="caret-right" size="md" color={palette.iconMuted} />} />
                 </Pressable>
               ) : null}
               <ControlRow
@@ -471,7 +472,7 @@ export function JoiningPage({ server }: { server: Server }) {
             { value: "High", title: levelName.High, text: t`All of the above, and 10 minutes in this server.` },
           ]}
         />
-        <AText size={13} line={18} color={palette.muted} style={{ marginTop: 8 }}>
+        <AText variant="small" color={palette.muted} style={{ marginTop: 8 }}>
           {t`Members with any role, bots and the owner are exempt.`}
         </AText>
         {error?.part === "level" ? <InlineError message={error.message} /> : null}
@@ -510,7 +511,7 @@ export function JoiningPage({ server }: { server: Server }) {
               icon="house"
               title={t`Lobby design`}
               description={t`Colours, layout, welcome text, buttons and questions of the lobby.`}
-              control={<Icon name="caret-right" size={16} color={palette.iconMuted} />}
+              control={<Icon name="caret-right" size="md" color={palette.iconMuted} />}
             />
           </Pressable>
         </RowGroup>

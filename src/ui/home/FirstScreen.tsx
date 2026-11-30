@@ -14,6 +14,7 @@ import { PressableRow } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 
 import { greetingKind } from "./greeting";
+import { radius } from "@/theme/tokens";
 
 /** The words at the top, by the time of day (web: useGreeting; the variable name is part of the msgid) */
 export function useGreeting(name: string) {
@@ -41,18 +42,18 @@ function Way({ icon, title, line, onPress, testID }: { icon: IconName; title: st
       onPress={onPress}
       style={{ minHeight: 60, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
-        <Icon name={icon} size={20} color={palette.iconNeutral} />
+      <View style={{ width: 36, height: 36, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
+        <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AText size={15} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {title}
         </AText>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {line}
         </AText>
       </View>
-      <Icon name="caret-right" size={16} color={palette.muted} />
+      <Icon name="caret-right" size="md" color={palette.muted} />
     </PressableRow>
   );
 }
@@ -80,19 +81,19 @@ export function FirstScreen({ onAddFriend }: { onAddFriend: () => void }) {
 
   return (
     <View testID="home-first-run" style={{ paddingHorizontal: 16, paddingTop: 8, gap: 12 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 16, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 16, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
         <Avatar url={me?.url} name={me?.name} size={64} presence={me?.presence as never} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <AText autoDir size={22} line={28} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText autoDir variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header">
             {greeting}
           </AText>
-          <AText size={14} line={20} color={palette.muted} style={{ marginTop: 4 }}>
+          <AText variant="label" color={palette.muted} style={{ marginTop: 4 }}>
             {t`Your people are one step away.`}
           </AText>
         </View>
       </View>
       <Button testID="home-create-server" icon="plus" label={t`Create your server`} onPress={() => router.push("/add-server")} fill />
-      <View style={{ borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+      <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
         <Way testID="home-join-invite" icon="link" title={t`Join with an invite`} line={t`A friend sent you a link? Paste it here.`} onPress={() => router.push("/add-server")} />
         <View style={{ height: 1, backgroundColor: palette.divider }} />
         <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />

@@ -13,6 +13,7 @@ import { Chip } from "@/ui/kit/Chip";
 import { InlineError, SettingsPage, SmallButton } from "../parts";
 import { LoadLine, NavRow, Pill } from "./userParts";
 import { SUPPORT_CATEGORIES, type SupportCategory, ticketReady } from "./userPrefs";
+import { radius } from "@/theme/tokens";
 
 type TicketMessage = {
   id: string;
@@ -84,10 +85,10 @@ function NewTicketSheet({ onClose, onCreated }: { onClose: () => void; onCreated
   };
   return (
     <Sheet visible onClose={close} testID="support-new">
-      <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {t`Write to support`}
       </AText>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`About`}
       </AText>
       <View accessibilityRole="radiogroup" accessibilityLabel={t`About`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -149,18 +150,18 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
 
   return (
     <Sheet visible onClose={onClose} testID="support-ticket">
-      <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {ticket?.subject ?? ""}
       </AText>
       {ticket ? (
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {labels.status(ticket.status)}
         </AText>
       ) : null}
       {state === "loading" ? <ActivityIndicator color={palette.muted} /> : null}
       {state === "error" ? (
         <View style={{ gap: 8, alignItems: "flex-start" }}>
-          <AText size={14} line={20} color={palette.danger}>
+          <AText variant="label" color={palette.danger}>
             {t`This ticket couldn't be loaded.`}
           </AText>
           <SmallButton
@@ -179,7 +180,7 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
               <View
                 key={m.id}
                 style={{
-                  borderRadius: 12,
+                  borderRadius: radius.card,
                   padding: 12,
                   gap: 4,
                   backgroundColor: palette.field,
@@ -187,10 +188,10 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
                   borderStartColor: palette.accent,
                 }}
               >
-                <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                <AText variant="caption" weight="semibold" color={palette.muted}>
                   {`${m.staff ? t`Zrzur support` : t`You`} · ${shortDate(new Date(m.created_at), i18n.locale)}`}
                 </AText>
-                <AText size={14} line={22} color={palette.fg} selectable>
+                <AText variant="labelLoose" color={palette.fg} selectable>
                   {m.body}
                 </AText>
               </View>
@@ -227,7 +228,7 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
               </View>
             </>
           ) : (
-            <AText size={14} line={20} color={palette.muted}>
+            <AText variant="label" color={palette.muted}>
               {t`This ticket is closed. Write a new one if you still need help.`}
             </AText>
           )}
@@ -292,7 +293,7 @@ export function SupportPage() {
             }}
           />
           {state === "ready" && tickets.length === 0 ? (
-            <AText size={14} line={20} color={palette.muted}>
+            <AText variant="label" color={palette.muted}>
               {t`You haven't written to support yet.`}
             </AText>
           ) : null}
@@ -305,7 +306,7 @@ export function SupportPage() {
                   accessibilityRole="button"
                   onPress={() => setSheet(tk._id)}
                   style={({ pressed }) => ({
-                    borderRadius: 14,
+                    borderRadius: radius.lg,
                     paddingVertical: 12,
                     paddingHorizontal: 16,
                     gap: 4,
@@ -319,12 +320,12 @@ export function SupportPage() {
                       gap: 8,
                     }}
                   >
-                    <AText autoDir size={16} line={22} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+                    <AText autoDir variant="bodyLarge" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
                       {tk.subject}
                     </AText>
                     <Pill tone={tk.status === "Answered" ? "accent" : undefined}>{labels.status(tk.status)}</Pill>
                   </View>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {`${labels.category(tk.category)} · ${new Intl.DateTimeFormat(dateLocale(i18n.locale), { year: "numeric", month: "short", day: "numeric" }).format(new Date(tk.updated_at))}`}
                   </AText>
                 </Pressable>

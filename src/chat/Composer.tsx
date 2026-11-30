@@ -36,6 +36,7 @@ import { sendMessage as queueMessage } from "./outbox/store";
 import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
 import { type Suggestion, Suggestions } from "./Suggestions";
 import type { PickedFile } from "./upload";
+import { radius } from "@/theme/tokens";
 
 export type ComposerMode = { kind: "reply"; message: Message; mention: boolean } | { kind: "edit"; message: Message } | null;
 
@@ -160,26 +161,26 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
         <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }} accessibilityLiveRegion="polite" testID="typing-line">
           <View style={{ flexDirection: "row" }}>
             {people.slice(0, 3).map(([id, name, avatar], i) => (
-              <View key={id} style={{ marginStart: i ? -6 : 0, borderRadius: 9, borderWidth: 1, borderColor: palette.frame }}>
+              <View key={id} style={{ marginStart: i ? -6 : 0, borderRadius: radius.full, borderWidth: 1, borderColor: palette.frame }}>
                 <Avatar url={avatar || undefined} name={name} size={16} />
               </View>
             ))}
           </View>
-          <AText size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <AText variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
             {names.length === 1 ? (
               <Trans>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names[0]}
                 </AText>{" "}
                 is typing…
               </Trans>
             ) : names.length < 5 ? (
               <Trans>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names.slice(0, -1).join(", ")}
                 </AText>{" "}
                 and{" "}
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names[names.length - 1]}
                 </AText>{" "}
                 are typing…
@@ -201,8 +202,8 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
           hitSlop={{ top: 10, bottom: 10 }}
           style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
         >
-          <Icon name="clock" size={14} color={slow.left ? palette.warningText : palette.muted} />
-          <AText size={12} line={16} weight="semibold" color={slow.left ? palette.warningText : palette.muted} style={{ fontVariant: ["tabular-nums"] }}>
+          <Icon name="clock" size="sm" color={slow.left ? palette.warningText : palette.muted} />
+          <AText variant="caption" weight="semibold" color={slow.left ? palette.warningText : palette.muted} style={{ fontVariant: ["tabular-nums"] }}>
             {slow.immune ? t`Slowmode immune` : slow.left > 0 ? digitalTime(slow.left) : t`Slowmode is enabled.`}
           </AText>
         </Pressable>
@@ -227,17 +228,17 @@ function ReplyBar({ message, mention, self, onToggle, onDismiss }: { message: Me
   return (
     <View
       testID="composer-reply-bar"
-      style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: 10, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
     >
-      <AText size={13} line={20} color={palette.fg2}>
+      <AText variant="smallLoose" color={palette.fg2}>
         {t`Replying to`}
       </AText>
       <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }}>
         <Avatar url={f?.avatar} name={f?.name} size={16} />
-        <AText autoDir size={13} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "50%" }}>
+        <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "50%" }}>
           {f?.name ?? ""}
         </AText>
-        <AText autoDir size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <AText autoDir variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
           {f?.text || (f?.files ? t`Sent an attachment` : "")}
         </AText>
       </View>
@@ -254,14 +255,14 @@ function ReplyBar({ message, mention, self, onToggle, onDismiss }: { message: Me
           }}
           style={{ minWidth: 44, height: 44, paddingHorizontal: 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 }}
         >
-          <Icon name="at" size={16} color={mention ? palette.accentText : palette.muted} />
-          <AText size={12} line={16} weight="semibold" color={mention ? palette.accentText : palette.muted}>
+          <Icon name="at" size="md" color={mention ? palette.accentText : palette.muted} />
+          <AText variant="caption" weight="semibold" color={mention ? palette.accentText : palette.muted}>
             {mention ? t`On` : t`Off`}
           </AText>
         </Pressable>
       ) : null}
       <Pressable testID="composer-mode-cancel" accessibilityRole="button" accessibilityLabel={t`Cancel`} onPress={onDismiss} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x-circle" size={18} color={palette.muted} />
+        <Icon name="x-circle" size="menu" color={palette.muted} />
       </Pressable>
     </View>
   );
@@ -272,7 +273,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
-    <View testID="composer-files" style={{ padding: 10, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.floating }}>
+    <View testID="composer-files" style={{ padding: 10, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.floating }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={{ gap: 10, alignItems: "stretch" }}>
         {files.map((f, i) => {
           const image = f.type.startsWith("image/");
@@ -280,33 +281,33 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
           const ext = f.name.includes(".") ? f.name.split(".").pop()!.slice(0, 5) : "";
           return (
             <View key={f.id} style={{ flexDirection: "row", gap: 10 }}>
-              {i === max ? <View aria-hidden style={{ width: 2, borderRadius: 2, backgroundColor: palette.borderStrong }} /> : null}
+              {i === max ? <View aria-hidden style={{ width: 2, borderRadius: radius.bar, backgroundColor: palette.borderStrong }} /> : null}
               <View
                 testID={`composer-file-${i}`}
                 accessibilityHint={i >= max ? t`Sent in the next message` : undefined}
-                style={{ width: 164, padding: 6, gap: 2, borderRadius: 10, backgroundColor: palette.field, opacity: i >= max ? 0.45 : 1 }}
+                style={{ width: 164, padding: 6, gap: 2, borderRadius: radius.md, backgroundColor: palette.field, opacity: i >= max ? 0.45 : 1 }}
               >
-                <View style={{ height: 104, marginBottom: 6, borderRadius: 7, overflow: "hidden", backgroundColor: palette.navHover, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ height: 104, marginBottom: 6, borderRadius: radius.row, overflow: "hidden", backgroundColor: palette.navHover, alignItems: "center", justifyContent: "center" }}>
                   {image || video ? (
                     <Image source={{ uri: f.uri }} style={{ width: "100%", height: "100%" }} contentFit="cover" blurRadius={f.spoiler ? 18 : 0} accessibilityIgnoresInvertColors />
                   ) : (
                     <View style={{ alignItems: "center", gap: 6 }}>
-                      <Icon name={f.type.startsWith("audio/") ? "music-note" : f.type.startsWith("text/") ? "file-text" : "file"} size={28} color={palette.iconNeutral} />
+                      <Icon name={f.type.startsWith("audio/") ? "music-note" : f.type.startsWith("text/") ? "file-text" : "file"} size="hero" color={palette.iconNeutral} />
                       {ext ? (
-                        <AText size={11} line={14} weight="bold" color={palette.muted}>
+                        <AText variant="micro" weight="bold" color={palette.muted}>
                           {ext}
                         </AText>
                       ) : null}
                     </View>
                   )}
                   {video ? (
-                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: 17, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
-                      <Icon name="play" size={14} color={palette.onOverlay} />
+                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
+                      <Icon name="play" size="sm" color={palette.onOverlay} />
                     </View>
                   ) : null}
                   {f.spoiler ? (
-                    <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.overlayScrim }}>
-                      <AText size={11} line={14} weight="bold" color={palette.onOverlay}>
+                    <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+                      <AText variant="micro" weight="bold" color={palette.onOverlay}>
                         {t`Spoiler`}
                       </AText>
                     </View>
@@ -319,9 +320,9 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                       accessibilityLabel={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
                       onPress={() => onSpoiler(f.id)}
                       hitSlop={9}
-                      style={{ position: "absolute", top: 6, start: 6, width: 26, height: 26, borderRadius: 13, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
+                      style={{ position: "absolute", top: 6, start: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
                     >
-                      <Icon name={f.spoiler ? "eye" : "eye-slash"} size={14} color={palette.onOverlay} />
+                      <Icon name={f.spoiler ? "eye" : "eye-slash"} size="sm" color={palette.onOverlay} />
                     </Pressable>
                   ) : null}
                   <Pressable
@@ -330,15 +331,15 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     accessibilityLabel={t`Remove ${f.name}`}
                     onPress={() => onRemove(f.id)}
                     hitSlop={9}
-                    style={{ position: "absolute", top: 6, end: 6, width: 26, height: 26, borderRadius: 13, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
+                    style={{ position: "absolute", top: 6, end: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
                   >
-                    <Icon name="x" size={14} color={palette.onOverlay} />
+                    <Icon name="x" size="sm" color={palette.onOverlay} />
                   </Pressable>
                 </View>
-                <AText autoDir size={13} line={17} weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
+                <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
                   {f.name}
                 </AText>
-                <AText size={12} line={15} color={palette.muted} style={{ paddingHorizontal: 2 }}>
+                <AText variant="caption" color={palette.muted} style={{ paddingHorizontal: 2 }}>
                   {humanFileSize(f.size ?? 0)}
                 </AText>
               </View>
@@ -351,9 +352,9 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
             accessibilityRole="button"
             accessibilityLabel={t`Add file`}
             onPress={onAdd}
-            style={({ pressed }) => ({ width: 64, borderRadius: 10, borderWidth: 1.5, borderStyle: "dashed", borderColor: pressed ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" })}
+            style={({ pressed }) => ({ width: 64, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: pressed ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" })}
           >
-            <Icon name="plus" size={22} color={palette.muted} />
+            <Icon name="plus" size="xl" color={palette.muted} />
           </Pressable>
         ) : null}
       </ScrollView>
@@ -373,15 +374,15 @@ function AddTile({ id, icon, label, onPress }: { id: string; icon: IconName; lab
         width: "31.5%",
         height: 84,
         padding: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
         alignItems: "center",
         justifyContent: "center",
         gap: 6,
       })}
     >
-      <Icon name={icon} size={24} color={palette.fg} />
-      <AText size={13} line={17} weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
+      <Icon name={icon} size="xxl" color={palette.fg} />
+      <AText variant="small" weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
         {label}
       </AText>
     </Pressable>
@@ -796,9 +797,9 @@ export function Composer({
         {mode?.kind === "reply" ? (
           <ReplyBar message={mode.message} mention={mode.mention} self={replySelf} onToggle={onToggleMention} onDismiss={onClearMode} />
         ) : mode?.kind === "edit" ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: 10, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}>
-            <Icon name="pencil-simple" size={16} color={palette.muted} />
-            <AText size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}>
+            <Icon name="pencil-simple" size="md" color={palette.muted} />
+            <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
               {t`Edit message`}
             </AText>
             <Pressable
@@ -811,7 +812,7 @@ export function Composer({
               }}
               style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
             >
-              <Icon name="x-circle" size={18} color={palette.muted} />
+              <Icon name="x-circle" size="menu" color={palette.muted} />
             </Pressable>
           </View>
         ) : null}
@@ -827,22 +828,22 @@ export function Composer({
               testID="composer-paste-image"
               accessibilityRole="button"
               onPress={() => void pasteImage()}
-              style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: 999, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
+              style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: radius.full, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
             >
-              <Icon name="image" size={16} color={palette.fg} />
-              <AText size={13} line={18} weight="semibold" color={palette.fg}>
+              <Icon name="image" size="md" color={palette.fg} />
+              <AText variant="small" weight="semibold" color={palette.fg}>
                 {t`Paste image`}
               </AText>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={() => setPasteHidden(true)} style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="x" size={14} color={palette.muted} />
+              <Icon name="x" size="sm" color={palette.muted} />
             </Pressable>
           </View>
         ) : null}
         {tooLong ? (
-          <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: palette.field }}>
-            <Icon name="warning" size={18} color={palette.danger} />
-            <AText size={14} line={20} color={palette.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+          <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
+            <Icon name="warning" size="menu" color={palette.danger} />
+            <AText variant="label" color={palette.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
               <Plural
                 value={over}
                 one={`This message is too long. Remove # character to send it (up to ${maxLength}).`}
@@ -852,7 +853,7 @@ export function Composer({
           </View>
         ) : null}
         {slashNote || error ? (
-          <AText size={13} line={18} color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
+          <AText variant="small" color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
             {error ?? slashNote}
           </AText>
         ) : null}
@@ -862,7 +863,7 @@ export function Composer({
             minHeight: 56,
             paddingVertical: 5,
             paddingHorizontal: 5,
-            borderRadius: 12,
+            borderRadius: radius.card,
             borderWidth: 1,
             borderColor: focused ? palette.accent : palette.borderSoft,
             backgroundColor: palette.field,
@@ -878,9 +879,9 @@ export function Composer({
           {blocked ? (
             <>
               <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                <Icon name="prohibit" size={20} color={palette.muted} />
+                <Icon name="prohibit" size="lg" color={palette.muted} />
               </View>
-              <AText testID="composer-blocked" size={14} line={20} color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
+              <AText testID="composer-blocked" variant="label" color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
                 {blocked === "timeout"
                   ? t`You are timed out and can't send messages right now.`
                   : blocked === "announcement"
@@ -905,7 +906,7 @@ export function Composer({
                   }}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
                 >
-                  <Icon name="plus" size={22} color={palette.iconMuted} />
+                  <Icon name="plus" size="xl" color={palette.iconMuted} />
                 </Pressable>
               ) : (
                 <View style={{ width: 8 }} />
@@ -973,7 +974,7 @@ export function Composer({
                   }}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  <Icon name="terminal" size={22} color={palette.iconMuted} />
+                  <Icon name="terminal" size="xl" color={palette.iconMuted} />
                 </Pressable>
               ) : null}
               <Pressable
@@ -986,11 +987,11 @@ export function Composer({
                 }}
                 style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
               >
-                <Icon name="smiley" size={22} color={palette.iconMuted} />
+                <Icon name="smiley" size="xl" color={palette.iconMuted} />
               </Pressable>
               <View style={{ alignItems: "center" }}>
                 {length.show ? (
-                  <AText testID="composer-length" size={11} line={16} weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
+                  <AText testID="composer-length" variant="microLoose" weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
                     {length.wayOver ? t`Too long` : String(length.left).replace("-", "−")}
                   </AText>
                 ) : null}
@@ -1012,7 +1013,7 @@ export function Composer({
                       style={{
                         width: 40,
                         height: 40,
-                        borderRadius: 10,
+                        borderRadius: radius.md,
                         alignItems: "center",
                         justifyContent: "center",
                         backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
@@ -1022,7 +1023,7 @@ export function Composer({
                       {saving ? (
                         <ActivityIndicator size="small" color={palette.onAccent} />
                       ) : (
-                        <Icon name={editing ? "check" : "paper-plane-tilt"} size={22} color={sendOn ? palette.onAccent : palette.iconMuted} />
+                        <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
                       )}
                     </View>
                   )}

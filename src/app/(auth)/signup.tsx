@@ -16,6 +16,7 @@ import { AuthPage } from "@/ui/auth/AuthPage";
 import { AText, AuthButton, ErrorBox, FlowActions, FlowTitle, TextField } from "@/ui/auth/parts";
 import { openExternal } from "@/ui/kit/openLink";
 import { fontFamily } from "@/theme/fonts";
+import { radius } from "@/theme/tokens";
 
 /**
  * A link inside the consent line (web: SignUpConsent <a>): link colour,
@@ -157,7 +158,7 @@ export default function SignUp() {
               style={{
                 width: 20,
                 height: 20,
-                borderRadius: 6,
+                borderRadius: radius.sm,
                 borderWidth: 1,
                 borderColor: checks.consent ? palette.danger : accepted ? "transparent" : palette.borderStrong,
                 backgroundColor: accepted ? palette.accent : palette.field,
@@ -171,7 +172,7 @@ export default function SignUp() {
                 </Svg>
               ) : null}
             </View>
-            <AText size={14} line={20} color={palette.fg2} style={{ flex: 1 }}>
+            <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
               <Trans>
                 I accept the <ConsentLink url="https://zrzur.com/legal/terms">Terms of Service</ConsentLink> and the{" "}
                 <ConsentLink url="https://zrzur.com/legal/community-guidelines">Community Guidelines</ConsentLink> and have read the{" "}
@@ -180,7 +181,7 @@ export default function SignUp() {
             </AText>
           </Pressable>
           {checks.consent ? (
-            <AText size={12} line={16} weight="semibold" color={palette.danger} style={{ paddingStart: 32 }}>
+            <AText variant="caption" weight="semibold" color={palette.danger} style={{ paddingStart: 32 }}>
               {checks.consent}
             </AText>
           ) : null}

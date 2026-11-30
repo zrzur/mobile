@@ -15,6 +15,7 @@ import { CALL_EDGE, PHONE_MAX_WIDTH, phoneTiles, TILE_GAP, type TileBox, tileTin
 import { gridColumns, tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { useStore } from "../store";
+import { radius } from "@/theme/tokens";
 
 /** Tile sizes: the phone layout below 600 px, an even grid on a tablet */
 function tileBoxes(count: number, width: number): TileBox[] {
@@ -79,7 +80,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
   return (
     <View style={{ width: box.width, height: box.height }}>
       {/* speaking: a 2 px ring in the online colour and a soft 3 px halo (web outline + box-shadow) */}
-      {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: -3, bottom: -3, start: -3, end: -3, borderRadius: 23, borderWidth: 3, borderColor: `${palette.online}40` }} /> : null}
+      {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: -3, bottom: -3, start: -3, end: -3, borderRadius: radius.full, borderWidth: 3, borderColor: `${palette.online}40` }} /> : null}
       <PressScale
         testID={`voice-tile-${tile.id}`}
         accessibilityRole={pressable ? "button" : undefined}
@@ -90,7 +91,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
         onPress={() => onOpen?.(tile.id)}
         style={{
           flex: 1,
-          borderRadius: 20,
+          borderRadius: radius.xl,
           overflow: "hidden",
           backgroundColor: tileTint(tile.id),
           alignItems: "center",
@@ -109,19 +110,19 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
             <UserAvatar user={user} size={avatar} />
           )}
         </View>
-        {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: 20, borderWidth: 2, borderColor: palette.online }} /> : null}
+        {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.xl, borderWidth: 2, borderColor: palette.online }} /> : null}
         <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: tile.local && tile.camera ? 60 : 10, flexDirection: "row" }}>
-          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, backgroundColor: palette.overlayScrim }}>
-            <AText autoDir size={13} line={18} weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.row, backgroundColor: palette.overlayScrim }}>
+            <AText autoDir variant="small" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
             {tile.weak ? (
               <View accessible accessibilityRole="image" accessibilityLabel={tile.weak === "lost" ? t`Connection lost` : t`Weak connection`}>
-                <Icon name={tile.weak === "lost" ? "wifi-slash" : "warning"} size={16} color={palette.warningText} />
+                <Icon name={tile.weak === "lost" ? "wifi-slash" : "warning"} size="md" color={palette.warningText} />
               </View>
             ) : null}
-            {tile.screen ? <Icon name="monitor-arrow-up" size={16} color={palette.onOverlay} /> : null}
-            {tile.micMuted ? <Icon name="microphone-slash" size={16} color={palette.danger} /> : null}
+            {tile.screen ? <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} /> : null}
+            {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.danger} /> : null}
           </View>
         </View>
       </PressScale>
@@ -138,13 +139,13 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
             bottom: 6,
             width: 44,
             height: 44,
-            borderRadius: 22,
+            borderRadius: radius.full,
             alignItems: "center",
             justifyContent: "center",
             backgroundColor: pressed ? palette.overlayScrimPressed : palette.overlayScrim,
           })}
         >
-          <Icon name="arrows-clockwise" size={20} color={palette.onOverlay} />
+          <Icon name="arrows-clockwise" size="lg" color={palette.onOverlay} />
         </PressScale>
       ) : null}
     </View>

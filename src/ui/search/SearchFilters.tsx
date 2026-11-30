@@ -20,7 +20,7 @@ import { HAS_VALUES, type HasValue, parseSearch } from "./searchSyntax";
 function Label({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <AText size={13} line={18} weight="semibold" color={palette.fg2} style={{ marginTop: 4 }}>
+    <AText variant="small" weight="semibold" color={palette.fg2} style={{ marginTop: 4 }}>
       {children}
     </AText>
   );
@@ -88,8 +88,8 @@ export function SearchFilters({
           onPress={() => setPicking(null)}
           style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 }}
         >
-          <Icon name="arrow-left" size={20} color={palette.fg2} />
-          <AText size={16} line={22} weight="semibold" color={palette.header}>
+          <Icon name="arrow-left" size="lg" color={palette.fg2} />
+          <AText variant="bodyLarge" weight="semibold" color={palette.header}>
             {picking === "from" ? t`From a member` : t`In a channel`}
           </AText>
         </Pressable>
@@ -116,7 +116,7 @@ export function SearchFilters({
                   })}
                 >
                   <Avatar url={p.avatar} name={p.name} size={28} />
-                  <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                  <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                     {p.name}
                   </AText>
                 </Pressable>
@@ -128,7 +128,7 @@ export function SearchFilters({
   } else {
     body = (
       <>
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {t`Filter results`}
         </AText>
         {inServer ? (

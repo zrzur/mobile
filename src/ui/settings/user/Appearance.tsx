@@ -12,6 +12,7 @@ import { Icon } from "@/ui/Icon";
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
 import { Segmented, StackRow } from "./userParts";
+import { radius } from "@/theme/tokens";
 
 /** A device with 4 GB or more counts as strong enough for animations */
 const STRONG_DEVICE = (Device.totalMemory ?? 0) >= 4 * 1024 ** 3;
@@ -109,9 +110,9 @@ export function AppearancePage() {
                     onPress={() => setAppearance({ accent: c })}
                     style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                   >
-                    <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: on ? c : "transparent" }}>
-                      <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: palette.borderSoft }}>
-                        {on ? <Icon name="check" size={16} color={palette.onAccent} /> : null}
+                    <View style={{ width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: on ? c : "transparent" }}>
+                      <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: c, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: palette.borderSoft }}>
+                        {on ? <Icon name="check" size="md" color={palette.onAccent} /> : null}
                       </View>
                     </View>
                   </Pressable>
@@ -174,7 +175,7 @@ function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset;
   const [app, sidebar, chat, raised] = preset.swatches;
   // the hairlines inside the thumbnail follow the preset, not the app theme
   const line = preset.mode === "light" ? "rgba(21,24,32,0.14)" : "rgba(238,241,247,0.14)";
-  const bar = (width: `${number}%`, colour = line) => <View style={{ height: 4, width, borderRadius: 2, backgroundColor: colour }} />;
+  const bar = (width: `${number}%`, colour = line) => <View style={{ height: 4, width, borderRadius: radius.full, backgroundColor: colour }} />;
   return (
     <Pressable
       testID={`theme-${preset.id}`}
@@ -189,37 +190,37 @@ function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset;
         flexGrow: 1,
         padding: 8,
         gap: 8,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 2,
         borderColor: on ? palette.accent : pressed ? palette.borderStrong : palette.tonalBorder,
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <View style={{ height: 60, borderRadius: 6, overflow: "hidden", flexDirection: "row", backgroundColor: app, borderWidth: 1, borderColor: line }}>
+      <View style={{ height: 60, borderRadius: radius.sm, overflow: "hidden", flexDirection: "row", backgroundColor: app, borderWidth: 1, borderColor: line }}>
         <View style={{ width: "12%", backgroundColor: app }} />
         <View style={{ width: "30%", paddingVertical: 8, paddingHorizontal: 4, gap: 4, backgroundColor: sidebar }}>
-          <View style={{ height: 4, borderRadius: 2, backgroundColor: preset.accent, opacity: 0.85 }} />
+          <View style={{ height: 4, borderRadius: radius.full, backgroundColor: preset.accent, opacity: 0.85 }} />
           {bar("100%")}
           {bar("100%")}
         </View>
         <View style={{ flex: 1, paddingVertical: 8, paddingHorizontal: 8, gap: 4, justifyContent: "flex-end", backgroundColor: chat }}>
           {bar("70%")}
           {bar("45%")}
-          <View style={{ height: 8, borderRadius: 3, backgroundColor: raised }} />
+          <View style={{ height: 8, borderRadius: radius.full, backgroundColor: raised }} />
         </View>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 4, minHeight: 20 }}>
-        <AText size={13} line={20} weight="medium" color={on ? palette.fg : palette.fg2} style={{ flex: 1 }} numberOfLines={1}>
+        <AText variant="smallLoose" weight="medium" color={on ? palette.fg : palette.fg2} style={{ flex: 1 }} numberOfLines={1}>
           {name}
         </AText>
         {on ? (
-          <View style={{ width: 16, height: 16, borderRadius: 8, alignItems: "center", justifyContent: "center", backgroundColor: palette.accent }}>
-            <Icon name="check" size={12} color={palette.onAccent} />
+          <View style={{ width: 16, height: 16, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.accent }}>
+            <Icon name="check" size="xs" color={palette.onAccent} />
           </View>
         ) : (
           <View style={{ flexDirection: "row", gap: 4 }}>
             {[preset.accent, ...preset.dots].map((c, i) => (
-              <View key={i} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c }} />
+              <View key={i} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: c }} />
             ))}
           </View>
         )}

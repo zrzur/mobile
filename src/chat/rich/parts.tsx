@@ -12,6 +12,7 @@ import {
 import { type Weight, fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SheetModal } from "@/ui/kit/Sheet";
+import { type TypeToken, radius, type as typeScale } from "@/theme/tokens";
 
 /** `#RRGGBB` with an alpha, for the web's color-mix() tints */
 export function withAlpha(hex: string, alpha: number): string {
@@ -22,9 +23,9 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 /** The phone's box (web `--z-box-*` at ≤600 px): sheet-group fill, no frame, radius 14 */
-export const BOX_RADIUS = 14;
+export const BOX_RADIUS = radius.lg;
 /** `--z-radius-sm` */
-export const RADIUS_SM = 8;
+export const RADIUS_SM = radius.row;
 
 /**
  * The width a message's media and cards may take: the screen less the 12 px
@@ -40,8 +41,9 @@ export function useRoom(max = 420) {
  * direction of a card's own words; without it the app language decides.
  */
 export function RText({
-  size,
-  line,
+  variant = "body",
+  size: sizeOverride,
+  line: lineOverride,
   weight = "regular",
   color,
   dir,
@@ -49,8 +51,10 @@ export function RText({
   children,
   ...rest
 }: {
-  size: number;
-  line: number;
+  /** a step of the type scale (src/theme/tokens.ts) */
+  variant?: TypeToken;
+  size?: number;
+  line?: number;
   weight?: Weight;
   color: string;
   dir?: "rtl" | "ltr";
@@ -58,6 +62,8 @@ export function RText({
   children: ReactNode;
 } & Omit<TextProps, "style">) {
   const { i18n } = useLingui();
+  const size = sizeOverride ?? typeScale[variant].size;
+  const line = lineOverride ?? typeScale[variant].line;
   const rtl = dir ? dir === "rtl" : i18n.locale === "ar";
   return (
     <Text
@@ -134,7 +140,7 @@ export function SheetButton({
       style={({ pressed }) => ({
         flex: 1,
         minHeight: 44,
-        borderRadius: 10,
+        borderRadius: radius.md,
         alignItems: "center",
         justifyContent: "center",
         paddingHorizontal: 16,
@@ -142,7 +148,7 @@ export function SheetButton({
         backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.tonalHover : palette.tonal,
       })}
     >
-      <RText size={15} line={20} weight="semibold" color={primary ? palette.onAccent : palette.fg}>
+      <RText variant="bodyTight" weight="semibold" color={primary ? palette.onAccent : palette.fg}>
         {label}
       </RText>
     </Pressable>

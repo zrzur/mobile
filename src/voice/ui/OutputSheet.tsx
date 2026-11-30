@@ -64,11 +64,11 @@ export function OutputSheet({ visible, onClose }: { visible: boolean; onClose: (
                   borderTopColor: palette.divider,
                 }}
               >
-                <Icon name={ROUTE_ICON[route]} size={22} color={selected ? palette.accentText : palette.iconNeutral} />
-                <AText size={16} line={22} weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                <Icon name={ROUTE_ICON[route]} size="xl" color={selected ? palette.accentText : palette.iconNeutral} />
+                <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {text.route(route)}
                 </AText>
-                {selected ? <Icon name="check" size={20} color={palette.accentText} /> : null}
+                {selected ? <Icon name="check" size="lg" color={palette.accentText} /> : null}
               </PressableRow>
             );
           })}

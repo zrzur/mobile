@@ -17,6 +17,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { buzz } from "@/ui/kit/haptics";
 
 import { fieldTexts, onDayAt, zoneText } from "./eventFormat";
+import { radius } from "@/theme/tokens";
 
 /** The time step of the web's time list (web: TIME_STEP, quarter hours) */
 const TIME_STEP = 15;
@@ -41,14 +42,14 @@ function FieldButton({ icon, text, label, open, onPress, testID, flex }: { icon:
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: open ? palette.accent : palette.fieldBorder,
         backgroundColor: pressed ? palette.navHover : palette.field,
       })}
     >
-      <Icon name={icon} size={18} color={open ? palette.accentText : palette.iconNeutral} />
-      <AText size={16} line={20} color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Icon name={icon} size="menu" color={open ? palette.accentText : palette.iconNeutral} />
+      <AText variant="bodyLargeTight" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
         {text}
       </AText>
     </Pressable>
@@ -92,7 +93,7 @@ export function DateTimeField({ label, value, min, onChange, testID }: { label: 
 
   return (
     <View testID={testID} style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={open ? palette.fg : palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={open ? palette.fg : palette.fg2}>
         {label}
       </AText>
       <View style={{ flexDirection: "row", gap: 8 }}>
@@ -100,7 +101,7 @@ export function DateTimeField({ label, value, min, onChange, testID }: { label: 
         <FieldButton testID={`${testID}-time`} icon="clock" text={texts.time} label={`${label}: ${t`Time`}`} open={open === "time"} onPress={pickTime} />
       </View>
       {ios && open ? (
-        <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden", alignItems: "center" }}>
+        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden", alignItems: "center" }}>
           <DateTimePicker
             testID={`${testID}-${open}-picker`}
             value={value}
@@ -124,8 +125,8 @@ export function DateTimeField({ label, value, min, onChange, testID }: { label: 
         </View>
       ) : null}
       <View testID={`${testID}-zone`} accessible accessibilityLabel={`${t`Time zone`}: ${zone}`} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        <Icon name="globe" size={14} color={palette.muted} />
-        <AText size={12} line={16} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Icon name="globe" size="sm" color={palette.muted} />
+        <AText variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
           {zone}
         </AText>
       </View>

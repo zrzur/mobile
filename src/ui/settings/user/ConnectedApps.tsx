@@ -103,17 +103,17 @@ function AppRow({ app, first, onRevoked }: { app: AuthorizedApp; first: boolean;
       <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Avatar url={avatar} name={name} size={36} />
         <View style={{ flex: 1, gap: 2 }}>
-          <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
             {name}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {scopes ? `${scopes} · ${connected}` : connected}
           </AText>
         </View>
       </View>
       {confirming ? (
         <View style={{ gap: 8 }}>
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             {t`${name} loses access to your account at once.`}
           </AText>
           <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>

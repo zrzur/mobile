@@ -13,13 +13,14 @@ import { discoverApi } from "./api";
 import { ListingBanner, MarkPill, TagRow } from "./Cards";
 import { useDiscoverLabels, usePermissionTitles } from "./labels";
 import { type BotInvite, type Listing, SENSITIVE, detailGroups, hasBit, listedCommands, listingBadge, listingMark, plainDescription, safeLink } from "./logic";
+import { radius } from "@/theme/tokens";
 
 /** A part of the page: a 15/700 heading and its content */
 function Part({ title, children, testID }: { title: string; children: React.ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ gap: 8 }} testID={testID}>
-      <AText size={15} line={22} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="body" weight="bold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {children}
@@ -32,12 +33,12 @@ export function Fact({ label, value, live }: { label: string; value: string; liv
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, minHeight: 32 }}>
-      <AText size={14} line={20} color={palette.muted}>
+      <AText variant="label" color={palette.muted}>
         {label}
       </AText>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1 }}>
-        {live ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.online }} /> : null}
-        <AText size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+        {live ? <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} /> : null}
+        <AText variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
           {value}
         </AText>
       </View>
@@ -120,19 +121,19 @@ export function BotDetail({
           <ListingBanner listing={listing} cdn={cdn} height={120} />
         </View>
         <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: -56, gap: 8 }}>
-          <View style={{ padding: 4, borderRadius: 999, backgroundColor: palette.frame }}>
+          <View style={{ padding: 4, borderRadius: radius.full, backgroundColor: palette.frame }}>
             <Avatar url={avatar} name={listing.name} size={88} />
           </View>
           {listingMark(listing) ? <MarkPill listing={listing} /> : null}
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-          <AText autoDir size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header" style={{ flexShrink: 1 }}>
+          <AText autoDir variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ flexShrink: 1 }}>
             {listing.name}
           </AText>
           {badge ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
               <BadgeMark id={badge} size={16} />
-              <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+              <AText variant="small" weight="semibold" color={palette.fg2}>
                 {t`Verified`}
               </AText>
             </View>
@@ -141,16 +142,16 @@ export function BotDetail({
 
         {firstLine ? (
           <Part title={t`In your chat`}>
-            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", gap: 12, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", gap: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
               <Avatar url={avatar} name={listing.name} size={40} />
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <AText size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+                  <AText variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
                     {listing.name}
                   </AText>
                   <BotLabel verified={listing.verified} />
                 </View>
-                <AText autoDir size={15} line={22} color={palette.fg2}>
+                <AText autoDir variant="body" color={palette.fg2}>
                   {firstLine}
                 </AText>
               </View>
@@ -164,11 +165,11 @@ export function BotDetail({
               <View style={{ gap: 8 }}>
                 {commands.items.map((command) => (
                   <View key={command.name} style={{ gap: 2 }}>
-                    <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ fontFamily: "monospace" }}>
+                    <AText variant="label" weight="semibold" color={palette.fg} style={{ fontFamily: "monospace" }}>
                       {`/${command.name}`}
                     </AText>
                     {command.description ? (
-                      <AText autoDir size={13} line={20} color={palette.fg2}>
+                      <AText autoDir variant="smallLoose" color={palette.fg2}>
                         {command.description}
                       </AText>
                     ) : null}
@@ -179,14 +180,14 @@ export function BotDetail({
               <>
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                   {commands.items.map((command) => (
-                    <View key={command.name} style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: palette.tonal }}>
-                      <AText size={13} line={20} color={palette.fg} style={{ fontFamily: "monospace" }}>
+                    <View key={command.name} style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: palette.tonal }}>
+                      <AText variant="smallLoose" color={palette.fg} style={{ fontFamily: "monospace" }}>
                         {`/${command.name}`}
                       </AText>
                     </View>
                   ))}
                 </View>
-                <AText size={12} line={16} color={palette.muted}>
+                <AText variant="caption" color={palette.muted}>
                   {t`Named in the bot's description.`}
                 </AText>
               </>
@@ -198,11 +199,11 @@ export function BotDetail({
           <Part title={t`About this bot`}>
             {listing.description?.trim() ? (
               // each line in its own direction (an Arabic line on the right in the English app)
-              <ParagraphText size={15} line={22} color={palette.fg2} selectable>
+              <ParagraphText variant="body" color={palette.fg2} selectable>
                 {listing.description.trim()}
               </ParagraphText>
             ) : (
-              <AText size={15} line={22} color={palette.muted}>
+              <AText variant="body" color={palette.muted}>
                 {t`No description yet.`}
               </AText>
             )}
@@ -224,13 +225,13 @@ export function BotDetail({
               <View style={{ gap: 12 }}>
                 {groups.map((group) => (
                   <View key={group.id} style={{ gap: 4 }}>
-                    <AText size={12} line={16} weight="bold" color={palette.muted}>
+                    <AText variant="caption" weight="bold" color={palette.muted}>
                       {titles.group(group.id)}
                     </AText>
                     {group.bits.map((bit) => (
                       <View key={bit} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 24 }}>
-                        <Icon name={SENSITIVE.includes(bit) ? "warning" : "check"} size={16} color={SENSITIVE.includes(bit) ? palette.warningText : palette.onlineText} />
-                        <AText size={14} line={20} color={palette.fg} style={{ flexShrink: 1 }}>
+                        <Icon name={SENSITIVE.includes(bit) ? "warning" : "check"} size="md" color={SENSITIVE.includes(bit) ? palette.warningText : palette.onlineText} />
+                        <AText variant="label" color={palette.fg} style={{ flexShrink: 1 }}>
                           {titles.name(bit)}
                         </AText>
                       </View>
@@ -238,13 +239,13 @@ export function BotDetail({
                   </View>
                 ))}
                 {sensitive ? (
-                  <AText size={12} line={16} color={palette.muted}>
+                  <AText variant="caption" color={palette.muted}>
                     {t`Lets the bot change the server or remove people.`}
                   </AText>
                 ) : null}
               </View>
             ) : (
-              <AText size={14} line={20} color={palette.fg2}>
+              <AText variant="label" color={palette.fg2}>
                 {t`The bot will not be granted any permissions.`}
               </AText>
             )}
@@ -252,18 +253,18 @@ export function BotDetail({
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                 {privacy ? (
                   <Pressable accessibilityRole="link" onPress={() => void openExternal(privacy)} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4 }}>
-                    <AText size={14} line={20} weight="semibold" color={palette.link}>
+                    <AText variant="label" weight="semibold" color={palette.link}>
                       {t`Privacy policy`}
                     </AText>
-                    <Icon name="arrow-square-out" size={16} color={palette.link} />
+                    <Icon name="arrow-square-out" size="md" color={palette.link} />
                   </Pressable>
                 ) : null}
                 {terms ? (
                   <Pressable accessibilityRole="link" onPress={() => void openExternal(terms)} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4 }}>
-                    <AText size={14} line={20} weight="semibold" color={palette.link}>
+                    <AText variant="label" weight="semibold" color={palette.link}>
                       {t`Terms of Service`}
                     </AText>
-                    <Icon name="arrow-square-out" size={16} color={palette.link} />
+                    <Icon name="arrow-square-out" size="md" color={palette.link} />
                   </Pressable>
                 ) : null}
               </View>

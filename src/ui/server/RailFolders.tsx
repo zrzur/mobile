@@ -17,6 +17,7 @@ import { deleteFolder, editFolder, FOLDER_COLOURS, type RailEntry, railEntries, 
 import { RailDraggable, useRailA11y, useRailDrag } from "./RailDrag";
 import { MODAL_GAP } from "./ulid";
 import { useFolders, useRailOrder } from "./useSyncedOptions";
+import { radius } from "@/theme/tokens";
 
 const isHex = (c?: string): c is string => !!c && /^#[0-9a-f]{6}$/i.test(c);
 
@@ -79,7 +80,7 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
   const label = useCallback(() => name, [name]);
 
   return (
-    <View testID={`rail-folder-${folder.id}`} style={{ alignItems: "center", gap: 8, paddingVertical: collapsed ? 0 : 6, borderRadius: 16, backgroundColor: collapsed ? "transparent" : colour ? alpha(colour, 0.18) : palette.navHover }}>
+    <View testID={`rail-folder-${folder.id}`} style={{ alignItems: "center", gap: 8, paddingVertical: collapsed ? 0 : 6, borderRadius: radius.tile, backgroundColor: collapsed ? "transparent" : colour ? alpha(colour, 0.18) : palette.navHover }}>
       {/* a resting finger lifts the folder to drag it; resting longer, or letting go, opens its menu */}
       <RailDraggable id={folder.id} label={label} onMenu={openMenu}>
       <Pressable
@@ -93,8 +94,8 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
         }}
         style={{ width: 54, height: 48, alignItems: "center", justifyContent: "center" }}
       >
-        {bar ? <View style={{ position: "absolute", start: -9, top: "50%", width: 3, height: bar === "selected" ? 32 : 8, marginTop: bar === "selected" ? -16 : -4, borderTopEndRadius: 4, borderBottomEndRadius: 4, backgroundColor: bar === "selected" ? palette.accent : palette.unread }} /> : null}
-        <View style={{ width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: collapsed ? (colour ? alpha(colour, 0.3) : palette.field) : "transparent" }}>
+        {bar ? <View style={{ position: "absolute", start: -9, top: "50%", width: 3, height: bar === "selected" ? 32 : 8, marginTop: bar === "selected" ? -16 : -4, borderTopEndRadius: radius.xs, borderBottomEndRadius: radius.xs, backgroundColor: bar === "selected" ? palette.accent : palette.unread }} /> : null}
+        <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: collapsed ? (colour ? alpha(colour, 0.3) : palette.field) : "transparent" }}>
           {collapsed && state.icons.length ? (
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, width: size * 2 + 2, justifyContent: "center", alignContent: "center" }}>
               {state.icons.map((s) => (
@@ -102,12 +103,12 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
               ))}
             </View>
           ) : (
-            <Icon name="folder" size={24} color={colour ?? palette.fg} />
+            <Icon name="folder" size="xxl" color={colour ?? palette.fg} />
           )}
         </View>
         {collapsed && state.mentions > 0 ? (
-          <View style={{ position: "absolute", top: -2, end: -2, minWidth: 16, height: 16, paddingHorizontal: 3, borderRadius: 8, backgroundColor: palette.mentionBadge, borderWidth: 2, borderColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
-            <AText size={10} line={12} weight="bold" color={palette.onAccent}>
+          <View style={{ position: "absolute", top: -2, end: -2, minWidth: 16, height: 16, paddingHorizontal: 3, borderRadius: radius.full, backgroundColor: palette.mentionBadge, borderWidth: 2, borderColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
+            <AText variant="tiny" weight="bold" color={palette.onAccent}>
               {state.mentions < 10 ? String(state.mentions) : "9+"}
             </AText>
           </View>
@@ -139,7 +140,7 @@ export function FolderGhost({ folder, servers }: { folder: ServerFolder; servers
   const colour = isHex(folder.colour) ? folder.colour : undefined;
   const size = state.icons.length > 2 ? 14 : 17;
   return (
-    <View style={{ width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: colour ? alpha(colour, 0.3) : palette.field }}>
+    <View style={{ width: 48, height: 48, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", backgroundColor: colour ? alpha(colour, 0.3) : palette.field }}>
       {state.icons.length ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2, width: size * 2 + 2, justifyContent: "center", alignContent: "center" }}>
           {state.icons.map((s) => (
@@ -147,7 +148,7 @@ export function FolderGhost({ folder, servers }: { folder: ServerFolder; servers
           ))}
         </View>
       ) : (
-        <Icon name="folder" size={24} color={colour ?? palette.fg} />
+        <Icon name="folder" size="xxl" color={colour ?? palette.fg} />
       )}
     </View>
   );
@@ -192,13 +193,13 @@ function FolderEditSheet({ folder, onClose }: { folder: ServerFolder; onClose: (
   return (
     <Sheet visible onClose={onClose} testID="folder-edit-sheet">
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="folder" size={22} color={palette.accentText} />
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+        <Icon name="folder" size="xl" color={palette.accentText} />
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Edit folder`}
         </AText>
       </View>
       <TextField label={t`Name`} value={name} onChangeText={setName} testID="folder-name" />
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Folder colour`}
       </AText>
       <View style={{ gap: 8 }}>
@@ -215,7 +216,7 @@ function FolderEditSheet({ folder, onClose }: { folder: ServerFolder; onClose: (
                   onPress={() => setColour(on ? undefined : value)}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: value, borderWidth: on ? 3 : 0, borderColor: palette.fg }} />
+                  <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: value, borderWidth: on ? 3 : 0, borderColor: palette.fg }} />
                 </Pressable>
               );
             })}
@@ -223,13 +224,13 @@ function FolderEditSheet({ folder, onClose }: { folder: ServerFolder; onClose: (
         ))}
       </View>
       {error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Pressable accessibilityRole="button" onPress={onClose} style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: "center" }}>
-          <AText size={15} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="bodyTight" weight="semibold" color={palette.fg2}>
             {t`Cancel`}
           </AText>
         </Pressable>

@@ -31,6 +31,7 @@ import {
 } from "../webhooks";
 import { PickerSheet, SelectField as SelectBox } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces (also used by Apps)                                    */
@@ -58,7 +59,7 @@ export function Segmented<T extends string>({
       testID={testID}
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={{ flexDirection: "row", alignSelf: "flex-start", padding: 2, gap: 2, borderRadius: 12, backgroundColor: palette.field, opacity: disabled ? 0.5 : 1 }}
+      style={{ flexDirection: "row", alignSelf: "flex-start", padding: 2, gap: 2, borderRadius: radius.card, backgroundColor: palette.field, opacity: disabled ? 0.5 : 1 }}
     >
       {options.map((o) => {
         const on = o.value === value;
@@ -74,13 +75,13 @@ export function Segmented<T extends string>({
             style={({ pressed }) => ({
               minHeight: 44,
               paddingHorizontal: 16,
-              borderRadius: 10,
+              borderRadius: radius.md,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: on ? palette.tonal : pressed ? palette.navSelected : "transparent",
             })}
           >
-            <AText size={14} line={20} weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2}>
+            <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2}>
               {o.label}
             </AText>
           </Pressable>
@@ -99,10 +100,10 @@ export function BotTag({ official, verified }: { official?: boolean; verified?: 
     <View
       accessible
       accessibilityLabel={spoken ?? (official ? t`Official bot` : t`Bot`)}
-      style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 6, minHeight: 18, borderRadius: 6, backgroundColor: palette.accent, alignSelf: "center" }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 6, minHeight: 18, borderRadius: radius.sm, backgroundColor: palette.accent, alignSelf: "center" }}
     >
-      {official ? <Icon name="shield-check" size={12} color={palette.onAccent} /> : verified ? <Icon name="check" size={12} color={palette.onAccent} /> : null}
-      <AText size={11} line={16} weight="semibold" color={palette.onAccent}>
+      {official ? <Icon name="shield-check" size="xs" color={palette.onAccent} /> : verified ? <Icon name="check" size="xs" color={palette.onAccent} /> : null}
+      <AText variant="microLoose" weight="semibold" color={palette.onAccent}>
         {official ? t`Official bot` : t`Bot`}
       </AText>
     </View>
@@ -115,7 +116,7 @@ export function SelectField({ label, hideLabel, value, onPress, disabled, testID
   return (
     <View style={{ gap: 8 }}>
       {hideLabel ? null : (
-        <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
           {label}
         </AText>
       )}
@@ -130,13 +131,13 @@ export function NoteRow({ icon, title, description, danger, action }: { icon?: I
   return (
     <RowGroup>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16 }}>
-        {icon ? <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconNeutral} /> : null}
+        {icon ? <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} /> : null}
         <View style={{ flex: 1, gap: 2 }}>
-          <AText size={16} line={22} weight="medium" color={danger ? palette.danger : palette.fg}>
+          <AText variant="bodyLarge" weight="medium" color={danger ? palette.danger : palette.fg}>
             {title}
           </AText>
           {description ? (
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {description}
             </AText>
           ) : null}
@@ -161,13 +162,13 @@ export function RowButton({ label, onPress, disabled, danger, testID }: { label:
       style={({ pressed }) => ({
         minHeight: 44,
         paddingHorizontal: 12,
-        borderRadius: 10,
+        borderRadius: radius.md,
         justifyContent: "center",
         opacity: disabled ? 0.5 : 1,
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <AText size={14} line={20} weight="semibold" color={palette.danger}>
+      <AText variant="label" weight="semibold" color={palette.danger}>
         {label}
       </AText>
     </Pressable>
@@ -179,11 +180,11 @@ function GroupTitle({ title, description }: { title: string; description?: strin
   const { palette } = useTheme();
   return (
     <View style={{ gap: 4 }}>
-      <AText size={15} line={20} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="bodyTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {description ? (
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {description}
         </AText>
       ) : null}
@@ -213,7 +214,7 @@ function Dialog({
   const { palette } = useTheme();
   return (
     <SheetModal visible={visible} onClose={onClose} testID={testID} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {title}
           </AText>
           {children}
@@ -278,11 +279,11 @@ function WebhookRow({
           <Avatar url={f.avatar} name={f.name} size={24} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <AText size={16} line={22} weight="medium" color={palette.fg}>
+          <AText variant="bodyLarge" weight="medium" color={palette.fg}>
             {f.name}
           </AText>
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-            <AText size={13} line={18} color={palette.muted} style={{ flexShrink: 1 }}>
+            <AText variant="small" color={palette.muted} style={{ flexShrink: 1 }}>
               {webhookFacts(i18n, { creator: f.creator, createdAt: f.createdAt, lastUsed: f.lastUsed })}
             </AText>
             {f.bot ? <BotTag official={f.official} verified={f.verified} /> : null}
@@ -498,7 +499,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         <RowGroup>
           <View style={{ padding: 16, gap: 16 }}>
             {channels.length === 0 ? (
-              <AText size={14} line={20} color={palette.fg2}>
+              <AText variant="label" color={palette.fg2}>
                 {t`There is no channel where you can manage webhooks.`}
               </AText>
             ) : (
@@ -525,14 +526,14 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
       </View>
 
       {status ? (
-        <AText size={14} line={20} color={palette.fg2} accessibilityLiveRegion="polite" testID="webhook-status">
+        <AText variant="label" color={palette.fg2} accessibilityLiveRegion="polite" testID="webhook-status">
           {status}
         </AText>
       ) : null}
       {actionError ? (
         <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-          <Icon name="warning-circle" size={16} color={palette.danger} />
-          <AText size={14} line={20} color={palette.danger} style={{ flex: 1 }}>
+          <Icon name="warning-circle" size="md" color={palette.danger} />
+          <AText variant="label" color={palette.danger} style={{ flex: 1 }}>
             {actionError}
           </AText>
         </View>
@@ -618,7 +619,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
           { label: t`Done`, onPress: () => setFresh(null), testID: "webhook-address-done" },
         ]}
       >
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {t`Copy it now: it is not shown again. Anyone who has it can post here, so keep it private.`}
         </AText>
         <TextField label={t`Webhook address`} value={fresh?.url ?? ""} editable={false} selectTextOnFocus multiline style={{ writingDirection: "ltr" }} testID="webhook-address-field" />
@@ -636,21 +637,21 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         ]}
       >
         <View style={{ gap: 8 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Webhook icon`}
           </AText>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
             <Pressable accessibilityRole="button" accessibilityLabel={t`Webhook icon`} onPress={() => void pickIcon()} testID="webhook-icon" style={{ width: 64, height: 64, alignItems: "center", justifyContent: "center" }}>
               {editShownIcon ? <Avatar url={editShownIcon} name={editName} size={64} /> : (
-                <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
-                  <Icon name="image" size={24} color={palette.iconMuted} />
+                <View style={{ width: 64, height: 64, borderRadius: radius.full, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
+                  <Icon name="image" size="xxl" color={palette.iconMuted} />
                 </View>
               )}
             </Pressable>
             {editShownIcon ? <RowButton label={t`Remove`} danger onPress={() => setEditIcon(null)} testID="webhook-icon-remove" /> : null}
           </View>
           {iconError ? (
-            <AText size={12} line={16} weight="medium" color={palette.danger} accessibilityRole="alert">
+            <AText variant="caption" weight="medium" color={palette.danger} accessibilityRole="alert">
               {iconError}
             </AText>
           ) : null}

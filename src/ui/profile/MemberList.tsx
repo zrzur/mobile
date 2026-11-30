@@ -28,6 +28,7 @@ import { MemberPlate } from "./MemberPlate";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
 import { openProfile, openUserMenu } from "./store";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -105,7 +106,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <AText autoDir size={14} line={20} weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), halo]}>
+            <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), halo]}>
               {p.name}
             </AText>
             {p.bot ? <BotLabel official={p.officialBot} verified={p.verifiedBot} /> : null}
@@ -116,11 +117,11 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
             ) : null}
             {p.timedOut && canModerate ? (
               <View accessible accessibilityRole="image" accessibilityLabel={t`Timed out`}>
-                <Icon name="timer" size={14} color={palette.muted} />
+                <Icon name="timer" size="sm" color={palette.muted} />
               </View>
             ) : null}
           </View>
-          <AText autoDir size={12} line={16} color={ink?.color ?? base} numberOfLines={1} style={halo}>
+          <AText autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
             {status}
           </AText>
         </View>
@@ -199,8 +200,8 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
       accessibilityRole="header"
       style={{ height: MEMBER_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
-      {icon ? <Image source={{ uri: icon }} style={{ width: 16, height: 16, borderRadius: 4, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      <AText autoDir size={boxed ? 13 : 12} line={18} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+      {icon ? <Image source={{ uri: icon }} style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+      <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {`${name} – ${count}`}
       </AText>
     </View>
@@ -373,7 +374,7 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
           {item.kind === "title" ? (
             // web MemberTitle: 12 px above, 16 in, 13/600 muted
             <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
-              <AText size={13} line={18} weight="semibold" color={palette.muted}>
+              <AText variant="small" weight="semibold" color={palette.muted}>
                 {t`${plural(item.count, { one: "# member", other: "# members" })}`}
               </AText>
             </View>

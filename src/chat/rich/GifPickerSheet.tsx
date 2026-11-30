@@ -25,6 +25,7 @@ import {
   stillOf,
 } from "./gifs";
 import { RText, RichSheet, withAlpha } from "./parts";
+import { radius } from "@/theme/tokens";
 
 type Results = { key: string; pages: KlipyPage[]; error?: boolean };
 type Categories = { key: string; list: KlipyCategory[]; cover?: string; error?: boolean };
@@ -44,13 +45,13 @@ function PickerState({ icon, title, children, action }: { icon: IconName; title:
   const { palette } = useTheme();
   return (
     <View accessibilityRole="text" accessibilityLiveRegion="polite" style={{ minHeight: 140, alignItems: "center", justifyContent: "center", gap: 12, paddingVertical: 16, paddingHorizontal: 16 }}>
-      <View style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
-        <Icon name={icon} size={30} color={palette.muted} />
+      <View style={{ width: 48, height: 48, borderRadius: radius.card, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
+        <Icon name={icon} size="hero" color={palette.muted} />
       </View>
-      <RText size={16} line={22} weight="bold" color={palette.fg} style={{ textAlign: "center" }}>
+      <RText variant="bodyLarge" weight="bold" color={palette.fg} style={{ textAlign: "center" }}>
         {title}
       </RText>
-      <RText size={13} line={20} color={palette.muted} style={{ textAlign: "center", maxWidth: 290 }}>
+      <RText variant="smallLoose" color={palette.muted} style={{ textAlign: "center", maxWidth: 290 }}>
         {children}
       </RText>
       {action ? (
@@ -72,7 +73,7 @@ function CategoryTile({ label, image, width, trending, onPress }: { label: React
       style={({ pressed }) => ({
         width,
         height: width / 2,
-        borderRadius: 8,
+        borderRadius: radius.row,
         overflow: "hidden",
         borderWidth: 1,
         borderColor: pressed ? palette.accent : "transparent",
@@ -93,7 +94,7 @@ function CategoryTile({ label, image, width, trending, onPress }: { label: React
         />
       ) : null}
       <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: trending && !image ? palette.overlayShadeFaint : palette.overlayShadeStrong }} />
-      <RText size={14} line={20} weight="bold" color={palette.onOverlay} style={{ textAlign: "center" }} numberOfLines={2}>
+      <RText variant="label" weight="bold" color={palette.onOverlay} style={{ textAlign: "center" }} numberOfLines={2}>
         {label}
       </RText>
     </Pressable>
@@ -120,7 +121,7 @@ function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number;
         width,
         height,
         marginBottom: 8,
-        borderRadius: 8,
+        borderRadius: radius.row,
         overflow: "hidden",
         borderWidth: 1,
         borderColor: pressed ? palette.accent : "transparent",
@@ -141,7 +142,7 @@ function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number;
           onError={() => setFailed(true)}
         />
       ) : (
-        <Icon name="gif" size={28} color={palette.muted} />
+        <Icon name="gif" size="hero" color={palette.muted} />
       )}
     </Pressable>
   );
@@ -267,7 +268,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     body = (
       <View accessibilityRole="progressbar" accessibilityLabel={t`Loading GIFs`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {Array.from({ length: 8 }, (_, i) => (
-          <View key={i} style={{ width: column, height: 112, borderRadius: 8, backgroundColor: palette.field }} />
+          <View key={i} style={{ width: column, height: 112, borderRadius: radius.row, backgroundColor: palette.field }} />
         ))}
       </View>
     );
@@ -314,7 +315,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
             </View>
           ))}
         </View>
-        {more ? <View style={{ height: 112, borderRadius: 8, backgroundColor: palette.field }} /> : null}
+        {more ? <View style={{ height: 112, borderRadius: radius.row, backgroundColor: palette.field }} /> : null}
       </>
     );
   }
@@ -330,7 +331,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
               onPress={reset}
               style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", marginStart: -8 }}
             >
-              <Icon name="arrow-left" size={18} color={palette.fg2} />
+              <Icon name="arrow-left" size="menu" color={palette.fg2} />
             </Pressable>
           ) : null}
           <SearchField testID="gif-search" value={filter} onChange={type} placeholder={t`Search KLIPY`} />
@@ -347,7 +348,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
           {body}
         </ScrollView>
         {enabled ? (
-          <RText size={11} line={16} color={palette.muted} style={{ textAlign: "center", paddingTop: 8 }}>
+          <RText variant="microLoose" color={palette.muted} style={{ textAlign: "center", paddingTop: 8 }}>
             Powered by KLIPY
           </RText>
         ) : null}

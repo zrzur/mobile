@@ -12,6 +12,7 @@ import { Button } from "@/ui/kit/Button";
 import { ChromeScale } from "@/ui/kit/fontScale";
 
 import { Tabs } from "./userParts";
+import { radius } from "@/theme/tokens";
 
 /**
  * Small pieces shared by the Profile, Sessions, Connections, Connected apps
@@ -32,16 +33,16 @@ export function LoadError({ title, error, onRetry, testID }: { title: string; er
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8 }}>
+    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
       <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
         <View style={{ marginTop: 2 }}>
-          <Icon name="warning-circle" size={16} color={palette.danger} />
+          <Icon name="warning-circle" size="md" color={palette.danger} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <AText size={15} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="bodyTight" weight="semibold" color={palette.fg}>
             {title}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {describeError(error)}
           </AText>
         </View>
@@ -92,7 +93,7 @@ export function OutlinedButton({
             style={{
               minHeight: 36,
               paddingHorizontal: 12,
-              borderRadius: 10,
+              borderRadius: radius.md,
               borderWidth: 1,
               borderColor: palette.outlineBorder,
               flexDirection: "row",
@@ -103,8 +104,8 @@ export function OutlinedButton({
               transform: [{ scale: pressed && !disabled && !busy ? 0.98 : 1 }],
             }}
           >
-            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size={16} color={colour} /> : null}
-            <AText size={14} line={20} weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
+            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size="md" color={colour} /> : null}
+            <AText variant="label" weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
               {label}
             </AText>
           </View>
@@ -146,7 +147,7 @@ export function TextButton({
         minHeight: 44,
         minWidth: 44,
         paddingHorizontal: 8,
-        borderRadius: 10,
+        borderRadius: radius.md,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -155,8 +156,8 @@ export function TextButton({
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      {icon ? <Icon name={icon} size={16} color={colour} /> : null}
-      <AText size={14} line={20} weight="semibold" color={colour}>
+      {icon ? <Icon name={icon} size="md" color={colour} /> : null}
+      <AText variant="label" weight="semibold" color={colour}>
         {label}
       </AText>
     </Pressable>
@@ -173,8 +174,8 @@ export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutr
   const { palette } = useTheme();
   const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg2;
   return (
-    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.pill, alignSelf: "flex-start" }}>
-      <AText size={12} line={16} weight="semibold" color={colour}>
+    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.pill, alignSelf: "flex-start" }}>
+      <AText variant="caption" weight="semibold" color={colour}>
         {label}
       </AText>
     </View>
@@ -185,7 +186,7 @@ export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutr
 export function Note({ children, testID }: { children: ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
-    <AText testID={testID} size={13} line={18} color={palette.muted}>
+    <AText testID={testID} variant="small" color={palette.muted}>
       {children}
     </AText>
   );
@@ -241,7 +242,7 @@ export function CheckRow({
         style={{
           width: 20,
           height: 20,
-          borderRadius: 4,
+          borderRadius: radius.xs,
           borderWidth: 2,
           borderColor: checked ? palette.accent : palette.borderStrong,
           backgroundColor: checked ? palette.accent : "transparent",
@@ -304,20 +305,20 @@ export function NavRow({
     >
       {leading ?? (icon ? (
         <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconNeutral} />
+          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
         </View>
       ) : null)}
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={14} line={20} weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
+        <AText variant="label" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
       </View>
-      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size={16} color={palette.iconMuted} />
+      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size="md" color={palette.iconMuted} />
     </Pressable>
   );
 }
@@ -327,8 +328,8 @@ export function EmptyRow({ children, icon }: { children: string; icon?: IconName
   const { palette } = useTheme();
   return (
     <View style={{ minHeight: 52, paddingVertical: 16, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size={20} color={palette.muted} /> : null}
-      <AText size={14} line={20} color={palette.muted} style={{ flex: 1 }}>
+      {icon ? <Icon name={icon} size="lg" color={palette.muted} /> : null}
+      <AText variant="label" color={palette.muted} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -350,7 +351,7 @@ export function Toast({ text, testID = "settings-toast" }: { text: string | null
         start: 16,
         end: 16,
         bottom: 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         paddingVertical: 12,
         paddingHorizontal: 16,
         backgroundColor: palette.floating,
@@ -363,7 +364,7 @@ export function Toast({ text, testID = "settings-toast" }: { text: string | null
         elevation: 12,
       }}
     >
-      <AText size={14} line={20} weight="medium" color={palette.fg}>
+      <AText variant="label" weight="medium" color={palette.fg}>
         {text}
       </AText>
     </View>

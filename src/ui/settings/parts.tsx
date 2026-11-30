@@ -13,6 +13,7 @@ import { haptics } from "@/ui/kit/haptics";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
+import { radius } from "@/theme/tokens";
 
 /**
  * A settings page as the web shows it on a phone: "← Settings" on top, the
@@ -55,7 +56,7 @@ export function SettingsPage({
                 paddingStart: 8,
                 paddingEnd: 12,
                 marginStart: -8,
-                borderRadius: 10,
+                borderRadius: radius.md,
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 8,
@@ -63,16 +64,16 @@ export function SettingsPage({
                 backgroundColor: pressed ? palette.navHover : "transparent",
               })}
             >
-              <Icon name="arrow-left" size={20} color={palette.muted} />
-              <AText size={15} line={20} weight="semibold" color={palette.muted}>
+              <Icon name="arrow-left" size="lg" color={palette.muted} />
+              <AText variant="bodyTight" weight="semibold" color={palette.muted}>
                 {backLabel ?? t`Settings`}
               </AText>
             </Pressable>
-            <AText size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header">
+            <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
               {title}
             </AText>
             {description ? (
-              <AText size={15} line={24} color={palette.fg2}>
+              <AText variant="bodyLoose" color={palette.fg2}>
                 {description}
               </AText>
             ) : null}
@@ -107,11 +108,11 @@ export function SettingsSection({
       {/* a wide aside (a button) moves under the title on a narrow phone */}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2} accessibilityRole="header">
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
             {title}
           </AText>
           {description ? (
-            <AText size={13} line={20} color={palette.fg2}>
+            <AText variant="smallLoose" color={palette.fg2}>
               {description}
             </AText>
           ) : null}
@@ -119,7 +120,7 @@ export function SettingsSection({
         {aside}
       </View>
       {readOnly ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {t`You can see this but not change it. It needs the permission "${readOnly}".`}
         </AText>
       ) : null}
@@ -151,14 +152,14 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
         style={{
           width: 40,
           height: 24,
-          borderRadius: 12,
+          borderRadius: radius.card,
           paddingHorizontal: 4,
           backgroundColor: value ? palette.accent : palette.borderStrong,
           alignItems: value ? "flex-end" : "flex-start",
           justifyContent: "center",
         }}
       >
-        <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: palette.knob }} />
+        <View style={{ width: 16, height: 16, borderRadius: radius.full, backgroundColor: palette.knob }} />
       </View>
     </Pressable>
   );
@@ -182,15 +183,15 @@ export function ControlRow({ title, description, control, icon, first }: { title
     >
       {icon ? (
         <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size={20} color={palette.iconNeutral} />
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
         </View>
       ) : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={14} line={20} weight="medium" color={palette.fg}>
+        <AText variant="label" weight="medium" color={palette.fg}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
@@ -218,11 +219,11 @@ export function Choices<T extends string>({
   return (
     <View style={{ gap: 8 }}>
       {label ? (
-        <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
           {label}
         </AText>
       ) : null}
-      <View accessibilityRole="radiogroup" style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden", opacity: disabled ? 0.6 : 1 }}>
+      <View accessibilityRole="radiogroup" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden", opacity: disabled ? 0.6 : 1 }}>
         {options.map((o, i) => {
           const on = o.value === value;
           return (
@@ -250,17 +251,17 @@ export function Choices<T extends string>({
               })}
             >
               <View style={{ flex: 1, gap: 2 }}>
-                <AText size={14} line={20} weight="medium" color={palette.fg}>
+                <AText variant="label" weight="medium" color={palette.fg}>
                   {o.title}
                 </AText>
                 {o.text ? (
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {o.text}
                   </AText>
                 ) : null}
               </View>
-              <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-                {on ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+              <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+                {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
               </View>
             </Pressable>
           );
@@ -276,8 +277,8 @@ export function InlineError({ message }: { message?: string }) {
   if (!message) return null;
   return (
     <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, alignItems: "center", paddingTop: 8 }}>
-      <Icon name="warning-circle" size={16} color={palette.danger} />
-      <AText size={13} line={18} color={palette.danger} style={{ flex: 1 }}>
+      <Icon name="warning-circle" size="md" color={palette.danger} />
+      <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
         {message}
       </AText>
     </View>
@@ -319,7 +320,7 @@ export function SaveBar({
         start: 16,
         end: 16,
         bottom: 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         padding: 12,
         gap: 8,
         backgroundColor: palette.floating,
@@ -334,13 +335,13 @@ export function SaveBar({
     >
       {error ? (
         <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-          <Icon name="warning-circle" size={16} color={palette.danger} />
-          <AText size={13} line={18} color={palette.danger} style={{ flex: 1 }}>
+          <Icon name="warning-circle" size="md" color={palette.danger} />
+          <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
             {error}
           </AText>
         </View>
       ) : (
-        <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="label" weight="semibold" color={palette.fg}>
           {t`Unsaved changes`}
         </AText>
       )}
@@ -406,19 +407,19 @@ export function ConfirmDialog({
   return (
     // the shared sheet frame: springs in, drags down to dismiss, rides the keyboard (typed confirmation)
     <SheetModal visible={visible} onClose={onClose} testID="confirm-dialog" role="alert" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <AText size={18} line={26} weight="bold" color={palette.header}>
+          <AText variant="subheading" weight="bold" color={palette.header}>
             {title}
           </AText>
           {text ? (
-            <AText size={15} line={22} color={palette.fg2}>
+            <AText variant="body" color={palette.fg2}>
               {text}
             </AText>
           ) : null}
           {children}
           {error ? (
-            <View style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-              <Icon name="warning-circle" size={16} color={palette.danger} />
-              <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+            <View style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <Icon name="warning-circle" size="md" color={palette.danger} />
+              <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                 {error}
               </AText>
             </View>

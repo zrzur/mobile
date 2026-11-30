@@ -15,6 +15,7 @@ import { openExternal } from "@/ui/kit/openLink";
 import { copyToClipboard, saveToPhotos, shareFile } from "@/ui/kit/share";
 import { useClient } from "@/client/ClientProvider";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
+import { radius } from "@/theme/tokens";
 
 /** A viewer item from a message: what Report attachment needs (message rows pass it; embeds have none) */
 export type MessageViewerItem = ViewerItem & { messageId?: string; authorId?: string; serverId?: string };
@@ -32,9 +33,9 @@ function BarButton({ icon, label, onPress, testID }: { icon: IconName; label: st
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={4}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? DARK.tonal : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? DARK.tonal : "transparent" })}
     >
-      <Icon name={icon} size={22} color={INK} />
+      <Icon name={icon} size="xl" color={INK} />
     </Pressable>
   );
 }
@@ -48,8 +49,8 @@ function MenuRow({ icon, label, onPress, danger, testID }: { icon: IconName; lab
       onPress={onPress}
       style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? DARK.tonal : "transparent" })}
     >
-      <Icon name={icon} size={20} color={ink} />
-      <AText size={15} line={20} weight="medium" color={ink}>
+      <Icon name={icon} size="lg" color={ink} />
+      <AText variant="bodyTight" weight="medium" color={ink}>
         {label}
       </AText>
     </Pressable>
@@ -103,8 +104,8 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
               <AudioAttachment uri={it.url} name={it.name} size={it.size} />
             ) : (
               <View style={{ alignItems: "center", gap: 12 }}>
-                <Icon name="file" size={48} color={INK} />
-                <AText size={16} line={22} weight="medium" color={INK} style={{ textAlign: "center" }}>
+                <Icon name="file" size="art" color={INK} />
+                <AText variant="bodyLarge" weight="medium" color={INK} style={{ textAlign: "center" }}>
                   {it.name ?? ""}
                 </AText>
               </View>
@@ -143,15 +144,15 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
           >
             <BarButton icon="x" label={t`Close`} onPress={onClose} testID="viewer-close" />
             <View style={{ flex: 1, minWidth: 0 }}>
-              <AText autoDir size={15} line={20} weight="semibold" color={INK} numberOfLines={1}>
+              <AText autoDir variant="bodyTight" weight="semibold" color={INK} numberOfLines={1}>
                 {item?.name ?? ""}
               </AText>
               {note ? (
-                <AText size={12} line={16} color={DARK.onlineText}>
+                <AText variant="caption" color={DARK.onlineText}>
                   {note}
                 </AText>
               ) : items.length > 1 ? (
-                <AText size={12} line={16} color={DARK.muted}>
+                <AText variant="caption" color={DARK.muted}>
                   {`${page + 1} / ${items.length}`}
                 </AText>
               ) : null}
@@ -166,7 +167,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
         {bars && more && item ? (
           <View
             testID="viewer-menu"
-            style={{ position: "absolute", top: insets.top + 56, end: 8, minWidth: 220, paddingVertical: 4, borderRadius: 14, overflow: "hidden", backgroundColor: DARK.floating, borderWidth: 1, borderColor: DARK.popoverBorder }}
+            style={{ position: "absolute", top: insets.top + 56, end: 8, minWidth: 220, paddingVertical: 4, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.floating, borderWidth: 1, borderColor: DARK.popoverBorder }}
           >
             <MenuRow
               icon="arrow-square-out"

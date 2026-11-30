@@ -29,6 +29,7 @@ import {
 import { InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
 import type { RoleInfo } from "./data";
 import { MemberPickerSheet } from "./MemberPickerSheet";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -53,11 +54,11 @@ function Row({ first, lead, title, titleColour, description, control, testID, ex
     <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
       <View style={{ width: 24, alignItems: "center" }}>{lead}</View>
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={titleColour ?? palette.fg} numberOfLines={wrap ? undefined : 2}>
+        <AText variant="bodyLarge" weight="medium" color={titleColour ?? palette.fg} numberOfLines={wrap ? undefined : 2}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
@@ -120,7 +121,7 @@ export function VisibilitySection({
         <Row
           first
           testID={`${testID}-private-row`}
-          lead={<Icon name={isPrivate ? "lock-simple" : "globe"} size={20} color={palette.iconNeutral} />}
+          lead={<Icon name={isPrivate ? "lock-simple" : "globe"} size="lg" color={palette.iconNeutral} />}
           title={words.privateTitle}
           description={isPrivate ? words.privateOn : words.privateOff}
           extra={<InlineError message={error} />}
@@ -134,7 +135,7 @@ export function VisibilitySection({
             <Row
               key={role.id}
               testID={`${testID}-role-${role.id}`}
-              lead={<View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: HEX.test(role.colour ?? "") ? role.colour : "transparent", borderWidth: role.colour ? 0 : 1, borderColor: palette.borderStrong }} />}
+              lead={<View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: HEX.test(role.colour ?? "") ? role.colour : "transparent", borderWidth: role.colour ? 0 : 1, borderColor: palette.borderStrong }} />}
               title={role.name}
               titleColour={HEX.test(role.colour ?? "") ? role.colour : undefined}
               description={admin ? words.administrator : visible ? words.roleSees : words.roleHidden}
@@ -150,7 +151,7 @@ export function VisibilitySection({
                     onPress={() => void setRole(role, false)}
                     style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: "center" }}
                   >
-                    <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+                    <AText variant="label" weight="semibold" color={palette.accentText}>
                       {t`Hide`}
                     </AText>
                   </Pressable>
@@ -162,7 +163,7 @@ export function VisibilitySection({
           );
         })}
         {more?.({ isPrivate })}
-        <Row wrap lead={<Icon name="crown" size={20} color={palette.iconNeutral} />} title={words.owner} />
+        <Row wrap lead={<Icon name="crown" size="lg" color={palette.iconNeutral} />} title={words.owner} />
       </RowGroup>
     </SettingsSection>
   );
@@ -269,7 +270,7 @@ export function ChannelPeople({ channel, members, isPrivate, canEdit, ownerId }:
     <>
       <Row
         testID="channel-people"
-        lead={<Icon name="users" size={20} color={palette.iconNeutral} />}
+        lead={<Icon name="users" size="lg" color={palette.iconNeutral} />}
         title={t`People`}
         description={isPrivate ? t`People you add here can see it, whatever their roles.` : t`These people can't see it, whatever their roles allow.`}
         control={isPrivate && canEdit ? <SmallButton testID="channel-people-add" label={picking ? t`Close` : t`Add people`} onPress={() => setPicking((v) => !v)} /> : null}
@@ -302,7 +303,7 @@ export function ChannelPeople({ channel, members, isPrivate, canEdit, ownerId }:
                     onPress={() => void remove(id)}
                     style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: "center" }}
                   >
-                    <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+                    <AText variant="label" weight="semibold" color={palette.accentText}>
                       {t`Remove`}
                     </AText>
                   </Pressable>

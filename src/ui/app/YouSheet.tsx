@@ -18,6 +18,7 @@ import { Icon } from "../Icon";
 import { Button } from "../kit/Button";
 import { AText } from "../kit/Text";
 import { GroupRow, RowGroup, Sheet } from "./parts";
+import { radius } from "@/theme/tokens";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -63,18 +64,18 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   return (
     <Sheet visible={visible} onClose={onClose} testID="you-sheet">
       {me ? (
-        <View style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 12 }}>
+        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
             <Avatar url={me.url} name={me.name} size={64} presence={me.presence as never} />
             <View style={{ flex: 1 }}>
-              <AText autoDir size={18} line={24} weight="bold" color={palette.header} numberOfLines={1}>
+              <AText autoDir variant="subheadingTight" weight="bold" color={palette.header} numberOfLines={1}>
                 {me.name}
               </AText>
-              <AText autoDir size={14} line={20} color={palette.muted} numberOfLines={1}>
+              <AText autoDir variant="label" color={palette.muted} numberOfLines={1}>
                 {me.username}#{me.tag}
               </AText>
               {me.status ? (
-                <AText autoDir size={14} line={20} color={palette.fg2} numberOfLines={2}>
+                <AText autoDir variant="label" color={palette.fg2} numberOfLines={2}>
                   {me.status}
                 </AText>
               ) : null}
@@ -87,7 +88,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
       <RowGroup>
         <GroupRow
           first
-          leading={<View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: presenceColour(palette, me?.presence ?? "Online") }} />}
+          leading={<View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: presenceColour(palette, me?.presence ?? "Online") }} />}
           label={t`Status`}
           value={label[me?.presence ?? "Online"] ?? t`Online`}
           end={statusOpen ? "caret-up" : "caret-down"}
@@ -116,10 +117,10 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <AText size={16} line={22} color={palette.fg} style={{ flex: 1 }}>
+                <AText variant="bodyLarge" color={palette.fg} style={{ flex: 1 }}>
                   {label[p]}
                 </AText>
-                {me?.presence === p ? <Icon name="check-circle" size={18} color={palette.accentText} /> : null}
+                {me?.presence === p ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
               </Pressable>
             ))
           : null}

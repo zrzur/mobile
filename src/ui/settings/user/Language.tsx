@@ -16,6 +16,7 @@ import { useDevicePrefs } from "./devicePrefs";
 import { NavRow } from "./userParts";
 import { DATETIME_DEFAULTS, DATETIME_KEY, DATE_FORMATS, TIME_FORMATS, formatPattern } from "./userPrefs";
 import { openExternal } from "@/ui/kit/openLink";
+import { radius } from "@/theme/tokens";
 
 /** The language's name in the app language ("Arabisch"), when the device knows it */
 function localName(code: string, inLocale: string): string {
@@ -67,8 +68,8 @@ export function LanguagePage() {
   };
 
   const badge = (locale: Locale) => (
-    <View style={{ minWidth: 36, height: 24, paddingHorizontal: 8, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: palette.pill }}>
-      <AText size={12} line={16} weight="semibold" color={palette.fg2}>
+    <View style={{ minWidth: 36, height: 24, paddingHorizontal: 8, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: palette.pill }}>
+      <AText variant="caption" weight="semibold" color={palette.fg2}>
         {LOCALE_NAMES[locale].code}
       </AText>
     </View>
@@ -87,16 +88,16 @@ export function LanguagePage() {
           >
             {badge(current)}
             <View style={{ flex: 1 }}>
-              <AText size={14} line={20} weight="medium" color={palette.fg}>
+              <AText variant="label" weight="medium" color={palette.fg}>
                 {LOCALE_NAMES[current].name}
               </AText>
               {localName(current, i18n.locale) && localName(current, i18n.locale) !== LOCALE_NAMES[current].name ? (
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {localName(current, i18n.locale)}
                 </AText>
               ) : null}
             </View>
-            <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+            <AText variant="label" weight="semibold" color={palette.accentText}>
               {open ? t`Close` : t`Change`}
             </AText>
           </Pressable>
@@ -106,12 +107,12 @@ export function LanguagePage() {
                 <SearchField value={query} onChange={setQuery} placeholder={t`Search languages`} testID="language-search" />
               </View>
               {shown.length === 0 ? (
-                <AText size={14} line={20} color={palette.muted}>
+                <AText variant="label" color={palette.muted}>
                   {t`No language matches “${query}”.`}
                 </AText>
               ) : (
                 <View style={{ gap: 8 }}>
-                  <AText size={13} line={18} weight="semibold" color={palette.muted}>
+                  <AText variant="small" weight="semibold" color={palette.muted}>
                     {t`Fully translated`}
                   </AText>
                   <View accessibilityRole="radiogroup" accessibilityLabel={t`Language`}>
@@ -127,20 +128,20 @@ export function LanguagePage() {
                           aria-checked={on}
                           disabled={!!busy}
                           onPress={() => choose(locale)}
-                          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 8, borderRadius: 10, backgroundColor: pressed || on ? palette.navSelected : "transparent" })}
+                          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 8, borderRadius: radius.md, backgroundColor: pressed || on ? palette.navSelected : "transparent" })}
                         >
                           {badge(locale)}
                           <View style={{ flex: 1 }}>
-                            <AText size={14} line={20} weight={on ? "semibold" : "medium"} color={palette.fg}>
+                            <AText variant="label" weight={on ? "semibold" : "medium"} color={palette.fg}>
                               {LOCALE_NAMES[locale].name}
                             </AText>
                             {other && other !== LOCALE_NAMES[locale].name ? (
-                              <AText size={13} line={18} color={palette.muted}>
+                              <AText variant="small" color={palette.muted}>
                                 {other}
                               </AText>
                             ) : null}
                           </View>
-                          {busy === locale ? <ActivityIndicator size="small" color={palette.muted} /> : on ? <Icon name="check-circle" size={18} color={palette.accentText} /> : null}
+                          {busy === locale ? <ActivityIndicator size="small" color={palette.muted} /> : on ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
                         </Pressable>
                       );
                     })}
@@ -155,10 +156,10 @@ export function LanguagePage() {
       <SettingsSection title={t`Date and time`}>
         <RowGroup>
           <Pressable testID="language-date-format" accessibilityRole="button" onPress={() => setPicker("date")}>
-            <ControlRow first icon="calendar" title={t`Date format`} description={t`Used in message timestamps and lists.`} control={<AText size={14} line={20} color={palette.muted}>{dateLabel(formats.date)}</AText>} />
+            <ControlRow first icon="calendar" title={t`Date format`} description={t`Used in message timestamps and lists.`} control={<AText variant="label" color={palette.muted}>{dateLabel(formats.date)}</AText>} />
           </Pressable>
           <Pressable testID="language-time-format" accessibilityRole="button" onPress={() => setPicker("time")}>
-            <ControlRow icon="clock" title={t`Time format`} control={<AText size={14} line={20} color={palette.muted}>{timeLabel(formats.time)}</AText>} />
+            <ControlRow icon="clock" title={t`Time format`} control={<AText variant="label" color={palette.muted}>{timeLabel(formats.time)}</AText>} />
           </Pressable>
         </RowGroup>
       </SettingsSection>

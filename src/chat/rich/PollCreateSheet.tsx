@@ -25,6 +25,7 @@ import {
   toDataPoll,
 } from "./poll";
 import { PollEmoji } from "./PollEmoji";
+import { radius } from "@/theme/tokens";
 
 /** A few emoji to give an answer, picked inline (one sheet at a time) */
 const QUICK_EMOJI = ["👍", "👎", "❤️", "😂", "😮", "😢", "🔥", "🎉", "✅", "❌", "⭐", "💡", "🍕", "☕", "🎮", "🎵", "⚽", "🏆", "🐱", "🐶", "🌙", "☀️", "🌈", "🤔"];
@@ -139,12 +140,12 @@ export function PollCreateSheet({
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
         <View style={{ gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Icon name="list-checks" size={22} color={palette.accentText} />
-            <RText size={18} line={26} weight="bold" color={palette.header}>
+            <Icon name="list-checks" size="xl" color={palette.accentText} />
+            <RText variant="subheading" weight="bold" color={palette.header}>
               {t`Create poll`}
             </RText>
           </View>
-          <RText size={14} line={20} color={palette.fg2}>
+          <RText variant="label" color={palette.fg2}>
             {t`Ask a question and let people vote. Results update live.`}
           </RText>
         </View>
@@ -160,13 +161,13 @@ export function PollCreateSheet({
             autoFocus
             multiline
           />
-          <RText size={12} line={16} color={palette.muted} style={{ alignSelf: "flex-end", marginTop: 4 }}>
+          <RText variant="caption" color={palette.muted} style={{ alignSelf: "flex-end", marginTop: 4 }}>
             {`${[...question].length}/${QUESTION_MAX}`}
           </RText>
         </View>
 
         <View accessibilityRole="none" accessibilityLabel={t`Answers`} style={{ gap: 8 }}>
-          <RText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <RText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Answers`}
           </RText>
           {answers.map((answer, index) => (
@@ -191,7 +192,7 @@ export function PollCreateSheet({
                     justifyContent: "center",
                   }}
                 >
-                  {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : <Icon name="smiley" size={20} color={palette.fg2} />}
+                  {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : <Icon name="smiley" size="lg" color={palette.fg2} />}
                 </Pressable>
                 <TextInput
                   ref={(input) => {
@@ -215,7 +216,7 @@ export function PollCreateSheet({
                     minWidth: 0,
                     minHeight: 44,
                     paddingHorizontal: 12,
-                    borderRadius: 10,
+                    borderRadius: radius.md,
                     borderWidth: 1,
                     borderColor: palette.fieldBorder,
                     backgroundColor: palette.field,
@@ -242,7 +243,7 @@ export function PollCreateSheet({
                     backgroundColor: pressed || menuFor === answer.key ? palette.navSelected : "transparent",
                   })}
                 >
-                  <Icon name="dots-three-vertical" size={20} color={palette.iconMuted} />
+                  <Icon name="dots-three-vertical" size="lg" color={palette.iconMuted} />
                 </Pressable>
               </View>
 
@@ -273,8 +274,8 @@ export function PollCreateSheet({
                           backgroundColor: pressed ? palette.navSelected : "transparent",
                         })}
                       >
-                        <Icon name={item.icon} size={20} color={palette.iconNeutral} />
-                        <RText size={15} line={20} weight="medium" color={palette.fg}>
+                        <Icon name={item.icon} size="lg" color={palette.iconNeutral} />
+                        <RText variant="bodyTight" weight="medium" color={palette.fg}>
                           {item.label}
                         </RText>
                       </Pressable>
@@ -318,7 +319,7 @@ export function PollCreateSheet({
         </View>
 
         <View style={{ gap: 8 }}>
-          <RText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <RText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Open for`}
           </RText>
           <Pressable
@@ -330,7 +331,7 @@ export function PollCreateSheet({
             style={{
               minHeight: 44,
               paddingHorizontal: 12,
-              borderRadius: 10,
+              borderRadius: radius.md,
               borderWidth: 1,
               borderColor: choosing ? palette.accent : palette.fieldBorder,
               backgroundColor: palette.field,
@@ -339,10 +340,10 @@ export function PollCreateSheet({
               justifyContent: "space-between",
             }}
           >
-            <RText size={16} line={20} color={palette.fg}>
+            <RText variant="bodyLargeTight" color={palette.fg}>
               {durationLabel(duration)}
             </RText>
-            <Icon name={choosing ? "caret-up" : "caret-down"} size={16} color={palette.muted} />
+            <Icon name={choosing ? "caret-up" : "caret-down"} size="md" color={palette.muted} />
           </Pressable>
           {choosing ? (
             <Choices
@@ -358,10 +359,10 @@ export function PollCreateSheet({
 
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <View style={{ flex: 1, gap: 4 }}>
-            <RText size={14} line={20} color={palette.fg}>
+            <RText variant="label" color={palette.fg}>
               {t`Allow more than one answer`}
             </RText>
-            <RText size={12} line={16} color={palette.muted}>
+            <RText variant="caption" color={palette.muted}>
               {t`People can pick several answers.`}
             </RText>
           </View>
@@ -369,13 +370,13 @@ export function PollCreateSheet({
         </View>
 
         <View testID="poll-preview" accessibilityLabel={t`Preview`} style={{ gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-          <RText size={12} line={16} weight="semibold" color={palette.muted}>
+          <RText variant="caption" weight="semibold" color={palette.muted}>
             {t`Preview`}
           </RText>
-          <ParagraphText size={15} line={22} weight="semibold" color={palette.fg}>
+          <ParagraphText variant="body" weight="semibold" color={palette.fg}>
             {question.trim() || t`Your question`}
           </ParagraphText>
-          <RText size={12} line={16} color={palette.muted}>
+          <RText variant="caption" color={palette.muted}>
             {multiple ? t`Choose one or more answers` : t`Choose one answer`}
           </RText>
           {filled.map((answer) => (
@@ -396,12 +397,12 @@ export function PollCreateSheet({
             >
               <View style={{ width: 16, height: 16, borderRadius: multiple ? 4 : 8, borderWidth: 2, borderColor: palette.borderStrong }} />
               {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
-              <AText autoDir size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+              <AText autoDir variant="label" color={palette.fg} style={{ flex: 1 }}>
                 {answer.text}
               </AText>
             </View>
           ))}
-          <RText size={12} line={16} color={palette.muted}>
+          <RText variant="caption" color={palette.muted}>
             {t`Open for ${durationLabel(duration)}`}
           </RText>
         </View>
@@ -410,8 +411,8 @@ export function PollCreateSheet({
       <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8 }}>
         {banner ? (
           <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-            <Icon name="warning-circle" size={16} color={palette.danger} />
-            <RText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+            <Icon name="warning-circle" size="md" color={palette.danger} />
+            <RText variant="label" color={palette.fg} style={{ flex: 1 }}>
               {banner}
             </RText>
           </View>

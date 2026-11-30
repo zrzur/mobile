@@ -17,6 +17,7 @@ import { type ChannelData, useServerRoles } from "./data";
 import { OverrideEditor } from "./OverrideEditor";
 import { MemberPickerSheet, memberName } from "./MemberPickerSheet";
 import { ChannelPeople, VisibilitySection } from "./Visibility";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -32,16 +33,16 @@ export function NavRow({ first, lead, title, titleColour, description, onPress, 
     >
       {lead ? <View style={{ width: 24, alignItems: "center" }}>{lead}</View> : null}
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={titleColour ?? palette.fg} numberOfLines={1}>
+        <AText variant="bodyLarge" weight="medium" color={titleColour ?? palette.fg} numberOfLines={1}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
       </View>
-      <Icon name="caret-right" size={16} color={palette.iconMuted} />
+      <Icon name="caret-right" size="md" color={palette.iconMuted} />
     </Pressable>
   );
 }
@@ -51,13 +52,13 @@ export function NoteRow({ first, icon, title, description, control, testID }: { 
   const { palette } = useTheme();
   return (
     <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <Icon name={icon} size={20} color={palette.iconNeutral} />
+      <Icon name={icon} size="lg" color={palette.iconNeutral} />
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
@@ -70,7 +71,7 @@ export function NoteRow({ first, icon, title, description, control, testID }: { 
 export function RoleDot({ colour }: { colour?: string }) {
   const { palette } = useTheme();
   const solid = HEX.test(colour ?? "");
-  return <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: solid ? colour : "transparent", borderWidth: solid ? 0 : 1, borderColor: palette.borderStrong }} />;
+  return <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: solid ? colour : "transparent", borderWidth: solid ? 0 : 1, borderColor: palette.borderStrong }} />;
 }
 
 /** "Grants n permissions and denies n permissions" */
@@ -217,13 +218,13 @@ export function ChannelPermissions({ channel, data, onBack }: { channel: Channel
 
       <SettingsSection title={t`Default permissions`}>
         <RowGroup>
-          <NavRow first testID="channel-perm-default" lead={<Icon name="users" size={20} color={palette.iconNeutral} />} title={t`Everyone`} description={t`Permissions available when no role overrides apply`} onPress={() => setOpen("default")} />
+          <NavRow first testID="channel-perm-default" lead={<Icon name="users" size="lg" color={palette.iconNeutral} />} title={t`Everyone`} description={t`Permissions available when no role overrides apply`} onPress={() => setOpen("default")} />
         </RowGroup>
       </SettingsSection>
 
       <SettingsSection title={t`Role overrides`}>
         {withOverrides.length === 0 ? (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`No role overrides have been configured.`}
           </AText>
         ) : (
@@ -248,7 +249,7 @@ export function ChannelPermissions({ channel, data, onBack }: { channel: Channel
               <NavRow
                 first={memberRows.length === 0}
                 testID="channel-perm-member-add"
-                lead={<Icon name="user-plus" size={20} color={palette.iconNeutral} />}
+                lead={<Icon name="user-plus" size="lg" color={palette.iconNeutral} />}
                 title={t`Add people`}
                 description={t`Give one person their own permissions here, on top of their roles.`}
                 onPress={() => setAdding(true)}
@@ -260,7 +261,7 @@ export function ChannelPermissions({ channel, data, onBack }: { channel: Channel
 
       <SettingsSection title={t`Roles with No Overrides`}>
         {without.length === 0 ? (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`All roles have overrides.`}
           </AText>
         ) : (

@@ -27,6 +27,7 @@ import { callStart, screenVisible } from "../viewLogic";
 import { CallPill } from "./CallPill";
 import { InCall } from "./InCall";
 import { useCallName, useCallPhase, useOnCallPage, useOpenChannel } from "./useCall";
+import { radius } from "@/theme/tokens";
 
 /** The page of a call: DM and group calls, or a server voice channel */
 export function callPath(channel: Pick<Channel, "id" | "type">) {
@@ -250,8 +251,8 @@ function CallNoticeBanner() {
     notice.kind === "declined" ? (other ? t`${other} declined the call.` : t`Everyone declined the call.`) : other ? t`${other} didn't answer.` : t`Nobody answered.`;
   return (
     <View pointerEvents="none" style={{ position: "absolute", start: 16, end: 16, bottom: insets.bottom + 88, alignItems: "center" }}>
-      <View testID="voice-call-notice" accessibilityLiveRegion="polite" style={{ paddingHorizontal: 16, paddingVertical: 12, borderRadius: 14, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder }}>
-        <AText size={14} line={20} weight="medium" color={palette.fg}>
+      <View testID="voice-call-notice" accessibilityLiveRegion="polite" style={{ paddingHorizontal: 16, paddingVertical: 12, borderRadius: radius.lg, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder }}>
+        <AText variant="label" weight="medium" color={palette.fg}>
           {message}
         </AText>
       </View>
@@ -347,10 +348,10 @@ function IncomingCall() {
     >
       <View style={{ alignItems: "center", gap: 14 }}>
         {group ? <Avatar url={info.icon} name={name} size={112} /> : <UserAvatar user={caller} size={112} />}
-        <AText autoDir size={24} line={32} weight="bold" color={palette.header} style={{ textAlign: "center" }} numberOfLines={2}>
+        <AText autoDir variant="headline" weight="bold" color={palette.header} style={{ textAlign: "center" }} numberOfLines={2}>
           {name}
         </AText>
-        <AText size={16} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="bodyLarge" color={palette.muted} style={{ textAlign: "center" }}>
           {group ? t`${String(callerName)} is calling the group` : t`is calling you`}
         </AText>
       </View>
@@ -385,11 +386,11 @@ function RingButton({ label, icon, fill, color, onPress, testID }: { label: stri
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        style={({ pressed }) => ({ width: 68, height: 68, borderRadius: 34, alignItems: "center", justifyContent: "center", backgroundColor: fill, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+        style={({ pressed }) => ({ width: 68, height: 68, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: fill, transform: [{ scale: pressed ? 0.94 : 1 }] })}
       >
-        <Icon name={icon} size={28} color={color} />
+        <Icon name={icon} size="hero" color={color} />
       </Pressable>
-      <AText size={13} line={18} weight="medium" color={palette.fg2} style={{ textAlign: "center" }} numberOfLines={2}>
+      <AText variant="small" weight="medium" color={palette.fg2} style={{ textAlign: "center" }} numberOfLines={2}>
         {label}
       </AText>
     </View>

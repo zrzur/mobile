@@ -15,6 +15,7 @@ import { MessageContent } from "../MessageContent";
 import { showToast } from "../overlays";
 import type { OutboxEntry } from "./rules";
 import { cancelSend, retrySend, useOutboxProgress } from "./store";
+import { radius } from "@/theme/tokens";
 
 /** The line in place of the time (web: DraftMessage timestamp) */
 function useStatusText(entry: OutboxEntry) {
@@ -63,15 +64,15 @@ export const OutboxRow = memo(function OutboxRow({ entry, channel, tail }: { ent
           <View style={{ flex: 1, paddingEnd: 4 }}>
             {showHead ? (
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-                <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+                <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {name}
                 </AText>
-                <AText testID="outbox-status" size={12} line={16} color={failed ? palette.danger : palette.muted} accessibilityLiveRegion="polite">
+                <AText testID="outbox-status" variant="caption" color={failed ? palette.danger : palette.muted} accessibilityLiveRegion="polite">
                   {status}
                 </AText>
               </View>
             ) : (
-              <AText size={12} line={16} color={failed ? palette.danger : palette.muted}>
+              <AText variant="caption" color={failed ? palette.danger : palette.muted}>
                 {status}
               </AText>
             )}
@@ -79,13 +80,13 @@ export const OutboxRow = memo(function OutboxRow({ entry, channel, tail }: { ent
             {entry.files?.map((f, i) => (
               <View key={`${f.uri}-${i}`} style={{ marginTop: 4, gap: 4 }}>
                 {f.type.startsWith("image/") ? (
-                  <View style={{ width: 160, height: 120, borderRadius: 8, overflow: "hidden", backgroundColor: palette.field }}>
+                  <View style={{ width: 160, height: 120, borderRadius: radius.row, overflow: "hidden", backgroundColor: palette.field }}>
                     <Image source={{ uri: f.uri }} style={{ width: 160, height: 120 }} contentFit="cover" blurRadius={f.spoiler ? 28 : 0} accessibilityIgnoresInvertColors />
                   </View>
                 ) : (
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                    <Icon name="file" size={16} color={palette.iconNeutral} />
-                    <AText autoDir size={13} line={18} color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+                    <Icon name="file" size="md" color={palette.iconNeutral} />
+                    <AText autoDir variant="small" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
                       {f.name}
                     </AText>
                   </View>
@@ -93,12 +94,12 @@ export const OutboxRow = memo(function OutboxRow({ entry, channel, tail }: { ent
               </View>
             ))}
             {progress !== undefined ? (
-              <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }} style={{ marginTop: 4, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, maxWidth: 240 }}>
-                <View style={{ height: 4, borderRadius: 2, width: `${Math.round(progress * 100)}%`, backgroundColor: palette.accent }} />
+              <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }} style={{ marginTop: 4, height: 4, borderRadius: radius.full, backgroundColor: palette.borderStrong, maxWidth: 240 }}>
+                <View style={{ height: 4, borderRadius: radius.full, width: `${Math.round(progress * 100)}%`, backgroundColor: palette.accent }} />
               </View>
             ) : null}
             {failed && entry.error ? (
-              <AText testID="outbox-error" size={13} line={18} color={palette.danger}>
+              <AText testID="outbox-error" variant="small" color={palette.danger}>
                 {describeError({ type: entry.error })}
               </AText>
             ) : null}

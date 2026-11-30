@@ -16,6 +16,7 @@ import { ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { ROOM_LIMIT_MAX, type RoomInfo, stepLimit } from "../logic";
 import { Note, PillButton, SheetTitle } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /**
  * The controls of your own temporary room (web: RoomControlsModal +
@@ -86,7 +87,7 @@ export function RoomControlsSheet({
   const field = {
     flex: 1,
     minHeight: 44,
-    borderRadius: 12,
+    borderRadius: radius.card,
     paddingHorizontal: 12,
     backgroundColor: palette.field,
     color: palette.fg,
@@ -125,11 +126,11 @@ export function RoomControlsSheet({
       </View>
 
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg} style={{ flex: 1 }}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1 }}>
           {t`People at most`}
         </AText>
         <Step icon="minus" label={t`Fewer people`} testID="room-limit-less" disabled={pending || limit === 0} onPress={() => void run(() => channel.edit({ voice: { max_users: stepLimit(limit, -1) } } as never))} />
-        <AText testID="room-limit" accessibilityLiveRegion="polite" size={16} line={22} weight="semibold" color={palette.fg} style={{ minWidth: 72, textAlign: "center" }}>
+        <AText testID="room-limit" accessibilityLiveRegion="polite" variant="bodyLarge" weight="semibold" color={palette.fg} style={{ minWidth: 72, textAlign: "center" }}>
           {limit ? String(limit) : t`No limit`}
         </AText>
         <Step icon="plus" label={t`More people`} testID="room-limit-more" disabled={pending || limit >= ROOM_LIMIT_MAX} onPress={() => void run(() => channel.edit({ voice: { max_users: stepLimit(limit, 1) } } as never))} />
@@ -153,7 +154,7 @@ export function RoomControlsSheet({
 
       {inside.length ? (
         <View style={{ gap: 6 }}>
-          <AText size={13} line={18} weight="semibold" color={palette.muted}>
+          <AText variant="small" weight="semibold" color={palette.muted}>
             {t`In the room`}
           </AText>
           {inside.map((id) => (
@@ -174,7 +175,7 @@ export function RoomControlsSheet({
       ) : null}
 
       <View style={{ gap: 6, paddingBottom: 8 }}>
-        <AText size={13} line={18} weight="semibold" color={palette.muted}>
+        <AText variant="small" weight="semibold" color={palette.muted}>
           {t`People you let in`}
         </AText>
         {guests.map((id) => (
@@ -245,7 +246,7 @@ function Person({ name, children }: { name: string; children: React.ReactNode })
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 }}>
-      <AText autoDir size={15} line={20} weight="medium" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+      <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
         {name}
       </AText>
       {children}
@@ -266,14 +267,14 @@ function Step({ icon, label, onPress, disabled, testID }: { icon: "minus" | "plu
       style={({ pressed }) => ({
         width: 44,
         height: 44,
-        borderRadius: 12,
+        borderRadius: radius.card,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: pressed ? palette.tonalHover : palette.tonal,
         opacity: disabled ? 0.4 : 1,
       })}
     >
-      <Icon name={icon} size={18} color={palette.fg} />
+      <Icon name={icon} size="menu" color={palette.fg} />
     </Pressable>
   );
 }

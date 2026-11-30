@@ -25,6 +25,7 @@ import { channelRoute } from "@/ui/forum/channelRoute";
 import { dayGroup, placeParts } from "@/ui/inbox/place";
 import { openProfile } from "@/ui/profile/store";
 import { savedRemindersEnabled, useArrivedReminders } from "@/chat/keep";
+import { radius } from "@/theme/tokens";
 
 type Filter = "all" | "mentions" | "friends";
 
@@ -103,7 +104,7 @@ export default function Notifications() {
   const chip = (value: Filter, label: string) => <Chip key={value} testID={`notifications-filter-${value}`} radio selected={filter === value} label={label} onPress={() => setFilter(value)} />;
 
   const title = (label: string) => (
-    <AText size={13} line={20} weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 8 }}>
+    <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 8 }}>
       {label}
     </AText>
   );
@@ -134,7 +135,7 @@ export default function Notifications() {
         style={{ flexDirection: "row", gap: 12, alignItems: "center", minHeight: 44, paddingTop: 12, paddingHorizontal: 14 }}
       >
         <Avatar url={user.avatarURL} name={user.displayName ?? user.username} size={44} />
-        <AText size={15} line={22} color={palette.fg2} style={{ flex: 1 }}>
+        <AText variant="body" color={palette.fg2} style={{ flex: 1 }}>
           <Trans>
             <Bold v={user.displayName ?? user.username} /> sent you a friend request.
           </Trans>
@@ -192,29 +193,29 @@ export default function Notifications() {
       >
         <Avatar url={m.avatarURL} name={name} size={44} />
         <View style={{ flex: 1, minWidth: 0 }}>
-          <AText size={15} line={22} color={palette.fg2}>
+          <AText variant="body" color={palette.fg2}>
             <Trans>
               <Bold v={name} /> mentioned you in <Bold v={where} />
             </Trans>
           </AText>
           <View style={{ marginTop: 6, borderStartWidth: 3, borderStartColor: palette.borderStrong, paddingStart: 10 }}>
-            <AText autoDir size={14} line={20} color={palette.muted} numberOfLines={2}>
+            <AText autoDir variant="label" color={palette.muted} numberOfLines={2}>
               {previews[m.id] ?? m.contentPlain}
             </AText>
           </View>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 3 }}>
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {today ? clock(m.createdAt, i18n.locale) : shortDate(m.createdAt, i18n.locale)}
           </AText>
-          {fresh ? <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.accent }} /> : null}
+          {fresh ? <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
         </View>
       </PressableRow>
       </SwipeRow>
     );
   };
 
-  const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
+  const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
 
   const showFriends = filter !== "mentions" && requests.length > 0;
   const showMentions = filter !== "friends";
@@ -223,7 +224,7 @@ export default function Notifications() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 12, paddingEnd: 8, paddingStart: 16 }}>
-        <AText size={22} line={28} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Notifications`}
         </AText>
         <HeaderButton icon="x" label={t`Close`} size={22} onPress={close} testID="notifications-close" />

@@ -26,6 +26,7 @@ import { buzz } from "@/ui/kit/haptics";
 import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
 
 import { CANCEL_MARGIN_PX, DRAG_PX, edgeScrollStep, HOLD_MS, indicatorAt, intentAt, isNoop, MENU_MS, type RailBox, type RailIntent, type RailItem } from "./railReorder";
+import { radius } from "@/theme/tokens";
 
 /** idle, lifted (finger resting), dragging, menu opened */
 const IDLE = 0;
@@ -371,8 +372,8 @@ export function RailDropIndicator() {
   if (!drag) return null;
   return (
     <>
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 6, end: 6, height: 4, borderRadius: 2, backgroundColor: palette.accent }, line]} />
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 10, width: 52, height: 52, borderRadius: 16, borderWidth: 2, borderColor: palette.accent }, ring]} />
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 6, end: 6, height: 4, borderRadius: radius.full, backgroundColor: palette.accent }, line]} />
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, start: 10, width: 52, height: 52, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.accent }, ring]} />
     </>
   );
 }

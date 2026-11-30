@@ -69,15 +69,14 @@ export function FavouritesScreen() {
         <View key="hero" style={{ paddingTop: 24, paddingBottom: 8, gap: 16 }}>
           <View style={{ gap: 8 }}>
             <AText
-              size={28}
-              line={36}
+              variant="display"
               weight="bold"
               color={palette.header}
               accessibilityRole="header"
             >
               {t`Your saved designs`}
             </AText>
-            <AText size={15} line={24} color={palette.fg2}>
+            <AText variant="bodyLoose" color={palette.fg2}>
               {t`Tap the heart on any design to keep it here. Only you see this list.`}
             </AText>
           </View>

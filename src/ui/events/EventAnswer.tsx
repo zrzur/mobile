@@ -12,6 +12,7 @@ import { Icon } from "@/ui/Icon";
 import { answerAction, seatState } from "./eventFormat";
 import { setAnswer, useRsvp, withdrawAnswer } from "./eventsStore";
 import type { EventAnswerValue, ServerEvent } from "./types";
+import { radius } from "@/theme/tokens";
 
 /** The seats as a bar; nothing for an event without a limit (web: SeatBar) */
 export function SeatBar({ event }: { event: ServerEvent }) {
@@ -19,8 +20,8 @@ export function SeatBar({ event }: { event: ServerEvent }) {
   const seats = seatState(event);
   if (seats.capacity === undefined) return null;
   return (
-    <View testID="event-seat-bar" accessible={false} style={{ height: 6, borderRadius: 999, backgroundColor: palette.tonal, overflow: "hidden" }}>
-      <View style={{ height: "100%", width: `${Math.round(seats.share * 100)}%`, borderRadius: 999, backgroundColor: seats.full ? palette.idle : palette.online }} />
+    <View testID="event-seat-bar" accessible={false} style={{ height: 6, borderRadius: radius.full, backgroundColor: palette.tonal, overflow: "hidden" }}>
+      <View style={{ height: "100%", width: `${Math.round(seats.share * 100)}%`, borderRadius: radius.full, backgroundColor: seats.full ? palette.idle : palette.online }} />
     </View>
   );
 }
@@ -82,7 +83,7 @@ export function EventAnswer({ event, serverId }: { event: ServerEvent; serverId:
 
   return (
     <View testID="event-answer" style={{ gap: 12 }}>
-      <AText size={15} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="bodyLoose" weight="semibold" color={palette.header} accessibilityRole="header">
         {question}
       </AText>
       <View accessibilityRole="radiogroup" style={{ gap: 8 }}>
@@ -98,7 +99,7 @@ export function EventAnswer({ event, serverId }: { event: ServerEvent; serverId:
               onPress={() => void answer(c.value)}
               style={({ pressed }) => ({
                 minHeight: 44,
-                borderRadius: 10,
+                borderRadius: radius.md,
                 paddingHorizontal: 16,
                 flexDirection: "row",
                 alignItems: "center",
@@ -108,8 +109,8 @@ export function EventAnswer({ event, serverId }: { event: ServerEvent; serverId:
                 backgroundColor: on ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.tonalHover : palette.tonal,
               })}
             >
-              {sending === c.value ? <ActivityIndicator size="small" color={on ? palette.onAccent : palette.fg} /> : c.value === "Going" && seated ? <Icon name="check" size={16} color={palette.onAccent} /> : null}
-              <AText size={14} line={20} weight="semibold" color={on ? palette.onAccent : palette.fg}>
+              {sending === c.value ? <ActivityIndicator size="small" color={on ? palette.onAccent : palette.fg} /> : c.value === "Going" && seated ? <Icon name="check" size="md" color={palette.onAccent} /> : null}
+              <AText variant="label" weight="semibold" color={on ? palette.onAccent : palette.fg}>
                 {c.label}
               </AText>
             </Pressable>
@@ -117,13 +118,13 @@ export function EventAnswer({ event, serverId }: { event: ServerEvent; serverId:
         })}
       </View>
       {line ? (
-        <AText size={13} line={20} color={seated ? palette.onlineText : waiting ? palette.warningText : palette.fg2}>
+        <AText variant="smallLoose" color={seated ? palette.onlineText : waiting ? palette.warningText : palette.fg2}>
           {line}
         </AText>
       ) : null}
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-          <AText size={13} line={18} color={palette.fg}>
+        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <AText variant="small" color={palette.fg}>
             {error}
           </AText>
         </View>

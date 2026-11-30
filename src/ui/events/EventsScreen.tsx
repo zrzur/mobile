@@ -26,6 +26,7 @@ import type { ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
 import { useNow } from "./useNow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 type Tab = "upcoming" | "mine" | "calendar" | "past" | "drafts";
 
@@ -36,7 +37,7 @@ export function EventGroup({ title, children }: { title?: string; children: Reac
   return (
     <View style={{ gap: 12 }}>
       {title ? (
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {title}
         </AText>
       ) : null}
@@ -50,11 +51,11 @@ export function Empty({ title, text, action, onAction }: { title: string; text: 
   const { palette } = useTheme();
   return (
     <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 8 }}>
-      <Icon name="calendar" size={28} color={palette.muted} />
-      <AText size={16} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+      <Icon name="calendar" size="hero" color={palette.muted} />
+      <AText variant="bodyLarge" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
         {title}
       </AText>
-      <AText size={14} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
         {text}
       </AText>
       {action && onAction ? (
@@ -70,12 +71,12 @@ export function Problem({ title, detail, onRetry }: { title: string; detail?: st
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
-    <View accessibilityRole="alert" testID="events-error" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8 }}>
-      <AText size={15} line={22} weight="semibold" color={palette.fg}>
+    <View accessibilityRole="alert" testID="events-error" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
+      <AText variant="body" weight="semibold" color={palette.fg}>
         {title}
       </AText>
       {detail ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {detail}
         </AText>
       ) : null}
@@ -96,8 +97,8 @@ function EventsOff({ serverId }: { serverId: string }) {
   const canManage = useFields(server, (s) => s.havePermission("ManageServer"));
   return (
     // web Off: one plain line in a box, and for managers the way to the switch
-    <View testID="events-off" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, alignItems: "flex-start", gap: 8 }}>
-      <AText size={15} line={24} color={palette.fg}>
+    <View testID="events-off" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "flex-start", gap: 8 }}>
+      <AText variant="bodyLoose" color={palette.fg}>
         {t`Events are off in this server.`}
       </AText>
       {canManage ? (
@@ -213,7 +214,7 @@ export function EventsScreen({ serverId }: { serverId: string }) {
 
   const nothing = (
     <View testID="events-nothing-found" accessibilityRole="text" style={{ padding: 16 }}>
-      <AText size={14} line={20} color={palette.fg2}>
+      <AText variant="label" color={palette.fg2}>
         {t`No event matches. Try other words or another place.`}
       </AText>
     </View>
@@ -306,8 +307,8 @@ export function EventsScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="events-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="calendar" size={20} color={palette.fg2} />
-        <AText size={18} line={24} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
+        <Icon name="calendar" size="lg" color={palette.fg2} />
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {t({ message: "Events", context: "scheduled events" })}
         </AText>
         {on && tab !== "drafts" ? (
@@ -316,11 +317,11 @@ export function EventsScreen({ serverId }: { serverId: string }) {
             accessibilityRole="button"
             accessibilityLabel={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`}
             onPress={() => setFinder(true)}
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
           >
             <View>
-              <Icon name="magnifying-glass" size={18} color={palette.fg2} />
-              {finding ? <View style={{ position: "absolute", top: -2, end: -4, width: 8, height: 8, borderRadius: 4, backgroundColor: palette.accent }} /> : null}
+              <Icon name="magnifying-glass" size="menu" color={palette.fg2} />
+              {finding ? <View style={{ position: "absolute", top: -2, end: -4, width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
             </View>
           </Pressable>
         ) : null}
@@ -345,7 +346,7 @@ export function EventsScreen({ serverId }: { serverId: string }) {
         <View style={{ flexDirection: "row" }}>
           <SearchField value={search} onChange={setSearch} placeholder={t`Search events`} testID="events-search" />
         </View>
-        <AText size={12} line={16} weight="semibold" color={palette.muted} style={{ paddingHorizontal: 4 }}>
+        <AText variant="caption" weight="semibold" color={palette.muted} style={{ paddingHorizontal: 4 }}>
           {t({ message: "Where", context: "scheduled events" })}
         </AText>
         <RowGroup>

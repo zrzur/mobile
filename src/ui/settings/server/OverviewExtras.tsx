@@ -54,6 +54,7 @@ import { useBillingPlans } from "./Wings";
 import { openExternal } from "@/ui/kit/openLink";
 import { copyToClipboard } from "@/ui/kit/share";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 // ---------------------------------------------------------------------------
 // Discovery
@@ -256,7 +257,7 @@ function Discoverable({ server }: { server: Server }) {
                     style={({ pressed }) => ({
                       minHeight: 44,
                       paddingHorizontal: 16,
-                      borderRadius: 12,
+                      borderRadius: radius.card,
                       justifyContent: "center",
                       opacity: busy ? 0.5 : 1,
                       borderWidth: 1,
@@ -264,7 +265,7 @@ function Discoverable({ server }: { server: Server }) {
                       backgroundColor: on ? (pressed ? palette.accentPressed : palette.accent) : palette.field,
                     })}
                   >
-                    <AText size={14} line={20} weight="medium" color={on ? palette.onAccent : palette.fg2}>
+                    <AText variant="label" weight="medium" color={on ? palette.onAccent : palette.fg2}>
                       {categoryLabel[c]}
                     </AText>
                   </Pressable>
@@ -294,11 +295,11 @@ function Discoverable({ server }: { server: Server }) {
                     style={{ minHeight: 44, justifyContent: "center" }}
                   >
                     {({ pressed }) => (
-                      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 32, paddingStart: 12, paddingEnd: 8, borderRadius: 8, backgroundColor: pressed ? palette.tonalHover : palette.tonal }}>
-                        <AText size={13} line={20} weight="medium" color={palette.fg}>
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 32, paddingStart: 12, paddingEnd: 8, borderRadius: radius.row, backgroundColor: pressed ? palette.tonalHover : palette.tonal }}>
+                        <AText variant="smallLoose" weight="medium" color={palette.fg}>
                           {`#${tag}`}
                         </AText>
-                        <Icon name="x" size={14} color={palette.fg2} />
+                        <Icon name="x" size="sm" color={palette.fg2} />
                       </View>
                     )}
                   </Pressable>
@@ -338,20 +339,20 @@ function Discoverable({ server }: { server: Server }) {
 
           <View style={{ gap: 8 }}>
             <Label hint={t`This is how it will look on Discover.`}>{t`Preview`}</Label>
-            <View testID="discover-preview" style={{ borderRadius: 14, overflow: "hidden", backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}>
+            <View testID="discover-preview" style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}>
               <View style={{ height: 88, backgroundColor: palette.tonal }}>{card.banner ? <Image source={{ uri: card.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : null}</View>
               <View style={{ padding: 16, paddingTop: 0, gap: 8 }}>
-                <View style={{ marginTop: -24, alignSelf: "flex-start", borderRadius: 14, borderWidth: 3, borderColor: palette.field }}>
+                <View style={{ marginTop: -24, alignSelf: "flex-start", borderRadius: radius.lg, borderWidth: 3, borderColor: palette.field }}>
                   <Avatar url={card.icon} name={card.name} size={48} square />
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <AText autoDir size={16} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+                  <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                     {card.name}
                   </AText>
-                  {card.verified ? <Icon name="seal-check" size={16} color={palette.accentText} /> : null}
+                  {card.verified ? <Icon name="seal-check" size="md" color={palette.accentText} /> : null}
                 </View>
                 {card.description ? (
-                  <AText autoDir size={13} line={18} color={palette.fg2} numberOfLines={3}>
+                  <AText autoDir variant="small" color={palette.fg2} numberOfLines={3}>
                     {card.description}
                   </AText>
                 ) : null}
@@ -363,8 +364,8 @@ function Discoverable({ server }: { server: Server }) {
                   ))}
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Icon name="users" size={14} color={palette.iconMuted} />
-                  <AText size={12} line={16} color={palette.muted}>
+                  <Icon name="users" size="sm" color={palette.iconMuted} />
+                  <AText variant="caption" color={palette.muted}>
                     {members}
                   </AText>
                 </View>
@@ -377,8 +378,8 @@ function Discoverable({ server }: { server: Server }) {
       <InlineError message={error} />
       {saved && !dirty ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessibilityLiveRegion="polite">
-          <Icon name="check-circle" size={16} color={palette.onlineText} />
-          <AText size={13} line={18} color={palette.fg2}>
+          <Icon name="check-circle" size="md" color={palette.onlineText} />
+          <AText variant="small" color={palette.fg2}>
             {t`Saved`}
           </AText>
         </View>
@@ -413,8 +414,8 @@ function Discoverable({ server }: { server: Server }) {
 function Chip({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, backgroundColor: palette.tonal }}>
-      <AText size={12} line={16} color={palette.fg2}>
+    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.sm, backgroundColor: palette.tonal }}>
+      <AText variant="caption" color={palette.fg2}>
         {children}
       </AText>
     </View>
@@ -529,18 +530,18 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
     <View style={{ gap: 16 }} testID="vanity-invite">
       <View style={{ gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <AText size={16} line={22} weight="semibold" color={palette.header}>
+          <AText variant="bodyLarge" weight="semibold" color={palette.header}>
             {t`Custom invite link`}
           </AText>
           {badge ? (
-            <View testID="vanity-status" style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, borderWidth: 1, borderColor: badge.tone }}>
-              <AText size={12} line={16} weight="semibold" color={badge.tone}>
+            <View testID="vanity-status" style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.row, borderWidth: 1, borderColor: badge.tone }}>
+              <AText variant="caption" weight="semibold" color={badge.tone}>
                 {badge.label}
               </AText>
             </View>
           ) : null}
         </View>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {free ? t`One short, memorable link for your server, like zrzur.cc/your-name.` : t`One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level ${requiredLevel}.`}
         </AText>
       </View>
@@ -579,7 +580,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
           ) : null}
 
           <View style={{ gap: 8 }}>
-            <AText size={13} line={20} weight="semibold" color={focused ? palette.fg : palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
               {t`Link name`}
             </AText>
             {/* the address reads left to right in every language */}
@@ -590,14 +591,14 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
                 flexDirection: "row",
                 direction: "ltr",
                 alignItems: "center",
-                borderRadius: 10,
+                borderRadius: radius.md,
                 backgroundColor: palette.field,
                 borderWidth: 1,
                 borderColor: problem ? palette.danger : focused ? palette.accent : palette.fieldBorder,
                 opacity: !unlocked || pending ? 0.6 : 1,
               }}
             >
-              <AText size={16} line={20} color={palette.muted} style={{ writingDirection: "ltr" }}>
+              <AText variant="bodyLargeTight" color={palette.muted} style={{ writingDirection: "ltr" }}>
                 zrzur.cc/
               </AText>
               <TextInput
@@ -625,14 +626,14 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
               />
             </View>
             {problem ? <InlineError message={problem} /> : (
-              <AText size={12} line={16} color={palette.muted}>
+              <AText variant="caption" color={palette.muted}>
                 {t`Letters, numbers and single hyphens. 3–32 characters.`}
               </AText>
             )}
           </View>
 
           <View style={{ gap: 8 }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`New members land in`}
             </AText>
             <SelectButton
@@ -730,10 +731,10 @@ export function FeaturesSection({ server }: { server: Server }) {
     <SettingsSection title={t`Features`} description={t`The rules channel, system messages and counters.`} readOnly={manage ? undefined : t`Manage server`}>
       <View style={{ gap: 24 }} testID="features-form">
         <View style={{ gap: 8 }}>
-          <AText size={16} line={22} weight="semibold" color={palette.header}>
+          <AText variant="bodyLarge" weight="semibold" color={palette.header}>
             {t`Special channels`}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`Where your rules live, and where an automatic message is posted when members join, leave or are removed.`}
           </AText>
           <RowGroup>
@@ -751,10 +752,10 @@ export function FeaturesSection({ server }: { server: Server }) {
         </View>
 
         <View style={{ gap: 8 }}>
-          <AText size={16} line={22} weight="semibold" color={palette.header}>
+          <AText variant="bodyLarge" weight="semibold" color={palette.header}>
             {t`Counters`}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`Live counters at the top of the channel list. They update by themselves and nobody can open them.`}
           </AText>
           <RowGroup>

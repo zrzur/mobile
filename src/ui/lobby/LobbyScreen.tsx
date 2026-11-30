@@ -54,6 +54,7 @@ import {
   ulidTime,
   voiceRooms,
 } from "./lobbyLogic";
+import { radius as radii } from "@/theme/tokens";
 
 const stepsKey = (serverId: string) => `zrzur.lobby-steps.${serverId}`;
 
@@ -176,9 +177,9 @@ function CardTitle({ look, icon, dot, children, aside }: { look: LobbyLook; icon
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
-        {dot ? <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.online }} /> : null}
-        {icon ? <Icon name={icon} size={16} color={ink.heading} /> : null}
-        <AText size={15} line={20} weight="bold" color={ink.fg} accessibilityRole="header">
+        {dot ? <View style={{ width: 8, height: 8, borderRadius: radii.full, backgroundColor: palette.online }} /> : null}
+        {icon ? <Icon name={icon} size="md" color={ink.heading} /> : null}
+        <AText variant="bodyTight" weight="bold" color={ink.fg} accessibilityRole="header">
           {children}
         </AText>
       </View>
@@ -191,10 +192,10 @@ function TextLink({ look, label, onPress }: { look: LobbyLook; label: string; on
   const ink = useInk(look);
   return (
     <Pressable accessibilityRole="link" onPress={onPress} style={{ alignSelf: "flex-start", minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4 }}>
-      <AText size={14} line={20} weight="bold" color={ink.heading}>
+      <AText variant="label" weight="bold" color={ink.heading}>
         {label}
       </AText>
-      <Icon name="caret-right" size={14} color={ink.heading} />
+      <Icon name="caret-right" size="sm" color={ink.heading} />
     </Pressable>
   );
 }
@@ -211,7 +212,7 @@ function Tile({ look, icon, title, line, lineLive, unread, aside, onPress }: { l
       style={({ pressed }) => ({
         minHeight: 72,
         padding: 16,
-        borderRadius: 10,
+        borderRadius: radii.md,
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
@@ -222,14 +223,14 @@ function Tile({ look, icon, title, line, lineLive, unread, aside, onPress }: { l
     >
       <View style={{ width: 24, alignItems: "center" }}>{icon}</View>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <AText autoDir size={14} line={20} weight="bold" color={ink.fg} numberOfLines={1}>
+        <AText autoDir variant="label" weight="bold" color={ink.fg} numberOfLines={1}>
           {title}
         </AText>
-        <AText size={12} line={16} weight={lineLive ? "semibold" : "regular"} color={lineLive ? palette.onlineText : ink.muted} numberOfLines={1}>
+        <AText variant="caption" weight={lineLive ? "semibold" : "regular"} color={lineLive ? palette.onlineText : ink.muted} numberOfLines={1}>
           {line}
         </AText>
       </View>
-      {aside ?? <Icon name="caret-right" size={16} color={ink.muted} />}
+      {aside ?? <Icon name="caret-right" size="md" color={ink.muted} />}
     </Pressable>
   );
 }
@@ -245,7 +246,7 @@ function Progress({ done, total, colour, label }: { done: number; total: number;
         <Circle cx={20} cy={20} r={r} stroke={palette.tonal} strokeWidth={5} fill="none" />
         <Circle cx={20} cy={20} r={r} stroke={colour} strokeWidth={5} fill="none" strokeDasharray={`${(done / total) * c} ${c}`} />
       </Svg>
-      <AText size={11} line={14} weight="bold" color={palette.fg2}>
+      <AText variant="micro" weight="bold" color={palette.fg2}>
         {`${done}/${total}`}
       </AText>
     </View>
@@ -268,13 +269,13 @@ export function LobbyScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="lobby" style={{ flex: 1, backgroundColor: look.page ?? palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="house" size={20} color={palette.iconMuted} />
-        <AText size={15} line={20} weight="bold" color={palette.header} accessibilityRole="header">
+        <Icon name="house" size="lg" color={palette.iconMuted} />
+        <AText variant="bodyTight" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Lobby`}
         </AText>
         {/* the server's name at the end of the header (a spacer, so the text keeps its start alignment) */}
         <View style={{ flex: 1, minWidth: 0, alignItems: "flex-end", paddingEnd: 4 }}>
-          <AText autoDir size={13} line={18} weight="medium" color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="small" weight="medium" color={palette.muted} numberOfLines={1}>
             {snap.name}
           </AText>
         </View>
@@ -386,15 +387,15 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                   steps.mark(step.id);
                   if (step.channel) open(step.channel.id);
                 }}
-                style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 12, marginHorizontal: -8, borderRadius: 10, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
+                style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 12, marginHorizontal: -8, borderRadius: radii.md, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
-                <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent", alignItems: "center", justifyContent: "center" }}>
-                  {step.done ? <Icon name="check" size={14} color={DARK_INK} /> : null}
+                <View style={{ width: 22, height: 22, borderRadius: radii.full, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent", alignItems: "center", justifyContent: "center" }}>
+                  {step.done ? <Icon name="check" size="sm" color={DARK_INK} /> : null}
                 </View>
-                <AText size={15} line={20} weight={step.done ? "medium" : "semibold"} color={step.done ? ink.muted : ink.fg} style={{ flex: 1, textDecorationLine: step.done ? "line-through" : "none" }}>
+                <AText variant="bodyTight" weight={step.done ? "medium" : "semibold"} color={step.done ? ink.muted : ink.fg} style={{ flex: 1, textDecorationLine: step.done ? "line-through" : "none" }}>
                   {stepLabel(step.id, step.channel?.name)}
                 </AText>
-                {!step.done ? <Icon name="caret-right" size={16} color={ink.muted} /> : null}
+                {!step.done ? <Icon name="caret-right" size="md" color={ink.muted} /> : null}
               </Pressable>
             ))}
           </View>
@@ -407,7 +408,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
             look={look}
             icon="megaphone"
             aside={
-              <AText size={13} line={18} color={ink.muted}>
+              <AText variant="small" color={ink.muted}>
                 {relative(newsMessage.at)}
               </AText>
             }
@@ -417,7 +418,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
           <View style={{ flexDirection: "row", gap: 12 }}>
             <Avatar url={newsMessage.avatar} name={newsMessage.name} size={36} />
             <View style={{ flex: 1, minWidth: 0 }}>
-              <AText size={15} line={20} weight="bold" color={ink.fg}>
+              <AText variant="bodyTight" weight="bold" color={ink.fg}>
                 {newsMessage.name}
               </AText>
               <View style={{ maxHeight: 132, overflow: "hidden" }}>
@@ -446,7 +447,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
               <Tile
                 key={room.id}
                 look={look}
-                icon={<Icon name="speaker-high" size={18} color={ink.heading} />}
+                icon={<Icon name="speaker-high" size="menu" color={ink.heading} />}
                 title={room.name}
                 line={t`${room.voiceUsers.length} in voice`}
                 lineLive
@@ -475,7 +476,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
               placeholder={t`Search questions`}
               accessibilityLabel={t`Search questions`}
               placeholderTextColor={palette.muted}
-              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field, color: palette.fg, fontSize: 16, fontFamily: fontFamily(i18n.locale), ...inputDirStyle(faqQuery) }}
+              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radii.md, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field, color: palette.fg, fontSize: 16, fontFamily: fontFamily(i18n.locale), ...inputDirStyle(faqQuery) }}
             />
           ) : null}
           <View style={{ gap: 8 }}>
@@ -484,18 +485,18 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 const index = (lobby.faq ?? []).indexOf(entry);
                 const opened = openFaq.includes(index);
                 return (
-                  <View key={index} style={{ borderRadius: 10, borderWidth: 1, borderColor: palette.fieldBorder, overflow: "hidden" }}>
+                  <View key={index} style={{ borderRadius: radii.md, borderWidth: 1, borderColor: palette.fieldBorder, overflow: "hidden" }}>
                     <Pressable
                       accessibilityRole="button"
                       accessibilityState={{ expanded: opened }}
                       onPress={() => setOpenFaq(opened ? openFaq.filter((i) => i !== index) : [...openFaq, index])}
                       style={{ minHeight: 48, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}
                     >
-                      <AText size={14} line={20} weight="bold" color={ink.fg} style={{ flex: 1 }}>
+                      <AText variant="label" weight="bold" color={ink.fg} style={{ flex: 1 }}>
                         {entry.question}
                       </AText>
                       <View style={{ transform: [{ rotate: opened ? "180deg" : "0deg" }] }}>
-                        <Icon name="caret-down" size={16} color={ink.muted} />
+                        <Icon name="caret-down" size="md" color={ink.muted} />
                       </View>
                     </Pressable>
                     {opened ? (
@@ -507,7 +508,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 );
               })
             ) : (
-              <AText size={13} line={18} color={ink.muted}>
+              <AText variant="small" color={ink.muted}>
                 {t`No question matches.`}
               </AText>
             )}
@@ -520,7 +521,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
           <CardTitle
             look={look}
             aside={
-              <AText size={13} line={18} color={ink.muted}>
+              <AText variant="small" color={ink.muted}>
                 {t`${plural(arrivals.length, { one: "# new member", other: "# new members" })}`}
               </AText>
             }
@@ -534,10 +535,10 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 accessibilityRole="button"
                 accessibilityLabel={`${m.name} · ${relative(m.joinedAt)}`}
                 onPress={() => openProfile(m.userId, server.id)}
-                style={({ pressed }) => ({ width: 76, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 14, alignItems: "center", gap: 8, backgroundColor: pressed ? palette.navHover : look.page ? "transparent" : palette.frame })}
+                style={({ pressed }) => ({ width: 76, paddingVertical: 12, paddingHorizontal: 8, borderRadius: radii.lg, alignItems: "center", gap: 8, backgroundColor: pressed ? palette.navHover : look.page ? "transparent" : palette.frame })}
               >
                 <Avatar url={m.avatar} name={m.name} size={44} />
-                <AText autoDir size={12} line={16} weight="semibold" color={ink.fg2} numberOfLines={1}>
+                <AText autoDir variant="caption" weight="semibold" color={ink.fg2} numberOfLines={1}>
                   {m.name}
                 </AText>
               </Pressable>
@@ -556,15 +557,15 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 key={`${group.key}-${person.id}`}
                 accessibilityRole="button"
                 onPress={() => openProfile(person.id, server.id)}
-                style={({ pressed }) => ({ minHeight: 48, paddingVertical: 8, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 10, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
+                style={({ pressed }) => ({ minHeight: 48, paddingVertical: 8, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radii.md, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
                 <PersonAvatar id={person.id} name={person.name} avatar={person.member?.avatar} />
-                <AText autoDir size={14} line={20} weight="bold" color={ink.fg} numberOfLines={1} style={{ flex: 1 }}>
+                <AText autoDir variant="label" weight="bold" color={ink.fg} numberOfLines={1} style={{ flex: 1 }}>
                   {person.name}
                 </AText>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 0 }}>
-                  <Icon name={group.owner ? "crown" : "shield"} size={14} color={group.owner ? palette.warningText : group.colour && isLobbyColour(group.colour) ? group.colour : ink.muted} />
-                  <AText size={12} line={16} weight="bold" color={group.owner ? palette.warningText : group.colour && isLobbyColour(group.colour) ? group.colour : ink.muted}>
+                  <Icon name={group.owner ? "crown" : "shield"} size="sm" color={group.owner ? palette.warningText : group.colour && isLobbyColour(group.colour) ? group.colour : ink.muted} />
+                  <AText variant="caption" weight="bold" color={group.owner ? palette.warningText : group.colour && isLobbyColour(group.colour) ? group.colour : ink.muted}>
                     {group.owner ? t`Owner` : (group.label ?? "")}
                   </AText>
                 </View>
@@ -589,7 +590,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
         minHeight: 44,
         minWidth: 44,
         paddingHorizontal: opts.quiet ? 0 : 16,
-        borderRadius: 10,
+        borderRadius: radii.md,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -599,14 +600,14 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
         backgroundColor: opts.main ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.tonalHover : opts.quiet ? "transparent" : palette.tonal,
       })}
     >
-      {opts.emoji ? <AText size={15} line={20} color={palette.fg}>{opts.emoji}</AText> : null}
-      {opts.icon ? <Icon name={opts.icon} size={18} color={opts.main ? palette.onAccent : opts.quiet ? palette.fg2 : palette.fg} /> : null}
+      {opts.emoji ? <AText variant="bodyTight" color={palette.fg}>{opts.emoji}</AText> : null}
+      {opts.icon ? <Icon name={opts.icon} size="menu" color={opts.main ? palette.onAccent : opts.quiet ? palette.fg2 : palette.fg} /> : null}
       {opts.quiet ? null : (
-        <AText size={15} line={20} weight="semibold" color={opts.main ? palette.onAccent : palette.fg} numberOfLines={1}>
+        <AText variant="bodyTight" weight="semibold" color={opts.main ? palette.onAccent : palette.fg} numberOfLines={1}>
           {label}
         </AText>
       )}
-      {opts.main && opts.icon === "hash" ? <Icon name="caret-right" size={16} color={palette.onAccent} /> : null}
+      {opts.main && opts.icon === "hash" ? <Icon name="caret-right" size="md" color={palette.onAccent} /> : null}
     </Pressable>
   );
 
@@ -648,39 +649,39 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
       ) : null}
       <View style={{ marginTop: look.banner === "Hidden" ? 0 : -24, paddingBottom: 20, gap: 16, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16, paddingStart: 8 }}>
-          <View style={{ borderRadius: 20, borderWidth: 6, borderColor: look.page ?? palette.frame, backgroundColor: palette.navSelected, overflow: "hidden" }}>
+          <View style={{ borderRadius: radii.xl, borderWidth: 6, borderColor: look.page ?? palette.frame, backgroundColor: palette.navSelected, overflow: "hidden" }}>
             <Avatar url={snap.icon} name={snap.name} size={64} square />
           </View>
           <View style={{ flex: 1, minWidth: 0, gap: 4, paddingTop: look.banner === "Hidden" ? 0 : 40, paddingBottom: 4 }}>
-            <AText size={22} line={28} weight="bold" color={ink.fg} accessibilityRole="header">
+            <AText variant="titleTight" weight="bold" color={ink.fg} accessibilityRole="header">
               {snap.name}
             </AText>
             {lobby.tagline ? (
-              <AText size={14} line={20} color={ink.fg2}>
+              <AText variant="label" color={ink.fg2}>
                 {lobby.tagline}
               </AText>
             ) : null}
             <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 8 }}>
               {appearance.show_member_count !== false ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Icon name="users" size={16} color={ink.muted} />
-                  <AText size={13} line={18} weight="medium" color={ink.muted}>
+                  <Icon name="users" size="md" color={ink.muted} />
+                  <AText variant="small" weight="medium" color={ink.muted}>
                     {t`${plural(count, { one: "# member", other: "# members" })}`}
                   </AText>
                 </View>
               ) : null}
               {inVoice ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.online }} />
-                  <AText size={13} line={18} weight="medium" color={palette.onlineText}>
+                  <View style={{ width: 8, height: 8, borderRadius: radii.full, backgroundColor: palette.online }} />
+                  <AText variant="small" weight="medium" color={palette.onlineText}>
                     {t`${lobbyNumber(inVoice, i18n.locale)} in voice`}
                   </AText>
                 </View>
               ) : null}
               {snap.wings ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Icon name="lightning" size={16} color={palette.warningText} />
-                  <AText size={13} line={18} weight="medium" color={palette.warningText}>
+                  <Icon name="lightning" size="md" color={palette.warningText} />
+                  <AText variant="small" weight="medium" color={palette.warningText}>
                     {t`Wings level ${snap.wings}`}
                   </AText>
                 </View>
@@ -690,7 +691,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
         </View>
         {buttons.length ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{buttons}</View> : null}
         {acceptError ? (
-          <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+          <AText variant="small" color={palette.danger} accessibilityRole="alert">
             {acceptError}
           </AText>
         ) : null}
@@ -698,7 +699,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
 
       <View style={{ paddingTop: 20, gap: look.gap }}>
         {appearance.show_greeting !== false && snap.joinedAt ? (
-          <AText size={15} line={22} weight="semibold" color={ink.fg} style={{ paddingHorizontal: 2 }}>
+          <AText variant="body" weight="semibold" color={ink.fg} style={{ paddingHorizontal: 2 }}>
             {greetingKind(snap.joinedAt, now) === "new" ? t`Welcome, ${userName}! Glad you are here.` : t`Welcome back, ${userName}. Member since ${since}.`}
           </AText>
         ) : null}
@@ -713,8 +714,8 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
         {order.side.map((s) => SECTIONS[s]?.())}
         {snap.canManage && !lobby.about && !lobby.faq?.length && !lobby.actions?.length ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 16, paddingHorizontal: 16, borderRadius: look.radius, borderWidth: 1, borderStyle: "dashed", borderColor: palette.borderStrong }}>
-            <Icon name="paint-brush" size={18} color={ink.heading} />
-            <AText size={14} line={20} color={ink.fg2} style={{ flex: 1 }}>
+            <Icon name="paint-brush" size="menu" color={ink.heading} />
+            <AText variant="label" color={ink.fg2} style={{ flex: 1 }}>
               {t`Make this page yours in Server settings, Lobby: a welcome text, buttons, questions and your team.`}
             </AText>
           </View>
@@ -733,7 +734,7 @@ function ChannelTiles({ look, list, rulesId, ago, now, open }: { look: LobbyLook
         <Tile
           key={c.id}
           look={look}
-          icon={<Icon name={c.id === rulesId ? "book-check" : c.announcement ? "megaphone" : "hash"} size={18} color={ink.heading} />}
+          icon={<Icon name={c.id === rulesId ? "book-check" : c.announcement ? "megaphone" : "hash"} size="menu" color={ink.heading} />}
           title={c.name}
           line={ago(c.lastMessageId)}
           lineLive={isLive(c.lastMessageId, now)}
@@ -741,8 +742,8 @@ function ChannelTiles({ look, list, rulesId, ago, now, open }: { look: LobbyLook
           onPress={() => open(c.id)}
           aside={
             c.mentions ? (
-              <View style={{ minWidth: 20, height: 20, paddingHorizontal: 8, borderRadius: 999, backgroundColor: palette.mentionBadge, alignItems: "center", justifyContent: "center" }}>
-                <AText size={12} line={16} weight="bold" color={palette.onAccent}>
+              <View style={{ minWidth: 20, height: 20, paddingHorizontal: 8, borderRadius: radii.full, backgroundColor: palette.mentionBadge, alignItems: "center", justifyContent: "center" }}>
+                <AText variant="caption" weight="bold" color={palette.onAccent}>
                   {String(c.mentions)}
                 </AText>
               </View>
@@ -762,13 +763,13 @@ function Faces({ ids }: { ids: string[] }) {
   return (
     <View style={{ flexDirection: "row" }}>
       {people.map((p, i) => (
-        <View key={p.id} style={{ marginStart: i ? -8 : 0, borderRadius: 13, borderWidth: 2, borderColor: palette.field }}>
+        <View key={p.id} style={{ marginStart: i ? -8 : 0, borderRadius: radii.full, borderWidth: 2, borderColor: palette.field }}>
           <Avatar url={p.url} name={p.name} size={26} />
         </View>
       ))}
       {ids.length > FACES ? (
-        <View style={{ marginStart: -8, width: 26, height: 26, borderRadius: 13, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
-          <AText size={11} line={14} weight="bold" color={palette.fg2}>
+        <View style={{ marginStart: -8, width: 26, height: 26, borderRadius: radii.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+          <AText variant="micro" weight="bold" color={palette.fg2}>
             {`+${ids.length - FACES}`}
           </AText>
         </View>

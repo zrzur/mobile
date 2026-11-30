@@ -26,6 +26,7 @@ import { Icon } from "../Icon";
 import { ChromeScale } from "../kit/fontScale";
 import { AText } from "../kit/Text";
 import { Logo } from "../Logo";
+import { radius } from "@/theme/tokens";
 
 /** Mentions in a server's channels that are not muted */
 export function serverMentions(server: Server): number {
@@ -49,8 +50,8 @@ function StateBar({ state }: { state: "selected" | "unread" | null }) {
         width: 3,
         height: state === "selected" ? 32 : 8,
         marginTop: state === "selected" ? -16 : -4,
-        borderTopEndRadius: 4,
-        borderBottomEndRadius: 4,
+        borderTopEndRadius: radius.xs,
+        borderBottomEndRadius: radius.xs,
         backgroundColor: state === "selected" ? palette.accent : palette.unread,
       }}
     />
@@ -70,7 +71,7 @@ function MentionDot({ count }: { count: number }) {
         minWidth: 16,
         height: 16,
         paddingHorizontal: 4,
-        borderRadius: 8,
+        borderRadius: radius.row,
         backgroundColor: palette.mentionBadge,
         borderWidth: 2,
         borderColor: palette.frame,
@@ -80,11 +81,11 @@ function MentionDot({ count }: { count: number }) {
     >
       {count < 10 ? (
         // a fixed 16 px dot: the digit stops growing at 1.2×
-        <AText size={10} line={12} weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+        <AText variant="tiny" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
           {String(count)}
         </AText>
       ) : (
-        <Icon name="plus" size={10} color={palette.onAccent} />
+        <Icon name="plus" size="xxs" color={palette.onAccent} />
       )}
     </View>
   );
@@ -101,7 +102,7 @@ function UnreadDot() {
         end: 0,
         width: 12,
         height: 12,
-        borderRadius: 6,
+        borderRadius: radius.sm,
         backgroundColor: palette.unread,
         borderWidth: 2,
         borderColor: palette.frame,
@@ -269,7 +270,7 @@ export function Rail({ selected }: { selected?: string }) {
                   style={{
                     width: 48,
                     height: 48,
-                    borderRadius: 14,
+                    borderRadius: radius.lg,
                     alignItems: "center",
                     justifyContent: "center",
                     backgroundColor: !selected ? palette.field : "transparent",
@@ -304,13 +305,13 @@ export function Rail({ selected }: { selected?: string }) {
                 style={({ pressed }) => ({
                   width: 48,
                   height: 48,
-                  borderRadius: 14,
+                  borderRadius: radius.lg,
                   alignItems: "center",
                   justifyContent: "center",
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <Icon name="plus" size={24} color={palette.iconNeutral} />
+                <Icon name="plus" size="xxl" color={palette.iconNeutral} />
               </Pressable>
               <RailDropIndicator />
             </View>

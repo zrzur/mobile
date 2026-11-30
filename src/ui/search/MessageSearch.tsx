@@ -61,8 +61,8 @@ function GroupTitle({ channelId }: { channelId: string }) {
   const name = useFields(channel, (c) => c.name ?? "");
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12, paddingTop: 12, paddingBottom: 4 }}>
-      <Icon name="hash" size={14} color={palette.fg2} />
-      <AText autoDir size={13} line={18} weight="semibold" color={palette.fg2} numberOfLines={1}>
+      <Icon name="hash" size="sm" color={palette.fg2} />
+      <AText autoDir variant="small" weight="semibold" color={palette.fg2} numberOfLines={1}>
         {name || t`Unknown channel`}
       </AText>
     </View>
@@ -197,16 +197,16 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
       ) : null}
       {problems.length ? (
         <View accessibilityRole="alert" style={{ alignItems: "center", gap: 8, paddingVertical: 24, paddingHorizontal: 16 }}>
-          <Icon name="warning-circle" size={22} color={palette.iconNeutral} />
+          <Icon name="warning-circle" size="xl" color={palette.iconNeutral} />
           {problems.map((p, i) => (
-            <AText key={i} size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+            <AText key={i} variant="label" color={palette.muted} style={{ textAlign: "center" }}>
               {labels.problem(p)}
             </AText>
           ))}
         </View>
       ) : null}
       {request.truncated ? (
-        <AText size={12} line={16} color={palette.muted} style={{ textAlign: "center", paddingHorizontal: 12 }}>
+        <AText variant="caption" color={palette.muted} style={{ textAlign: "center", paddingHorizontal: 12 }}>
           {t`Only the first 64 characters are searched.`}
         </AText>
       ) : null}
@@ -220,8 +220,8 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
   } else if (ready && current.status === "error") {
     empty = (
       <View accessibilityRole="alert" style={{ alignItems: "center", gap: 8, paddingVertical: 40, paddingHorizontal: 16 }}>
-        <Icon name="warning-circle" size={22} color={palette.iconNeutral} />
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+        <Icon name="warning-circle" size="xl" color={palette.iconNeutral} />
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
           {current.limited ? t`Too many searches. Wait a moment, then try again.` : t`Search isn't available right now. Try again soon.`}
         </AText>
         <TextButton testID="search-retry" label={t`Try again`} onPress={() => setAttempt((n) => n + 1)} />
@@ -230,8 +230,8 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
   } else if (ready && current.status === "done") {
     empty = (
       <View accessibilityRole="text" style={{ alignItems: "center", gap: 8, paddingVertical: 40, paddingHorizontal: 16 }}>
-        <Icon name="magnifying-glass" size={22} color={palette.iconNeutral} />
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+        <Icon name="magnifying-glass" size="xl" color={palette.iconNeutral} />
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
           {effectiveScope === "server" ? t`No messages in this server match your search.` : t`No messages in this channel match your search.`}
         </AText>
       </View>
@@ -258,7 +258,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
             gap: 8,
           }}
         >
-          <Icon name="magnifying-glass" size={20} color={palette.muted} />
+          <Icon name="magnifying-glass" size="lg" color={palette.muted} />
           <TextInput
             ref={input}
             testID="search-input"
@@ -288,7 +288,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
               }}
               style={{ width: 44, height: 44, marginVertical: -1, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
             >
-              <Icon name="x" size={16} color={palette.muted} />
+              <Icon name="x" size="md" color={palette.muted} />
             </Pressable>
           ) : null}
         </View>
@@ -311,7 +311,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
             backgroundColor: pressed ? palette.navSelected : chosen ? palette.tonal : "transparent",
           })}
         >
-          <Icon name="funnel" size={22} color={chosen ? palette.accentText : palette.fg2} />
+          <Icon name="funnel" size="xl" color={chosen ? palette.accentText : palette.fg2} />
         </Pressable>
       </View>
 

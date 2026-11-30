@@ -65,7 +65,7 @@ export default function ServerSettings() {
         </View>
       </View>
       {groups.length === 0 ? (
-        <AText size={13} line={20} color={palette.muted} accessibilityRole="text" accessibilityLiveRegion="polite" style={{ paddingHorizontal: 12 }}>
+        <AText variant="smallLoose" color={palette.muted} accessibilityRole="text" accessibilityLiveRegion="polite" style={{ paddingHorizontal: 12 }}>
           {t`Nothing found`}
         </AText>
       ) : null}

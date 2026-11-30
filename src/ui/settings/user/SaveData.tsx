@@ -23,7 +23,7 @@ export function SaveDataPage() {
   return (
     <SettingsPage title={t`Save data`} testID="user-save-data">
       <View style={{ gap: 12 }}>
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {t`For weak or metered internet. The choice is kept on this device only, so your phone and your computer can differ.`}
         </AText>
         <RowGroup>

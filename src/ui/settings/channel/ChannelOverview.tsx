@@ -16,6 +16,7 @@ import { channelChanges, clampUserLimit, formatDuration, formatMegabytes, type R
 import { ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { PickerSheet, SelectField } from "../server/controls";
 import type { ChannelData } from "./data";
+import { radius } from "@/theme/tokens";
 
 type Picked = { uri: string; name: string; type: string };
 
@@ -36,14 +37,14 @@ function UserLimit({ value, onChange, disabled, label }: { value: number; onChan
       accessibilityLabel={a11y}
       disabled={disabled || off}
       onPress={() => step(by)}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.tonalHover : palette.tonal, opacity: disabled || off ? 0.4 : 1 })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.tonalHover : palette.tonal, opacity: disabled || off ? 0.4 : 1 })}
     >
-      <Icon name={icon} size={18} color={palette.fg} />
+      <Icon name={icon} size="menu" color={palette.fg} />
     </Pressable>
   );
   return (
     <View style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {label}
       </AText>
       <View accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={{ min: 0, max: USER_LIMIT_MAX, now: value, text }} style={{ flexDirection: "row", alignItems: "center", gap: 8, opacity: disabled ? 0.6 : 1 }}>
@@ -53,20 +54,20 @@ function UserLimit({ value, onChange, disabled, label }: { value: number; onChan
           accessibilityRole="button"
           disabled={disabled}
           onPress={() => setPicking(true)}
-          style={{ flex: 1, minHeight: 44, borderRadius: 10, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8 }}
+          style={{ flex: 1, minHeight: 44, borderRadius: radius.md, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8 }}
         >
-          <AText size={16} line={22} weight="semibold" color={palette.fg}>
+          <AText variant="bodyLarge" weight="semibold" color={palette.fg}>
             {text}
           </AText>
-          <Icon name="caret-down" size={16} color={palette.iconMuted} />
+          <Icon name="caret-down" size="md" color={palette.iconMuted} />
         </Pressable>
         {button("plus", 1, t`More`, value >= USER_LIMIT_MAX)}
       </View>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           ∞
         </AText>
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {String(USER_LIMIT_MAX)}
         </AText>
       </View>
@@ -210,9 +211,9 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
               accessibilityRole="button"
               accessibilityLabel={isGroup ? t`Icon` : t`Change channel icon`}
               onPress={() => void pickIcon()}
-              style={{ width: 64, height: 64, borderRadius: 16, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, alignItems: "center", justifyContent: "center", overflow: "hidden" }}
+              style={{ width: 64, height: 64, borderRadius: radius.tile, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, alignItems: "center", justifyContent: "center", overflow: "hidden" }}
             >
-              {shownIcon ? <Image source={{ uri: shownIcon }} style={{ width: 64, height: 64 }} /> : <Icon name={isGroup ? "users-three" : data.voice ? "speaker-high" : "hash"} size={24} color={palette.iconMuted} />}
+              {shownIcon ? <Image source={{ uri: shownIcon }} style={{ width: 64, height: 64 }} /> : <Icon name={isGroup ? "users-three" : data.voice ? "speaker-high" : "hash"} size="xxl" color={palette.iconMuted} />}
             </Pressable>
             <View style={{ flex: 1, gap: 8, alignItems: "flex-start" }}>
               <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
@@ -220,7 +221,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
                 {shownIcon ? <SmallButton testID="channel-icon-remove" label={isGroup ? t`Remove` : t`Remove channel icon`} onPress={() => setIcon(null)} /> : null}
               </View>
               {size ? (
-                <AText size={12} line={16} color={palette.muted}>
+                <AText variant="caption" color={palette.muted}>
                   {t`Square, up to ${size}`}
                 </AText>
               ) : null}
@@ -245,7 +246,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
         <SettingsSection title={t`Voice`}>
           <View style={{ gap: 12 }}>
             <UserLimit label={t`User limit`} value={maxUsers} onChange={setMaxUsers} disabled={!canManage} />
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`Slide all the way left for no limit. Lowering the limit does not disconnect anyone.`}
             </AText>
             {room && !data.stage && !room.temporary ? (
@@ -267,7 +268,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
             {room?.maker ? (
               <View style={{ gap: 8 }}>
                 <TextField testID="room-name" label={t`Name of the rooms`} placeholder={NAME_TOKEN} value={roomName} onChangeText={setRoomName} maxLength={32} helper={`${[...roomName].length}/32`} />
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {t`${token} stands for the member. Empty: the room carries the member's name alone.`}
                 </AText>
               </View>
@@ -280,7 +281,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
         <SettingsSection title={t`Chat`}>
           <View style={{ gap: 12 }}>
             <View style={{ gap: 8 }}>
-              <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+              <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                 {t`Channel slowmode`}
               </AText>
               <SelectField testID="channel-slowmode" label={t`Channel slowmode`} value={slowLabel(slowmode)} onPress={() => setSlowPicker(true)} />
@@ -303,13 +304,13 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
       <SettingsSection title={t`Mark as Mature`}>
         {showMature ? (
           <View style={{ gap: 12, alignItems: "flex-start" }}>
-            <AText size={14} line={20} color={palette.fg2}>
+            <AText variant="label" color={palette.fg2}>
               {t`Users will be asked to confirm their age before opening this channel.`}
             </AText>
             <SmallButton testID="channel-mature" label={data.mature ? t`Unmark as Mature` : t`Mark as Mature`} onPress={() => setMatureDialog(true)} />
           </View>
         ) : (
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             {t`Mature channels are paused: nobody can open mature content until Zrzur offers an age check.`}
           </AText>
         )}

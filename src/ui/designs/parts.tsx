@@ -60,6 +60,7 @@ import {
   sendableStyle,
   userStyleOf,
 } from "./style";
+import { radius, type TypeToken } from "@/theme/tokens";
 
 /** The signed-in person, as Designs shows them */
 export type Me = {
@@ -271,8 +272,7 @@ export const nameColour = (style: UserStyle | undefined, fallback: string) =>
 export function StyledName({
   text,
   style,
-  size,
-  line,
+  variant,
   color,
   colour = true,
   shadow,
@@ -280,8 +280,7 @@ export function StyledName({
 }: {
   text: string;
   style?: UserStyle;
-  size: number;
-  line: number;
+  variant: TypeToken;
   color: string;
   colour?: boolean;
   shadow?: boolean;
@@ -290,8 +289,7 @@ export function StyledName({
   return (
     <AText
       autoDir
-      size={size}
-      line={line}
+      variant={variant}
       weight="bold"
       color={colour ? nameColour(style, color) : color}
       numberOfLines={numberOfLines}
@@ -344,7 +342,7 @@ export function MemberRow({
             end: 0,
             width: 12,
             height: 12,
-            borderRadius: 6,
+            borderRadius: radius.sm,
             borderWidth: 2,
             borderColor: palette.frame,
             backgroundColor: palette.online,
@@ -355,8 +353,7 @@ export function MemberRow({
         <StyledName
           text={who.name}
           style={style}
-          size={14}
-          line={20}
+          variant="label"
           color={plate ? ART.ink : palette.fg2}
           colour={!plate}
           shadow={!!plate}
@@ -371,7 +368,7 @@ export function MemberRow({
         style={{
           height: 48,
           paddingHorizontal: 8,
-          borderRadius: 10,
+          borderRadius: radius.md,
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
@@ -386,7 +383,7 @@ export function MemberRow({
       style={{
         width: "100%",
         aspectRatio: NAMEPLATE_RATIO,
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: "hidden",
         paddingHorizontal: 8,
         flexDirection: "row",
@@ -406,7 +403,7 @@ export function MemberRow({
         pointerEvents="none"
         style={[
           StyleSheet.absoluteFill,
-          { borderRadius: 10, borderWidth: 1, borderColor: ART.edge },
+          { borderRadius: radius.md, borderWidth: 1, borderColor: ART.edge },
         ]}
       />
       {row}
@@ -543,7 +540,7 @@ export function StyleCard({
     <View
       testID={testID}
       style={{
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: "hidden",
         borderWidth: 1,
         borderColor: ART.edge,
@@ -570,7 +567,7 @@ export function StyleCard({
             start: 14,
             top: spotTop,
             padding: 4,
-            borderRadius: 999,
+            borderRadius: radius.full,
             backgroundColor: ART.ground,
           }}
         >
@@ -580,15 +577,13 @@ export function StyleCard({
           <StyledName
             text={who.name}
             style={style}
-            size={18}
-            line={24}
+            variant="subheadingTight"
             color={ART.ink}
             shadow
           />
           <AText
             autoDir
-            size={13}
-            line={18}
+            variant="small"
             weight="semibold"
             color={ART.inkMuted}
             numberOfLines={1}
@@ -601,7 +596,7 @@ export function StyleCard({
             style={{
               width: "100%",
               aspectRatio: NAMEPLATE_RATIO,
-              borderRadius: 8,
+              borderRadius: radius.row,
               overflow: "hidden",
               paddingHorizontal: 10,
               flexDirection: "row",
@@ -621,7 +616,7 @@ export function StyleCard({
               pointerEvents="none"
               style={[
                 StyleSheet.absoluteFill,
-                { borderRadius: 8, borderWidth: 1, borderColor: ART.edge },
+                { borderRadius: radius.row, borderWidth: 1, borderColor: ART.edge },
               ]}
             />
             <Face
@@ -634,8 +629,7 @@ export function StyleCard({
               <StyledName
                 text={who.name}
                 style={style}
-                size={14}
-                line={20}
+                variant="label"
                 color="#FFFFFF"
                 colour={false}
                 shadow
@@ -784,11 +778,10 @@ export function Notice({
           {art}
         </View>
       ) : icon ? (
-        <Icon name={icon} size={32} color={palette.muted} />
+        <Icon name={icon} size="empty" color={palette.muted} />
       ) : null}
       <AText
-        size={18}
-        line={26}
+        variant="subheading"
         weight="bold"
         color={palette.fg}
         style={{ textAlign: "center" }}
@@ -797,8 +790,7 @@ export function Notice({
       </AText>
       {children ? (
         <AText
-          size={15}
-          line={24}
+          variant="bodyLoose"
           color={palette.fg2}
           style={{ textAlign: "center", maxWidth: 440 }}
         >
@@ -859,8 +851,7 @@ export function ShowMore({
     return (
       <View style={{ paddingTop: 24, paddingBottom: 8, alignItems: "center" }}>
         <AText
-          size={14}
-          line={20}
+          variant="label"
           color={palette.muted}
           accessibilityRole="text"
           accessibilityLiveRegion="polite"
@@ -883,7 +874,7 @@ export function ShowMore({
           minWidth: 168,
           minHeight: 44,
           paddingHorizontal: 16,
-          borderRadius: 10,
+          borderRadius: radius.md,
           overflow: "hidden",
           borderWidth: 1,
           borderColor: `${palette.accent}61`,
@@ -914,7 +905,7 @@ export function ShowMore({
           </Defs>
           <Rect x="0" y="0" width="100" height="100" fill="url(#dz-more)" />
         </Svg>
-        <AText size={15} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {loading ? t`Loading…` : t`Show more`}
         </AText>
       </PressScale>
@@ -941,5 +932,5 @@ export function OpenRing({ size = 88 }: { size?: number }) {
 
 /** Placeholders in the shape of what is on its way */
 export function Holder({ width, height }: { width: number; height: number }) {
-  return <Skeleton width={width} height={height} radius={14} />;
+  return <Skeleton width={width} height={height} radius={radius.lg} />;
 }

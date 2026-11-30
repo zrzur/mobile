@@ -10,6 +10,7 @@ import { GroupRow, RowGroup } from "../app/parts";
 import { Icon, type IconName } from "../Icon";
 import { Button } from "../kit/Button";
 import { AText, TextField } from "./parts";
+import { radius } from "@/theme/tokens";
 
 const ICON: Record<MfaMethod, IconName> = {
   Password: "password",
@@ -54,12 +55,12 @@ export function MfaSheet({
     <SheetModal visible={visible} onClose={onCancel} testID="mfa-sheet" handleOnly maxShare={0.88} panelStyle={{ paddingTop: 24 }}>
           <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" bounces={false}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-              <Icon name="shield" size={24} color={palette.iconNeutral} />
-              <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+              <Icon name="shield" size="xxl" color={palette.iconNeutral} />
+              <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
                 {t`Confirm action`}
               </AText>
             </View>
-            <AText size={15} line={22} color={palette.fg2}>
+            <AText variant="body" color={palette.fg2}>
               {method ? t`Please confirm this action using the selected method.` : t`Please select a method to authenticate your request.`}
             </AText>
 
@@ -89,9 +90,9 @@ export function MfaSheet({
             )}
 
             {error ? (
-              <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size={16} color={palette.danger} />
-                <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+              <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                <Icon name="warning-circle" size="md" color={palette.danger} />
+                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                   {error}
                 </AText>
               </View>

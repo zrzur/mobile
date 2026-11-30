@@ -30,13 +30,14 @@ import { cancelEvent, deleteEvent, eventAction, fetchAttendees, fetchEvent, setE
 import type { Attendee, AttendeeFilter, ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 function Section({ title, children, testID }: { title?: string; children: ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
     <View testID={testID} style={{ gap: 12 }}>
       {title ? (
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {title}
         </AText>
       ) : null}
@@ -50,13 +51,13 @@ function InfoRow({ icon, title, text, first }: { icon: IconName; title: string; 
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <Icon name={icon} size={20} color={palette.iconNeutral} />
+      <Icon name={icon} size="lg" color={palette.iconNeutral} />
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
           {title}
         </AText>
         {text ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {text}
           </AText>
         ) : null}
@@ -67,7 +68,7 @@ function InfoRow({ icon, title, text, first }: { icon: IconName; title: string; 
 
 function Panel({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
-  return <View style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 12 }}>{children}</View>;
+  return <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>{children}</View>;
 }
 
 type Confirm = "cancel" | "series" | "delete" | "delete-series";
@@ -106,23 +107,23 @@ export function EventScreen({ serverId, eventId }: { serverId: string; eventId: 
     <SafeAreaView testID="event-detail" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
         <Pressable testID="events-back" accessibilityRole="link" onPress={() => router.replace({ pathname: "/events/[serverId]", params: { serverId } })} style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignItems: "center", flexShrink: 0 }}>
-          <AText size={14} line={20} weight="semibold" color={palette.muted}>
+          <AText variant="label" weight="semibold" color={palette.muted}>
             {t({ message: "Events", context: "scheduled events" })}
           </AText>
         </Pressable>
-        <Icon name="caret-right" size={16} color={palette.muted} />
-        <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
+        <Icon name="caret-right" size="md" color={palette.muted} />
+        <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {event?.title ?? t({ message: "Events", context: "scheduled events" })}
         </AText>
       </ScreenHeader>
       {event && synced ? (
         <Detail event={event} serverId={serverId} />
       ) : loadError ? (
-        <View accessibilityRole="alert" style={{ margin: 16, padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg}>
+        <View accessibilityRole="alert" style={{ margin: 16, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
+          <AText variant="body" weight="semibold" color={palette.fg}>
             {t`This event is not there any more, or you can't see where it takes place.`}
           </AText>
-          <AText size={13} line={18} color={palette.fg2}>
+          <AText variant="small" color={palette.fg2}>
             {loadError}
           </AText>
         </View>
@@ -203,14 +204,14 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 32 }} data-phase={phase}>
-      {cover ? <Image source={{ uri: cover }} style={{ width: "100%", aspectRatio: 16 / 9, borderRadius: 14 }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
+      {cover ? <Image source={{ uri: cover }} style={{ width: "100%", aspectRatio: 16 / 9, borderRadius: radius.lg }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
       <View style={{ gap: 8 }}>
         {!upcoming || phase === "live" ? (
-          <AText size={13} line={18} weight="semibold" color={phase === "live" ? palette.onlineText : palette.fg2}>
+          <AText variant="small" weight="semibold" color={phase === "live" ? palette.onlineText : palette.fg2}>
             {stateText}
           </AText>
         ) : null}
-        <AText size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header">
+        <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
           {event.title}
         </AText>
         {phase === "live" ? (
@@ -254,14 +255,14 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
       {seats.capacity !== undefined ? (
         <Section title={t({ message: "Seats", context: "scheduled events" })} testID="event-seats">
           <Panel>
-            <AText size={28} line={34} weight="bold" color={palette.header}>
+            <AText variant="display" weight="bold" color={palette.header}>
               {`${seats.going} `}
-              <AText size={15} line={20} color={palette.fg2}>
+              <AText variant="bodyTight" color={palette.fg2}>
                 {t`of ${seats.capacity}`}
               </AText>
             </AText>
             <SeatBar event={event} />
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {event.over_capacity
                 ? t`Over its limit: an organiser seated more people than there are seats.`
                 : seats.full
@@ -275,13 +276,13 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
       <Section title={upcoming || draft ? t`Who is coming` : t`Who came`} testID="event-people">
         {event.people_removed_at ? (
           <Panel>
-            <AText testID="event-people-removed" size={13} line={18} color={palette.fg2}>
+            <AText testID="event-people-removed" variant="small" color={palette.fg2}>
               {t`The names were removed 12 months after the event. The numbers stay.`}
             </AText>
           </Panel>
         ) : !namesShown(event, organiser, mine) ? (
           <Panel>
-            <AText testID="event-people-hidden" size={13} line={18} color={palette.fg2}>
+            <AText testID="event-people-hidden" variant="small" color={palette.fg2}>
               {event.attendee_list === "Participants" ? t`Only the people taking part see the names.` : t`Only the organisers see the names.`}
             </AText>
           </Panel>
@@ -351,8 +352,8 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
       ) : null}
 
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-          <AText size={13} line={18} color={palette.fg}>
+        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <AText variant="small" color={palette.fg}>
             {error}
           </AText>
         </View>
@@ -435,11 +436,11 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
       {!current ? (
         <ActivityIndicator color={palette.muted} />
       ) : current.error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {current.error}
         </AText>
       ) : !current.people.length ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {t`Nobody yet.`}
         </AText>
       ) : (
@@ -453,11 +454,11 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
             >
               <Avatar url={client.users.get(a.user._id)?.avatarURL} name={name(a)} size={28} />
               <View style={{ flex: 1 }}>
-                <AText autoDir size={15} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} numberOfLines={1}>
                   {name(a)}
                 </AText>
                 {filter === "Waiting" ? (
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {t`Number ${i + 1} in line`}
                   </AText>
                 ) : null}
@@ -467,8 +468,8 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
         </RowGroup>
       )}
       {current?.next ? (
-        <Pressable accessibilityRole="button" onPress={() => void loadMore()} style={{ alignSelf: "flex-start", minHeight: 44, paddingHorizontal: 16, borderRadius: 10, justifyContent: "center", backgroundColor: palette.tonal }}>
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <Pressable accessibilityRole="button" onPress={() => void loadMore()} style={{ alignSelf: "flex-start", minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, justifyContent: "center", backgroundColor: palette.tonal }}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {t`Show more`}
           </AText>
         </Pressable>

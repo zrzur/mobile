@@ -13,6 +13,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 
 import { type MfaMethod, firstMethod, mfaBody } from "./accountLogic";
+import { radius } from "@/theme/tokens";
 
 /**
  * iOS can't show a new modal while the last one is still animating away.
@@ -64,21 +65,21 @@ export function DialogSheet({
     <SheetModal visible={visible} onClose={onClose} testID={testID} handleOnly maxShare={0.88} panelStyle={{ paddingTop: 24 }}>
             <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" bounces={false}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                {icon ? <Icon name={icon} size={24} color={palette.iconNeutral} /> : null}
-                <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+                {icon ? <Icon name={icon} size="xxl" color={palette.iconNeutral} /> : null}
+                <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
                   {title}
                 </AText>
               </View>
               {error ? (
-                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-                  <Icon name="warning-circle" size={16} color={palette.danger} />
-                  <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                  <Icon name="warning-circle" size="md" color={palette.danger} />
+                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                     {error}
                   </AText>
                 </View>
               ) : null}
               {text ? (
-                <AText size={15} line={22} color={palette.fg2}>
+                <AText variant="body" color={palette.fg2}>
                   {text}
                 </AText>
               ) : null}

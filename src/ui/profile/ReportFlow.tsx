@@ -13,6 +13,7 @@ import { Icon } from "@/ui/Icon";
 
 import { type ReasonOption, type ReportStep, REPORT_MAX, afterReason, detailsOk, errorType, offeredSubs, stepBack } from "./logic";
 import { StepButton, StepError } from "./StepPanel";
+import { radius } from "@/theme/tokens";
 
 /** What is reported (web ReportTargetSpec) */
 export type ReportSpec = {
@@ -119,11 +120,11 @@ function useSafetyLabels() {
 function Notice({ children, danger }: { children: string; danger?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
+    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
       <View style={{ paddingTop: 2 }}>
-        <Icon name={danger ? "warning-circle" : "info"} size={16} color={danger ? palette.danger : palette.muted} />
+        <Icon name={danger ? "warning-circle" : "info"} size="md" color={danger ? palette.danger : palette.muted} />
       </View>
-      <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+      <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -141,16 +142,16 @@ function ChoiceRow({ title, hint, first, onPress, pressed: selected, testID }: {
       style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, backgroundColor: pressed || selected ? palette.navSelected : "transparent" })}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
           {title}
         </AText>
         {hint ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {hint}
           </AText>
         ) : null}
       </View>
-      <Icon name="caret-right" size={16} color={palette.muted} />
+      <Icon name="caret-right" size="md" color={palette.muted} />
     </Pressable>
   );
 }
@@ -158,13 +159,13 @@ function ChoiceRow({ title, hint, first, onPress, pressed: selected, testID }: {
 function Summary({ rows }: { rows: [string, string][] }) {
   const { palette } = useTheme();
   return (
-    <View style={{ gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
+    <View style={{ gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
       {rows.map(([k, v]) => (
         <View key={k} style={{ gap: 4 }}>
-          <AText size={12} line={16} weight="semibold" color={palette.muted}>
+          <AText variant="caption" weight="semibold" color={palette.muted}>
             {k}
           </AText>
-          <AText size={14} line={20} color={palette.fg}>
+          <AText variant="label" color={palette.fg}>
             {v}
           </AText>
         </View>
@@ -275,13 +276,13 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   };
 
   const target = (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-      {spec.image ? <Image source={{ uri: spec.image }} style={{ width: 40, height: 40, borderRadius: 20 }} accessibilityIgnoresInvertColors /> : null}
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      {spec.image ? <Image source={{ uri: spec.image }} style={{ width: 40, height: 40, borderRadius: radius.full }} accessibilityIgnoresInvertColors /> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {labels.kind[spec.kind] ?? spec.kind}
         </AText>
-        <AText size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={2}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={2}>
           {spec.label || spec.id}
         </AText>
       </View>
@@ -294,13 +295,13 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
     body = (
       <>
         {target}
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {t`What's the problem? Your report goes to Zrzur's Trust & Safety team, not to the server's moderators, and the reported person won't know it was you.`}
         </AText>
         {reasons.state === "loading" ? (
           <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
             <ActivityIndicator color={palette.muted} />
-            <AText size={14} line={20} color={palette.muted}>
+            <AText variant="label" color={palette.muted}>
               {t`Loading…`}
             </AText>
           </View>
@@ -332,8 +333,8 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   } else if (step === "sub" && option) {
     body = (
       <>
-        <AText size={15} line={22} color={palette.fg2}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg}>
+        <AText variant="body" color={palette.fg2}>
+          <AText variant="body" weight="semibold" color={palette.fg}>
             {labels.category[option.category]?.name ?? option.category}
           </AText>
           {` · ${t`Which describes it best?`}`}
@@ -382,7 +383,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
           placeholder={t`Describe what happened. Don't paste private information you don't need to share.`}
           style={{ minHeight: 112, lineHeight: 22, textAlignVertical: "top" }}
         />
-        <AText size={12} line={16} color={palette.muted} style={{ alignSelf: "flex-end" }}>
+        <AText variant="caption" color={palette.muted} style={{ alignSelf: "flex-end" }}>
           {`${description.length} / ${REPORT_MAX}`}
         </AText>
         <Notice>{t`We automatically include the reported content and, for messages, a few messages around it. You don't need to describe anything graphic.`}</Notice>
@@ -419,7 +420,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
             [t`Status`, labels.receipt[receipt.status] ?? receipt.status],
           ]}
         />
-        <AText size={14} line={20} color={palette.fg2}>
+        <AText variant="label" color={palette.fg2}>
           {t`You can follow it under Settings → Reports & standing.`}
         </AText>
       </>
@@ -442,8 +443,8 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   return (
     <View testID="report-flow" style={{ gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="flag" size={20} color={palette.danger} />
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <Icon name="flag" size="lg" color={palette.danger} />
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {title}
         </AText>
       </View>

@@ -13,6 +13,7 @@ import { type SwipeAction, swipeA11y, SwipeRow } from "@/ui/kit/SwipeRow";
 import { AText } from "@/ui/kit/Text";
 
 import { filesSummary, placeParts } from "./place";
+import { radius } from "@/theme/tokens";
 
 /** An icon button at the end of an entry (web: EntryAction, 44 px target) */
 export function EntryAction({ icon, label, onPress, testID }: { icon: IconName; label: string; onPress: () => void; testID?: string }) {
@@ -27,13 +28,13 @@ export function EntryAction({ icon, label, onPress, testID }: { icon: IconName; 
       style={({ pressed }) => ({
         width: 44,
         height: 44,
-        borderRadius: 10,
+        borderRadius: radius.md,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
-      <Icon name={icon} size={20} color={palette.iconNeutral} />
+      <Icon name={icon} size="lg" color={palette.iconNeutral} />
     </PressScale>
   );
 }
@@ -93,8 +94,8 @@ export const InboxEntry = memo(function InboxEntry({
       <SwipeRow end={swipe} fullEnd background={palette.field}>
         <View testID={testID} accessibilityLabel={t`This message is no longer available.`} {...swipeA11y(swipe)} style={[row, { alignItems: "center", backgroundColor: palette.field }]}>
           <View style={{ flex: 1, minHeight: 36, flexDirection: "row", alignItems: "center", gap: 12 }}>
-            <Icon name="eye-slash" size={20} color={palette.iconNeutral} />
-            <AText size={14} line={20} color={palette.muted} style={{ flex: 1 }}>
+            <Icon name="eye-slash" size="lg" color={palette.iconNeutral} />
+            <AText variant="label" color={palette.muted} style={{ flex: 1 }}>
               {t`This message is no longer available.`}
             </AText>
           </View>
@@ -125,33 +126,33 @@ export const InboxEntry = memo(function InboxEntry({
         <Avatar url={message.avatarURL} name={name} size={36} />
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <AText autoDir size={15} line={20} weight="semibold" color={message.roleColour ?? palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText autoDir variant="bodyTight" weight="semibold" color={message.roleColour ?? palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
             {note ? (
-              <AText size={12} line={16} color={palette.muted} numberOfLines={1}>
+              <AText variant="caption" color={palette.muted} numberOfLines={1}>
                 {note}
               </AText>
             ) : null}
           </View>
           {place ? (
-            <AText size={13} line={18} color={palette.muted} numberOfLines={1}>
+            <AText variant="small" color={palette.muted} numberOfLines={1}>
               {place}
             </AText>
           ) : null}
           {words ? (
-            <AText autoDir autoAlign size={14} line={20} color={palette.fg2} numberOfLines={2}>
+            <AText autoDir autoAlign variant="label" color={palette.fg2} numberOfLines={2}>
               {words}
             </AText>
           ) : null}
           {files ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
-              <Icon name="paperclip" size={16} color={palette.iconNeutral} />
-              <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+              <Icon name="paperclip" size="md" color={palette.iconNeutral} />
+              <AText autoDir variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
                 {files.first}
               </AText>
               {files.more ? (
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {`+${files.more}`}
                 </AText>
               ) : null}

@@ -17,6 +17,7 @@ import { AText } from "@/ui/kit/Text";
 import { CheckRow } from "@/ui/settings/user/profile-parts";
 
 import { type PolicyChangeLike, policyText, safePolicyLink } from "./noticeModel";
+import { radius } from "@/theme/tokens";
 
 /** Shown once per app run, as the web does once per session */
 let shownThisRun = false;
@@ -87,16 +88,16 @@ export function PolicySheet() {
   return (
     <SheetModal visible onClose={() => setChanges(null)} testID="policy-dialog" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name="shield-check" size={22} color={palette.iconNeutral} />
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <Icon name="shield-check" size="xl" color={palette.iconNeutral} />
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Review policy changes`}
         </AText>
       </View>
-      <AText size={15} line={22} color={palette.fg2}>
+      <AText variant="body" color={palette.fg2}>
         {t`Click on the items below to learn more about different changes!`}
       </AText>
       <ScrollView style={{ flexGrow: 0, maxHeight: 320 }}>
-        <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
           {changes.list.map((change, i) => {
             const link = safePolicyLink(change.url);
             const { day, rel } = when(change.effective_time);
@@ -111,32 +112,32 @@ export function PolicySheet() {
                 style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}
               >
                 <View style={{ flex: 1, gap: 2 }}>
-                  <AText autoDir size={15} line={22} weight="semibold" color={palette.fg}>
+                  <AText autoDir variant="body" weight="semibold" color={palette.fg}>
                     {policyText(change, i18n.locale)}
                   </AText>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     <Trans>
                       Effective <Stamp v={day} /> (<Stamp v={rel} />)
                     </Trans>
                   </AText>
                 </View>
-                {link ? <Icon name="arrow-square-out" size={18} color={palette.iconNeutral} /> : null}
+                {link ? <Icon name="arrow-square-out" size="menu" color={palette.iconNeutral} /> : null}
               </PressableRow>
             );
           })}
         </View>
       </ScrollView>
-      <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
         <CheckRow first checked={read} onChange={setRead} label={t`I've read and reviewed the changes.`} testID="policy-read">
-          <AText size={15} line={22} color={palette.fg} style={{ flex: 1 }}>
+          <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
             {t`I've read and reviewed the changes.`}
           </AText>
         </CheckRow>
       </View>
       {error ? (
-        <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-          <Icon name="warning-circle" size={16} color={palette.danger} />
-          <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+        <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Icon name="warning-circle" size="md" color={palette.danger} />
+          <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
             {error}
           </AText>
         </View>

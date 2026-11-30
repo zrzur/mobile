@@ -29,6 +29,7 @@ import { SkeletonRows } from "../kit/Skeleton";
 import { foldSearch } from "./ConversationList";
 import { CountBadge, SearchField, ToolButton } from "./parts";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /** The glyph for a channel row (web: SidebarIcon) */
 export function channelIcon(c: Channel, rulesId?: string): IconName {
@@ -79,7 +80,7 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
         <View
           style={{
             minHeight: 36,
-            borderRadius: 10,
+            borderRadius: radius.md,
             paddingStart: 12,
             paddingEnd: 8,
             flexDirection: "row",
@@ -89,13 +90,13 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
           }}
         >
           {selected ? (
-            <View style={{ position: "absolute", start: 2, width: 3, height: 16, borderRadius: 999, backgroundColor: palette.accent }} />
+            <View style={{ position: "absolute", start: 2, width: 3, height: 16, borderRadius: radius.full, backgroundColor: palette.accent }} />
           ) : null}
           <View>
             {fields.custom ? (
-              <Image source={{ uri: fields.custom }} style={{ width: 20, height: 20, borderRadius: 4 }} cachePolicy="memory-disk" />
+              <Image source={{ uri: fields.custom }} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
             ) : (
-              <Icon name={fields.icon} size={20} color={selected ? palette.iconHover : palette.iconMuted} />
+              <Icon name={fields.icon} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
             )}
             {fields.locked ? (
               // web lockBadge: a small lock cut out of the row on the icon's bottom corner
@@ -108,23 +109,23 @@ const ChannelRow = memo(function ChannelRow({ id, rulesId, selected, onMenu }: {
                   end: -4,
                   width: 13,
                   height: 13,
-                  borderRadius: 7,
+                  borderRadius: radius.full,
                   alignItems: "center",
                   justifyContent: "center",
                   backgroundColor: selected ? palette.navSelected : palette.frame,
                 }}
               >
-                <Icon name="lock-simple" size={10} color={palette.muted} />
+                <Icon name="lock-simple" size="xxs" color={palette.muted} />
               </View>
             ) : null}
           </View>
-          <AText autoDir size={15} line={20} weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
             {fields.name}
           </AText>
           {!selected && fields.mentions > 0 ? (
             <CountBadge count={fields.mentions} />
           ) : !selected && fields.unread ? (
-            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.unread }} />
+            <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.unread }} />
           ) : null}
         </View>
       )}
@@ -219,19 +220,19 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             <Image source={{ uri: head.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" cachePolicy="memory-disk" />
             <View style={{ position: "absolute", inset: 0, backgroundColor: palette.overlayShade }} />
             <View style={{ flexDirection: "row", alignItems: "center", minHeight: 44, paddingHorizontal: 8 }}>
-              <AText autoDir size={15} line={20} weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flex: 1, textShadowColor: palette.overlayTextShadow, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }}>
+              <AText autoDir variant="bodyTight" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flex: 1, textShadowColor: palette.overlayTextShadow, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }}>
                 {head.name}
               </AText>
-              <Icon name="caret-down" size={18} color={palette.onOverlay} />
+              <Icon name="caret-down" size="menu" color={palette.onOverlay} />
             </View>
           </View>
         ) : (
           <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center" }}>
-            <AText autoDir size={15} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+            <AText autoDir variant="bodyTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
               {head.name}
             </AText>
             <View style={{ width: 44, height: 44, marginEnd: -8, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="caret-down" size={18} color={palette.iconNeutral} />
+              <Icon name="caret-down" size="menu" color={palette.iconNeutral} />
             </View>
           </View>
         )}
@@ -263,11 +264,11 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const empty =
     !query.trim() && !rows.length ? (
       <View testID="server-no-channels" style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-        <Icon name="chats-circle" size={32} color={palette.muted} />
-        <AText size={16} line={22} weight="semibold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
+        <Icon name="chats-circle" size="empty" color={palette.muted} />
+        <AText variant="bodyLarge" weight="semibold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
           {t`This server has no channels yet`}
         </AText>
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
           {head.canCreate ? t`Create a channel so members have a place to talk.` : t`Channels you can see will show up here once they are added.`}
         </AText>
         {head.canCreate ? <Button label={t`Create channel`} icon="plus" onPress={() => setCreating(true)} testID="server-create-first-channel" /> : null}
@@ -310,9 +311,9 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
           >
             {/* the caret is mirrored in RTL (points left), so it turns the other way to point down */}
             <View style={{ transform: [{ rotate: item.open ? (isRTL() ? "-90deg" : "90deg") : "0deg" }] }}>
-              <Icon name="caret-right" size={12} color={palette.muted} />
+              <Icon name="caret-right" size="xs" color={palette.muted} />
             </View>
-            <AText autoDir size={12} line={16} weight="semibold" color={palette.muted} numberOfLines={1}>
+            <AText autoDir variant="caption" weight="semibold" color={palette.muted} numberOfLines={1}>
               {item.title}
             </AText>
           </PressableRow>

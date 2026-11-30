@@ -11,6 +11,7 @@ import { VideoPoster } from "@/media/poster";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { mediaBox } from "./embeds";
+import { radius as radii } from "@/theme/tokens";
 
 /**
  * Media inside messages: always sized before it loads (no jump in the chat
@@ -28,7 +29,7 @@ export function SizedImage({
   width,
   height,
   room,
-  radius = 14,
+  radius = radii.lg,
   label,
   onPress,
   onLongPress,
@@ -74,7 +75,7 @@ const knownRatio = new Map<string, number>();
  * A bot's large picture (no size given): a 16:9 frame until the picture is
  * known, then its own ratio, remembered so a recycled row does not jump again
  */
-export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = 10 }: { uri: string; maxWidth: number; maxHeight?: number; radius?: number }) {
+export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }: { uri: string; maxWidth: number; maxHeight?: number; radius?: number }) {
   const { palette } = useTheme();
   const [ratio, setRatio] = useState(() => knownRatio.get(uri) ?? 16 / 9);
   let width = maxWidth;
@@ -110,7 +111,7 @@ export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number;
     <Pressable accessibilityRole="imagebutton" accessibilityLabel={t`Image`} disabled={!onPress} onPress={onPress}>
       <Image
         source={{ uri }}
-        style={{ width: size, height: size, borderRadius: 6, backgroundColor: palette.field }}
+        style={{ width: size, height: size, borderRadius: radii.sm, backgroundColor: palette.field }}
         contentFit="cover"
         cachePolicy="memory-disk"
         recyclingKey={uri}
@@ -157,7 +158,7 @@ function LiveVideo({ uri, gif, width, height }: { uri: string; gif: boolean; wid
       player={player}
       nativeControls={!gif}
       contentFit="contain"
-      style={{ width, height, borderRadius: 14, overflow: "hidden", backgroundColor: "#000000" }}
+      style={{ width, height, borderRadius: radii.lg, overflow: "hidden", backgroundColor: "#000000" }}
     />
   );
 }

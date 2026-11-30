@@ -41,6 +41,7 @@ import {
   useWearer,
 } from "./parts";
 import { ART, LOOKS, THEME_PRESETS, VIBES, effectStillUrl } from "./style";
+import { radius } from "@/theme/tokens";
 
 export type WallActions = {
   /** a community design's details (a sheet) */
@@ -141,8 +142,7 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
     <>
       <AText
         autoDir
-        size={13}
-        line={20}
+        variant="smallLoose"
         weight="semibold"
         color={ART.ink}
         numberOfLines={1}
@@ -152,14 +152,13 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
       {tile.maker ? (
         <AText
           autoDir
-          size={12}
-          line={16}
+          variant="caption"
           color={ART.inkMuted}
           numberOfLines={1}
         >
           <Trans>
             by{" "}
-            <AText size={12} line={16} color={ART.inkMuted}>
+            <AText variant="caption" color={ART.inkMuted}>
               {tile.maker}
             </AText>
           </Trans>
@@ -202,7 +201,7 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
     <View
       style={{
         flex: 1,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         overflow: "hidden",
         backgroundColor: ART.ground,
       }}
@@ -239,7 +238,7 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
             bottom: 0,
             start: 0,
             end: 0,
-            borderRadius: 14,
+            borderRadius: radius.lg,
             borderWidth: 2,
             borderColor: palette.focus,
           }}
@@ -305,8 +304,7 @@ function Word({ tile }: { tile: Tile }) {
       <StyledName
         text={wearer.who(tile.person).name}
         style={tile.wear}
-        size={ink ? 16 : 28}
-        line={ink ? 24 : 36}
+        variant={ink ? "bodyLarge" : "display"}
         color={ART.ink}
       />
     </View>
@@ -345,7 +343,7 @@ function EffectStill({ tile }: { tile: Tile }) {
       }}
     >
       <Gradient from={ART.ground} to="#242638" />
-      <Icon name="sparkle" size={40} color={ART.inkMuted} />
+      <Icon name="sparkle" size="art" color={ART.inkMuted} />
     </View>
   );
 }
@@ -372,22 +370,21 @@ function MakerTile({
         alignItems: "flex-start",
         gap: 4,
         padding: 16,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: palette.field,
       }}
     >
       <CreatorFace creator={tile.creator} size={72} />
       <AText
         autoDir
-        size={22}
-        line={30}
+        variant="title"
         weight="bold"
         color={palette.fg}
         numberOfLines={1}
       >
         {tile.name}
       </AText>
-      <AText size={13} line={20} color={palette.fg2}>
+      <AText variant="smallLoose" color={palette.fg2}>
         {plural(tile.count ?? 0, { one: "# design", other: "# designs" })}
       </AText>
     </PressScale>
@@ -400,7 +397,7 @@ function PaintBand() {
   const { palette } = useTheme();
   const tryOn = useTryOn();
   return (
-    <View style={{ flex: 1, borderRadius: 14, overflow: "hidden" }}>
+    <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -432,13 +429,12 @@ function PaintBand() {
                     maxWidth: "92%",
                     paddingHorizontal: 8,
                     paddingVertical: 2,
-                    borderRadius: 6,
+                    borderRadius: radius.sm,
                     backgroundColor: ART.ground,
                   }}
                 >
                   <AText
-                    size={12}
-                    line={20}
+                    variant="captionLoose"
                     weight="semibold"
                     color={ART.ink}
                     numberOfLines={1}
@@ -498,7 +494,7 @@ function MoodTile({
         alignItems: "flex-start",
         overflow: "hidden",
         padding: 20,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: palette.field,
       }}
     >
@@ -530,12 +526,11 @@ function MoodTile({
           </View>
         ))}
       </View>
-      <AText size={40} line={48} weight="bold" color={palette.fg}>
+      <AText variant="glyph" weight="bold" color={palette.fg}>
         {vibeText(mood)}
       </AText>
       <AText
-        size={13}
-        line={20}
+        variant="smallLoose"
         color={palette.fg2}
         style={{ maxWidth: "50%", marginTop: 8 }}
       >

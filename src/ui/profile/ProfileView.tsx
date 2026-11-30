@@ -24,6 +24,7 @@ import { openLayer } from "./store";
 import { AttachmentViewer } from "@/ui/viewer/AttachmentViewer";
 import { HEX, contrast } from "./theme";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 const RING = 92;
 const AVATAR = 84;
@@ -112,7 +113,7 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
         {f.self ? null : <EdgeButton testID="profile-more" icon="dots-three" label={t`More`} onPress={onMore} />}
       </View>
       {error ? (
-        <AText size={12} line={16} color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
+        <AText variant="caption" color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
           {error}
         </AText>
       ) : null}
@@ -164,9 +165,9 @@ function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: 
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: 8, paddingTop: 8, paddingStart: INSET + RING + 8, paddingEnd: INSET, minHeight: RING / 2 + 8 }}>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: f.status ? 120 : 0, minWidth: f.status ? 120 : 0 }}>
           {f.status ? (
-            <View testID="profile-status-bubble" style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.bubble }}>
+            <View testID="profile-status-bubble" style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.bubble }}>
               {/* dir="auto": the status's own letters decide its direction */}
-              <AText size={12} line={16} color={ink.ink} numberOfLines={1} style={{ writingDirection: RTL_FIRST.test(f.status) ? "rtl" : "ltr" }}>
+              <AText variant="caption" color={ink.ink} numberOfLines={1} style={{ writingDirection: RTL_FIRST.test(f.status) ? "rtl" : "ltr" }}>
                 {f.status}
               </AText>
             </View>
@@ -201,12 +202,12 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
   return (
     <View style={{ gap: 4, minWidth: 0 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
-        <AText autoDir testID="profile-name" size={22} line={28} weight="bold" color={colour} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font)]}>
+        <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={colour} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font)]}>
           {name}
         </AText>
         {f.official ? (
           <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
-            <Icon name="shield-check" size={18} color={ink.themed ? ink.ink : palette.accentText} />
+            <Icon name="shield-check" size="menu" color={ink.themed ? ink.ink : palette.accentText} />
           </View>
         ) : null}
         {f.bot ? <BotLabel official={f.officialBot} verified={f.verifiedBot} /> : null}
@@ -222,24 +223,24 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
           // up into the name instead of down onto them
           style={{ minHeight: 44, marginTop: badges.length ? -20 : -12, marginBottom: badges.length ? -4 : -12, justifyContent: "center", flexShrink: 1 }}
         >
-          <AText autoDir size={13} line={20} color={ink.ink} numberOfLines={1}>
+          <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1}>
             {f.username}
-            <AText size={13} line={20} color={ink.muted}>
+            <AText variant="smallLoose" color={ink.muted}>
               {`#${f.discriminator}`}
             </AText>
           </AText>
         </Pressable>
         {copied ? (
-          <AText size={12} line={16} color={ink.muted} accessibilityLiveRegion="polite">
+          <AText variant="caption" color={ink.muted} accessibilityLiveRegion="polite">
             {t`Copied!`}
           </AText>
         ) : null}
         {pronouns ? (
           <>
-            <AText size={12} line={20} color={ink.muted} accessibilityElementsHidden importantForAccessibility="no">
+            <AText variant="captionLoose" color={ink.muted} accessibilityElementsHidden importantForAccessibility="no">
               •
             </AText>
-            <AText autoDir size={13} line={20} color={ink.ink2} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText autoDir variant="smallLoose" color={ink.ink2} numberOfLines={1} style={{ flexShrink: 1 }}>
               {pronouns}
             </AText>
           </>
@@ -263,12 +264,12 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
         </View>
       ) : null}
       {shown ? (
-        <View testID="profile-badge-tip" style={{ padding: 12, borderRadius: 10, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 4 }} accessibilityLiveRegion="polite">
-          <AText size={13} line={20} weight="semibold" color={ink.ink}>
+        <View testID="profile-badge-tip" style={{ padding: 12, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 4 }} accessibilityLiveRegion="polite">
+          <AText variant="smallLoose" weight="semibold" color={ink.ink}>
             {shown.name}
           </AText>
           {shown.description ? (
-            <AText size={12} line={16} color={ink.ink2}>
+            <AText variant="caption" color={ink.ink2}>
               {shown.description}
             </AText>
           ) : null}
@@ -313,7 +314,7 @@ function MessageBox({ user, name, onLeave }: { user: User; name: string; onLeave
           flexDirection: "row",
           alignItems: "center",
           height: 44,
-          borderRadius: 10,
+          borderRadius: radius.md,
           borderWidth: 1,
           borderColor: focused ? (ink.themed ? ink.ink : palette.focus) : ink.line,
           backgroundColor: ink.chip,
@@ -356,11 +357,11 @@ function MessageBox({ user, name, onLeave }: { user: User; name: string; onLeave
           onPress={() => void send()}
           style={{ width: 44, height: 44, marginVertical: -1, marginEnd: -1, alignItems: "center", justifyContent: "center", opacity: ready ? 1 : 0.4 }}
         >
-          <Icon name="paper-plane-tilt" size={18} color={ready ? (ink.themed ? ink.ink : palette.accentText) : ink.muted} />
+          <Icon name="paper-plane-tilt" size="menu" color={ready ? (ink.themed ? ink.ink : palette.accentText) : ink.muted} />
         </Pressable>
       </View>
       {error ? (
-        <AText size={12} line={16} color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
+        <AText variant="caption" color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
           {error}
         </AText>
       ) : null}
@@ -385,15 +386,15 @@ function ProfileId({ id }: { id: string }) {
       }}
       style={{ alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4, minHeight: 44 }}
     >
-      <AText size={12} line={16} color={ink.muted}>
+      <AText variant="caption" color={ink.muted}>
         {t`User ID`}
       </AText>
-      <AText size={12} line={16} color={ink.muted} style={{ fontFamily: "monospace", writingDirection: "ltr" }}>
+      <AText variant="caption" color={ink.muted} style={{ fontFamily: "monospace", writingDirection: "ltr" }}>
         {id}
       </AText>
-      <Icon name="copy" size={12} color={ink.muted} />
+      <Icon name="copy" size="xs" color={ink.muted} />
       {copied ? (
-        <AText size={12} line={16} color={ink.muted} accessibilityLiveRegion="polite">
+        <AText variant="caption" color={ink.muted} accessibilityLiveRegion="polite">
           {t`Copied!`}
         </AText>
       ) : null}
@@ -494,8 +495,8 @@ function LoadingHead({ width }: { width: number }) {
         <View style={{ width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, backgroundColor: ink.chip }} />
       </View>
       <View style={{ padding: 16, paddingTop: RING / 2 + 16, gap: 12 }}>
-        <View style={{ width: "50%", height: 24, borderRadius: 6, backgroundColor: ink.chip }} />
-        <View style={{ width: "32%", height: 16, borderRadius: 6, backgroundColor: ink.chip }} />
+        <View style={{ width: "50%", height: 24, borderRadius: radius.sm, backgroundColor: ink.chip }} />
+        <View style={{ width: "32%", height: 16, borderRadius: radius.sm, backgroundColor: ink.chip }} />
       </View>
     </View>
   );

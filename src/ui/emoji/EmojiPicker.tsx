@@ -17,6 +17,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { emojiCategories, type EmojiCategoryId, searchEmoji, type SkinTone, withSkinTone } from "./data";
 import { type EmojiEntry, entryKey, noteUsed, setSkinTone, toggleFavourite, useEmojiPrefs } from "./prefs";
 import { haptics } from "@/ui/kit/haptics";
+import { radius } from "@/theme/tokens";
 
 export type { EmojiEntry } from "./prefs";
 
@@ -60,7 +61,7 @@ const Cell = memo(function Cell({ entry, cdn, onPick, onHold }: { entry: EmojiEn
       onPress={() => onPick(entry)}
       onLongPress={() => onHold(entry)}
       delayLongPress={350}
-      style={({ pressed }) => ({ width: CELL, height: CELL, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ width: CELL, height: CELL, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
       {entry.kind === "custom" ? (
         <Image source={{ uri: cdn ? `${cdn.replace(/\/$/, "")}/emojis/${entry.id}` : undefined }} style={{ width: 30, height: 30 }} contentFit="contain" cachePolicy="memory-disk" recyclingKey={entry.id} />
@@ -209,7 +210,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
       return (
         <View style={{ height: HEADING, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 4 }}>
           {item.serverId ? <ServerIcon id={item.serverId} name={item.title} /> : null}
-          <AText size={12} line={16} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flex: 1, textTransform: "uppercase" }}>
+          <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} style={{ flex: 1, textTransform: "uppercase" }}>
             {item.title}
           </AText>
         </View>
@@ -217,7 +218,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
     }
     if (item.kind === "tip") {
       return (
-        <AText size={13} line={18} color={palette.muted} style={{ paddingHorizontal: 4, paddingVertical: 8 }}>
+        <AText variant="small" color={palette.muted} style={{ paddingHorizontal: 4, paddingVertical: 8 }}>
           <Trans>Tip: hold any emoji to add it to your favorites.</Trans>
         </AText>
       );
@@ -235,7 +236,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
 
   return (
     <SheetModal visible={visible} onClose={close} testID={testID} handleOnly panelStyle={{ height: Math.min(height * 0.72, 560) + insets.bottom, paddingTop: 12 }}>
-          <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+          <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12 }}>
             <SearchField value={query} onChange={setQuery} placeholder={t`Find the perfect emoji`} testID="emoji-search" />
             <Pressable
@@ -244,7 +245,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
               accessibilityLabel={t`Skin tone`}
               accessibilityState={{ expanded: tones }}
               onPress={() => setTones((v) => !v)}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: pressed || tones ? palette.navSelected : palette.field })}
+              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.card, alignItems: "center", justifyContent: "center", backgroundColor: pressed || tones ? palette.navSelected : palette.field })}
             >
               <Text style={{ fontSize: 22 }}>{withSkinTone("✋", tone)}</Text>
             </Pressable>
@@ -263,7 +264,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
                     setSkinTone(tn);
                     setTones(false);
                   }}
-                  style={{ width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: tn === tone ? palette.accent : "transparent" }}
+                  style={{ width: 44, height: 44, borderRadius: radius.card, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: tn === tone ? palette.accent : "transparent" }}
                 >
                   <Text style={{ fontSize: 22 }}>{withSkinTone("✋", tn)}</Text>
                 </Pressable>
@@ -284,9 +285,9 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
                   accessibilityRole="button"
                   accessibilityLabel={tab.label}
                   onPress={() => jump(tab.section)}
-                  style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+                  style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
                 >
-                  {tab.serverId ? <ServerIcon id={tab.serverId} name={tab.label} /> : <Icon name={tab.icon!} size={22} color={palette.iconMuted} />}
+                  {tab.serverId ? <ServerIcon id={tab.serverId} name={tab.label} /> : <Icon name={tab.icon!} size="xl" color={palette.iconMuted} />}
                 </Pressable>
               )}
             />
@@ -294,10 +295,10 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
           <View style={{ flex: 1, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             {results && results.length === 0 ? (
               <View accessibilityRole="text" style={{ alignItems: "center", paddingVertical: 32, gap: 4 }}>
-                <AText size={15} line={20} weight="semibold" color={palette.fg}>
+                <AText variant="bodyTight" weight="semibold" color={palette.fg}>
                   <Trans>No emoji found</Trans>
                 </AText>
-                <AText size={14} line={20} color={palette.muted}>
+                <AText variant="label" color={palette.muted}>
                   <Trans>Try another search.</Trans>
                 </AText>
               </View>

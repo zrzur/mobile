@@ -92,11 +92,11 @@ export function ServerIdentitySheet({ server, onClose }: { server: Server; onClo
           <Avatar url={ownAvatar ?? m?.userAvatar} name={nick || m?.displayName} size={112} />
         </Pressable>
         <View style={{ flex: 1, gap: 8 }}>
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {ownAvatar ? t`Server avatar` : t`Using your main avatar`}
           </AText>
           {size ? (
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`Up to ${size}`}
             </AText>
           ) : null}

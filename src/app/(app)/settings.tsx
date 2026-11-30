@@ -17,6 +17,7 @@ import { ListCategory, ListRow } from "@/ui/settings/server/controls";
 import { type UserSectionId, userSectionGroups, userSections } from "@/ui/settings/userSections";
 import { openExternal } from "@/ui/kit/openLink";
 import { PressableRow } from "@/ui/kit/Press";
+import { radius } from "@/theme/tokens";
 
 const WHATS_NEW_URL = "https://zrzur.com/blog";
 const SOURCE_CODE_URL = "https://github.com/zrzur";
@@ -67,10 +68,10 @@ export default function Settings() {
             highlight={palette.navHover}
             delay={0}
             onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))}
-            style={{ minHeight: 48, paddingHorizontal: 12, borderRadius: 10, flexDirection: "row", alignItems: "center", gap: 12 }}
+            style={{ minHeight: 48, paddingHorizontal: 12, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
           >
-            <Icon name="arrow-left" size={20} color={palette.fg2} />
-            <AText size={15} line={20} weight="medium" color={palette.fg2}>
+            <Icon name="arrow-left" size="lg" color={palette.fg2} />
+            <AText variant="bodyTight" weight="medium" color={palette.fg2}>
               {t`Back`}
             </AText>
           </PressableRow>
@@ -81,16 +82,16 @@ export default function Settings() {
             highlight={palette.navHover}
             delay={0}
             onPress={() => open("account")}
-            style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, padding: 8, borderRadius: 10 }}
+            style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, padding: 8, borderRadius: radius.md }}
           >
             <View style={{ padding: 2 }}>
               <Avatar url={me?.url} name={me?.name} size={36} presence={me?.presence as never} />
             </View>
             <View style={{ flex: 1, minWidth: 0 }}>
-              <AText autoDir size={14} line={18} weight="semibold" color={palette.fg} numberOfLines={1}>
+              <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
                 {me?.name ?? ""}
               </AText>
-              <AText size={12} line={16} weight="medium" color={palette.muted} numberOfLines={1}>
+              <AText variant="caption" weight="medium" color={palette.muted} numberOfLines={1}>
                 {t`My account`}
               </AText>
             </View>
@@ -118,11 +119,11 @@ export default function Settings() {
 
         <View style={{ paddingHorizontal: 8 }}>
           <View style={{ minHeight: 44, justifyContent: "center" }}>
-            <AText size={13} line={18} color={palette.fg2} selectable>
-              <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+            <AText variant="small" color={palette.fg2} selectable>
+              <AText variant="small" weight="semibold" color={palette.fg2}>
                 {`${t`Zrzur`} ${t`Version:`}`}
               </AText>{" "}
-              <AText size={13} line={18} color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
+              <AText variant="small" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
                 {commit ? `${version} (${commit})` : version}
               </AText>
             </AText>
@@ -134,11 +135,11 @@ export default function Settings() {
               onPress={() => link(serverCommit ? `https://github.com/zrzur/backend/tree/${serverCommit}` : "https://github.com/zrzur/backend")}
               style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
             >
-              <AText size={13} line={18} color={palette.fg2}>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+              <AText variant="small" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {`${t`Server`} ${t`Version:`}`}
                 </AText>{" "}
-                <AText size={13} line={18} color={palette.fg2} style={{ writingDirection: "ltr" }}>
+                <AText variant="small" color={palette.fg2} style={{ writingDirection: "ltr" }}>
                   {serverCommit ? `${config.zrzur} (${serverCommit.slice(0, 7)})` : config.zrzur}
                 </AText>
               </AText>
@@ -148,21 +149,21 @@ export default function Settings() {
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
               {legal.terms_of_service ? (
                 <Pressable accessibilityRole="link" onPress={() => link(legal.terms_of_service)} style={{ minHeight: 44, justifyContent: "center" }}>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {t`Terms`}
                   </AText>
                 </Pressable>
               ) : null}
               {legal.privacy_policy ? (
                 <Pressable accessibilityRole="link" onPress={() => link(legal.privacy_policy)} style={{ minHeight: 44, justifyContent: "center" }}>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {t`Privacy`}
                   </AText>
                 </Pressable>
               ) : null}
               {legal.guidelines ? (
                 <Pressable accessibilityRole="link" onPress={() => link(legal.guidelines)} style={{ minHeight: 44, justifyContent: "center" }}>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {t`Guidelines`}
                   </AText>
                 </Pressable>

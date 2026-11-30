@@ -3,13 +3,18 @@ import type { ReactNode } from "react";
 import { type StyleProp, Text, type TextStyle, View, type ViewStyle } from "react-native";
 
 import { type Weight, fontFamily } from "@/theme/fonts";
+import { type TypeToken, type as typeScale } from "@/theme/tokens";
 
 import { autoDirStyle, directionRuns, isolateWithin, paragraphDirStyle, paragraphSideStyle, plainText } from "./bidi";
 import { useFontScaleCap } from "./fontScale";
 
 type ATextProps = {
-  size: number;
-  line: number;
+  /** a step of the type scale (src/theme/tokens.ts) */
+  variant?: TypeToken;
+  /** @deprecated use `variant`; kept for computed sizes only */
+  size?: number;
+  /** @deprecated use `variant` */
+  line?: number;
   weight?: Weight;
   color: string;
   style?: StyleProp<TextStyle>;
@@ -38,9 +43,11 @@ type ATextProps = {
  * For text with line breaks use <ParagraphText>, which gives each line its
  * own direction.
  */
-export function AText({ size, line, weight = "regular", color, style, autoDir, autoAlign, children, ...rest }: ATextProps) {
+export function AText({ variant = "body", size: sizeOverride, line: lineOverride, weight = "regular", color, style, autoDir, autoAlign, children, ...rest }: ATextProps) {
   const { i18n } = useLingui();
   const cap = useFontScaleCap();
+  const size = sizeOverride ?? typeScale[variant].size;
+  const line = lineOverride ?? typeScale[variant].line;
   const part = typeof autoDir === "string" ? autoDir : undefined;
   // an interface sentence around a name: isolate the name inside it
   const content = part && typeof children === "string" ? isolateWithin(children, part) : children;

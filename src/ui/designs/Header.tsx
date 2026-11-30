@@ -20,6 +20,7 @@ import {
   PressScale,
   SearchField,
 } from "@/ui/kit";
+import { radius } from "@/theme/tokens";
 
 export type Chapter = "gallery" | "creators" | "favourites";
 
@@ -100,8 +101,7 @@ export function DesignsHeader({
             />
           </View>
           <AText
-            size={16}
-            line={24}
+            variant="bodyLarge"
             weight="bold"
             color={palette.header}
             numberOfLines={1}
@@ -171,18 +171,17 @@ export function DesignsHeader({
                       gap: 6,
                       paddingStart: 12,
                       paddingEnd: 14,
-                      borderRadius: 18,
+                      borderRadius: radius.full,
                       backgroundColor: on ? palette.navSelected : palette.field,
                     }}
                   >
                     <Icon
                       name={c.icon}
-                      size={20}
+                      size="lg"
                       color={on ? palette.fg : palette.fg2}
                     />
                     <AText
-                      size={14}
-                      line={20}
+                      variant="label"
                       weight="semibold"
                       color={on ? palette.fg : palette.fg2}
                     >

@@ -41,6 +41,7 @@ import { clearPressedFile, markPressedFile } from "@/media/pressedFile";
 import { VideoPoster } from "@/media/poster";
 import { messageTime } from "./time";
 import { openExternal } from "@/ui/kit/openLink";
+import { radius } from "@/theme/tokens";
 
 type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string };
 
@@ -99,7 +100,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
             }}
             style={({ pressed }) => ({
               height: 28,
-              borderRadius: 8,
+              borderRadius: radius.row,
               paddingStart: 8,
               paddingEnd: 10,
               flexDirection: "row",
@@ -120,7 +121,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
                 </Text>
               )}
             </View>
-            <AText size={13} line={18} weight="semibold" color={r.mine ? palette.accentText : palette.fg2} style={{ fontVariant: ["tabular-nums"], minWidth: 8, textAlign: "center" }}>
+            <AText variant="small" weight="semibold" color={r.mine ? palette.accentText : palette.fg2} style={{ fontVariant: ["tabular-nums"], minWidth: 8, textAlign: "center" }}>
               {String(r.count)}
             </AText>
           </Pressable>
@@ -136,7 +137,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
           style={({ pressed }) => ({
             width: 36,
             height: 28,
-            borderRadius: 8,
+            borderRadius: radius.row,
             borderWidth: 1,
             borderColor: pressed ? palette.borderStrong : "transparent",
             backgroundColor: pressed ? fgMix(palette.fg, 0.12) : rest,
@@ -144,8 +145,8 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
             justifyContent: "center",
           })}
         >
-          <Icon name="smiley" size={18} color={palette.iconMuted} />
-          <AText size={11} line={12} weight="bold" color={palette.iconMuted} style={{ position: "absolute", top: 0, end: 4 }} accessibilityElementsHidden>
+          <Icon name="smiley" size="menu" color={palette.iconMuted} />
+          <AText variant="micro" weight="bold" color={palette.iconMuted} style={{ position: "absolute", top: 0, end: 4 }} accessibilityElementsHidden>
             +
           </AText>
         </Pressable>
@@ -187,7 +188,7 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
               {f.kind === "image" ? (
                 <Image
                   source={{ uri: f.url }}
-                  style={{ width: Math.round(w * scale), height: Math.round(h * scale), borderRadius: 14, backgroundColor: palette.field }}
+                  style={{ width: Math.round(w * scale), height: Math.round(h * scale), borderRadius: radius.lg, backgroundColor: palette.field }}
                   cachePolicy="memory-disk"
                   contentFit="cover"
                   recyclingKey={f.id}
@@ -220,7 +221,7 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
               gap: 8,
               paddingVertical: 8,
               paddingHorizontal: 12,
-              borderRadius: 14,
+              borderRadius: radius.lg,
               borderWidth: 1,
               borderColor: palette.borderSubtle,
               backgroundColor: pressed ? palette.navSelected : palette.field,
@@ -228,20 +229,20 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
             })}
           >
             <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="file" size={24} color={palette.iconNeutral} />
+              <Icon name="file" size="xxl" color={palette.iconNeutral} />
             </View>
             <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-              <AText autoDir size={14} line={18} weight="medium" color={palette.fg} numberOfLines={1}>
+              <AText autoDir variant="labelTight" weight="medium" color={palette.fg} numberOfLines={1}>
                 {f.name ?? f.id}
               </AText>
               {f.size ? (
-                <AText size={12} line={16} color={palette.muted}>
+                <AText variant="caption" color={palette.muted}>
                   {f.size}
                 </AText>
               ) : null}
             </View>
             <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="download-simple" size={20} color={palette.iconMuted} />
+              <Icon name="download-simple" size="lg" color={palette.iconMuted} />
             </View>
           </Pressable>
         );
@@ -274,7 +275,7 @@ function InteractionHeader({ userId, name, botId, serverId, selecting }: { userI
   const shown = who?.name ?? "…";
   return (
     <View testID="interaction-header" style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 20, marginStart: 29, overflow: "hidden" }}>
-      <View style={{ width: 22, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: 4, marginTop: 8, marginEnd: 2 }} />
+      <View style={{ width: 22, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: radius.xs, marginTop: 8, marginEnd: 2 }} />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={shown}
@@ -286,11 +287,11 @@ function InteractionHeader({ userId, name, botId, serverId, selecting }: { userI
         style={{ flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 1 }}
       >
         <Avatar url={who?.avatar} name={shown} size={16} />
-        <AText autoDir size={13} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
           {shown}
         </AText>
       </Pressable>
-      <AText size={13} line={20} color={palette.muted} numberOfLines={1} style={{ flexShrink: 0 }}>
+      <AText variant="smallLoose" color={palette.muted} numberOfLines={1} style={{ flexShrink: 0 }}>
         <Trans>
           used <Text style={{ color: palette.link, fontFamily: fontFamily(i18n.locale, "medium"), writingDirection: "ltr" }}>{isolate(command)}</Text>
         </Trans>
@@ -318,19 +319,19 @@ function ReplyPreview({ id, onJump }: { id: string; onJump?: (id: string) => voi
       hitSlop={{ top: 8, bottom: 8 }}
       style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 20, marginStart: 29 }}
     >
-      <View style={{ width: 24, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: 6, marginTop: 8 }} />
+      <View style={{ width: 24, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: radius.sm, marginTop: 8 }} />
       {fields ? (
         <>
           <Avatar url={fields.avatar} name={fields.name} size={14} />
-          <AText autoDir size={13} line={20} weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
             {fields.name}
           </AText>
-          <AText autoDir size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
             {fields.text === "file" ? t`Sent an attachment` : fields.text === "files" ? t`Sent multiple attachments` : fields.text}
           </AText>
         </>
       ) : (
-        <AText size={13} line={20} color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+        <AText variant="smallLoose" color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
           {t`Message not loaded, click to jump`}
         </AText>
       )}
@@ -407,9 +408,9 @@ function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onRepl
       <View>
         <Animated.View
           pointerEvents="none"
-          style={[{ position: "absolute", end: 14, top: 8, width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" }, mark]}
+          style={[{ position: "absolute", end: 14, top: 8, width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }, mark]}
         >
-          <Icon name="arrow-bend-up-left" size={20} color={palette.fg} />
+          <Icon name="arrow-bend-up-left" size="lg" color={palette.fg} />
         </Animated.View>
         <Animated.View style={row}>{children}</Animated.View>
       </View>
@@ -504,7 +505,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
               style={{
                 width: 22,
                 height: 22,
-                borderRadius: 11,
+                borderRadius: radius.full,
                 borderWidth: 2,
                 borderColor: selected ? palette.accent : palette.muted,
                 backgroundColor: selected ? palette.accent : "transparent",
@@ -512,7 +513,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 justifyContent: "center",
               }}
             >
-              {selected ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+              {selected ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
             </View>
           </View>
         ) : null}
@@ -542,17 +543,17 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
             <View style={{ flex: 1, paddingEnd: 4 }}>
               {!tail ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20, flexWrap: "wrap" }}>
-                  <AText autoDir size={14} line={20} weight="medium" color={f.colour ?? palette.fg} numberOfLines={1} onPress={selecting ? undefined : profile} onLongPress={selecting ? undefined : userMenu} style={{ flexShrink: 1 }}>
+                  <AText autoDir variant="label" weight="medium" color={f.colour ?? palette.fg} numberOfLines={1} onPress={selecting ? undefined : profile} onLongPress={selecting ? undefined : userMenu} style={{ flexShrink: 1 }}>
                     {f.name}
                   </AText>
                   {f.bot ? (
-                    <View style={{ paddingHorizontal: 4, borderRadius: 4, backgroundColor: palette.accent }}>
-                      <AText size={10} line={14} weight="bold" color={palette.onAccent}>
+                    <View style={{ paddingHorizontal: 4, borderRadius: radius.xs, backgroundColor: palette.accent }}>
+                      <AText variant="tiny" weight="bold" color={palette.onAccent}>
                         {t`Bot`}
                       </AText>
                     </View>
                   ) : null}
-                  <AText size={12} line={16} color={palette.muted}>
+                  <AText variant="caption" color={palette.muted}>
                     {messageTime(i18n, new Date(f.at))}
                   </AText>
                 </View>

@@ -34,14 +34,15 @@ import { Icon } from "@/ui/Icon";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 
 import { writeAccess } from "./threadAccess";
+import { radius } from "@/theme/tokens";
 
 /** The quiet line under the messages of an archived, locked or read-only thread (web: ThreadNotice) */
 function ThreadNotice({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <View testID="thread-notice" accessibilityRole="text" style={{ flexDirection: "row", alignItems: "center", gap: 8, margin: 12, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-      <Icon name="chat-circle" size={20} color={palette.fg2} />
-      <AText size={14} line={20} color={palette.fg2} style={{ flex: 1 }}>
+    <View testID="thread-notice" accessibilityRole="text" style={{ flexDirection: "row", alignItems: "center", gap: 8, margin: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <Icon name="chat-circle" size="lg" color={palette.fg2} />
+      <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -167,13 +168,13 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Icon name={head?.locked ? "lock-simple" : "chat-circle"} size={18} color={palette.iconMuted} />
-              <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+              <Icon name={head?.locked ? "lock-simple" : "chat-circle"} size="menu" color={palette.iconMuted} />
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                 {head?.name ?? ""}
               </AText>
             </View>
             {head?.parentName ? (
-              <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1}>
+              <AText autoDir variant="caption" color={palette.muted} numberOfLines={1}>
                 {`${head.forum ? "" : "#"}${head.parentName}`}
               </AText>
             ) : null}
@@ -189,7 +190,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             </View>
           ) : error && ids.length === 0 ? (
             <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`Couldn't load messages.`}
               </AText>
               <TextButton label={t`Try again`} onPress={() => history.reload()} />
@@ -230,8 +231,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                 if (item.kind === "start") {
                   return (
                     <View style={{ paddingVertical: 24, gap: 8 }}>
-                      <Icon name="chat-circle" size={28} color={palette.iconMuted} />
-                      <AText size={22} line={29} weight="bold" color={palette.header}>
+                      <Icon name="chat-circle" size="hero" color={palette.iconMuted} />
+                      <AText variant="title" weight="bold" color={palette.header}>
                         {head?.name ?? ""}
                       </AText>
                     </View>
@@ -241,7 +242,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                   return (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                      <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                      <AText variant="caption" weight="semibold" color={palette.muted}>
                         {longDate(new Date(item.at), i18n.locale)}
                       </AText>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
@@ -278,7 +279,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                 bottom: 12,
                 width: 44,
                 height: 44,
-                borderRadius: 14,
+                borderRadius: radius.lg,
                 backgroundColor: palette.floating,
                 borderWidth: 1,
                 borderColor: palette.popoverBorder,
@@ -291,7 +292,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                 elevation: 12,
               }}
             >
-              <Icon name="caret-down" size={16} color={palette.fg} />
+              <Icon name="caret-down" size="md" color={palette.fg} />
               {unseen > 0 ? (
                 <View style={{ position: "absolute", top: -6, end: -6 }}>
                   <CountBadge count={unseen} ring />

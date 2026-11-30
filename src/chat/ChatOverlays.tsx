@@ -12,6 +12,7 @@ import { openExternal } from "@/ui/kit/openLink";
 
 import { canTrust, insecure, isOpenable, lookalike, needsConsent, parseUrl, scrutiny } from "./links";
 import { closeOverlay, trust, useOverlay, useOverlayHost, useToastText } from "./overlays";
+import { radius } from "@/theme/tokens";
 
 /** A tick row; the whole row is the 44 px target */
 export function Tick({ checked, onChange, children, testID }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode; testID?: string }) {
@@ -29,7 +30,7 @@ export function Tick({ checked, onChange, children, testID }: { checked: boolean
         style={{
           width: 20,
           height: 20,
-          borderRadius: 4,
+          borderRadius: radius.xs,
           borderWidth: 2,
           borderColor: checked ? palette.accent : palette.muted,
           backgroundColor: checked ? palette.accent : "transparent",
@@ -37,7 +38,7 @@ export function Tick({ checked, onChange, children, testID }: { checked: boolean
           justifyContent: "center",
         }}
       >
-        {checked ? <Icon name="check" size={14} color="#FFFFFF" /> : null}
+        {checked ? <Icon name="check" size="sm" color="#FFFFFF" /> : null}
       </View>
       <View style={{ flex: 1 }}>{children}</View>
     </Pressable>
@@ -55,7 +56,7 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
   const consent = needsConsent(url, display);
   const offerTrust = canTrust(url, display);
   const warn = (text: React.ReactNode) => (
-    <AText size={14} line={20} color={palette.danger}>
+    <AText variant="label" color={palette.danger}>
       {text}
     </AText>
   );
@@ -73,11 +74,11 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
         await openExternal(url.toString());
       }}
     >
-      <View testID="link-warning" style={{ gap: 4, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
-        <AText size={15} line={20} weight="semibold" color={palette.fg}>
+      <View testID="link-warning" style={{ gap: 4, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {url.hostname}
         </AText>
-        <AText size={13} line={18} color={palette.muted} numberOfLines={4}>
+        <AText variant="small" color={palette.muted} numberOfLines={4}>
           {url.toString()}
         </AText>
       </View>
@@ -86,7 +87,7 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
         : null}
       {lookalike(url) ? warn(t`This address uses special characters that can imitate another site's name. Check it carefully before you continue.`) : null}
       {level === 1 ? (
-        <AText size={14} line={20} color={palette.fg2}>
+        <AText variant="label" color={palette.fg2}>
           {t`You clicked on "${display ?? ""}"`}
         </AText>
       ) : null}
@@ -94,28 +95,28 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
         <View style={{ gap: 4 }}>
           {warn(
             <Trans>
-              <AText size={14} line={20} weight="bold" color={palette.danger}>
+              <AText variant="label" weight="bold" color={palette.danger}>
                 Be careful!
               </AText>{" "}
               This is not the same as the link that was displayed:
             </Trans>,
           )}
-          <AText size={13} line={18} color={palette.danger} numberOfLines={3}>
+          <AText variant="small" color={palette.danger} numberOfLines={3}>
             {display ?? ""}
           </AText>
         </View>
       ) : null}
       {consent ? (
         <Tick checked={ok} onChange={setOk} testID="link-warning-consent">
-          <AText size={14} line={20} color={palette.fg}>
+          <AText variant="label" color={palette.fg}>
             {t`I understand the consequences`}
           </AText>
         </Tick>
       ) : offerTrust ? (
         <Tick checked={ok} onChange={setOk} testID="link-warning-trust">
-          <AText size={14} line={20} color={palette.fg}>
+          <AText variant="label" color={palette.fg}>
             {t`Don't ask me again for `}
-            <AText size={14} line={20} color={palette.link}>
+            <AText variant="label" color={palette.link}>
               {url.origin}
             </AText>
           </AText>

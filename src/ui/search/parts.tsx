@@ -10,6 +10,7 @@ import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Small pieces shared by search, threads, forum and the channel details
@@ -36,7 +37,7 @@ export function Segmented<T extends string>({
       testID={testID}
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: 12, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.card, backgroundColor: palette.field }}
     >
       {options.map((o) => {
         const on = o.value === value;
@@ -51,7 +52,7 @@ export function Segmented<T extends string>({
             style={({ pressed }) => ({
               flex: 1,
               minHeight: 44,
-              borderRadius: 8,
+              borderRadius: radius.row,
               paddingHorizontal: 8,
               flexDirection: "row",
               alignItems: "center",
@@ -60,8 +61,8 @@ export function Segmented<T extends string>({
               backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent",
             })}
           >
-            {o.icon ? <Icon name={o.icon} size={16} color={on ? palette.fg : palette.fg2} /> : null}
-            <AText size={14} line={20} weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2} numberOfLines={1}>
+            {o.icon ? <Icon name={o.icon} size="md" color={on ? palette.fg : palette.fg2} /> : null}
+            <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2} numberOfLines={1}>
               {o.label}
             </AText>
           </Pressable>
@@ -112,7 +113,7 @@ export function Pill({
         maxWidth: "100%",
         paddingStart: 16,
         paddingEnd: removable ? 12 : 16,
-        borderRadius: 999,
+        borderRadius: radius.full,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -120,12 +121,12 @@ export function Pill({
         backgroundColor: on || removable ? palette.navSelected : pressed ? palette.navHover : palette.field,
       })}
     >
-      {icon ? <Icon name={icon} size={16} color={on || removable ? palette.fg : palette.fg2} /> : null}
+      {icon ? <Icon name={icon} size="md" color={on || removable ? palette.fg : palette.fg2} /> : null}
       {leading}
-      <AText size={14} line={20} weight="semibold" color={on || removable ? palette.fg : palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <AText variant="label" weight="semibold" color={on || removable ? palette.fg : palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
         {label}
       </AText>
-      {removable ? <Icon name="x" size={16} color={palette.iconMuted} /> : null}
+      {removable ? <Icon name="x" size="md" color={palette.iconMuted} /> : null}
     </Pressable>
   );
 }
@@ -169,12 +170,12 @@ export function EmptyState({
   const { palette } = useTheme();
   return (
     <View testID={testID} accessibilityRole="text" style={{ paddingVertical: 48, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
-      <Icon name={icon} size={44} color={palette.iconMuted} />
-      <AText size={18} line={24} weight="semibold" color={palette.fg} style={{ marginTop: 4, textAlign: "center" }}>
+      <Icon name={icon} size="art" color={palette.iconMuted} />
+      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText size={14} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
           {text}
         </AText>
       ) : null}
@@ -187,8 +188,8 @@ export function EmptyState({
 export function ReasonNote({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <View accessibilityRole="text" style={{ marginHorizontal: 16, padding: 12, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field }}>
-      <AText size={14} line={20} color={palette.fg2}>
+    <View accessibilityRole="text" style={{ marginHorizontal: 16, padding: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <AText variant="label" color={palette.fg2}>
         {children}
       </AText>
     </View>
@@ -226,10 +227,10 @@ export function SheetField({
   return (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={focused ? palette.fg : palette.fg2} style={{ flex: 1 }}>
+        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2} style={{ flex: 1 }}>
           {label}
         </AText>
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {`${[...value].length}/${max}`}
         </AText>
       </View>

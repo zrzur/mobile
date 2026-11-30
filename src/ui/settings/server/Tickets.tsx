@@ -16,6 +16,7 @@ import { AText } from "@/ui/kit/Text";
 import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
 import { FieldLabel, PickerSheet, SelectField } from "./controls";
 import { draftOf, MAX_TYPES, newTypeId, sameDraft, type TicketsDraft, type TicketsSettings, ticketsBody, toggleRole, typesReady } from "./ticketsLogic";
+import { radius } from "@/theme/tokens";
 
 type Role = { id: string; name: string; colour?: string | null };
 
@@ -134,7 +135,7 @@ export function TicketsSection({ server }: { server: Server }) {
               {info.roles.length ? (
                 roleChips(draft.staff_roles, (id) => setDraft((now) => ({ ...now, staff_roles: toggleRole(now.staff_roles, id) })), "tickets-staff")
               ) : (
-                <AText size={13} line={18} color={palette.fg2}>
+                <AText variant="small" color={palette.fg2}>
                   {t`This server has no roles yet. Until it does, only people who can see every channel answer tickets.`}
                 </AText>
               )}
@@ -146,7 +147,7 @@ export function TicketsSection({ server }: { server: Server }) {
                 text={t`With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket.`}
               />
               {draft.types.map((type, index) => (
-                <View key={type.id} testID={`tickets-type-${index}`} style={{ gap: 8, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle }}>
+                <View key={type.id} testID={`tickets-type-${index}`} style={{ gap: 8, padding: 12, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle }}>
                   <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <TextField label={t`Name`} maxLength={32} editable={manage} value={type.name} placeholder={t`Support`} onChangeText={(name) => setType(type.id, { name })} />
@@ -157,14 +158,14 @@ export function TicketsSection({ server }: { server: Server }) {
                       disabled={!manage}
                       scale={0.94}
                       onPress={() => setDraft((now) => ({ ...now, types: now.types.filter((one) => one.id !== type.id) }))}
-                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
                     >
-                      <Icon name="trash" size={18} color={palette.danger} />
+                      <Icon name="trash" size="menu" color={palette.danger} />
                     </PressScale>
                   </View>
                   {info.roles.length ? (
                     <>
-                      <AText size={12} line={16} weight="bold" color={palette.fg2}>
+                      <AText variant="caption" weight="bold" color={palette.fg2}>
                         {t`Answered by (none: the roles above)`}
                       </AText>
                       {roleChips(type.staff_roles, (id) => setType(type.id, { staff_roles: toggleRole(type.staff_roles, id) }), `tickets-type-${index}-role`)}
@@ -224,7 +225,7 @@ export function TicketsSection({ server }: { server: Server }) {
           </>
         ) : null}
 
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {t`A ticket is a private channel: only the member who opened it, the roles you pick and the people who see every channel can read it.`}
         </AText>
         <InlineError message={error} />
@@ -248,11 +249,11 @@ function SubTitle({ title, text }: { title: string; text?: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ gap: 4 }}>
-      <AText size={13} line={20} weight="semibold" color={palette.fg}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg}>
         {title}
       </AText>
       {text ? (
-        <AText size={13} line={20} color={palette.fg2}>
+        <AText variant="smallLoose" color={palette.fg2}>
           {text}
         </AText>
       ) : null}

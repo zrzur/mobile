@@ -15,6 +15,7 @@ import { GroupRow, RowGroup } from "@/ui/app/parts";
 import { Choices, ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { MUTE_MINUTES, type MuteMinutes, type MuteState, type NotificationState } from "./levels";
+import { radius } from "@/theme/tokens";
 
 export type MenuPage = "main" | "mute" | "level";
 
@@ -67,19 +68,19 @@ export function DetailRow({
       })}
     >
       <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name={icon} size={20} color={palette.iconNeutral} />
+        <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
           {label}
         </AText>
         {detail ? (
-          <AText size={13} line={18} color={palette.muted} numberOfLines={2}>
+          <AText variant="small" color={palette.muted} numberOfLines={2}>
             {detail}
           </AText>
         ) : null}
       </View>
-      {chevron ? <Icon name="caret-right" size={16} color={palette.muted} /> : null}
+      {chevron ? <Icon name="caret-right" size="md" color={palette.muted} /> : null}
     </Pressable>
   );
 }
@@ -98,15 +99,15 @@ export function PageHead({ title, onBack }: { title: string; onBack: () => void 
         style={({ pressed }) => ({
           width: 44,
           height: 44,
-          borderRadius: 6,
+          borderRadius: radius.sm,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? palette.navHover : "transparent",
         })}
       >
-        <Icon name="arrow-left" size={20} color={palette.iconMuted} />
+        <Icon name="arrow-left" size="lg" color={palette.iconMuted} />
       </Pressable>
-      <AText size={16} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+      <AText variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
         {title}
       </AText>
     </View>

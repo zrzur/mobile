@@ -47,6 +47,7 @@ import {
   effectFileUrl,
   wearsAll,
 } from "./style";
+import { radius } from "@/theme/tokens";
 
 /** The web app's address of a design: shared links open it in the app or on the web */
 export const designLink = (slug: string) =>
@@ -283,7 +284,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
     >
       {(actions) =>
         design === undefined
-          ? [<Skeleton key="loading" width="100%" height={360} radius={14} />]
+          ? [<Skeleton key="loading" width="100%" height={360} radius={radius.lg} />]
           : design === null
             ? [
                 <View
@@ -297,10 +298,9 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     gap: 12,
                   }}
                 >
-                  <Icon name="sparkle" size={32} color={palette.fg2} />
+                  <Icon name="sparkle" size="empty" color={palette.fg2} />
                   <AText
-                    size={18}
-                    line={26}
+                    variant="subheading"
                     weight="bold"
                     color={palette.fg}
                     style={{ textAlign: "center" }}
@@ -308,8 +308,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     {t`This design isn't available.`}
                   </AText>
                   <AText
-                    size={15}
-                    line={22}
+                    variant="body"
                     color={palette.fg2}
                     style={{ textAlign: "center" }}
                   >
@@ -341,19 +340,18 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     onPress={() => router.replace("/designs" as never)}
                     style={{ minHeight: 44, justifyContent: "center" }}
                   >
-                    <AText size={13} line={18} color={palette.fg2}>
+                    <AText variant="small" color={palette.fg2}>
                       {t`Designs`}
                     </AText>
                   </PressScale>
-                  <Icon name="caret-right" size={14} color={palette.muted} />
-                  <AText size={13} line={18} color={palette.muted}>
+                  <Icon name="caret-right" size="sm" color={palette.muted} />
+                  <AText variant="small" color={palette.muted}>
                     {design.kind}
                   </AText>
-                  <Icon name="caret-right" size={14} color={palette.muted} />
+                  <Icon name="caret-right" size="sm" color={palette.muted} />
                   <AText
                     autoDir
-                    size={13}
-                    line={18}
+                    variant="small"
                     weight="semibold"
                     color={palette.fg}
                     numberOfLines={1}
@@ -383,7 +381,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             maxWidth: 360,
                             alignSelf: "center",
                             aspectRatio: 9 / 16,
-                            borderRadius: 10,
+                            borderRadius: radius.md,
                             overflow: "hidden",
                             backgroundColor: palette.frame,
                             padding: 8,
@@ -416,15 +414,14 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         style={{ ...design.style, ...communityFile(design) }}
                       />
                     )}
-                    <AText size={12} line={16} color={palette.muted}>
+                    <AText variant="caption" color={palette.muted}>
                       {t`Shown on your own profile.`}
                     </AText>
                   </View>
                   <View style={{ width: wide ? 380 : undefined, gap: 20 }}>
                     <View style={{ gap: 8 }}>
                       <AText
-                        size={13}
-                        line={18}
+                        variant="small"
                         weight="semibold"
                         color={palette.muted}
                       >
@@ -432,8 +429,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       </AText>
                       <AText
                         autoDir
-                        size={28}
-                        line={36}
+                        variant="display"
                         weight="bold"
                         color={palette.fg}
                         accessibilityRole="header"
@@ -442,7 +438,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         {design.name}
                       </AText>
                       {design.description ? (
-                        <AText autoDir size={15} line={24} color={palette.fg2}>
+                        <AText autoDir variant="bodyLoose" color={palette.fg2}>
                           {design.description}
                         </AText>
                       ) : null}
@@ -452,14 +448,13 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         style={{
                           height: 28,
                           paddingHorizontal: 12,
-                          borderRadius: 6,
+                          borderRadius: radius.sm,
                           justifyContent: "center",
                           backgroundColor: palette.field,
                         }}
                       >
                         <AText
-                          size={13}
-                          line={18}
+                          variant="small"
                           weight="semibold"
                           color={palette.fg}
                         >
@@ -471,7 +466,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       accessibilityLiveRegion="polite"
                       style={{
                         padding: 20,
-                        borderRadius: 14,
+                        borderRadius: radius.lg,
                         borderWidth: 1,
                         borderColor: palette.borderSubtle,
                         backgroundColor: palette.field,
@@ -483,7 +478,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                           testID="design-worn"
                           style={{
                             minHeight: 48,
-                            borderRadius: 10,
+                            borderRadius: radius.md,
                             flexDirection: "row",
                             alignItems: "center",
                             justifyContent: "center",
@@ -493,12 +488,11 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         >
                           <Icon
                             name="check"
-                            size={18}
+                            size="menu"
                             color={palette.onlineText}
                           />
                           <AText
-                            size={15}
-                            line={20}
+                            variant="bodyTight"
                             weight="semibold"
                             color={palette.onlineText}
                           >
@@ -540,15 +534,14 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             }
                           />
                         ) : (
-                          <AText size={14} line={20} color={palette.fg}>
+                          <AText variant="label" color={palette.fg}>
                             {t`The Zrzur team`}
                           </AText>
                         )}
                       </Detail>
                       <Detail term={t`Link`}>
                         <AText
-                          size={14}
-                          line={20}
+                          variant="label"
                           color={palette.fg}
                           style={{ writingDirection: "ltr" }}
                         >
@@ -585,8 +578,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                 similar(design).length ? (
                   <View key="more" style={{ gap: 16, paddingTop: 24 }}>
                     <AText
-                      size={22}
-                      line={30}
+                      variant="title"
                       weight="bold"
                       color={palette.fg}
                       accessibilityRole="header"
@@ -613,7 +605,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             width: wide ? "31%" : "48.5%",
                             padding: 12,
                             gap: 10,
-                            borderRadius: 14,
+                            borderRadius: radius.lg,
                             borderWidth: 1,
                             borderColor: palette.borderSubtle,
                             backgroundColor: palette.field,
@@ -622,8 +614,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                           <StyleCard style={styleOf(ref)} compact />
                           <AText
                             autoDir
-                            size={14}
-                            line={20}
+                            variant="label"
                             weight="semibold"
                             color={palette.fg}
                             numberOfLines={1}
@@ -651,7 +642,7 @@ function Detail({
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
-      <AText size={14} line={20} color={palette.muted}>
+      <AText variant="label" color={palette.muted}>
         {term}
       </AText>
       <View style={{ flex: 1, minWidth: 0, alignItems: "flex-start" }}>
@@ -681,7 +672,7 @@ function Ghost({
       style={({ pressed }) => ({
         minHeight: 44,
         paddingHorizontal: 12,
-        borderRadius: 10,
+        borderRadius: radius.md,
         flexDirection: "row",
         alignItems: "center",
         alignSelf: "flex-start",
@@ -689,8 +680,8 @@ function Ghost({
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name={icon} size={18} color={palette.fg2} />
-      <AText size={14} line={20} color={palette.fg2}>
+      <Icon name={icon} size="menu" color={palette.fg2} />
+      <AText variant="label" color={palette.fg2}>
         {label}
       </AText>
     </PressScale>

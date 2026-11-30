@@ -41,6 +41,7 @@ import {
 } from "./profile-logic";
 import { DecoratedAvatar, LookPickerSheet, NameStyleSheet, StyledName, ThemeEditor } from "./profile-look";
 import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
+import { radius } from "@/theme/tokens";
 
 type Tab = "profile" | "badges";
 type Picked = { uri: string; name: string; type: string };
@@ -208,13 +209,13 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           {/* web: tap the picture to change it, the bin beside it removes it */}
           <View style={{ padding: 16, gap: 12 }}>
             <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-              <Pressable testID="profile-avatar-change" accessibilityRole="button" accessibilityLabel={t`Change avatar`} onPress={() => void pickAvatar()} style={({ pressed }) => ({ borderRadius: 36, opacity: pressed ? 0.8 : 1 })}>
+              <Pressable testID="profile-avatar-change" accessibilityRole="button" accessibilityLabel={t`Change avatar`} onPress={() => void pickAvatar()} style={({ pressed }) => ({ borderRadius: radius.full, opacity: pressed ? 0.8 : 1 })}>
                 <Avatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={72} />
               </Pressable>
               {avatarUrl ? <HeaderButton icon="trash" label={t`Remove avatar`} onPress={() => setAvatar(null)} testID="profile-avatar-remove" /> : null}
             </View>
             <View style={{ gap: 4 }}>
-              <AText size={14} line={20} weight="semibold" color={palette.fg}>
+              <AText variant="label" weight="semibold" color={palette.fg}>
                 {t`Avatar`}
               </AText>
               <Note>{t`Recommended: 512 × 512 px (1:1). Up to ${avatarSize}. Cropped to a circle; keep faces and logos in the center.`}</Note>
@@ -227,14 +228,14 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
                 accessibilityRole="button"
                 accessibilityLabel={t`Change banner`}
                 onPress={() => void pickBanner()}
-                style={({ pressed }) => ({ height: 56, aspectRatio: 680 / 240, borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}
+                style={({ pressed }) => ({ height: 56, aspectRatio: 680 / 240, borderRadius: radius.md, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}
               >
-                {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size={20} color={palette.muted} />}
+                {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size="lg" color={palette.muted} />}
               </Pressable>
               {bannerUrl ? <HeaderButton icon="trash" label={t`Remove banner`} onPress={() => setBanner(null)} testID="profile-banner-remove" /> : null}
             </View>
             <View style={{ gap: 4 }}>
-              <AText size={14} line={20} weight="semibold" color={palette.fg}>
+              <AText variant="label" weight="semibold" color={palette.fg}>
                 {t`Banner`}
               </AText>
               <Note>{t`Recommended: 680 × 240 px (17:6). Up to ${bannerSize}. Edges may be cropped on different screens; keep important details in the center.`}</Note>
@@ -311,10 +312,10 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
 
       {/* preview card (web: column beside the form; on a phone it follows About) */}
       <View accessibilityLabel={t`Profile preview`} style={{ gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
           {t`Preview`}
         </AText>
-        <View testID={themed ? "profile-themed" : undefined} style={{ borderRadius: 14, overflow: "hidden", backgroundColor: themed ? look.theme![look.theme!.length - 1] : palette.field }}>
+        <View testID={themed ? "profile-themed" : undefined} style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: themed ? look.theme![look.theme!.length - 1] : palette.field }}>
           <View style={{ height: 96, backgroundColor: themed ? look.theme![0] : palette.tonal }}>
             {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : null}
           </View>
@@ -323,14 +324,14 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
               <DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={72} decoration={look.decoration} />
             </View>
             <StyledName text={shownName} font={look.name_font} colours={look.name_colour} forceWhite={themed} />
-            <AText autoDir size={13} line={18} color={themed ? palette.onOverlay : palette.muted} numberOfLines={1}>
+            <AText autoDir variant="small" color={themed ? palette.onOverlay : palette.muted} numberOfLines={1}>
               {draft.pronouns.trim() ? `${handle} · ${draft.pronouns.trim()}` : handle}
             </AText>
             <View style={{ height: 1, backgroundColor: themed ? palette.onOverlayDivider : palette.divider, marginVertical: 4 }} />
-            <AText size={12} line={16} weight="semibold" color={themed ? palette.onOverlay : palette.fg2}>
+            <AText variant="caption" weight="semibold" color={themed ? palette.onOverlay : palette.fg2}>
               {t`About me`}
             </AText>
-            <AText size={14} line={20} color={themed ? palette.onOverlay : palette.fg}>
+            <AText variant="label" color={themed ? palette.onOverlay : palette.fg}>
               {draft.bio.trim() || t`Nothing here yet.`}
             </AText>
           </View>
@@ -379,9 +380,9 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           value={look.nameplate}
           tile={(id) =>
             id && !isCommunityRef(id) ? (
-              <Image source={{ uri: nameplateArt(id) }} style={{ width: "100%", aspectRatio: 448 / 84, borderRadius: 6 }} contentFit="contain" />
+              <Image source={{ uri: nameplateArt(id) }} style={{ width: "100%", aspectRatio: 448 / 84, borderRadius: radius.sm }} contentFit="contain" />
             ) : (
-              <Icon name={id ? "identification-card" : "prohibit"} size={22} color={palette.muted} />
+              <Icon name={id ? "identification-card" : "prohibit"} size="xl" color={palette.muted} />
             )
           }
           onApply={(id) => {
@@ -401,7 +402,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           note={t`Plays once when someone opens your profile, for up to 4 seconds.`}
           items={withCurrent(EFFECTS, look.effect).map((id) => ({ id, label: labels.effect(id) }))}
           value={look.effect}
-          tile={(id) => <Icon name={id ? "sparkle" : "prohibit"} size={26} color={id ? palette.accentText : palette.muted} />}
+          tile={(id) => <Icon name={id ? "sparkle" : "prohibit"} size="xxl" color={id ? palette.accentText : palette.muted} />}
           onApply={(id) => {
             // a community effect keeps its file; a built-in one has none
             setLook({ effect: id, effect_file: id && isCommunityRef(id) ? look.effect_file : undefined });
@@ -479,7 +480,7 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
               // web: the switch first, the name, then the move arrows
               <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
                 <Toggle label={label} value={row.shown} onChange={(shown) => setRows(rows.map((r) => (r.id === row.id ? { ...r, shown } : r)))} testID={`section-${row.id}`} />
-                <AText size={14} line={20} weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
+                <AText variant="label" weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
                   {label}
                 </AText>
                 <MoveButton icon="caret-up" label={t`Move ${label} up`} disabled={i === 0} onPress={() => move(i, -1)} />
@@ -488,7 +489,7 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
             );
           })}
         </RowGroup>
-        <AText size={1} line={1} color="transparent" accessibilityLiveRegion="polite" style={{ height: 1, opacity: 0 }}>
+        <AText variant="tiny" color="transparent" accessibilityLiveRegion="polite" style={{ height: 1, opacity: 0 }}>
           {announce}
         </AText>
         <Note>{t`Roles, mutual servers and the message box keep their place.`}</Note>
@@ -513,9 +514,9 @@ function MoveButton({ icon, label, disabled, onPress }: { icon: "caret-up" | "ca
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? palette.navHover : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? palette.navHover : "transparent" })}
     >
-      <Icon name={icon} size={18} color={palette.fg2} />
+      <Icon name={icon} size="menu" color={palette.fg2} />
     </Pressable>
   );
 }
@@ -578,9 +579,9 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
                 accessibilityRole="button"
                 accessibilityLabel={t`Remove link ${n}`}
                 onPress={() => setList(list.filter((_, j) => j !== i))}
-                style={({ pressed }) => ({ marginTop: 28, width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+                style={({ pressed }) => ({ marginTop: 28, width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
-                <Icon name="trash" size={18} color={palette.iconMuted} />
+                <Icon name="trash" size="menu" color={palette.iconMuted} />
               </Pressable>
             </View>
           );
@@ -629,10 +630,10 @@ function EmptyRowTitle({ title, text }: { title: string; text: string }) {
   const { palette } = useTheme();
   return (
     <>
-      <AText size={14} line={20} weight="semibold" color={palette.fg}>
+      <AText variant="label" weight="semibold" color={palette.fg}>
         {title}
       </AText>
-      <AText size={13} line={18} color={palette.muted}>
+      <AText variant="small" color={palette.muted}>
         {text}
       </AText>
     </>

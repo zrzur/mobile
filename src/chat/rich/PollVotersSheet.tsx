@@ -12,6 +12,7 @@ import { AText, ParagraphText } from "@/ui/kit/Text";
 import { RText, RichSheet, SheetButton, withAlpha } from "./parts";
 import { firstVotedAnswer } from "./poll";
 import { PollEmoji } from "./PollEmoji";
+import { radius } from "@/theme/tokens";
 
 type Page = { users: User[]; next?: string };
 
@@ -59,10 +60,10 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
     <RichSheet visible={visible} onClose={onClose} testID="poll-voters-dialog">
       <View style={{ paddingHorizontal: 16, gap: 12, flexShrink: 1 }}>
         <View style={{ gap: 4 }}>
-          <RText size={18} line={26} weight="bold" color={palette.header}>
+          <RText variant="subheading" weight="bold" color={palette.header}>
             {t`Votes`}
           </RText>
-          <ParagraphText size={14} line={20} color={palette.fg2}>
+          <ParagraphText variant="label" color={palette.fg2}>
             {poll.question}
           </ParagraphText>
         </View>
@@ -83,7 +84,7 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
                   minHeight: 44,
                   maxWidth: "100%",
                   paddingHorizontal: 12,
-                  borderRadius: 999,
+                  borderRadius: radius.full,
                   borderWidth: 1,
                   borderColor: on ? palette.accent : palette.borderSubtle,
                   backgroundColor: on ? withAlpha(palette.accent, 0.16) : "transparent",
@@ -93,10 +94,10 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
                 }}
               >
                 {item.emoji ? <PollEmoji emoji={item.emoji} size={16} /> : null}
-                <AText autoDir size={13} line={18} color={palette.fg} numberOfLines={1} style={{ maxWidth: 200 }}>
+                <AText autoDir variant="small" color={palette.fg} numberOfLines={1} style={{ maxWidth: 200 }}>
                   {item.text}
                 </AText>
-                <RText size={13} line={18} color={palette.muted}>
+                <RText variant="small" color={palette.muted}>
                   {String(item.count ?? 0)}
                 </RText>
               </Pressable>
@@ -105,18 +106,18 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
         </View>
         <ScrollView
           accessibilityRole="list"
-          style={{ maxHeight: 360, borderRadius: 10, borderWidth: 1, borderColor: palette.borderSubtle }}
+          style={{ maxHeight: 360, borderRadius: radius.md, borderWidth: 1, borderColor: palette.borderSubtle }}
           contentContainerStyle={{ padding: 12, gap: 4 }}
         >
           {page.users.length === 0 && !loading ? (
-            <RText size={14} line={20} color={palette.muted}>
+            <RText variant="label" color={palette.muted}>
               {t`Nobody chose this answer yet.`}
             </RText>
           ) : null}
           {page.users.map((user) => (
             <View key={user.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}>
               <Avatar url={user.animatedAvatarURL} name={name(user)} size={32} />
-              <RText size={14} line={20} color={palette.fg} numberOfLines={1} style={[{ flex: 1 }, autoDirStyle(name(user))]}>
+              <RText variant="label" color={palette.fg} numberOfLines={1} style={[{ flex: 1 }, autoDirStyle(name(user))]}>
                 {name(user)}
               </RText>
             </View>
@@ -129,7 +130,7 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
           </View>
         ) : null}
         {error ? (
-          <RText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+          <RText variant="small" color={palette.danger} accessibilityRole="alert">
             {error}
           </RText>
         ) : null}

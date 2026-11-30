@@ -92,18 +92,18 @@ export default function ConfirmChange() {
       </FlowTitle>
       <View style={{ gap: 12 }} testID="change-open">
         {change.kind === "email" && change.new_email ? (
-          <AText size={16} line={22} weight="semibold" color={palette.fg} style={{ writingDirection: "ltr", textAlign: "left" }} selectable>
+          <AText variant="bodyLarge" weight="semibold" color={palette.fg} style={{ writingDirection: "ltr", textAlign: "left" }} selectable>
             {change.new_email}
           </AText>
         ) : null}
         {change.kind === "two_factor" ? <FlowText>{t`You'll be signed out on every device. You can turn two-factor on again in your settings.`}</FlowText> : null}
         {change.reason ? (
-          <AText autoDir size={15} line={22} color={palette.fg2}>
+          <AText autoDir variant="body" color={palette.fg2}>
             {change.reason}
           </AText>
         ) : null}
         {failed ? (
-          <AText size={14} line={20} color={palette.danger} accessibilityRole="alert">
+          <AText variant="label" color={palette.danger} accessibilityRole="alert">
             {t`That didn't work. Try again in a moment.`}
           </AText>
         ) : null}

@@ -15,6 +15,7 @@ import { Icon } from "@/ui/Icon";
 import { ControlRow, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { type BillingPlans, kbps, megabytes, streamQuality, wingsProgress } from "../wings";
 import { Loading } from "./controls";
+import { radius } from "@/theme/tokens";
 
 type ApiClient = ReturnType<typeof useClient>;
 
@@ -96,8 +97,8 @@ export function WingsPage({ server }: { server: Server }) {
           />
           {percent !== undefined ? (
             <View style={{ paddingHorizontal: 16, paddingBottom: 16 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <View testID="wings-progress" style={{ height: 8, borderRadius: 4, backgroundColor: palette.barFill, overflow: "hidden" }}>
-                <View style={{ width: `${percent}%`, height: 8, borderRadius: 4, backgroundColor: palette.accent }} />
+              <View testID="wings-progress" style={{ height: 8, borderRadius: radius.full, backgroundColor: palette.barFill, overflow: "hidden" }}>
+                <View style={{ width: `${percent}%`, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} />
               </View>
             </View>
           ) : null}
@@ -115,11 +116,11 @@ export function WingsPage({ server }: { server: Server }) {
         const perks = [t`${slots} emoji slots`, t`${uploads} uploads for everyone`, t`${voice} kbps voice`, t`${stream} streams`, ...(l.vanity_invite ? [t`Custom invite link zrzur.cc/your-name`] : [])];
         return (
           <SettingsSection key={l.level} title={t`Level ${lv}`} description={unlocked ? t`Unlocked` : t`From ${supercharges} Wings`}>
-            <View testID={`wings-level-${l.level}`} style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 12, opacity: unlocked ? 1 : 0.6 }}>
+            <View testID={`wings-level-${l.level}`} style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12, opacity: unlocked ? 1 : 0.6 }}>
               {perks.map((p) => (
                 <View key={p} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <Icon name={unlocked ? "check-circle" : "lock-simple"} size={20} color={unlocked ? palette.online : palette.iconMuted} />
-                  <AText size={15} line={22} color={palette.fg} style={{ flex: 1 }}>
+                  <Icon name={unlocked ? "check-circle" : "lock-simple"} size="lg" color={unlocked ? palette.online : palette.iconMuted} />
+                  <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
                     {p}
                   </AText>
                 </View>

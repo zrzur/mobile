@@ -18,7 +18,7 @@ export default function InvitePreview() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right"]}>
       <ScreenHeader back modal>
-        <AText size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Join a server`}
         </AText>
       </ScreenHeader>

@@ -20,6 +20,7 @@ import { Icon } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
 import { AText } from "../kit/Text";
+import { radius } from "@/theme/tokens";
 
 export { AText } from "../kit/Text";
 
@@ -28,11 +29,11 @@ export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitl
   const { palette } = useTheme();
   return (
     <View>
-      <AText size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
         {children}
       </AText>
       {subtitle ? (
-        <AText size={15} line={24} color={palette.fg2} style={{ marginTop: 4 }}>
+        <AText variant="bodyLoose" color={palette.fg2} style={{ marginTop: 4 }}>
           {subtitle}
         </AText>
       ) : null}
@@ -43,7 +44,7 @@ export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitl
 export function FlowText({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <AText size={15} line={22} color={palette.fg2}>
+    <AText variant="body" color={palette.fg2}>
       {children}
     </AText>
   );
@@ -92,8 +93,8 @@ export function BackButton({ label, onPress }: { label?: string; onPress: () => 
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name="arrow-left" size={18} color={palette.fg2} />
-      <AText size={15} line={22} weight="medium" color={palette.fg2}>
+      <Icon name="arrow-left" size="menu" color={palette.fg2} />
+      <AText variant="body" weight="medium" color={palette.fg2}>
         {text}
       </AText>
     </Pressable>
@@ -137,12 +138,11 @@ export function FlowLink({ children, onPress, testID }: { children: string; onPr
       testID={testID}
       accessibilityRole="link"
       onPress={onPress}
-      style={{ minHeight: 44, paddingHorizontal: 4, borderRadius: 4, justifyContent: "center" }}
+      style={{ minHeight: 44, paddingHorizontal: 4, borderRadius: radius.xs, justifyContent: "center" }}
     >
       {({ pressed }) => (
         <AText
-          size={14}
-          line={21}
+          variant="labelLoose"
           weight="medium"
           color={palette.link}
           style={pressed ? { textDecorationLine: "underline" } : undefined}
@@ -163,13 +163,13 @@ export function ErrorBox({ message, details }: { message: ReactNode; details?: s
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
       <View style={{ marginTop: 2 }}>
-        <Icon name="warning-circle" size={16} color={palette.danger} />
+        <Icon name="warning-circle" size="md" color={palette.danger} />
       </View>
       <View style={{ flex: 1 }}>
-        <AText size={14} line={20} color={palette.fg}>
+        <AText variant="label" color={palette.fg}>
           {message}
         </AText>
         {details ? (
@@ -180,7 +180,7 @@ export function ErrorBox({ message, details }: { message: ReactNode; details?: s
               onPress={() => setOpen((v) => !v)}
               style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
             >
-              <AText size={12} line={16} color={palette.muted}>
+              <AText variant="caption" color={palette.muted}>
                 {(open ? "▾ " : "▸ ") + t`Details`}
               </AText>
             </Pressable>
@@ -204,8 +204,8 @@ export function FieldError({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessibilityLiveRegion="polite">
-      <Icon name="warning-circle" size={14} color={palette.danger} />
-      <AText size={12} line={16} weight="medium" color={palette.danger} style={{ flexShrink: 1 }}>
+      <Icon name="warning-circle" size="sm" color={palette.danger} />
+      <AText variant="caption" weight="medium" color={palette.danger} style={{ flexShrink: 1 }}>
         {children}
       </AText>
     </View>
@@ -245,7 +245,7 @@ export const TextField = forwardRef<
   const border = error ? palette.danger : focused ? palette.accent : palette.fieldBorder;
   return (
     <View style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={focused ? palette.fg : palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
         {label}
       </AText>
       <View
@@ -312,7 +312,7 @@ export const TextField = forwardRef<
             onPress={() => setShown((v) => !v)}
             style={{ width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
           >
-            <Icon name={shown ? "eye-slash" : "eye"} size={18} color={palette.muted} />
+            <Icon name={shown ? "eye-slash" : "eye"} size="menu" color={palette.muted} />
           </Pressable>
         ) : null}
         {/* the border sits over the input so the input keeps the full height */}
@@ -337,7 +337,7 @@ export const TextField = forwardRef<
       {error ? (
         <FieldError>{error}</FieldError>
       ) : helper ? (
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {helper}
         </AText>
       ) : null}

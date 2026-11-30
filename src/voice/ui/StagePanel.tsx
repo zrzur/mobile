@@ -18,6 +18,7 @@ import { call, callStore } from "../call";
 import { stageRoles } from "../logic";
 import { useStore } from "../store";
 import { Note, PillButton } from "./parts";
+import { radius } from "@/theme/tokens";
 
 const EMPTY: StageState = { speakers: [], hands: [] };
 
@@ -60,9 +61,9 @@ export function StagePanel({ channel }: { channel: Channel }) {
   const user = (id: string) => client.users.get(id);
 
   return (
-    <View testID="stage-panel" accessibilityLabel={t`Stage`} style={{ marginHorizontal: 16, marginBottom: 12, padding: 14, gap: 12, borderRadius: 16, backgroundColor: palette.field }}>
+    <View testID="stage-panel" accessibilityLabel={t`Stage`} style={{ marginHorizontal: 16, marginBottom: 12, padding: 14, gap: 12, borderRadius: radius.tile, backgroundColor: palette.field }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <Icon name="waveform" size={20} color={palette.accentText} />
+        <Icon name="waveform" size="lg" color={palette.accentText} />
         {editing ? (
           <TextInput
             testID="stage-topic-field"
@@ -76,7 +77,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
             style={{
               flex: 1,
               minHeight: 44,
-              borderRadius: 12,
+              borderRadius: radius.card,
               paddingHorizontal: 12,
               backgroundColor: palette.frame,
               color: palette.fg,
@@ -86,7 +87,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
             }}
           />
         ) : (
-          <AText autoDir testID="stage-topic" size={16} line={22} weight="semibold" color={stage.topic ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={2}>
+          <AText autoDir testID="stage-topic" variant="bodyLarge" weight="semibold" color={stage.topic ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={2}>
             {stage.topic ?? t`No topic yet`}
           </AText>
         )}
@@ -121,10 +122,10 @@ export function StagePanel({ channel }: { channel: Channel }) {
       ) : null}
 
       <View style={{ flexDirection: "row", gap: 16 }}>
-        <AText testID="stage-speaker-count" size={13} line={18} weight="semibold" color={palette.muted}>
+        <AText testID="stage-speaker-count" variant="small" weight="semibold" color={palette.muted}>
           {t`Speakers: ${String(roles.speakers.length)}`}
         </AText>
-        <AText testID="stage-audience-count" size={13} line={18} weight="semibold" color={palette.muted}>
+        <AText testID="stage-audience-count" variant="small" weight="semibold" color={palette.muted}>
           {t`Listening: ${String(roles.audience.length)}`}
         </AText>
       </View>
@@ -193,9 +194,9 @@ function Person({ id, name, hand, children }: { id: string; name: string; hand?:
   const client = useClient();
   return (
     <View testID={hand ? `stage-hand-${id}` : `stage-speaker-${id}`} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, flexWrap: "wrap" }}>
-      {hand ? <Icon name="hand-waving" size={18} color={palette.accentText} /> : null}
+      {hand ? <Icon name="hand-waving" size="menu" color={palette.accentText} /> : null}
       <UserAvatar user={client.users.get(id)} size={24} />
-      <AText autoDir size={14} line={20} weight="medium" color={palette.fg} style={{ flex: 1, minWidth: 80 }} numberOfLines={1}>
+      <AText autoDir variant="label" weight="medium" color={palette.fg} style={{ flex: 1, minWidth: 80 }} numberOfLines={1}>
         {name}
       </AText>
       {children}

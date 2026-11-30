@@ -14,6 +14,7 @@ import { PressScale } from "@/ui/kit/Press";
 import { ControlRow, InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
 import { EVENT_KEYS, type EventKey, type EventNotices, SOUNDS_KEY, SOUND_DEFAULTS, type SoundPrefs, eventNoticesValue, parseEventNotices, syncedValue } from "./userPrefs";
+import { radius } from "@/theme/tokens";
 
 /** Revision stamp for a synced setting (called from event handlers only) */
 function revision() {
@@ -131,9 +132,9 @@ export function NotificationsPage() {
               onPress={() => preview(key)}
               scale={0.94}
               testID={`sound-preview-${key}`}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
             >
-              <Icon name={playing === key ? "speaker-high" : "play"} size={16} color={palette.iconNeutral} />
+              <Icon name={playing === key ? "speaker-high" : "play"} size="md" color={palette.iconNeutral} />
             </PressScale>
           )}
           <Toggle

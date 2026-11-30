@@ -36,6 +36,7 @@ import { SoundboardSheet } from "./SoundboardSheet";
 import { StagePanel } from "./StagePanel";
 import { useVoiceText } from "./text";
 import { useCallName, useCallPhase, useCallTimer } from "./useCall";
+import { radius } from "@/theme/tokens";
 
 type SheetName = "more" | "output" | "soundboard" | "room" | { participant: string } | undefined;
 
@@ -164,14 +165,14 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               style={{ flex: 1, minWidth: 0, minHeight: 44, justifyContent: "center", paddingHorizontal: 4 }}
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                {fields.server ? <Icon name={fields.stage ? "waveform" : "speaker-high"} size={16} color={palette.muted} /> : null}
-                <AText autoDir size={17} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+                {fields.server ? <Icon name={fields.stage ? "waveform" : "speaker-high"} size="md" color={palette.muted} /> : null}
+                <AText autoDir variant="subheadingTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {name}
                 </AText>
-                <Icon name="caret-right" size={14} color={palette.muted} />
+                <Icon name="caret-right" size="sm" color={palette.muted} />
               </View>
               {subtitle ? (
-                <AText testID="call-subtitle" size={13} line={18} weight="medium" color={phaseInCall(phase) ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
+                <AText testID="call-subtitle" variant="small" weight="medium" color={phaseInCall(phase) ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
                   {subtitle}
                 </AText>
               ) : null}
@@ -253,14 +254,14 @@ function WeakNetworkSign() {
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
         backgroundColor: palette.floating,
       }}
     >
-      <Icon name="wifi-slash" size={18} color={palette.warningText} />
-      <AText size={13} line={20} weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
+      <Icon name="wifi-slash" size="menu" color={palette.warningText} />
+      <AText variant="smallLoose" weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
         {network === "bad" ? t`Very weak connection. Video is paused, sound stays on.` : t`Weak connection. Video is lowered to keep the call.`}
       </AText>
     </View>
@@ -288,17 +289,17 @@ function CallStatus() {
       style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", columnGap: 12, rowGap: 4, paddingHorizontal: 16, paddingBottom: 4 }}
     >
       {s.error ? (
-        <AText size={13} line={18} color={palette.warningText} accessibilityRole="alert" style={{ textAlign: "center", flexShrink: 1 }}>
+        <AText variant="small" color={palette.warningText} accessibilityRole="alert" style={{ textAlign: "center", flexShrink: 1 }}>
           {text.error(s.error)}
         </AText>
       ) : null}
       {showState ? (
-        <AText testID="voice-state" size={14} line={20} weight="semibold" color={s.status === "connected" ? palette.onlineText : palette.muted}>
+        <AText testID="voice-state" variant="label" weight="semibold" color={s.status === "connected" ? palette.onlineText : palette.muted}>
           {text.status(s.status)}
         </AText>
       ) : null}
       {notice ? (
-        <AText size={13} line={18} weight="medium" color={palette.fg2}>
+        <AText variant="small" weight="medium" color={palette.fg2}>
           {notice}
         </AText>
       ) : null}

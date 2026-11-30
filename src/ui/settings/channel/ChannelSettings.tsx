@@ -17,6 +17,7 @@ import { ChannelPermissions } from "./ChannelPermissions";
 import { ForumTags } from "./ForumTags";
 import { GroupPermissions } from "./GroupPermissions";
 import { useChannelData } from "./data";
+import { radius } from "@/theme/tokens";
 
 type Page = "overview" | "tags" | "permissions" | "webhooks";
 
@@ -60,8 +61,8 @@ export function ChannelSettings({ channel }: { channel: Channel }) {
         backTestID="settings-back"
         onBack={() => (router.canGoBack() ? router.back() : router.replace("/home"))}
         leading={
-          <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center", overflow: "hidden", borderRadius: 10 }}>
-            {data.icon ? <Image source={{ uri: data.icon }} style={{ width: 36, height: 36 }} /> : <Icon name={icon} size={20} color={palette.fg2} />}
+          <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center", overflow: "hidden", borderRadius: radius.md }}>
+            {data.icon ? <Image source={{ uri: data.icon }} style={{ width: 36, height: 36 }} /> : <Icon name={icon} size="lg" color={palette.fg2} />}
           </View>
         }
         name={data.name}
@@ -104,13 +105,13 @@ export function ChannelSettings({ channel }: { channel: Channel }) {
           else router.replace("/home");
         }}
       >
-        <View testID="channel-delete-subject" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field }}>
-          <Icon name={icon} size={20} color={palette.iconNeutral} />
+        <View testID="channel-delete-subject" style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
           <View style={{ flex: 1 }}>
-            <AText autoDir size={15} line={20} weight="bold" color={palette.fg} numberOfLines={1}>
+            <AText autoDir variant="bodyTight" weight="bold" color={palette.fg} numberOfLines={1}>
               {data.name}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`The channel and all of its messages`}
             </AText>
           </View>

@@ -82,8 +82,8 @@ export function TicketBar({ channelId }: { channelId: string }) {
     <View testID="ticket-bar" style={{ borderBottomWidth: 1, borderBottomColor: palette.borderSubtle, backgroundColor: palette.frame }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 8, gap: 8, alignItems: "center" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingEnd: 4 }}>
-          <Icon name="ticket" size={18} color={palette.fg2} />
-          <AText size={13} line={18} weight="semibold" color={palette.fg2} numberOfLines={1}>
+          <Icon name="ticket" size="menu" color={palette.fg2} />
+          <AText variant="small" weight="semibold" color={palette.fg2} numberOfLines={1}>
             {ticket.closed ? t`Closed` : ticket.kind ?? t`Ticket`}
           </AText>
         </View>
@@ -92,7 +92,7 @@ export function TicketBar({ channelId }: { channelId: string }) {
         ))}
       </ScrollView>
       {error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert" style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
+        <AText variant="small" color={palette.danger} accessibilityRole="alert" style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
           {error}
         </AText>
       ) : null}

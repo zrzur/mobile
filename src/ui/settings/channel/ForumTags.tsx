@@ -17,6 +17,7 @@ import { TagEmoji } from "@/ui/threads/StartThreadSheet";
 import { ControlRow, SaveBar, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { ListRow } from "../server/controls";
 import { type EditTag, MAX_NAME, MAX_TAGS, newTagId, storedTags, tagEmojiOf, tagsBody, tagsDirty, tagsValid } from "./forumTagsLogic";
+import { radius } from "@/theme/tokens";
 
 /**
  * A forum's tags (web: settings/channel/ForumTags): members pick up to five
@@ -84,7 +85,7 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
             <View key={tag.id} testID={`forum-tag-${index}`} style={{ paddingHorizontal: 16, paddingVertical: 8, minHeight: 52, borderTopWidth: index || !list.length ? 1 : 0, borderTopColor: palette.divider, justifyContent: "center" }}>
               {removing === tag.id ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <AText autoDir size={15} line={20} weight="medium" color={palette.fg} accessibilityRole="alert" style={{ flex: 1 }} numberOfLines={2}>
+                  <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} accessibilityRole="alert" style={{ flex: 1 }} numberOfLines={2}>
                     {t`Remove “${tag.name || t`this tag`}”?`}
                   </AText>
                   <Button size="sm" variant="ghost" label={t`Keep`} onPress={() => setRemoving(undefined)} />
@@ -106,9 +107,9 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
                     accessibilityLabel={tag.emoji ? t`Change the emoji of ${tag.name}` : t`Choose an emoji`}
                     onPress={() => setPicking(tag.id)}
                     scale={0.94}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field })}
+                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field })}
                   >
-                    {tag.emoji ? <TagEmoji emoji={tag.emoji} size={20} /> : <Icon name="smiley" size={20} color={palette.iconNeutral} />}
+                    {tag.emoji ? <TagEmoji emoji={tag.emoji} size={20} /> : <Icon name="smiley" size="lg" color={palette.iconNeutral} />}
                   </PressScale>
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <TextField
@@ -127,9 +128,9 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
                       accessibilityLabel={t`Remove the emoji`}
                       onPress={() => change(tag.id, { emoji: undefined })}
                       scale={0.94}
-                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
                     >
-                      <Icon name="x" size={16} color={palette.iconNeutral} />
+                      <Icon name="x" size="md" color={palette.iconNeutral} />
                     </PressScale>
                   ) : null}
                   <PressScale
@@ -138,9 +139,9 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
                     onPress={() => setRemoving(tag.id)}
                     scale={0.94}
                     testID={`forum-tag-trash-${index}`}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
                   >
-                    <Icon name="trash" size={18} color={palette.danger} />
+                    <Icon name="trash" size="menu" color={palette.danger} />
                   </PressScale>
                 </View>
               )}
@@ -149,7 +150,7 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
         </RowGroup>
         <View style={{ marginTop: 8 }}>
           {list.length >= MAX_TAGS ? (
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {t`A forum has at most ${MAX_TAGS} tags.`}
             </AText>
           ) : (

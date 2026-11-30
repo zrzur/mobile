@@ -34,6 +34,7 @@ import {
   tailorServerTemplate,
   withTimeout,
 } from "./serverTemplates";
+import { radius } from "@/theme/tokens";
 
 const SERVER_RULES = "https://zrzur.com/legal/server-owner-rules";
 const WRITE_TIMEOUT = 20_000;
@@ -87,7 +88,7 @@ function Row({ art, label, onPress, testID }: { art: FlowArtName; label: string;
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
         backgroundColor: palette.field,
@@ -95,10 +96,10 @@ function Row({ art, label, onPress, testID }: { art: FlowArtName; label: string;
       }}
     >
       <FlowArt name={art} />
-      <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ flex: 1 }}>
+      <AText variant="body" weight="semibold" color={palette.fg} style={{ flex: 1 }}>
         {label}
       </AText>
-      <Icon name="caret-right" size={16} color={palette.iconMuted} />
+      <Icon name="caret-right" size="md" color={palette.iconMuted} />
     </PressableRow>
   );
 }
@@ -106,7 +107,7 @@ function Row({ art, label, onPress, testID }: { art: FlowArtName; label: string;
 function SectionTitle({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <AText size={13} line={20} weight="semibold" color={palette.muted} accessibilityRole="header" style={{ marginTop: 16, marginBottom: 8 }}>
+    <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ marginTop: 16, marginBottom: 8 }}>
       {children}
     </AText>
   );
@@ -124,29 +125,29 @@ function Preview({ name, icon, template }: { name: string; icon?: Picked; templa
       testID="create-preview"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={{ borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field, padding: 12, gap: 8 }}
+      style={{ borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field, padding: 12, gap: 8 }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         {icon ? (
-          <Image source={{ uri: icon.uri }} style={{ width: 32, height: 32, borderRadius: 10 }} contentFit="cover" />
+          <Image source={{ uri: icon.uri }} style={{ width: 32, height: 32, borderRadius: radius.md }} contentFit="cover" />
         ) : (
           <Avatar name={name || "?"} size={32} square />
         )}
-        <AText autoDir size={15} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+        <AText autoDir variant="body" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
           {name}
         </AText>
       </View>
       {groups.map((group) => (
         <View key={group.key} style={{ gap: 2 }}>
           {group.name ? (
-            <AText size={12} line={16} weight="semibold" color={palette.muted} numberOfLines={1}>
+            <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1}>
               {group.name}
             </AText>
           ) : null}
           {group.rooms.map((room) => (
             <View key={room.key} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 24 }}>
-              <Icon name={room.type === "Voice" ? "speaker-high" : "hash"} size={16} color={palette.iconMuted} />
-              <AText size={14} line={20} color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+              <Icon name={room.type === "Voice" ? "speaker-high" : "hash"} size="md" color={palette.iconMuted} />
+              <AText variant="label" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
                 {room.name}
               </AText>
             </View>
@@ -291,7 +292,7 @@ export function AddServerFlow({ code }: { code?: string }) {
       {/* while the server is made, the card stays (no swipe-down) */}
       <Stack.Screen options={{ gestureEnabled: !busy }} />
       <ScreenHeader back={busy ? undefined : back ? goBack : true} modal={!back}>
-        <AText size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
           {title}
         </AText>
       </ScreenHeader>
@@ -303,7 +304,7 @@ export function AddServerFlow({ code }: { code?: string }) {
           <ScrollView contentContainerStyle={{ flexGrow: 1, padding: 16, paddingBottom: 24 + (step === "start" ? insets.bottom : 0) }} {...keyboardScrollProps}>
             {step === "start" ? (
               <View style={{ flexGrow: 1 }} testID="create-start">
-                <AText size={15} line={22} color={palette.fg2} style={{ marginBottom: 16 }}>
+                <AText variant="body" color={palette.fg2} style={{ marginBottom: 16 }}>
                   {t`Your server is where you and your friends hang out. Start from scratch or pick a ready-made one.`}
                 </AText>
                 <Row
@@ -333,7 +334,7 @@ export function AddServerFlow({ code }: { code?: string }) {
                 {/* phones: the page ends with the invite block */}
                 <View style={{ marginTop: "auto", paddingTop: 16 }}>
                   <View style={{ marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle, gap: 8 }}>
-                    <AText size={15} line={20} weight="semibold" color={palette.fg2} style={{ textAlign: "center" }}>
+                    <AText variant="bodyTight" weight="semibold" color={palette.fg2} style={{ textAlign: "center" }}>
                       {t`Got an invite?`}
                     </AText>
                     <Button testID="create-join" label={t`Join with an invite`} onPress={() => setStep("join")} fill />
@@ -367,9 +368,9 @@ export function AddServerFlow({ code }: { code?: string }) {
                     setAnswer("skip");
                     setStep("yours");
                   }}
-                  style={({ pressed }) => ({ alignSelf: "center", marginTop: 12, minHeight: 44, paddingHorizontal: 8, justifyContent: "center", borderRadius: 6, backgroundColor: pressed ? palette.navHover : "transparent" })}
+                  style={({ pressed }) => ({ alignSelf: "center", marginTop: 12, minHeight: 44, paddingHorizontal: 8, justifyContent: "center", borderRadius: radius.sm, backgroundColor: pressed ? palette.navHover : "transparent" })}
                 >
-                  <AText size={13} line={20} color={palette.link}>
+                  <AText variant="smallLoose" color={palette.link}>
                     {t`Decide later`}
                   </AText>
                 </Pressable>
@@ -386,15 +387,15 @@ export function AddServerFlow({ code }: { code?: string }) {
                     style={{ width: 80, height: 80 }}
                   >
                     {icon ? (
-                      <Image source={{ uri: icon.uri }} style={{ width: 80, height: 80, borderRadius: 40 }} contentFit="cover" accessibilityIgnoresInvertColors />
+                      <Image source={{ uri: icon.uri }} style={{ width: 80, height: 80, borderRadius: radius.full }} contentFit="cover" accessibilityIgnoresInvertColors />
                     ) : (
-                      <View style={{ width: 80, height: 80, borderRadius: 40, borderWidth: 2, borderStyle: "dashed", borderColor: palette.borderStrong, alignItems: "center", justifyContent: "center", gap: 2 }}>
-                        <Icon name="image" size={24} color={palette.iconMuted} />
+                      <View style={{ width: 80, height: 80, borderRadius: radius.full, borderWidth: 2, borderStyle: "dashed", borderColor: palette.borderStrong, alignItems: "center", justifyContent: "center", gap: 2 }}>
+                        <Icon name="image" size="xxl" color={palette.iconMuted} />
                       </View>
                     )}
                     {!icon ? (
-                      <View style={{ position: "absolute", top: 0, start: 56, width: 24, height: 24, borderRadius: 12, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
-                        <Icon name="plus" size={14} color={palette.onAccent} />
+                      <View style={{ position: "absolute", top: 0, start: 56, width: 24, height: 24, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
+                        <Icon name="plus" size="sm" color={palette.onAccent} />
                       </View>
                     ) : null}
                   </Pressable>
@@ -406,13 +407,13 @@ export function AddServerFlow({ code }: { code?: string }) {
                       onPress={() => setIcon(undefined)}
                       style={{ minHeight: 44, paddingHorizontal: 8, justifyContent: "center" }}
                     >
-                      <AText size={13} line={20} color={palette.danger}>
+                      <AText variant="smallLoose" color={palette.danger}>
                         {t`Remove server icon`}
                       </AText>
                     </Pressable>
                   ) : (
                     <View style={{ minHeight: 44, justifyContent: "center" }}>
-                      <AText size={13} line={20} color={palette.muted}>
+                      <AText variant="smallLoose" color={palette.muted}>
                         {t`Add a server icon`}
                       </AText>
                     </View>
@@ -431,7 +432,7 @@ export function AddServerFlow({ code }: { code?: string }) {
                   returnKeyType="done"
                   testID="create-name"
                   end={
-                    <AText size={12} line={16} color={palette.muted} accessibilityElementsHidden>
+                    <AText variant="caption" color={palette.muted} accessibilityElementsHidden>
                       {`${typed.length}/${NAME_LIMIT}`}
                     </AText>
                   }
@@ -446,10 +447,10 @@ export function AddServerFlow({ code }: { code?: string }) {
                   onPress={() => setAgreed((v) => !v)}
                   style={{ minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}
                 >
-                  <AText size={13} line={20} color={palette.fg2} style={{ flex: 1 }}>
+                  <AText variant="smallLoose" color={palette.fg2} style={{ flex: 1 }}>
                     <Trans>
                       I agree to{" "}
-                      <AText size={13} line={20} color={palette.link} accessibilityRole="link" style={{ textDecorationLine: "underline" }} onPress={() => void openExternal(SERVER_RULES)}>
+                      <AText variant="smallLoose" color={palette.link} accessibilityRole="link" style={{ textDecorationLine: "underline" }} onPress={() => void openExternal(SERVER_RULES)}>
                         Zrzur&apos;s rules for server owners
                       </AText>
                     </Trans>
@@ -457,7 +458,7 @@ export function AddServerFlow({ code }: { code?: string }) {
                   <Toggle value={agreed} onChange={setAgreed} label={t`Zrzur's rules for server owners`} disabled={busy} testID="create-rules-toggle" />
                 </Pressable>
                 {busy ? (
-                  <AText size={13} line={20} color={palette.fg2} accessibilityLiveRegion="polite">
+                  <AText variant="smallLoose" color={palette.fg2} accessibilityLiveRegion="polite">
                     {t`Setting up your server…`}
                   </AText>
                 ) : null}
@@ -465,7 +466,7 @@ export function AddServerFlow({ code }: { code?: string }) {
               </View>
             ) : (
               <View style={{ gap: 16 }} testID="create-join-step">
-                <AText size={15} line={22} color={palette.fg2}>
+                <AText variant="body" color={palette.fg2}>
                   {t`Use a code or invite link`}
                 </AText>
                 <TextField

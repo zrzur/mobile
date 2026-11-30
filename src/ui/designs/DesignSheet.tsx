@@ -26,6 +26,7 @@ import { Mirror } from "./Mirror";
 import { CreatorFace, useEditStyle, useMe } from "./parts";
 import { tryOnStore } from "./tryOn";
 import type { UserStyle } from "./style";
+import { radius } from "@/theme/tokens";
 
 /** The style field a community design wears in */
 export const fieldOf = (
@@ -100,8 +101,7 @@ export function CreatorChip({
       <CreatorFace creator={creator} size={22} />
       <AText
         autoDir
-        size={14}
-        line={20}
+        variant="label"
         weight="semibold"
         color={palette.fg}
         numberOfLines={1}
@@ -109,7 +109,7 @@ export function CreatorChip({
       >
         <Trans>
           by{" "}
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {creatorName(creator)}
           </AText>
         </Trans>
@@ -119,12 +119,12 @@ export function CreatorChip({
           style={{
             height: 24,
             paddingHorizontal: 8,
-            borderRadius: 6,
+            borderRadius: radius.sm,
             justifyContent: "center",
             backgroundColor: palette.field,
           }}
         >
-          <AText size={12} line={16} weight="semibold" color={palette.fg2}>
+          <AText variant="caption" weight="semibold" color={palette.fg2}>
             {t`Verified creator`}
           </AText>
         </View>
@@ -230,8 +230,7 @@ function SheetBody({
     <View style={{ gap: 12, paddingBottom: 8 }}>
       <AText
         autoDir
-        size={17}
-        line={24}
+        variant="subheadingTight"
         weight="bold"
         color={palette.header}
         accessibilityRole="header"
@@ -255,7 +254,7 @@ function SheetBody({
         />
       ) : null}
       {item.description ? (
-        <AText autoDir size={14} line={20} color={palette.fg2}>
+        <AText autoDir variant="label" color={palette.fg2}>
           {item.description}
         </AText>
       ) : null}
@@ -267,12 +266,12 @@ function SheetBody({
               style={{
                 height: 24,
                 paddingHorizontal: 9,
-                borderRadius: 6,
+                borderRadius: radius.sm,
                 justifyContent: "center",
                 backgroundColor: palette.field,
               }}
             >
-              <AText size={12} line={16} color={palette.fg2}>
+              <AText variant="caption" color={palette.fg2}>
                 #{tag}
               </AText>
             </View>
@@ -338,7 +337,7 @@ function SheetBody({
           style={({ pressed }) => ({
             minHeight: 44,
             paddingHorizontal: 16,
-            borderRadius: 10,
+            borderRadius: radius.md,
             flexDirection: "row",
             alignItems: "center",
             gap: 8,
@@ -349,10 +348,10 @@ function SheetBody({
         >
           <Icon
             name="heart"
-            size={16}
+            size="md"
             color={isFavourite ? palette.accent : palette.fg}
           />
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {isFavourite ? t`Saved` : t`Save`}
           </AText>
         </PressScale>
@@ -364,15 +363,15 @@ function SheetBody({
             style={({ pressed }) => ({
               minHeight: 44,
               paddingHorizontal: 8,
-              borderRadius: 10,
+              borderRadius: radius.md,
               flexDirection: "row",
               alignItems: "center",
               gap: 8,
               backgroundColor: pressed ? palette.navHover : "transparent",
             })}
           >
-            <Icon name="flag" size={14} color={palette.muted} />
-            <AText size={14} line={20} weight="semibold" color={palette.muted}>
+            <Icon name="flag" size="sm" color={palette.muted} />
+            <AText variant="label" weight="semibold" color={palette.muted}>
               {t`Report`}
             </AText>
           </PressScale>
@@ -383,8 +382,8 @@ function SheetBody({
           testID="design-sheet-wearing"
           style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
         >
-          <Icon name="check" size={13} color={palette.onlineText} />
-          <AText size={13} line={18} color={palette.muted} style={{ flex: 1 }}>
+          <Icon name="check" size="xs" color={palette.onlineText} />
+          <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
             {t`You're wearing this. Everyone sees it on your profile.`}
           </AText>
         </View>
@@ -403,8 +402,8 @@ function Fact({
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-      <Icon name={icon} size={14} color={palette.muted} />
-      <AText size={13} line={18} color={palette.muted}>
+      <Icon name={icon} size="sm" color={palette.muted} />
+      <AText variant="small" color={palette.muted}>
         {text}
       </AText>
     </View>

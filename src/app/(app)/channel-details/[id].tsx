@@ -17,6 +17,7 @@ import { FindsList } from "@/ui/search/FindsList";
 import { PinsList } from "@/ui/search/PinsList";
 import { GroupMemberList, MemberList } from "@/ui/profile/MemberList";
 import { ThreadsList } from "@/ui/threads/ThreadsList";
+import { radius } from "@/theme/tokens";
 
 /**
  * The invite row (web ChannelDetailsPhone `Group` + `Row`): a filled box,
@@ -25,7 +26,7 @@ import { ThreadsList } from "@/ui/threads/ThreadsList";
 function InviteRow({ testID, label, onPress }: { testID: string; label: string; onPress: () => void }) {
   const { palette } = useTheme();
   return (
-    <View style={{ borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+    <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
       <PressableRow
         testID={testID}
         accessibilityRole="button"
@@ -34,11 +35,11 @@ function InviteRow({ testID, label, onPress }: { testID: string; label: string; 
         onPress={onPress}
         style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 14 }}
       >
-        <Icon name="user-plus" size={22} color={palette.iconNeutral} />
-        <AText size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
+        <Icon name="user-plus" size="xl" color={palette.iconNeutral} />
+        <AText variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
           {label}
         </AText>
-        <Icon name="caret-right" size={16} color={palette.iconMuted} />
+        <Icon name="caret-right" size="md" color={palette.iconMuted} />
       </PressableRow>
     </View>
   );
@@ -148,8 +149,8 @@ export default function ChannelDetails() {
       {/* web Head: 4 px under the top bar, 18 px in, 14 px above the tabs */}
       <View style={{ paddingTop: 4, paddingHorizontal: 18, paddingBottom: 14, gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
-          <Icon name={head?.isVoice ? "speaker-high" : "hash"} size={22} color={palette.muted} />
-          <AText autoDir size={22} line={30} weight="bold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }} accessibilityRole="header" testID="details-name">
+          <Icon name={head?.isVoice ? "speaker-high" : "hash"} size="xl" color={palette.muted} />
+          <AText autoDir variant="title" weight="bold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }} accessibilityRole="header" testID="details-name">
             {name}
           </AText>
         </View>
@@ -158,18 +159,18 @@ export default function ChannelDetails() {
           {kind.map((part, index) => (
             <View key={index} style={{ flexDirection: "row", columnGap: 6 }}>
               {index > 0 ? (
-                <AText size={13} line={20} color={palette.muted} aria-hidden>
+                <AText variant="smallLoose" color={palette.muted} aria-hidden>
                   {"·"}
                 </AText>
               ) : null}
-              <AText autoDir size={13} line={20} color={palette.muted}>
+              <AText autoDir variant="smallLoose" color={palette.muted}>
                 {part}
               </AText>
             </View>
           ))}
         </View>
         {head?.description ? (
-          <ParagraphText size={14} line={22} color={palette.fg2} containerStyle={{ marginTop: 4 }} testID="details-description">
+          <ParagraphText variant="labelLoose" color={palette.fg2} containerStyle={{ marginTop: 4 }} testID="details-description">
             {head.description}
           </ParagraphText>
         ) : null}
@@ -212,10 +213,10 @@ export default function ChannelDetails() {
               }}
               style={{ minHeight: 44, paddingHorizontal: 10, justifyContent: "center" }}
             >
-              <AText size={15} line={20} weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.muted} numberOfLines={1}>
+              <AText variant="bodyTight" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.muted} numberOfLines={1}>
                 {labels[item]}
               </AText>
-              {on ? <View style={{ position: "absolute", start: 10, end: 10, bottom: -1, height: 2, borderRadius: 2, backgroundColor: palette.accent }} /> : null}
+              {on ? <View style={{ position: "absolute", start: 10, end: 10, bottom: -1, height: 2, borderRadius: radius.bar, backgroundColor: palette.accent }} /> : null}
             </Pressable>
           );
         })}
@@ -262,9 +263,9 @@ function TopButton({ icon, label, onPress, testID }: { icon: IconName; label: st
       accessibilityLabel={label}
       onPress={onPress}
       scale={0.92}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.card, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
-      <Icon name={icon} size={22} color={palette.fg2} />
+      <Icon name={icon} size="xl" color={palette.fg2} />
     </PressScale>
   );
 }

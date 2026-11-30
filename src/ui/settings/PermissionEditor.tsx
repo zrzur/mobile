@@ -10,6 +10,7 @@ import { Icon } from "@/ui/Icon";
 import { type ChannelKind, holds, type PermissionVariant, variantGroups } from "./overrides";
 import { type PermissionKey, permissionGroups, stateOf, type TriState, withState } from "./permissions";
 import { ControlRow, SettingsSection, Toggle } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /** A token colour as a light tint (web: color-mix(… 18%, transparent)) */
 const tint = (hex: string, alpha: string) => (/^#[0-9a-f]{6}$/i.test(hex) ? `${hex}${alpha}` : hex);
@@ -43,7 +44,7 @@ export function TriControl({ value, onChange, label, disabled, testID }: { value
       testID={testID}
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={{ flexDirection: "row", flexShrink: 0, borderRadius: 8, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: palette.field, padding: 2, gap: 2, opacity: disabled ? 0.5 : 1 }}
+      style={{ flexDirection: "row", flexShrink: 0, borderRadius: radius.row, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: palette.field, padding: 2, gap: 2, opacity: disabled ? 0.5 : 1 }}
     >
       {options.map((o) => {
         const on = value === o.v;
@@ -57,9 +58,9 @@ export function TriControl({ value, onChange, label, disabled, testID }: { value
             accessibilityState={{ checked: on, disabled }}
             aria-checked={on}
             onPress={() => onChange(o.v)}
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: on ? tones[o.v].fill : pressed ? palette.navHover : "transparent" })}
+            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: on ? tones[o.v].fill : pressed ? palette.navHover : "transparent" })}
           >
-            <Icon name={o.icon} size={16} color={on ? tones[o.v].ink : palette.iconMuted} />
+            <Icon name={o.icon} size="md" color={on ? tones[o.v].ink : palette.iconMuted} />
           </Pressable>
         );
       })}
@@ -81,10 +82,10 @@ export function TriLegend() {
     <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 8 }}>
       {items.map((i) => (
         <View key={i.icon} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <View style={{ width: 24, height: 24, borderRadius: 6, backgroundColor: tones[i.v].fill, alignItems: "center", justifyContent: "center" }}>
-            <Icon name={i.icon} size={14} color={tones[i.v].ink} />
+          <View style={{ width: 24, height: 24, borderRadius: radius.sm, backgroundColor: tones[i.v].fill, alignItems: "center", justifyContent: "center" }}>
+            <Icon name={i.icon} size="sm" color={tones[i.v].ink} />
           </View>
-          <AText size={13} line={18} color={palette.fg2}>
+          <AText variant="small" color={palette.fg2}>
             {i.label}
           </AText>
         </View>
@@ -149,8 +150,8 @@ export function PermissionList({
                     />
                     {p.powerful && state === "allow" ? (
                       <View style={{ flexDirection: "row", gap: 8, paddingHorizontal: 16, paddingBottom: 12, marginTop: -4, alignItems: "center" }}>
-                        <Icon name="warning" size={16} color={palette.warningText} />
-                        <AText size={13} line={18} color={palette.warningText} style={{ flex: 1 }}>
+                        <Icon name="warning" size="md" color={palette.warningText} />
+                        <AText variant="small" color={palette.warningText} style={{ flex: 1 }}>
                           {t`Powerful: give it only to people you trust.`}
                         </AText>
                       </View>

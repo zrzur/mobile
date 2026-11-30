@@ -63,8 +63,8 @@ function Fact({ icon, tone, children }: { icon: IconName; tone?: string; childre
   const ink = useInk();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-      <Icon name={icon} size={16} color={tone ?? ink.muted} />
-      <AText size={13} line={20} color={tone ? ink.ink : ink.ink2} style={{ flexShrink: 1 }}>
+      <Icon name={icon} size="md" color={tone ?? ink.muted} />
+      <AText variant="smallLoose" color={tone ? ink.ink : ink.ink2} style={{ flexShrink: 1 }}>
         {children}
       </AText>
     </View>
@@ -111,14 +111,14 @@ export function BotSections({ user, first }: { user: User; first: boolean }) {
           <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16 }}>
             {privacy ? (
               <Pressable accessibilityRole="link" onPress={() => void openExternal(privacy)} hitSlop={{ top: 12, bottom: 12 }} style={{ minHeight: 20, justifyContent: "center" }}>
-                <AText size={13} line={20} color={ink.link}>
+                <AText variant="smallLoose" color={ink.link}>
                   {t`Privacy policy`}
                 </AText>
               </Pressable>
             ) : null}
             {terms ? (
               <Pressable accessibilityRole="link" onPress={() => void openExternal(terms)} hitSlop={{ top: 12, bottom: 12 }} style={{ minHeight: 20, justifyContent: "center" }}>
-                <AText size={13} line={20} color={ink.link}>
+                <AText variant="smallLoose" color={ink.link}>
                   {t`Terms of service`}
                 </AText>
               </Pressable>
@@ -141,7 +141,7 @@ export function BotSections({ user, first }: { user: User; first: boolean }) {
           style={{ alignSelf: "flex-start", minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 }}
         >
           <Avatar url={self?.animatedAvatarURL} name={name} size={24} />
-          <AText size={14} line={20} weight="semibold" color={ink.ink} style={autoDirStyle(name)}>
+          <AText variant="label" weight="semibold" color={ink.ink} style={autoDirStyle(name)}>
             {name}
           </AText>
         </Pressable>
@@ -154,11 +154,11 @@ export function BotSections({ user, first }: { user: User; first: boolean }) {
         <View style={{ gap: 6 }}>
           {commands.slice(0, SHOWN_COMMANDS).map((c) => (
             <View key={c.id} style={{ gap: 2 }}>
-              <AText size={14} line={20} weight="semibold" color={ink.ink} style={{ writingDirection: "ltr", textAlign: "left" }}>
+              <AText variant="label" weight="semibold" color={ink.ink} style={{ writingDirection: "ltr", textAlign: "left" }}>
                 {`/${c.name}`}
               </AText>
               {c.description ? (
-                <AText autoDir size={13} line={18} color={ink.ink2}>
+                <AText autoDir variant="small" color={ink.ink2}>
                   {c.description}
                 </AText>
               ) : null}
@@ -166,7 +166,7 @@ export function BotSections({ user, first }: { user: User; first: boolean }) {
           ))}
         </View>
         {commands.length > SHOWN_COMMANDS ? (
-          <AText size={13} line={18} color={ink.muted}>
+          <AText variant="small" color={ink.muted}>
             {t`and ${commands.length - SHOWN_COMMANDS} more — type / in a channel to see them all`}
           </AText>
         ) : null}

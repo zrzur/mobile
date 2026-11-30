@@ -14,6 +14,7 @@ import { channelRoute } from "@/ui/forum/channelRoute";
 
 import { findFiles, findLinks, type FindsKind, findsHas, host, mergeNewest } from "./finds";
 import { EmptyState, TextButton } from "./parts";
+import { radius } from "@/theme/tokens";
 
 type Item =
   | { kind: "media"; key: string; messageId: string; preview: string; video: boolean }
@@ -63,11 +64,11 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
         onPress={() => onOpen(item.messageId)}
         style={{ width: size, height: size, padding: 2 }}
       >
-        <Image source={{ uri: item.preview }} style={{ flex: 1, borderRadius: 4, backgroundColor: palette.field }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
+        <Image source={{ uri: item.preview }} style={{ flex: 1, borderRadius: radius.xs, backgroundColor: palette.field }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
         {item.video ? (
           <View pointerEvents="none" style={{ position: "absolute", inset: 0, alignItems: "center", justifyContent: "center" }}>
-            <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="play" size={22} color="#FFFFFF" />
+            <View style={{ width: 40, height: 40, borderRadius: radius.full, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
+              <Icon name="play" size="xl" color="#FFFFFF" />
             </View>
           </View>
         ) : null}
@@ -80,32 +81,32 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
         testID={`finds-${item.kind}-${item.key}`}
         accessibilityRole="button"
         onPress={() => onOpen(item.messageId)}
-        style={({ pressed }) => ({ borderRadius: 14, overflow: "hidden", backgroundColor: pressed ? palette.navSelected : palette.field })}
+        style={({ pressed }) => ({ borderRadius: radius.lg, overflow: "hidden", backgroundColor: pressed ? palette.navSelected : palette.field })}
       >
         {item.kind === "link" ? (
           item.image ? (
             <Image source={{ uri: item.image }} style={{ width: "100%", height: 84 }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
           ) : (
             <View style={{ height: 84, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
-              <Icon name="link" size={26} color={palette.iconMuted} />
+              <Icon name="link" size="xxl" color={palette.iconMuted} />
             </View>
           )
         ) : null}
         <View style={{ padding: 12, gap: 4 }}>
-          {item.kind === "file" ? <Icon name="file-text" size={26} color={palette.iconNeutral} /> : null}
-          <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={2}>
+          {item.kind === "file" ? <Icon name="file-text" size="xxl" color={palette.iconNeutral} /> : null}
+          <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={2}>
             {item.kind === "file" ? (item.name ?? t`File`) : item.title}
           </AText>
           {item.kind === "link" ? (
-            <AText size={12} line={16} color={palette.link} numberOfLines={1} style={{ writingDirection: "ltr" }}>
+            <AText variant="caption" color={palette.link} numberOfLines={1} style={{ writingDirection: "ltr" }}>
               {host(item.url)}
             </AText>
           ) : item.size ? (
-            <AText size={12} line={16} color={palette.muted} numberOfLines={1} style={{ writingDirection: "ltr" }}>
+            <AText variant="caption" color={palette.muted} numberOfLines={1} style={{ writingDirection: "ltr" }}>
               {item.size}
             </AText>
           ) : null}
-          <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="caption" color={palette.muted} numberOfLines={1}>
             {item.who}
           </AText>
         </View>
@@ -173,7 +174,7 @@ export function FindsList({ channelId, kind, header }: { channelId: string; kind
               }}
             />
             {failedOnce ? (
-              <AText size={14} line={20} color={palette.muted} accessibilityRole="alert">
+              <AText variant="label" color={palette.muted} accessibilityRole="alert">
                 {t`Still not loading.`}
               </AText>
             ) : null}

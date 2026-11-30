@@ -11,6 +11,7 @@ import { Icon } from "@/ui/Icon";
 import { RText, withAlpha } from "./parts";
 import { fileNameOf, MAX_VOICE_SECONDS, MIN_VOICE_SECONDS, WAVEFORM_BARS, mediaTime, meteringToLevel, pushLevel, VOICE_PREFIX, voiceRenameTo } from "./voice";
 import { haptics } from "@/ui/kit/haptics";
+import { radius } from "@/theme/tokens";
 
 /** A finished recording, ready for `client.uploadFile("attachments", file)` */
 export type VoiceFile = {
@@ -81,7 +82,7 @@ function Dot({ paused }: { paused: boolean }) {
       opacity.setValue(1);
     };
   }, [paused, opacity]);
-  return <Animated.View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.danger, opacity }} />;
+  return <Animated.View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.danger, opacity }} />;
 }
 
 /**
@@ -248,7 +249,7 @@ export function VoiceRecorder({
         paddingVertical: 2,
         paddingHorizontal: 4,
         minHeight: 48,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
         backgroundColor: palette.field,
@@ -262,35 +263,35 @@ export function VoiceRecorder({
         style={({ pressed }) => ({
           width: 44,
           height: 44,
-          borderRadius: 22,
+          borderRadius: radius.full,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? withAlpha(palette.danger, 0.12) : "transparent",
         })}
       >
-        {({ pressed }) => <Icon name="trash" size={18} color={pressed ? palette.danger : palette.muted} />}
+        {({ pressed }) => <Icon name="trash" size="menu" color={pressed ? palette.danger : palette.muted} />}
       </Pressable>
 
       {active ? (
         <>
           <Dot paused={state !== "recording"} />
-          <RText size={12} line={16} color={palette.fg} style={{ minWidth: 34, fontVariant: ["tabular-nums"] }} accessibilityLiveRegion="none">
+          <RText variant="caption" color={palette.fg} style={{ minWidth: 34, fontVariant: ["tabular-nums"] }} accessibilityLiveRegion="none">
             {mediaTime(seconds)}
           </RText>
           <View importantForAccessibility="no-hide-descendants" style={{ flex: 1, minWidth: 0, height: 26, flexDirection: "row", alignItems: "center", gap: 2 }}>
             {levels.map((level, i) => (
-              <View key={i} style={{ flex: 1, minWidth: 2, maxWidth: 4, height: `${Math.round(level * 100)}%`, borderRadius: 2, backgroundColor: withAlpha(palette.accent, 0.7) }} />
+              <View key={i} style={{ flex: 1, minWidth: 2, maxWidth: 4, height: `${Math.round(level * 100)}%`, borderRadius: radius.bar, backgroundColor: withAlpha(palette.accent, 0.7) }} />
             ))}
           </View>
           {state === "limit" || state === "stopped" ? (
-            <RText size={13} line={18} color={palette.muted}>
+            <RText variant="small" color={palette.muted}>
               {state === "limit" ? t`Limit reached` : t`Recording stopped`}
             </RText>
           ) : null}
         </>
       ) : (
         <View style={{ flex: 1, gap: 4, paddingVertical: 8 }} accessibilityRole="text" accessibilityLiveRegion="polite">
-          <RText size={13} line={18} color={palette.muted}>
+          <RText variant="small" color={palette.muted}>
             {state === "starting"
               ? t`Starting the microphone…`
               : state === "blocked"
@@ -301,7 +302,7 @@ export function VoiceRecorder({
           </RText>
           {state === "blocked" ? (
             <Pressable accessibilityRole="button" onPress={() => void Linking.openSettings()} style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}>
-              <RText size={13} line={18} weight="semibold" color={palette.link}>
+              <RText variant="small" weight="semibold" color={palette.link}>
                 {t`Open settings`}
               </RText>
             </Pressable>
@@ -319,8 +320,8 @@ export function VoiceRecorder({
         style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", opacity: active ? 1 : 0.4 }}
       >
         {({ pressed }) => (
-          <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent }}>
-            <Icon name="paper-plane-tilt" size={18} color={palette.onAccent} />
+          <View style={{ width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent }}>
+            <Icon name="paper-plane-tilt" size="menu" color={palette.onAccent} />
           </View>
         )}
       </Pressable>
@@ -367,14 +368,14 @@ export function VoiceRecordButton({
       style={({ pressed }) => ({
         width: 44,
         height: 44,
-        borderRadius: 22,
+        borderRadius: radius.full,
         alignItems: "center",
         justifyContent: "center",
         opacity: disabled ? 0.5 : 1,
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
-      <Icon name="microphone" size={22} color={palette.iconMuted} />
+      <Icon name="microphone" size="xl" color={palette.iconMuted} />
     </Pressable>
   );
 }

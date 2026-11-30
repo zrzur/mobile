@@ -17,6 +17,7 @@ import { hasNativeVoice } from "../native";
 import { useStoreFields } from "../store";
 import { BigButton } from "./parts";
 import { useVoiceText } from "./text";
+import { radius } from "@/theme/tokens";
 
 /**
  * Before joining (web: VoiceChannel Unavailable), the phone layout:
@@ -83,14 +84,14 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
           </View>
         ) : (
           <View style={{ width: 88, height: 88, alignItems: "center", justifyContent: "center", marginBottom: 6 }}>
-            <Icon name={fields.stage ? "waveform" : "speaker-high"} size={34} color={palette.accent} />
+            <Icon name={fields.stage ? "waveform" : "speaker-high"} size="empty" color={palette.accent} />
           </View>
         )}
-        <AText autoDir size={22} line={28} weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
+        <AText autoDir variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
           {fields.name}
         </AText>
         {hint ? (
-          <AText testID="voice-lobby-hint" size={14} line={20} color={palette.muted} style={{ textAlign: "center", maxWidth: 320 }}>
+          <AText testID="voice-lobby-hint" variant="label" color={palette.muted} style={{ textAlign: "center", maxWidth: 320 }}>
             {hint}
           </AText>
         ) : null}
@@ -118,7 +119,7 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
           <>
             {available ? null : (
               <View testID="voice-unavailable" style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: 360 }}>
-                <Icon name="info" size={18} color={palette.muted} />
+                <Icon name="info" size="menu" color={palette.muted} />
                 <DockText>{t`Voice isn't available in this build.`}</DockText>
               </View>
             )}
@@ -133,16 +134,16 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
                 scale={0.94}
               >
                 {({ pressed }) => (
-                  <View style={{ width: 52, height: 52, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field }}>
-                    <Icon name={micOn ? "microphone" : "microphone-slash"} size={20} color={micOn ? palette.fg : palette.danger} />
+                  <View style={{ width: 52, height: 52, borderRadius: radius.tile, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field }}>
+                    <Icon name={micOn ? "microphone" : "microphone-slash"} size="lg" color={micOn ? palette.fg : palette.danger} />
                   </View>
                 )}
               </PressScale>
               {fields.dm ? (
                 <PressScale testID="voice-join-video" accessibilityRole="button" accessibilityLabel={t`Start a video call`} disabled={joining || !available} onPress={() => join(true)} scale={0.94}>
                   {({ pressed }) => (
-                    <View style={{ width: 52, height: 52, borderRadius: 16, alignItems: "center", justifyContent: "center", opacity: available ? 1 : 0.5, backgroundColor: pressed ? palette.navSelected : palette.field }}>
-                      <Icon name="video-camera" size={20} color={palette.fg} />
+                    <View style={{ width: 52, height: 52, borderRadius: radius.tile, alignItems: "center", justifyContent: "center", opacity: available ? 1 : 0.5, backgroundColor: pressed ? palette.navSelected : palette.field }}>
+                      <Icon name="video-camera" size="lg" color={palette.fg} />
                     </View>
                   )}
                 </PressScale>
@@ -168,8 +169,7 @@ function DockText({ children, alert }: { children: string | undefined; alert?: b
   const { palette } = useTheme();
   return (
     <AText
-      size={15}
-      line={22}
+      variant="body"
       color={palette.muted}
       accessibilityRole={alert ? "alert" : undefined}
       accessibilityLiveRegion={alert ? "assertive" : "polite"}
@@ -188,7 +188,7 @@ function Person({ id }: { id: string }) {
   return (
     <View style={{ width: 72, alignItems: "center", gap: 6 }}>
       <UserAvatar user={user} size={48} />
-      <AText autoDir size={12} line={16} weight="semibold" color={palette.fg2} numberOfLines={1}>
+      <AText autoDir variant="caption" weight="semibold" color={palette.fg2} numberOfLines={1}>
         {name}
       </AText>
     </View>

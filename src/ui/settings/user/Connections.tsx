@@ -32,6 +32,7 @@ import {
 } from "./connections-logic";
 import { CheckRow, LoadError, Loading, Note, OutlinedButton, Pill, useLoad } from "./profile-parts";
 import { openExternal } from "@/ui/kit/openLink";
+import { radius } from "@/theme/tokens";
 
 const ICONS: Record<ServiceId, IconName> = { steam: "game-controller", twitch: "video-camera", github: "code", battlenet: "identification-badge" };
 
@@ -102,9 +103,9 @@ export function ConnectionsPage() {
 function Para({ lead, children }: { lead?: string; children: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <AText size={14} line={20} color={palette.fg2}>
+    <AText variant="label" color={palette.fg2}>
       {lead ? (
-        <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="label" weight="semibold" color={palette.fg}>
           {lead}{" "}
         </AText>
       ) : null}
@@ -150,7 +151,7 @@ function ConsentText({ service, intro }: { service: ServiceId; intro: boolean })
       ) : (
         <Para lead={t`Keep in mind:`}>
           {`${t`This ties your ${name} account to your Zrzur account.`} ${service !== "github" ? `${usTransfer} ` : ""}${mayReveal} `}
-          <AText size={14} line={20} weight="semibold" color={palette.dark ? palette.link : palette.fg} style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => void openExternal(PRIVACY_URL)}>
+          <AText variant="label" weight="semibold" color={palette.dark ? palette.link : palette.fg} style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => void openExternal(PRIVACY_URL)}>
             {t`Privacy Policy: linked accounts`}
           </AText>
         </Para>
@@ -166,9 +167,9 @@ function ConsentBox({ service, agreed, onChange }: { service: ServiceId; agreed:
   const name = SERVICE_NAMES[service];
   const label = t`I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with ${name} in the United States.`;
   return (
-    <View style={{ borderRadius: 12, backgroundColor: palette.frame, overflow: "hidden" }}>
+    <View style={{ borderRadius: radius.card, backgroundColor: palette.frame, overflow: "hidden" }}>
       <CheckRow first checked={agreed} onChange={onChange} label={label} testID={`consent-${service}`}>
-        <AText size={14} line={20} color={palette.fg}>
+        <AText variant="label" color={palette.fg}>
           {label}
         </AText>
       </CheckRow>
@@ -190,9 +191,9 @@ function ErrorLine({ children }: { children: string }) {
   return (
     <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
       <View style={{ marginTop: 2 }}>
-        <Icon name="warning-circle" size={16} color={palette.danger} />
+        <Icon name="warning-circle" size="md" color={palette.danger} />
       </View>
-      <AText size={13} line={18} color={palette.danger} style={{ flex: 1 }}>
+      <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -239,14 +240,14 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
 
   return (
     <SettingsSection title={name}>
-      <View testID={`connect-card-${service}`} style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View testID={`connect-card-${service}`} style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16 }}>
-          <Icon name={ICONS[service]} size={20} color={palette.iconNeutral} />
+          <Icon name={ICONS[service]} size="lg" color={palette.iconNeutral} />
           <View style={{ flex: 1, gap: 2 }}>
-            <AText size={14} line={20} weight="semibold" color={palette.fg}>
+            <AText variant="label" weight="semibold" color={palette.fg}>
               {connect}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {description}
             </AText>
           </View>
@@ -258,7 +259,7 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
         ) : null}
         {open ? (
           <Panel>
-            <AText size={15} line={22} weight="semibold" color={palette.header} accessibilityRole="header">
+            <AText variant="body" weight="semibold" color={palette.header} accessibilityRole="header">
               {connect}
             </AText>
             <ConsentText service={service} intro />
@@ -347,24 +348,24 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
 
   return (
     <SettingsSection title={name} aside={<Pill label={account.shown ? t`On your profile` : t`Not on your profile`} tone={account.shown ? "success" : "neutral"} />}>
-      <View testID={`linked-card-${service}`} style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View testID={`linked-card-${service}`} style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16 }}>
-          <Icon name={ICONS[service]} size={20} color={palette.iconNeutral} />
+          <Icon name={ICONS[service]} size="lg" color={palette.iconNeutral} />
           <View style={{ flex: 1, gap: 4 }}>
-            <AText size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+            <AText variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
               {title}
             </AText>
             {service === "twitch" && account.display_name && account.live ? (
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                 <Pill label={t`Live now`} tone="accent" />
                 {account.live_title ? (
-                  <AText size={13} line={18} color={palette.muted} style={{ flexShrink: 1 }}>
+                  <AText variant="small" color={palette.muted} style={{ flexShrink: 1 }}>
                     {account.live_title}
                   </AText>
                 ) : null}
               </View>
             ) : description ? (
-              <AText size={13} line={18} color={service === "battlenet" ? palette.danger : palette.muted}>
+              <AText variant="small" color={service === "battlenet" ? palette.danger : palette.muted}>
                 {description}
               </AText>
             ) : null}
@@ -374,7 +375,7 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
 
         {consentOpen && needsConsent(account) ? (
           <Panel>
-            <AText size={15} line={22} weight="semibold" color={palette.header} accessibilityRole="header">
+            <AText variant="body" weight="semibold" color={palette.header} accessibilityRole="header">
               {t`Updated consent for ${name}`}
             </AText>
             <Para>{reconsent[service]}</Para>
@@ -417,10 +418,10 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
                   label={game.name}
                   onChange={(on) => void edit({ hidden_titles: toggleGame(hidden, game.appid, on) })}
                 >
-                  <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                  <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
                     {game.name}
                   </AText>
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {facts}
                   </AText>
                 </CheckRow>
@@ -446,15 +447,15 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
                   label={repo.name}
                   onChange={(next) => void edit({ shown_repos: toggleRepo(shownRepos, repo.id, next) })}
                 >
-                  <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                  <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
                     {repo.name}
                   </AText>
                   {repo.description ? (
-                    <AText autoDir size={13} line={18} color={palette.fg2} numberOfLines={2}>
+                    <AText autoDir variant="small" color={palette.fg2} numberOfLines={2}>
                       {repo.description}
                     </AText>
                   ) : null}
-                  <AText size={13} line={18} color={palette.muted}>
+                  <AText variant="small" color={palette.muted}>
                     {[repo.language, t`${n} stars`].filter(Boolean).join(" · ")}
                   </AText>
                 </CheckRow>

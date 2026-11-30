@@ -4,6 +4,7 @@ import { View } from "react-native";
 import { WebView, type WebViewMessageEvent, type WebViewProps } from "react-native-webview";
 
 import { CAPTCHA_ORIGIN, captchaPage, parseCaptchaMessage } from "./captchaPage";
+import { radius } from "@/theme/tokens";
 
 // react-native-webview 14 types its class in a way React 19.3 JSX cannot read
 const Web = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebView> }>;
@@ -32,7 +33,7 @@ export const Captcha = forwardRef<
   }));
 
   return (
-    <View style={{ height: interactive ? 72 : 1, overflow: "hidden", borderRadius: 10 }} accessibilityLabel="captcha">
+    <View style={{ height: interactive ? 72 : 1, overflow: "hidden", borderRadius: radius.md }} accessibilityLabel="captcha">
       <Web
         ref={web}
         source={{ html: captchaPage(siteKey, i18n.locale), baseUrl: CAPTCHA_ORIGIN }}

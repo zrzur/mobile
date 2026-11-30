@@ -87,15 +87,14 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
           {info?.recipient ? <UserAvatar user={client.users.get(info.recipient)} size={AVATAR} /> : <Avatar url={info?.icon} name={name} size={AVATAR} />}
         </View>
       </View>
-      <AText autoDir size={26} line={32} weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }} numberOfLines={2}>
+      <AText autoDir variant="display" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }} numberOfLines={2}>
         {name}
       </AText>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: 360 }}>
-        {phase === "unavailable" ? <Icon name="info" size={18} color={palette.muted} /> : null}
+        {phase === "unavailable" ? <Icon name="info" size="menu" color={palette.muted} /> : null}
         <AText
           testID={`call-hero-${phase}`}
-          size={16}
-          line={22}
+          variant="bodyLarge"
           weight="medium"
           color={phase === "failed" ? palette.warningText : palette.muted}
           accessibilityRole={alert ? "alert" : undefined}

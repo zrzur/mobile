@@ -18,6 +18,7 @@ import { canOpenServerSettings } from "@/ui/settings/serverSections";
 
 import { IdentitySheet } from "./IdentitySheet";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 function Row({ icon, title, first, children }: { icon: IconName; title: string; first?: boolean; children?: ReactNode }) {
   const { palette } = useTheme();
@@ -25,9 +26,9 @@ function Row({ icon, title, first, children }: { icon: IconName; title: string; 
     // the kit GroupRow's metrics: 52 px, 12/16, a 20 px icon in a 24 px slot
     <View style={{ minHeight: 52, paddingVertical: 4, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
       <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name={icon} size={20} color={palette.iconNeutral} />
+        <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
-      <AText size={16} line={22} weight="medium" color={palette.fg} style={{ flex: 1, paddingVertical: 8 }}>
+      <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1, paddingVertical: 8 }}>
         {title}
       </AText>
       {children}
@@ -38,7 +39,7 @@ function Row({ icon, title, first, children }: { icon: IconName; title: string; 
 function Value({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <AText autoDir size={15} line={20} weight="semibold" color={palette.fg2} numberOfLines={1} style={{ maxWidth: "50%" }}>
+    <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg2} numberOfLines={1} style={{ maxWidth: "50%" }}>
       {children}
     </AText>
   );
@@ -79,8 +80,8 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
   const id = server.id;
 
   const action = (label: string, onPress: () => void, tone: "normal" | "warning" = "normal", testID?: string) => (
-    <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flexGrow: 1, minHeight: 44, paddingHorizontal: 16, borderRadius: 10, borderWidth: 1, borderColor: palette.tonalBorder, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.tonalHover : palette.tonal })}>
-      <AText size={15} line={20} weight="semibold" color={tone === "warning" ? palette.danger : palette.fg}>
+    <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => ({ flexGrow: 1, minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, borderWidth: 1, borderColor: palette.tonalBorder, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.tonalHover : palette.tonal })}>
+      <AText variant="bodyTight" weight="semibold" color={tone === "warning" ? palette.danger : palette.fg}>
         {label}
       </AText>
     </Pressable>
@@ -89,20 +90,20 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="server-info" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <AText size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
+        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {t`Server information`}
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48, gap: 24 }}>
-        <View style={{ borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+        <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
           {f.banner ? <Image source={{ uri: f.banner }} style={{ width: "100%", aspectRatio: 3 }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16 }}>
             <Avatar url={f.icon} name={f.name} size={48} square />
             <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-              <AText size={18} line={24} weight="bold" color={palette.header}>
+              <AText variant="subheadingTight" weight="bold" color={palette.header}>
                 {f.name}
               </AText>
-              <AText size={13} line={18} color={palette.muted}>
+              <AText variant="small" color={palette.muted}>
                 {`${t`Created`} · ${new Date(f.created).toLocaleDateString(i18n.locale, { year: "numeric", month: "long", day: "numeric" })}`}
               </AText>
             </View>
@@ -110,14 +111,14 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
         </View>
 
         <View style={{ gap: 12 }}>
-          <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`About`}
           </AText>
-          <View style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+          <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
             {f.description ? (
               <MessageContent content={f.description} />
             ) : (
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`No description provided.`}
               </AText>
             )}
@@ -125,7 +126,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
         </View>
 
         <View style={{ gap: 12 }}>
-          <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`Server details`}
           </AText>
           <RowGroup>
@@ -152,10 +153,10 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
                 }}
                 style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 }}
               >
-                <AText size={13} line={18} color={palette.fg2} style={{ fontFamily: Platform.select({ ios: "Menlo", default: "monospace" }) }}>
+                <AText variant="small" color={palette.fg2} style={{ fontFamily: Platform.select({ ios: "Menlo", default: "monospace" }) }}>
                   {copied ? t`Copied` : `${id.slice(0, 6)}…${id.slice(-6)}`}
                 </AText>
-                <Icon name={copied ? "check" : "copy"} size={16} color={palette.fg2} />
+                <Icon name={copied ? "check" : "copy"} size="md" color={palette.fg2} />
               </Pressable>
             </Row>
             {f.mature ? <Row icon="info" title={t`Age-restricted server`} /> : null}
@@ -164,14 +165,14 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
 
         {f.roles.length ? (
           <View style={{ gap: 12 }}>
-            <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+            <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
               {t`Roles`}
             </AText>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {f.roles.map((r) => (
-                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32, paddingHorizontal: 12, borderRadius: 999, backgroundColor: palette.field }}>
-                  <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: isLobbyColour(r.colour) ? r.colour : palette.muted }} />
-                  <AText size={13} line={18} weight="medium" color={palette.fg}>
+                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32, paddingHorizontal: 12, borderRadius: radius.full, backgroundColor: palette.field }}>
+                  <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: isLobbyColour(r.colour) ? r.colour : palette.muted }} />
+                  <AText variant="small" weight="medium" color={palette.fg}>
                     {r.name}
                   </AText>
                 </View>

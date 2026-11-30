@@ -15,6 +15,7 @@ import { channelRoute } from "@/ui/forum/channelRoute";
 
 import { startThread, threadNameFrom } from "./startThread";
 import { startAccess } from "./threadAccess";
+import { radius } from "@/theme/tokens";
 
 /** The thread started from a message, as plain fields (re-renders when it changes) */
 function useThreadOf(channelId: string, messageId: string) {
@@ -54,7 +55,7 @@ export function ThreadChip({ channelId, messageId }: { channelId: string; messag
         minHeight: 44,
         paddingHorizontal: 12,
         paddingVertical: 4,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
         backgroundColor: pressed ? palette.navSelected : palette.field,
@@ -63,16 +64,16 @@ export function ThreadChip({ channelId, messageId }: { channelId: string; messag
         gap: 8,
       })}
     >
-      <Icon name="chat-circle" size={16} color={palette.link} />
-      <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Icon name="chat-circle" size="md" color={palette.link} />
+      <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
         {thread.name}
       </AText>
       <View style={{ flexDirection: "row", gap: 4 }}>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`${plural(count, { one: "# message", other: "# messages" })}`}
         </AText>
         {thread.archived ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {`· ${t`archived`}`}
           </AText>
         ) : null}

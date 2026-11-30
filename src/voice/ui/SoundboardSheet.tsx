@@ -13,6 +13,7 @@ import { Icon } from "@/ui/Icon";
 
 import { call } from "../call";
 import { Note, PillButton, SheetTitle } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /**
  * The server's sounds, played into the call for everyone in it (web:
@@ -68,7 +69,7 @@ export function SoundboardSheet({ channel, visible, onClose }: { channel: Channe
           onPress={onClose}
           style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
         >
-          <Icon name="x" size={20} color={palette.iconMuted} />
+          <Icon name="x" size="lg" color={palette.iconMuted} />
         </Pressable>
       </View>
       {failed ? (
@@ -98,7 +99,7 @@ export function SoundboardSheet({ channel, visible, onClose }: { channel: Channe
                 width: "31%",
                 flexGrow: 1,
                 minHeight: 64,
-                borderRadius: 14,
+                borderRadius: radius.lg,
                 paddingHorizontal: 8,
                 paddingVertical: 10,
                 alignItems: "center",
@@ -109,13 +110,13 @@ export function SoundboardSheet({ channel, visible, onClose }: { channel: Channe
               })}
             >
               {sound.emoji ? (
-                <AText size={20} line={24} color={palette.fg}>
+                <AText variant="headingTight" color={palette.fg}>
                   {sound.emoji}
                 </AText>
               ) : (
-                <Icon name="music-note" size={18} color={palette.iconMuted} />
+                <Icon name="music-note" size="menu" color={palette.iconMuted} />
               )}
-              <AText autoDir size={13} line={18} weight="medium" color={palette.fg} numberOfLines={1} style={{ textAlign: "center" }}>
+              <AText autoDir variant="small" weight="medium" color={palette.fg} numberOfLines={1} style={{ textAlign: "center" }}>
                 {sound.name}
               </AText>
             </Pressable>

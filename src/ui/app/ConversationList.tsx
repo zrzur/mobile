@@ -28,6 +28,7 @@ import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/Sw
 import { ChannelMenu } from "./ChannelMenu";
 import { CountBadge, HeaderButton, SearchField, ToolButton } from "./parts";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Arabic-aware match text (web: arabicFold foldText): case, accents,
@@ -61,12 +62,12 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
         paddingTop: 12,
         paddingHorizontal: 8,
         paddingBottom: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
       })}
     >
       <Avatar url={fields.url} name={fields.name} size={44} presence={fields.presence as never} />
-      <AText autoDir size={12} line={16} color={palette.fg2} numberOfLines={1}>
+      <AText autoDir variant="caption" color={palette.fg2} numberOfLines={1}>
         {fields.name}
       </AText>
     </PressScale>
@@ -159,28 +160,28 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
         marginHorizontal: 8,
         paddingVertical: 8,
         paddingHorizontal: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
       }}
     >
       <Avatar url={fields.icon} name={fields.name} size={44} square={!fields.dm} presence={fields.dm ? (fields.presence as never) : undefined} />
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText autoDir size={16} line={22} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
             {fields.name}
           </AText>
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {listTime(i18n, new Date(fields.time))}
           </AText>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-          <AText autoDir autoAlign size={14} line={20} color={strong ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
             {secondLine}
           </AText>
           {fields.unread ? (
             fields.mentions > 0 ? (
               <CountBadge count={fields.mentions} />
             ) : (
-              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.mentionBadge }} />
+              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
             )
           ) : null}
         </View>
@@ -265,7 +266,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
     <View>
       {/* 24 px above the title as before; the 44 px header buttons sit beside it */}
       <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 16, paddingStart: 16, paddingEnd: 8, gap: 4 }}>
-        <AText size={22} line={29} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Messages`}
         </AText>
         {unreadIds ? <HeaderButton icon="chat-circle-dots" label={t`Next unread channel`} onPress={openNextUnread} testID="conversations-next-unread" /> : null}
@@ -280,7 +281,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}
       {!query && online.length > 0 ? (
         <>
-          <AText size={13} line={20} weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
             {t`Online now`}
           </AText>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 12 }}>
@@ -290,11 +291,11 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
           </ScrollView>
         </>
       ) : null}
-      <AText size={13} line={20} weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+      <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
         {t`Conversations`}
       </AText>
       {shown.length === 0 && !(firstRun && !query) ? (
-        <AText size={14} line={24} color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
+        <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`
             : t`Your conversations will appear here. Start a group or find a friend to begin.`}

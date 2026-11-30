@@ -12,6 +12,7 @@ import { AText } from "../kit/Text";
 import { CHROME_MAX_FONT_SCALE, ChromeScale } from "../kit/fontScale";
 import { Icon, type IconName } from "../Icon";
 import { PressableRow, PressScale } from "../kit/Press";
+import { radius as radii } from "@/theme/tokens";
 
 /** Mention / unread count bubble (mention badge, white 11/700, "99+") */
 export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
@@ -25,7 +26,7 @@ export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
         minWidth: 18,
         height: 18,
         paddingHorizontal: 4,
-        borderRadius: 999,
+        borderRadius: radii.full,
         backgroundColor: palette.mentionBadge,
         alignItems: "center",
         justifyContent: "center",
@@ -34,7 +35,7 @@ export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
       }}
     >
       {/* a fixed 18 px bubble: the number stops growing at the chrome cap */}
-      <AText size={11} line={13} weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+      <AText variant="micro" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
         {count > 99 ? "99+" : String(count)}
       </AText>
     </View>
@@ -128,7 +129,7 @@ export function SearchField({
           onPress={() => onChange("")}
           style={{ flexShrink: 0, width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
         >
-          <Icon name="x" size={16} color={palette.muted} />
+          <Icon name="x" size="md" color={palette.muted} />
         </Pressable>
       ) : null}
     </View>
@@ -168,13 +169,13 @@ export function ToolButton({
           style={{
             width: 36,
             height: 36,
-            borderRadius: 12,
+            borderRadius: radii.card,
             alignItems: "center",
             justifyContent: "center",
             backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.navSelected : palette.field,
           }}
         >
-          <Icon name={icon} size={22} color={primary ? palette.onAccent : palette.fg2} />
+          <Icon name={icon} size="xl" color={primary ? palette.onAccent : palette.fg2} />
         </View>
       )}
     </PressScale>
@@ -206,7 +207,7 @@ export function HeaderButton({
       style={({ pressed }) => ({
         minWidth: 44,
         minHeight: 44,
-        borderRadius: 6,
+        borderRadius: radii.sm,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: pressed ? palette.navHover : "transparent",
@@ -272,7 +273,7 @@ export { Sheet, type SheetProps } from "../kit/Sheet";
 /** A grouped card of rows (radius 14, sheet-group background, hairlines) */
 export function RowGroup({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
-  return <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
+  return <View style={{ borderRadius: radii.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
 }
 
 /**
@@ -333,18 +334,18 @@ export function GroupRow({
     >
       {icon || leading ? (
         <View style={{ width: 24, alignItems: "center", justifyContent: "center" }}>
-          {leading ?? <Icon name={icon!} size={20} color={danger ? palette.danger : palette.iconNeutral} />}
+          {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : palette.iconNeutral} />}
         </View>
       ) : null}
-      <AText size={16} line={22} weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyLarge" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </AText>
       {value ? (
-        <AText size={14} line={20} color={palette.muted} numberOfLines={1}>
+        <AText variant="label" color={palette.muted} numberOfLines={1}>
           {value}
         </AText>
       ) : null}
-      {endIcon ? <Icon name={endIcon} size={16} color={palette.muted} /> : null}
+      {endIcon ? <Icon name={endIcon} size="md" color={palette.muted} /> : null}
     </PressableRow>
   );
 }
@@ -354,8 +355,8 @@ export function CenterNote({ icon, children }: { icon?: IconName; children: stri
   const { palette } = useTheme();
   return (
     <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size={24} color={palette.muted} /> : null}
-      <AText size={14} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+      {icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null}
+      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
         {children}
       </AText>
     </View>

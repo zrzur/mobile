@@ -24,6 +24,7 @@ import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFil
 
 import { sheetFiles } from "./rich/sheetFiles";
 import { MessageApps } from "@/chat/interactions";
+import { radius } from "@/theme/tokens";
 
 /** Run once the sheet has slid away: one modal at a time (iOS drops a modal opened while another closes) */
 export function afterSheet(fn: () => void) {
@@ -120,15 +121,15 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
         flex: 1,
         minHeight: 64,
         paddingHorizontal: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
         alignItems: "center",
         justifyContent: "center",
         gap: 4,
       })}
     >
-      <Icon name={icon} size={22} color={danger ? palette.danger : palette.iconNeutral} />
-      <AText size={12} line={16} weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
+      <Icon name={icon} size="xl" color={danger ? palette.danger : palette.iconNeutral} />
+      <AText variant="caption" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
         {label}
       </AText>
     </Pressable>
@@ -242,7 +243,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
                 style={({ pressed }) => ({
                   width: 44,
                   height: 44,
-                  borderRadius: 10,
+                  borderRadius: radius.md,
                   backgroundColor: pressed ? palette.navSelected : palette.field,
                   alignItems: "center",
                   justifyContent: "center",
@@ -258,9 +259,9 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
               accessibilityRole="button"
               accessibilityLabel={t`Add reaction`}
               onPress={close(() => actions.onReactMore?.(message))}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, backgroundColor: pressed ? palette.navSelected : palette.field, alignItems: "center", justifyContent: "center" })}
+              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, backgroundColor: pressed ? palette.navSelected : palette.field, alignItems: "center", justifyContent: "center" })}
             >
-              <Icon name="smiley" size={22} color={palette.iconNeutral} />
+              <Icon name="smiley" size="xl" color={palette.iconNeutral} />
             </Pressable>
             ) : null}
           </View>

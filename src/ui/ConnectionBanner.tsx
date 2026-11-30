@@ -62,7 +62,7 @@ export function ConnectionBanner() {
         backgroundColor: mixHex(palette.idle, palette.frame, 18),
       }}
     >
-      <AText size={13} line={18} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+      <AText variant="small" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
         {text}
       </AText>
       {canRetry ? (
@@ -73,7 +73,7 @@ export function ConnectionBanner() {
           hitSlop={4}
           style={{ minHeight: 44, paddingHorizontal: 8, justifyContent: "center" }}
         >
-          <AText size={13} line={18} weight="semibold" color={palette.accentText} style={{ textDecorationLine: "underline" }}>
+          <AText variant="small" weight="semibold" color={palette.accentText} style={{ textDecorationLine: "underline" }}>
             {t`Reconnect now`}
           </AText>
         </Pressable>

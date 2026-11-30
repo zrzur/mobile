@@ -16,6 +16,7 @@ import { Icon } from "@/ui/Icon";
 
 import { ConfirmDialog, SettingsPage, SettingsSection } from "../parts";
 import { EmptyCard, RowTool } from "./controls";
+import { radius } from "@/theme/tokens";
 
 const NAME = /^[a-z0-9_]{1,32}$/;
 const LIMIT = 100;
@@ -76,15 +77,15 @@ export function EmojiPage({ server }: { server: Server }) {
                 const a = r.assets[0];
                 setFile({ uri: a.uri, name: a.fileName ?? "emoji.png", type: a.mimeType ?? "image/png" });
               }}
-              style={({ pressed }) => ({ width: 44, height: 44, marginTop: 28, borderRadius: 10, backgroundColor: palette.field, borderWidth: 1, borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder, alignItems: "center", justifyContent: "center", overflow: "hidden" })}
+              style={({ pressed }) => ({ width: 44, height: 44, marginTop: 28, borderRadius: radius.md, backgroundColor: palette.field, borderWidth: 1, borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder, alignItems: "center", justifyContent: "center", overflow: "hidden" })}
             >
-              {file ? <Image source={{ uri: file.uri }} style={{ width: 36, height: 36 }} contentFit="contain" /> : <Icon name="image" size={20} color={palette.iconMuted} />}
+              {file ? <Image source={{ uri: file.uri }} style={{ width: 36, height: 36 }} contentFit="contain" /> : <Icon name="image" size="lg" color={palette.iconMuted} />}
             </Pressable>
             <View style={{ flex: 1 }}>
               <TextField label={t`Name`} placeholder="party_parrot" value={name} onChangeText={(v) => setName(v.toLowerCase())} autoCapitalize="none" autoCorrect={false} maxLength={32} error={nameError ?? error} testID="emoji-name" />
             </View>
           </View>
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {t`A square image, then a name with lowercase letters, numbers and underscores.`}
           </AText>
           <Button testID="emoji-upload" label={busy ? t`Uploading…` : t`Upload`} icon="upload-simple" status={busy ? "submitting" : "ready"} disabled={!file || !NAME.test(name) || left === 0} onPress={() => void upload()} fill />
@@ -102,11 +103,11 @@ export function EmojiPage({ server }: { server: Server }) {
                 <View key={e.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingStart: 16, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
                   <Image source={{ uri: e.url }} style={{ width: 32, height: 32 }} contentFit="contain" />
                   <View style={{ flex: 1, paddingVertical: 8 }}>
-                    <AText size={16} line={22} weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }} numberOfLines={1}>
+                    <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }} numberOfLines={1}>
                       :{e.name}:
                     </AText>
                     {by ? (
-                      <AText size={13} line={18} color={palette.muted} numberOfLines={1}>
+                      <AText variant="small" color={palette.muted} numberOfLines={1}>
                         {t`Added by ${by}`}
                       </AText>
                     ) : null}
@@ -133,7 +134,7 @@ export function EmojiPage({ server }: { server: Server }) {
       </SettingsSection>
 
       <Sheet visible={!!editing} onClose={() => setEditing(null)}>
-        <AText size={18} line={26} weight="bold" color={palette.header}>
+        <AText variant="subheading" weight="bold" color={palette.header}>
           {t`Rename emoji`}
         </AText>
         <TextField label={t`Emoji name`} value={newName} onChangeText={(v) => setNewName(v.toLowerCase())} autoCapitalize="none" autoCorrect={false} maxLength={32} error={newName && !NAME.test(newName) ? t`Use lowercase letters, numbers and underscores.` : editError} />

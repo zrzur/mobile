@@ -21,6 +21,7 @@ import { callView, expandCallView } from "../view";
 import { phaseInCall, type PillBounds, pillSnap, pillVisible } from "../viewLogic";
 import { useVoiceText } from "./text";
 import { useCallName, useCallPhase, useCallTimer, useOnCallPage } from "./useCall";
+import { radius } from "@/theme/tokens";
 
 const EDGE = 12;
 const HEIGHT = 52;
@@ -150,20 +151,20 @@ export function CallPill() {
           scale={0.96}
           style={{ height: HEIGHT, flexDirection: "row", alignItems: "center", gap: 10, paddingStart: 8, paddingEnd: 16 }}
         >
-          <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
-            <Icon name="phone" size={18} color={live ? palette.onlineText : palette.fg} />
+          <View style={{ width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
+            <Icon name="phone" size="menu" color={live ? palette.onlineText : palette.fg} />
           </View>
           <View style={{ flexShrink: 1, minWidth: 0 }}>
-            <AText autoDir size={14} line={18} weight="semibold" color={palette.fg} numberOfLines={1}>
+            <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
               {name}
             </AText>
-            <AText testID="call-pill-line" size={12} line={16} weight="medium" color={live ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
+            <AText testID="call-pill-line" variant="caption" weight="medium" color={live ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
               {line ?? ""}
             </AText>
           </View>
           {muted ? (
             <View testID="call-pill-muted">
-              <Icon name="microphone-slash" size={18} color={palette.danger} />
+              <Icon name="microphone-slash" size="menu" color={palette.danger} />
             </View>
           ) : null}
         </PressScale>

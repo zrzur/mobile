@@ -101,11 +101,11 @@ export function Button({
             {status === "submitting" ? (
               <ActivityIndicator size={16} color={ink} accessibilityElementsHidden />
             ) : status === "success" ? (
-              <Icon name="check-circle" size={18} color={ink} />
+              <Icon name="check-circle" size="menu" color={ink} />
             ) : icon ? (
               <Icon name={icon} size={sm ? 16 : 18} color={ink} />
             ) : null}
-            <AText size={sm ? 14 : 15} line={20} weight="semibold" color={ink} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText variant={sm ? "label" : "bodyTight"} weight="semibold" color={ink} numberOfLines={1} style={{ flexShrink: 1 }}>
               {label}
             </AText>
           </View>
