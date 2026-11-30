@@ -67,3 +67,7 @@ jest.mock("react-native-reanimated", () => {
   const { loadCatalog } = require("@/i18n/i18n");
   for (const locale of ["en", "ar", "de", "es", "fr", "ru", "zh-Hans"]) loadCatalog(locale);
 }
+
+// Gesture Handler's own test stand-ins (the iPad pointer hover in kit/hover
+// loads it from the press parts; its native UI bindings don't exist here)
+require("react-native-gesture-handler/jestSetup");
