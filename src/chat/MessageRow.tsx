@@ -27,6 +27,8 @@ import { BACK_EDGE } from "@/ui/kit/swipeMath";
 import { MessageContent } from "./MessageContent";
 import { openLink, openViewer, type ViewerItem } from "./overlays";
 import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./rich";
+import { TextPreview } from "./rich/TextPreview";
+import { isTextAttachment, textFileUrl } from "./longMessage/textPreview";
 import { MessageBlocks } from "./slots";
 import { PULL_ARMED, PULL_START, pullDistance, rowOffset, SCROLL_SLOP } from "./swipe";
 import { ReactionEmoji } from "@/chat/reactions/ReactionEmoji";
@@ -56,7 +58,7 @@ import { ShieldedMedia } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
-type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string };
+type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string; bytes?: number; textUrl?: string };
 
 /** fg at a share of alpha (web: color-mix(in srgb, var(--z-fg-primary) N%, transparent)) */
 function fgMix(fg: string, share: number) {
@@ -229,6 +231,10 @@ function Attachments({ files, source, message, onHold }: { files: Attachment[]; 
             </Pressable>
             </ShieldedMedia>
           );
+        }
+        if (f.textUrl) {
+          // a text file (a long message sent as message.txt): its first lines, as the web shows it
+          return <TextPreview key={f.id} id={f.id} name={f.name} size={f.size} bytes={f.bytes} url={f.url} textUrl={f.textUrl} width={max} onHold={onHold ? () => onHold(f.id) : undefined} />;
         }
         if (f.kind === "audio" && f.url) {
           return (
@@ -556,6 +562,9 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         width: (a.metadata as { width?: number })?.width,
         height: (a.metadata as { height?: number })?.height,
         size: a.humanReadableSize,
+        bytes: a.size,
+        // text first: a .txt from a bot or another app may be a plain File (web Attachment)
+        textUrl: a.metadata && isTextAttachment({ metadata: a.metadata, contentType: a.contentType, filename: a.filename }) ? textFileUrl(a.originalUrl, a.filename) : undefined,
       };
     }),
   }));

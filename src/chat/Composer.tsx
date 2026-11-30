@@ -6,7 +6,7 @@ import { File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
+import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
 import Animated, { KeyboardState, Keyframe, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
 import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -37,6 +37,8 @@ import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
 import { commandName } from "./interactions/types";
 import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState, splitBySize } from "./limits";
+import { writeLongMessageFile } from "./longMessage/file";
+import { canBecomeFile, type LongMessageRules, messageLength, pastedLongText } from "./longMessage/longMessage";
 import type { OutboxFile } from "./outbox/rules";
 import { sendMessage as queueMessage } from "./outbox/store";
 import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
@@ -207,7 +209,7 @@ async function clipboardImageFile(): Promise<PickedFile | undefined> {
   const name = `pasted-${Date.now()}.png`;
   const file = new File(Paths.cache, name);
   file.create();
-  file.write(base64, { encoding: "base64" });
+  file.writeSync(base64, { encoding: "base64" });
   return { uri: file.uri, name, type: "image/png", size: Math.round((base64.length * 3) / 4) };
 }
 
@@ -613,9 +615,20 @@ export function Composer({
   const maxLength = limits?.message_length ?? DEFAULT_MESSAGE_LENGTH;
   const maxFiles = limits?.message_attachments ?? DEFAULT_ATTACHMENTS;
   const maxSize = limits?.file_upload_size_limits?.attachments;
-  const length = lengthState(text.length, maxLength);
-  const over = text.length - maxLength;
+  // counted as the server counts (characters, not UTF-16 units: an emoji is one)
+  const textLength = messageLength(text);
+  const length = lengthState(textLength, maxLength);
+  const over = textLength - maxLength;
   const tooLong = length.show && length.over;
+  /** What decides whether text may become `message.txt` here (web longMessageRules) */
+  const longRules: LongMessageRules = {
+    maxLength,
+    canUpload: !!rules?.upload && !editing && !blocked,
+    maxFileSize: maxSize ?? Number.POSITIVE_INFINITY,
+    filesInDraft: files.length,
+    maxFiles,
+  };
+  const canSendAsFile = tooLong && canBecomeFile(text, longRules);
   const ready = (text.trim().length > 0 || files.length > 0) && !saving && !tooLong && !slow.left && !blocked;
 
   // slash commands: the list while the text is "/" and one word
@@ -828,8 +841,32 @@ export function Composer({
     setCommand(c);
   }
 
+  /** A long text as `message.txt` in the tray (undefined when it stays text) */
+  function textAsFile(value: string): PickedFile | undefined {
+    if (!canBecomeFile(value, longRules)) return undefined;
+    const file = writeLongMessageFile(value);
+    if (file) addFiles([file]);
+    return file;
+  }
+
+  /**
+   * The whole message, too long to send, becomes `message.txt`; the box is
+   * emptied and the file waits to be sent (or removed) like any other (web sendAsFile)
+   */
+  function sendAsFile(): boolean {
+    if (!textAsFile(text)) return false;
+    change("");
+    setSelection({ start: 0, end: 0 });
+    haptics.light();
+    AccessibilityInfo.announceForAccessibility(t`Your message was turned into the file message.txt.`);
+    input.current?.focus();
+    return true;
+  }
+
   async function send(extra: PickedFile[] = []) {
     if (blocked || saving || slow.left) return;
+    // too long to send as a message: Enter turns it into message.txt first
+    if (!extra.length && tooLong && sendAsFile()) return;
     // a slash command named in full runs instead of being sent as text
     if (!editing && text.startsWith("/") && !extra.length && !files.length && commands.list) {
       const named = typedCommand(text, commands.list.commands, (c) => commandName(c, i18n.locale));
@@ -875,6 +912,19 @@ export function Composer({
   }
 
   function onChangeText(value: string) {
+    // pasted text that would make the message too long becomes message.txt, as on Discord; the
+    // text already in the box stays (a paste is known by the jump, see longMessage PASTE_MIN_CHARS)
+    const pasted = pastedLongText(text, value, longRules);
+    if (pasted && textAsFile(pasted.inserted)) {
+      const kept = pasted.before + pasted.after;
+      const cursor = pasted.before.length;
+      change(kept);
+      setSelection({ start: cursor, end: cursor });
+      requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
+      haptics.light();
+      AccessibilityInfo.announceForAccessibility(t`The pasted text was added as the file message.txt.`);
+      return;
+    }
     change(value);
     // tell others we are typing, at most every 3 seconds
     const at = Date.now();
@@ -1111,6 +1161,7 @@ export function Composer({
                 other={`This message is too long. Remove # characters to send it (up to ${maxLength}).`}
               />
             </AText>
+            {canSendAsFile ? <Button testID="composer-send-as-file" variant="outline" size="sm" label={t`Send as a file`} onPress={() => void sendAsFile()} /> : null}
           </View>
         ) : null}
         {slashNote || error ? (
