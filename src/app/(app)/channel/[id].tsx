@@ -55,6 +55,7 @@ import { withAlpha } from "@/chat/rich/parts";
 import { useNow } from "@/ui/events/useNow";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { relativeTime } from "@/ui/settings/user/sessions-logic";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /**
  * "New" divider where the reader left off (web: MessageDivider unread): the
@@ -160,6 +161,8 @@ type ListRow = ChatRow | ExtraRow<ReturnType<typeof useInteractionEntries>[numbe
 
 /** A channel or conversation (web: TextChannel on a phone) */
 export default function ChannelScreen() {
+  // media and cards size from this pane (an iPad shows the channel list beside it)
+  const pane = usePaneWidth();
   // `message` is the app's jump parameter; `jump` is accepted too (older links)
   const { id, message, jump: jumpParam } = useLocalSearchParams<{ id: string; message?: string; jump?: string }>();
   const linked = message || jumpParam || undefined;
@@ -312,7 +315,8 @@ export default function ChannelScreen() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={pane.onLayout}>
+        <PaneWidthProvider width={pane.width}>
         {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
         <View style={{ flex: 1 }}>
           <ScreenHeader back>
@@ -562,7 +566,8 @@ export default function ChannelScreen() {
         ) : null}
         {bell ? <ChannelMenu channelId={id} visible startPage="level" onClose={() => setBell(false)} /> : null}
         <InteractionModalHost channelId={id} />
-      </SafeAreaView>
+        </PaneWidthProvider>
+    </SafeAreaView>
     </GestureHandlerRootView>
   );
 }

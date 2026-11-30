@@ -6,12 +6,12 @@ import {
   Text,
   type TextProps,
   type TextStyle,
-  useWindowDimensions,
 } from "react-native";
 
 import { type Weight, fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SheetModal } from "@/ui/kit/Sheet";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { type TypeToken, radius, type as typeScale } from "@/theme/tokens";
 
 /** `#RRGGBB` with an alpha, for the web's color-mix() tints */
@@ -32,7 +32,8 @@ export const RADIUS_SM = radius.row;
  * gutters, the 48 px avatar column and the 8 px end padding (as MessageRow)
  */
 export function useRoom(max = 420) {
-  const { width } = useWindowDimensions();
+  // the chat's own pane (an iPad's wide layout), not the window
+  const { width } = usePaneWidth();
   return Math.max(120, Math.min(max, width - 12 * 2 - 48 - 8));
 }
 

@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { memo, useCallback, useEffect, useState } from "react";
-import { I18nManager, Pressable, Text, useWindowDimensions, View } from "react-native";
+import { I18nManager, Pressable, Text, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -52,6 +52,7 @@ import { authorInk } from "./nameInk";
 import { RollingCount } from "./reactions/RollingCount";
 import { ShieldedMedia } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string };
 
@@ -203,7 +204,7 @@ function Attachments({ files, source, message, onHold }: { files: Attachment[]; 
   const { palette } = useTheme();
   // Zrzur Shield: pictures from someone who isn't a friend, in DMs (web)
   const shield = useMediaShieldFor(message);
-  const { width } = useWindowDimensions();
+  const { width } = usePaneWidth();
   const reduce = useReduceMotion();
   const max = Math.min(420, width - 12 * 2 - 48 - 8);
   const open = (id: string) => {

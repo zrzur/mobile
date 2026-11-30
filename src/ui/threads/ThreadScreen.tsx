@@ -35,6 +35,7 @@ import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 import { writeAccess } from "./threadAccess";
 import { radius } from "@/theme/tokens";
 import { JumpToPresent } from "@/chat/JumpToPresent";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /** The quiet line under the messages of an archived, locked or read-only thread (web: ThreadNotice) */
 function ThreadNotice({ children }: { children: string }) {
@@ -57,6 +58,8 @@ function ThreadNotice({ children }: { children: string }) {
 type ListRow = ChatRow | ExtraRow<ReturnType<typeof useInteractionEntries>[number]>;
 
 export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
+  // media and cards size from this pane (an iPad shows the channel list beside it)
+  const pane = usePaneWidth();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -157,7 +160,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={pane.onLayout}>
+        <PaneWidthProvider width={pane.width}>
       {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
       <View style={{ flex: 1 }}>
         <ScreenHeader back>
@@ -306,6 +310,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
           if (target) void target.react(entryReaction(entry));
         }}
       />
+      </PaneWidthProvider>
     </SafeAreaView>
   );
 }
