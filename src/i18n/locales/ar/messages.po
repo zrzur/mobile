@@ -1298,7 +1298,6 @@ msgstr "أضف أصدقاء أولًا لتبدأ مجموعة معهم."
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ChannelMenu.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Add friends to group"
 msgstr "إضافة أصدقاء إلى المجموعة"
 
@@ -1332,6 +1331,7 @@ msgstr "أضف وسمًا ليتمكن الأعضاء من تصنيف المنش
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Add people"
 msgstr "إضافة أشخاص"
 
@@ -1604,8 +1604,8 @@ msgid "Allow members to change name and avatar per-message"
 msgstr "السماح للأعضاء بتغيير الاسم والصورة الرمزية لكل رسالة"
 
 #: src/voice/ui/text.ts
-msgid "Allow microphone or camera access in your browser settings."
-msgstr "اسمح باستخدام الميكروفون أو الكاميرا من إعدادات المتصفح."
+msgid "Allow microphone or camera access in your phone's settings."
+msgstr "اسمح بالوصول إلى الميكروفون أو الكاميرا من إعدادات هاتفك."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Allow more than one answer"
@@ -2104,6 +2104,7 @@ msgstr "الصور الرمزية وأيقونات السيرفرات والبا
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/UserSettingsList.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Back"
 msgstr "رجوع"
 
@@ -2529,6 +2530,10 @@ msgstr "يتجاوز الوضع البطيء في القنوات"
 msgctxt "scheduled events"
 msgid "Calendar"
 msgstr "التقويم"
+
+#: src/voice/ui/CallControls.tsx
+msgid "Call controls"
+msgstr "أدوات التحكم في المكالمة"
 
 #: src/voice/ui/CallHero.tsx
 msgid "Call ended"
@@ -2965,7 +2970,6 @@ msgid "Channel description"
 msgstr "وصف القناة"
 
 #: src/app/(app)/channel-details/[id].tsx
-#: src/voice/ui/InCall.tsx
 msgid "Channel details"
 msgstr "تفاصيل القناة"
 
@@ -3057,7 +3061,6 @@ msgstr "القنوات: {0}"
 
 #: src/ui/designs/Mirror.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
-#: src/voice/ui/CallControls.tsx
 msgid "Chat"
 msgstr "الدردشة"
 
@@ -3696,6 +3699,7 @@ msgid "Connecting"
 msgstr "جارٍ الاتصال"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Connecting…"
 msgstr "جارٍ الاتصال…"
 
@@ -4237,8 +4241,10 @@ msgstr "أيام بتوقيتك ({time_zone}). تُحدَّث كل ساعة."
 msgid "dddd [at] LT"
 msgstr "dddd [الساعة] LT"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Deafen"
 msgstr "كتم السماعة"
 
@@ -4250,6 +4256,10 @@ msgstr "كتم سماعة الأعضاء الأدنى رتبة في المكال
 #: src/ui/settings/permissions.ts
 msgid "Deafen members"
 msgstr "كتم سماعة الأعضاء"
+
+#: src/voice/ui/DmTiles.tsx
+msgid "Deafened"
+msgstr "السماعة مكتومة"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Decide later"
@@ -4706,7 +4716,6 @@ msgstr "يؤدي فصل الحساب إلى حذف كل ما نسخه زرزور
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 msgid "Discover"
 msgstr "اكتشف"
 
@@ -4767,6 +4776,7 @@ msgid "Display name style"
 msgstr "نمط اسم العرض"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Do not disturb"
 msgstr "عدم الإزعاج"
@@ -5631,6 +5641,10 @@ msgstr "اعثر على إطلالة تعجبك"
 msgid "Find a member"
 msgstr "ابحث عن عضو"
 
+#: src/ui/app/Rail.tsx
+msgid "Find new servers to join"
+msgstr "اعثر على سيرفرات جديدة للانضمام"
+
 #: src/ui/invite/InviteCard.tsx
 msgid "Find servers in Discover"
 msgstr "ابحث عن سيرفرات في «اكتشف»"
@@ -5710,6 +5724,7 @@ msgstr "إكليل زهر"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
@@ -6626,6 +6641,7 @@ msgid "Icon"
 msgstr "الأيقونة"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
@@ -6810,6 +6826,7 @@ msgstr "التكاملات"
 msgid "Interests"
 msgstr "الاهتمامات"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Invisible"
 msgstr "مخفي"
@@ -8239,6 +8256,10 @@ msgstr "تعذّر تحميل الإشارات. حاول مرة أخرى بعد 
 msgid "Mentions only"
 msgstr "الإشارات فقط"
 
+#: src/ui/app/SideMenu.tsx
+msgid "Mentions, {mentions} unread"
+msgstr "الإشارات، {mentions} غير مقروءة"
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -8382,8 +8403,8 @@ msgid "Midnight Pulse"
 msgstr "نبض منتصف الليل"
 
 #: src/voice/ui/InCall.tsx
-msgid "Minimise"
-msgstr "تصغير"
+msgid "Minimise the call"
+msgstr "صغّر المكالمة"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Mint"
@@ -8578,6 +8599,7 @@ msgstr "نوتات"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -8611,6 +8633,7 @@ msgstr "كتم لوحة الأصوات"
 
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/ParticipantGrid.tsx
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "مكتوم"
@@ -9533,6 +9556,7 @@ msgid "Official Zrzur server"
 msgstr "سيرفر زرزور الرسمي"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "غير متصل"
@@ -9657,6 +9681,7 @@ msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "رموز احتياطية لمرة واحدة عندما لا تستطيع استخدام تطبيق المصادقة."
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
 #: src/ui/profile/MemberList.tsx
@@ -9842,6 +9867,7 @@ msgid "Open a ticket"
 msgstr "افتح تذكرة"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "Open channel settings"
 msgstr "فتح إعدادات القناة"
 
@@ -9919,6 +9945,11 @@ msgstr "افتح الإعدادات"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Open Steam profile"
 msgstr "فتح الملف الشخصي في Steam"
+
+#: src/voice/ui/CallControls.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Open the chat"
+msgstr "افتح الدردشة"
 
 #. placeholder {0}: page.host
 #: src/ui/profile/ProfileActivity.tsx
@@ -11113,6 +11144,7 @@ msgid "Reconnected"
 msgstr "أُعيد الاتصال"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Reconnecting…"
 msgstr "جارٍ إعادة الاتصال…"
 
@@ -11921,7 +11953,6 @@ msgstr "قطط الأسطح"
 msgid "Room between cards and inside them."
 msgstr "المسافة بين البطاقات وداخلها."
 
-#: src/voice/ui/CallMoreSheet.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "التحكم بالغرفة"
@@ -12239,6 +12270,7 @@ msgstr "اسكتلندا"
 msgid "Screen share"
 msgstr "مشاركة الشاشة"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Screen share unavailable"
 msgstr "مشاركة الشاشة غير متاحة"
@@ -12830,6 +12862,7 @@ msgstr "مشاركة الكاميرا أو الشاشة في المكالمات 
 msgid "Share file"
 msgstr "مشاركة الملف"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Share screen"
 msgstr "مشاركة الشاشة"
@@ -13261,8 +13294,6 @@ msgctxt "search filter"
 msgid "Sound"
 msgstr "صوت"
 
-#: src/voice/ui/CallMoreSheet.tsx
-#: src/voice/ui/InCall.tsx
 #: src/voice/ui/OutputSheet.tsx
 msgid "Sound output"
 msgstr "مخرج الصوت"
@@ -13270,7 +13301,7 @@ msgstr "مخرج الصوت"
 #: src/ui/settings/server/Soundboard.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Voice.tsx
-#: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "Soundboard"
 msgstr "لوحة الأصوات"
@@ -13317,6 +13348,10 @@ msgstr "التحدث"
 #: src/voice/ui/text.ts
 msgid "Speaker"
 msgstr "مكبّر الصوت"
+
+#: src/voice/ui/InCall.tsx
+msgid "Speaker and microphone"
+msgstr "مكبّر الصوت والميكروفون"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Speakers"
@@ -13578,6 +13613,7 @@ msgstr "إيقاف الكاميرا"
 msgid "Stop mass deletions"
 msgstr "إيقاف الحذف الجماعي"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Stop sharing"
 msgstr "إيقاف المشاركة"
@@ -13936,6 +13972,7 @@ msgstr "قناة نصية"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "القنوات النصية"
 
@@ -15254,8 +15291,10 @@ msgstr "إلغاء الحجب"
 msgid "Unblock user"
 msgstr "إلغاء حجب المستخدم"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Undeafen"
 msgstr "إلغاء كتم السماعة"
 
@@ -15299,6 +15338,7 @@ msgstr "إلغاء تحديد هذه القناة كمحتوى للبالغين�
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -15645,6 +15685,7 @@ msgstr "الحد الأقصى للمشاركين"
 msgid "User management"
 msgstr "إدارة المستخدمين"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts
 msgid "User settings"
 msgstr "إعدادات المستخدم"
@@ -15919,6 +15960,10 @@ msgstr "الغرف الصوتية"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Voice rooms with people in them."
 msgstr "الغرف الصوتية التي فيها أشخاص."
+
+#: src/voice/ui/CallMoreSheet.tsx
+msgid "Voice settings"
+msgstr "إعدادات الصوت"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Voice state updated."
@@ -16725,7 +16770,6 @@ msgid "Yesterday"
 msgstr "أمس"
 
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx

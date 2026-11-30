@@ -1298,7 +1298,6 @@ msgstr "先添加好友，才能和他们建群。"
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ChannelMenu.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Add friends to group"
 msgstr "添加好友到群组"
 
@@ -1332,6 +1331,7 @@ msgstr "添加一个，成员就能对帖子排序。"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Add people"
 msgstr "添加成员"
 
@@ -1604,8 +1604,8 @@ msgid "Allow members to change name and avatar per-message"
 msgstr "允许成员为每条消息更改名称和头像"
 
 #: src/voice/ui/text.ts
-msgid "Allow microphone or camera access in your browser settings."
-msgstr "请在浏览器设置中允许使用麦克风或摄像头。"
+msgid "Allow microphone or camera access in your phone's settings."
+msgstr ""
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Allow more than one answer"
@@ -2104,6 +2104,7 @@ msgstr "头像、服务器图标和横幅以预览图加载,不会加载动态�
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/UserSettingsList.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Back"
 msgstr "返回"
 
@@ -2529,6 +2530,10 @@ msgstr "可无视频道中的慢速模式"
 msgctxt "scheduled events"
 msgid "Calendar"
 msgstr "日历"
+
+#: src/voice/ui/CallControls.tsx
+msgid "Call controls"
+msgstr ""
 
 #: src/voice/ui/CallHero.tsx
 msgid "Call ended"
@@ -2965,7 +2970,6 @@ msgid "Channel description"
 msgstr "频道描述"
 
 #: src/app/(app)/channel-details/[id].tsx
-#: src/voice/ui/InCall.tsx
 msgid "Channel details"
 msgstr "频道详情"
 
@@ -3057,7 +3061,6 @@ msgstr "频道：{0}"
 
 #: src/ui/designs/Mirror.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
-#: src/voice/ui/CallControls.tsx
 msgid "Chat"
 msgstr "聊天"
 
@@ -3696,6 +3699,7 @@ msgid "Connecting"
 msgstr "正在连接"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Connecting…"
 msgstr "正在连接…"
 
@@ -4237,8 +4241,10 @@ msgstr "按你的时间({time_zone})计算的天数。每小时更新一次。"
 msgid "dddd [at] LT"
 msgstr "dddd [在] LT"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Deafen"
 msgstr "拒听"
 
@@ -4250,6 +4256,10 @@ msgstr "在语音通话中为较低等级的成员设置拒听"
 #: src/ui/settings/permissions.ts
 msgid "Deafen members"
 msgstr "将成员拒听"
+
+#: src/voice/ui/DmTiles.tsx
+msgid "Deafened"
+msgstr "已关闭声音"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Decide later"
@@ -4706,7 +4716,6 @@ msgstr "断开连接会立即删除 Zrzur 从 Steam 复制的所有内容。"
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 msgid "Discover"
 msgstr "发现"
 
@@ -4767,6 +4776,7 @@ msgid "Display name style"
 msgstr "显示名称样式"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Do not disturb"
 msgstr "请勿打扰"
@@ -5631,6 +5641,10 @@ msgstr "找到你喜欢的风格"
 msgid "Find a member"
 msgstr "查找成员"
 
+#: src/ui/app/Rail.tsx
+msgid "Find new servers to join"
+msgstr "发现可以加入的新服务器"
+
 #: src/ui/invite/InviteCard.tsx
 msgid "Find servers in Discover"
 msgstr "在发现中查找服务器"
@@ -5710,6 +5724,7 @@ msgstr "花冠"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
@@ -6626,6 +6641,7 @@ msgid "Icon"
 msgstr "图标"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
@@ -6810,6 +6826,7 @@ msgstr "集成"
 msgid "Interests"
 msgstr "兴趣"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Invisible"
 msgstr "隐身"
@@ -8239,6 +8256,10 @@ msgstr "无法加载提及。请稍后再试。"
 msgid "Mentions only"
 msgstr "仅提及"
 
+#: src/ui/app/SideMenu.tsx
+msgid "Mentions, {mentions} unread"
+msgstr ""
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -8382,8 +8403,8 @@ msgid "Midnight Pulse"
 msgstr "午夜脉动"
 
 #: src/voice/ui/InCall.tsx
-msgid "Minimise"
-msgstr "最小化"
+msgid "Minimise the call"
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Mint"
@@ -8578,6 +8599,7 @@ msgstr "音符"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -8611,6 +8633,7 @@ msgstr "静音音效板"
 
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/ParticipantGrid.tsx
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "静音"
@@ -9533,6 +9556,7 @@ msgid "Official Zrzur server"
 msgstr "Zrzur 官方服务器"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "离线"
@@ -9657,6 +9681,7 @@ msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "一次性备用代码，在你无法使用验证器时使用。"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
 #: src/ui/profile/MemberList.tsx
@@ -9842,6 +9867,7 @@ msgid "Open a ticket"
 msgstr "创建工单"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "Open channel settings"
 msgstr "打开频道设置"
 
@@ -9919,6 +9945,11 @@ msgstr "打开设置"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Open Steam profile"
 msgstr "打开 Steam 个人资料"
+
+#: src/voice/ui/CallControls.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Open the chat"
+msgstr ""
 
 #. placeholder {0}: page.host
 #: src/ui/profile/ProfileActivity.tsx
@@ -11113,6 +11144,7 @@ msgid "Reconnected"
 msgstr "已重新连接"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Reconnecting…"
 msgstr "正在重新连接…"
 
@@ -11921,7 +11953,6 @@ msgstr "屋顶上的猫"
 msgid "Room between cards and inside them."
 msgstr "卡片之间和卡片内部的间距。"
 
-#: src/voice/ui/CallMoreSheet.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "房间控制"
@@ -12239,6 +12270,7 @@ msgstr "苏格兰"
 msgid "Screen share"
 msgstr "屏幕共享"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Screen share unavailable"
 msgstr "屏幕共享不可用"
@@ -12830,6 +12862,7 @@ msgstr "在语音通话中共享摄像头或屏幕"
 msgid "Share file"
 msgstr "分享文件"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Share screen"
 msgstr "共享屏幕"
@@ -13261,8 +13294,6 @@ msgctxt "search filter"
 msgid "Sound"
 msgstr "声音"
 
-#: src/voice/ui/CallMoreSheet.tsx
-#: src/voice/ui/InCall.tsx
 #: src/voice/ui/OutputSheet.tsx
 msgid "Sound output"
 msgstr "声音输出"
@@ -13270,7 +13301,7 @@ msgstr "声音输出"
 #: src/ui/settings/server/Soundboard.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Voice.tsx
-#: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "Soundboard"
 msgstr "音效板"
@@ -13317,6 +13348,10 @@ msgstr "发言"
 #: src/voice/ui/text.ts
 msgid "Speaker"
 msgstr "扬声器"
+
+#: src/voice/ui/InCall.tsx
+msgid "Speaker and microphone"
+msgstr ""
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Speakers"
@@ -13578,6 +13613,7 @@ msgstr "关闭摄像头"
 msgid "Stop mass deletions"
 msgstr "阻止批量删除"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Stop sharing"
 msgstr "停止共享"
@@ -13936,6 +13972,7 @@ msgstr "文字频道"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "文字频道"
 
@@ -15254,8 +15291,10 @@ msgstr "取消屏蔽"
 msgid "Unblock user"
 msgstr "取消屏蔽用户"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Undeafen"
 msgstr "取消拒听"
 
@@ -15299,6 +15338,7 @@ msgstr "取消此频道的成人内容标记？"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -15645,6 +15685,7 @@ msgstr "用户上限"
 msgid "User management"
 msgstr "用户管理"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts
 msgid "User settings"
 msgstr "用户设置"
@@ -15919,6 +15960,10 @@ msgstr "语音房间"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Voice rooms with people in them."
 msgstr "有人在其中的语音房间。"
+
+#: src/voice/ui/CallMoreSheet.tsx
+msgid "Voice settings"
+msgstr ""
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Voice state updated."
@@ -16725,7 +16770,6 @@ msgid "Yesterday"
 msgstr "昨天"
 
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx

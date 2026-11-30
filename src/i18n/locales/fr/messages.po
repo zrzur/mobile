@@ -1298,7 +1298,6 @@ msgstr "Ajoutez d'abord des amis pour créer un groupe avec eux."
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ChannelMenu.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Add friends to group"
 msgstr "Ajouter des amis au groupe"
 
@@ -1332,6 +1331,7 @@ msgstr "Ajoutes-en une pour que les membres puissent trier les posts."
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Add people"
 msgstr "Ajouter des personnes"
 
@@ -1604,8 +1604,8 @@ msgid "Allow members to change name and avatar per-message"
 msgstr "Autoriser les membres à modifier leur nom et leur avatar pour chaque message"
 
 #: src/voice/ui/text.ts
-msgid "Allow microphone or camera access in your browser settings."
-msgstr "Autorise l'accès au micro ou à la caméra dans les réglages du navigateur."
+msgid "Allow microphone or camera access in your phone's settings."
+msgstr ""
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Allow more than one answer"
@@ -2104,6 +2104,7 @@ msgstr "Les avatars, icônes de serveur et bannières se chargent en aperçu, ja
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/UserSettingsList.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Back"
 msgstr "Retour"
 
@@ -2529,6 +2530,10 @@ msgstr "Contourne le mode lent dans les salons"
 msgctxt "scheduled events"
 msgid "Calendar"
 msgstr "Calendrier"
+
+#: src/voice/ui/CallControls.tsx
+msgid "Call controls"
+msgstr ""
 
 #: src/voice/ui/CallHero.tsx
 msgid "Call ended"
@@ -2965,7 +2970,6 @@ msgid "Channel description"
 msgstr "Description du salon"
 
 #: src/app/(app)/channel-details/[id].tsx
-#: src/voice/ui/InCall.tsx
 msgid "Channel details"
 msgstr "Détails du salon"
 
@@ -3057,7 +3061,6 @@ msgstr "Salons : {0}"
 
 #: src/ui/designs/Mirror.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
-#: src/voice/ui/CallControls.tsx
 msgid "Chat"
 msgstr "Chat"
 
@@ -3696,6 +3699,7 @@ msgid "Connecting"
 msgstr "Connexion en cours"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Connecting…"
 msgstr "Connexion…"
 
@@ -4237,8 +4241,10 @@ msgstr "Jours dans ton fuseau ({time_zone}). Mis à jour toutes les heures."
 msgid "dddd [at] LT"
 msgstr "dddd [à] LT"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Deafen"
 msgstr "Mettre en sourdine"
 
@@ -4250,6 +4256,10 @@ msgstr "Mettre en sourdine les membres de rôles inférieurs lors des appels voc
 #: src/ui/settings/permissions.ts
 msgid "Deafen members"
 msgstr "Mettre des membres en sourdine casque"
+
+#: src/voice/ui/DmTiles.tsx
+msgid "Deafened"
+msgstr "Son coupé"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Decide later"
@@ -4706,7 +4716,6 @@ msgstr "La déconnexion supprime immédiatement tout ce que Zrzur a copié depui
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 msgid "Discover"
 msgstr "Découvrir"
 
@@ -4767,6 +4776,7 @@ msgid "Display name style"
 msgstr "Style du nom d'affichage"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Do not disturb"
 msgstr "Ne pas déranger"
@@ -5631,6 +5641,10 @@ msgstr "Trouve un style qui te plaît"
 msgid "Find a member"
 msgstr "Chercher un membre"
 
+#: src/ui/app/Rail.tsx
+msgid "Find new servers to join"
+msgstr "Trouver de nouveaux serveurs à rejoindre"
+
 #: src/ui/invite/InviteCard.tsx
 msgid "Find servers in Discover"
 msgstr "Trouver des serveurs dans Découvrir"
@@ -5710,6 +5724,7 @@ msgstr "Couronne de fleurs"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
@@ -6626,6 +6641,7 @@ msgid "Icon"
 msgstr "Icône"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
@@ -6810,6 +6826,7 @@ msgstr "Intégrations"
 msgid "Interests"
 msgstr "Centres d'intérêt"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Invisible"
 msgstr "Invisible"
@@ -8239,6 +8256,10 @@ msgstr "Impossible de charger les mentions. Réessaie bientôt."
 msgid "Mentions only"
 msgstr "Mentions uniquement"
 
+#: src/ui/app/SideMenu.tsx
+msgid "Mentions, {mentions} unread"
+msgstr ""
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -8382,8 +8403,8 @@ msgid "Midnight Pulse"
 msgstr "Pouls de minuit"
 
 #: src/voice/ui/InCall.tsx
-msgid "Minimise"
-msgstr "Réduire"
+msgid "Minimise the call"
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Mint"
@@ -8578,6 +8599,7 @@ msgstr "Notes de musique"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -8611,6 +8633,7 @@ msgstr "Couper la table de sons"
 
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/ParticipantGrid.tsx
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "Muet"
@@ -9533,6 +9556,7 @@ msgid "Official Zrzur server"
 msgstr "Serveur officiel de Zrzur"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "Hors ligne"
@@ -9657,6 +9681,7 @@ msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "Codes de secours à usage unique pour quand vous ne pouvez pas utiliser votre application d'authentification."
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
 #: src/ui/profile/MemberList.tsx
@@ -9842,6 +9867,7 @@ msgid "Open a ticket"
 msgstr "Ouvrir un ticket"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "Open channel settings"
 msgstr "Ouvrir les paramètres du salon"
 
@@ -9919,6 +9945,11 @@ msgstr "Ouvrir les réglages"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Open Steam profile"
 msgstr "Ouvrir le profil Steam"
+
+#: src/voice/ui/CallControls.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Open the chat"
+msgstr ""
 
 #. placeholder {0}: page.host
 #: src/ui/profile/ProfileActivity.tsx
@@ -11113,6 +11144,7 @@ msgid "Reconnected"
 msgstr "Reconnecté"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Reconnecting…"
 msgstr "Reconnexion…"
 
@@ -11921,7 +11953,6 @@ msgstr "Chats sur les toits"
 msgid "Room between cards and inside them."
 msgstr "Espace entre les cartes et à l'intérieur."
 
-#: src/voice/ui/CallMoreSheet.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Commandes du salon"
@@ -12239,6 +12270,7 @@ msgstr "Écosse"
 msgid "Screen share"
 msgstr "Partage d'écran"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Screen share unavailable"
 msgstr "Partage d'écran indisponible"
@@ -12830,6 +12862,7 @@ msgstr "Partager la caméra ou l'écran lors d'un appel vocal"
 msgid "Share file"
 msgstr "Partager le fichier"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Share screen"
 msgstr "Partager l'écran"
@@ -13261,8 +13294,6 @@ msgctxt "search filter"
 msgid "Sound"
 msgstr "Son"
 
-#: src/voice/ui/CallMoreSheet.tsx
-#: src/voice/ui/InCall.tsx
 #: src/voice/ui/OutputSheet.tsx
 msgid "Sound output"
 msgstr "Sortie audio"
@@ -13270,7 +13301,7 @@ msgstr "Sortie audio"
 #: src/ui/settings/server/Soundboard.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Voice.tsx
-#: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "Soundboard"
 msgstr "Table de sons"
@@ -13317,6 +13348,10 @@ msgstr "Parler"
 #: src/voice/ui/text.ts
 msgid "Speaker"
 msgstr "Haut-parleur"
+
+#: src/voice/ui/InCall.tsx
+msgid "Speaker and microphone"
+msgstr ""
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Speakers"
@@ -13578,6 +13613,7 @@ msgstr "Couper la caméra"
 msgid "Stop mass deletions"
 msgstr "Bloquer les suppressions en masse"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Stop sharing"
 msgstr "Arrêter le partage"
@@ -13936,6 +13972,7 @@ msgstr "Salon textuel"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Salons textuels"
 
@@ -15254,8 +15291,10 @@ msgstr "Débloquer"
 msgid "Unblock user"
 msgstr "Débloquer l'utilisateur"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Undeafen"
 msgstr "Activer le son"
 
@@ -15299,6 +15338,7 @@ msgstr "Supprimer la mention de ce salon comme réservé aux adultes ?"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -15645,6 +15685,7 @@ msgstr "Limite d'utilisateurs"
 msgid "User management"
 msgstr "Gestion des utilisateurs"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts
 msgid "User settings"
 msgstr "Paramètres utilisateur"
@@ -15919,6 +15960,10 @@ msgstr "Salons vocaux"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Voice rooms with people in them."
 msgstr "Salons vocaux avec des gens dedans."
+
+#: src/voice/ui/CallMoreSheet.tsx
+msgid "Voice settings"
+msgstr ""
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Voice state updated."
@@ -16725,7 +16770,6 @@ msgid "Yesterday"
 msgstr "Hier"
 
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx

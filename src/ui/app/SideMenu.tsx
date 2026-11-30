@@ -29,7 +29,6 @@ import { ServerFirstOpen } from "../onboarding/ServerFirstOpen";
 import { ServerPanel } from "./ServerPanel";
 import { YouSheet } from "./YouSheet";
 import { radius } from "@/theme/tokens";
-import { openFromMenu } from "./openFromMenu";
 import { useSideMenuSlotNode } from "./sideMenuSlot";
 import { RAIL_WIDTH, SIDEBAR_WIDTH } from "./useWide";
 
@@ -238,7 +237,6 @@ function AccountControls() {
  */
 export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?: boolean }) {
   const { palette } = useTheme();
-  const { t } = useLingui();
   const [you, setYou] = useState(false);
   const [menu, setMenu] = useState(false);
   // a page's own menu (settings, Discover, Designs) takes the list's place

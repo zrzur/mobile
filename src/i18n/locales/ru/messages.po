@@ -1298,7 +1298,6 @@ msgstr "Сначала добавьте друзей, чтобы создать 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ChannelMenu.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Add friends to group"
 msgstr "Добавить друзей в группу"
 
@@ -1332,6 +1331,7 @@ msgstr "Добавьте один, чтобы участники могли со
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Add people"
 msgstr "Добавить людей"
 
@@ -1604,8 +1604,8 @@ msgid "Allow members to change name and avatar per-message"
 msgstr "Позволить пользователям менять имя и сообщение для каждого сообщения"
 
 #: src/voice/ui/text.ts
-msgid "Allow microphone or camera access in your browser settings."
-msgstr "Разреши доступ к микрофону или камере в настройках браузера."
+msgid "Allow microphone or camera access in your phone's settings."
+msgstr ""
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Allow more than one answer"
@@ -2104,6 +2104,7 @@ msgstr "Аватары, значки серверов и баннеры загр
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/UserSettingsList.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Back"
 msgstr "Назад"
 
@@ -2529,6 +2530,10 @@ msgstr "Обходит медленный режим в каналах"
 msgctxt "scheduled events"
 msgid "Calendar"
 msgstr "Календарь"
+
+#: src/voice/ui/CallControls.tsx
+msgid "Call controls"
+msgstr ""
 
 #: src/voice/ui/CallHero.tsx
 msgid "Call ended"
@@ -2965,7 +2970,6 @@ msgid "Channel description"
 msgstr "Описание канала"
 
 #: src/app/(app)/channel-details/[id].tsx
-#: src/voice/ui/InCall.tsx
 msgid "Channel details"
 msgstr "О канале"
 
@@ -3057,7 +3061,6 @@ msgstr "Каналы: {0}"
 
 #: src/ui/designs/Mirror.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
-#: src/voice/ui/CallControls.tsx
 msgid "Chat"
 msgstr "Чат"
 
@@ -3696,6 +3699,7 @@ msgid "Connecting"
 msgstr "Присоединение"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Connecting…"
 msgstr "Подключение…"
 
@@ -4237,8 +4241,10 @@ msgstr "Дни по вашему времени ({time_zone}). Обновляе�
 msgid "dddd [at] LT"
 msgstr "dddd [в] LT"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Deafen"
 msgstr "Отключить звук"
 
@@ -4250,6 +4256,10 @@ msgstr "Заглушить низкоранговых участников в г
 #: src/ui/settings/permissions.ts
 msgid "Deafen members"
 msgstr "Отключать участникам звук"
+
+#: src/voice/ui/DmTiles.tsx
+msgid "Deafened"
+msgstr "Звук выключен"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Decide later"
@@ -4706,7 +4716,6 @@ msgstr "При отключении всё, что Zrzur скопировал и
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 msgid "Discover"
 msgstr "Обзор"
 
@@ -4767,6 +4776,7 @@ msgid "Display name style"
 msgstr "Стиль отображаемого имени"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Do not disturb"
 msgstr "Не беспокоить"
@@ -5631,6 +5641,10 @@ msgstr "Найдите оформление по душе"
 msgid "Find a member"
 msgstr "Найти участника"
 
+#: src/ui/app/Rail.tsx
+msgid "Find new servers to join"
+msgstr "Найдите новые серверы, чтобы присоединиться"
+
 #: src/ui/invite/InviteCard.tsx
 msgid "Find servers in Discover"
 msgstr "Найти серверы в разделе «Обзор»"
@@ -5710,6 +5724,7 @@ msgstr "Цветочный венок"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
@@ -6626,6 +6641,7 @@ msgid "Icon"
 msgstr "Значок"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
@@ -6810,6 +6826,7 @@ msgstr "Интеграции"
 msgid "Interests"
 msgstr "Интересы"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 msgid "Invisible"
 msgstr "Невидимый"
@@ -8239,6 +8256,10 @@ msgstr "Не удалось загрузить упоминания. Попро�
 msgid "Mentions only"
 msgstr "Только упоминания"
 
+#: src/ui/app/SideMenu.tsx
+msgid "Mentions, {mentions} unread"
+msgstr ""
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -8382,8 +8403,8 @@ msgid "Midnight Pulse"
 msgstr "Полуночный пульс"
 
 #: src/voice/ui/InCall.tsx
-msgid "Minimise"
-msgstr "Свернуть"
+msgid "Minimise the call"
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Mint"
@@ -8578,6 +8599,7 @@ msgstr "Ноты"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -8611,6 +8633,7 @@ msgstr "Отключить звуковую панель"
 
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/ParticipantGrid.tsx
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "Заглушен"
@@ -9533,6 +9556,7 @@ msgid "Official Zrzur server"
 msgstr "Официальный сервер Zrzur"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "Не в сети"
@@ -9657,6 +9681,7 @@ msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "Одноразовые резервные коды на случай, если вы не можете использовать приложение-аутентификатор."
 
 #: src/app/(app)/friends.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
 #: src/ui/profile/MemberList.tsx
@@ -9842,6 +9867,7 @@ msgid "Open a ticket"
 msgstr "Открыть тикет"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "Open channel settings"
 msgstr "Открыть настройки канала"
 
@@ -9919,6 +9945,11 @@ msgstr "Открыть настройки"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Open Steam profile"
 msgstr "Открыть профиль Steam"
+
+#: src/voice/ui/CallControls.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Open the chat"
+msgstr ""
 
 #. placeholder {0}: page.host
 #: src/ui/profile/ProfileActivity.tsx
@@ -11113,6 +11144,7 @@ msgid "Reconnected"
 msgstr "Соединение восстановлено"
 
 #: src/ui/ConnectionBanner.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Reconnecting…"
 msgstr "Переподключение…"
 
@@ -11921,7 +11953,6 @@ msgstr "Кошки на крыше"
 msgid "Room between cards and inside them."
 msgstr "Отступы между карточками и внутри них."
 
-#: src/voice/ui/CallMoreSheet.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Управление комнатой"
@@ -12239,6 +12270,7 @@ msgstr "Шотландия"
 msgid "Screen share"
 msgstr "Демонстрация экрана"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Screen share unavailable"
 msgstr "Демонстрация экрана недоступна"
@@ -12830,6 +12862,7 @@ msgstr "Делиться камерой или экраном в голосов�
 msgid "Share file"
 msgstr "Поделиться файлом"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Share screen"
 msgstr "Демонстрация экрана"
@@ -13261,8 +13294,6 @@ msgctxt "search filter"
 msgid "Sound"
 msgstr "Звук"
 
-#: src/voice/ui/CallMoreSheet.tsx
-#: src/voice/ui/InCall.tsx
 #: src/voice/ui/OutputSheet.tsx
 msgid "Sound output"
 msgstr "Вывод звука"
@@ -13270,7 +13301,7 @@ msgstr "Вывод звука"
 #: src/ui/settings/server/Soundboard.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Voice.tsx
-#: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "Soundboard"
 msgstr "Звуковая панель"
@@ -13317,6 +13348,10 @@ msgstr "Говорить"
 #: src/voice/ui/text.ts
 msgid "Speaker"
 msgstr "Динамик"
+
+#: src/voice/ui/InCall.tsx
+msgid "Speaker and microphone"
+msgstr ""
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Speakers"
@@ -13578,6 +13613,7 @@ msgstr "Выключить камеру"
 msgid "Stop mass deletions"
 msgstr "Остановка массовых удалений"
 
+#: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Stop sharing"
 msgstr "Остановить демонстрацию"
@@ -13936,6 +13972,7 @@ msgstr "Текстовый канал"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Текстовые каналы"
 
@@ -15254,8 +15291,10 @@ msgstr "Разблокировать"
 msgid "Unblock user"
 msgstr "Разблокировать пользователя"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/InCall.tsx
 msgid "Undeafen"
 msgstr "Включить звук"
 
@@ -15299,6 +15338,7 @@ msgstr "Убрать пометку \"Для взрослых\" с этого к
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
@@ -15645,6 +15685,7 @@ msgstr "Лимит пользователей"
 msgid "User management"
 msgstr "Управление пользователями"
 
+#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts
 msgid "User settings"
 msgstr "Настройки пользователя"
@@ -15919,6 +15960,10 @@ msgstr "Голосовые комнаты"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Voice rooms with people in them."
 msgstr "Голосовые комнаты, в которых есть люди."
+
+#: src/voice/ui/CallMoreSheet.tsx
+msgid "Voice settings"
+msgstr ""
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Voice state updated."
@@ -16725,7 +16770,6 @@ msgid "Yesterday"
 msgstr "Вчера"
 
 #: src/ui/app/PhoneTabs.tsx
-#: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
