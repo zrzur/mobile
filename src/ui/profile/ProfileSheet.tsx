@@ -128,11 +128,11 @@ export function ProfileSheetHost() {
                   )}
                 />
                 {/* over the banner: a light grabber reads on any picture or theme */}
-                <View pointerEvents="none" style={{ position: "absolute", top: 8, alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.knob, opacity: 0.72 }} />
+                <View pointerEvents="none" style={{ position: "absolute", top: 8, alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent" }} />
               </View>
             ) : target ? (
               <View testID="profile-layer-sheet" style={{ width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 12, paddingBottom: 16 + insets.bottom }}>
-                <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+                <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
                 <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }} bounces={false} keyboardShouldPersistTaps="handled">
                   <Layer key={`${target.userId}:${target.layer}`} target={target} onReportStep={setReportStep} />
                 </ScrollView>

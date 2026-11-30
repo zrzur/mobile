@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { ActivityIndicator, View } from "react-native";
 
-import { RADIUS } from "@/theme/palette";
+import { hit, radius } from "@/theme/tokens";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { Icon, type IconName } from "../Icon";
@@ -10,13 +10,17 @@ import { AText } from "./Text";
 import { PressScale } from "./Press";
 
 export type ButtonVariant = "primary" | "tonal" | "danger" | "ghost";
-export type ButtonSize = "md" | "sm";
+export type ButtonSize = "lg" | "md" | "sm";
 
 /**
- * The one button (web: Button). Every size keeps a 44 × 44 tap box:
- * - md: 44 px tall, radius 10, 15/600, 16 px side padding (web phone "xl")
- * - sm: a 36 px pill drawn inside the 44 px box, 14/600, 12 px padding (row
- *   controls such as "Change" or "Edit")
+ * The one button (web: Button). Every size keeps a 44 × 44 tap box, and is
+ * drawn at its own height inside it, as the web does on a phone (owner,
+ * 2026-11-17: every button drawn 44 px tall looked oversized):
+ * - lg: 44 px, 15/600, 22 px side padding (web "xl"): sheet and dialog
+ *   actions, the sign-in pages
+ * - md: 36 px, 15/600, 16 px padding (web "md"): page buttons, the save bar
+ * - sm: 32 px, 14/600, 12 px padding (web "sm"): row controls such as
+ *   "Change" or "Edit"
  * Variants: primary = accent fill, tonal = raised slate with a hairline,
  * danger = destructive fill, ghost = no fill (pressed tint only).
  */
@@ -24,7 +28,7 @@ export function Button({
   label,
   onPress,
   variant = "primary",
-  size = "md",
+  size = "lg",
   icon,
   status = "ready",
   disabled,
@@ -49,6 +53,8 @@ export function Button({
   const { t } = useLingui();
   const busy = status !== "ready";
   const sm = size === "sm";
+  const drawn = size === "sm" ? hit.controlSm : size === "md" ? hit.controlMd : hit.control;
+  const padding = size === "sm" ? 12 : size === "md" ? 16 : 22;
   const ink =
     variant === "primary" ? palette.onAccent : variant === "danger" ? palette.onAccent : variant === "ghost" ? palette.fg2 : palette.fg;
   const background = (pressed: boolean) => {
@@ -59,7 +65,7 @@ export function Button({
       case "danger":
         return down ? palette.dangerFillPressed : palette.dangerFill;
       case "tonal":
-        return down ? palette.tonalHover : palette.tonal;
+        return down ? palette.borderStrong : palette.tonal;
       case "ghost":
         return down ? palette.navHover : "transparent";
     }
@@ -75,8 +81,8 @@ export function Button({
       disabled={disabled}
       onPress={busy ? undefined : onPress}
       style={{
-        minHeight: 44,
-        minWidth: 44,
+        minHeight: hit.min,
+        minWidth: hit.min,
         justifyContent: "center",
         alignSelf: fill ? "stretch" : "auto",
         opacity: disabled ? 0.5 : 1,
@@ -86,9 +92,9 @@ export function Button({
         <ChromeScale>
           <View
             style={{
-              minHeight: sm ? 36 : 44,
-              paddingHorizontal: sm ? 12 : 16,
-              borderRadius: RADIUS,
+              minHeight: drawn,
+              paddingHorizontal: padding,
+              borderRadius: radius.md,
               borderWidth: 1,
               borderColor: variant === "tonal" ? palette.tonalBorder : "transparent",
               backgroundColor: background(pressed),

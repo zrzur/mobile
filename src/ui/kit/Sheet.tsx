@@ -273,14 +273,14 @@ function SheetBody({
           backgroundColor: palette.frame,
           borderTopLeftRadius: radius.xl,
           borderTopRightRadius: radius.xl,
-          paddingTop: scroll || grabber ? 12 : 0,
+          // no bar on the sheets (web, owner 2026-11-17): the top 28 px stay the drag zone
+          paddingTop: scroll ? 12 : grabber ? 28 : 0,
         },
         tablet ? { width: 560, alignSelf: "center" } : null,
         panelStyle,
         panel,
       ]}
     >
-      {grabber && !scroll ? <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} /> : null}
       {scroll ? (
         <>
           <View
@@ -292,7 +292,7 @@ function SheetBody({
               const i = index.get() + (e.nativeEvent.actionName === "increment" ? -1 : 1);
               if (i >= 0 && i < points.length) settle(i);
             }}
-            style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }}
+            style={{ alignSelf: "stretch", height: 16 }}
           />
           <GHScrollView
             simultaneousWith={pan}

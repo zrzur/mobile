@@ -236,7 +236,7 @@ export function EmojiPicker({ visible, onClose, onPick, testID = "emoji-picker" 
 
   return (
     <SheetModal visible={visible} onClose={close} testID={testID} handleOnly panelStyle={{ height: Math.min(height * 0.72, 560) + insets.bottom, paddingTop: 12 }}>
-          <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+          <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12 }}>
             <SearchField value={query} onChange={setQuery} placeholder={t`Find the perfect emoji`} testID="emoji-search" />
             <Pressable

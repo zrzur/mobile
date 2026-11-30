@@ -13,7 +13,7 @@ import { haptics } from "@/ui/kit/haptics";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
-import { radius } from "@/theme/tokens";
+import { border, hit, layout, radius } from "@/theme/tokens";
 
 /**
  * A settings page as the web shows it on a phone: "← Settings" on top, the
@@ -45,8 +45,8 @@ export function SettingsPage({
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       {/* the page ends above the keyboard (both platforms: SDK 58 Android is edge-to-edge); the save bar rides with it */}
       <KeyboardSafeScreen inset={insets.bottom}>
-        <ScrollView testID={testID} contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 32 }} {...keyboardScrollProps}>
-          <View style={{ gap: 8 }}>
+        <ScrollView testID={testID} contentContainerStyle={{ padding: layout.gutter, paddingBottom: 96, gap: layout.sectionGap }} {...keyboardScrollProps}>
+          <View style={{ gap: 4 }}>
             <Pressable
               testID="settings-back"
               accessibilityRole="button"
@@ -61,7 +61,8 @@ export function SettingsPage({
                 alignItems: "center",
                 gap: 8,
                 alignSelf: "flex-start",
-                backgroundColor: pressed ? palette.navHover : "transparent",
+                marginBottom: 12,
+                backgroundColor: pressed ? palette.field : "transparent",
               })}
             >
               <Icon name="arrow-left" size="lg" color={palette.muted} />
@@ -78,7 +79,7 @@ export function SettingsPage({
               </AText>
             ) : null}
           </View>
-          {children}
+          <View style={{ gap: 32 }}>{children}</View>
         </ScrollView>
         {footer}
       </KeyboardSafeScreen>
@@ -131,7 +132,11 @@ export function SettingsSection({
   );
 }
 
-/** The web Toggle: a 40 × 24 pill, pink-red when on, inside a 44 × 44 tap box */
+/**
+ * The web Toggle: a 38 × 22 track inside a 44 × 44 tap box. Off: field fill
+ * with a rim and a grey knob; on: the accent fill and a white knob 16 px
+ * along (the start side follows the language, so it mirrors in RTL).
+ */
 export function Toggle({ value, onChange, label, disabled, testID }: { value: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; testID?: string }) {
   const { palette } = useTheme();
   return (
@@ -146,23 +151,40 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
         haptics.selection();
         onChange(!value);
       }}
-      style={{ minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1 }}
+      style={{ minWidth: hit.min, minHeight: hit.min, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1 }}
     >
       <View
         style={{
-          width: 40,
-          height: 24,
-          borderRadius: radius.card,
-          paddingHorizontal: 4,
-          backgroundColor: value ? palette.accent : palette.borderStrong,
-          alignItems: value ? "flex-end" : "flex-start",
-          justifyContent: "center",
+          width: 38,
+          height: 22,
+          borderRadius: radius.full,
+          borderWidth: border.hairline,
+          borderColor: value ? "transparent" : palette.toggleBorder,
+          backgroundColor: value ? palette.accent : palette.field,
         }}
       >
-        <View style={{ width: 16, height: 16, borderRadius: radius.full, backgroundColor: palette.knob }} />
+        <View
+          style={{
+            position: "absolute",
+            top: 2,
+            start: value ? 18 : 2,
+            width: 16,
+            height: 16,
+            marginTop: -1,
+            marginStart: -1,
+            borderRadius: radius.full,
+            backgroundColor: value ? palette.onAccent : palette.fg2,
+          }}
+        />
       </View>
     </Pressable>
   );
+}
+
+/** The inset hairline between rows inside a box (web SettingsRow: 16 px in from each side, border-subtle) */
+export function RowDivider() {
+  const { palette } = useTheme();
+  return <View pointerEvents="none" style={{ position: "absolute", top: 0, start: layout.gutter, end: layout.gutter, height: border.hairline, backgroundColor: palette.borderSubtle }} />;
 }
 
 /** A row with a title, a description and a control at the end */
@@ -177,10 +199,9 @@ export function ControlRow({ title, description, control, icon, first }: { title
         minHeight: 52,
         paddingVertical: 12,
         paddingHorizontal: 16,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
       }}
     >
+      {first ? null : <RowDivider />}
       {icon ? (
         <View style={{ width: 24, alignItems: "center" }}>
           <Icon name={icon} size="lg" color={palette.iconNeutral} />
@@ -201,7 +222,10 @@ export function ControlRow({ title, description, control, icon, first }: { title
   );
 }
 
-/** The web SettingsChoices: a radio list, each option a title and a line */
+/**
+ * The web SettingsChoices: each option its own card (8 apart), the radio at
+ * the start, the chosen card raised (selected fill, strong edge), never tinted
+ */
 export function Choices<T extends string>({
   label,
   value,
@@ -219,12 +243,12 @@ export function Choices<T extends string>({
   return (
     <View style={{ gap: 8 }}>
       {label ? (
-        <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+        <AText variant="small" weight="semibold" color={palette.muted} style={{ paddingHorizontal: 2 }}>
           {label}
         </AText>
       ) : null}
-      <View accessibilityRole="radiogroup" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden", opacity: disabled ? 0.6 : 1 }}>
-        {options.map((o, i) => {
+      <View accessibilityRole="radiogroup" style={{ gap: 8, opacity: disabled ? 0.6 : 1 }}>
+        {options.map((o) => {
           const on = o.value === value;
           return (
             <Pressable
@@ -240,16 +264,20 @@ export function Choices<T extends string>({
               }}
               style={({ pressed }) => ({
                 flexDirection: "row",
-                alignItems: "center",
+                alignItems: "flex-start",
                 gap: 12,
-                minHeight: 52,
-                paddingVertical: 12,
+                minHeight: hit.min,
+                paddingVertical: 14,
                 paddingHorizontal: 16,
-                borderTopWidth: i ? 1 : 0,
-                borderTopColor: palette.divider,
-                backgroundColor: pressed ? palette.navSelected : "transparent",
+                borderRadius: radius.lg,
+                borderWidth: border.hairline,
+                borderColor: on ? palette.borderStrong : palette.tonalBorder,
+                backgroundColor: on || pressed ? palette.navSelected : palette.field,
               })}
             >
+              <View style={{ marginTop: 1, width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+                {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
+              </View>
               <View style={{ flex: 1, gap: 2 }}>
                 <AText variant="label" weight="medium" color={palette.fg}>
                   {o.title}
@@ -259,9 +287,6 @@ export function Choices<T extends string>({
                     {o.text}
                   </AText>
                 ) : null}
-              </View>
-              <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-                {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
               </View>
             </Pressable>
           );
@@ -321,7 +346,9 @@ export function SaveBar({
         end: 16,
         bottom: 16,
         borderRadius: radius.md,
-        padding: 12,
+        paddingVertical: 10,
+        paddingStart: 16,
+        paddingEnd: 10,
         gap: 8,
         backgroundColor: palette.floating,
         borderWidth: 1,
@@ -335,19 +362,19 @@ export function SaveBar({
     >
       {error ? (
         <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-          <Icon name="warning-circle" size="md" color={palette.danger} />
-          <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
+          <Icon name="warning-circle" size="menu" color={palette.danger} />
+          <AText variant="label" color={palette.danger} style={{ flex: 1 }}>
             {error}
           </AText>
         </View>
       ) : (
-        <AText variant="label" weight="semibold" color={palette.fg}>
+        <AText variant="label" color={palette.fg2}>
           {t`Unsaved changes`}
         </AText>
       )}
       <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8 }}>
-        <Button label={t`Reset`} onPress={onReset} disabled={saving} variant="ghost" />
-        <Button testID="save-changes" label={saving ? t`Saving…` : t`Save changes`} onPress={onSave} status={saving ? "submitting" : "ready"} />
+        <Button label={t`Reset`} onPress={onReset} disabled={saving} variant="ghost" size="md" />
+        <Button testID="save-changes" label={saving ? t`Saving…` : t`Save changes`} onPress={onSave} status={saving ? "submitting" : "ready"} size="md" />
       </View>
     </View>
   );

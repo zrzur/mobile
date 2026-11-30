@@ -32,7 +32,7 @@ export const radius = {
   tile: 16,
   /** sheets, dialogs and floating bars */
   xl: 20,
-  /** the top corners of a bottom sheet */
+  /** the phone tab bar capsule and other large capsules */
   sheet: 28,
   /** pills, avatars, dots: anything round */
   full: 999,
@@ -132,10 +132,12 @@ export const hit = {
   min: 44,
   /** a full-width tappable row on a phone page (web phone menu rows) */
   row: 48,
-  /** the height of fields and md buttons */
+  /** the height of fields and lg buttons */
   control: 44,
-  /** sm buttons drawn inside their 44 px box */
-  controlSm: 36,
+  /** md buttons, drawn inside their 44 px box */
+  controlMd: 36,
+  /** sm buttons, drawn inside their 44 px box (web sm) */
+  controlSm: 32,
 } as const;
 
 /** The 4 px grid; 2 and 6 / 10 / 14 are the web's half steps */

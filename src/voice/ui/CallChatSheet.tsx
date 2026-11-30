@@ -164,7 +164,7 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
   const name = useFields(channel, (c) => (c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : (c.name ?? ""))) ?? "";
   return (
     <View style={{ paddingTop: 8, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: palette.divider }}>
-      <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong }} />
+      <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent" }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 16, paddingEnd: 8, minHeight: 48 }}>
         <Icon name="chat-circle" size="menu" color={palette.iconMuted} />
         <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">

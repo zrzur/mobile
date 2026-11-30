@@ -59,6 +59,16 @@ export type Palette = {
   sheetScrim: string;
   /** the Toggle knob and other white marks on fills */
   knob: string;
+  /** a mention drawn as a pill in a message (web mentionPill / mentionText) */
+  mentionPill: string;
+  mentionText: string;
+  /** code in messages: the same dark block in both themes (web) */
+  codeBg: string;
+  codeFg: string;
+  /** a private bot reply ("only you can see this"): accent wash */
+  accentWash: string;
+  /** the off Toggle's rim and the card edge of a choice (fg at 12 %) */
+  toggleBorder: string;
   /** drop shadows of floating bars and cards */
   shadow: string;
   /**
@@ -144,6 +154,12 @@ export const DARK: Palette = {
   offline: "#7E8299",
   sheetScrim: "rgba(6,8,12,0.6)",
   knob: "#FFFFFF",
+  toggleBorder: "rgba(240,241,248,0.12)",
+  mentionPill: "rgba(255,91,168,0.28)",
+  mentionText: "#FFADD4",
+  codeBg: "#0D1117",
+  codeFg: "#C9D1D9",
+  accentWash: "rgba(224,25,95,0.07)",
   shadow: "#000000",
   ...OVERLAY,
 };
@@ -205,6 +221,12 @@ export const LIGHT: Palette = {
   offline: "#5E6379",
   sheetScrim: "rgba(6,8,12,0.45)",
   knob: "#FFFFFF",
+  toggleBorder: "rgba(23,25,37,0.12)",
+  mentionPill: "rgba(255,91,168,0.16)",
+  mentionText: "#B03C73",
+  codeBg: "#0D1117",
+  codeFg: "#C9D1D9",
+  accentWash: "rgba(200,21,90,0.07)",
   shadow: "#000000",
   ...OVERLAY,
 };

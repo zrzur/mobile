@@ -96,7 +96,7 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
 
   return (
     <SheetModal visible onClose={closeStartThread} testID="start-thread-sheet" handleOnly maxShare={0.88} dismissible={!busy}>
-            <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+            <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
             <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" bounces={false}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
                 <Icon name={forum ? "note-pencil" : "chat-circle"} size="xl" color={palette.iconNeutral} />
