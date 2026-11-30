@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
@@ -37,13 +37,44 @@ type Row =
   | { key: string; kind: "words" }
   | { key: string; kind: "lead" }
   | { key: string; kind: "card"; listing: Listing }
+  | { key: string; kind: "cards"; listings: Listing[] }
   | { key: string; kind: "head"; icon: IconName; title: string; onMore?: () => void } | { key: string; kind: "skeleton" };
+
+/** web Rows: one column on a phone, 2 up to 899 px, 3 up to 1099 px, then 4 (the window's width) */
+function discoverColumns(width: number): number {
+  return width <= 600 ? 1 : width < 900 ? 2 : width < 1100 ? 3 : 4;
+}
+
+/** Cards side by side: runs of cards cut into rows of `columns` */
+function inColumns(rows: Row[], columns: number): Row[] {
+  if (columns <= 1) return rows;
+  const out: Row[] = [];
+  let run: Listing[] = [];
+  const flush = () => {
+    for (let i = 0; i < run.length; i += columns) {
+      const listings = run.slice(i, i + columns);
+      out.push({ key: `row-${listings[0].id}-${out.length}`, kind: "cards", listings });
+    }
+    run = [];
+  };
+  for (const row of rows) {
+    if (row.kind === "card") run.push(row.listing);
+    else {
+      flush();
+      out.push(row);
+    }
+  }
+  flush();
+  return out;
+}
 
 const WEBSITE = "https://zrzur.com";
 const APP = "https://app.zrzur.com";
 
 /** The sky at the top of Discover, as tall as the web's on a phone (Hero) */
 const HERO_HEIGHT = 280;
+/** wider windows: the web's Hero section is 340 px tall, the page 24 px from its sides */
+const HERO_HEIGHT_WIDE = 340;
 
 /**
  * Discover (web: src/interface/Discover.tsx at phone width): Servers and
@@ -277,6 +308,11 @@ export default function Discover() {
     if (loading && !page.list.length && !page.picked.length) out.push({ key: "skeleton", kind: "skeleton" });
     return out;
   }, [showResults, shown, waiting, page, kind, loading, popular.length, joinError, t]);
+  const { width: windowWidth } = useWindowDimensions();
+  const columns = discoverColumns(windowWidth);
+  const gutter = columns > 1 ? 24 : 16;
+  const heroHeight = columns > 1 ? HERO_HEIGHT_WIDE : HERO_HEIGHT;
+  const grid = useMemo(() => inColumns(rows, columns), [rows, columns]);
 
   const resultsTitle = typed.trim() || filters.q ? t`Results for “${typed.trim() || filters.q}”` : filters.tag ? `#${filters.tag}` : filters.category ? labels.category(filters.category) : kind === "bots" ? t`All bots` : t`All servers`;
   const searchLabel = kind === "bots" ? t`Search bots` : t`Search servers`;
@@ -324,10 +360,10 @@ export default function Discover() {
   // the one bar (Servers and Bots, the search at its end) and, without a
   // search or a filter, the sky of birds with the title on its lower part
   const header = (
-    <View testID="discover-top" style={{ marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 8, minHeight: hero ? HERO_HEIGHT : undefined }}>
+    <View testID="discover-top" style={{ marginHorizontal: -gutter, paddingHorizontal: gutter, paddingTop: 8, minHeight: hero ? heroHeight : undefined }}>
       {hero ? (
         <>
-          <Glow height={HERO_HEIGHT} />
+          <Glow height={heroHeight} />
           <DesignsSky lit={popular.length + featured.length} />
         </>
       ) : null}
@@ -400,7 +436,16 @@ export default function Discover() {
   );
 
   /** The topics as big words, the current one lit (web Words); this row stays at the top */
-  const words = (
+  const words = columns > 1 ? (
+    // a wider window: every word, in as many rows as it takes (web Words over 600 px)
+    <View accessibilityLabel={t`Categories`} style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, paddingTop: 12, paddingBottom: 4, backgroundColor: palette.frame }}>
+      <Word wide label={t`All`} on={!filters.category && !filters.tag && !typing} onPress={clearAll} testID="discover-category-all" />
+      {CATEGORIES[kind].map((c) => (
+        <Word wide key={c.id} label={labels.category(c.id)} on={filters.category === c.id} onPress={() => pickCategory(c.id)} testID={`discover-category-${c.id}`} />
+      ))}
+      {filters.tag ? <Word wide label={`#${filters.tag}`} on clear accessibilityLabel={t`Remove filter`} onPress={() => setFilters((f) => ({ ...f, tag: undefined }))} testID="discover-tag-clear" /> : null}
+    </View>
+  ) : (
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
@@ -539,14 +584,14 @@ export default function Discover() {
         onScroll={pull.onScroll}
         scrollEventThrottle={16}
         {...keyboardScrollProps}
-        data={rows}
+        data={grid}
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
-        contentContainerStyle={{ paddingHorizontal: 16 }}
+        contentContainerStyle={{ paddingHorizontal: gutter }}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
         // the topics stay at the top while the page scrolls (web Words, sticky on a phone)
-        stickyHeaderIndices={[0]}
+        stickyHeaderIndices={columns > 1 ? undefined : [0]}
         renderItem={({ item: row }) =>
           row.kind === "words" ? (
             words
@@ -558,6 +603,18 @@ export default function Discover() {
             </View>
           ) : row.kind === "skeleton" ? (
             <CardSkeletons count={3} />
+          ) : row.kind === "cards" ? (
+            // web Rows: equal columns 8 apart, a short last row keeps its gaps
+            <View style={{ flexDirection: "row", gap: 8, paddingBottom: 8 }}>
+              {Array.from({ length: columns }, (_, i) => {
+                const listing = row.listings[i];
+                return (
+                  <View key={listing?.id ?? `gap-${i}`} style={{ flex: 1, minWidth: 0 }}>
+                    {listing ? <ListingCard listing={listing} cdn={cdn} onOpen={() => openListing(listing)} action={action(listing)} /> : null}
+                  </View>
+                );
+              })}
+            </View>
           ) : (
             <View style={{ paddingBottom: 12 }}>
               <ListingCard listing={row.listing} cdn={cdn} onOpen={() => openListing(row.listing)} action={action(row.listing)} />
@@ -574,7 +631,7 @@ export default function Discover() {
 }
 
 /** One topic as a big word: lit when it is the one shown (web Words, 18 px on a phone) */
-function Word({ label, on, clear, onPress, accessibilityLabel, testID }: { label: string; on: boolean; clear?: boolean; onPress: () => void; accessibilityLabel?: string; testID?: string }) {
+function Word({ label, on, clear, wide, onPress, accessibilityLabel, testID }: { label: string; on: boolean; clear?: boolean; wide?: boolean; onPress: () => void; accessibilityLabel?: string; testID?: string }) {
   const { palette } = useTheme();
   const colour = on ? palette.header : palette.muted;
   return (
@@ -587,7 +644,7 @@ function Word({ label, on, clear, onPress, accessibilityLabel, testID }: { label
       onPress={onPress}
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
     >
-      <AText autoDir={clear ? label : undefined} variant="subheading" weight="bold" color={colour} numberOfLines={1}>
+      <AText autoDir={clear ? label : undefined} variant={wide ? "title" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
         {label}
       </AText>
       {clear ? <Icon name="x" size="md" color={colour} /> : null}
