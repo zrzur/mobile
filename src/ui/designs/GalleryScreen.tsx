@@ -4,15 +4,18 @@
  * aside for a search only: a kind keeps it. The kinds are big words on the
  * page itself, wrapping onto a second line where the row is short, the one
  * shown lit with a short mark under it. The most worn come first; there is
- * no order to pick (owner, 2026-11-30).
+ * no order to pick (owner, 2026-11-30). Wider than a phone (web above
+ * 600 px) the sky is taller, its title grows with the page, the kinds are
+ * bigger words that stay at the top while the wall scrolls under them.
  */
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AText, Icon } from "@/ui/kit";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { GALLERY_KINDS, type WallFilter } from "./gallery";
 import { useCommunity, useGalleryTiles, useKindLabels } from "./hooks";
@@ -61,6 +64,9 @@ export function GalleryScreen({
   if (!firstPage && !community.loading) setFirstPage(true);
   // the sky steps aside for a search only: a kind keeps it
   const quiet = !query;
+  // wider than a phone: the web's layout above 600 px
+  const wide = useWindowDimensions().width > 600;
+  const pane = usePaneWidth();
 
   const clear = () => {
     setTyped("");
@@ -75,15 +81,22 @@ export function GalleryScreen({
       search={{ value: typed, onChange: setTyped }}
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}
+      onLayout={pane.onLayout}
+      sticky={wide ? 0 : undefined}
       above={
         quiet ? (
-          <FlockStage lit={Object.keys(community.creators).length + 1} />
+          <FlockStage
+            lit={Object.keys(community.creators).length + 1}
+            wide={wide}
+            pane={pane.width}
+          />
         ) : undefined
       }
     >
       {(actions) => [
         <Kinds
           key="kinds"
+          wide={wide}
           filter={filter}
           mood={mood}
           onFilter={(next) => {
@@ -92,6 +105,7 @@ export function GalleryScreen({
           }}
           onClearMood={() => setMood(undefined)}
         />,
+        <View key="room" style={{ height: wide ? 8 : 0 }} />,
         firstPage && tiles.length ? (
           <Wall
             key="wall"
@@ -122,22 +136,42 @@ export function GalleryScreen({
 }
 
 /** The top of the gallery: the flock, with the page's title on the lower part of the sky (web FlockStage) */
-function FlockStage({ lit }: { lit: number }) {
+function FlockStage({
+  lit,
+  wide,
+  pane,
+}: {
+  lit: number;
+  /** wider than a phone: 340 px tall, the title clamp(30px, 3.8cqw, 48px) */
+  wide?: boolean;
+  /** the page's own width (the web's cqw) */
+  pane: number;
+}) {
   const { t } = useLingui();
   const { palette } = useTheme();
+  const height = wide ? 340 : 280;
+  // the words keep to the page's middle 1120 px (web insetInline)
+  const inset = wide ? Math.max(16, pane / 2 - 560) : 16;
+  const size = wide ? Math.min(48, Math.max(30, pane * 0.038)) : 30;
   return (
     <View
       testID="designs-flock"
       accessibilityLabel={t`The flock`}
-      style={{ height: 280, backgroundColor: palette.frame }}
+      style={{ height, backgroundColor: palette.frame }}
     >
-      <Glow height={280} />
+      <Glow height={height} />
       <DesignsSky lit={lit} />
       <View
-        style={{ position: "absolute", bottom: 24, start: 16, end: 16, gap: 8 }}
+        style={{
+          position: "absolute",
+          bottom: 24,
+          start: inset,
+          end: inset,
+          gap: 8,
+        }}
       >
         <AText
-          variant="hero"
+          variant={size >= 44 ? "heroLarge" : size >= 36 ? "glyph" : "hero"}
           weight="bold"
           color={palette.header}
           accessibilityRole="header"
@@ -163,11 +197,14 @@ function FlockStage({ lit }: { lit: number }) {
  * shown is bright, with a short mark in the Designs colour under it.
  */
 function Kinds({
+  wide,
   filter,
   mood,
   onFilter,
   onClearMood,
 }: {
+  /** wider than a phone: 20 px words, 24 px apart (web Kinds) */
+  wide?: boolean;
   filter: WallFilter;
   mood?: string;
   onFilter: (filter: WallFilter) => void;
@@ -184,7 +221,7 @@ function Kinds({
         flexDirection: "row",
         flexWrap: "wrap",
         alignItems: "center",
-        columnGap: 16,
+        columnGap: wide ? 24 : 16,
         marginTop: 8,
         paddingVertical: 4,
       }}
@@ -208,7 +245,7 @@ function Kinds({
             })}
           >
             <AText
-              variant="subheadingTight"
+              variant={wide ? "heading" : "subheadingTight"}
               weight="bold"
               color={on ? palette.fg : palette.muted}
             >
@@ -232,7 +269,11 @@ function Kinds({
             opacity: pressed ? 0.7 : 1,
           })}
         >
-          <AText variant="subheadingTight" weight="bold" color={palette.fg}>
+          <AText
+            variant={wide ? "heading" : "subheadingTight"}
+            weight="bold"
+            color={palette.fg}
+          >
             {vibeText(mood)}
           </AText>
           <Icon name="x" size="md" color={palette.fg} />

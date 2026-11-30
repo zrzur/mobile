@@ -2,12 +2,18 @@
  * The frame every Designs screen shares: the bar, a scrolling page with
  * pull-to-refresh, the dock at the bottom, and the design sheet and report
  * flow any tile can open. On an iPad the page keeps the web's measure
- * (1200 px at most, side padding 3 % of the width between 16 and 40 px).
+ * (1200 px at most, side padding 3 % of the window between 16 and 40 px,
+ * the web's clamp(16px, 3vw, 40px)).
  */
 import { useLingui } from "@lingui/react/macro";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useCallback, useState } from "react";
-import { type LayoutChangeEvent, ScrollView, View } from "react-native";
+import {
+  type LayoutChangeEvent,
+  ScrollView,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -26,7 +32,13 @@ import type { CommunityItem } from "./api";
 import { DesignSheet } from "./DesignSheet";
 import { DOCK_ROOM, Dock } from "./Dock";
 import { GALLERY_KINDS, isWallFilter, type WallFilter } from "./gallery";
-import { type Chapter, DesignsHeader, openChapter, useChapters } from "./Header";
+import {
+  type Chapter,
+  DesignsHeader,
+  openChapter,
+  useChapters,
+  widePadding,
+} from "./Header";
 import { useKindLabels } from "./labels";
 import { useDesignsSession } from "./hooks";
 import type { WallActions } from "./Wall";
@@ -130,6 +142,7 @@ export function DesignsScreen({
   // on an iPad the page sits beside the side menu: its own width, not the window's
   const pane = usePaneWidth();
   const width = pane.width;
+  const window = useWindowDimensions().width;
   useDesignsSession();
   useDesignsMenu(chapter);
   const [open, setOpen] = useState<CommunityItem | null>(null);
@@ -148,7 +161,8 @@ export function DesignsScreen({
     (id: string) => router.push(`/designs/creator/${id}` as never),
     [],
   );
-  const pad = pagePadding(width);
+  // wider than a phone: the web's padding, from the window (its 3vw)
+  const pad = window > 600 ? widePadding(window) : pagePadding(width);
   const actions: ScreenActions = {
     onOpen: setOpen,
     onDesign,
@@ -169,7 +183,12 @@ export function DesignsScreen({
       style={{ flex: 1, backgroundColor: palette.frame }}
       edges={["top", "left", "right"]}
     >
-      <DesignsHeader chapter={chapter} search={search} back={back} />
+      <DesignsHeader
+        chapter={chapter}
+        search={search}
+        back={back}
+        pane={width}
+      />
       <ScrollView
         refreshControl={pull.control}
         onScroll={pull.onScroll}

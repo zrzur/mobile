@@ -3,12 +3,13 @@
  * next, every kind in its own shape. A tap on a tile's art tries it on and
  * it lands on you in the dock; a tap on its name opens the design. Laid out
  * like the web's grid (grid.ts): on a phone every tile is the width of the
- * page, one under the other; an iPad gets the web's mixed six-column wall.
+ * page, one under the other; wider, the web's masonry: lanes of about 220 px,
+ * each tile as tall as what is in it, put where the wall is lowest.
  */
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
-import { useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
   type LayoutChangeEvent,
   Pressable,
@@ -23,7 +24,18 @@ import { AText, Icon, PressScale } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
 
 import type { CommunityItem } from "./api";
-import { GAP, ROW, columnsFor, packGrid, type Shape, spanOf } from "./grid";
+import {
+  GAP,
+  type LanePiece,
+  ROW,
+  columnsFor,
+  laneOf,
+  lanesFor,
+  packGrid,
+  packWall,
+  type Shape,
+  spanOf,
+} from "./grid";
 import { type Tile, usePaged, useTryOn } from "./hooks";
 import { useCast, useStyleLabels, useVibeLine, useVibeText } from "./labels";
 import {
@@ -92,10 +104,8 @@ export function Wall({
     spanOf(tile.kind as Shape, !!tile.big, window),
   );
   // a phone: one tile under the other, each as tall as what is in it (web
-  // watchWall with one lane); a wider screen: the mixed grid
+  // watchWall with one lane); a wider screen: the web's masonry
   const phone = window <= 600;
-  const grid =
-    width && !phone ? packGrid(shapes, columnsFor(window), width) : undefined;
   if (phone)
     return (
       <View>
@@ -119,34 +129,112 @@ export function Wall({
         <ShowMore state={paged.state} onMore={paged.next} />
       </View>
     );
+  const lanes = lanesFor(width);
   return (
     <View>
-      <View
+      <Masonry
         testID={testID}
         onLayout={onLayout}
-        style={{ height: grid?.height ?? 0 }}
-      >
-        {grid
-          ? paged.shown.map((tile, i) => {
-              const box = grid.boxes[i];
-              return (
-                <View
-                  key={tile.key}
-                  style={{
-                    position: "absolute",
-                    start: box.x,
-                    top: box.y,
-                    width: box.width,
-                    height: box.height,
-                  }}
-                >
-                  <WallTile tile={tile} {...actions} />
-                </View>
-              );
-            })
-          : null}
-      </View>
+        width={width}
+        pieces={paged.shown.map((tile) => ({
+          key: tile.key,
+          ...laneOf(tile.kind as Shape, !!tile.big, lanes),
+        }))}
+        render={(i, box) => (
+          <WallTile
+            tile={paged.shown[i]}
+            width={box}
+            fit
+            wide={window >= 900}
+            {...actions}
+          />
+        )}
+      />
       <ShowMore state={paged.state} onMore={paged.next} />
+    </View>
+  );
+}
+
+/**
+ * The web's masonry (pack.ts watchWall): every piece drawn at its lanes'
+ * width, measured once it is drawn (a fixed one has its height), then put
+ * where the wall is lowest. A piece is shown once it has its place.
+ */
+function Masonry({
+  width,
+  pieces,
+  render,
+  onLayout,
+  testID,
+}: {
+  width: number;
+  pieces: (LanePiece & { key: string })[];
+  render: (index: number, width: number) => ReactNode;
+  onLayout: (e: LayoutChangeEvent) => void;
+  testID?: string;
+}) {
+  const [heights, setHeights] = useState<Record<string, number>>({});
+  // the measurements of one frame land together: one layout, not one a tile
+  const pending = useRef<Record<string, number>>({});
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const measure = (key: string, height: number) => {
+    const known = pending.current[key] ?? heights[key];
+    if (known !== undefined && Math.abs(known - height) < 0.5) return;
+    pending.current[key] = height;
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const next = pending.current;
+      pending.current = {};
+      setHeights((prev) => ({ ...prev, ...next }));
+    });
+  };
+  const lanes = lanesFor(width);
+  const lane = width ? (width - GAP * (lanes - 1)) / lanes : 0;
+  const spots = packWall(
+    pieces.map((piece) => ({
+      span: piece.span,
+      rows: (piece.fixed ?? heights[piece.key] ?? 0) + GAP,
+    })),
+    lanes,
+  );
+  let bottom = 0;
+  pieces.forEach((piece, i) => {
+    const height = piece.fixed ?? heights[piece.key];
+    if (height !== undefined) bottom = Math.max(bottom, spots[i].row + height);
+  });
+  return (
+    <View testID={testID} onLayout={onLayout} style={{ height: bottom }}>
+      {width
+        ? pieces.map((piece, i) => {
+            const span =
+              piece.span === "full" ? lanes : Math.min(piece.span, lanes);
+            const box = span * lane + (span - 1) * GAP;
+            const placed =
+              piece.fixed !== undefined || heights[piece.key] !== undefined;
+            return (
+              <View
+                key={piece.key}
+                onLayout={
+                  piece.fixed === undefined
+                    ? (e) => measure(piece.key, e.nativeEvent.layout.height)
+                    : undefined
+                }
+                style={{
+                  position: "absolute",
+                  start: spots[i].col * (lane + GAP),
+                  top: spots[i].row,
+                  width: box,
+                  height: piece.fixed,
+                  opacity: placed ? 1 : 0,
+                }}
+              >
+                {render(i, box)}
+              </View>
+            );
+          })
+        : null}
     </View>
   );
 }
@@ -163,17 +251,26 @@ const grows = (tile: Tile) =>
 function WallTile({
   tile,
   width,
+  fit,
+  wide,
   ...actions
-}: { tile: Tile; width?: number } & WallActions) {
+}: {
+  tile: Tile;
+  width?: number;
+  /** the masonry: every tile as tall as what is in it */
+  fit?: boolean;
+  /** a window 900 px wide or more (the colour band fills its row) */
+  wide?: boolean;
+} & WallActions) {
   switch (tile.kind) {
     case "paint":
-      return <PaintBand />;
+      return <PaintBand fill={wide} />;
     case "maker":
       return <MakerTile tile={tile} onMaker={actions.onMaker} />;
     case "mood":
       return <MoodTile mood={tile.mood!} onMood={actions.onMood} />;
     default:
-      return <DesignTile tile={tile} width={width} {...actions} />;
+      return <DesignTile tile={tile} width={width} fit={fit} {...actions} />;
   }
 }
 
@@ -236,14 +333,17 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
 function DesignTile({
   tile,
   width,
+  fit,
   ...actions
-}: { tile: Tile; width?: number } & WallActions) {
+}: { tile: Tile; width?: number; fit?: boolean } & WallActions) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const tryOn = useTryOn();
   const on = !!tile.wear && tryOn.wearing(tile.wear);
-  // as tall as what is in it (a phone's one lane), else the grid's box
-  const natural = !!width && grows(tile);
+  // as tall as what is in it (a phone's one lane, the masonry), else the grid's box
+  const natural = !!width && (fit || grows(tile));
+  // the masonry has the web's room round the art (web Art padding)
+  const room = fit ? 12 : 8;
   return (
     <View
       style={{
@@ -267,12 +367,31 @@ function DesignTile({
           minHeight: 0,
           alignItems: "center",
           justifyContent: tile.kind === "card" ? "flex-start" : "center",
-          padding: tile.kind === "effect" ? 0 : tile.kind === "plate" ? 0 : 8,
-          paddingHorizontal: tile.kind === "plate" ? 8 : undefined,
+          ...(fit
+            ? {
+                paddingTop: tile.kind === "effect" ? 0 : 12,
+                paddingBottom:
+                  tile.kind === "effect" || tile.kind === "plate"
+                    ? 0
+                    : tile.kind === "card"
+                      ? 12
+                      : 4,
+                paddingHorizontal: tile.kind === "effect" ? 0 : 12,
+                minHeight: tile.kind === "plate" ? 48 : 0,
+              }
+            : {
+                padding:
+                  tile.kind === "effect" ? 0 : tile.kind === "plate" ? 0 : 8,
+                paddingHorizontal: tile.kind === "plate" ? 8 : undefined,
+              }),
           overflow: "hidden",
         }}
       >
-        <TileArt tile={tile} width={natural ? width! - 16 : undefined} />
+        <TileArt
+          tile={tile}
+          width={natural ? width! - 2 * room : undefined}
+          fit={fit}
+        />
       </PressScale>
       {tile.name ? <Caption tile={tile} {...actions} /> : null}
       {/* tried on: the focus colour round the tile (web data-on) */}
@@ -326,14 +445,29 @@ function DesignTile({
  * frame round the profile is drawn on your own profile card (web
  * ProfilePreview), as people will see it.
  */
-function TileArt({ tile, width }: { tile: Tile; width?: number }) {
+function TileArt({
+  tile,
+  width,
+  fit,
+}: {
+  tile: Tile;
+  width?: number;
+  fit?: boolean;
+}) {
   const me = useMe();
   const you = useHasYou();
   const wear = tile.wear ?? {};
   const size = tile.big ? 208 : 96;
   switch (tile.kind) {
     case "effect":
-      return <EffectStill tile={tile} />;
+      // the masonry: the shape of a profile card (web EffectStage)
+      return fit ? (
+        <View style={{ width: "100%", aspectRatio: 5 / 8, overflow: "hidden" }}>
+          <EffectStill tile={tile} />
+        </View>
+      ) : (
+        <EffectStill tile={tile} />
+      );
     case "look":
       // signed in: your own profile, small, wearing the look; a visitor
       // sees the sample card
@@ -492,19 +626,16 @@ function MakerTile({
   );
 }
 
-/** Every profile colour at once: stripes the height of the tile (web PaintBand) */
-function PaintBand() {
+/**
+ * Every profile colour at once: stripes the height of the tile (web
+ * PaintBand). `fill`: a window 900 px wide or more, where the stripes share
+ * the row and the one tried on takes three shares; below, they scroll.
+ */
+function PaintBand({ fill }: { fill?: boolean }) {
   const labels = useStyleLabels();
   const { palette } = useTheme();
   const tryOn = useTryOn();
-  return (
-    <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ flexGrow: 1 }}
-      >
-        {THEME_PRESETS.map((preset) => {
+  const stripes = THEME_PRESETS.map((preset) => {
           const wear = { theme: [...preset.colours] };
           const on = tryOn.wearing(wear);
           return (
@@ -517,7 +648,9 @@ function PaintBand() {
               aria-pressed={on}
               onPress={() => tryOn.toggle(wear, labels.theme(preset.id))}
               style={{
-                width: on ? 136 : 72,
+                ...(fill
+                  ? { flex: on ? 3 : 1, minWidth: 0 }
+                  : { width: on ? 136 : 72 }),
                 alignItems: "center",
                 justifyContent: "flex-end",
                 paddingBottom: 8,
@@ -560,8 +693,20 @@ function PaintBand() {
               ) : null}
             </Pressable>
           );
-        })}
-      </ScrollView>
+        });
+  return (
+    <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>
+      {fill ? (
+        <View style={{ flex: 1, flexDirection: "row" }}>{stripes}</View>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1 }}
+        >
+          {stripes}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -654,6 +799,26 @@ export function WallHolders() {
     "holder-wide",
     "holder",
   ];
+  // wider than a phone: the masonry's own shapes (web Holder)
+  if (window > 600) {
+    const lanes = lanesFor(width);
+    const pieces = shapes.map((shape, i) => ({
+      key: String(i),
+      ...laneOf(shape, false, lanes),
+    }));
+    return (
+      <View testID="designs-holders" accessibilityState={{ busy: true }}>
+        <Masonry
+          width={width}
+          onLayout={onLayout}
+          pieces={pieces}
+          render={(i, box) => (
+            <Holder width={box} height={pieces[i].fixed ?? ROW} />
+          )}
+        />
+      </View>
+    );
+  }
   const grid = width
     ? packGrid(
         shapes.map((shape) => spanOf(shape, false, window)),

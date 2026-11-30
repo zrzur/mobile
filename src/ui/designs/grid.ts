@@ -3,7 +3,9 @@
  * screen, 6 below 900 px, rows of 92 px with 8 px gaps, filled the way CSS
  * `grid-auto-flow: dense` fills them. Each kind of tile has its own shape; on
  * a phone (600 px and less) every tile is the width of the page, one under
- * the other (owner, 2026-11-17). Pure, so the shapes are tested.
+ * the other (owner, 2026-11-17), and the placeholders take these shapes.
+ * Wider, the wall is the web's masonry (lanesFor, laneOf, packWall below).
+ * Pure, so the shapes are tested.
  */
 import type { TileKind } from "./gallery";
 
@@ -101,4 +103,112 @@ export function packGrid(
     };
   });
   return { boxes, height: bottom ? bottom * row + (bottom - 1) * gap : 0 };
+}
+
+/*
+ * Wider than a phone the wall is the web's masonry (Wall.tsx Grid and
+ * pack.ts watchWall): lanes about 220 px wide or more, as many as the wall's
+ * own width holds, each tile as tall as what is in it and put where the wall
+ * is lowest; a giant frame takes two lanes from three on, and the colour
+ * band runs across the whole wall.
+ */
+
+/** Lanes of tiles a wall this wide holds (web Grid's container queries, 3 grid columns a lane) */
+export const lanesFor = (wall: number) =>
+  wall >= 1500 ? 5 : wall >= 940 ? 4 : wall >= 700 ? 3 : wall >= 440 ? 2 : 1;
+
+/** The height of a fixed piece the web gives `rows` grid rows of 2 px (8 px gaps) */
+const rowsPx = (rows: number) => rows * 2 + (rows - 1) * GAP;
+
+/** A piece of the masonry: the lanes it covers ("full": the whole wall), its height if fixed */
+export type LanePiece = { span: number | "full"; fixed?: number };
+
+export function laneOf(shape: Shape, big: boolean, lanes: number): LanePiece {
+  const two = lanes >= 3 ? 2 : 1;
+  switch (shape) {
+    case "paint":
+      return { span: "full", fixed: rowsPx(30) };
+    case "maker":
+      return { span: 1, fixed: rowsPx(20) };
+    case "mood":
+      return { span: 1, fixed: rowsPx(28) };
+    case "holder-big":
+      return { span: two, fixed: rowsPx(40) };
+    case "holder-wide":
+      return { span: two, fixed: rowsPx(10) };
+    case "holder":
+      return { span: 1, fixed: rowsPx(20) };
+    case "frame":
+      return { span: big ? two : 1 };
+    default:
+      return { span: 1 };
+  }
+}
+
+/** One piece to place: lanes it covers and its height (with the gap under it) */
+export type PackItem = { span: number | "full"; rows: number };
+/** Where a piece went: its first lane and its top */
+export type PackSpot = { col: number; row: number };
+
+/** How uneven the lanes may be under a band before it goes in (web LEVEL_PX) */
+const LEVEL = 60;
+/** How many tiles may move up past a band to level the wall under it (web BAND_WAIT) */
+const BAND_WAIT = 12;
+
+/**
+ * Place every piece, in order, where the wall is lowest (web pack.ts
+ * packWall). A band across the whole wall waits for the tiles after it to
+ * level the lanes (up to BAND_WAIT of them), so it never leaves holes above.
+ */
+export function packWall(
+  items: PackItem[],
+  cols: number,
+  level = LEVEL,
+): PackSpot[] {
+  const heights = new Array<number>(cols).fill(0);
+  const spots: PackSpot[] = new Array(items.length);
+  const spread = () => Math.max(...heights) - Math.min(...heights);
+  const spanOfItem = (item: PackItem) =>
+    item.span === "full" ? cols : Math.max(1, Math.min(cols, item.span));
+  const isBand = (item: PackItem) => item.span === "full" || item.span >= cols;
+  const place = (i: number) => {
+    const span = spanOfItem(items[i]);
+    const top = (c: number) => {
+      let high = 0;
+      for (let k = c; k < c + span; k++) high = Math.max(high, heights[k]);
+      return high;
+    };
+    let col = 0;
+    let row = Infinity;
+    for (let c = 0; c + span <= cols; c++) {
+      const here = top(c);
+      if (here < row) {
+        row = here;
+        col = c;
+      }
+    }
+    for (let c = col; c < col + span; c++) heights[c] = row + items[i].rows;
+    spots[i] = { col, row };
+  };
+  let waiting: { index: number; waited: number }[] = [];
+  const release = (all = false) => {
+    const go = waiting.filter(
+      (band) => all || spread() <= level || band.waited >= BAND_WAIT,
+    );
+    if (!go.length) return;
+    waiting = waiting.filter((band) => !go.includes(band));
+    for (const band of go) place(band.index);
+  };
+  items.forEach((item, i) => {
+    if (isBand(item)) {
+      if (spread() <= level) place(i);
+      else waiting.push({ index: i, waited: 0 });
+      return;
+    }
+    place(i);
+    for (const band of waiting) band.waited++;
+    release();
+  });
+  release(true);
+  return spots;
 }
