@@ -44,6 +44,23 @@ function parsePo(text) {
   return map;
 }
 
+/** msgid (with "context\u0004" in front when it has one) -> msgstr, single-line entries */
+function parseWithContext(text) {
+  const map = new Map();
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line.startsWith("msgid ") || line === 'msgid ""') continue;
+    const prev = lines[i - 1]?.trim();
+    const next = lines[i + 1]?.trim();
+    if (!next?.startsWith("msgstr ")) continue;
+    const ctx = prev?.startsWith("msgctxt ") ? JSON.parse(prev.slice(8)) + "\u0004" : "";
+    const str = JSON.parse(next.slice(7));
+    if (str) map.set(ctx + JSON.parse(line.slice(6)), str);
+  }
+  return map;
+}
+
 const args = process.argv.slice(2);
 const write = args.includes("--write");
 const webDir = resolve(args.find((a) => !a.startsWith("--")) ?? "../web/packages/client/components/i18n/catalogs");
@@ -55,7 +72,7 @@ const quote = (s) => JSON.stringify(s);
 for (const locale of LOCALES) {
   const webFile = join(webDir, locale, "messages.po");
   if (!existsSync(webFile)) continue;
-  const web = parsePo(readFileSync(webFile, "utf8"));
+  const web = parseWithContext(readFileSync(webFile, "utf8"));
   const ownFile = resolve("src/i18n/locales", locale, "messages.po");
   const lines = readFileSync(ownFile, "utf8").split("\n");
   let changed = 0;
@@ -65,10 +82,10 @@ for (const locale of LOCALES) {
     out.push(line);
     // single-line msgid / msgstr pairs only (the catalogs are written that way)
     if (!line.startsWith("msgid ") || line === 'msgid ""') continue;
-    if (lines[i - 1]?.startsWith("msgctxt ")) continue;
+    const ctxLine = lines[i - 1]?.startsWith("msgctxt ") ? lines[i - 1] : undefined;
     const next = lines[i + 1];
     if (!next?.startsWith("msgstr ")) continue;
-    const id = JSON.parse(line.slice(6));
+    const id = (ctxLine ? JSON.parse(ctxLine.slice(8)) + "\u0004" : "") + JSON.parse(line.slice(6));
     const mine = JSON.parse(next.slice(7));
     const theirs = web.get(id);
     if (theirs && theirs !== mine) {
