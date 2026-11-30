@@ -231,11 +231,13 @@ msgstr "{0} is calling the group"
 
 #. placeholder {0}: fields.members
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{0} member"
 msgstr "{0} member"
 
 #. placeholder {0}: fields.members
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "{0} members"
 
@@ -358,6 +360,8 @@ msgstr "{count, plural, one {# selected} other {# selected}}"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
 #: src/ui/app/ServerPanel.tsx
+#: src/ui/home/HomePage.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{count} unread"
 msgstr "{count} unread"
 
@@ -854,6 +858,7 @@ msgid "a friend"
 msgstr "a friend"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "A friend sent you a link? Paste it here."
 msgstr "A friend sent you a link? Paste it here."
 
@@ -1212,6 +1217,7 @@ msgstr "Add a file to \"{label}\"."
 
 #: src/app/(app)/friends.tsx
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "Add a friend"
 
@@ -1242,6 +1248,10 @@ msgstr "Add a question"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Add a role question"
 msgstr "Add a role question"
+
+#: src/ui/home/HomePage.tsx
+msgid "Add a server"
+msgstr "Add a server"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Add a server icon"
@@ -1276,6 +1286,7 @@ msgid "Add at least two answers."
 msgstr "Add at least two answers."
 
 #: src/app/(app)/bot/[id].tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "Add bot"
 msgstr "Add bot"
@@ -1286,6 +1297,7 @@ msgstr "Add file"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Add friend"
@@ -1343,6 +1355,10 @@ msgstr "Add people by their username to chat, call and play together."
 #: src/chat/MessageSheet.tsx
 msgid "Add reaction"
 msgstr "Add reaction"
+
+#: src/ui/profile/ProfileSections.tsx
+msgid "Add role"
+msgstr "Add role"
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -1539,6 +1555,10 @@ msgstr "All commands"
 #: src/ui/designs/Creators.tsx
 msgid "All creators"
 msgstr "All creators"
+
+#: src/ui/home/HomePage.tsx
+msgid "All designs"
+msgstr "All designs"
 
 #: src/app/(app)/friends.tsx
 msgid "All friends"
@@ -2446,6 +2466,7 @@ msgid "Browse Discover"
 msgstr "Browse Discover"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Browse servers by what you enjoy."
 msgstr "Browse servers by what you enjoy."
 
@@ -2497,6 +2518,7 @@ msgstr "Bunny Ears"
 msgid "Busiest channels"
 msgstr "Busiest channels"
 
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Busy"
 msgstr "Busy"
@@ -3355,6 +3377,7 @@ msgstr "clips"
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
 #: src/ui/notices/PolicySheet.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileSheet.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
@@ -3766,6 +3789,7 @@ msgid "Contribute a language"
 msgstr "Contribute a language"
 
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "Conversations"
 
@@ -3987,6 +4011,7 @@ msgstr "Create a new category"
 
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Create a new group"
 msgstr "Create a new group"
 
@@ -4068,6 +4093,7 @@ msgid "Create webhook"
 msgstr "Create webhook"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Create your server"
 msgstr "Create your server"
 
@@ -4124,6 +4150,7 @@ msgid "Creator program"
 msgstr "Creator program"
 
 #: src/ui/designs/Header.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Creator Studio"
 msgstr "Creator Studio"
 
@@ -4577,6 +4604,7 @@ msgstr "Design suspended"
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/designs/Header.tsx
 #: src/ui/designs/Screen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Designs"
 msgstr "Designs"
 
@@ -4600,6 +4628,7 @@ msgid "Details"
 msgstr "Details"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/settings/userSections.ts
 msgid "Developer Portal"
 msgstr "Developer Portal"
@@ -4667,6 +4696,10 @@ msgstr "Direct message for a warning"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct message when a ticket closes"
 msgstr "Direct message when a ticket closes"
+
+#: src/ui/home/HomeSidebar.tsx
+msgid "Direct messages"
+msgstr "Direct messages"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct messages to the bot open a ticket"
@@ -5629,6 +5662,7 @@ msgid "Find a channel"
 msgstr "Find a channel"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Find a community"
 msgstr "Find a community"
 
@@ -5726,6 +5760,7 @@ msgstr "Flower Crown"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
 msgstr "Focus"
@@ -5898,6 +5933,7 @@ msgstr "Friend"
 
 #: src/app/(app)/notifications.tsx
 #: src/notifications/push.ts
+#: src/ui/home/HomeSidebar.tsx
 msgid "Friend requests"
 msgstr "Friend requests"
 
@@ -5908,6 +5944,7 @@ msgstr "Friend requests you send or receive wait here."
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5921,6 +5958,10 @@ msgstr "Friends and server members"
 #: src/app/(app)/friends.tsx
 msgid "Friends filter"
 msgstr "Friends filter"
+
+#: src/ui/home/HomePage.tsx
+msgid "Friends online"
+msgstr "Friends online"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Friends only"
@@ -6137,6 +6178,10 @@ msgstr "Ginger Cat Ears"
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "Give back"
+
+#: src/ui/home/HomePage.tsx
+msgid "Give feedback"
+msgstr "Give feedback"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Give it to everyone anyway"
@@ -6568,6 +6613,9 @@ msgid "Hold for options"
 msgstr "Hold for options"
 
 #: src/ui/app/Rail.tsx
+#: src/ui/designs/Header.tsx
+#: src/ui/home/HomePage.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Home"
 msgstr "Home"
 
@@ -6643,6 +6691,7 @@ msgstr "Icon"
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
 msgstr "Idle"
@@ -7027,6 +7076,7 @@ msgid "Join the waiting list"
 msgstr "Join the waiting list"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/invite/CreateServer.tsx
 msgid "Join with an invite"
 msgstr "Join with an invite"
@@ -8263,6 +8313,7 @@ msgstr "Mentions, {mentions} unread"
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -8271,8 +8322,10 @@ msgstr "Mentions, {mentions} unread"
 msgid "Message"
 msgstr "Message"
 
+#. placeholder {0}: fields.name
 #. placeholder {0}: head ? head.name : ""
 #: src/app/(app)/channel/[id].tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "Message {0}"
@@ -8508,6 +8561,7 @@ msgid "Moonlit Roofs"
 msgstr "Moonlit Roofs"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
@@ -8658,6 +8712,7 @@ msgstr "My data"
 #: src/ui/app/YouSheet.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "My events"
 msgstr "My events"
 
@@ -8774,6 +8829,10 @@ msgstr "New event"
 #: src/ui/server/ServerSheet.tsx
 msgid "New folder"
 msgstr "New folder"
+
+#: src/ui/home/HomePage.tsx
+msgid "New from creators"
+msgstr "New from creators"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "new image"
@@ -9557,6 +9616,7 @@ msgstr "Official Zrzur server"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "Offline"
@@ -9684,6 +9744,7 @@ msgstr "One-time backup codes for when you can't use your authenticator."
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Online"
 msgstr "Online"
@@ -9939,6 +10000,7 @@ msgstr "Open server settings"
 #: src/chat/rich/VoiceRecorder.tsx
 #: src/lib/permissions.ts
 #: src/notifications/PushSettings.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Open settings"
 msgstr "Open settings"
 
@@ -10813,6 +10875,7 @@ msgstr "Private images"
 
 #: src/app/(app)/profile/[id].tsx
 #: src/ui/designs/Mirror.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/user/Profile.tsx
 #: src/ui/settings/userSections.ts
@@ -12196,6 +12259,7 @@ msgstr "Saved messages couldn't load. Try again soon."
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/inbox/InboxEntry.tsx
 msgid "Saved notes"
 msgstr "Saved notes"
@@ -12285,6 +12349,7 @@ msgstr "Script"
 
 #: src/app/(app)/friends.tsx
 #: src/chat/interactions/SelectSheet.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Search"
 msgstr "Search"
@@ -12440,6 +12505,7 @@ msgid "Security issue (private)"
 msgstr "Security issue (private)"
 
 #: src/ui/discover/Cards.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/profile/ProfileTiles.tsx
 msgid "See all"
 msgstr "See all"
@@ -12518,6 +12584,7 @@ msgid "Send a bug or a private security report to the Zrzur team and follow its 
 msgstr "Send a bug or a private security report to the Zrzur team and follow its status. Verified reports earn Bug Hunter."
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Send a request by username."
 msgstr "Send a request by username."
 
@@ -13205,6 +13272,10 @@ msgstr "Some channels here can be seen by people outside this category"
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Some of the values are not valid."
+
+#: src/ui/home/HomePage.tsx
+msgid "Some of your friends are online."
+msgstr "Some of your friends are online."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Some permissions are missing"
@@ -15372,6 +15443,7 @@ msgstr "unpinned a message by {author} in {channel}"
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/ConversationList.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Unread"
 msgstr "Unread"
 
@@ -15835,6 +15907,11 @@ msgstr "View channel"
 msgid "View currently active bug reports here."
 msgstr "View currently active bug reports here."
 
+#: src/ui/profile/ProfileCard.tsx
+#: src/ui/profile/ProfileView.tsx
+msgid "View full profile"
+msgstr "View full profile"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "View on {name}"
 msgstr "View on {name}"
@@ -16001,6 +16078,10 @@ msgstr "Waiting for Twitch: the name shows again once Twitch answers."
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Waiting for voice state…"
 msgstr "Waiting for voice state…"
+
+#: src/ui/home/HomePage.tsx
+msgid "Waiting for you"
+msgstr "Waiting for you"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Waiting list"
@@ -16238,6 +16319,10 @@ msgstr "Welcome & Goodbye"
 #: src/app/(auth)/login.tsx
 msgid "Welcome back"
 msgstr "Welcome back"
+
+#: src/ui/home/HomePage.tsx
+msgid "Welcome back to Zrzur."
+msgstr "Welcome back to Zrzur."
 
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Welcome back, {userName}. Member since {since}."
@@ -17214,6 +17299,7 @@ msgid "Your collection"
 msgstr "Your collection"
 
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Your conversations will appear here. Start a group or find a friend to begin."
 msgstr "Your conversations will appear here. Start a group or find a friend to begin."
 
@@ -17300,6 +17386,7 @@ msgid "Your nameplate shows behind your name in member lists."
 msgstr "Your nameplate shows behind your name in member lists."
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Your people are one step away."
 msgstr "Your people are one step away."
 
@@ -17350,6 +17437,10 @@ msgstr "Your server is where you and your friends hang out. Start from scratch o
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server isn't on Discover"
 msgstr "Your server isn't on Discover"
+
+#: src/ui/home/HomePage.tsx
+msgid "Your servers"
+msgstr "Your servers"
 
 #: src/app/(auth)/login.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."

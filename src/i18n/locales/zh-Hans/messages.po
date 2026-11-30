@@ -231,11 +231,13 @@ msgstr "{0} 正在呼叫群组"
 
 #. placeholder {0}: fields.members
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{0} member"
 msgstr "{0} 位成员"
 
 #. placeholder {0}: fields.members
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "{0} 位成员"
 
@@ -358,6 +360,8 @@ msgstr "{count, plural, other {已选 #}}"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
 #: src/ui/app/ServerPanel.tsx
+#: src/ui/home/HomePage.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "{count} unread"
 msgstr "{count} 条未读"
 
@@ -854,6 +858,7 @@ msgid "a friend"
 msgstr "一位好友"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "A friend sent you a link? Paste it here."
 msgstr "好友给你发了链接？粘贴到这里。"
 
@@ -1212,6 +1217,7 @@ msgstr "向“{label}”添加文件。"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "添加好友"
 
@@ -1242,6 +1248,10 @@ msgstr "添加问题"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Add a role question"
 msgstr "添加角色问题"
+
+#: src/ui/home/HomePage.tsx
+msgid "Add a server"
+msgstr "添加服务器"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Add a server icon"
@@ -1276,6 +1286,7 @@ msgid "Add at least two answers."
 msgstr "请至少添加两个选项。"
 
 #: src/app/(app)/bot/[id].tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "Add bot"
 msgstr "添加机器人"
@@ -1286,6 +1297,7 @@ msgstr "添加文件"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Add friend"
@@ -1343,6 +1355,10 @@ msgstr "通过用户名添加好友,一起聊天、通话和玩游戏。"
 #: src/chat/MessageSheet.tsx
 msgid "Add reaction"
 msgstr "添加表情回应"
+
+#: src/ui/profile/ProfileSections.tsx
+msgid "Add role"
+msgstr ""
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -1539,6 +1555,10 @@ msgstr "所有命令"
 #: src/ui/designs/Creators.tsx
 msgid "All creators"
 msgstr "所有创作者"
+
+#: src/ui/home/HomePage.tsx
+msgid "All designs"
+msgstr "所有设计"
 
 #: src/app/(app)/friends.tsx
 msgid "All friends"
@@ -2446,6 +2466,7 @@ msgid "Browse Discover"
 msgstr "浏览“发现”"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Browse servers by what you enjoy."
 msgstr "按你的兴趣浏览服务器。"
 
@@ -2497,6 +2518,7 @@ msgstr "兔耳朵"
 msgid "Busiest channels"
 msgstr "最活跃的频道"
 
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Busy"
 msgstr "忙碌"
@@ -3355,6 +3377,7 @@ msgstr "短片"
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
 #: src/ui/notices/PolicySheet.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileSheet.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
@@ -3766,6 +3789,7 @@ msgid "Contribute a language"
 msgstr "贡献语言"
 
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "对话"
 
@@ -3987,6 +4011,7 @@ msgstr "创建新分类"
 
 #: src/app/(app)/new-group.tsx
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Create a new group"
 msgstr "创建新群组"
 
@@ -4068,6 +4093,7 @@ msgid "Create webhook"
 msgstr "创建 Webhook"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Create your server"
 msgstr "创建你的服务器"
 
@@ -4124,6 +4150,7 @@ msgid "Creator program"
 msgstr "创作者计划"
 
 #: src/ui/designs/Header.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Creator Studio"
 msgstr "创作者工作室"
 
@@ -4577,6 +4604,7 @@ msgstr "设计已被暂停"
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/designs/Header.tsx
 #: src/ui/designs/Screen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Designs"
 msgstr "设计"
 
@@ -4600,6 +4628,7 @@ msgid "Details"
 msgstr "详情"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/settings/userSections.ts
 msgid "Developer Portal"
 msgstr "开发者门户"
@@ -4667,6 +4696,10 @@ msgstr "警告时发送的私信"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct message when a ticket closes"
 msgstr "工单关闭时发送的私信"
+
+#: src/ui/home/HomeSidebar.tsx
+msgid "Direct messages"
+msgstr "私信"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct messages to the bot open a ticket"
@@ -5629,6 +5662,7 @@ msgid "Find a channel"
 msgstr "查找频道"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Find a community"
 msgstr "寻找社区"
 
@@ -5726,6 +5760,7 @@ msgstr "花冠"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Focus"
 msgstr "专注"
@@ -5898,6 +5933,7 @@ msgstr "好友"
 
 #: src/app/(app)/notifications.tsx
 #: src/notifications/push.ts
+#: src/ui/home/HomeSidebar.tsx
 msgid "Friend requests"
 msgstr "好友请求"
 
@@ -5908,6 +5944,7 @@ msgstr "你发送或收到的好友请求会在这里等待。"
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5921,6 +5958,10 @@ msgstr "好友和服务器成员"
 #: src/app/(app)/friends.tsx
 msgid "Friends filter"
 msgstr "好友筛选"
+
+#: src/ui/home/HomePage.tsx
+msgid "Friends online"
+msgstr "在线好友"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Friends only"
@@ -6137,6 +6178,10 @@ msgstr "橘猫耳朵"
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "交回"
+
+#: src/ui/home/HomePage.tsx
+msgid "Give feedback"
+msgstr "提供反馈"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Give it to everyone anyway"
@@ -6568,6 +6613,9 @@ msgid "Hold for options"
 msgstr "长按查看选项"
 
 #: src/ui/app/Rail.tsx
+#: src/ui/designs/Header.tsx
+#: src/ui/home/HomePage.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Home"
 msgstr "主页"
 
@@ -6643,6 +6691,7 @@ msgstr "图标"
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Idle"
 msgstr "离开"
@@ -7027,6 +7076,7 @@ msgid "Join the waiting list"
 msgstr "加入候补名单"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/invite/CreateServer.tsx
 msgid "Join with an invite"
 msgstr "通过邀请加入"
@@ -8263,6 +8313,7 @@ msgstr ""
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -8271,8 +8322,10 @@ msgstr ""
 msgid "Message"
 msgstr "消息"
 
+#. placeholder {0}: fields.name
 #. placeholder {0}: head ? head.name : ""
 #: src/app/(app)/channel/[id].tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "Message {0}"
@@ -8508,6 +8561,7 @@ msgid "Moonlit Roofs"
 msgstr "月下屋顶"
 
 #: src/app/(app)/friends.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
@@ -8658,6 +8712,7 @@ msgstr "我的数据"
 #: src/ui/app/YouSheet.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "My events"
 msgstr "我的活动"
 
@@ -8774,6 +8829,10 @@ msgstr "新建活动"
 #: src/ui/server/ServerSheet.tsx
 msgid "New folder"
 msgstr "新建文件夹"
+
+#: src/ui/home/HomePage.tsx
+msgid "New from creators"
+msgstr "创作者的新作"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "new image"
@@ -9557,6 +9616,7 @@ msgstr "Zrzur 官方服务器"
 
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Offline"
 msgstr "离线"
@@ -9684,6 +9744,7 @@ msgstr "一次性备用代码，在你无法使用验证器时使用。"
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/designs/Mirror.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Online"
 msgstr "在线"
@@ -9939,6 +10000,7 @@ msgstr "打开服务器设置"
 #: src/chat/rich/VoiceRecorder.tsx
 #: src/lib/permissions.ts
 #: src/notifications/PushSettings.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Open settings"
 msgstr "打开设置"
 
@@ -10813,6 +10875,7 @@ msgstr "私密图片"
 
 #: src/app/(app)/profile/[id].tsx
 #: src/ui/designs/Mirror.tsx
+#: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/user/Profile.tsx
 #: src/ui/settings/userSections.ts
@@ -12196,6 +12259,7 @@ msgstr "无法加载已保存的消息。请稍后重试。"
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 #: src/ui/inbox/InboxEntry.tsx
 msgid "Saved notes"
 msgstr "已保存的笔记"
@@ -12285,6 +12349,7 @@ msgstr "手写体"
 
 #: src/app/(app)/friends.tsx
 #: src/chat/interactions/SelectSheet.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Search"
 msgstr "搜索"
@@ -12440,6 +12505,7 @@ msgid "Security issue (private)"
 msgstr "安全问题(私密)"
 
 #: src/ui/discover/Cards.tsx
+#: src/ui/home/HomePage.tsx
 #: src/ui/profile/ProfileTiles.tsx
 msgid "See all"
 msgstr "查看全部"
@@ -12518,6 +12584,7 @@ msgid "Send a bug or a private security report to the Zrzur team and follow its 
 msgstr "向 Zrzur 团队发送错误或私密安全报告并跟踪状态。经核实的报告可获得漏洞猎人徽章。"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Send a request by username."
 msgstr "按用户名发送请求。"
 
@@ -13205,6 +13272,10 @@ msgstr "此处部分频道可被此分类之外的人看到"
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "部分值无效。"
+
+#: src/ui/home/HomePage.tsx
+msgid "Some of your friends are online."
+msgstr "你的一些好友在线。"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Some permissions are missing"
@@ -15372,6 +15443,7 @@ msgstr "取消置顶了 {author} 在 {channel} 的一条消息"
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/ConversationList.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Unread"
 msgstr "未读"
 
@@ -15835,6 +15907,11 @@ msgstr "查看频道"
 msgid "View currently active bug reports here."
 msgstr "在此处查看当前活跃的错误报告。"
 
+#: src/ui/profile/ProfileCard.tsx
+#: src/ui/profile/ProfileView.tsx
+msgid "View full profile"
+msgstr "查看完整资料"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "View on {name}"
 msgstr ""
@@ -16001,6 +16078,10 @@ msgstr "正在等待 Twitch：Twitch 响应后将再次显示名称。"
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Waiting for voice state…"
 msgstr "正在等待语音状态…"
+
+#: src/ui/home/HomePage.tsx
+msgid "Waiting for you"
+msgstr "等你处理"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Waiting list"
@@ -16238,6 +16319,10 @@ msgstr "欢迎与告别"
 #: src/app/(auth)/login.tsx
 msgid "Welcome back"
 msgstr "欢迎回来"
+
+#: src/ui/home/HomePage.tsx
+msgid "Welcome back to Zrzur."
+msgstr "欢迎回到 Zrzur。"
 
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Welcome back, {userName}. Member since {since}."
@@ -17214,6 +17299,7 @@ msgid "Your collection"
 msgstr "你的收藏"
 
 #: src/ui/app/ConversationList.tsx
+#: src/ui/home/HomeSidebar.tsx
 msgid "Your conversations will appear here. Start a group or find a friend to begin."
 msgstr "你的对话会显示在这里。创建群组或找一位好友即可开始。"
 
@@ -17300,6 +17386,7 @@ msgid "Your nameplate shows behind your name in member lists."
 msgstr "你的铭牌会显示在成员列表中你的名字后面。"
 
 #: src/ui/home/FirstScreen.tsx
+#: src/ui/home/HomePage.tsx
 msgid "Your people are one step away."
 msgstr "你的朋友近在咫尺。"
 
@@ -17350,6 +17437,10 @@ msgstr "你的服务器是你和朋友们相聚的地方。从零开始，或选
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server isn't on Discover"
 msgstr "你的服务器不在“发现”中"
+
+#: src/ui/home/HomePage.tsx
+msgid "Your servers"
+msgstr "你的服务器"
 
 #: src/app/(auth)/login.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
