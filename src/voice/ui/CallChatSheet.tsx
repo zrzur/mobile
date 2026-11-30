@@ -33,6 +33,7 @@ import { haptics } from "@/ui/kit/haptics";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
 import { radius } from "@/theme/tokens";
+import { isWide } from "@/ui/app/useWide";
 
 type ListRow = ChatRow | ExtraRow<never>;
 
@@ -56,7 +57,7 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
   const reduce = useReduceMotion();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const tablet = width >= 768;
+  const tablet = isWide(width, height);
   const [mounted, setMounted] = useState(visible);
   if (visible && !mounted) setMounted(true);
   const panelHeight = Math.round(tablet ? Math.min(height * 0.8, 820) : (height - insets.top) * PHONE_SHARE);

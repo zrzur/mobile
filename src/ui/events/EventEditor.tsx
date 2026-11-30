@@ -262,6 +262,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     <Modal
       visible
       animationType="slide"
+      supportedOrientations={["portrait", "portrait-upside-down", "landscape-left", "landscape-right"]}
       presentationStyle={ios ? "pageSheet" : "fullScreen"}
       allowSwipeDismissal={!dirty}
       onRequestClose={close}
