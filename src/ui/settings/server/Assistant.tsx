@@ -88,7 +88,7 @@ export function AssistantPage({ server, onBack }: { server: Server; onBack: () =
   return (
     <SettingsPage title={t`Zrzur Assistant`} backLabel={t`Apps`} onBack={onBack} testID="server-assistant">
       {!manage ? (
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {t`Only people who manage the server can change this.`}
         </AText>
       ) : (
@@ -161,7 +161,7 @@ function Connected({ server, onBack, onExpired }: { server: Server; onBack: () =
       {loadError ? (
         loadError instanceof AssistantError && loadError.status === 404 ? (
           <View style={{ gap: 8, alignItems: "flex-start" }}>
-            <AText size={13} line={20} color={palette.muted}>
+            <AText variant="smallLoose" color={palette.muted}>
               {t`Add Zrzur Assistant to this server first.`}
             </AText>
             <Button size="sm" variant="tonal" label={t`Add it`} onPress={() => router.push(`/bot/${ASSISTANT!.botId}` as never)} />
@@ -227,7 +227,7 @@ function Connected({ server, onBack, onExpired }: { server: Server; onBack: () =
           {state.overview.changes.length ? (
             <View style={{ gap: 4 }}>
               {state.overview.changes.map((change, index) => (
-                <AText key={`${change.at}-${index}`} autoDir size={13} line={18} color={palette.muted}>
+                <AText key={`${change.at}-${index}`} autoDir variant="small" color={palette.muted}>
                   {`${new Date(change.at).toLocaleString()} ${change.what}`}
                 </AText>
               ))}
@@ -360,7 +360,7 @@ function ModulePage({
             <Muted>{t`Leave a box empty to use the standard text.`}</Muted>
             {module.messages.map((message) => (
               <View key={message.key} style={{ gap: 8 }}>
-                <AText size={15} line={20} weight="semibold" color={palette.fg}>
+                <AText variant="bodyTight" weight="semibold" color={palette.fg}>
                   {words.messages[message.key] ?? message.key}
                 </AText>
                 {LANGUAGES.map(([lang, language]) => (
@@ -413,7 +413,7 @@ function ModulePage({
 function Muted({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <AText size={13} line={20} color={palette.muted}>
+    <AText variant="smallLoose" color={palette.muted}>
       {children}
     </AText>
   );

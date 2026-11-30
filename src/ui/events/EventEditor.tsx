@@ -4,12 +4,12 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, Modal, Platform, Pressable, ScrollView, View } from "react-native";
+import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-native";
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/ui/kit/Chip";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
-import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { confirmDiscard } from "@/ui/kit/leaveGuard";
 
 import { describeError } from "@/auth/errorText";
@@ -39,6 +39,7 @@ import {
 import { DateTimeField } from "./DateTimeField";
 import { createEvent, editEvent } from "./eventsStore";
 import type { AttendeeList, EventPlace, EventRepeat, ServerEvent } from "./types";
+import { radius } from "@/theme/tokens";
 
 type PlaceKind = EventPlace["type"];
 type Repeat = EventRepeat | "None";
@@ -49,11 +50,11 @@ function Section({ title, description, children }: { title: string; description?
   return (
     <View style={{ gap: 12 }}>
       <View style={{ gap: 4 }}>
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {title}
         </AText>
         {description ? (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {description}
           </AText>
         ) : null}
@@ -238,7 +239,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
         flex: kindOf === "text" ? 0 : 1,
         minHeight: 44,
         paddingHorizontal: 14,
-        borderRadius: 10,
+        borderRadius: radius.md,
         alignItems: "center",
         justifyContent: "center",
         flexDirection: "row",
@@ -247,7 +248,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
       })}
     >
       {saving && kindOf === "primary" ? <ActivityIndicator size="small" color={palette.onAccent} /> : null}
-      <AText size={15} line={20} weight="semibold" color={kindOf === "primary" ? palette.onAccent : palette.fg}>
+      <AText variant="bodyTight" weight="semibold" color={kindOf === "primary" ? palette.onAccent : palette.fg}>
         {label}
       </AText>
     </Pressable>
@@ -261,6 +262,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     <Modal
       visible
       animationType="slide"
+      supportedOrientations={["portrait", "portrait-upside-down", "landscape-left", "landscape-right"]}
       presentationStyle={ios ? "pageSheet" : "fullScreen"}
       allowSwipeDismissal={!dirty}
       onRequestClose={close}
@@ -276,12 +278,12 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
       >
         <KeyboardSafeScreen inset={insets.bottom}>
           <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>
-            <AText size={16} line={20} weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+            <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
               {existing ? t`Edit event` : t`New event`}
             </AText>
             <HeaderButton icon="x" label={t`Close`} onPress={close} />
           </View>
-          <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 32 }} {...keyboardScrollProps}>
+          <KeyboardScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 32 }}>
             <Section title={t`Details`}>
               {!existing ? (
                 <Choices
@@ -349,16 +351,16 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                       onPress={() => setChannel(c.id)}
                       style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 10, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                     >
-                      <Icon name={kind === "Voice" ? "speaker-high" : "hash"} size={18} color={palette.iconNeutral} />
-                      <AText autoDir size={16} line={22} color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                      <Icon name={kind === "Voice" ? "speaker-high" : "hash"} size="menu" color={palette.iconNeutral} />
+                      <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                         {c.name}
                       </AText>
-                      {chosenChannel === c.id ? <Icon name="check-circle" size={18} color={palette.accentText} /> : null}
+                      {chosenChannel === c.id ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
                     </Pressable>
                   ))}
                 </RowGroup>
               ) : (
-                <AText size={14} line={20} color={palette.fg2}>
+                <AText variant="label" color={palette.fg2}>
                   {kind === "Voice" ? t`This server has no voice channel you can see.` : t`This server has no text channel you can see.`}
                 </AText>
               )}
@@ -370,14 +372,14 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 accessibilityRole="button"
                 accessibilityLabel={coverUri ? t`Change the cover` : t`Upload a cover picture`}
                 onPress={() => void pickCover()}
-                style={{ aspectRatio: 16 / 9, borderRadius: 14, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center", gap: 8 }}
+                style={{ aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center", gap: 8 }}
               >
                 {coverUri ? (
                   <Image source={{ uri: coverUri }} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
                 ) : (
                   <>
-                    <Icon name="image" size={28} color={palette.muted} />
-                    <AText size={14} line={20} color={palette.muted}>
+                    <Icon name="image" size="hero" color={palette.muted} />
+                    <AText variant="label" color={palette.muted}>
                       {t`No cover yet`}
                     </AText>
                   </>
@@ -401,7 +403,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
 
             <Section title={t`Who sees it`}>
               {invitedOnly ? (
-                <AText size={14} line={20} color={palette.fg2}>
+                <AText variant="label" color={palette.fg2}>
                   {t`Only the invited people see this event.`}
                 </AText>
               ) : (
@@ -426,12 +428,12 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                             onPress={() => setRoles(on ? roles.filter((x) => x !== r.id) : [...roles, r.id])}
                             style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 10, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                           >
-                            <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: r.colour && /^#[0-9a-f]{3,8}$/i.test(r.colour) ? r.colour : palette.muted }} />
-                            <AText autoDir size={16} line={22} color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                            <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: r.colour && /^#[0-9a-f]{3,8}$/i.test(r.colour) ? r.colour : palette.muted }} />
+                            <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                               {r.name}
                             </AText>
-                            <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: on ? "transparent" : palette.borderStrong, backgroundColor: on ? palette.accent : palette.field, alignItems: "center", justifyContent: "center" }}>
-                              {on ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+                            <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 1, borderColor: on ? "transparent" : palette.borderStrong, backgroundColor: on ? palette.accent : palette.field, alignItems: "center", justifyContent: "center" }}>
+                              {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
                             </View>
                           </Pressable>
                         );
@@ -476,22 +478,22 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
             </Section>
 
             {problem && problem !== "title" ? (
-              <View testID="server-event-problem" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size={18} color={palette.danger} />
-                <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+              <View testID="server-event-problem" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                <Icon name="warning-circle" size="menu" color={palette.danger} />
+                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                   {problemText(problem) ?? ""}
                 </AText>
               </View>
             ) : null}
             {error ? (
-              <View testID="server-event-error" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size={18} color={palette.danger} />
-                <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+              <View testID="server-event-error" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                <Icon name="warning-circle" size="menu" color={palette.danger} />
+                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                   {error}
                 </AText>
               </View>
             ) : null}
-          </ScrollView>
+          </KeyboardScrollView>
           <View style={{ flexDirection: "row", gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             {footerButton(t`Cancel`, close, "text", "server-event-cancel")}
             {!existing ? footerButton(t({ message: "Save draft", context: "event editor" }), () => void save(true), "secondary", "server-event-draft") : null}

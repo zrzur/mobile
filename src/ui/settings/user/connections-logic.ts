@@ -29,8 +29,12 @@ export type LinkedGame = {
   achievements_unlocked?: number;
   achievements_total?: number;
   icon_url?: string;
+  header_url?: string;
   store_url: string;
 };
+
+/** One of the latest unlocked achievements (web LinkedAchievement) */
+export type LinkedAchievement = { appid: number; game: string; name: string; description?: string; icon_url?: string; unlocked_on: string };
 
 export type LinkedRepo = { id: number; name: string; description?: string; language?: string; stars: number; url: string };
 
@@ -44,6 +48,8 @@ export type LinkedAccount = {
   game_count?: number;
   total_hours?: number;
   games?: LinkedGame[];
+  /** newest first */
+  achievements?: LinkedAchievement[];
   hidden_titles?: number[];
   live?: boolean;
   live_title?: string;
@@ -85,6 +91,16 @@ export function serviceReturnFields(url: string): { state: string; code: string;
 }
 
 /** Whole days left until `until` (Battle.net: confirm within n days) */
+/**
+ * Others see it: shown, not expired, and Twitch and GitHub also wait for the
+ * consent in use (web ServiceLinked onProfile). Steam shows while switched on.
+ */
+export function onProfile(account: { service: ServiceId; shown: boolean; expires_at?: number; consent_current?: boolean }, now: number): boolean {
+  if (account.service === "steam") return account.shown;
+  const expired = account.expires_at !== undefined && now >= account.expires_at;
+  return account.shown && !expired && !(account.service !== "battlenet" && needsConsent(account));
+}
+
 export function daysLeft(until: number, now: number): number {
   return Math.max(0, Math.ceil((until - now) / 86_400_000));
 }

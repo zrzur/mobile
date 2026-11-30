@@ -22,6 +22,7 @@ import { Button } from "@/ui/kit";
 import { DateMark } from "./EventCard";
 import { eventTimes, isInvitationCode, isSharePath } from "./eventFormat";
 import { acceptEventInvitation, type EventLinkPreview, fetchEventLink } from "./eventsStore";
+import { radius } from "@/theme/tokens";
 
 const goEvent = (server: string, event: string) => router.replace({ pathname: "/event/[id]", params: { id: event, server } });
 
@@ -43,11 +44,11 @@ function Gone({ title, text }: { title: string; text: string }) {
   return (
     <>
       <View style={{ alignItems: "center", gap: 8 }}>
-        <Icon name="calendar" size={32} color={palette.fg2} />
-        <AText size={20} line={28} weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
+        <Icon name="calendar" size="empty" color={palette.fg2} />
+        <AText variant="heading" weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
           {title}
         </AText>
-        <AText size={13} line={20} color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="smallLoose" color={palette.fg2} style={{ textAlign: "center" }}>
           {text}
         </AText>
       </View>
@@ -108,33 +109,33 @@ export function EventLinkScreen({ path }: { path: string }) {
   const quiet = preview.status === "Cancelled" || preview.status === "Completed";
   return (
     <Frame testID="event-link-page">
-      <View testID="event-link-ticket" style={{ flexDirection: "row", gap: 16, padding: 16, borderRadius: 14, backgroundColor: palette.field, alignItems: "flex-start" }}>
+      <View testID="event-link-ticket" style={{ flexDirection: "row", gap: 16, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "flex-start" }}>
         <DateMark startsAt={preview.starts_at} quiet={quiet} />
         <View style={{ flex: 1, gap: 6, minWidth: 0 }}>
-          <AText autoDir size={13} line={18} weight="semibold" color={palette.fg2}>
+          <AText autoDir variant="small" weight="semibold" color={palette.fg2}>
             {preview.server_name}
           </AText>
-          <AText autoDir size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <AText autoDir variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {preview.title}
           </AText>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Icon name="calendar" size={16} color={palette.fg2} />
-            <AText size={15} line={22} color={palette.fg2} style={{ flexShrink: 1 }}>
+            <Icon name="calendar" size="md" color={palette.fg2} />
+            <AText variant="body" color={palette.fg2} style={{ flexShrink: 1 }}>
               {eventTimes(preview, i18n.locale)}
             </AText>
           </View>
           {preview.status === "Cancelled" ? (
-            <AText size={15} line={22} color={palette.warningText}>
+            <AText variant="body" color={palette.warningText}>
               {t`This event was called off.`}
             </AText>
           ) : preview.status === "Completed" ? (
-            <AText size={15} line={22} color={palette.warningText}>
+            <AText variant="body" color={palette.warningText}>
               {t`This event is over`}
             </AText>
           ) : null}
         </View>
       </View>
-      <AText size={13} line={20} color={palette.fg2}>
+      <AText variant="smallLoose" color={palette.fg2}>
         {t`Members of the server see the whole event and can answer it.`}
       </AText>
       <View style={{ alignItems: "center" }}>

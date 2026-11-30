@@ -1,18 +1,25 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel, Server } from "@zrzur/sdk/solid";
-import { router } from "expo-router";
+import { type Href, router } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
-import { type HostInstance, Pressable, View } from "react-native";
+import { type HostInstance, View } from "react-native";
 import Animated, { useAnimatedRef, useAnimatedScrollHandler } from "react-native-reanimated";
 
+import { openFromMenu } from "./openFromMenu";
 import { useWide } from "./useWide";
+import { lastOpened } from "./lastServer";
 
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useServer } from "@/client/hooks";
+import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ServerSheet } from "@/ui/server/ServerSheet";
 import { buzz } from "@/ui/kit/haptics";
 import { PressScale } from "@/ui/kit/Press";
+import { AText } from "@/ui/kit/Text";
+import Constants from "expo-constants";
+import { resolveReleaseChannel } from "@/ui/settings/user/buildInfo";
+import { channelRoute } from "@/ui/forum/channelRoute";
 import { serverHomeRoute } from "@/ui/server/home";
 import { FolderGhost, FolderTile, useRailEntries } from "@/ui/server/RailFolders";
 import { RailDraggable, RailDragProvider, RailDropIndicator, RailGhost, useRailA11y, useRailDrag, useRailDragController } from "@/ui/server/RailDrag";
@@ -24,8 +31,29 @@ import { newUlid } from "@/ui/server/ulid";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
 import { ChromeScale } from "../kit/fontScale";
-import { AText } from "../kit/Text";
 import { Logo } from "../Logo";
+
+import { MentionDot, StateBar, UnreadDot, type VoiceMark, VoiceDot } from "./railMarks";
+import { radius } from "@/theme/tokens";
+
+/** The release this build belongs to (web CONFIGURATION.RELEASE_CHANNEL; read as Settings reads it) */
+const RELEASE_CHANNEL = resolveReleaseChannel(
+  ((Constants.expoConfig?.extra ?? {}) as { releaseChannel?: string }).releaseChannel ?? process.env.EXPO_PUBLIC_RELEASE_CHANNEL,
+);
+
+/**
+ * Where a server opens beside its channels on a tablet (web ServerHome):
+ * its lobby, else the channel opened there last, else its default channel.
+ */
+function wideServerRoute(server: Server | undefined): Href | undefined {
+  if (!server) return undefined;
+  const lobby = serverHomeRoute(server);
+  if (lobby) return lobby;
+  const last = lastOpened.get(server.id);
+  const channel = (last ? server.channels.find((c) => c.id === last) : undefined) ?? server.defaultChannel;
+  if (!channel || channel.serverId !== server.id) return undefined;
+  return channel.isVoice ? { pathname: "/voice/[id]", params: { id: channel.id } } : channelRoute({ id: channel.id, isForum: channel.isForum, isThread: channel.isThread });
+}
 
 /** Mentions in a server's channels that are not muted */
 export function serverMentions(server: Server): number {
@@ -34,80 +62,6 @@ export function serverMentions(server: Server): number {
     if (!channel.muted) count += channel.mentions?.size ?? 0;
   }
   return count;
-}
-
-/** The 3 px bar on the inline-start edge: 8 tall unread, 32 tall selected */
-function StateBar({ state }: { state: "selected" | "unread" | null }) {
-  const { palette } = useTheme();
-  if (!state) return null;
-  return (
-    <View
-      style={{
-        position: "absolute",
-        start: -9,
-        top: "50%",
-        width: 3,
-        height: state === "selected" ? 32 : 8,
-        marginTop: state === "selected" ? -16 : -4,
-        borderTopEndRadius: 4,
-        borderBottomEndRadius: 4,
-        backgroundColor: state === "selected" ? palette.accent : palette.unread,
-      }}
-    />
-  );
-}
-
-/** The mention count dot at the top end of a rail tile */
-function MentionDot({ count }: { count: number }) {
-  const { palette } = useTheme();
-  if (count <= 0) return null;
-  return (
-    <View
-      style={{
-        position: "absolute",
-        top: -2,
-        end: -2,
-        minWidth: 16,
-        height: 16,
-        paddingHorizontal: 4,
-        borderRadius: 8,
-        backgroundColor: palette.mentionBadge,
-        borderWidth: 2,
-        borderColor: palette.frame,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {count < 10 ? (
-        // a fixed 16 px dot: the digit stops growing at 1.2×
-        <AText size={10} line={12} weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
-          {String(count)}
-        </AText>
-      ) : (
-        <Icon name="plus" size={10} color={palette.onAccent} />
-      )}
-    </View>
-  );
-}
-
-/** The white unread dot at the top end of a rail tile (no mentions) */
-function UnreadDot() {
-  const { palette } = useTheme();
-  return (
-    <View
-      style={{
-        position: "absolute",
-        top: 0,
-        end: 0,
-        width: 12,
-        height: 12,
-        borderRadius: 6,
-        backgroundColor: palette.unread,
-        borderWidth: 2,
-        borderColor: palette.frame,
-      }}
-    />
-  );
 }
 
 const ServerTile = memo(function ServerTile({ id, selected }: { id: string; selected: boolean }) {
@@ -121,6 +75,7 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
     icon: s.iconURL,
     unread: s.unread,
     mentions: serverMentions(s),
+    voice: s.voiceStatus as VoiceMark,
   }));
   const openMenu = useCallback(() => setMenu(true), []);
   const a11y = useRailA11y(id, openMenu);
@@ -142,14 +97,21 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
           onPress={() => {
             if (drag && !drag.tapAllowed()) return;
             router.replace({ pathname: "/server/[id]", params: { id } });
-            const home = wide ? serverHomeRoute(server) : undefined;
+            // tablets open the server's page beside its channels (web ServerHome): the lobby, else
+            // the channel open there last, else the default channel
+            const home = wide ? wideServerRoute(server) : undefined;
             if (home) router.push(home);
           }}
           style={{ width: 54, height: 48, alignItems: "center", justifyContent: "center" }}
         >
-          <StateBar state={selected ? "selected" : fields.unread ? "unread" : null} />
-          <Avatar url={fields.icon} name={fields.name} size={48} square />
-          <MentionDot count={fields.mentions} />
+          {({ hovered }) => (
+            <>
+              <StateBar state={selected ? "selected" : hovered ? "hover" : fields.unread ? "unread" : null} />
+              <Avatar url={fields.icon} name={fields.name} size={48} square />
+              <MentionDot count={fields.mentions} />
+              <VoiceDot status={fields.voice} />
+            </>
+          )}
         </PressScale>
       </RailDraggable>
       {menu ? <ServerSheet serverId={id} visible onClose={() => setMenu(false)} /> : null}
@@ -180,7 +142,7 @@ const ConversationTile = memo(function ConversationTile({ id }: { id: string }) 
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       scale={0.94}
-      onPress={() => router.push({ pathname: "/channel/[id]", params: { id } })}
+      onPress={() => openFromMenu({ pathname: "/channel/[id]", params: { id } })}
       style={{
         width: 54,
         height: 48,
@@ -188,9 +150,13 @@ const ConversationTile = memo(function ConversationTile({ id }: { id: string }) 
         justifyContent: "center",
       }}
     >
-      <StateBar state="unread" />
-      <Avatar url={fields.icon} name={fields.name} size={48} square={!fields.dm} />
-      {fields.mentions > 0 ? <MentionDot count={fields.mentions} /> : <UnreadDot />}
+      {({ hovered }) => (
+        <>
+          <StateBar state={hovered ? "hover" : "unread"} />
+          <Avatar url={fields.icon} name={fields.name} size={48} square={!fields.dm} />
+          {fields.mentions > 0 ? <MentionDot count={fields.mentions} /> : <UnreadDot />}
+        </>
+      )}
     </PressScale>
   );
 });
@@ -241,6 +207,9 @@ export function Rail({ selected }: { selected?: string }) {
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.set(e.contentOffset.y);
   });
+  const wide = useWide();
+  const client = useClient();
+  const requests = useSolid(useCallback(() => client.users.filter((u) => u.relationship === "Incoming").length, [client]));
   const ghostEntry = drag.ghost ? entries.find((e) => e.id === drag.ghost) : undefined;
   return (
     <ChromeScale>
@@ -256,29 +225,53 @@ export function Rail({ selected }: { selected?: string }) {
             onContentSizeChange={(_w, h) => frame.set({ ...frame.get(), content: h })}
           >
             <View ref={content} collapsable={false} style={{ alignItems: "center", gap: 8, paddingTop: 12, paddingBottom: 96 }}>
-              <Pressable
+              <PressScale
                 testID="rail-home"
                 accessibilityRole="button"
                 accessibilityLabel={t`Home`}
                 accessibilityState={{ selected: !selected }}
+                scale={0.94}
                 onPress={() => router.replace("/home")}
                 style={{ width: 54, height: 48, alignItems: "center", justifyContent: "center" }}
               >
-                <StateBar state={!selected ? "selected" : null} />
-                <View
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 14,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: !selected ? palette.field : "transparent",
-                    opacity: !selected ? 1 : 0.9,
-                  }}
-                >
-                  <Logo size={44} color={palette.mark} />
-                </View>
-              </Pressable>
+                {({ hovered }) => (
+                  <>
+                    <StateBar state={!selected ? "selected" : hovered ? "hover" : null} />
+                    <View
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: radius.lg,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        // web: the logo's tile is raised when open or under the pointer
+                        backgroundColor: !selected || hovered ? palette.field : "transparent",
+                        opacity: !selected || hovered ? 1 : 0.9,
+                      }}
+                    >
+                      <Logo size={44} color={palette.mark} />
+                    </View>
+                    {/* pending friend requests on the logo; phones count them on the bottom bar (web HomeBadge) */}
+                    {wide && requests > 0 ? <MentionDot count={requests} /> : null}
+                    {/* a beta release says so, quietly, over the logo's bottom edge (web ReleaseBadge overlay) */}
+                    {RELEASE_CHANNEL === "beta" ? (
+                    <View
+                      pointerEvents="none"
+                      accessible
+                      accessibilityRole="text"
+                      accessibilityLabel={t`Beta version: some things may still change.`}
+                      style={{ position: "absolute", start: 0, end: 0, bottom: -6, alignItems: "center" }}
+                    >
+                      <View style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
+                        <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
+                          {t`Beta`}
+                        </AText>
+                      </View>
+                    </View>
+                    ) : null}
+                  </>
+                )}
+              </PressScale>
               {unreadConversations.map((id) => (
                 <ConversationTile key={id} id={id} />
               ))}
@@ -296,22 +289,44 @@ export function Rail({ selected }: { selected?: string }) {
                   />
                 ),
               )}
-              <Pressable
+              <PressScale
                 testID="rail-add-server"
                 accessibilityRole="button"
                 accessibilityLabel={t`Create or join a server`}
+                scale={0.94}
                 onPress={() => router.push("/add-server")}
-                style={({ pressed }) => ({
+                style={({ pressed, hovered }) => ({
                   width: 48,
                   height: 48,
-                  borderRadius: 14,
+                  borderRadius: radius.lg,
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: pressed ? palette.navSelected : "transparent",
+                  // web rail buttons: raised under the pointer, the selected fill while pressed
+                  backgroundColor: pressed ? palette.navSelected : hovered ? palette.field : "transparent",
                 })}
               >
-                <Icon name="plus" size={24} color={palette.iconNeutral} />
-              </Pressable>
+                {({ hovered }) => <Icon name="plus" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
+              </PressScale>
+              {/* Zrzur's own Discover; phones reach it from the bottom bar (web ServerList, hidden on _phone) */}
+              {wide ? (
+                <PressScale
+                  testID="tab-discover"
+                  accessibilityRole="button"
+                  accessibilityLabel={t`Find new servers to join`}
+                  scale={0.94}
+                  onPress={() => openFromMenu("/discover")}
+                  style={({ pressed, hovered }) => ({
+                    width: 48,
+                    height: 48,
+                    borderRadius: radius.lg,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    backgroundColor: pressed ? palette.navSelected : hovered ? palette.field : "transparent",
+                  })}
+                >
+                  {({ hovered }) => <Icon name="compass" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
+                </PressScale>
+              ) : null}
               <RailDropIndicator />
             </View>
           </Animated.ScrollView>

@@ -5,9 +5,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { AText } from "@/ui/kit";
 
 import { useCommunity, useCommunityTiles } from "./hooks";
@@ -45,7 +46,8 @@ export function FavouritesScreen() {
   const { palette } = useTheme();
   const me = useMe();
   // your card beside the title only on a wide screen, as on the web
-  const wide = useWindowDimensions().width >= 900;
+  const pane = usePaneWidth();
+  const wide = pane.width >= 900;
   const [version, setVersion] = useState(0);
   const community = useCommunity({ favourites: true }, version);
   const toTiles = useCommunityTiles();
@@ -61,6 +63,7 @@ export function FavouritesScreen() {
   return (
     <DesignsScreen
       testID="designs-favourites"
+      onLayout={pane.onLayout}
       chapter="favourites"
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}
@@ -69,15 +72,14 @@ export function FavouritesScreen() {
         <View key="hero" style={{ paddingTop: 24, paddingBottom: 8, gap: 16 }}>
           <View style={{ gap: 8 }}>
             <AText
-              size={28}
-              line={36}
+              variant="display"
               weight="bold"
               color={palette.header}
               accessibilityRole="header"
             >
               {t`Your saved designs`}
             </AText>
-            <AText size={15} line={24} color={palette.fg2}>
+            <AText variant="bodyLoose" color={palette.fg2}>
               {t`Tap the heart on any design to keep it here. Only you see this list.`}
             </AText>
           </View>

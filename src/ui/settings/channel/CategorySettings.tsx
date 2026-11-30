@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
@@ -10,15 +10,19 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { useSideMenuSlot } from "@/ui/app/sideMenuSlot";
+import { useWide } from "@/ui/app/useWide";
 
 import { categoryChanges, isPrivate, leaksOutside, splitRoles, withoutCategory } from "../overrides";
 import { ConfirmDialog, SaveBar, SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { EmptyCard, ListCategory, ListHead, ListRow, ListScreen, ScreenLoading } from "../server/controls";
 import { NavRow, NoteRow, RoleDot, useCountsText } from "./ChannelPermissions";
 import { type CategoryData, useCategoryData, useServerRoles } from "./data";
+import { SettingsShellProvider, leaveSettings, useSettingsShell } from "../shell";
 import { OverrideEditor } from "./OverrideEditor";
 import { VisibilitySection } from "./Visibility";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -88,8 +92,8 @@ function CategoryOverview({ server, data, onBack }: { server: Server; data: Cate
         description={t`A channel follows the category's permissions until you change permissions on the channel itself.`}
         aside={
           own.length > 1 ? (
-            <Pressable testID="category-follow-all" accessibilityRole="button" onPress={() => setFollow(own.map((c) => c.id))} style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, borderRadius: 10, justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-              <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+            <Pressable testID="category-follow-all" accessibilityRole="button" onPress={() => setFollow(own.map((c) => c.id))} style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.md, justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
+              <AText variant="label" weight="semibold" color={palette.accentText}>
                 {t`Make all follow`}
               </AText>
             </Pressable>
@@ -122,8 +126,8 @@ function CategoryOverview({ server, data, onBack }: { server: Server; data: Cate
         )}
         {hidden > 0 ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 8 }}>
-            <Icon name="lock-simple" size={16} color={palette.iconMuted} />
-            <AText size={13} line={18} color={palette.muted} style={{ flex: 1 }}>
+            <Icon name="lock-simple" size="md" color={palette.iconMuted} />
+            <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
               {t`Channels here that are hidden from you: ${hidden}`}
             </AText>
           </View>
@@ -143,7 +147,7 @@ function CategoryOverview({ server, data, onBack }: { server: Server; data: Cate
           }
         }}
       >
-        <AText size={15} line={22} weight="semibold" color={palette.fg}>
+        <AText variant="body" weight="semibold" color={palette.fg}>
           {followNames}
         </AText>
       </ConfirmDialog>
@@ -211,29 +215,29 @@ function CategoryPermissions({ server, data, onBack, onOverview }: { server: Ser
       {leaking.length ? (
         <RowGroup>
           <Pressable testID="category-leak-warning" accessibilityRole="button" onPress={onOverview} style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", minHeight: 56, padding: 14, backgroundColor: pressed ? palette.navSelected : "transparent" })}>
-            <Icon name="warning" size={20} color="#F5B84B" />
+            <Icon name="warning" size="lg" color="#F5B84B" />
             <View style={{ flex: 1, gap: 2 }}>
-              <AText size={16} line={22} weight="medium" color={palette.fg}>
+              <AText variant="bodyLarge" weight="medium" color={palette.fg}>
                 {t`Some channels here can be seen by people outside this category`}
               </AText>
-              <AText size={13} line={18} color={palette.muted}>
+              <AText variant="small" color={palette.muted}>
                 {t`They have their own permissions: ${leakNames}. Make them follow the category in Overview.`}
               </AText>
             </View>
-            <Icon name="caret-right" size={16} color={palette.iconMuted} />
+            <Icon name="caret-right" size="md" color={palette.iconMuted} />
           </Pressable>
         </RowGroup>
       ) : null}
 
       <SettingsSection title={t`Default permissions`} description={t`Channels that follow this category use these permissions.`}>
         <RowGroup>
-          <NavRow first testID="category-perm-default" lead={<Icon name="users" size={20} color={palette.iconNeutral} />} title={t`Everyone`} description={t`Permissions available when no role overrides apply`} onPress={() => setOpen("default")} />
+          <NavRow first testID="category-perm-default" lead={<Icon name="users" size="lg" color={palette.iconNeutral} />} title={t`Everyone`} description={t`Permissions available when no role overrides apply`} onPress={() => setOpen("default")} />
         </RowGroup>
       </SettingsSection>
 
       <SettingsSection title={t`Role overrides`}>
         {withOverrides.length === 0 ? (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`No role overrides have been configured.`}
           </AText>
         ) : (
@@ -267,11 +271,55 @@ export function CategorySettings({ server, categoryId }: { server: Server; categ
   const { palette } = useTheme();
   const data = useCategoryData(server, categoryId);
   const info = useServerRoles(server);
+  const wide = useWide();
+  const { value: shell, guard } = useSettingsShell();
   const [page, setPage] = useState<"overview" | "permissions" | null>(null);
   const [deleting, setDeleting] = useState(false);
+  // wide: the list sits in the side panel and a page is always open beside it (Overview first)
+  const shown = wide ? (page ?? "overview") : page;
+  const open = (next: "overview" | "permissions") => (wide ? next !== shown && guard(() => setPage(next)) : setPage(next));
+  const usable = !!data && (data.manageChannel || data.managePermissions);
+  const locked = info && data ? isPrivate(info.serverDefault, data.inForce.everyone) : false;
+  const lit = (id: "overview" | "permissions") => (wide ? shown === id : undefined);
+
+  const list =
+    data && usable ? (
+      <ListScreen testID="category-settings" menu={wide}>
+        {/* the same list as server and channel settings: Back, the card, the pages */}
+        <ListHead
+          backTestID="settings-back"
+          onBack={leaveSettings}
+          leading={
+            <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
+              <Icon name={locked ? "lock-simple" : "folder"} size="lg" color={palette.fg2} />
+            </View>
+          }
+          name={data.title}
+          sub={t`Category settings`}
+        />
+
+        <ListCategory title={t`General`}>
+          <ListRow first testID="category-settings-overview" icon="info" title={t`Overview`} selected={lit("overview")} onPress={() => open("overview")} />
+        </ListCategory>
+
+        {data.managePermissions ? (
+          <ListCategory title={t`Access`}>
+            <ListRow first testID="category-settings-permissions" icon="shield-check" title={t`Permissions`} selected={lit("permissions")} onPress={() => open("permissions")} />
+          </ListCategory>
+        ) : null}
+
+        {data.manageChannel ? (
+          <ListCategory>
+            <ListRow first danger testID="category-settings-delete" icon="trash" title={t`Delete category`} onPress={() => setDeleting(true)} />
+          </ListCategory>
+        ) : null}
+      </ListScreen>
+    ) : null;
+  useSideMenuSlot(wide ? list : null, { cover: true });
+
   if (data === undefined) return <ScreenLoading />;
 
-  if (!data || !(data.manageChannel || data.managePermissions)) {
+  if (!data || !usable) {
     return (
       <SettingsPage title={t`Category settings`} testID="category-settings">
         <RowGroup>
@@ -281,54 +329,41 @@ export function CategorySettings({ server, categoryId }: { server: Server; categ
     );
   }
 
-  if (page === "overview") return <CategoryOverview server={server} data={data} onBack={() => setPage(null)} />;
-  if (page === "permissions") return <CategoryPermissions server={server} data={data} onBack={() => setPage(null)} onOverview={() => setPage("overview")} />;
+  const dialog = (
+    <ConfirmDialog
+      visible={deleting}
+      title={t`Delete category`}
+      text={t`Its channels stay, and the same people keep seeing them. Once the category is deleted, there's no going back.`}
+      confirm={t`Delete`}
+      onClose={() => setDeleting(false)}
+      onConfirm={async () => {
+        await editServer(server, (s) => ({ categories: withoutCategory(s.categories, data.id) }));
+        if (router.canGoBack()) router.back();
+      }}
+    />
+  );
 
-  const locked = info ? isPrivate(info.serverDefault, data.inForce.everyone) : false;
+  // a page: on a phone its Back returns to the list; in two panes the list is beside it
+  const back = wide ? shell.rootBack : () => setPage(null);
+  const content =
+    shown === "overview" ? (
+      <CategoryOverview server={server} data={data} onBack={back} />
+    ) : shown === "permissions" ? (
+      <CategoryPermissions server={server} data={data} onBack={back} onOverview={() => (wide ? open("overview") : setPage("overview"))} />
+    ) : null;
 
+  if (wide)
+    return (
+      <SettingsShellProvider value={shell}>
+        <Fragment key={shown ?? ""}>{content}</Fragment>
+        {dialog}
+      </SettingsShellProvider>
+    );
+  if (content) return content;
   return (
-    <ListScreen testID="category-settings">
-      {/* the same list as server and channel settings: Back, the card, the pages */}
-      <ListHead
-        backTestID="settings-back"
-        onBack={() => (router.canGoBack() ? router.back() : router.replace("/home"))}
-        leading={
-          <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-            <Icon name={locked ? "lock-simple" : "folder"} size={20} color={palette.fg2} />
-          </View>
-        }
-        name={data.title}
-        sub={t`Category settings`}
-      />
-
-      <ListCategory title={t`General`}>
-        <ListRow first testID="category-settings-overview" icon="info" title={t`Overview`} onPress={() => setPage("overview")} />
-      </ListCategory>
-
-      {data.managePermissions ? (
-        <ListCategory title={t`Access`}>
-          <ListRow first testID="category-settings-permissions" icon="shield-check" title={t`Permissions`} onPress={() => setPage("permissions")} />
-        </ListCategory>
-      ) : null}
-
-      {data.manageChannel ? (
-        <ListCategory>
-          <ListRow first danger testID="category-settings-delete" icon="trash" title={t`Delete category`} onPress={() => setDeleting(true)} />
-        </ListCategory>
-      ) : null}
-
-      <ConfirmDialog
-        visible={deleting}
-        title={t`Delete category`}
-        text={t`Its channels stay, and the same people keep seeing them. Once the category is deleted, there's no going back.`}
-        confirm={t`Delete`}
-        onClose={() => setDeleting(false)}
-        onConfirm={async () => {
-          await editServer(server, (s) => ({ categories: withoutCategory(s.categories, data.id) }));
-          if (router.canGoBack()) router.back();
-        }}
-      />
-    </ListScreen>
+    <>
+      {list}
+      {dialog}
+    </>
   );
 }
-

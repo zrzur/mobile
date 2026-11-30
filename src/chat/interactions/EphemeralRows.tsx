@@ -14,6 +14,9 @@ import { ulidMs } from "./logic";
 import { ComponentBlocks } from "./MessageComponents";
 import { dismissEphemeral, type PendingInteraction, useInteractionState } from "./store";
 import type { EphemeralMessage } from "./types";
+import { radius } from "@/theme/tokens";
+import { mix } from "@/theme/presets";
+import { BotLabel } from "@/ui/profile/parts";
 
 export type InteractionEntry = { kind: "pending"; at: number; key: string; pending: PendingInteraction } | { kind: "ephemeral"; at: number; key: string; message: EphemeralMessage };
 
@@ -51,13 +54,13 @@ function UsedLine({ label }: { label: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 20, marginStart: 29 }}>
       <Avatar url={me?.avatarURL} name={name} size={14} />
-      <AText autoDir size={13} line={20} weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
         {name}
       </AText>
-      <AText size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
         <Trans>
           used{" "}
-          <AText size={13} line={20} weight="semibold" color={palette.accentText} style={{ writingDirection: "ltr" }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.accentText} style={{ writingDirection: "ltr" }}>
             {used.command}
           </AText>
         </Trans>
@@ -66,14 +69,22 @@ function UsedLine({ label }: { label: string }) {
   );
 }
 
-function BotRow({ botId, at, label, children }: { botId: string; at: number; label?: string; children: ReactNode }) {
+function BotRow({ botId, at, label, onlyYou, children }: { botId: string; at: number; label?: string; onlyYou?: boolean; children: ReactNode }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const bot = client.users.get(botId);
   const name = botName(client, botId, t`The bot`);
   return (
-    <View style={{ marginTop: 16, paddingVertical: 2 }}>
+    <View
+      style={[
+        { marginTop: 16, paddingVertical: 2 },
+        // a private answer (web OnlyYou): accent 7 %, a 3 px accent bar at the start, rounded end corners
+        onlyYou
+          ? { marginTop: 18, marginBottom: 2, backgroundColor: palette.accentWash, borderStartWidth: 3, borderStartColor: palette.accent, borderTopEndRadius: radius.row, borderBottomEndRadius: radius.row }
+          : null,
+      ]}
+    >
       {label ? <UsedLine label={label} /> : null}
       <View style={{ flexDirection: "row" }}>
         <View style={{ width: 48 }}>
@@ -81,15 +92,11 @@ function BotRow({ botId, at, label, children }: { botId: string; at: number; lab
         </View>
         <View style={{ flex: 1, paddingEnd: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-            <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
-            <View style={{ paddingHorizontal: 4, borderRadius: 4, backgroundColor: palette.accent }}>
-              <AText size={10} line={14} weight="bold" color={palette.onAccent}>
-                {t`Bot`}
-              </AText>
-            </View>
-            <AText size={12} line={16} color={palette.muted}>
+            <BotLabel official={!!bot?.officialBot} verified={!!bot?.verifiedBot} />
+            <AText variant="caption" color={palette.muted}>
               {messageTime(i18n, new Date(at))}
             </AText>
           </View>
@@ -116,13 +123,13 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
         <BotRow botId={p.applicationId} at={entry.at} label={p.label}>
           {p.state === "failed" ? (
             <View accessibilityRole="alert" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <Icon name="warning-circle" size={16} color={palette.danger} />
-              <AText size={14} line={20} color={palette.danger} style={{ flex: 1 }}>
+              <Icon name="warning-circle" size="md" color={palette.danger} />
+              <AText variant="label" color={palette.danger} style={{ flex: 1 }}>
                 {errorText(p.error)}
               </AText>
             </View>
           ) : (
-            <AText size={14} line={20} color={palette.muted} style={{ fontStyle: "italic" }}>
+            <AText variant="label" color={palette.muted} style={{ fontStyle: "italic" }}>
               {p.state === "deferred" ? thinking(botName(client, p.applicationId, t`The bot`)) : t`Sending command…`}
             </AText>
           )}
@@ -131,17 +138,19 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
     );
   }
   const m = entry.message;
+  // web: accent 55 % mixed into the text colour
+  const onlyYou = mix(palette.fg, palette.accent, 0.55);
   return (
     <View testID={`ephemeral-${m._id}`}>
-      <BotRow botId={m.author} at={entry.at} label={labels[m.interaction_id]}>
+      <BotRow botId={m.author} at={entry.at} label={labels[m.interaction_id]} onlyYou>
         {m.content ? <MessageContent content={m.content} edited={m.edited} serverId={serverId} /> : null}
         <ComponentBlocks blocks={m.components} channelId={m.channel_id} messageId={m._id} serverId={serverId} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
-          <Icon name="eye" size={14} color={palette.muted} />
-          <AText size={12} line={16} color={palette.muted}>
+          <Icon name="eye" size="sm" color={onlyYou} />
+          <AText variant="caption" color={onlyYou}>
             {t`Only you can see this`}
           </AText>
-          <AText size={12} line={16} color={palette.muted} aria-hidden>
+          <AText variant="caption" color={onlyYou} aria-hidden>
             ·
           </AText>
           <Pressable
@@ -151,7 +160,7 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
             hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
             style={{ minHeight: 20, justifyContent: "center" }}
           >
-            <AText size={12} line={16} weight="semibold" color={palette.link}>
+            <AText variant="caption" weight="semibold" color={palette.link}>
               {t`Dismiss message`}
             </AText>
           </Pressable>

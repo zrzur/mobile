@@ -1,4 +1,5 @@
 import { plural } from "@lingui/core/macro";
+import { ServerBadges } from "./ServerBadges";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -31,6 +32,7 @@ import { copyToClipboard } from "@/ui/kit/share";
 import { openChannel, OpenTicketSheet } from "./tickets/OpenTicketSheet";
 import type { ServerTickets } from "./tickets/ticketLogic";
 import { cachedServerTickets, openTicket, serverTickets } from "./tickets/ticketStore";
+import { radius } from "@/theme/tokens";
 
 type Page = "menu" | "mute" | "folder" | "notifications";
 type Panel = null | "identity" | "create-channel" | "create-category" | "interests" | "report" | "leave" | "ticket";
@@ -44,11 +46,11 @@ function Quick({ icon, label, onPress, testID, accessibilityLabel }: { icon: Ico
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       onPress={onPress}
-      style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 14, alignItems: "center", justifyContent: "center", gap: 4, backgroundColor: pressed ? palette.navSelected : palette.field })}
+      style={({ pressed }) => ({ flex: 1, minWidth: 0, minHeight: 64, paddingVertical: 8, paddingHorizontal: 4, borderRadius: radius.lg, alignItems: "center", justifyContent: "center", gap: 4, backgroundColor: pressed ? palette.navSelected : palette.field })}
     >
-      <Icon name={icon} size={22} color={palette.fg} />
+      <Icon name={icon} size="xl" color={palette.fg} />
       {/* web: 12/16 medium captions, so a long word fits a third of 320 px */}
-      <AText size={12} line={16} weight="medium" color={palette.fg} numberOfLines={1}>
+      <AText variant="caption" weight="medium" color={palette.fg} numberOfLines={1}>
         {label}
       </AText>
     </Pressable>
@@ -58,8 +60,8 @@ function Quick({ icon, label, onPress, testID, accessibilityLabel }: { icon: Ico
 function Radio({ on }: { on: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-      {on ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+    <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+      {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
     </View>
   );
 }
@@ -76,15 +78,15 @@ function ChoiceRow({ label, text, on, onPress, first, icon }: { label: string; t
       {/* the kit GroupRow's metrics (20 px icon in a 24 px slot), plus a radio and a second line */}
       {icon ? (
         <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size={20} color={palette.iconNeutral} />
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
         </View>
       ) : null}
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
           {label}
         </AText>
         {text ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {text}
           </AText>
         ) : null}
@@ -99,8 +101,8 @@ function SubHead({ title, onBack }: { title: string; onBack: () => void }) {
   const { palette } = useTheme();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={t`Back`} onPress={onBack} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8 }}>
-      <Icon name="arrow-left" size={20} color={palette.muted} />
-      <AText size={16} line={22} weight="semibold" color={palette.header}>
+      <Icon name="arrow-left" size="lg" color={palette.muted} />
+      <AText variant="bodyLarge" weight="semibold" color={palette.header}>
         {title}
       </AText>
     </Pressable>
@@ -146,6 +148,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
     server,
     (s) => ({
       name: s.name,
+      flags: Number(s.flags ?? 0),
       icon: s.animatedIconURL ?? s.iconURL,
       members: s.approximateMemberCount,
       unread: s.unread,
@@ -203,15 +206,18 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
   const menu = (
     <>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 4, paddingBottom: 4 }}>
-        <View style={{ width: 56, height: 56, borderRadius: 16, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle }}>
+        <View style={{ width: 56, height: 56, borderRadius: radius.tile, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle }}>
           <Avatar url={f.icon} name={f.name} size={54} square />
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <AText autoDir size={18} line={24} weight="bold" color={palette.fg} numberOfLines={1}>
-            {f.name}
-          </AText>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <ServerBadges flags={f.flags} />
+            <AText autoDir variant="subheadingTight" weight="bold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+              {f.name}
+            </AText>
+          </View>
           {f.members ? (
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`${plural(f.members, { one: "# member", other: "# members" })}`}
             </AText>
           ) : null}
@@ -321,7 +327,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
       <Sheet visible={visible} onClose={close} testID="server-menu">
         {page === "mute" ? mutePage : page === "folder" ? folderPage : page === "notifications" ? notificationsPage : menu}
         {error ? (
-          <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+          <AText variant="small" color={palette.danger} accessibilityRole="alert">
             {error}
           </AText>
         ) : null}

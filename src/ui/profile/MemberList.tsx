@@ -17,17 +17,18 @@ import { Icon } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
 import { Button } from "@/ui/kit/Button";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
-import { isRTL } from "@/ui/kit/direction";
 import { PressableRow } from "@/ui/kit/Press";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
+import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
-import { openProfile, openUserMenu } from "./store";
+import { openProfile, openUserMenu, tapPoint } from "./store";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -44,6 +45,10 @@ type Person = {
   font?: string;
   /** the person's own first name colour (no role colour) */
   ownColour?: string;
+  /** an edge's second colour, with their own colours */
+  ownRing?: string;
+  /** halo, edge, lifted or sheen */
+  effect?: string;
   presence?: string;
   status: string;
   colour?: string;
@@ -69,7 +74,16 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
   const base = online ? palette.fg : palette.muted;
   const ink = p.plate ? plateInk(palette.dark, palette.fg) : undefined;
   const halo = ink ? { textShadowColor: ink.halo, textShadowRadius: ink.radius, textShadowOffset: { width: 0, height: 1 } } : undefined;
-  const name = ink?.color ?? (online && p.colour && HEX.test(p.colour) ? p.colour : online && p.ownColour ? p.ownColour : base);
+  // on a plate a role colour keeps its colour and the halo, an own colour
+  // keeps its colour without one, anything else takes the plate's ink (web memberRowLook)
+  const role = online && p.colour && HEX.test(p.colour) ? p.colour : undefined;
+  const own = !role && online && p.ownColour ? p.ownColour : undefined;
+  const name = role ?? own ?? ink?.color ?? base;
+  // their effect on each letter, in the colour the name is drawn in (a
+  // role's own, never the plate's ink round it: web d1096efe, fb9b259f);
+  // it takes the place of the plate's halo
+  const effect = online ? effectShadow(nameEffectOf({ name_effect: p.effect }), { glow: name, ring: own ? p.ownRing : undefined, light: !palette.dark }) : undefined;
+  const nameHalo = effect ?? (own ? undefined : halo);
   const menu = () => openUserMenu(p.id, p.server);
   return (
     <View style={{ height: MEMBER_ROW }}>
@@ -81,7 +95,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         accessibilityLabel={p.name}
         accessibilityHint={status}
         highlight={palette.navSelected}
-        onPress={() => openProfile(p.id, p.server)}
+        onPress={(e) => openProfile(p.id, p.server, tapPoint(e))}
         onLongPress={menu}
         delayLongPress={MENU_DELAY}
         accessibilityActions={[{ name: "longpress" }]}
@@ -105,7 +119,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <AText autoDir size={14} line={20} weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), halo]}>
+            <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), nameHalo]}>
               {p.name}
             </AText>
             {p.bot ? <BotLabel official={p.officialBot} verified={p.verifiedBot} /> : null}
@@ -116,11 +130,11 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
             ) : null}
             {p.timedOut && canModerate ? (
               <View accessible accessibilityRole="image" accessibilityLabel={t`Timed out`}>
-                <Icon name="timer" size={14} color={palette.muted} />
+                <Icon name="timer" size="sm" color={palette.muted} />
               </View>
             ) : null}
           </View>
-          <AText autoDir size={12} line={16} color={ink?.color ?? base} numberOfLines={1} style={halo}>
+          <AText autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
             {status}
           </AText>
         </View>
@@ -130,16 +144,18 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
 }
 
 /** The parts of a user every row needs */
-function personOf(user: User | undefined, cdn: string | undefined, rtl: boolean, dark: boolean) {
+function personOf(user: User | undefined, cdn: string | undefined, dark: boolean) {
   const style = userStyleOf(user);
   const own = style.name_colour?.[0];
   return {
-    plate: plateSource(style, cdn, rtl),
+    plate: plateSource(style, cdn),
     decoration: style.decoration,
     decorationUri: decorationUrl(style, cdn, false),
     font: style.name_font,
     // a name in its own colours: its first colour on dark themes (light themes keep the ink, which always reads)
     ownColour: dark && own && HEX.test(own) ? own : undefined,
+    ownRing: dark && style.name_colour?.[1] && HEX.test(style.name_colour[1]) ? style.name_colour[1] : undefined,
+    effect: style.name_effect,
     presence: user?.presence as string | undefined,
     status: statusLine(user?.statusEmoji, user?.status?.text),
     bot: !!user?.bot,
@@ -151,11 +167,10 @@ function personOf(user: User | undefined, cdn: string | undefined, rtl: boolean,
 const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModerate, boxed }: { member: ServerMember; online: boolean; canModerate: boolean; boxed: boolean }) {
   const cdn = useCdn();
   const { palette } = useTheme();
-  const rtl = isRTL();
   const p = useFields(
     member,
     (m): Person => ({
-      ...personOf(m.user, cdn, rtl, palette.dark),
+      ...personOf(m.user, cdn, palette.dark),
       id: m.id.user,
       server: m.id.server,
       name: m.displayName ?? m.user?.displayName ?? "",
@@ -164,7 +179,7 @@ const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModer
       timedOut: !!m.timeout && m.timeout.getTime() > Date.now(),
       owner: !!m.server?.ownerId && m.server.ownerId === m.id.user,
     }),
-    [cdn, rtl, palette.dark],
+    [cdn, palette.dark],
   );
   return p ? <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });
@@ -173,12 +188,11 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: str
   const client = useClient();
   const cdn = useCdn();
   const { palette } = useTheme();
-  const rtl = isRTL();
   const user = useSolid(useCallback(() => client.users.get(userId), [client, userId]));
   const p = useFields(
     user,
     (u): Person & { online: boolean } => ({
-      ...personOf(u, cdn, rtl, palette.dark),
+      ...personOf(u, cdn, palette.dark),
       id: u.id,
       name: u.displayName ?? u.username,
       avatar: u.animatedAvatarURL,
@@ -186,7 +200,7 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: str
       owner: false,
       online: !!u.online,
     }),
-    [cdn, rtl, palette.dark],
+    [cdn, palette.dark],
   );
   return p ? <PersonRow p={p} online={p.online} canModerate={false} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });
@@ -199,8 +213,8 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
       accessibilityRole="header"
       style={{ height: MEMBER_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
-      {icon ? <Image source={{ uri: icon }} style={{ width: 16, height: 16, borderRadius: 4, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      <AText autoDir size={boxed ? 13 : 12} line={18} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+      {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+      <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {`${name} – ${count}`}
       </AText>
     </View>
@@ -331,11 +345,12 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
   );
 }
 
-function MemberById({ serverId, userId, online, canModerate, boxed }: { serverId: string; userId: string; online: boolean; canModerate: boolean; boxed: boolean }) {
+// memo: a presence change rebuilds the rows, and every row on screen was drawn again
+const MemberById = memo(function MemberById({ serverId, userId, online, canModerate, boxed }: { serverId: string; userId: string; online: boolean; canModerate: boolean; boxed: boolean }) {
   const client = useClient();
   const member = useSolid(useCallback(() => client.serverMembers.getByKey({ server: serverId, user: userId }), [client, serverId, userId]));
   return member ? <ServerMemberRow member={member} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
-}
+});
 
 type GroupRow = { kind: "title"; key: string; count: number } | { kind: "person"; key: string; id: string };
 
@@ -373,7 +388,7 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
           {item.kind === "title" ? (
             // web MemberTitle: 12 px above, 16 in, 13/600 muted
             <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
-              <AText size={13} line={18} weight="semibold" color={palette.muted}>
+              <AText variant="small" weight="semibold" color={palette.muted}>
                 {t`${plural(item.count, { one: "# member", other: "# members" })}`}
               </AText>
             </View>

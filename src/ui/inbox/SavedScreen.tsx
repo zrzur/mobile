@@ -22,6 +22,7 @@ import { Toast, useToast } from "@/ui/settings/user/profile-parts";
 import { EntryAction, InboxEntry } from "./InboxEntry";
 import { InboxPage, openMessage } from "./InboxPage";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 const PAGE = 30;
 
@@ -88,6 +89,11 @@ export function SavedScreen() {
       () => {
         if (run !== latest.current) return false;
         if (!append) setState("error");
+        else {
+          // the list stays; say the next page didn't come
+          haptics.error();
+          showToast(t`That didn't work. Try again in a moment.`);
+        }
         setLoadingMore(false);
         return false;
       },
@@ -127,7 +133,22 @@ export function SavedScreen() {
 
   const body = () => {
     if (state === "loading") return <SkeletonRows count={6} avatar={36} testID="saved-loading" />;
-    if (state === "error") return <CenterNote icon="warning-circle">{t`Saved messages couldn't load. Try again soon.`}</CenterNote>;
+    if (state === "error")
+      return (
+        <View testID="saved-error" style={{ alignItems: "center", paddingBottom: 24 }}>
+          <CenterNote icon="warning-circle">{t`Saved messages couldn't load. Try again soon.`}</CenterNote>
+          <Button
+            size="md"
+            variant="tonal"
+            label={t`Try again`}
+            testID="saved-retry"
+            onPress={() => {
+              setState("loading");
+              void load(false, []);
+            }}
+          />
+        </View>
+      );
     if (!entries.length && query) return <CenterNote icon="magnifying-glass">{t`No saved message matches your search.`}</CenterNote>;
     if (!entries.length)
       return (
@@ -137,7 +158,7 @@ export function SavedScreen() {
       );
     return (
       <>
-        <View style={{ marginHorizontal: 12, borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+        <View style={{ marginHorizontal: 12, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
           {entries.map((entry, i) => {
             const message = messageOf(client, entry);
             return (
@@ -179,7 +200,7 @@ export function SavedScreen() {
   return (
     <InboxPage title={t`Saved messages`} testID="saved-panel">
       <View style={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 12, gap: 12 }}>
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {t`Only you see this list.`}
         </AText>
         <View style={{ flexDirection: "row" }}>

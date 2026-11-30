@@ -22,6 +22,7 @@ import { Toast, useToast } from "@/ui/settings/user/profile-parts";
 import { EntryAction, InboxEntry } from "./InboxEntry";
 import { InboxPage, openMessage, useBillingAvailable } from "./InboxPage";
 import { agoText } from "./SavedScreen";
+import { radius } from "@/theme/tokens";
 
 /**
  * Reminders (web: RemindersPanel): the messages a person asked to be
@@ -106,14 +107,29 @@ export function RemindersScreen() {
   };
 
   const section = (label: string) => (
-    <AText size={13} line={20} weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 8 }}>
+    <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 8 }}>
       {label}
     </AText>
   );
-  const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>{children}</View>;
+  const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>{children}</View>;
 
   const body = () => {
-    if (failed) return <CenterNote icon="warning-circle">{t`Reminders couldn't load. Try again soon.`}</CenterNote>;
+    if (failed)
+      return (
+        <View testID="reminders-error" style={{ alignItems: "center", paddingBottom: 24 }}>
+          <CenterNote icon="warning-circle">{t`Reminders couldn't load. Try again soon.`}</CenterNote>
+          <Button
+            size="md"
+            variant="tonal"
+            label={t`Try again`}
+            testID="reminders-retry"
+            onPress={() => {
+              setFailed(false);
+              void load();
+            }}
+          />
+        </View>
+      );
     if (!answer) return <SkeletonRows count={5} avatar={36} testID="reminders-loading" />;
     if (!answer.reminders.length)
       return (
@@ -189,11 +205,11 @@ export function RemindersScreen() {
     <InboxPage title={t`Reminders`} testID="reminders-panel">
       <View style={{ paddingHorizontal: 16, paddingTop: 4, minHeight: 44, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", columnGap: 12 }}>
         {answer ? (
-          <AText testID="reminders-count" size={14} line={20} color={full ? palette.warningText : palette.muted}>
+          <AText testID="reminders-count" variant="label" color={full ? palette.warningText : palette.muted}>
             {t`${lists.waiting.length} of ${answer.max_active} waiting.`}
           </AText>
         ) : (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`Messages you asked to be reminded of.`}
           </AText>
         )}

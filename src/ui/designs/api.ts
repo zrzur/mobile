@@ -149,7 +149,27 @@ export function creatorName(creator?: {
 /** Link to a creator's page only if they opened it */
 export const hasOpenPage = (creator?: CommunityCreator) => !!creator?.open_page;
 
+/** The signed-in person's design rank and permissions (web CommunityPermissions) */
+export type CommunityPermissions = {
+  creator?: "Active" | "Suspended" | "Revoked" | string;
+  permissions: string[];
+};
+
+/**
+ * May open Creator Studio (web maySeeStudio): active creators who may
+ * submit, and suspended creators to see their own designs, read-only.
+ */
+export function maySeeStudio(perms: CommunityPermissions | undefined) {
+  return (
+    (perms?.creator === "Active" &&
+      !!perms.permissions?.includes("cosmetics.submit")) ||
+    perms?.creator === "Suspended"
+  );
+}
+
 export const communityApi = {
+  permissions: (client: Client) =>
+    request<CommunityPermissions>(client, "GET", "/community/permissions"),
   list: (client: Client, kind: CommunityListKind, params: ListParams) =>
     request<CommunityPage>(
       client,
@@ -170,4 +190,13 @@ export const communityApi = {
     ),
   creator: (client: Client, userId: string) =>
     request<CreatorProfile>(client, "GET", `/community/creators/${id(userId)}`),
+  /**
+   * The maker deletes their design for good, with its image (web
+   * communityApi.remove). Not while a reviewer has it taken down.
+   */
+  remove: (client: Client, itemId: string) =>
+    request<unknown>(client, "DELETE", `/community/items/${id(itemId)}`),
 };
+
+/** A maker may delete any design of theirs except one a reviewer took down (web studioModel actionsOf) */
+export const makerMayDelete = (item: Pick<CommunityItem, "status">) => item.status !== "Suspended";

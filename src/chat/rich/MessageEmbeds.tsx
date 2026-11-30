@@ -10,6 +10,7 @@ import { Icon } from "@/ui/Icon";
 import { EmbedView, type EmbedActions } from "./Embed";
 import { cardDirection, embedKey } from "./embeds";
 import { useRoom } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /**
  * Asks before a message's link previews are removed for everyone (web
@@ -68,7 +69,7 @@ function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room:
           style={({ pressed }) => ({
             width: 44,
             height: 44,
-            borderRadius: 10,
+            borderRadius: radius.md,
             borderWidth: 1,
             borderColor: palette.borderSubtle,
             backgroundColor: palette.field,
@@ -77,7 +78,7 @@ function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room:
             opacity: pressed ? 0.8 : 1,
           })}
         >
-          <Icon name="x" size={16} color={palette.muted} />
+          <Icon name="x" size="md" color={palette.muted} />
         </Pressable>
       </View>
     </View>

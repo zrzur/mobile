@@ -16,6 +16,7 @@ import { BugReportSheet } from "./Feedback";
 import { useBadgeText } from "./profile-badge-text";
 import { type BadgeMeta, type OwnBadge, badgeMeta, collectable, earnable, endReason, heldBadges, pastBadges } from "./profile-logic";
 import { Pill, TextButton, useLoad } from "./profile-parts";
+import { radius } from "@/theme/tokens";
 
 type MyBadges = {
   badges: OwnBadge[];
@@ -55,11 +56,11 @@ function BadgeMark({ meta, size, quiet }: { meta: BadgeMeta | undefined; size: n
 function BadgeRow({ meta, title, pills, description, control, first }: { meta?: BadgeMeta; title: string; pills: string[]; description: string; control?: React.ReactNode; first?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <BadgeMark meta={meta} size={32} />
       <View style={{ flex: 1, gap: 4 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {title}
           </AText>
           {pills.map((p) => (
@@ -67,7 +68,7 @@ function BadgeRow({ meta, title, pills, description, control, first }: { meta?: 
           ))}
         </View>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
@@ -112,8 +113,8 @@ export function BadgesTab() {
 
   if (loadError && !data) {
     return (
-      <View accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8, alignItems: "center" }}>
-        <AText size={14} line={20} color={palette.fg} style={{ textAlign: "center" }}>
+      <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8, alignItems: "center" }}>
+        <AText variant="label" color={palette.fg} style={{ textAlign: "center" }}>
           {describeError(loadError)}
         </AText>
         <SmallButton label={t`Try again`} onPress={() => void load()} testID="badges-retry" />
@@ -169,12 +170,12 @@ export function BadgesTab() {
     <View style={{ gap: 32 }} testID="badges-tab">
       <InlineError message={error} />
 
-      <View style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 12 }}>
+      <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>
         <View style={{ gap: 2 }}>
-          <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`Your collection`}
           </AText>
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {(() => {
               const held = held_;
               const collectable = total;
@@ -186,23 +187,23 @@ export function BadgesTab() {
           accessibilityRole="progressbar"
           accessibilityLabel={t`Badges collected`}
           accessibilityValue={{ min: 0, max: total, now: count }}
-          style={{ height: 8, borderRadius: 4, backgroundColor: palette.tonal, overflow: "hidden" }}
+          style={{ height: 8, borderRadius: radius.full, backgroundColor: palette.tonal, overflow: "hidden" }}
         >
-          <View style={{ width: `${Math.min(100, (count / Math.max(1, total)) * 100)}%`, height: 8, borderRadius: 4, backgroundColor: palette.accent }} />
+          <View style={{ width: `${Math.min(100, (count / Math.max(1, total)) * 100)}%`, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} />
         </View>
         {held.length ? (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
             {held.map((h) => (
               <View key={h.meta.id} style={{ width: 72, alignItems: "center", gap: 8 }}>
                 <BadgeMark meta={h.meta} size={48} quiet={h.grant?.hidden} />
-                <AText size={12} line={16} color={palette.fg2} numberOfLines={2} style={{ textAlign: "center" }}>
+                <AText variant="caption" color={palette.fg2} numberOfLines={2} style={{ textAlign: "center" }}>
                   {text(h.meta.id).name}
                 </AText>
               </View>
             ))}
           </View>
         ) : (
-          <AText size={14} line={20} color={palette.muted}>
+          <AText variant="label" color={palette.muted}>
             {t`No badges yet. Each one below says how to earn it.`}
           </AText>
         )}
@@ -280,21 +281,21 @@ export function BadgesTab() {
       </SettingsSection>
 
       <View style={{ gap: 12 }}>
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {t`Badges you can earn`}
         </AText>
         <View style={{ gap: 8 }}>
           {earnable(held).map((b) => (
-            <View key={b.id} style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+            <View key={b.id} style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
               <BadgeMark meta={b} size={40} quiet />
               <View style={{ flex: 1, gap: 4 }}>
                 <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-                  <AText size={15} line={20} weight="semibold" color={palette.fg}>
+                  <AText variant="bodyTight" weight="semibold" color={palette.fg}>
                     {text(b.id).name}
                   </AText>
                   {tierLabel(b.tier) ? <Pill label={tierLabel(b.tier) as string} /> : null}
                 </View>
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {text(b.id).earn}
                 </AText>
               </View>

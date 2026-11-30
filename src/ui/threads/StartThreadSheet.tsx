@@ -19,6 +19,7 @@ import { canSubmitThread, CUSTOM_EMOJI, toggleTag, validTagEmoji } from "@/ui/fo
 import { Pill, PillRow, SheetField } from "@/ui/search/parts";
 
 import { closeStartThread, newHostToken, registerHost, startThreadRequest, subscribeStartThread, topHost, type StartThreadRequest } from "./startThread";
+import { radius } from "@/theme/tokens";
 
 /** A forum tag's emoji: a Unicode emoji, or a custom emoji picture */
 export function TagEmoji({ emoji, size = 16 }: { emoji?: string | null; size?: number }) {
@@ -95,11 +96,11 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
 
   return (
     <SheetModal visible onClose={closeStartThread} testID="start-thread-sheet" handleOnly maxShare={0.88} dismissible={!busy}>
-            <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }} />
+            <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
             <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" bounces={false}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                <Icon name={forum ? "note-pencil" : "chat-circle"} size={22} color={palette.iconNeutral} />
-                <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+                <Icon name={forum ? "note-pencil" : "chat-circle"} size="xl" color={palette.iconNeutral} />
+                <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
                   {forum ? t`New post` : t`Start a thread`}
                 </AText>
               </View>
@@ -109,7 +110,7 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
               ) : null}
               {forum?.tags.length ? (
                 <View style={{ gap: 8 }} accessibilityRole="none">
-                  <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                  <AText variant="small" weight="semibold" color={palette.fg2}>
                     {forum.requireTag ? t`Tags (choose at least one)` : t`Tags`}
                   </AText>
                   <PillRow label={t`Tags`} wrap>
@@ -127,9 +128,9 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
                 </View>
               ) : null}
               {error ? (
-                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-                  <Icon name="warning-circle" size={20} color={palette.danger} />
-                  <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                  <Icon name="warning-circle" size="lg" color={palette.danger} />
+                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
                     {error}
                   </AText>
                 </View>

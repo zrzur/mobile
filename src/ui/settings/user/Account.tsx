@@ -40,6 +40,7 @@ import { PickerSheet } from "../server/controls";
 import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
 import { OutlinedButton } from "./profile-parts";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 type AgeBand = "unknown" | "under_minimum" | "teen" | "adult_declared";
 type AgeInfo = { birth_month?: string | null; band: AgeBand; can_raise?: boolean } | null;
@@ -127,18 +128,18 @@ function AccountRow({
     <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
       <View style={{ flexDirection: "row", gap: 12, alignItems: "center", flexGrow: 1, flexShrink: 1, flexBasis: 180 }}>
         <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconNeutral} />
+          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 }}>
-            <AText size={14} line={20} weight="semibold" color={danger ? palette.danger : palette.fg}>
+            <AText variant="label" weight="semibold" color={danger ? palette.danger : palette.fg}>
               {title}
             </AText>
             {pill}
           </View>
           {description ? (
             typeof description === "string" ? (
-              <AText size={13} line={18} color={palette.muted}>
+              <AText variant="small" color={palette.muted}>
                 {description}
               </AText>
             ) : (
@@ -146,12 +147,12 @@ function AccountRow({
             )
           ) : null}
         </View>
-        {onPress ? <Icon name="caret-right" size={16} color={palette.iconMuted} /> : null}
+        {onPress ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : null}
       </View>
       {controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : null}
     </View>
   );
-  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, minHeight: 52, justifyContent: "center" as const, gap: 12 };
+  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, minHeight: 52, justifyContent: "center" as const, gap: 12 };
   if (onPress) {
     return (
       <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [style, { backgroundColor: pressed ? palette.navSelected : "transparent" }]}>
@@ -173,9 +174,9 @@ function StatusPill({ state }: { state: "loading" | "on" | "off" }) {
   const { t } = useLingui();
   const on = state === "on";
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.pill }}>
-      {state === "loading" ? null : <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: on ? palette.online : palette.fg2 }} />}
-      <AText size={12} line={16} weight="semibold" color={on ? palette.onlineText : palette.fg2}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.pill }}>
+      {state === "loading" ? null : <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: on ? palette.online : palette.fg2 }} />}
+      <AText variant="caption" weight="semibold" color={on ? palette.onlineText : palette.fg2}>
         {state === "loading" ? t`Checking…` : on ? t`Enabled` : t`Not set up`}
       </AText>
     </View>
@@ -195,7 +196,7 @@ function SelectBox({ label, value, onPress, disabled, testID }: { label: string;
       onPress={onPress}
       style={{
         minHeight: 44,
-        borderRadius: 10,
+        borderRadius: radius.md,
         backgroundColor: palette.frame,
         borderWidth: 1,
         borderColor: palette.fieldBorder,
@@ -207,10 +208,10 @@ function SelectBox({ label, value, onPress, disabled, testID }: { label: string;
         opacity: disabled ? 0.5 : 1,
       }}
     >
-      <AText size={15} line={20} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
         {value}
       </AText>
-      <Icon name="caret-down" size={16} color={palette.muted} />
+      <Icon name="caret-down" size="md" color={palette.muted} />
     </Pressable>
   );
 }
@@ -230,7 +231,7 @@ function Toast({ text }: { text: string | null }) {
         start: 16,
         end: 16,
         bottom: 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         paddingVertical: 12,
         paddingHorizontal: 16,
         backgroundColor: palette.floating,
@@ -243,7 +244,7 @@ function Toast({ text }: { text: string | null }) {
         elevation: 12,
       }}
     >
-      <AText size={14} line={20} weight="medium" color={palette.fg}>
+      <AText variant="label" weight="medium" color={palette.fg}>
         {text}
       </AText>
     </View>
@@ -462,7 +463,7 @@ function UserSummary({ user }: { user: User }) {
   const d = { since: new Intl.DateTimeFormat(i18n.locale, { dateStyle: "long" }).format(new Date(me.since)) };
   const tag = userTag(me, streamer);
   return (
-    <View testID="account-summary" style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+    <View testID="account-summary" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
       <View style={{ height: 96, backgroundColor: palette.tonal }}>
         {banner ? (
           <Image source={{ uri: banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
@@ -473,21 +474,21 @@ function UserSummary({ user }: { user: User }) {
       {/* web: the avatar overlaps the banner, name, tag and "Member since" beside it, Edit profile under */}
       <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
-          <View style={{ marginTop: -40, borderRadius: 42, borderWidth: 4, borderColor: palette.field }}>
+          <View style={{ marginTop: -40, borderRadius: radius.full, borderWidth: 4, borderColor: palette.field }}>
             <Avatar url={me.avatar} name={me.name} size={76} presence={me.presence as never} />
           </View>
           <View style={{ flex: 1, minWidth: 0, paddingTop: 12, gap: 4 }}>
             <View>
-              <AText autoDir size={20} line={28} weight="semibold" color={palette.header} numberOfLines={1}>
+              <AText autoDir variant="heading" weight="semibold" color={palette.header} numberOfLines={1}>
                 {me.name}
               </AText>
-              <AText autoDir size={14} line={20} color={palette.fg2} numberOfLines={1}>
+              <AText autoDir variant="label" color={palette.fg2} numberOfLines={1}>
                 {`${me.username}${tag}`}
               </AText>
             </View>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-              <Icon name="cake" size={16} color={palette.muted} />
-              <AText size={12} line={16} color={palette.muted} style={{ flexShrink: 1 }}>
+              <Icon name="cake" size="md" color={palette.muted} />
+              <AText variant="caption" color={palette.muted} style={{ flexShrink: 1 }}>
                 {t`Member since ${d.since}`}
               </AText>
             </View>
@@ -571,21 +572,21 @@ function ChangeRequests() {
     <SettingsSection title={t`Requests from Zrzur`} description={t`Zrzur asks you to agree to these changes to your profile. Nothing changes unless you accept.`}>
       <View style={{ gap: 12 }}>
         {requests.map((r) => (
-          <View key={r._id} testID={`change-request-${r._id}`} style={{ gap: 8, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
-            <AText size={15} line={22} color={palette.fg}>
+          <View key={r._id} testID={`change-request-${r._id}`} style={{ gap: 8, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            <AText variant="body" color={palette.fg}>
               {r.reason}
             </AText>
             {lines(r).map((line) => (
               <View key={line} style={{ flexDirection: "row", gap: 8 }}>
-                <AText size={14} line={20} color={palette.fg2}>
+                <AText variant="label" color={palette.fg2}>
                   •
                 </AText>
-                <AText size={14} line={20} color={palette.fg2} style={{ flex: 1 }}>
+                <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
                   {line}
                 </AText>
               </View>
             ))}
-            <AText size={12} line={16} color={palette.muted}>
+            <AText variant="caption" color={palette.muted}>
               {t`Answer by ${date(r.expires_at)}. Without an answer, nothing changes.`}
             </AText>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -696,7 +697,7 @@ function AccountInformation({ user, onOpen, onSaved }: { user: User; onOpen: (op
           icon="envelope"
           title={t`Email`}
           description={
-            <AText size={13} line={18} color={palette.muted} testID="account-email" selectable={!!email && !streamer}>
+            <AText variant="small" color={palette.muted} testID="account-email" selectable={!!email && !streamer}>
               {shownEmail}
             </AText>
           }
@@ -736,7 +737,7 @@ function AccountInformation({ user, onOpen, onSaved }: { user: User; onOpen: (op
                     setBirthError(undefined);
                   }}
                 />
-                <AText size={12} line={16} color={palette.muted}>
+                <AText variant="caption" color={palette.muted}>
                   {t`You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, write to privacy@zrzur.com.`}
                 </AText>
                 {born ? (
@@ -827,10 +828,10 @@ function UsernameDialog({ user, visible, onClose }: { user: User; visible: boole
         { label: t`Cancel`, onPress: close, testID: "username-cancel" },
       ]}
     >
-      <AText size={15} line={22} color={palette.fg2}>
+      <AText variant="body" color={palette.fg2}>
         {oldTag ? (
           <Trans>
-            Usernames no longer have a number tag. Choose a username that will be yours alone; you can keep <AText size={15} line={22} weight="semibold" color={palette.fg}>{currentUsername}</AText> if nobody has taken it. Until then you stay <AText size={15} line={22} weight="semibold" color={palette.fg}>{h.handle}</AText>.
+            Usernames no longer have a number tag. Choose a username that will be yours alone; you can keep <AText variant="body" weight="semibold" color={palette.fg}>{currentUsername}</AText> if nobody has taken it. Until then you stay <AText variant="body" weight="semibold" color={palette.fg}>{h.handle}</AText>.
           </Trans>
         ) : (
           t`Your username is yours alone, and friends use it to find you. Enter your current password to confirm.`
@@ -917,10 +918,10 @@ function EmailDialog({ visible, setVisible, request }: { visible: boolean; setVi
     const s = { email: streamer ? "•••@•••" : sent.email };
     return (
       <DialogSheet visible={visible} onClose={close} icon="envelope" title={t`Check your inbox`} testID="dialog-email-sent" actions={[{ label: t`Done`, kind: "primary", onPress: close, testID: "email-done" }]}>
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {delivery ? (
             <Trans>
-              We sent a confirmation link to <AText size={15} line={22} weight="semibold" color={palette.fg}>{s.email}</AText>. Your login email changes once you open it.
+              We sent a confirmation link to <AText variant="body" weight="semibold" color={palette.fg}>{s.email}</AText>. Your login email changes once you open it.
             </Trans>
           ) : (
             t`Your login email has been changed.`
@@ -1107,10 +1108,10 @@ function TotpDialog({
         },
       ]}
     >
-      <View style={{ gap: 12, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+      <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
         {uri ? (
           // white quiet zone so every authenticator app can read it in both themes
-          <View testID="totp-qr" accessibilityLabel={t`Enable authenticator app`} style={{ alignSelf: "center", padding: 12, borderRadius: 10, backgroundColor: "#FFFFFF" }}>
+          <View testID="totp-qr" accessibilityLabel={t`Enable authenticator app`} style={{ alignSelf: "center", padding: 12, borderRadius: radius.md, backgroundColor: "#FFFFFF" }}>
             <QRCode value={uri} size={176} backgroundColor="#FFFFFF" color="#000000" ecl="M" />
           </View>
         ) : null}
@@ -1168,7 +1169,7 @@ function RecoveryDialog({ visible, codes, onClose, onReset }: { visible: boolean
         { label: t`Reset`, kind: "danger", onPress: onReset, testID: "recovery-reset" },
       ]}
     >
-      <View style={{ flexDirection: "row", flexWrap: "wrap", padding: 16, rowGap: 8, borderRadius: 14, backgroundColor: palette.field }} testID="recovery-codes">
+      <View style={{ flexDirection: "row", flexWrap: "wrap", padding: 16, rowGap: 8, borderRadius: radius.lg, backgroundColor: palette.field }} testID="recovery-codes">
         {codes.map((code) => (
           <Text key={code} selectable style={{ width: "50%", fontFamily: "monospace", fontSize: 15, lineHeight: 22, color: palette.fg, textAlign: "center", writingDirection: "ltr" }}>
             {code}
@@ -1250,23 +1251,18 @@ function PrivacySection() {
           first
           icon="chat-circle"
           title={t`Who can message you`}
-          description={
-            friendsOnly
-              ? t`Under 18, only friends can start a direct message with you. Anyone you write to first can reply.`
-              : t`Friends can always message you, and blocked people never can. Anyone you write to first can reply.`
-          }
+          description={friendsOnly ? t`Under 18, only friends can start a direct message with you. Anyone you write to first can reply.` : undefined}
           below={<SelectBox label={t`Who can message you`} value={dmLabel} disabled={disabled || friendsOnly} onPress={() => setPicking("dm")} testID="privacy-dm" />}
         />
         <AccountRow
           icon="users-three"
           title={t`Who can add you to group chats`}
-          description={t`With Nobody, no one can put you in a group chat, not even friends. You can still make your own.`}
           below={<SelectBox label={t`Who can add you to group chats`} value={groupLabel} disabled={disabled} onPress={() => setPicking("groups")} testID="privacy-groups" />}
         />
         <AccountRow
           icon="play"
           title={t`Always load media players from other sites`}
-          description={t`Off: each site like YouTube or Spotify asks you once. On: every player loads at once and the site learns your IP address.`}
+          description={t`Players load right away, and their sites see your IP address.`}
           controls={
             <Toggle
               label={t`Always load media players from other sites`}
@@ -1310,14 +1306,13 @@ function StreamerSection() {
   const { t } = useLingui();
   const local = useLocalPrefs();
   return (
-    <SettingsSection title={t`Streamer mode`} description={t`Hides your email, your tag, invite links and codes, and message previews from DMs in notifications, so they never show on stream.`}>
+    <SettingsSection title={t`Streamer mode`} description={t`Hides your email, tag, invites and DM previews.`}>
       <RowGroup>
         <AccountRow
           first
           icon="eye-slash"
-          title={t`Streamer mode`}
-          description={t`A small sign at the top shows while it is on.`}
-          controls={<Toggle label={t`Streamer mode`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v })} testID="streamer-mode" />}
+          title={t`Hide private details`}
+          controls={<Toggle label={t`Hide private details`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v })} testID="streamer-mode" />}
         />
       </RowGroup>
     </SettingsSection>

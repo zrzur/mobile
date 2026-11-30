@@ -9,6 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { radius } from "@/theme/tokens";
 
 /** Whether the rules gate replaces the message box in a channel of this server */
 export function useMustAcceptRules(serverId: string | undefined): boolean {
@@ -44,15 +45,15 @@ export function RulesGate({ serverId }: { serverId: string }) {
   }
 
   return (
-    <View testID="rules-gate" accessibilityRole="summary" style={{ marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-      <Icon name="book-check" size={18} color={palette.iconNeutral} />
-      <AText size={14} line={20} color={error ? palette.danger : palette.fg} style={{ flex: 1, minWidth: 160 }} accessibilityRole={error ? "alert" : undefined}>
+    <View testID="rules-gate" accessibilityRole="summary" style={{ marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+      <Icon name="rules" size="menu" color={palette.iconNeutral} />
+      <AText variant="label" color={error ? palette.danger : palette.fg} style={{ flex: 1, minWidth: 160 }} accessibilityRole={error ? "alert" : undefined}>
         {error ?? t`Accept the server rules to start writing here.`}
       </AText>
       <View style={{ flexDirection: "row", gap: 8, marginStart: "auto" }}>
         {rulesId ? (
           <Pressable testID="rules-gate-read" accessibilityRole="button" onPress={() => router.push({ pathname: "/channel/[id]", params: { id: rulesId } })} style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: "center" }}>
-            <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+            <AText variant="label" weight="semibold" color={palette.accentText}>
               {t`Read the rules`}
             </AText>
           </Pressable>

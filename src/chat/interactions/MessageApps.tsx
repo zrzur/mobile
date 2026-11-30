@@ -35,7 +35,7 @@ export function MessageApps({ message, onDone }: { message: Message; onDone: () 
   };
   return (
     <View style={{ gap: 8 }} testID="message-apps">
-      <AText size={13} line={18} weight="semibold" color={palette.muted} style={{ paddingHorizontal: 4 }}>
+      <AText variant="small" weight="semibold" color={palette.muted} style={{ paddingHorizontal: 4 }}>
         {t`Apps`}
       </AText>
       <RowGroup>

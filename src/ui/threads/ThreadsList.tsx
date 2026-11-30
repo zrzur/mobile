@@ -18,6 +18,7 @@ import { EmptyState, ReasonNote, Segmented, TextButton } from "@/ui/search/parts
 import { startThread } from "./startThread";
 import { StartThreadHost } from "./StartThreadSheet";
 import { startAccess } from "./threadAccess";
+import { radius } from "@/theme/tokens";
 
 const ThreadRow = memo(function ThreadRow({ id }: { id: string }) {
   const { t } = useLingui();
@@ -37,7 +38,7 @@ const ThreadRow = memo(function ThreadRow({ id }: { id: string }) {
         marginBottom: 8,
         paddingHorizontal: 16,
         paddingVertical: 12,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         justifyContent: "center",
         gap: 4,
         borderWidth: 1,
@@ -46,12 +47,12 @@ const ThreadRow = memo(function ThreadRow({ id }: { id: string }) {
       })}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {f.locked ? <Icon name="lock-simple" size={14} color={palette.iconMuted} /> : null}
-        <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+        {f.locked ? <Icon name="lock-simple" size="sm" color={palette.iconMuted} /> : null}
+        <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
           {f.name}
         </AText>
       </View>
-      <AText size={13} line={18} color={palette.muted}>
+      <AText variant="small" color={palette.muted}>
         {t`${plural(count, { one: "# message", other: "# messages" })}`}
       </AText>
     </Pressable>

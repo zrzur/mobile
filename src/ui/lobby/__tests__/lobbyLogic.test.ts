@@ -161,10 +161,10 @@ describe("appearance", () => {
     expect(mix("#ff0000", "#000000", 1)).toBe("#ff0000");
   });
   it("uses the app's colours when nothing is set", () => {
-    expect(lobbyLook(undefined, valid, inkOn, contrast)).toMatchObject({ accent: undefined, page: undefined, card: undefined, ink: undefined, radius: 14, bannerHeight: 180, gap: 12, banner: "Server" });
+    expect(lobbyLook(undefined, valid, inkOn, contrast)).toMatchObject({ accent: undefined, page: undefined, card: undefined, ink: undefined, radius: 14, bannerHeight: 180, pictureHeight: undefined, gap: 12, banner: "Server" });
   });
   it("works out readable text and lifted cards from a page colour", () => {
     const look = lobbyLook({ accent: "#E0195F", appearance: { background: "#000000", banner_height: 90, density: "Compact", banner_mode: "Gradient", surface: "red" } }, valid, inkOn, contrast);
-    expect(look).toMatchObject({ page: "#000000", ink: "#FFFFFF", card: mix("#000000", "#FFFFFF", 0.9), heading: "#E0195F", bannerHeight: 100, gap: 8, banner: "Gradient" });
+    expect(look).toMatchObject({ page: "#000000", ink: "#FFFFFF", card: mix("#000000", "#FFFFFF", 0.9), heading: "#E0195F", bannerHeight: 100, pictureHeight: 90, gap: 8, banner: "Gradient" });
   });
 });

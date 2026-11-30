@@ -8,13 +8,15 @@ import { Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow } from "@/ui/app/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { MenuRow } from "@/ui/kit/ContextMenu";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { channelRoute } from "@/ui/forum/channelRoute";
 
 import { startThread, threadNameFrom } from "./startThread";
 import { startAccess } from "./threadAccess";
+import { radius } from "@/theme/tokens";
 
 /** The thread started from a message, as plain fields (re-renders when it changes) */
 function useThreadOf(channelId: string, messageId: string) {
@@ -54,7 +56,7 @@ export function ThreadChip({ channelId, messageId }: { channelId: string; messag
         minHeight: 44,
         paddingHorizontal: 12,
         paddingVertical: 4,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: palette.borderSubtle,
         backgroundColor: pressed ? palette.navSelected : palette.field,
@@ -63,16 +65,16 @@ export function ThreadChip({ channelId, messageId }: { channelId: string; messag
         gap: 8,
       })}
     >
-      <Icon name="chat-circle" size={16} color={palette.link} />
-      <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Icon name="chat-circle" size="md" color={palette.link} />
+      <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
         {thread.name}
       </AText>
       <View style={{ flexDirection: "row", gap: 4 }}>
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {t`${plural(count, { one: "# message", other: "# messages" })}`}
         </AText>
         {thread.archived ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {`· ${t`archived`}`}
           </AText>
         ) : null}
@@ -88,39 +90,43 @@ export function canStartThreadFrom(message: Message) {
 }
 
 /**
- * The thread row of a message's long-press sheet: "Open thread" when one
- * started from it, else "Start thread" when allowed. `onClose` closes the
- * message sheet first (one modal at a time).
+ * The thread card of a message's long-press sheet (web: its own group on a
+ * phone): "Open thread" when one started from it, else "Start thread" when
+ * allowed. `onClose` closes the message sheet first (one modal at a time).
  */
-export function ThreadMenuRow({ message, onClose, first }: { message: Message; onClose: () => void; first?: boolean }) {
+export function ThreadMenuCard({ message, onClose }: { message: Message; onClose: () => void }) {
   const { t } = useLingui();
   const thread = useThreadOf(message.channelId, message.id);
   if (thread) {
     return (
-      <GroupRow
-        first={first}
-        testID="message-open-thread"
-        icon="chat-circle"
-        label={t`Open thread`}
-        onPress={() => {
-          onClose();
-          router.push(channelRoute({ id: thread.id, isThread: true }));
-        }}
-      />
+      <RowGroup>
+        <MenuRow
+          first
+          testID="message-open-thread"
+          icon="chat-circle"
+          label={t`Open thread`}
+          onPress={() => {
+            onClose();
+            router.push(channelRoute({ id: thread.id, isThread: true }));
+          }}
+        />
+      </RowGroup>
     );
   }
   if (!canStartThreadFrom(message)) return null;
   return (
-    <GroupRow
-      first={first}
-      testID="message-start-thread"
-      icon="chat-circle"
-      label={t`Start thread`}
-      onPress={() => {
-        onClose();
-        // after the message sheet has gone
-        setTimeout(() => startThread(message.channelId, message.id, threadNameFrom(message.content)), 250);
-      }}
-    />
+    <RowGroup>
+      <MenuRow
+        first
+        testID="message-start-thread"
+        icon="chat-circle"
+        label={t`Start thread`}
+        onPress={() => {
+          onClose();
+          // after the message sheet has gone
+          setTimeout(() => startThread(message.channelId, message.id, threadNameFrom(message.content)), 250);
+        }}
+      />
+    </RowGroup>
   );
 }

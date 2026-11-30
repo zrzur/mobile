@@ -1,3 +1,4 @@
+import { specialSystemPath } from "@/chat/links";
 import { needsAccount, parseDeepLink, systemPath } from "@/notifications/links";
 import { rememberLink } from "@/notifications/pending";
 
@@ -12,12 +13,21 @@ import { rememberLink } from "@/notifications/pending";
  *   add-bot page; events (`/e/<path>`, `/e/join/<code>`) their page; listed
  *   servers (`/discover/<link>`) their Discover page;
  * - channels and messages (`/server/<s>/channel/<c>/<m>`, `/channel/<c>/<m>`),
- *   servers and profiles (`/friends?profile=<user>`) open their screens.
+ *   servers and profiles (`/friends?profile=<user>`) open their screens;
+ * - a settings page by name (`/settings/sessions`) opens that page, a bot's
+ *   Discover page (`/discover/bots/<id>`) the bot's own page, and a bot link
+ *   with `?start` the conversation with the bot (chat/links specialSystemPath).
  *
  * A link for a signed-in screen is also kept, so it still opens after the
  * person signs in (the root layout sends a signed-out person to sign in).
  */
 export function redirectSystemPath({ path }: { path: string; initial: boolean }) {
+  const special = specialSystemPath(path);
+  if (special) {
+    // every one of these needs an account
+    rememberLink(special);
+    return special;
+  }
   const href = systemPath(path);
   const link = parseDeepLink(path);
   if (link && needsAccount(link)) rememberLink(href);

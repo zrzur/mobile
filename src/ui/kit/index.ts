@@ -36,7 +36,7 @@ export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";
 export { SheetModal, type SheetProps } from "./Sheet";
 export { SwipeRow, type SwipeAction, closeSwipeRows, swipeA11y } from "./SwipeRow";
-export { ContextMenu, MENU_DELAY } from "./ContextMenu";
+export { ContextMenu, MENU_DELAY, MenuRow } from "./ContextMenu";
 export { Skeleton, SkeletonRows } from "./Skeleton";
 export { usePullRefresh } from "./PullRefresh";
 export { openExternal, isWebLink, useBrowserTheme } from "./openLink";

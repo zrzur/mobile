@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel, User } from "@zrzur/sdk/solid";
-import { router } from "expo-router";
+import { usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -10,12 +10,16 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { useNotificationOptions } from "@/notifications/hooks";
+import { useNotificationStore } from "@/notifications/hooks";
 import { muteActive } from "@/notifications/levels";
 import { foldText } from "@/ui/find/fold";
-import { nextUnread } from "@/ui/find/switcher";
-import { channelRoute } from "@/ui/forum/channelRoute";
 import { FirstScreen, useFirstRun } from "@/ui/home/FirstScreen";
+import { Decorated, StyledName } from "@/ui/designs/parts";
+import { decorationUrl, userStyleOf } from "@/ui/designs/style";
+import { useCdn } from "@/ui/invite/media";
+import { Icon } from "@/ui/kit";
+import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
+import { noteDirectMessages, useRequestIds } from "@/ui/shield/store";
 
 import { Avatar } from "../Avatar";
 import { AText } from "../kit/Text";
@@ -26,8 +30,13 @@ import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/SwipeRow";
 import { ChannelMenu } from "./ChannelMenu";
-import { CountBadge, HeaderButton, SearchField, ToolButton } from "./parts";
+import { lastOpened, useLastOpened } from "./lastServer";
+import { routeChannelId } from "@/ui/server/routeChannel";
+import { SearchField, ToolButton } from "./parts";
+import { statusLine } from "@/ui/profile/logic";
+import { openFromMenu } from "./openFromMenu";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Arabic-aware match text (web: arabicFold foldText): case, accents,
@@ -36,7 +45,8 @@ import { keyboardScrollProps } from "@/ui/kit/keyboard";
  */
 export const foldSearch = foldText;
 
-function conversationName(c: Channel) {
+/** A conversation's name: the person's for a DM, the group's own otherwise */
+export function conversationName(c: Channel) {
   return c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.name;
 }
 
@@ -51,34 +61,81 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
       scale={0.97}
       onPress={async () => {
         const dm = await user.openDM();
-        router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
+        openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } });
       }}
       style={({ pressed }) => ({
         // 8 px inside the tile: the name never touches the tile's edge
-        width: 80,
+        width: 76,
         alignItems: "center",
-        gap: 4,
+        gap: 6,
         paddingTop: 12,
-        paddingHorizontal: 8,
+        paddingHorizontal: 6,
         paddingBottom: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
       })}
     >
       <Avatar url={fields.url} name={fields.name} size={44} presence={fields.presence as never} />
-      <AText autoDir size={12} line={16} color={palette.fg2} numberOfLines={1}>
+      <AText autoDir variant="caption" color={palette.fg2} numberOfLines={1}>
         {fields.name}
       </AText>
     </PressScale>
   );
 });
 
-const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { id: string; selfId?: string; onMenu: (id: string, page?: "mute" | "close") => void }) {
+/**
+ * Marks an official account next to its name (web OfficialLabel, BadgeTag):
+ * 20 px, the surface fill and border, 12/600
+ */
+export function OfficialLabel() {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={t`Official`}
+      style={{ flexDirection: "row", alignItems: "center", gap: 4, height: 20, paddingHorizontal: 4, borderRadius: radius.sm, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: palette.tonal, flexShrink: 0 }}
+    >
+      <Icon name="shield-check" size="xs" color={palette.fg} />
+      <AText variant="caption" weight="semibold" color={palette.fg} maxFontSizeMultiplier={1.2}>
+        {t`Official`}
+      </AText>
+    </View>
+  );
+}
+
+/** A conversation's mention count: 20 px, 6 px sides, 11/700 (web HomeSidebarPhone Unread) */
+function ConversationCount({ count }: { count: number }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
+  return (
+    <View
+      accessibilityLabel={t`${count} unread`}
+      style={{ minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: radius.full, backgroundColor: palette.mentionBadge, alignItems: "center", justifyContent: "center" }}
+    >
+      <AText variant="micro" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+        {count > 99 ? "99+" : String(count)}
+      </AText>
+    </View>
+  );
+}
+
+const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMenu }: { id: string; selfId?: string; active?: boolean; onMenu: (id: string, page?: "mute" | "close") => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(id);
-  const { store, options, now } = useNotificationOptions();
-  const muted = muteActive(options.channel_mutes[id], now);
+  const store = useNotificationStore();
+  const cdn = useCdn();
+  // only this row's mute, and the day for the time label: the store's
+  // minute tick re-renders a row when one of them changes, not every row
+  // every minute
+  const muted = useSolid(useCallback(() => muteActive(store.options().channel_mutes[id], store.now()), [store, id]));
+  const today = useSolid(
+    useCallback(() => {
+      const d = new Date(store.now());
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    }, [store]),
+  );
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
     const plain = last?.contentPlain?.trim();
@@ -90,7 +147,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
       name: conversationName(c),
       icon: c.type === "DirectMessage" ? user?.avatarURL : c.iconURL,
       presence: user?.presence,
-      status: user?.status?.text,
+      // official accounts are the system, not people: no online dot (web HomeSidebarPhone)
+      official: c.type === "DirectMessage" && !!user?.official,
+      style: c.type === "DirectMessage" && user ? userStyleOf(user) : undefined,
+      // web Entry: the custom status (emoji and text) while they are online, "Focus" in focus mode; nothing else
+      status: user ? statusLine(user.statusEmoji, user.statusMessage((p) => (p === "Focus" ? t`Focus` : p))) : "",
       members: c.recipientIds?.size ?? 0,
       preview: text ? (last?.authorId === selfId ? t`You: ${text}` : text) : "",
       time: (c.lastMessageAt ?? c.createdAt).getTime(),
@@ -99,16 +160,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
     };
   }, [selfId, i18n.locale]);
   if (!fields) return null;
-  const presenceWord: Record<string, string> = {
-    Online: t`Online`,
-    Busy: t`Busy`,
-    Focus: t`Focus`,
-    Idle: t`Idle`,
-  };
+  // web Entry: the last message, else a person's status line (no "Online" / "Offline" words), else a group's size
   const secondLine =
     fields.preview ||
     (fields.dm
-      ? (fields.status ?? presenceWord[fields.presence ?? ""] ?? t`Offline`)
+      ? fields.status
       : fields.members === 1
         ? t`${fields.members} member`
         : t`${fields.members} members`);
@@ -146,7 +202,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       highlight={palette.field}
-      onPress={() => router.push({ pathname: "/channel/[id]", params: { id } })}
+      accessibilityState={{ selected: !!active }}
+      onPress={() => {
+        lastOpened.set("home", id);
+        openFromMenu({ pathname: "/channel/[id]", params: { id } });
+      }}
       // web ChannelContextMenu: a long press lifts the row and opens the conversation's menu
       onLongPress={() => onMenu(id)}
       delayLongPress={MENU_DELAY}
@@ -155,32 +215,52 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, onMenu }: { 
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        minHeight: 60,
+        minHeight: 62,
         marginHorizontal: 8,
-        paddingVertical: 8,
+        paddingVertical: 9,
         paddingHorizontal: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
+        // the conversation opened last stays marked (web data-active: the raised fill)
+        backgroundColor: active ? palette.field : "transparent",
       }}
     >
-      <Avatar url={fields.icon} name={fields.name} size={44} square={!fields.dm} presence={fields.dm ? (fields.presence as never) : undefined} />
+      {fields.dm ? (
+        // the person's avatar decoration round the picture (web AvatarDecoration)
+        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn) : undefined} still={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
+          <Avatar url={fields.icon} name={fields.name} size={44} presence={fields.official ? undefined : ((fields.presence ?? "Invisible") as never)} ring={active ? palette.field : undefined} />
+        </Decorated>
+      ) : (
+        <Avatar url={fields.icon} name={fields.name} size={44} square />
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText autoDir size={16} line={22} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
-            {fields.name}
-          </AText>
-          <AText size={12} line={16} color={palette.muted}>
-            {listTime(i18n, new Date(fields.time))}
+          {fields.dm ? (
+            // the name in the person's own font and colour (web nameStyle)
+            <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
+              <View style={{ flexShrink: 1, minWidth: 0 }}>
+                {/* web Name: 16/600 unless their font sets a weight */}
+                <StyledName text={fields.name} style={fields.style} variant="bodyLarge" weight="semibold" color={palette.fg} dark={palette.dark} />
+              </View>
+              {fields.official ? <OfficialLabel /> : null}
+            </View>
+          ) : (
+            <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+              {fields.name}
+            </AText>
+          )}
+          <AText variant="caption" color={palette.muted}>
+            {listTime(i18n, new Date(fields.time), new Date(today))}
           </AText>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-          <AText autoDir autoAlign size={14} line={20} color={strong ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
             {secondLine}
           </AText>
           {fields.unread ? (
             fields.mentions > 0 ? (
-              <CountBadge count={fields.mentions} />
+              <ConversationCount count={fields.mentions} />
             ) : (
-              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.mentionBadge }} />
+              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
             )
           ) : null}
         </View>
@@ -219,40 +299,28 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const [menuFor, setMenuFor] = useState<{ id: string; page?: "mute" | "close" }>();
   const openMenu = useCallback((id: string, page?: "mute" | "close") => setMenuFor({ id, page }), []);
   const list = useRef<FlashListRef<string>>(null);
+  // the conversation opened last from this list
+  // the conversation on screen (an iPad shows it beside the list), else the one opened last from here
+  const pathname = usePathname();
+  const lastHome = useLastOpened("home");
+  const opened = routeChannelId(pathname) ?? lastHome;
   useScrollToTop("messages", list);
   const ready = useSolid(useCallback(() => client.ready(), [client]));
   const firstRun = useFirstRun();
-  // "Next unread channel" (web: Alt+Shift+Down): a conversation or channel with something new
-  const unreadIds = useSolid(
-    useCallback(() => {
-      const parts: string[] = [];
-      for (const c of client.channels.values()) {
-        const mentions = c.mentions?.size ?? 0;
-        if (c.unread || mentions) parts.push(`${c.id}:${c.unread ? 1 : 0}:${mentions}`);
-      }
-      return parts.join(",");
-    }, [client]),
-  );
-  const openNextUnread = () => {
-    const list = unreadIds
-      ? unreadIds.split(",").map((part) => {
-          const [id, unread, mentions] = part.split(":");
-          return { id, unread: unread === "1", mentions: Number(mentions) };
-        })
-      : [];
-    const next = nextUnread(list, undefined);
-    const channel = next ? client.channels.get(next.id) : undefined;
-    if (channel) router.push(channelRoute({ id: channel.id, isThread: channel.isThread, isForum: channel.isForum }));
-  };
   // pull to refresh: fetch the conversation list again (a new group or DM shows up)
   const pull = usePullRefresh(async () => {
     const before = client.channels.size;
     const dms = await client.api.get("/users/dms");
     for (const c of dms) client.channels.getOrCreate(c._id, c);
+    // the SDK drops the message request marks: Zrzur Shield reads them here
+    noteDirectMessages(client, dms as unknown[]);
     return client.channels.size !== before;
   });
 
-  const shown = useMemo(() => {
+  // Zrzur Shield: requests wait in their own group above the conversations
+  const requests = useRequestIds(ids);
+  const requestKey = [...requests].join(",");
+  const matched = useMemo(() => {
     const q = foldSearch(query.trim());
     if (!q) return ids;
     return ids.filter((id) => {
@@ -260,19 +328,19 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       return c ? foldSearch(conversationName(c)).includes(q) : false;
     });
   }, [ids, query, client]);
+  const [shown, requestIds] = useMemo(() => {
+    const waiting = new Set(requestKey ? requestKey.split(",") : []);
+    return [matched.filter((id) => !waiting.has(id)), matched.filter((id) => waiting.has(id))];
+  }, [matched, requestKey]);
 
   const header = (
     <View>
-      {/* 24 px above the title as before; the 44 px header buttons sit beside it */}
-      <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 16, paddingStart: 16, paddingEnd: 8, gap: 4 }}>
-        <AText size={22} line={29} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
-          {t`Messages`}
-        </AText>
-        {unreadIds ? <HeaderButton icon="chat-circle-dots" label={t`Next unread channel`} onPress={openNextUnread} testID="conversations-next-unread" /> : null}
-        <HeaderButton icon="magnifying-glass" label={t`Go to`} onPress={() => router.push("/find")} testID="conversations-find" />
-      </View>
+      {/* web HomeSidebarPhone Title: the title alone, 16 px above and at the sides */}
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ paddingTop: 16, paddingHorizontal: 16 }}>
+        {t`Messages`}
+      </AText>
       {/* web: 36 px search and tools, 12/16 padding; each keeps a 44 px tap box */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 16 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
         <SearchField compact value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
         <ToolButton icon="user-plus" label={t`Add friend`} onPress={onAddFriend} testID="conversations-add-friend" />
         <ToolButton icon="plus" label={t`Create a new group`} onPress={onCreateGroup} primary testID="conversations-new-group" />
@@ -280,21 +348,26 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}
       {!query && online.length > 0 ? (
         <>
-          <AText size={13} line={20} weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
             {t`Online now`}
           </AText>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16, paddingBottom: 10 }}>
             {online.map((user) => (
               <OnlineFriend key={user.id} user={user} />
             ))}
           </ScrollView>
         </>
       ) : null}
-      <AText size={13} line={20} weight="semibold" color={palette.muted} style={{ paddingTop: 8, paddingBottom: 4, paddingHorizontal: 16 }}>
+      <MessageRequestsGroup count={requestIds.length}>
+        {requestIds.map((id) => (
+          <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
+        ))}
+      </MessageRequestsGroup>
+      <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
         {t`Conversations`}
       </AText>
-      {shown.length === 0 && !(firstRun && !query) ? (
-        <AText size={14} line={24} color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
+      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) ? (
+        <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`
             : t`Your conversations will appear here. Start a group or find a friend to begin.`}
@@ -310,7 +383,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
         testID="conversation-list"
         data={shown}
         keyExtractor={(id) => id}
-        renderItem={({ item }) => <ConversationRow id={item} selfId={selfId} onMenu={openMenu} />}
+        renderItem={({ item }) => <ConversationRow id={item} selfId={selfId} active={item === opened} onMenu={openMenu} />}
+        extraData={opened}
         ListHeaderComponent={header}
         ListEmptyComponent={!ready ? <SkeletonRows count={8} testID="conversation-list-loading" /> : null}
         contentContainerStyle={{ paddingBottom: 96 }}

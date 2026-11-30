@@ -4,18 +4,18 @@ import type { Message } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
-import { MessageRow } from "@/chat/MessageRow";
+import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { type ExtraRow, extraRows } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
-import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
+import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
 import { showToast } from "@/chat/overlays";
 import { RichComposer } from "@/chat/RichComposer";
@@ -25,23 +25,25 @@ import { useClient } from "@/client/ClientProvider";
 import { useHistory } from "@/chat/useHistory";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { CountBadge, ScreenHeader } from "@/ui/app/parts";
+import { ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
-import { ConnectionBanner } from "@/ui/ConnectionBanner";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { TextButton } from "@/ui/search/parts";
 import { Icon } from "@/ui/Icon";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 
 import { writeAccess } from "./threadAccess";
+import { radius } from "@/theme/tokens";
+import { JumpToPresent } from "@/chat/JumpToPresent";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /** The quiet line under the messages of an archived, locked or read-only thread (web: ThreadNotice) */
 function ThreadNotice({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
-    <View testID="thread-notice" accessibilityRole="text" style={{ flexDirection: "row", alignItems: "center", gap: 8, margin: 12, padding: 12, borderRadius: 14, backgroundColor: palette.field }}>
-      <Icon name="chat-circle" size={20} color={palette.fg2} />
-      <AText size={14} line={20} color={palette.fg2} style={{ flex: 1 }}>
+    <View testID="thread-notice" accessibilityRole="text" style={{ flexDirection: "row", alignItems: "center", gap: 8, margin: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <Icon name="chat-circle" size="lg" color={palette.fg2} />
+      <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -56,6 +58,8 @@ function ThreadNotice({ children }: { children: string }) {
 type ListRow = ChatRow | ExtraRow<ReturnType<typeof useInteractionEntries>[number]>;
 
 export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
+  // media and cards size from this pane (an iPad shows the channel list beside it)
+  const pane = usePaneWidth();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -83,6 +87,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   const [highlight, setHighlight] = useState<string>();
   const list = useRef<FlashListRef<ListRow>>(null);
   const pinned = useRef(true);
+  // the newest message stays on the box frame by frame while the keyboard or the "+" panel moves it
+  const pin = useChatPin(list, useSafeAreaInsets().bottom);
   useOutboxFlush();
   useInteractions(client);
   const outbox = useOutbox(id);
@@ -109,6 +115,18 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
     return [...built, ...extraRows(visibleEntries(outbox, new Set(ids)), interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
   }, [ids, atStart, atEnd, client, outbox, interactions, selfId]);
 
+  // the first frames after opening (the cached page, then the fresh one): the list settles at its
+  // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    if (!atEnd || !pinned.current || Date.now() - openedAt.current > 3000) return;
+    const frame = requestAnimationFrame(() => pin.settleAtEnd());
+    return () => cancelAnimationFrame(frame);
+  }, [rows, atEnd, pin]);
+
   // mark as read while the newest messages are on screen
   const lastId = ids[ids.length - 1];
   useEffect(() => {
@@ -133,19 +151,29 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   }
   useEffect(() => {
     if (!highlight) return;
-    const timer = setTimeout(() => setHighlight(undefined), 2400);
+    const timer = setTimeout(() => setHighlight(undefined), JUMP_FLASH_MS);
     return () => clearTimeout(timer);
   }, [highlight]);
   const toPresent = useCallback(async () => {
     if (!atEnd) await present();
     pinned.current = true;
+    pin.setPinned(true);
     requestAnimationFrame(() => list.current?.scrollToEnd({ animated: true }));
-  }, [atEnd, present]);
+  }, [atEnd, present, pin]);
   const unseen = away ? countNewer(ids, seen) : 0;
 
   const onLongPress = useCallback((m: Message) => setSheet(m), []);
   const onReply = useCallback((m: Message) => setMode({ kind: "reply", message: m, mention: true }), []);
   const [reactTo, setReactTo] = useState<Message | null>(null);
+  // Up in an empty box (a hardware keyboard): edit your last message, as on the web
+  const editLast = useCallback(() => {
+    for (let i = ids.length - 1; i >= 0; i--) {
+      const m = client.messages.get(ids[i]);
+      if (!m || m.authorId !== selfId || m.systemMessage || !m.content) continue;
+      setMode({ kind: "edit", message: m });
+      return;
+    }
+  }, [ids, client, selfId]);
 
   const canWrite = !!head && head.access === "allowed" && (!head.locked || head.moderator);
   let notice: string | null = null;
@@ -156,7 +184,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   }
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={pane.onLayout}>
+        <PaneWidthProvider width={pane.width}>
       {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
       <View style={{ flex: 1 }}>
         <ScreenHeader back>
@@ -167,20 +196,19 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             style={{ flex: 1, minHeight: 44, justifyContent: "center" }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Icon name={head?.locked ? "lock-simple" : "chat-circle"} size={18} color={palette.iconMuted} />
-              <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+              <Icon name={head?.locked ? "lock-simple" : "chat-circle"} size="menu" color={palette.iconMuted} />
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                 {head?.name ?? ""}
               </AText>
             </View>
             {head?.parentName ? (
-              <AText autoDir size={12} line={16} color={palette.muted} numberOfLines={1}>
+              <AText autoDir variant="caption" color={palette.muted} numberOfLines={1}>
                 {`${head.forum ? "" : "#"}${head.parentName}`}
               </AText>
             ) : null}
           </Pressable>
           <ChannelHeaderActions channelId={id} />
         </ScreenHeader>
-        <ConnectionBanner />
 
         <View style={{ flex: 1 }}>
           {loading && ids.length === 0 ? (
@@ -189,7 +217,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             </View>
           ) : error && ids.length === 0 ? (
             <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`Couldn't load messages.`}
               </AText>
               <TextButton label={t`Try again`} onPress={() => history.reload()} />
@@ -207,16 +235,25 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               onStartReachedThreshold={0.5}
               onEndReached={atEnd ? undefined : loadNewer}
               onEndReachedThreshold={0.5}
-              onLayout={() => {
-                // the keyboard (or the "+" panel) changed the list's height: keep the newest in view
+              onLoad={pin.settleAtEnd}
+              onLayout={(e) => {
+                pin.onListHeight(e.nativeEvent.layout.height);
+                pin.attach();
+                // the list's height changed (the box grew, a notice came): keep the newest in view
                 if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
               }}
-              onScrollBeginDrag={dismissComposerPanel}
+              onContentSizeChange={pin.onContentSizeChange}
+              onScrollBeginDrag={() => {
+                dismissComposerPanel();
+                pin.onScrollBeginDrag();
+              }}
+              onScrollEndDrag={pin.onScrollEndDrag}
               contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8 }}
               onScroll={(e) => {
                 const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
                 const gap = contentSize.height - contentOffset.y - layoutMeasurement.height;
                 pinned.current = gap < 48;
+                pin.setPinned(gap < 48 && atEnd);
                 const far = gap > 600;
                 if (far !== away) {
                   setAway(far);
@@ -230,8 +267,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                 if (item.kind === "start") {
                   return (
                     <View style={{ paddingVertical: 24, gap: 8 }}>
-                      <Icon name="chat-circle" size={28} color={palette.iconMuted} />
-                      <AText size={22} line={29} weight="bold" color={palette.header}>
+                      <Icon name="chat-circle" size="hero" color={palette.iconMuted} />
+                      <AText variant="title" weight="bold" color={palette.header}>
                         {head?.name ?? ""}
                       </AText>
                     </View>
@@ -241,7 +278,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                   return (
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                      <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                      <AText variant="caption" weight="semibold" color={palette.muted}>
                         {longDate(new Date(item.at), i18n.locale)}
                       </AText>
                       <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
@@ -266,39 +303,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               }}
             />
           )}
-          {away || !atEnd ? (
-            <Pressable
-              testID="thread-jump-to-present"
-              accessibilityRole="button"
-              accessibilityLabel={t`Jump to present`}
-              onPress={() => void toPresent()}
-              style={{
-                position: "absolute",
-                end: 12,
-                bottom: 12,
-                width: 44,
-                height: 44,
-                borderRadius: 14,
-                backgroundColor: palette.floating,
-                borderWidth: 1,
-                borderColor: palette.popoverBorder,
-                alignItems: "center",
-                justifyContent: "center",
-                shadowColor: palette.shadow,
-                shadowOpacity: 0.45,
-                shadowRadius: 16,
-                shadowOffset: { width: 0, height: 12 },
-                elevation: 12,
-              }}
-            >
-              <Icon name="caret-down" size={16} color={palette.fg} />
-              {unseen > 0 ? (
-                <View style={{ position: "absolute", top: -6, end: -6 }}>
-                  <CountBadge count={unseen} ring />
-                </View>
-              ) : null}
-            </Pressable>
-          ) : null}
+          {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} testID="thread-jump-to-present" /> : null}
           <ChatToast />
         </View>
 
@@ -311,6 +316,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             placeholder={t`Message ${head ? head.name : ""}`}
             mode={mode}
             onClearMode={() => setMode(null)}
+            onEditLast={editLast}
+            pin={pin}
             onSent={() => void toPresent()}
           />
         ) : notice ? (
@@ -338,6 +345,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
           if (target) void target.react(entryReaction(entry));
         }}
       />
+      </PaneWidthProvider>
     </SafeAreaView>
   );
 }

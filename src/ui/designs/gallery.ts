@@ -45,6 +45,22 @@ export const WALL_FILTERS: readonly WallFilter[] = [
   "community",
 ];
 
+/**
+ * The kinds the gallery offers, in the web's order (designs/Home.tsx
+ * kinds). Looks and Community are no kinds of their own any more (owner,
+ * 2026-11-30: every design comes from the community); their old addresses
+ * still open.
+ */
+export const GALLERY_KINDS: readonly WallFilter[] = [
+  "all",
+  "decorations",
+  "nameplates",
+  "effects",
+  "frames",
+  "colours",
+  "name",
+];
+
 export const isWallFilter = (value: string | undefined): value is WallFilter =>
   !!value &&
   value !== "all" &&
@@ -179,4 +195,44 @@ export function takenOff(wear: Wear): Wear {
   return Object.fromEntries(
     Object.keys(wear).map((key) => [key, undefined]),
   ) as Wear;
+}
+
+/** The same small number for the same design, wherever it is in a list (web steady) */
+export function steady(id: string, size: number) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  return Math.abs(hash) % Math.max(size, 1);
+}
+
+/**
+ * Ready looks put together from the designs there are (web composeLooks):
+ * each takes one of the team's looks (profile colours, a name font and
+ * colour) and dresses it with a decoration, a nameplate, a profile frame and
+ * an effect, each kind taken in turn from its list (most worn first), so no
+ * two looks are alike. A kind with nothing in it is simply left out.
+ */
+export function composeLooks(
+  bases: Wear[],
+  parts: {
+    decorations: Wear[];
+    nameplates: Wear[];
+    frames: Wear[];
+    effects: Wear[];
+  },
+  count: number,
+): Wear[] {
+  const kinds = [
+    parts.decorations,
+    parts.nameplates,
+    parts.frames,
+    parts.effects,
+  ];
+  // nothing to dress a look with: the team's looks already stand alone
+  if (!bases.length || !kinds.some((list) => list.length)) return [];
+  return Array.from({ length: count }, (_, i) => {
+    const look: Wear = { ...bases[i % bases.length] };
+    for (const list of kinds)
+      if (list.length) Object.assign(look, list[i % list.length]);
+    return look;
+  });
 }

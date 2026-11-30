@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /**
  * Small controls the server, channel and category settings share. They are
@@ -37,7 +37,7 @@ export function PickerSheet<T extends string | number>({
   const { palette } = useTheme();
   return (
     <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText size={16} line={22} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       <RowGroup>
@@ -66,10 +66,10 @@ export function PickerSheet<T extends string | number>({
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <AText size={16} line={22} weight={on ? "semibold" : "medium"} color={palette.fg} style={{ flex: 1 }}>
+                <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={{ flex: 1 }}>
                   {o.label}
                 </AText>
-                {on ? <Icon name="check-circle" size={20} color={palette.accentText} /> : null}
+                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );
           })}
@@ -127,11 +127,11 @@ export function SelectPill({
               gap: 4,
             }}
           >
-            {icon ? <Icon name={icon} size={16} color={palette.fg2} /> : null}
-            <AText size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
+            <AText variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {value}
             </AText>
-            <Icon name="caret-down" size={16} color={palette.iconMuted} />
+            <Icon name="caret-down" size="md" color={palette.iconMuted} />
           </View>
         </ChromeScale>
       )}
@@ -165,8 +165,9 @@ export function SelectField({
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 44,
-        borderRadius: RADIUS,
-        paddingHorizontal: 12,
+        borderRadius: radius.row,
+        paddingStart: 12,
+        paddingEnd: 10,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
@@ -176,64 +177,71 @@ export function SelectField({
         borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder,
       })}
     >
-      <AText size={16} line={20} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyLargeTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
         {value}
       </AText>
-      <Icon name="caret-down" size={16} color={palette.iconMuted} />
+      <Icon name="caret-down" size="md" color={palette.iconMuted} />
     </Pressable>
   );
 }
 
-/** An empty list: a card with an icon, a strong line and a hint (web empty states) */
+/**
+ * An empty list (web: a plain SettingsRow in the section's box): the icon in
+ * its 24 px slot, a 14/500 title and a muted line, from the start side
+ */
 export function EmptyCard({ icon, title, text, children }: { icon: IconName; title: string; text?: string; children?: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <View style={{ paddingVertical: 24, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field, alignItems: "center", gap: 8 }}>
-      <Icon name={icon} size={24} color={palette.iconMuted} />
-      <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
-        {title}
-      </AText>
-      {text ? (
-        <AText size={13} line={20} color={palette.muted} style={{ textAlign: "center" }}>
-          {text}
-        </AText>
-      ) : null}
-      {children}
+    <View style={{ borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={{ width: 24, alignItems: "center" }}>
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <AText variant="label" weight="medium" color={palette.fg}>
+            {title}
+          </AText>
+          {text ? (
+            <AText variant="small" color={palette.muted}>
+              {text}
+            </AText>
+          ) : null}
+        </View>
+      </View>
+      {children ? <View style={{ paddingHorizontal: 16, paddingBottom: 12 }}>{children}</View> : null}
     </View>
   );
 }
 
-/** Loading a list: placeholder rows (shimmer) under a line saying what loads */
+/** Loading a list (web: a row saying what loads, no placeholder blocks) */
 export function Loading({ text }: { text?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ paddingVertical: 16, gap: 8 }}>
-      <AText size={13} line={20} color={palette.muted} style={{ paddingHorizontal: 16 }}>
+    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <ActivityIndicator size="small" color={palette.iconNeutral} />
+      </View>
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
         {text ?? t`Loading…`}
       </AText>
-      <SkeletonRows count={4} avatar={32} label={false} />
     </View>
   );
 }
 
-/** A list that failed to load: the reason in plain words and Try again */
+/** A list that failed to load (web: a danger row): the reason in red, Try again at the end */
 export function LoadError({ text, onRetry, testID }: { text: string; onRetry?: () => void; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 12 }}>
-      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-        <Icon name="warning-circle" size={20} color={palette.danger} />
-        <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
-          {text}
-        </AText>
+    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <Icon name="warning-circle" size="lg" color={palette.danger} />
       </View>
-      {onRetry ? (
-        <View style={{ alignSelf: "flex-start" }}>
-          <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" />
-        </View>
-      ) : null}
+      <AText variant="label" weight="medium" color={palette.danger} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, paddingVertical: 4 }}>
+        {text}
+      </AText>
+      {onRetry ? <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" /> : null}
     </View>
   );
 }
@@ -248,22 +256,22 @@ export function Notice({ icon, tone, strong, text, extra, testID }: { icon: Icon
     <View
       testID={testID}
       accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: 14, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
       <View style={{ width: 36, height: 36, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
-        <Icon name={icon} size={20} color={tone} />
+        <Icon name={icon} size="lg" color={tone} />
       </View>
       <View style={{ flex: 1, gap: 4, paddingTop: 2 }}>
-        <AText size={14} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="label" weight="semibold" color={palette.fg}>
           {strong}
         </AText>
         {text ? (
-          <AText size={13} line={20} color={palette.fg2}>
+          <AText variant="smallLoose" color={palette.fg2}>
             {text}
           </AText>
         ) : null}
         {extra ? (
-          <AText size={13} line={20} color={palette.fg}>
+          <AText variant="smallLoose" color={palette.fg}>
             {extra}
           </AText>
         ) : null}
@@ -277,8 +285,8 @@ export function Note({ children, icon = "info" }: { children: string; icon?: Ico
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", gap: 8 }}>
-      <Icon name={icon} size={16} color={palette.iconMuted} />
-      <AText size={13} line={20} color={palette.muted} style={{ flex: 1 }}>
+      <Icon name={icon} size="md" color={palette.iconMuted} />
+      <AText variant="smallLoose" color={palette.muted} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -291,17 +299,17 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
   return (
     <View style={{ gap: 4 }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
           {children}
         </AText>
         {counter ? (
-          <AText size={12} line={20} color={palette.muted}>
+          <AText variant="captionLoose" color={palette.muted}>
             {counter}
           </AText>
         ) : null}
       </View>
       {hint ? (
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {hint}
         </AText>
       ) : null}
@@ -313,8 +321,8 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
 export function RadioDot({ on }: { on: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-      {on ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+    <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+      {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
     </View>
   );
 }
@@ -323,8 +331,8 @@ export function RadioDot({ on }: { on: boolean }) {
 export function CheckBox({ on }: { on: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-      {on ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+    <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
+      {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
     </View>
   );
 }
@@ -342,7 +350,7 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
       onPress={onPress}
       style={({ pressed }) => ({ width: 44, height: 44, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
-      <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconMuted} />
+      <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconMuted} />
     </Pressable>
   );
 }
@@ -354,13 +362,18 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
  */
 
 /** The whole list screen: frame background, 12 px gutters, 16 between blocks */
-export function ListScreen({ children, testID }: { children: ReactNode; testID?: string }) {
+export function ListScreen({ children, testID, menu }: { children: ReactNode; testID?: string; menu?: boolean }) {
   const { palette } = useTheme();
+  const list = (
+    <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
+      {children}
+    </ScrollView>
+  );
+  // two panes: the list is the side panel's (ui/settings/shell), already inside the safe area
+  if (menu) return list;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: 48, gap: 16 }} {...keyboardScrollProps}>
-        {children}
-      </ScrollView>
+      {list}
     </SafeAreaView>
   );
 }
@@ -397,18 +410,18 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
           backgroundColor: pressed ? palette.navHover : "transparent",
         })}
       >
-        <Icon name="arrow-left" size={20} color={palette.fg2} />
-        <AText size={15} line={20} weight="medium" color={palette.fg2}>
+        <Icon name="arrow-left" size="lg" color={palette.fg2} />
+        <AText variant="bodyTight" weight="medium" color={palette.fg2}>
           {t`Back`}
         </AText>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, padding: 8 }}>
         {leading}
         <View style={{ flex: 1, minWidth: 0 }}>
-          <AText autoDir size={14} line={18} weight="semibold" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
             {name}
           </AText>
-          <AText autoDir size={12} line={16} weight="medium" color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="caption" weight="medium" color={palette.muted} numberOfLines={1}>
             {sub}
           </AText>
         </View>
@@ -417,17 +430,36 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
   );
 }
 
+/**
+ * The settings menu beside the page on a tablet: flat rows as the web's
+ * settings sidebar (SidebarButton: 34 px, 10 px padding, radius 6, 15/500,
+ * the open page filled and 600), no grouped cards. Off on a phone.
+ */
+export const FlatSettingsMenu = createContext(false);
+
 /** A category: its title 13/20 600 muted, then its rows in one group (radius 14) */
 export function ListCategory({ title, children }: { title?: string; children: ReactNode }) {
   const { palette } = useTheme();
+  const flat = useContext(FlatSettingsMenu);
+  if (flat)
+    return (
+      <View style={{ gap: 2 }}>
+        {title ? (
+          <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 10, paddingBottom: 4 }}>
+            {title}
+          </AText>
+        ) : null}
+        {children}
+      </View>
+    );
   return (
     <View style={{ gap: 12 }}>
       {title ? (
-        <AText size={13} line={20} weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 8 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 8 }}>
           {title}
         </AText>
       ) : null}
-      <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
+      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
     </View>
   );
 }
@@ -446,6 +478,8 @@ export function ListRow({
   danger,
   external,
   testID,
+  selected,
+  leading,
 }: {
   icon: IconName;
   title: string;
@@ -456,8 +490,48 @@ export function ListRow({
   /** opens a page outside the app */
   external?: boolean;
   testID?: string;
+  /** two panes: the page shown beside the list (the row then swaps the page, no arrow) */
+  selected?: boolean;
+  /** a picture in the icon's place (the developer portal's Zrzur mark) */
+  leading?: ReactNode;
 }) {
-  return <GroupRow icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} chevron />;
+  const flat = useContext(FlatSettingsMenu);
+  if (flat) return <FlatRow icon={icon} leading={leading} title={title} onPress={onPress} danger={danger} external={external} testID={testID} selected={selected} />;
+  return <GroupRow leading={leading} icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} selected={selected} chevron={selected === undefined || external} />;
+}
+
+function FlatRow({ icon, leading, title, onPress, danger, external, testID, selected }: { icon: IconName; leading?: ReactNode; title: string; onPress: () => void; danger?: boolean; external?: boolean; testID?: string; selected?: boolean }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole={external ? "link" : "button"}
+      accessibilityState={{ selected: !!selected }}
+      onPress={onPress}
+      style={({ pressed, hovered }) => ({
+        minHeight: 34,
+        paddingHorizontal: 10,
+        borderRadius: radius.sm,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        backgroundColor: selected || pressed ? palette.navSelected : hovered ? palette.navHover : "transparent",
+      })}
+    >
+      {({ hovered }) => {
+        const ink = danger ? palette.danger : selected || hovered ? palette.fg : palette.fg2;
+        return (
+          <>
+            {leading ?? <Icon name={icon} size="lg" color={danger ? palette.danger : selected || hovered ? palette.iconHover : palette.iconMuted} />}
+            <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={ink} numberOfLines={1} style={{ flex: 1 }}>
+              {title}
+            </AText>
+            {external ? <Icon name="caret-right" size="sm" color={palette.iconMuted} /> : null}
+          </>
+        );
+      }}
+    </Pressable>
+  );
 }
 
 /** A labelled row of radio chips (one choice), used inside sheets and dialogs instead of a second sheet */
@@ -465,7 +539,7 @@ export function ChipChoice<T extends string | number>({ label, value, options, o
   const { palette } = useTheme();
   return (
     <View style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {label}
       </AText>
       <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

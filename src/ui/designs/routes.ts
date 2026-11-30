@@ -9,12 +9,16 @@
  *   /designs/favourites      the designs you saved
  *   /designs/creators        everyone who published something
  *   /designs/creator/<id>    one creator and their work
- *   /designs/studio          Creator Studio: a desktop workplace, so the
- *                            phone opens the gallery (as the web does for
- *                            anyone without the creator rank)
+ *   /designs/studio          Creator Studio: a web page on a phone (its
+ *                            tab opens STUDIO_URL in the browser), so the
+ *                            address opens the gallery here
  */
 import { isDesignSlug } from "./designSlug";
 import { type WallFilter, isWallFilter } from "./gallery";
+import { ART_ORIGIN } from "./style";
+
+/** Creator Studio on the web: creators work there, a phone opens it in the browser */
+export const STUDIO_URL = `${ART_ORIGIN}/designs/studio`;
 
 const RE_ID = /^[0-9A-Za-z]{1,32}$/;
 

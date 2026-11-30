@@ -206,7 +206,10 @@ export type LobbyLook = {
   ink?: string;
   heading?: string;
   radius: number;
+  /** the drawn banner art when there is no picture: clamp(100, height, 180) */
   bannerHeight: number;
+  /** the picture's height when the lobby design sets one; else the picture is a 3:1 strip of at most 320 px (web BannerFrame) */
+  pictureHeight: number | undefined;
   gap: number;
   banner: "Server" | "Gradient" | "Hidden";
 };
@@ -233,6 +236,7 @@ export function lobbyLook(lobby: { accent?: string; appearance?: Record<string, 
     radius: typeof a.radius === "number" ? a.radius : 14,
     // phones: clamp(100px, height, 180px)
     bannerHeight: Math.min(180, Math.max(100, typeof a.banner_height === "number" ? a.banner_height : 208)),
+    pictureHeight: typeof a.banner_height === "number" ? a.banner_height : undefined,
     gap: a.density === "Compact" ? 8 : 12,
     banner: a.banner_mode === "Gradient" || a.banner_mode === "Hidden" ? a.banner_mode : "Server",
   };

@@ -87,3 +87,28 @@ export function barButtons(count: number, width: number): { size: number; hangUp
   const size = Math.max(44, Math.min(52, fit));
   return { size, hangUp: size + 12 };
 }
+
+/** The DM call's bar on a phone (web dmCall.css, ControlButton sm): 48 px round buttons, a 64 px hang up */
+export const DM_BAR = { size: 48, hangUp: 64 } as const;
+
+/**
+ * What the call's speaker button in the top row shows (web CallTop): the
+ * speaker, crossed out while you hear nothing; it is "off" (the danger
+ * colour) then, and dimmed when you may not listen here.
+ */
+export function hearingButton(input: { deafen: boolean; canListen: boolean }): { icon: "speaker-high" | "speaker-slash"; off: boolean; disabled: boolean; label: "deafen" | "undeafen" } {
+  return {
+    icon: input.deafen ? "speaker-slash" : "speaker-high",
+    off: input.deafen,
+    disabled: !input.canListen && !input.deafen,
+    label: input.deafen ? "undeafen" : "deafen",
+  };
+}
+
+/** A DM call's line under its name (web useCallStatus): connecting, ringing, else the time */
+export function dmCallStatus(input: { status: string; ringing: boolean; timer: string | undefined }): "connecting" | "reconnecting" | "ringing" | "time" | undefined {
+  if (input.status === "connecting") return "connecting";
+  if (input.status === "reconnecting") return "reconnecting";
+  if (input.ringing) return "ringing";
+  return input.timer ? "time" : undefined;
+}

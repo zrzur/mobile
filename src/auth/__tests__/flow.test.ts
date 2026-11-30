@@ -105,6 +105,15 @@ describe("login", () => {
     expect(result).toEqual({ kind: "disabled" });
   });
 
+  it("keeps what the server says about a banned account", async () => {
+    const restriction = { kind: "Banned", reason: "Spam", reference: "R-12", appealable: true };
+    const server = fakeServer({
+      "POST /auth/session/login": () => ({ body: { result: "Disabled", user_id: "U1", restriction } }),
+    });
+    const result = await login(server.api(), { email: "a@b.co", password: "x", friendlyName: "n" });
+    expect(result).toEqual({ kind: "disabled", restriction });
+  });
+
   it("turns a wrong password into InvalidCredentials", async () => {
     const server = fakeServer({
       "POST /auth/session/login": () => ({ status: 401, body: { type: "InvalidCredentials" } }),

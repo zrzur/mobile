@@ -5,18 +5,52 @@ import * as Updates from "expo-updates";
 
 import { secureStorage } from "@/lib/secureStorage";
 
-import { messages as ar } from "./locales/ar/messages";
-import { messages as de } from "./locales/de/messages";
-import { messages as en } from "./locales/en/messages";
-import { messages as es } from "./locales/es/messages";
-import { messages as fr } from "./locales/fr/messages";
-import { messages as ru } from "./locales/ru/messages";
-import { messages as zhHans } from "./locales/zh-Hans/messages";
 import { type Locale, isRtl, pickLocale } from "./locale";
 
 const LOCALE_KEY = "zrzur.locale";
 
-i18n.load({ ar, de, en, es, fr, ru, "zh-Hans": zhHans });
+/**
+ * Each language's catalog (200 to 300 KB each) is required only when that
+ * language is used: a require inside a function runs when it is called, so
+ * start-up evaluates English and the chosen language, not all seven.
+ */
+function catalogOf(locale: Locale) {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  switch (locale) {
+    case "ar":
+      return require("./locales/ar/messages").messages;
+    case "de":
+      return require("./locales/de/messages").messages;
+    case "es":
+      return require("./locales/es/messages").messages;
+    case "fr":
+      return require("./locales/fr/messages").messages;
+    case "ru":
+      return require("./locales/ru/messages").messages;
+    case "zh-Hans":
+      return require("./locales/zh-Hans/messages").messages;
+    default:
+      return require("./locales/en/messages").messages;
+  }
+  /* eslint-enable @typescript-eslint/no-require-imports */
+}
+
+const loaded = new Set<Locale>();
+
+/** Load a language's catalog once (English is always there as the source) */
+export function loadCatalog(locale: Locale) {
+  for (const l of new Set<Locale>(["en", locale])) {
+    if (loaded.has(l)) continue;
+    i18n.load(l, catalogOf(l));
+    loaded.add(l);
+  }
+}
+
+/** Load a language and make it the current one */
+export function activateLocale(locale: Locale) {
+  loadCatalog(locale);
+  i18n.activate(locale);
+}
 
 /** Load the saved or device language and line the layout direction up with it */
 export async function initI18n(): Promise<{ locale: Locale; reload: boolean }> {
@@ -25,7 +59,7 @@ export async function initI18n(): Promise<{ locale: Locale; reload: boolean }> {
     saved,
     getLocales().map((l) => l.languageTag),
   );
-  i18n.activate(locale);
+  activateLocale(locale);
   return { locale, reload: applyDirection(locale) };
 }
 
@@ -55,7 +89,7 @@ function applyDirection(locale: Locale): boolean {
 /** Switch language; reloads the app when the direction changes */
 export async function changeLocale(locale: Locale): Promise<void> {
   await secureStorage.set(LOCALE_KEY, locale);
-  i18n.activate(locale);
+  activateLocale(locale);
   if (applyDirection(locale)) await reloadApp();
 }
 

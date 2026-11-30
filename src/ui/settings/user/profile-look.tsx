@@ -16,6 +16,7 @@ import { HEX, NAME_FONTS, NAME_GRADIENTS, NAME_SOLIDS, THEME_MAIN_DEFAULT, THEME
 import { useLookLabels } from "./profile-labels";
 import { colourKind } from "./profile-logic";
 import { TextButton } from "./profile-parts";
+import { radius } from "@/theme/tokens";
 
 /** An avatar with its decoration drawn around it (art 150 % of the avatar) */
 export function DecoratedAvatar({ url, name, size, decoration }: { url?: string; name?: string; size: number; decoration?: string }) {
@@ -121,7 +122,7 @@ export function LookPickerSheet({
           minHeight: 96,
           padding: 8,
           gap: 8,
-          borderRadius: 12,
+          borderRadius: radius.card,
           alignItems: "center",
           justifyContent: "center",
           borderWidth: 2,
@@ -130,12 +131,12 @@ export function LookPickerSheet({
         })}
       >
         <View style={{ height: 52, alignSelf: "stretch", alignItems: "center", justifyContent: "center" }}>{tile(id)}</View>
-        <AText size={12} line={16} weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
+        <AText variant="caption" weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
           {label}
         </AText>
         {on ? (
           <View style={{ position: "absolute", top: 4, end: 4 }}>
-            <Icon name="check-circle" size={18} color={palette.accentText} />
+            <Icon name="check-circle" size="menu" color={palette.accentText} />
           </View>
         ) : null}
       </Pressable>
@@ -147,11 +148,11 @@ export function LookPickerSheet({
   return (
     <Sheet visible onClose={onClose} testID={testID}>
       <View style={{ gap: 4 }}>
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {title}
         </AText>
         {description ? (
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             {description}
           </AText>
         ) : null}
@@ -160,16 +161,16 @@ export function LookPickerSheet({
         <SearchField value={query} onChange={setQuery} placeholder={searchLabel} testID={testID ? `${testID}-search` : undefined} />
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+        <AText variant="small" weight="semibold" color={palette.fg2}>
           {t`Selected`}
         </AText>
-        <AText size={13} line={18} color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+        <AText variant="small" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
           {chosenLabel}
         </AText>
       </View>
       {!q ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{tileButton({ id: undefined, label: noneLabel })}</View> : null}
       {shown.length === 0 ? (
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center", paddingVertical: 24 }}>
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 24 }}>
           {emptyText}
         </AText>
       ) : groups ? (
@@ -178,7 +179,7 @@ export function LookPickerSheet({
           if (!list.length) return null;
           return (
             <View key={g.id} style={{ gap: 8 }}>
-              <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+              <AText variant="small" weight="semibold" color={palette.fg2}>
                 {g.title}
               </AText>
               {grid(list)}
@@ -189,7 +190,7 @@ export function LookPickerSheet({
         grid(shown)
       )}
       {note ? (
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {note}
         </AText>
       ) : null}
@@ -211,9 +212,9 @@ function Swatch({ colours, on, onPress, label }: { colours: string[]; on: boolea
       aria-checked={on}
       onPress={onPress}
       hitSlop={4}
-      style={{ width: 44, height: 44, borderRadius: 22, padding: 2, borderWidth: 2, borderColor: on ? palette.accent : "transparent" }}
+      style={{ width: 44, height: 44, borderRadius: radius.full, padding: 2, borderWidth: 2, borderColor: on ? palette.accent : "transparent" }}
     >
-      <View style={{ flex: 1, borderRadius: 18, overflow: "hidden", flexDirection: "row" }}>
+      <View style={{ flex: 1, borderRadius: radius.full, overflow: "hidden", flexDirection: "row" }}>
         {colours.map((c, i) => (
           <View key={`${c}-${i}`} style={{ flex: 1, backgroundColor: c }} />
         ))}
@@ -231,10 +232,10 @@ function Chip({ label, on, onPress, icon, testID }: { label: string; on: boolean
       accessibilityState={{ checked: on }}
       aria-checked={on}
       onPress={onPress}
-      style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 999, flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 1, borderColor: on ? palette.accent : "transparent" }}
+      style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.full, flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 1, borderColor: on ? palette.accent : "transparent" }}
     >
-      {icon ? <Icon name={icon} size={16} color={palette.fg2} /> : null}
-      <AText size={14} line={20} weight="semibold" color={on ? palette.fg : palette.fg2}>
+      {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
+      <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
         {label}
       </AText>
     </Pressable>
@@ -274,17 +275,17 @@ export function NameStyleSheet({
   return (
     <Sheet visible onClose={onClose} testID="name-style-dialog">
       <View style={{ gap: 4 }}>
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Display name style`}
         </AText>
-        <AText size={14} line={20} color={palette.fg2}>
+        <AText variant="label" color={palette.fg2}>
           {t`Pick a font and colour for your display name.`}
         </AText>
       </View>
-      <View style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, alignItems: "center" }}>
+      <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "center" }}>
         <StyledName text={name} font={f} colours={c} size={20} />
       </View>
-      <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+      <AText variant="small" weight="semibold" color={palette.fg2}>
         {t`Choose font`}
       </AText>
       <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -299,19 +300,19 @@ export function NameStyleSheet({
               accessibilityState={{ checked: on }}
               aria-checked={on}
               onPress={() => setF(x.id)}
-              style={{ width: "23%", minHeight: 56, borderRadius: 12, alignItems: "center", justifyContent: "center", gap: 2, backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 2, borderColor: on ? palette.accent : "transparent" }}
+              style={{ width: "23%", minHeight: 56, borderRadius: radius.card, alignItems: "center", justifyContent: "center", gap: 2, backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 2, borderColor: on ? palette.accent : "transparent" }}
             >
-              <AText size={18} line={24} weight="bold" color={palette.fg} style={nameFontStyle(x.id)}>
+              <AText variant="subheadingTight" weight="bold" color={palette.fg} style={nameFontStyle(x.id)}>
                 {sample}
               </AText>
-              <AText size={11} line={14} color={palette.muted} numberOfLines={1}>
+              <AText variant="micro" color={palette.muted} numberOfLines={1}>
                 {labels.font(x.id)}
               </AText>
             </Pressable>
           );
         })}
       </View>
-      <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+      <AText variant="small" weight="semibold" color={palette.fg2}>
         {t`Choose colour`}
       </AText>
       <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -348,7 +349,7 @@ export function NameStyleSheet({
       <View style={{ flexDirection: "row" }}>
         <TextButton label={t`Surprise me`} icon="sparkle" onPress={surprise} />
       </View>
-      <AText size={13} line={18} color={palette.muted}>
+      <AText variant="small" color={palette.muted}>
         {t`In a server, a role colour wins over yours, but your font stays. On a profile card with a theme, your name turns white so it stays readable.`}
       </AText>
       <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>
@@ -452,28 +453,34 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
         accessibilityLabel={colour ? `${label}: ${colour}` : label}
         accessibilityState={{ expanded: on }}
         onPress={() => setEditing(on ? null : i)}
-        style={{ width: 44, height: 44, borderRadius: 10, borderWidth: 2, borderColor: on ? palette.accent : palette.borderSoft, backgroundColor: colour ?? "transparent", alignItems: "center", justifyContent: "center" }}
+        style={{ width: 44, height: 44, borderRadius: radius.md, borderWidth: 2, borderColor: on ? palette.accent : palette.borderSoft, backgroundColor: colour ?? "transparent", alignItems: "center", justifyContent: "center" }}
       >
-        {colour ? null : <Icon name="plus" size={16} color={palette.muted} />}
+        {colour ? null : <Icon name="plus" size="md" color={palette.muted} />}
       </Pressable>
     );
   };
   return (
-    <View style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 12 }}>
+    <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {square(0, t`Main colour`)}
         {square(1, t`Second colour`)}
-        <Button
-          variant="ghost"
-          size="sm"
-          label={t`None`}
-          disabled={!theme.length}
-          onPress={() => {
-            setEditing(null);
-            onChange(undefined);
-          }}
-          testID="theme-none"
-        />
+        {/* a chosen theme can be taken off; with none chosen there is nothing to say (web None) */}
+        {theme.length ? (
+          <View style={{ marginStart: "auto" }}>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="x"
+              label={t`Remove`}
+              accessibilityLabel={t`Remove profile theme`}
+              onPress={() => {
+                setEditing(null);
+                onChange(undefined);
+              }}
+              testID="theme-none"
+            />
+          </View>
+        ) : null}
       </View>
       {editing !== null ? (
         <HexField
@@ -499,7 +506,7 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
                 flexBasis: "40%",
                 flexGrow: 1,
                 minHeight: 44,
-                borderRadius: 8,
+                borderRadius: radius.row,
                 overflow: "hidden",
                 justifyContent: "flex-end",
                 paddingHorizontal: 8,
@@ -512,7 +519,7 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
               })}
             >
               <Wash colours={p.colours} id={p.id} />
-              <AText size={12} line={16} weight="semibold" color={inkOn(p.colours)} numberOfLines={1}>
+              <AText variant="caption" weight="semibold" color={inkOn(p.colours)} numberOfLines={1}>
                 {labels.theme(p.id)}
               </AText>
             </Pressable>

@@ -20,6 +20,7 @@ import { fileUrl, useCdn } from "@/ui/invite/media";
 import { AText, Button, Icon, ParagraphText, PressableRow, ScreenHeader, Skeleton } from "@/ui/kit";
 import { BadgeMark } from "@/ui/profile/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
+import { radius } from "@/theme/tokens";
 
 type JoinState = "idle" | "busy" | "requested" | "closed";
 type Load = { state: "loading" } | { state: "missing" } | { state: "failed"; error: ReturnType<typeof toAuthError> } | { state: "ready"; item: Listing };
@@ -29,7 +30,7 @@ function Part({ title, children }: { title: string; children: React.ReactNode })
   const { palette } = useTheme();
   return (
     <View style={{ gap: 8 }}>
-      <AText size={17} line={24} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {children}
@@ -121,7 +122,7 @@ export default function DiscoverServerPage() {
 
   const header = (
     <ScreenHeader back>
-      <AText autoDir={item?.name} size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+      <AText autoDir={item?.name} variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
         {item?.name ?? t`Discover`}
       </AText>
     </ScreenHeader>
@@ -142,12 +143,12 @@ export default function DiscoverServerPage() {
           </View>
         ) : (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 12 }} testID={`discover-page-${load.state}`}>
-            <Icon name={load.state === "missing" ? "compass" : "warning-circle"} size={32} color={palette.muted} />
-            <AText size={17} line={24} weight="bold" color={palette.header} style={{ textAlign: "center" }}>
+            <Icon name={load.state === "missing" ? "compass" : "warning-circle"} size="empty" color={palette.muted} />
+            <AText variant="subheadingTight" weight="bold" color={palette.header} style={{ textAlign: "center" }}>
               {load.state === "missing" ? t`This server isn't on Discover.` : t`This page couldn't be loaded right now.`}
             </AText>
             {load.state === "missing" ? (
-              <AText size={14} line={20} color={palette.fg2} style={{ textAlign: "center" }}>
+              <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
                 {t`Its owner may have taken it off, or the link is mistyped.`}
               </AText>
             ) : load.state === "failed" && load.error.type !== "Network" ? (
@@ -172,11 +173,11 @@ export default function DiscoverServerPage() {
         <ListingBanner listing={item} cdn={cdn} height={140} />
         <View style={{ paddingHorizontal: 16, gap: 24 }}>
           <View style={{ gap: 8, marginTop: -52 }}>
-            <View style={{ alignSelf: "flex-start", padding: 4, borderRadius: 28, backgroundColor: palette.frame }}>
+            <View style={{ alignSelf: "flex-start", padding: 4, borderRadius: radius.sheet, backgroundColor: palette.frame }}>
               <Avatar url={fileUrl(cdn, "icons", item.icon)} name={item.name} size={88} square />
             </View>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <AText autoDir size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header" style={{ flexShrink: 1 }}>
+              <AText autoDir variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ flexShrink: 1 }}>
                 {item.name}
               </AText>
               {badge ? <BadgeMark id={badge} size={20} /> : null}
@@ -187,11 +188,11 @@ export default function DiscoverServerPage() {
           <Part title={t`About this server`}>
             {item.description?.trim() ? (
               // each line in its own direction (an Arabic line on the right in the English app)
-              <ParagraphText size={15} line={22} color={palette.fg2} selectable>
+              <ParagraphText variant="body" color={palette.fg2} selectable>
                 {item.description.trim()}
               </ParagraphText>
             ) : (
-              <AText size={15} line={22} color={palette.muted}>
+              <AText variant="body" color={palette.muted}>
                 {t`No description yet.`}
               </AText>
             )}
@@ -204,7 +205,7 @@ export default function DiscoverServerPage() {
               {item.category ? <Fact label={t`Category`} value={labels.category(item.category)} /> : null}
               {item.language ? <Fact label={t`Language`} value={labels.language(item.language)} /> : null}
             </View>
-            {item.tags.length ? <TagRow tags={item.tags} /> : null}
+            {item.tags.length ? <TagRow page tags={item.tags} /> : null}
           </Part>
 
           {similar.length ? (
@@ -218,18 +219,18 @@ export default function DiscoverServerPage() {
                     accessibilityLabel={other.name}
                     highlight={palette.navSelected}
                     onPress={() => router.push({ pathname: "/discover/[id]", params: { id: other.link ?? other.id } })}
-                    style={{ minHeight: 60, flexDirection: "row", alignItems: "center", gap: 12, padding: 8, borderRadius: 14, backgroundColor: palette.field }}
+                    style={{ minHeight: 60, flexDirection: "row", alignItems: "center", gap: 12, padding: 8, borderRadius: radius.lg, backgroundColor: palette.field }}
                   >
                     <Avatar url={fileUrl(cdn, "icons", other.icon)} name={other.name} size={44} square />
                     <View style={{ flex: 1, minWidth: 0 }}>
-                      <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+                      <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1}>
                         {other.name}
                       </AText>
-                      <AText size={13} line={18} color={palette.muted} numberOfLines={1}>
+                      <AText variant="small" color={palette.muted} numberOfLines={1}>
                         {count("servers", other.count)}
                       </AText>
                     </View>
-                    <Icon name="caret-right" size={16} color={palette.iconMuted} />
+                    <Icon name="caret-right" size="md" color={palette.iconMuted} />
                   </PressableRow>
                 ))}
               </View>
@@ -240,10 +241,10 @@ export default function DiscoverServerPage() {
             testID="discover-report"
             accessibilityRole="button"
             onPress={() => setReport({ kind: "DiscoverServer", id: item.id, label: item.name })}
-            style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 8, marginStart: -8, borderRadius: 10, backgroundColor: pressed ? palette.navHover : "transparent" })}
+            style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", paddingHorizontal: 8, marginStart: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}
           >
-            <Icon name="flag" size={16} color={palette.fg2} />
-            <AText size={14} line={20} weight="semibold" color={palette.fg2}>
+            <Icon name="flag" size="md" color={palette.fg2} />
+            <AText variant="label" weight="semibold" color={palette.fg2}>
               {t`Report server`}
             </AText>
           </Pressable>
@@ -254,10 +255,10 @@ export default function DiscoverServerPage() {
       <View style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 12 + insets.bottom, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSoft, backgroundColor: palette.frame }} accessibilityLiveRegion="polite">
         {!member ? (
           <View style={{ gap: 2 }} testID={`discover-join-state-${join}`}>
-            <AText size={14} line={20} weight="semibold" color={join === "closed" ? palette.danger : join === "requested" ? palette.warningText : palette.onlineText}>
+            <AText variant="label" weight="semibold" color={join === "closed" ? palette.danger : join === "requested" ? palette.warningText : palette.onlineText}>
               {join === "requested" ? t`Request sent` : join === "closed" ? t`Joining is closed right now` : t`Open to everyone`}
             </AText>
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {join === "requested"
                 ? t`You'll join as soon as a moderator approves it.`
                 : join === "closed"

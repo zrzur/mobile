@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { router } from "expo-router";
+import { router, useNavigation, useRoute } from "expo-router";
 import { type ReactNode, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 
@@ -12,6 +12,10 @@ import { AText } from "../kit/Text";
 import { CHROME_MAX_FONT_SCALE, ChromeScale } from "../kit/fontScale";
 import { Icon, type IconName } from "../Icon";
 import { PressableRow, PressScale } from "../kit/Press";
+import { radius as radii } from "@/theme/tokens";
+
+import { SCREEN_KINDS } from "./transitions";
+import { useInWidePane } from "./useWide";
 
 /** Mention / unread count bubble (mention badge, white 11/700, "99+") */
 export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
@@ -22,10 +26,11 @@ export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
     <View
       accessibilityLabel={t`${count} unread`}
       style={{
-        minWidth: 18,
-        height: 18,
-        paddingHorizontal: 4,
-        borderRadius: 999,
+        // a ring is drawn outside the 18 px face (web: box-shadow 0 0 0 2px frame)
+        minWidth: ring ? 22 : 18,
+        height: ring ? 22 : 18,
+        paddingHorizontal: ring ? 5 : 4,
+        borderRadius: radii.full,
         backgroundColor: palette.mentionBadge,
         alignItems: "center",
         justifyContent: "center",
@@ -34,7 +39,7 @@ export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
       }}
     >
       {/* a fixed 18 px bubble: the number stops growing at the chrome cap */}
-      <AText size={11} line={13} weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
+      <AText variant="micro" weight="bold" color={palette.onAccent} maxFontSizeMultiplier={1.2}>
         {count > 99 ? "99+" : String(count)}
       </AText>
     </View>
@@ -80,7 +85,8 @@ export function SearchField({
           bottom: compact ? 4 : 0,
           borderRadius: radius,
           backgroundColor: palette.field,
-          borderWidth: compact && !focused ? 0 : 1,
+          // web: a 2 px focus ring (box-shadow 0 0 0 2px --z-focus)
+          borderWidth: focused ? 2 : compact ? 0 : 1,
           borderColor: focused ? palette.focus : palette.fieldBorder,
         }}
       />
@@ -128,7 +134,7 @@ export function SearchField({
           onPress={() => onChange("")}
           style={{ flexShrink: 0, width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
         >
-          <Icon name="x" size={16} color={palette.muted} />
+          <Icon name="x" size="md" color={palette.muted} />
         </Pressable>
       ) : null}
     </View>
@@ -163,37 +169,49 @@ export function ToolButton({
       scale={0.92}
       style={{ width: 44, height: 44, marginHorizontal: -4, alignItems: "center", justifyContent: "center" }}
     >
-      {({ pressed }) => (
+      {({ pressed, hovered }) => (
         <View
           style={{
             width: 36,
             height: 36,
-            borderRadius: 12,
+            borderRadius: radii.card,
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.navSelected : palette.field,
+            // a pointer over it (iPad trackpad): the web's hover fills
+            backgroundColor: primary
+              ? pressed
+                ? palette.accentPressed
+                : hovered
+                  ? palette.accentHover
+                  : palette.accent
+              : pressed || hovered
+                ? palette.navSelected
+                : palette.field,
           }}
         >
-          <Icon name={icon} size={22} color={primary ? palette.onAccent : palette.fg2} />
+          <Icon name={icon} size="xl" color={primary ? palette.onAccent : palette.fg2} />
         </View>
       )}
     </PressScale>
   );
 }
 
-/** 44 px icon button for headers (radius 6, pressed tint) */
+/** 44 px icon button for headers (radius 6, pressed and hover tint; `active`: a panel it toggles is open) */
 export function HeaderButton({
   icon,
   label,
   onPress,
   size = 20,
   testID,
+  active,
 }: {
   icon: IconName;
   label: string;
   onPress: () => void;
   size?: number;
   testID?: string;
+  /** a toggle that is on (web toolbar IconButton aria-pressed): the selected fill, a bright icon */
+  active?: boolean;
 }) {
   const { palette } = useTheme();
   return (
@@ -201,20 +219,38 @@ export function HeaderButton({
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={active === undefined ? undefined : { selected: active }}
       onPress={onPress}
       scale={0.92}
-      style={({ pressed }) => ({
+      style={({ pressed, hovered }) => ({
         minWidth: 44,
         minHeight: 44,
-        borderRadius: 6,
+        borderRadius: radii.sm,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: pressed ? palette.navHover : "transparent",
+        backgroundColor: active ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
       })}
     >
-      <Icon name={icon} size={size} color={palette.iconMuted} />
+      {({ hovered }) => <Icon name={icon} size={size} color={active || hovered ? palette.iconHover : palette.iconMuted} />}
     </PressScale>
   );
+}
+
+/**
+ * The Back arrow inside the wide layout's page pane: shown only when there
+ * is a page to go back to. A page the side menu opened sits on a tab (an
+ * empty "pick a conversation" page) or on nothing, so it gets none, as on
+ * the web, where the sidebar is the way between pages.
+ */
+function PaneBack({ children }: { children: ReactNode }) {
+  const navigation = useNavigation();
+  const route = useRoute();
+  const state = navigation.getState();
+  const index = state ? state.routes.findIndex((r) => r.key === route.key) : -1;
+  const previous = index > 0 ? state?.routes[index - 1] : undefined;
+  // the (app) stack is the only one: the first page in it has nothing behind it
+  const show = index < 0 ? router.canGoBack() : !!previous && SCREEN_KINDS[previous.name] !== "tab";
+  return show ? children : null;
 }
 
 /**
@@ -234,12 +270,25 @@ export function ScreenHeader({
 }) {
   const { palette } = useTheme();
   const { t } = useLingui();
+  // the wide layout's page pane already starts 8 px down on a hairline: the web's 56 px header
+  const inPane = useInWidePane() && !modal;
+  const arrow = back ? (
+    // web PhoneBack: the 44 px target pulls toward the edge, so the arrow starts 20 px in (web ~19)
+    <View style={{ marginStart: -4 }}>
+      <HeaderButton
+        icon={modal ? "x" : "arrow-left"}
+        label={modal ? t`Close` : t`Back`}
+        testID="header-back"
+        onPress={typeof back === "function" ? back : () => (router.canGoBack() ? router.back() : router.replace("/home"))}
+      />
+    </View>
+  ) : null;
   return (
     <ChromeScale>
       <View
         style={{
-          minHeight: 64,
-          paddingTop: 8,
+          minHeight: inPane ? 56 : 64,
+          paddingTop: inPane ? 0 : 8,
           paddingHorizontal: 12,
           flexDirection: "row",
           alignItems: "center",
@@ -249,17 +298,8 @@ export function ScreenHeader({
           borderBottomColor: palette.borderSubtle,
         }}
       >
-        {back ? (
-          // web PhoneBack: the 44 px target pulls toward the edge, so the arrow starts 20 px in (web ~19)
-          <View style={{ marginStart: -4 }}>
-            <HeaderButton
-              icon={modal ? "x" : "arrow-left"}
-              label={modal ? t`Close` : t`Back`}
-              testID="header-back"
-              onPress={typeof back === "function" ? back : () => (router.canGoBack() ? router.back() : router.replace("/home"))}
-            />
-          </View>
-        ) : null}
+        {/* a page's own Back handler (a leave guard) always shows */}
+        {inPane && back === true ? <PaneBack>{arrow}</PaneBack> : arrow}
         {children}
       </View>
     </ChromeScale>
@@ -272,12 +312,13 @@ export { Sheet, type SheetProps } from "../kit/Sheet";
 /** A grouped card of rows (radius 14, sheet-group background, hairlines) */
 export function RowGroup({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
-  return <View style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
+  return <View style={{ borderRadius: radii.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
 }
 
 /**
- * The one list row inside a RowGroup: 52 px, 12/16 padding, 20 px icon in a
- * 24 px slot, 16/500 label, value and chevron (or another end icon).
+ * The one list row inside a RowGroup (web phone settings list, SidebarButton
+ * `_phone`): 50 px, 14 px side padding, 20 px icon in a 24 px slot, 10 px to
+ * a 15/500 label, value and a muted 16 px chevron (or another end icon).
  */
 export function GroupRow({
   icon,
@@ -320,12 +361,12 @@ export function GroupRow({
       highlight={palette.navSelected}
       onPress={onPress}
       style={{
-        minHeight: 52,
+        minHeight: 50,
         paddingVertical: 12,
-        paddingHorizontal: 16,
+        paddingHorizontal: 14,
         flexDirection: "row",
         alignItems: "center",
-        gap: 12,
+        gap: 10,
         borderTopWidth: first ? 0 : 1,
         borderTopColor: palette.divider,
         backgroundColor: selected ? palette.navSelected : "transparent",
@@ -333,18 +374,18 @@ export function GroupRow({
     >
       {icon || leading ? (
         <View style={{ width: 24, alignItems: "center", justifyContent: "center" }}>
-          {leading ?? <Icon name={icon!} size={20} color={danger ? palette.danger : palette.iconNeutral} />}
+          {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : palette.iconNeutral} />}
         </View>
       ) : null}
-      <AText size={16} line={22} weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="bodyTight" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </AText>
       {value ? (
-        <AText size={14} line={20} color={palette.muted} numberOfLines={1}>
+        <AText variant="label" color={palette.muted} numberOfLines={1}>
           {value}
         </AText>
       ) : null}
-      {endIcon ? <Icon name={endIcon} size={16} color={palette.muted} /> : null}
+      {endIcon ? <Icon name={endIcon} size="md" color={palette.iconMuted} /> : null}
     </PressableRow>
   );
 }
@@ -354,8 +395,8 @@ export function CenterNote({ icon, children }: { icon?: IconName; children: stri
   const { palette } = useTheme();
   return (
     <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size={24} color={palette.muted} /> : null}
-      <AText size={14} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+      {icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null}
+      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
         {children}
       </AText>
     </View>

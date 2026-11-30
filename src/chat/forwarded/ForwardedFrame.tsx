@@ -49,8 +49,8 @@ function Frame({ origin, serverId, children }: { origin: Origin; serverId?: stri
         style={{ gap: 4, minWidth: 0, paddingVertical: 4, paddingStart: 12, borderStartWidth: 4, borderStartColor: palette.borderStrong }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name="arrow-bend-up-right" size={16} color={palette.iconMuted} />
-          <AText size={12} line={16} weight="semibold" color={palette.muted}>
+          <Icon name="arrow-bend-up-right" size="md" color={palette.iconMuted} />
+          <AText variant="caption" weight="semibold" color={palette.muted}>
             <Trans>Forwarded</Trans>
           </AText>
         </View>
@@ -63,12 +63,12 @@ function Frame({ origin, serverId, children }: { origin: Origin; serverId?: stri
             hitSlop={{ top: 12, bottom: 12 }}
             style={({ pressed }) => ({ alignSelf: "flex-start", maxWidth: "100%", minHeight: 20, justifyContent: "center", opacity: pressed ? 0.6 : 1 })}
           >
-            <AText size={12} line={16} color={palette.link} numberOfLines={1}>
+            <AText variant="caption" color={palette.link} numberOfLines={1}>
               {when ? t`From ${isolated(link.place)} · ${isolated(when)}` : isolated(link.place)}
             </AText>
           </Pressable>
         ) : when ? (
-          <AText size={12} line={16} color={palette.muted} numberOfLines={1}>
+          <AText variant="caption" color={palette.muted} numberOfLines={1}>
             {t`Sent ${isolated(when)}`}
           </AText>
         ) : null}

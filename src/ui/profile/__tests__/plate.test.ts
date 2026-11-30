@@ -41,22 +41,19 @@ describe("plateCoverStops (web --z-plate-fade as a cover)", () => {
 
 describe("plateSource", () => {
   it("is nothing without a plate, or with one this app does not know", () => {
-    expect(plateSource(undefined, "https://cdn", false)).toBeUndefined();
-    expect(plateSource({}, "https://cdn", false)).toBeUndefined();
-    expect(plateSource({ nameplate: "no-such-plate" }, "https://cdn", false)).toBeUndefined();
+    expect(plateSource(undefined, "https://cdn")).toBeUndefined();
+    expect(plateSource({}, "https://cdn")).toBeUndefined();
+    expect(plateSource({ nameplate: "no-such-plate" }, "https://cdn")).toBeUndefined();
   });
 
-  it("asks for the right-to-left copy of a built-in plate (its own address)", () => {
-    const ltr = plateSource({ nameplate: "flag-eg" }, undefined, false);
-    expect(ltr).toBe("https://app.zrzur.com/nameplates/flag-eg.svg");
-    expect(plateSource({ nameplate: "flag-eg" }, undefined, true)).toBe(`${ltr}?rtl#rtl`);
+  it("uses one file for a built-in plate in both directions (the plate is mirrored where drawn)", () => {
+    expect(plateSource({ nameplate: "flag-eg" }, undefined)).toBe("https://app.zrzur.com/nameplates/flag-eg.svg");
   });
 
   it("shows a creator's plate as its still picture, the same in both directions", () => {
     const style = { nameplate: "c:abc", nameplate_file: "file_1" };
-    expect(plateSource(style, "https://cdn.example", false)).toBe("https://cdn.example/decorations/file_1");
-    expect(plateSource(style, "https://cdn.example", true)).toBe("https://cdn.example/decorations/file_1");
-    expect(plateSource(style, undefined, false)).toBeUndefined();
+    expect(plateSource(style, "https://cdn.example")).toBe("https://cdn.example/decorations/file_1");
+    expect(plateSource(style, undefined)).toBeUndefined();
   });
 });
 

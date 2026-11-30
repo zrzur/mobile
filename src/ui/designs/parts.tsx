@@ -11,8 +11,11 @@ import { memo, useCallback, useMemo, useState } from "react";
 import {
   I18nManager,
   type LayoutChangeEvent,
+  type StyleProp,
   StyleSheet,
+  type TextStyle,
   View,
+  type ViewStyle,
 } from "react-native";
 import Svg, {
   Defs,
@@ -43,7 +46,10 @@ import {
   Skeleton,
 } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
+import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
+import { authorInk } from "@/chat/nameInk";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 
 import type { CommunityCreator } from "./api";
 import { crystalCave } from "./crystalCave";
@@ -53,13 +59,14 @@ import {
   ART,
   NAMEPLATE_RATIO,
   type UserStyle,
-  communityFileUrl,
   decorationUrl,
   isCommunityRef,
   nameplateUrl,
   sendableStyle,
   userStyleOf,
 } from "./style";
+import { radius, type TypeToken } from "@/theme/tokens";
+import type { Weight } from "@/theme/fonts";
 
 /** The signed-in person, as Designs shows them */
 export type Me = {
@@ -204,16 +211,41 @@ export function CreatorFace({
 export function Decorated({
   size,
   art,
+  still,
   children,
 }: {
   size: number;
   art?: string;
+  /**
+   * a creator's decoration as one still frame (the media server draws it),
+   * under the moving file: it shows at once, and stays if the moving one
+   * cannot be drawn (web AvatarDecoration)
+   */
+  still?: string;
   children: React.ReactNode;
 }) {
   const outer = Math.round(size * 1.5);
+  const place = {
+    position: "absolute",
+    width: outer,
+    height: outer,
+    top: (size - outer) / 2,
+    start: (size - outer) / 2,
+  } as const;
   return (
     <View style={{ width: size, height: size }}>
       {children}
+      {still && still !== art ? (
+        <Image
+          source={{ uri: still }}
+          accessibilityIgnoresInvertColors
+          cachePolicy="memory-disk"
+          recyclingKey={still}
+          contentFit="contain"
+          pointerEvents="none"
+          style={place}
+        />
+      ) : null}
       {art ? (
         <Image
           source={{ uri: art }}
@@ -251,7 +283,11 @@ export function WornAvatar({
   const wearer = useWearer();
   const who = other ? { ...other, avatar: undefined } : wearer.who(person);
   return (
-    <Decorated size={size} art={decorationUrl(style, cdn)}>
+    <Decorated
+      size={size}
+      art={decorationUrl(style, cdn)}
+      still={decorationUrl(style, cdn, false)}
+    >
       <Face
         size={size}
         url={who.avatar}
@@ -267,38 +303,96 @@ export function WornAvatar({
 export const nameColour = (style: UserStyle | undefined, fallback: string) =>
   style?.name_colour?.[0] ?? fallback;
 
-/** A display name in a style's font and colour */
+/**
+ * A name in its ink, with the web's second stacked shadow (a halo's far
+ * glow, a lift's soft drop, an edge's outline) drawn by a copy laid behind:
+ * React Native draws one shadow per text. Only a name with an effect pays
+ * for the copy; every other name is the one text it always was. The copy is
+ * hidden from screen readers and takes no touches.
+ */
+export function InkName({
+  under,
+  style,
+  containerStyle,
+  ...props
+}: React.ComponentProps<typeof AText> & {
+  under?: TextStyle;
+  containerStyle?: StyleProp<ViewStyle>;
+}) {
+  if (!under) return <AText {...props} style={style} />;
+  return (
+    <View style={containerStyle ?? { flexShrink: 1, minWidth: 0 }}>
+      <AText
+        {...props}
+        onPress={undefined}
+        onLongPress={undefined}
+        testID={undefined}
+        accessible={false}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
+        style={[style, under, UNDER_LAYER]}
+      />
+      <AText {...props} style={style} />
+    </View>
+  );
+}
+
+/**
+ * The copy sits on the name, its box 8 px larger each way (the same 8 px of
+ * padding inside): the text lands on the same place and the wide glow is
+ * not cut at the edge of the name's box (web nameRoom).
+ */
+const UNDER_LAYER = { position: "absolute", top: -8, bottom: -8, start: -8, end: -8, padding: 8 } as const;
+
+/**
+ * A display name in a style's font, colour and effect (web nameStyle). The
+ * effect is the web's text shadows on each letter, in the colour the name is
+ * drawn in (its own, or `color` when `colour` is off: a plate's ink, a
+ * role's colour). Designs are shown on the dark art ground, so it is drawn
+ * for a dark surface unless `dark` says otherwise (a list in the app's own
+ * theme). On a plate (`shadow`) an effect takes the place of the plate's
+ * halo, as the web's own text shadow does.
+ */
 export function StyledName({
   text,
   style,
-  size,
-  line,
+  variant,
   color,
   colour = true,
   shadow,
   numberOfLines = 1,
+  weight = "bold",
+  dark = true,
 }: {
   text: string;
   style?: UserStyle;
-  size: number;
-  line: number;
+  variant: TypeToken;
   color: string;
   colour?: boolean;
   shadow?: boolean;
   numberOfLines?: number;
+  /** the weight when the name's font sets none (web: 600 in lists, 700 on cards) */
+  weight?: Weight;
+  /** the surface it sits on is dark (a light theme darkens chosen colours, web nameColourForLight) */
+  dark?: boolean;
 }) {
+  // "Show name styles" off (Settings → Advanced): the plain name in `color` (web nameView plain)
+  const { nameStyles } = useAdvancedPrefs();
+  const shown = nameStyles ? style : undefined;
+  const ink = authorInk(colour ? undefined : color, shown, color, dark);
   return (
-    <AText
+    <InkName
+      under={ink.under}
       autoDir
-      size={size}
-      line={line}
-      weight="bold"
-      color={colour ? nameColour(style, color) : color}
+      variant={variant}
+      weight={weight}
+      color={ink.color}
       numberOfLines={numberOfLines}
-      style={[nameFontStyle(style?.name_font), shadow ? TEXT_SHADOW : null]}
+      style={[nameFontStyle(shown?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
     >
       {text}
-    </AText>
+    </InkName>
   );
 }
 
@@ -308,6 +402,12 @@ const TEXT_SHADOW = {
   textShadowOffset: { width: 0, height: 1 },
   textShadowRadius: 4,
 } as const;
+
+/**
+ * Right to left, a nameplate is the same plate turned over: the art layer is
+ * mirrored whole, never the words (web decorations.css `.z-plate:dir(rtl)`).
+ */
+const PLATE_MIRROR = I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : null;
 
 /** One row of a member list, on the style's nameplate (web MemberRow) */
 export function MemberRow({
@@ -344,7 +444,7 @@ export function MemberRow({
             end: 0,
             width: 12,
             height: 12,
-            borderRadius: 6,
+            borderRadius: radius.sm,
             borderWidth: 2,
             borderColor: palette.frame,
             backgroundColor: palette.online,
@@ -355,8 +455,7 @@ export function MemberRow({
         <StyledName
           text={who.name}
           style={style}
-          size={14}
-          line={20}
+          variant="label"
           color={plate ? ART.ink : palette.fg2}
           colour={!plate}
           shadow={!!plate}
@@ -371,7 +470,7 @@ export function MemberRow({
         style={{
           height: 48,
           paddingHorizontal: 8,
-          borderRadius: 10,
+          borderRadius: radius.md,
           flexDirection: "row",
           alignItems: "center",
           gap: 12,
@@ -386,7 +485,7 @@ export function MemberRow({
       style={{
         width: "100%",
         aspectRatio: NAMEPLATE_RATIO,
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: "hidden",
         paddingHorizontal: 8,
         flexDirection: "row",
@@ -399,14 +498,14 @@ export function MemberRow({
         contentFit="fill"
         cachePolicy="memory-disk"
         recyclingKey={plate}
-        style={StyleSheet.absoluteFill}
+        style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
         accessibilityIgnoresInvertColors
       />
       <View
         pointerEvents="none"
         style={[
           StyleSheet.absoluteFill,
-          { borderRadius: 10, borderWidth: 1, borderColor: ART.edge },
+          { borderRadius: radius.md, borderWidth: 1, borderColor: ART.edge },
         ]}
       />
       {row}
@@ -438,7 +537,8 @@ export function FramedCard({
   compact?: boolean;
   children: React.ReactNode;
 }) {
-  const cdn = useCdn();
+  // moving, or its still under reduced motion
+  const frameUrl = useFrameUrl(frame, file);
   const [box, setBox] = useState<{ w: number; h: number }>();
   const room = compact ? FRAME_ROOM.compact : FRAME_ROOM.full;
   const onLayout = (e: LayoutChangeEvent) => {
@@ -462,10 +562,7 @@ export function FramedCard({
     };
   }, [box, frame]);
   if (!frame) return <>{children}</>;
-  const community = isCommunityRef(frame)
-    ? communityFileUrl(cdn, file)
-    : undefined;
-  const s = box ? box.w / 340 : 1;
+  const community = isCommunityRef(frame) ? frameUrl : undefined;
   return (
     <View
       style={{
@@ -494,19 +591,8 @@ export function FramedCard({
         </View>
       ) : null}
       {community && box ? (
-        <Image
-          source={{ uri: community }}
-          contentFit="fill"
-          pointerEvents="none"
-          accessibilityIgnoresInvertColors
-          style={{
-            position: "absolute",
-            left: -30 * s,
-            top: -70 * s,
-            width: 400 * s,
-            height: box.h + 110 * s,
-          }}
-        />
+        // the web's nine-slice border-image: corners keep their shape, the sides stretch
+        <FrameArt url={community} width={box.w} height={box.h} />
       ) : null}
     </View>
   );
@@ -543,7 +629,7 @@ export function StyleCard({
     <View
       testID={testID}
       style={{
-        borderRadius: 10,
+        borderRadius: radius.md,
         overflow: "hidden",
         borderWidth: 1,
         borderColor: ART.edge,
@@ -570,7 +656,7 @@ export function StyleCard({
             start: 14,
             top: spotTop,
             padding: 4,
-            borderRadius: 999,
+            borderRadius: radius.full,
             backgroundColor: ART.ground,
           }}
         >
@@ -580,15 +666,13 @@ export function StyleCard({
           <StyledName
             text={who.name}
             style={style}
-            size={18}
-            line={24}
+            variant="subheadingTight"
             color={ART.ink}
             shadow
           />
           <AText
             autoDir
-            size={13}
-            line={18}
+            variant="small"
             weight="semibold"
             color={ART.inkMuted}
             numberOfLines={1}
@@ -601,7 +685,7 @@ export function StyleCard({
             style={{
               width: "100%",
               aspectRatio: NAMEPLATE_RATIO,
-              borderRadius: 8,
+              borderRadius: radius.row,
               overflow: "hidden",
               paddingHorizontal: 10,
               flexDirection: "row",
@@ -614,14 +698,14 @@ export function StyleCard({
               contentFit="fill"
               cachePolicy="memory-disk"
               recyclingKey={plate}
-              style={StyleSheet.absoluteFill}
+              style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
               accessibilityIgnoresInvertColors
             />
             <View
               pointerEvents="none"
               style={[
                 StyleSheet.absoluteFill,
-                { borderRadius: 8, borderWidth: 1, borderColor: ART.edge },
+                { borderRadius: radius.row, borderWidth: 1, borderColor: ART.edge },
               ]}
             />
             <Face
@@ -634,8 +718,7 @@ export function StyleCard({
               <StyledName
                 text={who.name}
                 style={style}
-                size={14}
-                line={20}
+                variant="label"
                 color="#FFFFFF"
                 colour={false}
                 shadow
@@ -784,11 +867,10 @@ export function Notice({
           {art}
         </View>
       ) : icon ? (
-        <Icon name={icon} size={32} color={palette.muted} />
+        <Icon name={icon} size="empty" color={palette.muted} />
       ) : null}
       <AText
-        size={18}
-        line={26}
+        variant="subheading"
         weight="bold"
         color={palette.fg}
         style={{ textAlign: "center" }}
@@ -797,8 +879,7 @@ export function Notice({
       </AText>
       {children ? (
         <AText
-          size={15}
-          line={24}
+          variant="bodyLoose"
           color={palette.fg2}
           style={{ textAlign: "center", maxWidth: 440 }}
         >
@@ -859,8 +940,7 @@ export function ShowMore({
     return (
       <View style={{ paddingTop: 24, paddingBottom: 8, alignItems: "center" }}>
         <AText
-          size={14}
-          line={20}
+          variant="label"
           color={palette.muted}
           accessibilityRole="text"
           accessibilityLiveRegion="polite"
@@ -883,7 +963,7 @@ export function ShowMore({
           minWidth: 168,
           minHeight: 44,
           paddingHorizontal: 16,
-          borderRadius: 10,
+          borderRadius: radius.md,
           overflow: "hidden",
           borderWidth: 1,
           borderColor: `${palette.accent}61`,
@@ -914,7 +994,7 @@ export function ShowMore({
           </Defs>
           <Rect x="0" y="0" width="100" height="100" fill="url(#dz-more)" />
         </Svg>
-        <AText size={15} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {loading ? t`Loading…` : t`Show more`}
         </AText>
       </PressScale>
@@ -941,5 +1021,5 @@ export function OpenRing({ size = 88 }: { size?: number }) {
 
 /** Placeholders in the shape of what is on its way */
 export function Holder({ width, height }: { width: number; height: number }) {
-  return <Skeleton width={width} height={height} radius={14} />;
+  return <Skeleton width={width} height={height} radius={radius.lg} />;
 }

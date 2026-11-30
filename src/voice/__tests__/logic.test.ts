@@ -21,6 +21,7 @@ import {
   soundGain,
   soundUrl,
   SpeakingThrottle,
+  mayActOn,
   stageRoles,
   stepLimit,
   tileOrder,
@@ -45,6 +46,7 @@ describe("voice errors", () => {
   it("maps every type to a message kind", () => {
     expect(voiceErrorKind({ type: "VoiceUnavailable" })).toBe("unavailable");
     expect(voiceErrorKind({ type: "CannotJoinCall" })).toBe("full");
+    expect(voiceErrorKind({ type: "NotFriends" })).toBe("notFriends");
     expect(voiceErrorKind({ type: "UnknownChannel" })).toBe("gone");
     expect(voiceErrorKind({ type: "NotAVoiceChannel" })).toBe("gone");
     expect(voiceErrorKind({ type: "AlreadyConnected" })).toBe("elsewhere");
@@ -129,6 +131,18 @@ describe("stage", () => {
     expect(roles.mine).toBe("audience");
     expect(stageRoles({ speakers: ["me"], hands: [] }, [], "me").mine).toBe("speaker");
     expect(stageRoles({ speakers: [], hands: ["me"] }, [], "me").mine).toBe("hand");
+  });
+
+  it("offers a button only for someone the server lets you act on", () => {
+    const rank = (id: string) => ({ mod: 2, helper: 5, admin: 1 })[id];
+    expect(mayActOn("owner", "mod", "mod", rank)).toBe(true);
+    expect(mayActOn(undefined, "mod", "admin", rank)).toBe(true);
+    expect(mayActOn("owner", "owner", "admin", rank)).toBe(true);
+    expect(mayActOn("owner", "mod", "owner", rank)).toBe(false);
+    expect(mayActOn("owner", "mod", "helper", rank)).toBe(true);
+    expect(mayActOn("owner", "mod", "admin", rank)).toBe(false);
+    expect(mayActOn("owner", "mod", "mod2", (id) => (id === "mod2" ? 2 : rank(id)))).toBe(false);
+    expect(mayActOn("owner", "mod", "new", rank)).toBe(true);
   });
 });
 

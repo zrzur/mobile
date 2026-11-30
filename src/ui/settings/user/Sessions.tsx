@@ -9,9 +9,9 @@ import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 
 import { DialogSheet, SHEET_SWAP_MS, useMfaTicket, wait } from "../MfaFlow";
-import { SettingsPage } from "../parts";
-import { EmptyRow, LoadError, Loading, NavRow, Note, useLoad } from "./profile-parts";
-import { type ListedSession, byLastUsed, isAlreadyClosed, readLastUsed, relativeTime, sessionIcon, sessionTitle } from "./sessions-logic";
+import { SettingsPage, SettingsSection } from "../parts";
+import { EmptyRow, LoadError, Loading, NavRow, useLoad } from "./profile-parts";
+import { type ListedSession, byLastUsed, isAlreadyClosed, readLastUsed, relativeTime, sessionDevice, sessionIcon, sessionTitle } from "./sessions-logic";
 
 type Row = { id: string; name: string; createdAt: number; lastUsed?: number; current: boolean };
 
@@ -140,12 +140,20 @@ export function SessionsPage() {
     }
   };
 
+  // a name made at sign-in reads in the current language (web SessionName)
+  const label = (raw: string) => {
+    const device = sessionDevice(raw);
+    if (!device) return sessionTitle(raw);
+    const { browser: name, os } = device;
+    return t`Zrzur for Web (${name} on ${os})`;
+  };
+
   const outTitle =
     signingOut?.kind === "current"
       ? t`Log out of this device?`
       : signingOut?.kind === "one"
         ? (() => {
-            const sessionName = sessionTitle(signingOut.row.name);
+            const sessionName = label(signingOut.row.name);
             return t`Log out of ${sessionName}?`;
           })()
         : t`Log out of all other sessions?`;
@@ -175,14 +183,13 @@ export function SessionsPage() {
       ) : !rows ? (
         <Loading testID="sessions-loading" />
       ) : (
-        <View style={{ gap: 16 }}>
-          <Note>{t`Devices signed in to your account. Unused ones log out by themselves.`}</Note>
-          <RowGroup>
+        <View style={{ gap: 32 }}>
+          <SettingsSection title={t`This device`}>
+            <RowGroup>
             <NavRow
               first
               icon={sessionIcon(current?.name)}
-              title={t`This device`}
-              description={current ? sessionTitle(current.name) : undefined}
+              title={current ? label(current.name) : t`This device`}
               expanded={open === "current"}
               onPress={() => setOpen(open === "current" ? null : "current")}
               testID="session-current"
@@ -191,8 +198,8 @@ export function SessionsPage() {
             {others.length ? (
               <NavRow
                 icon="sign-out"
+                danger
                 title={t`Log out other sessions`}
-                description={t`Logs you out of all sessions except this device.`}
                 onPress={() => {
                   setOutError(null);
                   setSigningOut({ kind: "all" });
@@ -200,15 +207,17 @@ export function SessionsPage() {
                 testID="sessions-logout-others"
               />
             ) : null}
-          </RowGroup>
-          <RowGroup>
+            </RowGroup>
+          </SettingsSection>
+          <SettingsSection title={t`Other devices`}>
+            <RowGroup>
             {others.length ? (
               others.map((row, i) => (
                 <View key={row.id}>
                   <NavRow
                     first={i === 0}
                     icon={sessionIcon(row.name)}
-                    title={sessionTitle(row.name)}
+                    title={label(row.name)}
                     description={describe(row)}
                     expanded={open === row.id}
                     onPress={() => setOpen(open === row.id ? null : row.id)}
@@ -218,9 +227,10 @@ export function SessionsPage() {
                 </View>
               ))
             ) : (
-              <EmptyRow>{t`No other device is signed in.`}</EmptyRow>
+              <EmptyRow icon="check-circle">{t`No other device is signed in.`}</EmptyRow>
             )}
-          </RowGroup>
+            </RowGroup>
+          </SettingsSection>
         </View>
       )}
 

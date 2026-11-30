@@ -22,6 +22,7 @@ export default function ServerScreen() {
         onInvite={() => router.push({ pathname: "/invite/[serverId]", params: { serverId: id } })}
       />
       <ServerSheet serverId={id} visible={menu} onClose={() => setMenu(false)} />
+      {/* a tablet shows the welcome questions from its side menu (ui/app/SideMenu) */}
       <ServerFirstOpen serverId={id} />
     </MenuScreen>
   );

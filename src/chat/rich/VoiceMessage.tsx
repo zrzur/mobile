@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { type GestureResponderEvent, Pressable, View } from "react-native";
+import { AccessibilityInfo, ActivityIndicator, type GestureResponderEvent, Pressable, View } from "react-native";
 
 import { audioDuration } from "@/media/audioDuration";
 import { usePlaybackOwner } from "@/media/hooks";
@@ -11,6 +11,7 @@ import { Icon } from "@/ui/Icon";
 
 import { RText, useRoom, withAlpha } from "./parts";
 import { barPlayed, mediaTime, placeholderBars, seekRatio } from "./voice";
+import { radius } from "@/theme/tokens";
 
 type Props = {
   src: string;
@@ -66,7 +67,7 @@ function Wave({
             minWidth: 2,
             maxWidth: 4,
             height: `${Math.round(bar * 100)}%`,
-            borderRadius: 2,
+            borderRadius: radius.bar,
             backgroundColor: barPlayed(i, bars.length, progress) ? palette.accentText : withAlpha(palette.fg, 0.28),
           }}
         />
@@ -76,13 +77,40 @@ function Wave({
 }
 
 /** The player itself, mounted only after the first press (no audio object per row before) */
-function LivePlayer({ src, onTime, onStop }: { src: string; onTime: (current: number, duration: number, playing: boolean) => void; onStop: (stop: () => void, seek: (s: number) => void, toggle: () => void) => void }) {
+function LivePlayer({
+  src,
+  startAt,
+  onTime,
+  onStop,
+  onFail,
+  onLoaded,
+}: {
+  src: string;
+  /** a seek made before the first press: play from there */
+  startAt?: number;
+  onTime: (current: number, duration: number, playing: boolean) => void;
+  onStop: (stop: () => void, seek: (s: number) => void, toggle: () => void) => void;
+  /** the file could not be played (web PlaybackFailure) */
+  onFail: () => void;
+  /** the file is ready to play (until then the button shows it is loading) */
+  onLoaded: (loaded: boolean) => void;
+}) {
   const player = useAudioPlayer(src, { updateInterval: 200 });
   const status = useAudioPlayerStatus(player);
   const onTimeRef = useRef(onTime);
+  const onFailRef = useRef(onFail);
+  const onLoadedRef = useRef(onLoaded);
   useEffect(() => {
     onTimeRef.current = onTime;
+    onFailRef.current = onFail;
+    onLoadedRef.current = onLoaded;
   });
+  useEffect(() => {
+    if (status.error) onFailRef.current();
+  }, [status.error]);
+  useEffect(() => {
+    onLoadedRef.current(status.isLoaded);
+  }, [status.isLoaded]);
 
   // one sound at a time across notes, audio files and videos
   usePlaybackOwner(status.playing && !status.didJustFinish, () => player.pause());
@@ -90,7 +118,11 @@ function LivePlayer({ src, onTime, onStop }: { src: string; onTime: (current: nu
   useEffect(() => {
     let alive = true;
     const stop = () => player.pause();
-    void prepareAudio("play").then(() => alive && player.play());
+    void prepareAudio("play").then(async () => {
+      if (!alive) return;
+      if (startAt) await player.seekTo(startAt).catch(() => {});
+      if (alive) player.play();
+    });
     onStop(
       stop,
       (seconds) => void player.seekTo(seconds),
@@ -128,6 +160,12 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
   const { palette } = useTheme();
   const room = useRoom(title ? 420 : 320);
   const [live, setLive] = useState(false);
+  /** a new player after a failure (web: a tap on the retry arrow tries again) */
+  const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  /** a seek made before the first press: the player starts there */
+  const [startAt, setStartAt] = useState<number | undefined>(undefined);
   const [time, setTime] = useState({ current: 0, duration: audioDuration.peek(src) ?? 0, playing: false });
   const controls = useRef<{ stop: () => void; seek: (s: number) => void; toggle: () => void } | null>(null);
   const bars = useMemo(() => placeholderBars(src), [src]);
@@ -148,10 +186,36 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
     setTime({ current, duration: duration > 0 && Number.isFinite(duration) ? duration : (audioDuration.peek(src) ?? 0), playing });
   };
 
+  const failureText = t`This file could not be played. Check your connection and try again.`;
+  const fail = () => {
+    setFailed(true);
+    controls.current = null;
+    // said once, for the player that was tapped (web announcePlaybackFailure)
+    AccessibilityInfo.announceForAccessibility(failureText);
+  };
+
   const press = () => {
-    if (!live) setLive(true);
+    if (failed) {
+      setFailed(false);
+      setLoaded(false);
+      setAttempt((n) => n + 1);
+      setStartAt(undefined);
+      setLive(true);
+    } else if (!live) setLive(true);
     else controls.current?.toggle();
   };
+  /** a seek before the first press starts the player there (web: the clip seeks at once) */
+  const seek = (ratio: number) => {
+    if (!time.duration || failed) return;
+    const at = ratio * time.duration;
+    if (live && controls.current) controls.current.seek(at);
+    else if (!live) {
+      setStartAt(at);
+      setTime((now) => ({ ...now, current: at }));
+      setLive(true);
+    }
+  };
+  const waiting = live && !failed && !loaded;
 
   const wave = (
     <Wave
@@ -160,7 +224,7 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
       height={track ? 20 : 26}
       label={t`Playback position`}
       valueText={`${mediaTime(time.current)} / ${mediaTime(time.duration)}`}
-      onSeek={live && time.duration ? (ratio) => controls.current?.seek(ratio * time.duration) : undefined}
+      onSeek={time.duration && !failed ? seek : undefined}
     />
   );
 
@@ -186,9 +250,13 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         backgroundColor: palette.field,
       }}
     >
-      {live ? (
+      {live && !failed ? (
         <LivePlayer
+          key={attempt}
           src={src}
+          startAt={startAt}
+          onFail={fail}
+          onLoaded={setLoaded}
           onTime={onTime}
           onStop={(stop, seek, toggle) => {
             controls.current = { stop, seek, toggle };
@@ -198,28 +266,33 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
       <Pressable
         testID="voice-play"
         accessibilityRole="button"
-        accessibilityLabel={time.playing ? t`Pause` : t`Play`}
+        accessibilityLabel={failed ? t`Try again` : time.playing ? t`Pause` : t`Play`}
+        accessibilityHint={failed ? failureText : undefined}
         onPress={press}
         hitSlop={6}
         style={({ pressed }) => ({
           width: track ? 40 : 32,
           height: track ? 40 : 32,
-          borderRadius: 20,
+          borderRadius: radius.xl,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? palette.accentPressed : palette.accent,
         })}
       >
-        <Icon name={time.playing ? "pause" : "play"} size={16} color={palette.onAccent} />
+        {waiting && !time.playing ? (
+          <ActivityIndicator size="small" color={palette.onAccent} />
+        ) : (
+          <Icon name={failed ? "arrow-clockwise" : time.playing ? "pause" : "play"} size="md" color={palette.onAccent} />
+        )}
       </Pressable>
       {track ? (
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <View style={{ flexDirection: "row", alignItems: "baseline", gap: 8 }}>
-            <RText size={13.5} line={18} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+            <RText variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {title}
             </RText>
             {detail ? (
-              <RText size={11.5} line={16} color={palette.muted}>
+              <RText variant="microLoose" color={palette.muted}>
                 {detail}
               </RText>
             ) : null}
@@ -229,17 +302,17 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
       ) : (
         wave
       )}
-      <RText size={12} line={16} color={palette.muted} style={{ minWidth: 34, textAlign: "right", fontVariant: ["tabular-nums"] }}>
-        {shown}
+      <RText variant="caption" color={palette.muted} style={{ minWidth: 34, textAlign: "right", fontVariant: ["tabular-nums"] }}>
+        {failed ? t`Try again` : shown}
       </RText>
       {download && onOpenLink ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t`Download`}
           onPress={() => onOpenLink(download)}
-          style={{ width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" }}
+          style={{ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }}
         >
-          <Icon name="download-simple" size={18} color={palette.muted} />
+          <Icon name="download-simple" size="menu" color={palette.muted} />
         </Pressable>
       ) : null}
     </Pressable>

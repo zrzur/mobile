@@ -13,7 +13,7 @@ import * as Notifications from "expo-notifications";
 import * as TaskManager from "expo-task-manager";
 import { AppState, Platform } from "react-native";
 
-import { i18n } from "@/i18n/i18n";
+import { activateLocale, i18n } from "@/i18n/i18n";
 import { pickLocale } from "@/i18n/locale";
 import { secureStorage } from "@/lib/secureStorage";
 
@@ -29,9 +29,9 @@ const LOCALE_KEY = "zrzur.locale";
 
 async function activateLanguage() {
   if (i18n.locale) return;
-  // catalogs load with the i18n module; only the language is picked here
+  // a woken app loads only the language it shows the notification in
   const saved = await secureStorage.get(LOCALE_KEY).catch(() => null);
-  i18n.activate(pickLocale(saved, getLocales().map((l) => l.languageTag)));
+  activateLocale(pickLocale(saved, getLocales().map((l) => l.languageTag)));
 }
 
 export async function handlePushData(data: Record<string, unknown>) {

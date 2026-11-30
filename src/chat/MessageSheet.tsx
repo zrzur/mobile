@@ -1,18 +1,20 @@
 import { useLingui } from "@lingui/react/macro";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import type { Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
+import { RowGroup, Sheet } from "@/ui/app/parts";
+import { MenuRow } from "@/ui/kit/ContextMenu";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ProfileSheet";
 import { ConfirmDialog } from "@/ui/settings/parts";
-import { ThreadMenuRow } from "@/ui/threads/ThreadChip";
+import { ThreadMenuCard } from "@/ui/threads/ThreadChip";
 
 import { canForwardMessage, forwardingEnabled } from "./forward";
 import { isKnownSaved, saveMessage, savedRemindersEnabled, unsaveMessage } from "./keep";
@@ -24,13 +26,15 @@ import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFil
 
 import { sheetFiles } from "./rich/sheetFiles";
 import { MessageApps } from "@/chat/interactions";
+import { radius } from "@/theme/tokens";
+import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 /** Run once the sheet has slid away: one modal at a time (iOS drops a modal opened while another closes) */
 export function afterSheet(fn: () => void) {
   setTimeout(fn, 280);
 }
 
-const QUICK = ["❤️", "😂", "👍", "🔥", "🎉"];
+const QUICK = ["❤️", "😂", "👍", "🔥", "🎉", "👀"];
 
 export type MessageSheetActions = {
   onReply: (message: Message) => void;
@@ -46,14 +50,17 @@ export type MessageSheetActions = {
 };
 
 /**
- * Long-press on a message (web: MessageContextMenu as a phone sheet):
- * quick reactions and the full picker, Reply / Forward / Copy / Delete,
- * then edit, pin, save, remind me, mark as unread, links and ids, select,
- * the thread row, removing link previews, ending a poll and reporting.
+ * Long-press on a message (web: MessageContextMenu as a phone sheet), in
+ * cards like the web's: the held file, quick reactions and the picker,
+ * Reply / Forward / Copy / Delete, the thread, save and remind me, unread,
+ * links and ids, the bots' apps, edit / pin / select / previews / poll,
+ * then removing reactions and reporting.
  * Opens one dialog at a time: the sheet closes before anything else opens.
  */
 export function MessageSheet({ message, selfId, onClose, ...actions }: { message: Message | null; selfId?: string; onClose: () => void } & MessageSheetActions) {
   const { t } = useLingui();
+  // "Copy message ID" only for people who asked for it (Settings → Advanced, web advanced:copy_id)
+  const { copyId } = useAdvancedPrefs();
   const { palette } = useTheme();
   const client = useClient();
   const [confirm, setConfirm] = useState<Message | null>(null);
@@ -120,29 +127,29 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
         flex: 1,
         minHeight: 64,
         paddingHorizontal: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
         alignItems: "center",
         justifyContent: "center",
-        gap: 4,
+        paddingVertical: 8,
+        gap: 6,
       })}
     >
-      <Icon name={icon} size={22} color={danger ? palette.danger : palette.iconNeutral} />
-      <AText size={12} line={16} weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
+      <Icon name={icon} size="xl" color={danger ? palette.danger : palette.fg} />
+      <AText variant="caption" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
         {label}
       </AText>
     </Pressable>
   );
 
-  const rows: { id: string; icon: IconName; label: string; onPress: () => void; danger?: boolean }[] = [];
-  if (own && text) rows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
-  if (canManage)
-    rows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
-  if (keep) {
-    rows.push({ id: "save", icon: "bookmark-simple", label: saved ? t`Remove from saved` : t`Save message`, onPress: close(toggleSaved) });
-    if (actions.onRemind) rows.push({ id: "remind", icon: "clock", label: t`Remind me`, onPress: close(() => actions.onRemind?.(message)) });
-  }
-  if (actions.onMarkUnread) rows.push({ id: "unread", icon: "eye-slash", label: t`Mark as unread`, onPress: close(() => actions.onMarkUnread?.(message)) });
+  type Row = { id: string; icon: IconName; label: string; onPress: () => void; danger?: boolean };
+  // the cards of the sheet, in the web's order (MessageContextMenu on a phone:
+  // each divider is a gap between cards); the thread row has its own card
+  const fileRows: Row[] = [];
+  const keepRows: Row[] = [];
+  const linkRows: Row[] = [];
+  const manageRows: Row[] = [];
+  const reportRows: Row[] = [];
   const copied = (value: string) => () => {
     void Clipboard.setStringAsync(value);
     haptics.success();
@@ -153,7 +160,6 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const file = pickSheetFile(message.id, files);
   // photos and videos in the message can be saved to the phone's library
   const media = files.filter(savesToPhotos);
-  rows.push({ id: "share", icon: "share-network", label: t`Share`, onPress: close(() => afterSheet(() => void shareText({ message: text || undefined, url: link }))) });
   if (file) {
     const saveFile = async (f: SheetFile) => {
       if (!savesToPhotos(f)) return void (await shareFile(f.url, f.name));
@@ -161,14 +167,14 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
       if (result === "saved") toast(t`Saved to Photos.`);
       else if (result === "failed") toast(t`Couldn't save. Try again.`);
     };
-    rows.push({ id: "open-file", icon: "arrow-square-out", label: t`Open file`, onPress: close(() => void openExternal(file.previewUrl ?? file.url)) });
-    rows.push({ id: "save-file", icon: "download-simple", label: t`Save file`, onPress: close(() => afterSheet(() => void saveFile(file))) });
-    rows.push({ id: "share-file", icon: "upload-simple", label: t`Share file`, onPress: close(() => afterSheet(() => void shareFile(file.url, file.name))) });
-    rows.push({ id: "copy-file-link", icon: "link", label: t`Copy link to file`, onPress: close(copied(file.previewUrl ?? file.url)) });
+    fileRows.push({ id: "open-file", icon: "arrow-square-out", label: t`Open file`, onPress: close(() => void openExternal(file.previewUrl ?? file.url)) });
+    fileRows.push({ id: "copy-file-link", icon: "link", label: t`Copy link to file`, onPress: close(copied(file.previewUrl ?? file.url)) });
+    fileRows.push({ id: "save-file", icon: "download-simple", label: t`Save file`, onPress: close(() => afterSheet(() => void saveFile(file))) });
+    fileRows.push({ id: "share-file", icon: "upload-simple", label: t`Share file`, onPress: close(() => afterSheet(() => void shareFile(file.url, file.name))) });
   }
   // every photo and video at once, when there is more than the one file above
   if (media.length && !(file && media.length === 1))
-    rows.push({
+    fileRows.push({
       id: "save-photos",
       icon: "download-simple",
       label: t`Save to Photos`,
@@ -184,22 +190,25 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
         })();
       }),
     });
-  if (text) rows.push({ id: "copy-text", icon: "copy", label: t`Copy text`, onPress: close(copied(text)) });
-  rows.push({
-    id: "copy-link",
-    icon: "link",
-    label: t`Copy message link`,
-    onPress: close(copied(link)),
-  });
-  rows.push({ id: "copy-id", icon: "identification-badge", label: t`Copy message ID`, onPress: close(copied(message.id)) });
-  if (canManage && actions.onSelect) rows.push({ id: "select", icon: "check-square", label: t`Select messages`, onPress: close(() => actions.onSelect?.(message)) });
+  if (keep) {
+    keepRows.push({ id: "save", icon: "bookmark-simple", label: saved ? t`Remove from saved` : t`Save message`, onPress: close(toggleSaved) });
+    if (actions.onRemind) keepRows.push({ id: "remind", icon: "clock", label: t`Remind me`, onPress: close(() => actions.onRemind?.(message)) });
+  }
+  if (actions.onMarkUnread) linkRows.push({ id: "unread", icon: "eye-slash", label: t`Mark as unread`, onPress: close(() => actions.onMarkUnread?.(message)) });
+  linkRows.push({ id: "copy-link", icon: "link", label: t`Copy message link`, onPress: close(copied(link)) });
+  linkRows.push({ id: "share", icon: "share-network", label: t`Share`, onPress: close(() => afterSheet(() => void shareText({ message: text || undefined, url: link }))) });
+  if (copyId) linkRows.push({ id: "copy-id", icon: "identification-badge", label: t`Copy message ID`, onPress: close(copied(message.id)) });
+  if (own && text) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
+  if (canManage)
+    manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
+  if (canManage && actions.onSelect) manageRows.push({ id: "select", icon: "check-square", label: t`Select messages`, onPress: close(() => actions.onSelect?.(message)) });
   if (canRemoveLinkPreviews(message))
-    rows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
+    manageRows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
+  if (canEndThisPoll(message)) manageRows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
   if (canManage && message.reactions.size > 0)
-    rows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => void message.clearReactions()), danger: true });
-  if (canEndThisPoll(message)) rows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
+    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => void message.clearReactions()), danger: true });
   if (!own && !message.systemMessage)
-    rows.push({
+    reportRows.push({
       id: "report",
       icon: "flag",
       label: t`Report message`,
@@ -217,19 +226,29 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
       danger: true,
     });
   if (!own && file && !message.systemMessage)
-    rows.push({
+    reportRows.push({
       id: "report-file",
       icon: "flag",
       label: t`Report attachment`,
       onPress: close(() => afterSheet(() => setReport({ kind: "Attachment", id: file.id, messageId: message.id, serverId: channel?.serverId || undefined, label: file.name }))),
       danger: true,
     });
+  const card = (rows: Row[]) =>
+    rows.length ? (
+      <RowGroup>
+        {rows.map((r, i) => (
+          <MenuRow key={r.id} testID={`message-sheet-${r.id}`} first={i === 0} icon={r.icon} label={r.label} onPress={r.onPress} danger={r.danger} />
+        ))}
+      </RowGroup>
+    ) : null;
 
   return (
     <>
       <Sheet visible onClose={onClose} testID="message-sheet">
+        {/* the held file comes first (web: the file rows above everything) */}
+        {card(fileRows)}
         {canReact ? (
-          <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 4 }}>
             {QUICK.map((emoji) => (
               <Pressable
                 key={emoji}
@@ -242,43 +261,42 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
                 style={({ pressed }) => ({
                   width: 44,
                   height: 44,
-                  borderRadius: 10,
+                  borderRadius: radius.md,
                   backgroundColor: pressed ? palette.navSelected : palette.field,
                   alignItems: "center",
                   justifyContent: "center",
                   transform: [{ scale: pressed ? 0.92 : 1 }],
                 })}
               >
-                <Text style={{ fontSize: 24 }}>{emoji}</Text>
+                <UnicodeEmoji emoji={emoji} size={24} />
               </Pressable>
             ))}
             {actions.onReactMore ? (
-            <Pressable
-              testID="message-sheet-react-more"
-              accessibilityRole="button"
-              accessibilityLabel={t`Add reaction`}
-              onPress={close(() => actions.onReactMore?.(message))}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, backgroundColor: pressed ? palette.navSelected : palette.field, alignItems: "center", justifyContent: "center" })}
-            >
-              <Icon name="smiley" size={22} color={palette.iconNeutral} />
-            </Pressable>
+              <Pressable
+                testID="message-sheet-react-more"
+                accessibilityRole="button"
+                accessibilityLabel={t`Add reaction`}
+                onPress={close(() => actions.onReactMore?.(message))}
+                style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, backgroundColor: pressed ? palette.navSelected : palette.field, alignItems: "center", justifyContent: "center" })}
+              >
+                <Icon name="smiley" size="xl" color={palette.fg2} />
+              </Pressable>
             ) : null}
           </View>
         ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           {tile("reply", "arrow-bend-up-left", t`Reply`, close(() => actions.onReply(message)))}
           {canForward ? tile("forward", "arrow-bend-up-right", t`Forward`, close(() => actions.onForward?.(message))) : null}
-          {text ? tile("copy", "copy", t`Copy`, close(() => void Clipboard.setStringAsync(text))) : null}
+          {text ? tile("copy", "copy", t`Copy`, close(copied(text))) : null}
           {canDelete ? tile("delete", "trash", t`Delete`, close(() => afterSheet(() => setConfirm(message))), true) : null}
         </View>
+        <ThreadMenuCard message={message} onClose={onClose} />
+        {card(keepRows)}
+        {card(linkRows)}
         {/* the bots' message commands (web: Apps, after the interact group); not on an official account's message */}
         {!message.author?.official ? <MessageApps message={message} onDone={onClose} /> : null}
-        <RowGroup>
-          {rows.map((r, i) => (
-            <GroupRow key={r.id} testID={`message-sheet-${r.id}`} first={i === 0} icon={r.icon} label={r.label} onPress={r.onPress} danger={r.danger} />
-          ))}
-          <ThreadMenuRow message={message} onClose={onClose} first={rows.length === 0} />
-        </RowGroup>
+        {card(manageRows)}
+        {card(reportRows)}
       </Sheet>
       {deleteDialog}
     </>

@@ -14,6 +14,8 @@ import { mixColours } from "@/ui/profile/theme";
 
 import { useDiscoverLabels, useTierName } from "./labels";
 import { type DiscoverKind, type Listing, categoryIcon, isPaidListing, isPaidMark, listingBadge, listingMark, plainDescription } from "./logic";
+import { radius } from "@/theme/tokens";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /** Card height: the fullest one (three lines of words, two of tags); every card takes it */
 export const CARD_HEIGHT = 360;
@@ -50,8 +52,8 @@ export function AdLabel({ kind, name }: { kind: DiscoverKind; name: string }) {
   const { palette } = useTheme();
   const [open, setOpen] = useState(false);
   return (
-    <View testID="ad-label" style={{ flexDirection: "row", alignItems: "center", height: 28, borderRadius: 999, paddingStart: 8, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderStrong }}>
-      <AText size={12} line={14} weight="bold" color={palette.fg}>
+    <View testID="ad-label" style={{ flexDirection: "row", alignItems: "center", height: 28, borderRadius: radius.full, paddingStart: 8, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderStrong }}>
+      <AText variant="caption" weight="bold" color={palette.fg}>
         {t({ id: "discover.paid.ad", message: "Ad" })}
       </AText>
       <Pressable
@@ -62,22 +64,22 @@ export function AdLabel({ kind, name }: { kind: DiscoverKind; name: string }) {
         onPress={() => setOpen(true)}
         style={{ width: 44, height: 44, marginVertical: -8, alignItems: "center", justifyContent: "center" }}
       >
-        <AText size={12} line={14} weight="bold" color={palette.fg2}>
+        <AText variant="caption" weight="bold" color={palette.fg2}>
           ?
         </AText>
       </Pressable>
       <Sheet visible={open} onClose={() => setOpen(false)} testID="ad-note">
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Why am I seeing this?`}
         </AText>
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {kind === "bots" ? (
             <Trans>
-              Paid placement for <AText size={15} line={22} weight="semibold" color={palette.fg}>{name.toString()}</AText>, bought by the owner of this bot. Everyone browsing bots on Discover sees it in the same place. It is not chosen using your data or messages.
+              Paid placement for <AText variant="body" weight="semibold" color={palette.fg}>{name.toString()}</AText>, bought by the owner of this bot. Everyone browsing bots on Discover sees it in the same place. It is not chosen using your data or messages.
             </Trans>
           ) : (
             <Trans>
-              Paid placement for <AText size={15} line={22} weight="semibold" color={palette.fg}>{name.toString()}</AText>, bought by a manager of this server. Everyone who can see this server on Discover sees it in the same place. It is not chosen using your data or messages.
+              Paid placement for <AText variant="body" weight="semibold" color={palette.fg}>{name.toString()}</AText>, bought by a manager of this server. Everyone who can see this server on Discover sees it in the same place. It is not chosen using your data or messages.
             </Trans>
           )}
         </AText>
@@ -105,14 +107,14 @@ export function MarkPill({ listing }: { listing: Listing }) {
           gap: 4,
           height: 24,
           paddingHorizontal: 8,
-          borderRadius: 999,
+          borderRadius: radius.full,
           backgroundColor: headline ? palette.accent : palette.floating,
           borderWidth: 1,
           borderColor: headline ? "transparent" : isPaidMark(mark) ? palette.accent : palette.borderStrong,
         }}
       >
-        <Icon name={icon} size={12} color={headline ? palette.onAccent : palette.fg2} />
-        <AText size={12} line={14} weight="bold" color={headline ? palette.onAccent : palette.fg} numberOfLines={1}>
+        <Icon name={icon} size="xs" color={headline ? palette.onAccent : palette.fg2} />
+        <AText variant="caption" weight="bold" color={headline ? palette.onAccent : palette.fg} numberOfLines={1}>
           {label}
         </AText>
       </View>
@@ -130,16 +132,16 @@ export function ListingMeta({ listing }: { listing: Listing }) {
     <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 12, rowGap: 4 }}>
       {listing.category ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name={categoryIcon(listing.kind, listing.category) as IconName} size={14} color={palette.iconMuted} />
-          <AText size={12} line={16} weight="semibold" color={palette.muted}>
+          <Icon name={categoryIcon(listing.kind, listing.category) as IconName} size="sm" color={palette.iconMuted} />
+          <AText variant="caption" weight="semibold" color={palette.muted}>
             {labels.category(listing.category)}
           </AText>
         </View>
       ) : null}
       {listing.language ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name="globe" size={14} color={palette.iconMuted} />
-          <AText size={12} line={16} weight="semibold" color={palette.muted}>
+          <Icon name="globe" size="sm" color={palette.iconMuted} />
+          <AText variant="caption" weight="semibold" color={palette.muted}>
             {labels.language(listing.language)}
           </AText>
         </View>
@@ -148,16 +150,52 @@ export function ListingMeta({ listing }: { listing: Listing }) {
   );
 }
 
-/** "#tag" labels; `onTag` makes them filters (44 px targets) */
-export function TagRow({ tags, onTag, max }: { tags: string[]; onTag?: (tag: string) => void; max?: number }) {
+/**
+ * "#tag" labels; `onTag` makes them filters (44 px targets). `page`: the
+ * tags of a server's page (web ServerPage Tags): radius 6 on the selected
+ * nav fill, 13/500 in the main colour with a bold mark.
+ */
+export function TagRow({ tags, onTag, max, page }: { tags: string[]; onTag?: (tag: string) => void; max?: number; page?: boolean }) {
   const { palette } = useTheme();
   const shown = max ? tags.slice(0, max) : tags;
+  if (page) {
+    return (
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {shown.map((tag) => {
+          const body = (
+            <AText variant="small" weight="medium" color={palette.fg} numberOfLines={1}>
+              <AText variant="small" weight="bold" color={palette.accentText}>
+                #
+              </AText>
+              {tag}
+            </AText>
+          );
+          const frame = { minHeight: onTag ? 44 : 28, paddingHorizontal: 10, borderRadius: radius.sm, justifyContent: "center" } as const;
+          return onTag ? (
+            <Pressable
+              key={tag}
+              testID={`discover-tag-${tag}`}
+              accessibilityRole="button"
+              onPress={() => onTag(tag)}
+              style={({ pressed }) => ({ ...frame, backgroundColor: pressed ? palette.borderStrong : palette.navSelected })}
+            >
+              {body}
+            </Pressable>
+          ) : (
+            <View key={tag} style={{ ...frame, backgroundColor: palette.navSelected }}>
+              {body}
+            </View>
+          );
+        })}
+      </View>
+    );
+  }
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: onTag ? 8 : 4 }}>
       {shown.map((tag) => {
         const body = (
-          <AText size={onTag ? 13 : 12} line={16} weight="semibold" color={palette.fg2} numberOfLines={1}>
-            <AText size={onTag ? 13 : 12} line={16} weight="bold" color={palette.accentText}>
+          <AText variant={onTag ? "small" : "caption"} weight="semibold" color={palette.fg2} numberOfLines={1}>
+            <AText variant={onTag ? "small" : "caption"} weight="bold" color={palette.accentText}>
               #
             </AText>
             {tag}
@@ -169,12 +207,12 @@ export function TagRow({ tags, onTag, max }: { tags: string[]; onTag?: (tag: str
             testID={`discover-tag-${tag}`}
             accessibilityRole="button"
             onPress={() => onTag(tag)}
-            style={({ pressed }) => ({ height: 44, paddingHorizontal: 12, borderRadius: 999, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field })}
+            style={({ pressed }) => ({ height: 44, paddingHorizontal: 12, borderRadius: radius.full, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field })}
           >
             {body}
           </Pressable>
         ) : (
-          <View key={tag} style={{ height: 24, paddingHorizontal: 8, borderRadius: 6, justifyContent: "center", backgroundColor: palette.tonal }}>
+          <View key={tag} style={{ height: 24, paddingHorizontal: 8, borderRadius: radius.sm, justifyContent: "center", backgroundColor: palette.tonal }}>
             {body}
           </View>
         );
@@ -197,10 +235,12 @@ export function ListingCard({ listing, cdn, onOpen, action }: { listing: Listing
   const badge = listingBadge(listing);
   const paid = isPaidListing(listing);
   const bot = listing.kind === "bots";
+  const phone = usePaneWidth().width <= 600;
   return (
     <View
       testID={`discover-card-${listing.id}`}
-      style={{ minHeight: CARD_HEIGHT, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}
+      // one card per row on a phone: no empty band under a short one (web CardRoom _phone)
+      style={{ minHeight: phone ? undefined : CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}
     >
       <PressableRow
         testID={`discover-${listing.id}`}
@@ -219,13 +259,13 @@ export function ListingCard({ listing, cdn, onOpen, action }: { listing: Listing
             </View>
             <View style={{ paddingHorizontal: 12, paddingTop: 8, gap: 4 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0 }}>
-                <AText autoDir size={15} line={24} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+                <AText autoDir variant="bodyLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {listing.name}
                 </AText>
                 {badge ? <BadgeMark id={badge} size={16} /> : null}
                 {bot ? <BotLabel verified={listing.verified} /> : null}
               </View>
-              <AText autoDir={about || undefined} autoAlign={!!about} size={13} line={20} color={about ? palette.fg2 : palette.muted} numberOfLines={3}>
+              <AText autoDir={about || undefined} autoAlign={!!about} variant="smallLoose" color={about ? palette.fg2 : palette.muted} numberOfLines={3}>
                 {about || t`No description yet.`}
               </AText>
               {listing.tags.length ? (
@@ -244,8 +284,8 @@ export function ListingCard({ listing, cdn, onOpen, action }: { listing: Listing
       ) : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingBottom: 12, paddingTop: 8 }}>
         <View style={{ flex: 1, minHeight: 48, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }}>
-          <Icon name={bot ? "robot" : "users"} size={16} color={palette.accentText} />
-          <AText size={12} line={16} weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
+          <Icon name={bot ? "robot" : "users"} size="md" color={palette.accentText} />
+          <AText variant="caption" weight="semibold" color={palette.fg2} style={{ flexShrink: 1 }}>
             {count(listing.kind, listing.count)}
           </AText>
         </View>
@@ -262,8 +302,8 @@ export function SectionHead({ icon, title, onMore }: { icon: IconName; title: st
   return (
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 44 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
-        <Icon name={icon} size={20} color={palette.accentText} />
-        <AText size={17} line={24} weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
+        <Icon name={icon} size="lg" color={palette.accentText} />
+        <AText variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
           {title}
         </AText>
       </View>
@@ -272,12 +312,12 @@ export function SectionHead({ icon, title, onMore }: { icon: IconName; title: st
           testID="discover-see-all"
           accessibilityRole="button"
           onPress={onMore}
-          style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 8, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: 6, backgroundColor: pressed ? palette.navHover : "transparent" })}
+          style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 8, flexDirection: "row", alignItems: "center", gap: 4, borderRadius: radius.sm, backgroundColor: pressed ? palette.navHover : "transparent" })}
         >
-          <AText size={14} line={20} weight="semibold" color={palette.link}>
+          <AText variant="label" weight="semibold" color={palette.link}>
             {t`See all`}
           </AText>
-          <Icon name="caret-right" size={16} color={palette.link} />
+          <Icon name="caret-right" size="md" color={palette.link} />
         </Pressable>
       ) : null}
     </View>
@@ -287,12 +327,13 @@ export function SectionHead({ icon, title, onMore }: { icon: IconName; title: st
 /** Cards that hold the place while the list loads */
 export function CardSkeletons({ count }: { count: number }) {
   const { palette } = useTheme();
+  const phone = usePaneWidth().width <= 600;
   return (
     <View style={{ gap: 12 }} testID="discover-loading">
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ height: CARD_HEIGHT, borderRadius: 14, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, padding: 12, gap: 12 }}>
-          <Skeleton width="100%" height={BANNER - 12} radius={10} />
-          <Skeleton width={52} height={52} radius={14} />
+        <View key={i} style={{ height: phone ? undefined : CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, padding: 12, gap: 12 }}>
+          <Skeleton width="100%" height={BANNER - 12} radius={radius.md} />
+          <Skeleton width={52} height={52} radius={radius.lg} />
           <Skeleton width="60%" height={18} />
           <Skeleton width="90%" height={14} />
           <Skeleton width="80%" height={14} />

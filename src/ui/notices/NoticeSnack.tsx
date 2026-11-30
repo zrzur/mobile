@@ -11,6 +11,7 @@ import { useReduceMotion } from "@/ui/kit/motion";
 import { AText } from "@/ui/kit/Text";
 
 import { closeSnack, pressSnack, useSnack } from "./snack";
+import { radius } from "@/theme/tokens";
 
 /** Room for the floating tab bar under the message (56 bar + 8 gap + 16) */
 const ABOVE_TABS = 80;
@@ -49,7 +50,7 @@ export function NoticeSnack() {
         paddingStart: 16,
         paddingEnd: 4,
         paddingVertical: 4,
-        borderRadius: 10,
+        borderRadius: radius.md,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
@@ -64,7 +65,7 @@ export function NoticeSnack() {
       }}
     >
       <View style={{ flex: 1, paddingVertical: 8 }}>
-        <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={2}>
+        <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={2}>
           {snack.message}
         </AText>
       </View>
@@ -73,9 +74,9 @@ export function NoticeSnack() {
           testID="notice-snack-action"
           accessibilityRole="button"
           onPress={pressSnack}
-          style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 6, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+          style={({ pressed }) => ({ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: radius.sm, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
         >
-          <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+          <AText variant="label" weight="semibold" color={palette.accentText}>
             {snack.action}
           </AText>
         </Pressable>
@@ -85,9 +86,9 @@ export function NoticeSnack() {
         accessibilityRole="button"
         accessibilityLabel={t`Close`}
         onPress={() => closeSnack()}
-        style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 6, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+        style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
       >
-        <Icon name="x" size={18} color={palette.iconMuted} />
+        <Icon name="x" size="menu" color={palette.iconMuted} />
       </Pressable>
     </Animated.View>
   );

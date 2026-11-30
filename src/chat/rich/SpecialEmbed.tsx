@@ -21,6 +21,7 @@ import {
 } from "./embeds";
 import { RText, withAlpha } from "./parts";
 import { allowMediaPlayer, isPlayerAllowed, usePlayerConsent } from "./playerConsent";
+import { radius } from "@/theme/tokens";
 
 /** The host of an address, for keeping a player on its own site */
 function hostOf(address: string | undefined) {
@@ -63,7 +64,7 @@ function Placeholder({
   );
   const label = title ? t`Load ${provider} player: ${title}` : t`Load ${provider} player`;
   return (
-    <View testID="player-placeholder" style={{ width, minHeight: 120, borderRadius: 10, overflow: "hidden", backgroundColor: palette.field }}>
+    <View testID="player-placeholder" style={{ width, minHeight: 120, borderRadius: radius.md, overflow: "hidden", backgroundColor: palette.field }}>
       {thumbnail ? (
         <>
           <Image source={{ uri: thumbnail }} style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={thumbnail} />
@@ -72,11 +73,11 @@ function Placeholder({
       ) : null}
       <View style={{ flexGrow: 1, justifyContent: "center", alignItems: "flex-start", padding: 12, gap: 4 }}>
         {heading ? (
-          <RText size={14} line={20} weight="semibold" color={palette.fg2}>
+          <RText variant="label" weight="semibold" color={palette.fg2}>
             {provider}
           </RText>
         ) : null}
-        <RText size={14} line={20} color={palette.fg}>
+        <RText variant="label" color={palette.fg}>
           {t`Loading this connects to ${String(company)}. They get your IP address and may store cookies.`}
         </RText>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16, width: "100%" }}>
@@ -88,18 +89,18 @@ function Placeholder({
             style={({ pressed }) => ({
               flex: 1,
               minHeight: 44,
-              borderRadius: 10,
+              borderRadius: radius.md,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: pressed ? palette.accentPressed : palette.accent,
             })}
           >
-            <RText size={15} line={20} weight="semibold" color={palette.onAccent}>
+            <RText variant="bodyTight" weight="semibold" color={palette.onAccent}>
               {t`Load`}
             </RText>
           </Pressable>
           <Pressable accessibilityRole="link" onPress={() => onOpenLink(policy)} style={{ minHeight: 44, justifyContent: "center" }}>
-            <RText size={14} line={20} color={palette.link} style={{ textDecorationLine: "underline" }}>
+            <RText variant="label" color={palette.link} style={{ textDecorationLine: "underline" }}>
               {t`Privacy policy`}
             </RText>
           </Pressable>
@@ -160,7 +161,7 @@ export function SpecialEmbed({
   const src = clicked ? startOnClick(address) : address;
   const home = hostOf(address);
   return (
-    <View testID="player-frame" style={{ width: box.width, height: box.height, borderRadius: 10, overflow: "hidden", backgroundColor: "#000000" }}>
+    <View testID="player-frame" style={{ width: box.width, height: box.height, borderRadius: radius.md, overflow: "hidden", backgroundColor: "#000000" }}>
       <WebView
         source={{ uri: src ?? address, headers: { Referer: "https://app.zrzur.com/" } }}
         style={{ flex: 1, backgroundColor: "transparent" }}

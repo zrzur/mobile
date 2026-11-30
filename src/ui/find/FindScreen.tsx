@@ -21,6 +21,7 @@ import { showSnack } from "@/ui/notices/snack";
 import { recentPlaces } from "./recentPlaces";
 import { channelListed, rankItems, type SwitchItem, withFolds } from "./switcher";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
 
 /** How many results show at once */
 const RESULT_LIMIT = 30;
@@ -180,7 +181,7 @@ export function FindScreen() {
         style={{
           minHeight: 44,
           paddingHorizontal: 16,
-          borderRadius: 999,
+          borderRadius: radius.full,
           flexDirection: "row",
           alignItems: "center",
           gap: 6,
@@ -189,10 +190,10 @@ export function FindScreen() {
           borderColor: on ? palette.borderStrong : palette.borderSubtle,
         }}
       >
-        <AText size={14} line={20} weight="bold" color={on ? palette.fg : palette.muted}>
+        <AText variant="label" weight="bold" color={on ? palette.fg : palette.muted}>
           {mark}
         </AText>
-        <AText size={14} line={20} weight={on ? "semibold" : "regular"} color={on ? palette.fg : palette.fg2}>
+        <AText variant="label" weight={on ? "semibold" : "regular"} color={on ? palette.fg : palette.fg2}>
           {label}
         </AText>
       </PressableRow>
@@ -202,7 +203,7 @@ export function FindScreen() {
   return (
     <InboxPage title={t`Go to`} testID="quick-switcher">
       <View style={{ paddingHorizontal: 16, paddingTop: 4, gap: 12 }}>
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {t`Start with # for channels, @ for people or * for servers.`}
         </AText>
         <View style={{ flexDirection: "row" }}>
@@ -215,8 +216,7 @@ export function FindScreen() {
         {chip("*", t`Servers`)}
       </ScrollView>
       <AText
-        size={13}
-        line={20}
+        variant="smallLoose"
         weight="semibold"
         color={palette.muted}
         accessibilityRole="header"
@@ -238,21 +238,21 @@ export function FindScreen() {
               accessibilityLabel={[entry.name, entry.place].filter(Boolean).join(", ")}
               highlight={palette.navSelected}
               onPress={() => choose(entry)}
-              style={{ minHeight: 56, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 10, flexDirection: "row", alignItems: "center", gap: 12 }}
+              style={{ minHeight: 56, paddingVertical: 8, paddingHorizontal: 8, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
             >
               {entry.kind === "channel" ? (
-                <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
-                  <Icon name={entry.voice ? "speaker-high" : "hash"} size={20} color={palette.iconMuted} />
+                <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
+                  <Icon name={entry.voice ? "speaker-high" : "hash"} size="lg" color={palette.iconMuted} />
                 </View>
               ) : (
                 <Avatar url={entry.avatar} name={entry.name} size={36} square={entry.square} />
               )}
               <View style={{ flex: 1, minWidth: 0 }}>
-                <AText autoDir size={15} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+                <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1}>
                   {entry.name}
                 </AText>
                 {entry.place ? (
-                  <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1}>
+                  <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
                     {entry.place}
                   </AText>
                 ) : null}
@@ -260,7 +260,7 @@ export function FindScreen() {
               {entry.mentions > 0 ? (
                 <CountBadge count={entry.mentions} />
               ) : entry.unread ? (
-                <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: palette.fg }} />
+                <View accessibilityLabel={t`Unread`} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.fg }} />
               ) : null}
             </PressableRow>
           ))

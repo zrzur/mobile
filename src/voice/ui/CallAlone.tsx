@@ -41,7 +41,7 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
       testID="call-alone"
       accessible
       accessibilityRole="text"
-      accessibilityLabel={calling ? `${line} ${t`Calling…`}` : line}
+      accessibilityLabel={calling ? `${line} ${t`Ringing…`}` : line}
       accessibilityLiveRegion="polite"
       style={{ alignItems: "center", gap: 12, paddingHorizontal: CALL_EDGE + 8, paddingTop: 16, paddingBottom: 8 }}
     >
@@ -54,17 +54,17 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
           ))}
           {more ? (
             <View style={{ width: FACE, height: FACE, borderRadius: FACE / 2, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal, opacity: 0.6 }}>
-              <AText size={13} line={18} weight="semibold" color={palette.fg2}>{`+${more}`}</AText>
+              <AText variant="small" weight="semibold" color={palette.fg2}>{`+${more}`}</AText>
             </View>
           ) : null}
         </View>
       ) : null}
-      <AText testID="call-alone-line" size={15} line={22} weight="medium" color={palette.fg2} style={{ textAlign: "center", maxWidth: 360 }}>
+      <AText testID="call-alone-line" variant="body" weight="medium" color={palette.fg2} style={{ textAlign: "center", maxWidth: 360 }}>
         {line}
       </AText>
       {calling ? (
-        <AText size={13} line={18} weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
-          {t`Calling…`}
+        <AText variant="small" weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
+          {t`Ringing…`}
         </AText>
       ) : null}
     </View>
@@ -91,7 +91,7 @@ function Face({ ringing, children }: { ringing: boolean; children: ReactNode }) 
       {ringing ? (
         <Animated.View
           pointerEvents="none"
-          style={[{ position: "absolute", width: FACE + 8, height: FACE + 8, borderRadius: (FACE + 8) / 2, borderWidth: 2, borderColor: palette.online }, reduce ? { opacity: 0.5 } : ring]}
+          style={[{ position: "absolute", width: FACE + 8, height: FACE + 8, borderRadius: (FACE + 8) / 2, borderWidth: 2, borderColor: palette.muted }, reduce ? { opacity: 0.5 } : ring]}
         />
       ) : null}
       <View style={{ opacity: 0.5 }}>{children}</View>

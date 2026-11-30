@@ -20,6 +20,7 @@ import { permissionGroups } from "../permissions";
 import { PickerSheet } from "./Channels";
 import { AssistantPage, assistantAvailable } from "./Assistant";
 import { BotTag, NoteRow, RowButton, Segmented, SelectField, WebhooksPanel } from "./Webhooks";
+import { radius } from "@/theme/tokens";
 
 type Install = { application: { _id: string }; installed_at: string; installed_by: string; permissions: number; scopes: string[] };
 type RulesScope = { command_id?: string | null; permissions: Rule[] };
@@ -77,23 +78,23 @@ function InfoRow({
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed && onPress ? palette.navSelected : "transparent",
       })}
     >
-      {icon ? <Icon name={icon} size={20} color={palette.iconNeutral} /> : null}
+      {icon ? <Icon name={icon} size="lg" color={palette.iconNeutral} /> : null}
       <View style={{ flex: 1, gap: 4 }}>
-        <AText size={16} line={22} weight="medium" color={palette.fg}>
+        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
         {children}
       </View>
-      {onPress ? <Icon name="caret-right" size={16} color={palette.iconMuted} /> : null}
+      {onPress ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : null}
     </Pressable>
   );
 }
@@ -127,23 +128,23 @@ function BotRow({ server, userId, installedAt, first, manage, onOpen, onKick }: 
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed && manage ? palette.navSelected : "transparent",
       })}
     >
       <Avatar url={f.avatar} name={f.name} size={24} />
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <AText autoDir size={16} line={22} weight="medium" color={palette.fg} style={{ flexShrink: 1 }} numberOfLines={1}>
+          <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} style={{ flexShrink: 1 }} numberOfLines={1}>
             {f.name}
           </AText>
           <BotTag official={f.official} verified={f.verified} />
         </View>
-        <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1}>
+        <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
           {description}
         </AText>
       </View>
-      {manage ? <Icon name="caret-right" size={16} color={palette.iconMuted} /> : f.canKick ? <RowButton label={t`Remove`} onPress={() => onKick(member)} testID="bot-kick" /> : null}
+      {manage ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : f.canKick ? <RowButton label={t`Remove`} onPress={() => onKick(member)} testID="bot-kick" /> : null}
     </Pressable>
   );
 }
@@ -297,7 +298,7 @@ function RulesEditor({ server, label, initial, onSave, testID }: { server: Serve
   return (
     <View testID={testID} accessibilityLabel={label} accessibilityState={{ busy: saving }} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 12 }}>
       {rules.length === 0 ? (
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {t`No rules: everyone who has the permissions the bot asks for can use it, in every channel.`}
         </AText>
       ) : (
@@ -307,8 +308,8 @@ function RulesEditor({ server, label, initial, onSave, testID }: { server: Serve
             return (
               <View key={`${rule.type}:${rule.id}`} testID={`rule-${rule.type}-${rule.id}`} style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", columnGap: 12, rowGap: 8 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexGrow: 1, flexShrink: 1, flexBasis: 120 }}>
-                  <Icon name={rule.type === "Role" ? "shield" : rule.type === "Channel" ? "hash" : "user"} size={16} color={palette.iconNeutral} />
-                  <AText size={14} line={20} color={palette.fg} style={{ flexShrink: 1 }}>
+                  <Icon name={rule.type === "Role" ? "shield" : rule.type === "Channel" ? "hash" : "user"} size="md" color={palette.iconNeutral} />
+                  <AText variant="label" color={palette.fg} style={{ flexShrink: 1 }}>
                     {name}
                   </AText>
                 </View>
@@ -325,9 +326,9 @@ function RulesEditor({ server, label, initial, onSave, testID }: { server: Serve
                     accessibilityLabel={t`Remove the rule for ${name}`}
                     disabled={saving}
                     onPress={() => void save(removeRule(rules, rule.type, rule.id))}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", opacity: saving ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", opacity: saving ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                   >
-                    <Icon name="x" size={16} color={palette.iconMuted} />
+                    <Icon name="x" size="md" color={palette.iconMuted} />
                   </Pressable>
                 </View>
               </View>
@@ -352,7 +353,7 @@ function RulesEditor({ server, label, initial, onSave, testID }: { server: Serve
       </View>
 
       {error ? (
-        <AText size={13} line={20} color={palette.danger} accessibilityRole="alert">
+        <AText variant="smallLoose" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}
@@ -431,13 +432,13 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
           <Avatar url={u?.avatar} name={u?.name ?? "?"} size={48} />
           <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4 }}>
             <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-              <AText size={18} line={24} weight="semibold" color={palette.header} style={{ flexShrink: 1 }}>
+              <AText variant="subheadingTight" weight="semibold" color={palette.header} style={{ flexShrink: 1 }}>
                 {u?.name ?? ""}
               </AText>
               <BotTag official={u?.official} verified={u?.verified} />
             </View>
             {added ? (
-              <AText size={13} line={20} color={palette.fg2}>
+              <AText variant="smallLoose" color={palette.fg2}>
                 {added}
               </AText>
             ) : null}
@@ -470,8 +471,8 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
             <InfoRow icon="list-checks" title={t`Scopes`}>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
                 {scopes.map((scope) => (
-                  <View key={scope} style={{ paddingHorizontal: 8, borderRadius: 999, backgroundColor: palette.tonal }}>
-                    <AText size={12} line={20} color={palette.fg} style={{ fontFamily: "monospace", writingDirection: "ltr" }}>
+                  <View key={scope} style={{ paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: palette.tonal }}>
+                    <AText variant="captionLoose" color={palette.fg} style={{ fontFamily: "monospace", writingDirection: "ltr" }}>
                       {scope}
                     </AText>
                   </View>
@@ -509,7 +510,7 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
           {data.state === "ready" && rulesReady ? (
             <>
               <View style={{ gap: 8 }}>
-                <AText size={15} line={20} weight="semibold" color={palette.header} accessibilityRole="header">
+                <AText variant="bodyTight" weight="semibold" color={palette.header} accessibilityRole="header">
                   {t`All commands`}
                 </AText>
                 <RowGroup>
@@ -537,7 +538,7 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
                     const expanded = open === command._id;
                     const commandName = command.name;
                     return (
-                      <View key={command._id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                      <View key={command._id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                         <Pressable
                           testID={`command-${command._id}`}
                           accessibilityRole="button"
@@ -545,27 +546,27 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
                           onPress={() => setOpen(expanded ? undefined : command._id)}
                           style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                         >
-                          <Icon name="terminal" size={20} color={palette.iconNeutral} />
+                          <Icon name="terminal" size="lg" color={palette.iconNeutral} />
                           <View style={{ flex: 1, gap: 2 }}>
                             <View style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
-                              <AText size={16} line={22} weight="medium" color={palette.fg} style={{ writingDirection: "ltr", flexShrink: 1 }}>
+                              <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr", flexShrink: 1 }}>
                                 {commandTitle(command, i18n.locale)}
                               </AText>
                               {command.server_id ? (
-                                <View style={{ paddingHorizontal: 8, borderRadius: 999, backgroundColor: palette.tonal }}>
-                                  <AText size={12} line={20} color={palette.fg2}>
+                                <View style={{ paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: palette.tonal }}>
+                                  <AText variant="captionLoose" color={palette.fg2}>
                                     {t`This server only`}
                                   </AText>
                                 </View>
                               ) : null}
                             </View>
                             {meta ? (
-                              <AText size={13} line={18} color={palette.muted}>
+                              <AText variant="small" color={palette.muted}>
                                 {meta}
                               </AText>
                             ) : null}
                           </View>
-                          <Icon name={expanded ? "caret-down" : "caret-right"} size={16} color={palette.iconMuted} />
+                          <Icon name={expanded ? "caret-down" : "caret-right"} size="md" color={palette.iconMuted} />
                         </Pressable>
                         {expanded ? (
                           <RulesEditor

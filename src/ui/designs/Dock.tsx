@@ -32,6 +32,7 @@ import { useTryOn } from "./hooks";
 import { showsSaved } from "./tryOn";
 import { Mirror } from "./Mirror";
 import { StyledName, WornAvatar, useWearer } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /** Room the dock takes at the bottom of a screen (bar, its margin and the home bar) */
 export const DOCK_ROOM = 96;
@@ -98,7 +99,7 @@ export function Dock() {
             maxWidth: 480,
             gap: 8,
             padding: 8,
-            borderRadius: 14,
+            borderRadius: radius.lg,
             borderWidth: 1,
             borderColor: palette.borderSoft,
             backgroundColor: palette.floating,
@@ -121,10 +122,9 @@ export function Dock() {
                 paddingHorizontal: 8,
               }}
             >
-              <Icon name="check-circle" size={16} color={palette.onlineText} />
+              <Icon name="check-circle" size="md" color={palette.onlineText} />
               <AText
-                size={13}
-                line={20}
+                variant="smallLoose"
                 color={palette.onlineText}
                 style={{ flex: 1 }}
               >
@@ -142,8 +142,7 @@ export function Dock() {
                 }}
               >
                 <AText
-                  size={13}
-                  line={20}
+                  variant="smallLoose"
                   weight="semibold"
                   color={palette.fg}
                   style={{ textDecorationLine: "underline" }}
@@ -177,7 +176,7 @@ export function Dock() {
                 gap: 12,
                 paddingStart: 4,
                 paddingEnd: 8,
-                borderRadius: 10,
+                borderRadius: radius.md,
                 backgroundColor: pressed ? palette.navHover : "transparent",
                 minWidth: 0,
               })}
@@ -199,21 +198,19 @@ export function Dock() {
                 <StyledName
                   text={wearer.name}
                   style={tryOn.draft}
-                  size={15}
-                  line={20}
+                  variant="bodyTight"
                   color={palette.fg}
                 />
                 <AText
                   autoDir
-                  size={12}
-                  line={16}
+                  variant="caption"
                   color={palette.muted}
                   numberOfLines={1}
                 >
                   {subtitle}
                 </AText>
               </View>
-              <Icon name="caret-up" size={16} color={palette.muted} />
+              <Icon name="caret-up" size="md" color={palette.muted} />
             </PressScale>
             {tryOn.changed ? (
               <Button
@@ -234,7 +231,7 @@ export function Dock() {
         testID="designs-dock-sheet"
       >
         <View style={{ gap: 12, paddingBottom: 8 }}>
-          <AText size={17} line={24} weight="bold" color={palette.header}>
+          <AText variant="subheadingTight" weight="bold" color={palette.header}>
             {t`Your look`}
           </AText>
           <Mirror style={tryOn.draft} />
@@ -250,14 +247,13 @@ export function Dock() {
                     alignItems: "center",
                     gap: 4,
                     paddingStart: 12,
-                    borderRadius: 10,
+                    borderRadius: radius.md,
                     backgroundColor: palette.field,
                   }}
                 >
                   <AText
                     autoDir
-                    size={13}
-                    line={18}
+                    variant="small"
                     weight="medium"
                     color={palette.fg}
                     numberOfLines={1}
@@ -277,12 +273,12 @@ export function Dock() {
                       justifyContent: "center",
                     }}
                   >
-                    <Icon name="x" size={12} color={palette.muted} />
+                    <Icon name="x" size="xs" color={palette.muted} />
                   </PressScale>
                 </View>
               ))
             ) : (
-              <AText size={13} line={20} color={palette.muted}>
+              <AText variant="smallLoose" color={palette.muted}>
                 {t`Nothing on yet. Pick something to try on.`}
               </AText>
             )}

@@ -37,10 +37,15 @@ import {
   linkProblem,
   moveSection,
   sameStyle,
+  mergeStyle,
   sectionsBody,
 } from "./profile-logic";
-import { DecoratedAvatar, LookPickerSheet, NameStyleSheet, StyledName, ThemeEditor } from "./profile-look";
+import { ProfilePreview } from "./profile-preview";
+import { userStyleOf } from "@/ui/designs/style";
+import { DecoratedAvatar, LookPickerSheet, NameStyleSheet, ThemeEditor } from "./profile-look";
 import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
+import { radius } from "@/theme/tokens";
+import { userHandle, userTag } from "@/ui/settings/accountLogic";
 
 type Tab = "profile" | "badges";
 type Picked = { uri: string; name: string; type: string };
@@ -59,7 +64,7 @@ function Tabs({ value, onTab }: { value: Tab; onTab: (tab: Tab) => void }) {
       value={value}
       onChange={onTab}
       tabs={[
-        { id: "profile", title: t`Profile` },
+        { id: "profile", title: t`Edit profile` },
         { id: "badges", title: t`Badges` },
       ]}
     />
@@ -94,11 +99,13 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     username: u.username,
     displayName: u.displayName !== u.username ? u.displayName : "",
     pronouns: u.pronouns ?? "",
-    avatar: u.avatar ? u.avatarURL : undefined,
+    // the picture as the profile shows it (a GIF plays), as on the web
+    avatar: u.avatar ? u.animatedAvatarURL : undefined,
     fallbackAvatar: u.avatarURL,
     discriminator: u.discriminator,
     bot: !!u.bot,
     style: JSON.stringify(cleanStyle(u.style as Record<string, unknown> | undefined)),
+    full: JSON.stringify(userStyleOf(u)),
   }));
   const fetchProfile = useCallback(async (): Promise<OwnProfile | null> => {
     if (!self) return null;
@@ -153,6 +160,8 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
       const avatarId = avatar ? await client.uploadFile("avatars", avatar as unknown as File) : avatar;
       const bannerId = banner ? await client.uploadFile("backgrounds", banner as unknown as File) : banner;
       const body = buildUserEdit(original, { ...draft, avatar: avatarId, banner: bannerId });
+      // the style is one object on the server: keep what this page does not edit
+      if (body.style) body.style = mergeStyle(JSON.parse(me.full), savedStyle, draft.style);
       if (Object.keys(body).length) await self.edit(body as never);
       reset();
       await loadProfile();
@@ -175,11 +184,10 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const avatarUrl = avatar === null ? undefined : avatar ? avatar.uri : me.avatar;
   const bannerUrl = banner === null ? undefined : banner ? banner.uri : profile?.bannerURL;
   const shownName = draft.displayName.trim() || me.username;
-  const themed = !!look.theme?.length;
   const fontLabel = !look.name_font ? t`Default font` : labels.font(look.name_font);
   const kind = colourKind(look.name_colour);
   const colourLabel = kind === "gradient" ? t`Gradient` : kind === "solid" ? t`Solid colour` : t`No colour`;
-  const handle = me.discriminator ? `${me.username}#${me.discriminator}` : me.username;
+  const handle = userHandle(me);
 
   const pickAvatar = async () => {
     const picked = await pickImage([1, 1]);
@@ -205,41 +213,20 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
 
       <SettingsSection title={t`Images`}>
         <RowGroup>
-          {/* web: tap the picture to change it, the bin beside it removes it */}
-          <View style={{ padding: 16, gap: 12 }}>
-            <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-              <Pressable testID="profile-avatar-change" accessibilityRole="button" accessibilityLabel={t`Change avatar`} onPress={() => void pickAvatar()} style={({ pressed }) => ({ borderRadius: 36, opacity: pressed ? 0.8 : 1 })}>
-                <Avatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={72} />
-              </Pressable>
-              {avatarUrl ? <HeaderButton icon="trash" label={t`Remove avatar`} onPress={() => setAvatar(null)} testID="profile-avatar-remove" /> : null}
-            </View>
-            <View style={{ gap: 4 }}>
-              <AText size={14} line={20} weight="semibold" color={palette.fg}>
-                {t`Avatar`}
-              </AText>
-              <Note>{t`Recommended: 512 × 512 px (1:1). Up to ${avatarSize}. Cropped to a circle; keep faces and logos in the center.`}</Note>
-            </View>
-          </View>
-          <View style={{ padding: 16, gap: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
-            <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-              <Pressable
-                testID="profile-banner-change"
-                accessibilityRole="button"
-                accessibilityLabel={t`Change banner`}
-                onPress={() => void pickBanner()}
-                style={({ pressed }) => ({ height: 56, aspectRatio: 680 / 240, borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}
-              >
-                {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size={20} color={palette.muted} />}
-              </Pressable>
-              {bannerUrl ? <HeaderButton icon="trash" label={t`Remove banner`} onPress={() => setBanner(null)} testID="profile-banner-remove" /> : null}
-            </View>
-            <View style={{ gap: 4 }}>
-              <AText size={14} line={20} weight="semibold" color={palette.fg}>
-                {t`Banner`}
-              </AText>
-              <Note>{t`Recommended: 680 × 240 px (17:6). Up to ${bannerSize}. Edges may be cropped on different screens; keep important details in the center.`}</Note>
-            </View>
-          </View>
+          {/* web MediaRow: tap the picture to change it, the bin beside it removes it */}
+          <MediaRow
+            first
+            title={t`Avatar`}
+            lines={[t`512 × 512 px · up to ${avatarSize}`]}
+            slot={<ImageSlot url={avatarUrl} round label={t`Change avatar`} onPress={() => void pickAvatar()} testID="profile-avatar-change" />}
+            remove={avatarUrl ? <HeaderButton icon="trash" size={18} label={t`Remove avatar`} onPress={() => setAvatar(null)} testID="profile-avatar-remove" /> : null}
+          />
+          <MediaRow
+            title={t`Banner`}
+            lines={[t`680 × 240 px · up to ${bannerSize}`, t`A GIF or animated WebP plays.`]}
+            slot={<ImageSlot url={bannerUrl} label={t`Change banner`} onPress={() => void pickBanner()} testID="profile-banner-change" />}
+            remove={bannerUrl ? <HeaderButton icon="trash" size={18} label={t`Remove banner`} onPress={() => setBanner(null)} testID="profile-banner-remove" /> : null}
+          />
         </RowGroup>
       </SettingsSection>
 
@@ -262,7 +249,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
       ) : null}
 
       {!me.bot ? (
-        <SettingsSection title={t`Profile theme`} description={t`Colours your profile card and its banner when you have no picture.`}>
+        <SettingsSection title={t`Profile theme`}>
           <ThemeEditor value={look.theme} onChange={(theme) => setLook({ theme })} />
         </SettingsSection>
       ) : null}
@@ -309,34 +296,17 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
         </RowGroup>
       ) : null}
 
-      {/* preview card (web: column beside the form; on a phone it follows About) */}
-      <View accessibilityLabel={t`Profile preview`} style={{ gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
-          {t`Preview`}
-        </AText>
-        <View testID={themed ? "profile-themed" : undefined} style={{ borderRadius: 14, overflow: "hidden", backgroundColor: themed ? look.theme![look.theme!.length - 1] : palette.field }}>
-          <View style={{ height: 96, backgroundColor: themed ? look.theme![0] : palette.tonal }}>
-            {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : null}
-          </View>
-          <View style={{ paddingHorizontal: 16, paddingBottom: 16, gap: 8 }}>
-            <View style={{ marginTop: -36 }}>
-              <DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={72} decoration={look.decoration} />
-            </View>
-            <StyledName text={shownName} font={look.name_font} colours={look.name_colour} forceWhite={themed} />
-            <AText autoDir size={13} line={18} color={themed ? palette.onOverlay : palette.muted} numberOfLines={1}>
-              {draft.pronouns.trim() ? `${handle} · ${draft.pronouns.trim()}` : handle}
-            </AText>
-            <View style={{ height: 1, backgroundColor: themed ? palette.onOverlayDivider : palette.divider, marginVertical: 4 }} />
-            <AText size={12} line={16} weight="semibold" color={themed ? palette.onOverlay : palette.fg2}>
-              {t`About me`}
-            </AText>
-            <AText size={14} line={20} color={themed ? palette.onOverlay : palette.fg}>
-              {draft.bio.trim() || t`Nothing here yet.`}
-            </AText>
-          </View>
-        </View>
-      </View>
-
+      {/* the live preview (web: a column beside the form; on a phone it follows the form) */}
+      <ProfilePreview
+        look={{ ...JSON.parse(me.full), ...look }}
+        name={shownName}
+        username={me.username}
+        tag={userTag(me)}
+        pronouns={draft.pronouns.trim()}
+        bio={draft.bio.trim()}
+        avatarUrl={avatarUrl ?? me.fallbackAvatar}
+        bannerUrl={bannerUrl}
+      />
 
       {profileError ? <InlineError message={describeError(profileError)} /> : null}
       {profile ? <SectionsBlock key={`s-${(profile.sections ?? []).join(",")}-${profile.hiddenSections.join(",")}`} self={self} profile={profile} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
@@ -379,9 +349,9 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           value={look.nameplate}
           tile={(id) =>
             id && !isCommunityRef(id) ? (
-              <Image source={{ uri: nameplateArt(id) }} style={{ width: "100%", aspectRatio: 448 / 84, borderRadius: 6 }} contentFit="contain" />
+              <Image source={{ uri: nameplateArt(id) }} style={{ width: "100%", aspectRatio: 448 / 84, borderRadius: radius.sm }} contentFit="contain" />
             ) : (
-              <Icon name={id ? "identification-card" : "prohibit"} size={22} color={palette.muted} />
+              <Icon name={id ? "identification-card" : "prohibit"} size="xl" color={palette.muted} />
             )
           }
           onApply={(id) => {
@@ -401,7 +371,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           note={t`Plays once when someone opens your profile, for up to 4 seconds.`}
           items={withCurrent(EFFECTS, look.effect).map((id) => ({ id, label: labels.effect(id) }))}
           value={look.effect}
-          tile={(id) => <Icon name={id ? "sparkle" : "prohibit"} size={26} color={id ? palette.accentText : palette.muted} />}
+          tile={(id) => <Icon name={id ? "sparkle" : "prohibit"} size="xxl" color={id ? palette.accentText : palette.muted} />}
           onApply={(id) => {
             // a community effect keeps its file; a built-in one has none
             setLook({ effect: id, effect_file: id && isCommunityRef(id) ? look.effect_file : undefined });
@@ -477,9 +447,9 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
             const label = names[row.id];
             return (
               // web: the switch first, the name, then the move arrows
-              <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <Toggle label={label} value={row.shown} onChange={(shown) => setRows(rows.map((r) => (r.id === row.id ? { ...r, shown } : r)))} testID={`section-${row.id}`} />
-                <AText size={14} line={20} weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
+                <AText variant="label" weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
                   {label}
                 </AText>
                 <MoveButton icon="caret-up" label={t`Move ${label} up`} disabled={i === 0} onPress={() => move(i, -1)} />
@@ -488,7 +458,7 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
             );
           })}
         </RowGroup>
-        <AText size={1} line={1} color="transparent" accessibilityLiveRegion="polite" style={{ height: 1, opacity: 0 }}>
+        <AText variant="tiny" color="transparent" accessibilityLiveRegion="polite" style={{ height: 1, opacity: 0 }}>
           {announce}
         </AText>
         <Note>{t`Roles, mutual servers and the message box keep their place.`}</Note>
@@ -513,9 +483,9 @@ function MoveButton({ icon, label, disabled, onPress }: { icon: "caret-up" | "ca
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? palette.navHover : "transparent" })}
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? palette.navHover : "transparent" })}
     >
-      <Icon name={icon} size={18} color={palette.fg2} />
+      <Icon name={icon} size="menu" color={palette.fg2} />
     </Pressable>
   );
 }
@@ -578,9 +548,9 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
                 accessibilityRole="button"
                 accessibilityLabel={t`Remove link ${n}`}
                 onPress={() => setList(list.filter((_, j) => j !== i))}
-                style={({ pressed }) => ({ marginTop: 28, width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
+                style={({ pressed }) => ({ marginTop: 28, width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
-                <Icon name="trash" size={18} color={palette.iconMuted} />
+                <Icon name="trash" size="menu" color={palette.iconMuted} />
               </Pressable>
             </View>
           );
@@ -629,10 +599,10 @@ function EmptyRowTitle({ title, text }: { title: string; text: string }) {
   const { palette } = useTheme();
   return (
     <>
-      <AText size={14} line={20} weight="semibold" color={palette.fg}>
+      <AText variant="label" weight="semibold" color={palette.fg}>
         {title}
       </AText>
-      <AText size={13} line={18} color={palette.muted}>
+      <AText variant="small" color={palette.muted}>
         {text}
       </AText>
     </>
@@ -646,3 +616,74 @@ function ServerRow({ id, first, onOpen }: { id: string; first: boolean; onOpen: 
   return <NavRow first={first} leading={<Avatar url={s.icon} name={s.name} size={24} square />} title={s.name} onPress={() => onOpen(server)} testID={`server-profile-${id}`} />;
 }
 
+
+/** One picture row (web MediaRow): the picture and its bin, then what it should be */
+function MediaRow({ first, title, lines, slot, remove }: { first?: boolean; title: string; lines: string[]; slot: React.ReactNode; remove: React.ReactNode }) {
+  const { palette } = useTheme();
+  return (
+    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 16, padding: 14 }}>
+      {first ? null : <View style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} />}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        {slot}
+        {remove}
+      </View>
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 180, minWidth: 0, gap: 2 }}>
+        <AText variant="label" weight="medium" color={palette.fg}>
+          {title}
+        </AText>
+        {lines.map((line) => (
+          <AText key={line} variant="small" color={palette.muted}>
+            {line}
+          </AText>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/**
+ * The picture you have, 72 px round or a 56 px banner (web FileInput
+ * ImagePreview): the field's fill and a strong edge, dashed with an upload
+ * mark while empty; a picture that fails to load shows the mark too.
+ */
+function ImageSlot({ url, round, label, onPress, testID }: { url?: string; round?: boolean; label: string; onPress: () => void; testID: string }) {
+  const { palette } = useTheme();
+  const [failed, setFailed] = useState<string>();
+  const shown = url && failed !== url ? url : undefined;
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width: round ? 72 : Math.round((56 * 680) / 240),
+        height: round ? 72 : 56,
+        borderRadius: round ? radius.full : radius.md,
+        overflow: "hidden",
+        borderWidth: 1,
+        borderStyle: shown ? "solid" : "dashed",
+        borderColor: palette.borderStrong,
+        backgroundColor: palette.field,
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: pressed ? 0.8 : 1,
+      })}
+    >
+      {shown ? (
+        <Image
+          source={{ uri: shown }}
+          recyclingKey={shown}
+          cachePolicy="memory-disk"
+          contentFit="cover"
+          transition={120}
+          onError={() => setFailed(shown)}
+          accessibilityIgnoresInvertColors
+          style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}
+        />
+      ) : (
+        <Icon name="upload-simple" size="lg" color={palette.muted} />
+      )}
+    </Pressable>
+  );
+}

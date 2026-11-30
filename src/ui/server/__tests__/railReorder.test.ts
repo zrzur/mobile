@@ -106,20 +106,20 @@ describe("indicatorAt", () => {
 describe("writing", () => {
   it("places a server in a folder and forgets empty folders", () => {
     const two: ServerFolder[] = [{ id: "F", name: "", servers: ["b", "c"] }, { id: "G", name: "", servers: ["x"] }];
-    expect(placeInFolder(two, "F", "x", "c")).toEqual([{ id: "F", name: "", servers: ["b", "x", "c"] }]);
-    expect(placeInFolder(two, "F", "b")).toEqual([{ id: "F", name: "", servers: ["c", "b"] }, { id: "G", name: "", servers: ["x"] }]);
+    expect(placeInFolder(two, "F", "x", "c")).toEqual([{ id: "F", name: "", collapsed: false, servers: ["b", "x", "c"] }]);
+    expect(placeInFolder(two, "F", "b")).toEqual([{ id: "F", name: "", collapsed: false, servers: ["c", "b"] }, { id: "G", name: "", servers: ["x"] }]);
   });
   it("writes folder members after their folder", () => {
     expect(sidebarOrder(["a", "F", "d"], folders)).toEqual(["a", "F", "b", "c", "d"]);
   });
   it("folds two servers into a new folder in the target's place", () => {
     const change = applyFold(entries, folders, "d", "a", "N", "New folder");
-    expect(change?.folders).toEqual([...folders, { id: "N", name: "New folder", servers: ["d", "a"] }]);
+    expect(change?.folders).toEqual([...folders, { id: "N", name: "New folder", servers: ["d", "a"], collapsed: false }]);
     expect(change?.order).toEqual(["F", "b", "c", "N", "d", "a"]);
   });
   it("folds a server into an existing folder, out of its old one", () => {
     const change = applyFold(entries, folders, "F", "a", "N", "New folder");
-    expect(change?.folders).toEqual([{ id: "F", name: "Games", servers: ["b", "c", "a"] }]);
+    expect(change?.folders).toEqual([{ id: "F", name: "Games", collapsed: false, servers: ["b", "c", "a"] }]);
     expect(change?.order).toEqual(["F", "b", "c", "a", "d"]);
     expect(applyFold(entries, folders, "a", "a", "N", "x")).toBeUndefined();
     expect(applyFold(entries, folders, "zz", "a", "N", "x")).toBeUndefined();
@@ -128,7 +128,7 @@ describe("writing", () => {
     const one: ServerFolder[] = [{ id: "F", name: "", servers: ["b"] }];
     const list = railEntries(["a", "b"], ["a", "F", "b"], one);
     const change = applyFold(list, one, "a", "b", "N", "New folder");
-    expect(change?.folders).toEqual([{ id: "N", name: "New folder", servers: ["a", "b"] }]);
+    expect(change?.folders).toEqual([{ id: "N", name: "New folder", servers: ["a", "b"], collapsed: false }]);
   });
   it("moves at the top level and skips a move that changes nothing", () => {
     expect(applyMove(entries, folders, "a", undefined, undefined)?.order).toEqual(["F", "b", "c", "d", "a"]);
@@ -140,7 +140,7 @@ describe("writing", () => {
     expect(out?.folders).toEqual([{ id: "F", name: "Games", servers: ["c"] }]);
     expect(out?.order).toEqual(["b", "a", "F", "c", "d"]);
     const into = applyMove(entries, folders, "d", "c", "F");
-    expect(into?.folders).toEqual([{ id: "F", name: "Games", servers: ["b", "d", "c"] }]);
+    expect(into?.folders).toEqual([{ id: "F", name: "Games", collapsed: false, servers: ["b", "d", "c"] }]);
     expect(into?.order).toEqual(["a", "F", "b", "d", "c"]);
   });
 });
@@ -162,5 +162,21 @@ describe("orderingValue", () => {
   it("keeps the legacy servers list", () => {
     expect(orderingValue({ servers: ["a"], serverSidebar: ["x"] }, ["b"])).toEqual({ servers: ["a"], serverSidebar: ["b"] });
     expect(orderingValue(undefined, ["b"])).toEqual({ servers: [], serverSidebar: ["b"] });
+  });
+});
+
+// Owner, 2026-11-29 (web): a server dropped into a closed folder vanished
+// into it; the folder now opens to show where it landed
+describe("a folder a server is dropped into opens", () => {
+  const closed: ServerFolder[] = [{ id: "F", name: "Games", collapsed: true, servers: ["b", "c"] }];
+  const closedEntries = railEntries(["a", "b", "c", "d"], ["a", "F", "d"], closed);
+  it("when the server is dropped on the folder", () => {
+    expect(applyFold(closedEntries, closed, "F", "a", "N", "New folder")?.folders[0]).toMatchObject({ collapsed: false, servers: ["b", "c", "a"] });
+  });
+  it("when the server is placed among its servers", () => {
+    expect(placeInFolder(closed, "F", "d", "c")[0]).toMatchObject({ collapsed: false, servers: ["b", "d", "c"] });
+  });
+  it("a new folder starts open", () => {
+    expect(applyFold(closedEntries, closed, "d", "a", "N", "New folder")?.folders.find((f) => f.id === "N")?.collapsed).toBe(false);
   });
 });

@@ -15,14 +15,31 @@
  *   modals and pads nothing on edge-to-edge Android). Use one of the two per
  *   screen, not both.
  *
+ * - Forms: TextFields inside a <FormScope> (every Sheet, SettingsPage and
+ *   <KeyboardScrollView> gives one) chain: Return says Next and moves to the
+ *   field below, the last one says Done; inside a scroll view the focused
+ *   field scrolls into view above the keyboard (and above a save bar).
+ *
  * The chat composer keeps its own handling (chat/keyboardPin).
  */
-import type { ReactNode } from "react";
-import { Keyboard, Platform, type StyleProp, View, type ViewStyle } from "react-native";
+import { createContext, type ReactNode, type RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Keyboard,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  Platform,
+  ScrollView,
+  type ScrollViewInstance,
+  type ScrollViewProps,
+  type StyleProp,
+  type TextInputInstance,
+  View,
+  type ViewStyle,
+} from "react-native";
 import Animated, { useAnimatedKeyboard, useAnimatedStyle } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { footerPadding, keyboardLift } from "./keyboardMath";
+import { footerPadding, keyboardLift, revealDelta } from "./keyboardMath";
 
 /** The same options everywhere (the sheet uses them too): Android is edge-to-edge */
 export const KEYBOARD_OPTIONS = { isStatusBarTranslucentAndroid: true, isNavigationBarTranslucentAndroid: true } as const;
@@ -100,8 +117,174 @@ export function KeyboardSafeScreen({ children, inset = 0, style }: { children: R
     <Animated.View style={[{ flex: 1 }, lift]}>
       {/* the inner view shrinks, so absolute children (bottom: 16) move up with it */}
       <View style={[{ flex: 1 }, style]} {...dismissKeyboardResponder}>
-        {children}
+        <FormScope>{children}</FormScope>
       </View>
     </Animated.View>
   );
+}
+
+// ----- forms: Return moves to the next field; the focused field stays in view -----
+
+type FieldRef = RefObject<TextInputInstance | null>;
+
+type FormScopeValue = {
+  /** a field joins the form while mounted; returns the leave function */
+  register: (field: FieldRef) => () => void;
+  /** whether another field follows this one (in the order they appeared) */
+  hasNext: (field: FieldRef) => boolean;
+  /** focus the field below this one on screen; false when there is none */
+  next: (field: FieldRef) => Promise<boolean>;
+  /** scroll the field into view above the keyboard (inside a scroll view) */
+  reveal?: (field: FieldRef) => void;
+  /** changes when fields join or leave, so `hasNext` is read again */
+  version: number;
+};
+
+const FormContext = createContext<FormScopeValue | null>(null);
+
+/** The form a field is in (null outside every FormScope: the field then behaves on its own) */
+export function useFormScope(): FormScopeValue | null {
+  return useContext(FormContext);
+}
+
+type Box = { x: number; y: number; width: number; height: number };
+type Measurable = { measureInWindow?: (cb: (x: number, y: number, width: number, height: number) => void) => void };
+
+function windowBox(node: unknown): Promise<Box | null> {
+  return new Promise((resolve) => {
+    const m = (node as Measurable | null)?.measureInWindow;
+    if (!m) return resolve(null);
+    try {
+      m.call(node, (x, y, width, height) => resolve({ x, y, width, height }));
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+/**
+ * A form: the TextFields inside chain (Return goes to the next one). Nested
+ * scopes take their own fields; `reveal` comes from a scroll view (or is
+ * taken from the scope around).
+ */
+export function FormScope({ children, reveal }: { children: ReactNode; reveal?: (field: FieldRef) => void }) {
+  const outer = useContext(FormContext);
+  const fields = useRef<FieldRef[]>([]);
+  const [version, setVersion] = useState(0);
+  const register = useCallback((field: FieldRef) => {
+    fields.current = [...fields.current, field];
+    setVersion((v) => v + 1);
+    return () => {
+      fields.current = fields.current.filter((f) => f !== field);
+      setVersion((v) => v + 1);
+    };
+  }, []);
+  const hasNext = useCallback((field: FieldRef) => {
+    const list = fields.current;
+    const i = list.indexOf(field);
+    return i >= 0 && list.slice(i + 1).some((f) => !!f.current);
+  }, []);
+  const next = useCallback(async (field: FieldRef) => {
+    // by place on screen (a field shown later may sit above the last one)
+    const boxes = await Promise.all(fields.current.map(async (f) => ({ f, box: await windowBox(f.current) })));
+    // a field out of sight (zero size: a collapsed section) is skipped
+    const usable = boxes.filter((b) => b.box && (b.f === field || b.box.height > 0));
+    usable.sort((a, b) => a.box!.y - b.box!.y || (Platform.OS === "web" ? 0 : a.box!.x - b.box!.x));
+    const i = usable.findIndex((b) => b.f === field);
+    const target = i >= 0 ? usable[i + 1]?.f.current : undefined;
+    if (!target) return false;
+    target.focus();
+    return true;
+  }, []);
+  const outerReveal = outer?.reveal;
+  const value = useMemo(() => ({ register, hasNext, next, reveal: reveal ?? outerReveal, version }), [register, hasNext, next, reveal, outerReveal, version]);
+  return <FormContext.Provider value={value}>{children}</FormContext.Provider>;
+}
+
+/**
+ * What a scroll view needs to keep the focused field in view: its ref, its
+ * onScroll, and the reveal function for its FormScope. `margin`: room kept
+ * under the field (a save bar over the bottom of the page).
+ */
+export function useRevealInScroll(margin = 24) {
+  const scroll = useRef<ScrollViewInstance | null>(null);
+  const offset = useRef(0);
+  const run = useCallback(
+    async (field: FieldRef) => {
+      const view = scroll.current;
+      if (!view || !field.current) return;
+      const [frame, box] = await Promise.all([windowBox(view), windowBox(field.current)]);
+      if (!frame || !box) return;
+      const metrics = Keyboard.isVisible() ? Keyboard.metrics() : undefined;
+      const delta = revealDelta(frame, box, metrics?.screenY, margin);
+      if (Math.abs(delta) > 1) view.scrollTo({ y: Math.max(0, offset.current + delta), animated: true });
+    },
+    [margin],
+  );
+  const reveal = useCallback(
+    (field: FieldRef) => {
+      if (Platform.OS === "web") return;
+      if (Keyboard.isVisible()) {
+        // the keyboard is up already (moving from field to field): after this frame's layout
+        setTimeout(() => void run(field), 60);
+        return;
+      }
+      // the keyboard is coming: once it is up and the screen has made room for it
+      const sub = Keyboard.addListener("keyboardDidShow", () => {
+        sub.remove();
+        clearTimeout(timer);
+        setTimeout(() => void run(field), 30);
+      });
+      const timer = setTimeout(() => sub.remove(), 1500);
+    },
+    [run],
+  );
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    offset.current = e.nativeEvent.contentOffset.y;
+  }, []);
+  return { scroll, onScroll, reveal };
+}
+
+/**
+ * A ScrollView for forms: drag closes the keyboard (interactive on iOS),
+ * taps on controls still land, Return moves through its fields, and the
+ * focused field scrolls into view above the keyboard.
+ */
+export function KeyboardScrollView({ children, revealMargin, onScroll, scrollEventThrottle, ...props }: ScrollViewProps & { children: ReactNode; revealMargin?: number }) {
+  const { scroll, onScroll: track, reveal } = useRevealInScroll(revealMargin);
+  return (
+    <ScrollView
+      ref={scroll}
+      {...keyboardScrollProps}
+      {...props}
+      scrollEventThrottle={scrollEventThrottle ?? 32}
+      onScroll={(e) => {
+        track(e);
+        onScroll?.(e);
+      }}
+    >
+      <FormScope reveal={reveal}>{children}</FormScope>
+    </ScrollView>
+  );
+}
+
+/** Joins a field to its form; gives the Return key and what it does (see TextField) */
+export function useFormField(field: FieldRef, chained: boolean) {
+  const scope = useFormScope();
+  const register = scope?.register;
+  useEffect(() => register?.(field), [register, field]);
+  const more = !!scope && chained && scope.hasNext(field);
+  return {
+    scope,
+    returnKeyType: more ? ("next" as const) : undefined,
+    // Next keeps the keyboard up while the focus moves; Done closes it
+    submitBehavior: more ? ("submit" as const) : undefined,
+    onSubmit: more
+      ? () => {
+          void scope!.next(field).then((moved) => {
+            if (!moved) Keyboard.dismiss();
+          });
+        }
+      : undefined,
+  };
 }

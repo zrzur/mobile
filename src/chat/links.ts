@@ -4,6 +4,10 @@
  * link asks first unless the reader trusted its site.
  */
 
+import { linkHref, parseDeepLink } from "@/notifications/links";
+import { startOf } from "@/ui/botdm/botLinks";
+import { settingsHref } from "@/ui/settings/user/userSections";
+
 /** Hosts that are Zrzur itself: their links stay in the app */
 const OWN_HOSTS = new Set(["zrzur.com", "app.zrzur.com", "beta.zrzur.com", "www.zrzur.com"]);
 
@@ -78,4 +82,89 @@ export function canTrust(url: URL, display: string | undefined) {
 /** Keep only well-formed origins */
 export function cleanOrigins(list: unknown): string[] {
   return Array.isArray(list) ? list.filter((o): o is string => typeof o === "string" && /^https?:\/\/[^/]+$/.test(o)) : [];
+}
+
+/* ---------- own links opening in the app (web 11-28 ownLink.ts, 11-29 settings links) ---------- */
+
+/** Zrzur's own web apps, where any page is a page of this app too */
+const APP_LINK_HOSTS = new Set(["zrzur.com", "app.zrzur.com", "beta.zrzur.com"]);
+/** The short domain of invite and bot links */
+const SHORT_HOST = "zrzur.cc";
+
+/** Host without a leading `www.` or a trailing dot, lower case */
+function plainHost(host: string): string {
+  return host.toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
+}
+
+/**
+ * The few pages the shared link reader leaves out, as this app opens them:
+ * - `/settings/{page}` (e-mails link to Sessions, My data…): that page
+ * - `/discover/bots/{id}`: the bot's own page
+ * - bot links with `?start` (`/bot/{id}`, `/b/{id}`, zrzur.cc/b/{id}): the
+ *   conversation with the bot, Start waiting with the link's payload
+ * Undefined for any other path.
+ */
+export function specialAppPath(pathname: string, query: URLSearchParams, short = false): string | undefined {
+  const segments = pathname.split("/").filter(Boolean);
+  const [first, second, third] = segments;
+  if (!short && first === "settings" && segments.length === 2) return settingsHref(second);
+  if (!short && first === "discover" && second === "bots" && third && RE_BOT_ID.test(third) && segments.length === 3) return `/discover/bots/${third}`;
+  if ((first === "bot" || first === "b") && second && RE_BOT_ID.test(second) && segments.length === 2) {
+    const start = startOf(query);
+    if (start) return start.payload ? `/bot/${second}?start=${start.payload}` : `/bot/${second}?start=`;
+  }
+  return undefined;
+}
+
+const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+
+/** What opening an address does: a page of this app, or our own site without the warning */
+export type OwnTarget = { kind: "app"; href: string } | { kind: "site" };
+
+/**
+ * Where one of our links leads (web: ownLink inAppPath and isOwnDomain).
+ * Invite and bot links in every form, and the pages of app/beta.zrzur.com,
+ * open here. Any other https address on zrzur.com or a subdomain (the
+ * website, docs, the CDN) opens in the browser without the warning. Other
+ * zrzur.cc paths are not ours to vouch for: undefined, they keep the
+ * warning, like any other site.
+ */
+export function ownLinkTarget(href: string): OwnTarget | undefined {
+  const url = parseUrl(href);
+  if (!url || url.username || url.password || url.protocol !== "https:") return undefined;
+  const host = plainHost(url.hostname);
+  const short = host === SHORT_HOST;
+  if (short || APP_LINK_HOSTS.has(host) || host === "designs.zrzur.com") {
+    const special = host === "designs.zrzur.com" ? undefined : specialAppPath(url.pathname, url.searchParams, short);
+    if (special) return { kind: "app", href: special };
+    // the shared reader knows app.zrzur.com; beta and the bare domain are the same app
+    const read = short || host === "designs.zrzur.com" ? url.toString() : `${url.pathname}${url.search}`;
+    const link = parseDeepLink(read);
+    if (link && link.kind !== "verify" && link.kind !== "reset" && link.kind !== "delete" && link.kind !== "confirm-change") {
+      return { kind: "app", href: linkHref(link) };
+    }
+  }
+  if (host === "zrzur.com" || host.endsWith(".zrzur.com")) return { kind: "site" };
+  return undefined;
+}
+
+/**
+ * `+native-intent`: the in-app path for the special pages above, from any
+ * address the system opens the app with (`/…`, `zrzur://…`, `https://…`).
+ * Undefined leaves the address to the shared reader (notifications/links).
+ */
+export function specialSystemPath(path: string): string | undefined {
+  const trimmed = path.trim();
+  if (/^https:\/\//i.test(trimmed)) {
+    const url = parseUrl(trimmed);
+    if (!url) return undefined;
+    const host = plainHost(url.hostname);
+    if (host === SHORT_HOST) return specialAppPath(url.pathname, url.searchParams, true);
+    return APP_LINK_HOSTS.has(host) ? specialAppPath(url.pathname, url.searchParams) : undefined;
+  }
+  const scheme = /^zrzur:\/\/\/?(.*)$/i.exec(trimmed);
+  const rest = scheme ? `/${scheme[1]}` : trimmed.startsWith("/") ? trimmed : undefined;
+  if (!rest) return undefined;
+  const [front, search = ""] = rest.split("#")[0].split("?");
+  return specialAppPath(front, new URLSearchParams(search));
 }

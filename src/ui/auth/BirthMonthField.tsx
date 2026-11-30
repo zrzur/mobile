@@ -9,6 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { inputDirStyle } from "../kit/bidi";
 import { Icon } from "../Icon";
 import { AText, FieldError } from "./parts";
+import { radius } from "@/theme/tokens";
 
 /** Arabic-Indic and Persian digits become 0-9; anything else is dropped */
 export function yearDigits(value: string): string {
@@ -58,7 +59,7 @@ export function BirthMonthField({
 
   return (
     <View style={{ gap: 8 }} accessibilityLabel={t`Month and year of birth`}>
-      <AText size={12} line={16} weight="semibold" color={open || yearFocused ? palette.fg : palette.muted}>
+      <AText variant="caption" weight="semibold" color={open || yearFocused ? palette.fg : palette.muted}>
         {t`Month and year of birth`}
       </AText>
       <View style={{ flexDirection: "row", gap: 8, zIndex: 10 }}>
@@ -71,11 +72,11 @@ export function BirthMonthField({
             onPress={() => setOpen((v) => !v)}
             style={[box(open), { justifyContent: "center", paddingStart: 12, paddingEnd: 36 }]}
           >
-            <AText size={16} line={20} color={month ? palette.fg : palette.muted} numberOfLines={1}>
+            <AText variant="bodyLargeTight" color={month ? palette.fg : palette.muted} numberOfLines={1}>
               {month ? months[month - 1] : t`Month`}
             </AText>
             <View style={{ position: "absolute", end: 12, transform: [{ rotate: open ? "180deg" : "0deg" }] }}>
-              <Icon name="caret-down" size={16} color={palette.muted} />
+              <Icon name="caret-down" size="md" color={palette.muted} />
             </View>
           </Pressable>
           {open ? (
@@ -114,17 +115,17 @@ export function BirthMonthField({
                       style={({ pressed }) => ({
                         minHeight: 44,
                         paddingHorizontal: 12,
-                        borderRadius: 8,
+                        borderRadius: radius.row,
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "space-between",
                         backgroundColor: pressed ? palette.navHover : "transparent",
                       })}
                     >
-                      <AText size={16} line={20} weight={picked ? "semibold" : "regular"} color={palette.fg}>
+                      <AText variant="bodyLargeTight" weight={picked ? "semibold" : "regular"} color={palette.fg}>
                         {name}
                       </AText>
-                      {picked ? <Icon name="check-circle" size={16} color={palette.accentText} /> : null}
+                      {picked ? <Icon name="check-circle" size="md" color={palette.accentText} /> : null}
                     </Pressable>
                   );
                 })}
@@ -170,7 +171,7 @@ export function BirthMonthField({
       {error ? (
         <FieldError>{error}</FieldError>
       ) : (
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {t`We keep only the month and year. They decide which content you can see.`}
         </AText>
       )}

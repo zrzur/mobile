@@ -31,8 +31,18 @@ beforeAll(() => {
 describe("user settings list", () => {
   it("lists the phone pages in web order and hides tab-only pages", () => {
     const groups = userSectionGroups(userSections(i18n, { billing: false, video: true }));
-    expect(groups.map(([c]) => c)).toEqual(["User settings", "Help & safety", "Client settings"]);
-    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "sessions", "connections", "connected-apps", "my-data", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
+    expect(groups.map(([c]) => c)).toEqual(["User settings", "Developers", "Help & safety", "Client settings"]);
+    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "sessions", "connections", "connected-apps", "my-data", "developers", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
+  });
+
+  it("lists Activity after Connections only where the server has rich presence", () => {
+    const on = userSectionGroups(userSections(i18n, { billing: false, video: true, activity: true }));
+    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "sessions", "connections", "activity", "connected-apps", "my-data"]);
+    // the last card's pages open, but are no group rows
+    const all = userSections(i18n, { billing: false, video: true });
+    for (const id of ["activity", "notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);
+    expect(all.find((s) => s.id === "connections")?.icon).toBe("link");
+    expect(all.find((s) => s.id === "developers")?.external).toBe(true);
   });
 
   it("shows Feather only where billing is on", () => {
@@ -50,7 +60,7 @@ describe("user settings list", () => {
     const noVideo = userSections(i18n, { billing: true, video: false });
     expect(noVideo.find((s) => s.id === "voice")?.title).toBe("Voice");
     expect(userSections(i18n, { billing: true, video: true }).find((s) => s.id === "voice")?.title).toBe("Voice & Video");
-    for (const id of ["safety", "keybinds", "native", "advanced"]) expect(userSectionAllowed(noVideo, id)).toBe(false);
+    for (const id of ["safety", "keybinds", "native"]) expect(userSectionAllowed(noVideo, id)).toBe(false);
   });
 });
 

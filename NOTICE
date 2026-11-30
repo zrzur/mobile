@@ -28,6 +28,16 @@ server order, server folders and notification levels
 src/ui/server/RailDrag.tsx, src/notifications/levels.ts,
 src/ui/settings/overrides.ts, src/app/(app)/bot/[id].tsx).
 
+iOS screen sharing (ios-extension/ScreenShareExtension/, built into the
+app's ReplayKit broadcast extension by plugins/withScreenShareExtension.js):
+SampleHandler.swift, SampleUploader.swift, SocketConnection.swift,
+DarwinNotificationCenter.swift and Atomic.swift come from the Jitsi Meet
+SDK samples (https://github.com/jitsi/jitsi-meet-sdk-samples, commit
+18c35f7625b38233579ff34f761f4c126ba7e03a, ios/swift-screensharing),
+© 8x8, Inc., Atlassian Inc. and contributors, Apache License 2.0: see
+ios-extension/ScreenShareExtension/LICENSE. Changed for Zrzur:
+SampleHandler.swift reads the App Group from the extension's Info.plist.
+
 Bundled assets:
 
 - Hugeicons icon shapes (src/ui/icons.generated.ts), MIT License,
@@ -36,5 +46,12 @@ Bundled assets:
 - IBM Plex Sans and IBM Plex Sans Arabic (via @expo-google-fonts),
   © IBM Corp., SIL Open Font License 1.1.
 - The Zrzur logo (version B, assets/logo/) is the project's own artwork.
+
+Loaded on demand, not bundled:
+
+- Twemoji 14.0.2 emoji graphics, © Twitter, Inc. and other contributors,
+  CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/), served from
+  app.zrzur.com when "Twitter emoji" is chosen; the list of their file
+  names (src/ui/emoji/twemojiKeys.json) comes from the web app.
 
 Every npm dependency keeps its own license; `npx license-checker` lists them.

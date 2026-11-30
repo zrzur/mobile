@@ -2,25 +2,44 @@
  * The frame every Designs screen shares: the bar, a scrolling page with
  * pull-to-refresh, the dock at the bottom, and the design sheet and report
  * flow any tile can open. On an iPad the page keeps the web's measure
- * (1200 px at most, side padding 3 % of the width between 16 and 40 px).
+ * (1200 px at most, side padding 3 % of the window between 16 and 40 px,
+ * the web's clamp(16px, 3vw, 40px)).
  */
-import { router } from "expo-router";
+import { useLingui } from "@lingui/react/macro";
+import { router, useLocalSearchParams } from "expo-router";
 import { type ReactNode, useCallback, useState } from "react";
-import { ScrollView, View, useWindowDimensions } from "react-native";
+import {
+  type LayoutChangeEvent,
+  ScrollView,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
+import { PageMenu } from "@/ui/app/PageMenu";
+import { FULL_PAGE_MENU_MIN_WIDTH, useSideMenuSlot } from "@/ui/app/sideMenuSlot";
+import type { IconName } from "@/ui/Icon";
 import { usePullRefresh } from "@/ui/kit";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 
 import type { CommunityItem } from "./api";
 import { DesignSheet } from "./DesignSheet";
 import { DOCK_ROOM, Dock } from "./Dock";
-import { type Chapter, DesignsHeader } from "./Header";
+import { GALLERY_KINDS, isWallFilter, type WallFilter } from "./gallery";
+import {
+  type Chapter,
+  DesignsHeader,
+  openChapter,
+  useChapters,
+  widePadding,
+} from "./Header";
+import { useKindLabels } from "./labels";
 import { useDesignsSession } from "./hooks";
 import type { WallActions } from "./Wall";
 
@@ -31,7 +50,60 @@ export type ScreenActions = WallActions & {
   version: number;
 };
 
-/** Side padding of a Designs page at this window width */
+const KIND_ICONS: Record<WallFilter, IconName> = {
+  all: "squares-four",
+  looks: "sparkle",
+  decorations: "star",
+  nameplates: "identification-card",
+  effects: "lightning",
+  frames: "user-circle",
+  colours: "palette",
+  name: "text-aa",
+  community: "users-three",
+};
+
+/**
+ * A wide window: the chapters and the kinds in the side panel (web Designs
+ * sidebar). The kind lit is the one in the address (/designs/<kind>).
+ */
+function useDesignsMenu(chapter: Chapter | undefined) {
+  const { t } = useLingui();
+  const labels = useKindLabels();
+  const { slug } = useLocalSearchParams<{ slug?: string }>();
+  const kind: WallFilter | undefined = chapter !== "gallery" ? undefined : isWallFilter(slug) ? slug : "all";
+  const go = (path: string, on: boolean) => {
+    if (!on) router.replace(path as never);
+  };
+  const chapters = useChapters();
+  useSideMenuSlot(
+    <PageMenu
+      testID="designs-menu"
+      title={t`Designs`}
+      groups={[
+        {
+          rows: chapters.map((c) => {
+            const on = c.id === chapter && (c.id !== "gallery" || kind === "all");
+            return { id: c.id, icon: c.icon, label: c.label, selected: c.id === chapter, onPress: () => !on && openChapter(c.id), testID: `designs-menu-${c.id}` };
+          }),
+        },
+        {
+          title: t`Kinds of designs`,
+          rows: GALLERY_KINDS.map((k) => ({
+            id: k,
+            icon: KIND_ICONS[k],
+            label: labels[k],
+            selected: kind === k,
+            onPress: () => go(k === "all" ? "/designs" : `/designs/${k}`, kind === k),
+            testID: `designs-menu-kind-${k}`,
+          })),
+        },
+      ]}
+    />,
+    { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
+  );
+}
+
+/** Side padding of a Designs page this wide (its pane, not the window) */
 export const pagePadding = (width: number) =>
   Math.round(Math.min(40, Math.max(16, width * 0.03)));
 
@@ -45,6 +117,7 @@ export function DesignsScreen({
   sticky,
   above,
   testID,
+  onLayout,
   children,
 }: {
   chapter?: Chapter;
@@ -60,12 +133,18 @@ export function DesignsScreen({
   /** drawn edge to edge before the page's column (a sky, a cover) */
   above?: ReactNode;
   testID?: string;
+  /** the screen's own measured width, for a page that sizes itself from it (usePaneWidth) */
+  onLayout?: (e: LayoutChangeEvent) => void;
   children: (actions: ScreenActions) => ReactNode;
 }) {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  // on an iPad the page sits beside the side menu: its own width, not the window's
+  const pane = usePaneWidth();
+  const width = pane.width;
+  const window = useWindowDimensions().width;
   useDesignsSession();
+  useDesignsMenu(chapter);
   const [open, setOpen] = useState<CommunityItem | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
   const [version, setVersion] = useState(0);
@@ -82,7 +161,8 @@ export function DesignsScreen({
     (id: string) => router.push(`/designs/creator/${id}` as never),
     [],
   );
-  const pad = pagePadding(width);
+  // wider than a phone: the web's padding, from the window (its 3vw)
+  const pad = window > 600 ? widePadding(window) : pagePadding(width);
   const actions: ScreenActions = {
     onOpen: setOpen,
     onDesign,
@@ -96,10 +176,19 @@ export function DesignsScreen({
   return (
     <SafeAreaView
       testID={testID}
+      onLayout={(e) => {
+        pane.onLayout(e);
+        onLayout?.(e);
+      }}
       style={{ flex: 1, backgroundColor: palette.frame }}
       edges={["top", "left", "right"]}
     >
-      <DesignsHeader chapter={chapter} search={search} back={back} />
+      <DesignsHeader
+        chapter={chapter}
+        search={search}
+        back={back}
+        pane={width}
+      />
       <ScrollView
         refreshControl={pull.control}
         onScroll={pull.onScroll}

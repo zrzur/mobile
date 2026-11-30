@@ -11,6 +11,7 @@ import { intlLocale } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Icon, type IconName } from "@/ui/kit";
 import { Segmented } from "@/ui/search/parts";
+import { ProfileEffect } from "@/ui/profile/ProfileFrame";
 
 import { type Person, useCast } from "./labels";
 import {
@@ -21,16 +22,23 @@ import {
   useWearer,
 } from "./parts";
 import { ART, type UserStyle } from "./style";
+import { radius } from "@/theme/tokens";
 
 type Place = "profile" | "chat" | "members";
 
 export function Mirror({
   style,
   label,
+  effect,
+  play = 0,
   testID = "designs-mirror",
 }: {
   style: UserStyle;
   label?: string;
+  /** a profile effect's picture, played over the profile (web effectUrl) */
+  effect?: string;
+  /** a new number plays the effect again (web effectPlay) */
+  play?: number;
   testID?: string;
 }) {
   const { t } = useLingui();
@@ -52,12 +60,20 @@ export function Mirror({
         style={{
           minHeight: 280,
           padding: 8,
-          borderRadius: 14,
+          borderRadius: radius.lg,
           backgroundColor: ART.ground,
         }}
       >
         {place === "profile" ? (
-          <StyleCard style={style} feature testID="mirror-card" />
+          <View testID={effect ? "effect-stage" : undefined}>
+            <StyleCard style={style} feature testID="mirror-card" />
+            {effect ? (
+              // one play from its first frame, again on each new `play`; nothing under reduced motion
+              <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.md, overflow: "hidden" }}>
+                <ProfileEffect url={effect} play={play} />
+              </View>
+            ) : null}
+          </View>
         ) : place === "chat" ? (
           <ChatScene style={style} />
         ) : (
@@ -81,7 +97,7 @@ function Panel({
   return (
     <View
       style={{
-        borderRadius: 14,
+        borderRadius: radius.lg,
         borderWidth: 1,
         borderColor: palette.borderSoft,
         backgroundColor: palette.frame,
@@ -100,10 +116,9 @@ function Panel({
           backgroundColor: palette.field,
         }}
       >
-        <Icon name={icon} size={16} color={palette.muted} />
+        <Icon name={icon} size="md" color={palette.muted} />
         <AText
-          size={13}
-          line={18}
+          variant="small"
           weight="semibold"
           color={palette.fg2}
           numberOfLines={1}
@@ -155,16 +170,15 @@ function ChatLine({
             <StyledName
               text={person?.name ?? wearer.name}
               style={style}
-              size={14}
-              line={20}
+              variant="label"
               color={palette.fg}
             />
           </View>
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {time}
           </AText>
         </View>
-        <AText autoDir size={14} line={20} color={palette.fg}>
+        <AText autoDir variant="label" color={palette.fg}>
           {children}
         </AText>
       </View>

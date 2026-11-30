@@ -18,3 +18,55 @@ export function keyboardLift(keyboard: number, inset: number): number {
   "worklet";
   return Math.max(0, keyboard - inset);
 }
+
+/**
+ * The space under the message box: the keyboard's part over the safe area,
+ * or the "+" panel (or a sheet holding the keyboard's place), whichever is taller.
+ * - `keyboard`: the keyboard's height over the screen bottom
+ * - `panel`: the height kept for the panel
+ * - `safe`: the bottom inset the screen already leaves (home indicator / navigation bar)
+ */
+export function composerSpace(keyboard: number, panel: number, safe: number): number {
+  "worklet";
+  return Math.max(0, keyboard - safe, panel);
+}
+
+/**
+ * Where a chat list scrolled to its end must be so its newest message stays
+ * on the box while the space under the box changes: the list's current height
+ * (`viewport`, laid out with the space `before`) shrinks by the change.
+ */
+export function pinnedOffset(content: number, viewport: number, before: number, now: number): number {
+  "worklet";
+  return Math.max(0, content - (viewport - (now - before)));
+}
+
+/**
+ * Whether the space kept for the panel may go now that the keyboard comes
+ * up in its place: once the keyboard covers it (no jump), or once the
+ * keyboard has settled smaller than the panel (a hardware keyboard's bar).
+ */
+export function keyboardCoversPanel(keyboard: number, safe: number, panel: number, settled: boolean): boolean {
+  "worklet";
+  return keyboard - safe >= panel - 0.5 || settled;
+}
+
+/**
+ * How far a scroll view must scroll so a focused field shows: its bottom
+ * above the keyboard (and `margin` more), its top under the scroll view's top.
+ * Window coordinates; `keyboardTop` is undefined while the keyboard is down.
+ * A field taller than the room shows its top.
+ */
+export function revealDelta(
+  frame: { y: number; height: number },
+  field: { y: number; height: number },
+  keyboardTop: number | undefined,
+  margin: number,
+): number {
+  const top = frame.y + 12;
+  const bottom = Math.min(frame.y + frame.height, keyboardTop ?? Infinity) - margin;
+  if (bottom <= top) return 0;
+  if (field.height > bottom - top || field.y < top) return field.y - top;
+  if (field.y + field.height > bottom) return field.y + field.height - bottom;
+  return 0;
+}

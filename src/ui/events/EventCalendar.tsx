@@ -24,6 +24,7 @@ import { haptics } from "@/ui/kit/haptics";
 import { type CalendarView, calendarRange, calendarTitle, chosenAfterMove, dayKey, eventsByDay, keyDay, moveAnchor, weekStartsOn } from "./calendarDays";
 import { sdkEvents, useTakingPart } from "./eventsStore";
 import type { ServerEvent } from "./types";
+import { radius } from "@/theme/tokens";
 
 /** Marks drawn under a day number (web: CELL_EVENTS) */
 const CELL_EVENTS = 3;
@@ -100,13 +101,13 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
   return (
     <View testID="event-calendar" style={{ gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-        <Pressable testID="calendar-previous" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month before` : t`Week before`} onPress={() => move(-1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-          <Icon name="caret-left" size={16} color={palette.fg2} />
+        <Pressable testID="calendar-previous" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month before` : t`Week before`} onPress={() => move(-1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
+          <Icon name="caret-left" size="md" color={palette.fg2} />
         </Pressable>
-        <Pressable testID="calendar-next" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month after` : t`Week after`} onPress={() => move(1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-          <Icon name="caret-right" size={16} color={palette.fg2} />
+        <Pressable testID="calendar-next" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month after` : t`Week after`} onPress={() => move(1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
+          <Icon name="caret-right" size="md" color={palette.fg2} />
         </Pressable>
-        <AText testID="calendar-title" accessibilityLiveRegion="polite" accessibilityLabel={calendarTitle(view, anchor, weekStart, locale)} size={16} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+        <AText testID="calendar-title" accessibilityLiveRegion="polite" accessibilityLabel={calendarTitle(view, anchor, weekStart, locale)} variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
           {calendarTitle(view, anchor, weekStart, locale, true)}
         </AText>
         <Button size="sm" variant="ghost" label={t({ message: "Today", context: "calendar" })} onPress={goToday} testID="calendar-today" />
@@ -117,8 +118,8 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
       </View>
 
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8 }}>
-          <AText size={13} line={18} color={palette.fg2}>
+        <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
+          <AText variant="small" color={palette.fg2}>
             {error}
           </AText>
           <View style={{ alignSelf: "flex-start" }}>
@@ -132,7 +133,7 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
           <View style={{ flexDirection: "row" }}>
             {(weeks[0] ?? []).map((d) => (
               <View key={dayKey(d)} accessible accessibilityLabel={weekday(d, true)} style={{ flex: 1, alignItems: "center", paddingBottom: 4 }}>
-                <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                <AText variant="caption" weight="semibold" color={palette.muted}>
                   {weekday(d)}
                 </AText>
               </View>
@@ -159,14 +160,14 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
                     }}
                     style={{ flex: 1, minHeight: 48, alignItems: "center", justifyContent: "center", gap: 2 }}
                   >
-                    <View style={{ width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.accent : "transparent", borderWidth: isToday && !on ? 1 : 0, borderColor: palette.accent }}>
-                      <AText size={14} line={18} weight={on || isToday ? "bold" : "medium"} color={on ? palette.onAccent : outside ? palette.muted : palette.fg} style={{ fontVariant: ["tabular-nums"] }}>
+                    <View style={{ width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: on ? palette.accent : "transparent", borderWidth: isToday && !on ? 1 : 0, borderColor: palette.accent }}>
+                      <AText variant="labelTight" weight={on || isToday ? "bold" : "medium"} color={on ? palette.onAccent : outside ? palette.muted : palette.fg} style={{ fontVariant: ["tabular-nums"] }}>
                         {String(d.getDate())}
                       </AText>
                     </View>
                     <View style={{ flexDirection: "row", gap: 2, height: 4 }}>
                       {list.slice(0, CELL_EVENTS).map((e) => (
-                        <View key={e._id} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: e.status === "Active" ? palette.online : mineSet.has(e._id) ? palette.accent : palette.muted }} />
+                        <View key={e._id} style={{ width: 4, height: 4, borderRadius: radius.full, backgroundColor: e.status === "Active" ? palette.online : mineSet.has(e._id) ? palette.accent : palette.muted }} />
                       ))}
                     </View>
                   </Pressable>
@@ -178,13 +179,13 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
       </GestureDetector>
 
       <View testID="calendar-day-list" style={{ gap: 12 }}>
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {longDay(chosen)}
         </AText>
         {chosenEvents.length ? (
           day(chosenEvents)
         ) : (
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             {ids === undefined && !error ? t`Loading events` : t`Nothing on this day.`}
           </AText>
         )}

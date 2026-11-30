@@ -17,6 +17,8 @@ import { Icon } from "@/ui/Icon";
 import { ConfirmDialog, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { CheckBox, ChipChoice, EmptyCard, LoadError, Loading, PickerSheet, RowTool, SelectPill } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
+import { userHandle } from "@/ui/settings/accountLogic";
 
 
 const PAGE = 60;
@@ -28,21 +30,21 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
   const { palette } = useTheme();
   const f = useFields(member, (m) => ({
     name: m.displayName ?? m.user?.displayName ?? "",
-    handle: m.user ? `${m.user.username}#${m.user.discriminator}` : "",
+    handle: m.user ? userHandle(m.user) : "",
     avatar: m.avatarURL ?? m.user?.avatarURL,
     timedOut: !!m.timeout && m.timeout > new Date(),
     roles: m.orderedRoles.map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
   }));
   if (!f) return null;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Avatar url={f.avatar} name={f.name} size={36} />
         <View style={{ flex: 1 }}>
-          <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
             {f.name}
           </AText>
-          <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1}>
+          <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
             {f.handle}
             {f.timedOut ? ` · ${t`Timed out`}` : ""}
           </AText>
@@ -52,9 +54,9 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
       {f.roles.length ? (
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, paddingStart: 48, paddingEnd: 12, paddingBottom: 4 }}>
           {f.roles.map((r) => (
-            <View key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 24, paddingHorizontal: 8, borderRadius: 6, backgroundColor: palette.tonal }}>
-              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />
-              <AText size={12} line={16} color={palette.fg}>
+            <View key={r.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 24, paddingHorizontal: 8, borderRadius: radius.sm, backgroundColor: palette.tonal }}>
+              <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />
+              <AText variant="caption" color={palette.fg}>
                 {r.name}
               </AText>
             </View>
@@ -75,7 +77,7 @@ function RolesSheet({ server, member, onClose }: { server: Server; member: Serve
   const [error, setError] = useState<string>();
   return (
     <Sheet visible onClose={onClose}>
-      <AText size={18} line={26} weight="bold" color={palette.header}>
+      <AText variant="subheading" weight="bold" color={palette.header}>
         {t`Edit roles`}
       </AText>
       <RowGroup>
@@ -90,13 +92,13 @@ function RolesSheet({ server, member, onClose }: { server: Server; member: Serve
               accessibilityState={{ checked: on, disabled: lock }}
               onPress={() => setPicked(on ? picked.filter((x) => x !== r.id) : [...picked, r.id])}
               aria-checked={on}
-              style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+              style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
             >
               <CheckBox on={on} />
-              <AText size={16} line={22} weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.fg} style={{ flex: 1 }}>
+              <AText variant="bodyLarge" weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.fg} style={{ flex: 1 }}>
                 {r.name}
               </AText>
-              {lock ? <Icon name="lock-simple" size={16} color={palette.muted} /> : null}
+              {lock ? <Icon name="lock-simple" size="md" color={palette.muted} /> : null}
             </Pressable>
           );
         })}
@@ -208,12 +210,12 @@ function Invites({ server }: { server: Server }) {
             const max = v.maxUses;
             const usesText = max ? t`${uses} of ${max} uses` : t`${uses} uses`;
             return (
-              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flex: 1, paddingVertical: 8 }}>
-                  <AText size={16} line={22} weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }}>
+                  <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }}>
                     {v.id}
                   </AText>
-                  <AText size={13} line={18} color={palette.muted} numberOfLines={2}>
+                  <AText variant="small" color={palette.muted} numberOfLines={2}>
                     {[v.channel ? `#${v.channel.name}` : null, v.creator?.displayName ?? v.creator?.username, usesText, left(v.expires)].filter(Boolean).join(" · ")}
                   </AText>
                 </View>
@@ -237,7 +239,7 @@ function Invites({ server }: { server: Server }) {
         }}
       />
       <Sheet visible={creating} onClose={() => setCreating(false)}>
-        <AText size={18} line={26} weight="bold" color={palette.header}>
+        <AText variant="subheading" weight="bold" color={palette.header}>
           {t`Create invite`}
         </AText>
         {/* one sheet at a time: the choices sit in the sheet instead of a second sheet */}
@@ -369,7 +371,7 @@ export function MembersPage({ server }: { server: Server }) {
             ))}
           </View>
           {state === "ready" ? (
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`${total} in total`}
             </AText>
           ) : null}

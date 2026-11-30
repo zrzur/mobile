@@ -6,6 +6,7 @@ import { Image } from "expo-image";
 import { Pressable, Text, TextInput, View } from "react-native";
 
 import { longDate } from "@/chat/time";
+import { formatTimestamp } from "@/chat/format/timestamps";
 import { type Inline, parseMessage } from "@/chat/markdown";
 import { directionText } from "@/chat/paragraphs";
 import { openLink } from "@/chat/overlays";
@@ -23,17 +24,22 @@ import { Logo } from "@/ui/Logo";
 import type { FullProfile, ProfileConnection, ProfileGames } from "./data";
 import { type Mutual, interestsAt, linkDomain, linkName, mutualFor, safeProfileLinks, serviceUrl, visibleSections } from "./logic";
 import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
-import { BotSections } from "./BotSections";
-import { openProfile } from "./store";
-import { openExternal } from "@/ui/kit/openLink";
+import { BotAbout, BotCommands } from "./BotSections";
+import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
+import { ProfileActivity, useActivities } from "./ProfileActivity";
+import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
+import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
+import { copyToClipboard } from "@/ui/kit/share";
+import { openLayer, openProfile } from "./store";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
+import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 /** Placeholder bars while the profile loads (web ProfileSkeleton) */
 export function ProfileSkeleton() {
   const ink = useInk();
-  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: 6, backgroundColor: ink.chip }} />;
+  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: radius.row, backgroundColor: ink.chip }} />;
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
       {bar("40%")}
@@ -62,7 +68,7 @@ function Joined({ user, member, first }: { user: User; member?: ServerMember; fi
           <View style={{ marginTop: 2 }}>
             <Logo size={16} color={ink.ink2} />
           </View>
-          <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }}>
+          <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }}>
             {t`Zrzur since ${since}`}
           </AText>
         </View>
@@ -71,7 +77,7 @@ function Joined({ user, member, first }: { user: User; member?: ServerMember; fi
             <View style={{ marginTop: 2 }}>
               <Avatar url={m.icon} name={server} size={16} square />
             </View>
-            <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }}>
+            <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }}>
               {t`in ${server} since ${joined}`}
             </AText>
           </View>
@@ -87,7 +93,7 @@ const BIO_LINES = 4;
  * The bio's words in the profile's ink (web ProfileBio: 13/20, secondary,
  * links underlined). One text block, so a clamp ends on a whole line with "…".
  */
-function BioText({ content, lines, onLayout }: { content: string; lines?: number; onLayout?: (height: number) => void }) {
+export function BioText({ content, lines, onLayout }: { content: string; lines?: number; onLayout?: (height: number) => void }) {
   const { i18n } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
@@ -141,6 +147,15 @@ function BioText({ content, lines, onLayout }: { content: string; lines?: number
         }
         case "role":
           return `@…`;
+        // as the web's bio: plain words, no ping and no command run from a profile
+        case "everyone":
+          return "@everyone";
+        case "here":
+          return "@here";
+        case "command":
+          return isolate(`/${p.name}`);
+        case "time":
+          return isolate(formatTimestamp(p.seconds, p.format, i18n.locale));
         case "channel": {
           const channel = client.channels.get(p.id);
           return `#${channel?.name ?? "…"}`;
@@ -164,8 +179,7 @@ function BioText({ content, lines, onLayout }: { content: string; lines?: number
   const own = paragraphDirStyle(blocks.map((b) => (b.t === "codeblock" ? "" : directionText(b.c))).join(" "));
   return (
     <AText
-      size={13}
-      line={20}
+      variant="smallLoose"
       color={ink.ink2}
       numberOfLines={lines}
       onLayout={onLayout ? (e) => onLayout(e.nativeEvent.layout.height) : undefined}
@@ -203,7 +217,7 @@ function Bio({ content, first }: { content?: string; first: boolean }) {
           onPress={() => setOpen((v) => !v)}
           style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -12 }}
         >
-          <AText size={13} line={20} weight="semibold" color={ink.ink}>
+          <AText variant="smallLoose" weight="semibold" color={ink.ink}>
             {open ? t`Show less` : t`Show more`}
           </AText>
         </Pressable>
@@ -222,10 +236,10 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
     <Section first={first} title={t`Links`}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {safe.map((l, i) => (
-          <Chip key={`${l.href}-${i}`} testID="profile-link" label={l.href} onPress={() => openLink(l.href)} leading={<Icon name="link" size={14} color={ink.ink} />}>
+          <Chip key={`${l.href}-${i}`} testID="profile-link" label={l.href} onPress={() => openLink(l.href)} leading={<Icon name="link" size="sm" color={ink.ink} />}>
             <ChipText strong>{linkName(l.host)}</ChipText>
             {safe.length === 1 && linkName(l.host) !== linkDomain(l.host) ? (
-              <AText size={12} line={16} color={ink.ink2} numberOfLines={1}>
+              <AText variant="caption" color={ink.ink2} numberOfLines={1}>
                 {linkDomain(l.host)}
               </AText>
             ) : null}
@@ -238,85 +252,304 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
 
 const SERVICE_NAMES: Record<string, string> = { twitch: "Twitch", github: "GitHub", battlenet: "Battle.net", steam: "Steam" };
 
-/** One Interests panel: name, facts ending in the source, View, then rows */
-function InterestPanel({ connection, games }: { connection?: ProfileConnection; games?: ProfileGames }) {
-  const { t, i18n } = useLingui();
+/** A linked account as the profile sends it (web linkedServices ProfileConnection) */
+type Connection = ProfileConnection & { avatar_url?: string; real_name?: string; bio?: string };
+
+/** Rows before "Show all" (web FIRST_GAMES, FIRST_REPOS) */
+const FIRST_ROWS = 3;
+
+/** The panel round one Interests tab (web ProfileCard `panel`) */
+function Panel({ children, testID }: { children: React.ReactNode; testID?: string }) {
   const ink = useInk();
-  const { palette } = useTheme();
-  const [all, setAll] = useState(false);
-  const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
-  const service = games ? "steam" : connection!.service;
-  const name = games ? games.display_name : connection!.display_name;
-  const url = serviceUrl(service, games ? games.profile_url : connection!.profile_url);
-  const facts = games
-    ? [t`${number(games.game_count ?? 0)} games`, t`${number(games.total_hours ?? 0)} h`, t`From Steam`]
-    : service === "github"
-      ? [connection!.followers !== undefined ? t`${number(connection!.followers)} followers` : "", connection!.public_repos !== undefined ? t`${number(connection!.public_repos)} repositories` : "", t`From GitHub`]
-      : service === "twitch"
-        ? [connection!.kind === "partner" ? t`Partner` : connection!.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`]
-        : [t`From Battle.net`];
-  const rows: { key: string; name: string; end?: string }[] = games
-    ? games.games.map((g) => ({ key: String(g.appid), name: g.name, end: t`${number(g.hours)} h` }))
-    : (connection!.repos ?? []).map((r) => ({ key: String(r.id), name: r.name, end: t`${number(r.stars)} stars` }));
-  const shown = all ? rows : rows.slice(0, 3);
   return (
-    <View style={{ gap: 12, padding: 12, borderRadius: 10, backgroundColor: ink.chip }}>
-      {games?.private ? (
-        <AText size={13} line={20} color={ink.ink2}>
-          {t`This Steam account is private.`}
+    <View testID={testID} style={{ gap: 12, minWidth: 0, padding: 12, borderRadius: radius.md, backgroundColor: ink.chip }}>
+      {children}
+    </View>
+  );
+}
+
+/** A small plain line in the panel (web panelParts Plain, 13/20) */
+function Plain({ children }: { children: string }) {
+  const ink = useInk();
+  return (
+    <AText variant="smallLoose" color={ink.ink2}>
+      {children}
+    </AText>
+  );
+}
+
+/** Head of a panel: picture, name (opens the service), facts, then what sits at the end */
+function PanelHead({ leading, name, nameLabel, href, facts, end, ltr }: { leading: React.ReactNode; name: React.ReactNode; nameLabel: string; href?: string; facts: string; end?: React.ReactNode; ltr?: boolean }) {
+  const ink = useInk();
+  const title = (
+    <AText autoDir={!ltr} variant="bodyTight" weight="semibold" color={ink.ink} numberOfLines={1} style={ltr ? { writingDirection: "ltr" } : undefined}>
+      {name}
+    </AText>
+  );
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
+      {leading}
+      <View style={{ flex: 1, minWidth: 0, alignItems: "flex-start" }}>
+        {href ? (
+          // a 44 px target that keeps the line where it was (web NameLink _phone)
+          <Pressable accessibilityRole="link" accessibilityLabel={nameLabel} onPress={() => openLink(href)} style={{ maxWidth: "100%", minHeight: 44, marginVertical: -12, justifyContent: "center" }}>
+            {title}
+          </Pressable>
+        ) : (
+          title
+        )}
+        <AText variant="caption" color={ink.ink2}>
+          {facts}
         </AText>
-      ) : (
-        <>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <AText autoDir size={14} line={20} weight="semibold" color={ink.ink} numberOfLines={1}>
-                {name}
-              </AText>
-              <AText size={12} line={16} color={ink.ink2} numberOfLines={2}>
-                {facts.filter(Boolean).join(" · ")}
-              </AText>
+      </View>
+      {end}
+    </View>
+  );
+}
+
+/** One row of a panel: its picture, the name, a small fact at the end */
+function PanelRow({ leading, name, end, href, mono }: { leading?: React.ReactNode; name: string; end?: string; href?: string; mono?: boolean }) {
+  const ink = useInk();
+  const text = (
+    <AText autoDir={!mono} variant="smallLoose" color={ink.ink} numberOfLines={1} style={mono ? { fontFamily: "monospace", writingDirection: "ltr" } : undefined}>
+      {name}
+    </AText>
+  );
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 24, minWidth: 0 }}>
+      {leading}
+      <View style={{ flex: 1, minWidth: 0, alignItems: "flex-start" }}>
+        {href ? (
+          <Pressable accessibilityRole="link" onPress={() => openLink(href)} style={{ maxWidth: "100%", minHeight: 44, marginVertical: -10, justifyContent: "center" }}>
+            {text}
+          </Pressable>
+        ) : (
+          text
+        )}
+      </View>
+      {end ? (
+        <AText autoDir variant="caption" color={ink.ink2} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "45%", fontVariant: ["tabular-nums"] }}>
+          {end}
+        </AText>
+      ) : null}
+    </View>
+  );
+}
+
+/** Show all N / Show more under the rows (web panelParts More) */
+function MoreButton({ label, expanded, onPress, testID }: { label: string; expanded: boolean; onPress: () => void; testID?: string }) {
+  const ink = useInk();
+  return (
+    <Pressable testID={testID} accessibilityRole="button" accessibilityState={{ expanded }} onPress={onPress} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -10 }}>
+      <AText variant="smallLoose" weight="semibold" color={ink.ink}>
+        {label}
+      </AText>
+    </Pressable>
+  );
+}
+
+/**
+ * Games from a linked Steam account (web ProfileGamesPanel): who, how many
+ * games and hours, View (the games sheet), the most played games with their
+ * pictures and hours, and the latest achievements behind Show more. A
+ * private account shows one plain line, without its name or link.
+ */
+function SteamPanel({ games }: { games: ProfileGames }) {
+  const { t, i18n } = useLingui();
+  const [all, setAll] = useState(false);
+  const [more, setMore] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
+  const list = games.games ?? [];
+  const shown = all ? list : list.slice(0, FIRST_ROWS);
+  const strip = (games.achievements ?? []).slice(0, ACHIEVEMENTS_SHOWN);
+  const link = steamProfileUrl(games.profile_url);
+  if (games.private)
+    return (
+      <Panel testID="profile-games">
+        <Plain>{t`This Steam account is private.`}</Plain>
+      </Panel>
+    );
+  const facts = [...(games.game_count !== undefined ? [t`${number(games.game_count ?? 0)} games`, t`${number(games.total_hours ?? 0)} h`] : []), t`From Steam`].join(" · ");
+  return (
+    <Panel testID="profile-games">
+      <PanelHead
+        leading={<SteamTile name={games.display_name} size={36} round />}
+        name={games.display_name}
+        nameLabel={t`Open Steam profile`}
+        href={link}
+        facts={facts}
+        end={
+          <Chip testID="profile-interest-view" label={t`View`} onPress={() => setSheet(true)}>
+            <ChipText>{t`View`}</ChipText>
+          </Chip>
+        }
+      />
+      {shown.length ? (
+        <View style={{ gap: 4 }}>
+          {shown.map((g) => (
+            <PanelRow key={g.appid} leading={<SteamTile url={g.icon_url} name={g.name} size={24} />} name={g.name} end={t`${number(g.hours)} h`} />
+          ))}
+        </View>
+      ) : !strip.length ? (
+        <Plain>{t`No games to show.`}</Plain>
+      ) : null}
+      {list.length > FIRST_ROWS || strip.length ? (
+        <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4 }}>
+          {list.length > FIRST_ROWS ? <MoreButton label={all ? t`Show less` : t`Show all ${list.length}`} expanded={all} onPress={() => setAll((v) => !v)} /> : null}
+          {strip.length ? <MoreButton testID="profile-games-more" label={more ? t`Show less` : t`Show more`} expanded={more} onPress={() => setMore((v) => !v)} /> : null}
+        </View>
+      ) : null}
+      {more && strip.length ? <AchievementStrip achievements={strip} /> : null}
+      <SteamGamesSheet games={games} visible={sheet} onClose={() => setSheet(false)} />
+    </Panel>
+  );
+}
+
+/** "Live now": the live colour, outlined, never a filled action (web Live) */
+function LiveMark() {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const ink = useInk();
+  const colour = ink.themed ? ink.ink : palette.onlineText;
+  return (
+    <View style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 8, borderRadius: radius.full, borderWidth: 1, borderColor: colour }}>
+      <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: colour }} />
+      <AText variant="caption" weight="medium" color={colour}>
+        {t`Live now`}
+      </AText>
+    </View>
+  );
+}
+
+/**
+ * A linked Twitch, GitHub or Battle.net account, built like the Games
+ * panel (web ProfileConnectionPanel): picture, name that opens the service,
+ * facts ending in its source, View, then its rows.
+ */
+function ServicePanel({ connection }: { connection: Connection }) {
+  const { t, i18n } = useLingui();
+  const client = useClient();
+  const ink = useInk();
+  const [all, setAll] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
+  const service = connection.service;
+  const name = SERVICE_NAMES[service] ?? service;
+  const url = serviceUrl(service, connection.profile_url);
+
+  if (service === "battlenet") {
+    const tag = splitBattleTag(connection.display_name);
+    const copy = async () => {
+      await copyToClipboard(connection.display_name);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+    return (
+      <Panel testID="profile-battlenet">
+        <PanelHead
+          leading={
+            <View style={{ width: 36, height: 36, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+              <Icon name="identification-badge" size="lg" color={ink.ink} />
             </View>
-            {connection?.live ? (
-              <AText size={12} line={16} weight="semibold" color={ink.themed ? ink.ink : palette.danger}>
-                {t`Live now`}
+          }
+          ltr
+          name={
+            <>
+              {tag.name}
+              <AText variant="bodyTight" weight="medium" color={ink.ink2}>
+                {tag.number}
+              </AText>
+            </>
+          }
+          nameLabel={connection.display_name}
+          facts={t`From Battle.net`}
+          end={
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={copied ? t`Copied` : t`Copy BattleTag`}
+              onPress={() => void copy()}
+              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.sm, borderWidth: 1, borderColor: ink.line, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? ink.chipPressed : "transparent" })}
+            >
+              <Icon name={copied ? "check" : "copy"} size="md" color={ink.ink} />
+            </Pressable>
+          }
+        />
+        {copied ? (
+          <AText variant="caption" color={ink.ink2} accessibilityLiveRegion="polite">
+            {t`Copied`}
+          </AText>
+        ) : null}
+      </Panel>
+    );
+  }
+
+  const facts =
+    service === "github"
+      ? [connection.followers !== undefined ? t`${number(connection.followers)} followers` : "", connection.public_repos !== undefined ? t`${number(connection.public_repos)} repositories` : "", t`From GitHub`]
+      : [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`];
+  const repos = connection.repos ?? [];
+  const shown = all ? repos : repos.slice(0, FIRST_ROWS);
+  return (
+    <Panel testID={`profile-${service}`}>
+      <PanelHead
+        leading={<SteamTile src={serviceImage((u) => client.proxyFile(u), service, connection.avatar_url)} name={connection.display_name} size={36} round />}
+        name={connection.display_name}
+        nameLabel={t`Open on ${name}`}
+        href={url}
+        facts={facts.filter(Boolean).join(" · ")}
+        end={
+          url ? (
+            <Chip testID="profile-interest-view" label={t`View on ${name}`} onPress={() => openLink(url)}>
+              <ChipText>{t`View`}</ChipText>
+            </Chip>
+          ) : undefined
+        }
+      />
+      {connection.bio ? (
+        <AText autoDir variant="smallLoose" color={ink.ink2} numberOfLines={2}>
+          {connection.bio}
+        </AText>
+      ) : null}
+      {service === "twitch" ? (
+        connection.live ? (
+          <View style={{ gap: 4, padding: 12, borderRadius: radius.sm, borderWidth: 1, borderColor: ink.line }}>
+            <LiveMark />
+            {connection.live_title ? (
+              <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1}>
+                {connection.live_title}
               </AText>
             ) : null}
-            {url ? (
-              <Chip testID="profile-interest-view" label={t`View on ${SERVICE_NAMES[service]}`} onPress={() => void openExternal(url)}>
-                <ChipText>{t`View`}</ChipText>
-              </Chip>
+            {connection.game ? (
+              <AText autoDir variant="caption" color={ink.ink2}>
+                {connection.game}
+              </AText>
             ) : null}
           </View>
-          {shown.length ? (
-            <View style={{ gap: 4 }}>
-              {shown.map((r) => (
-                <View key={r.key} style={{ flexDirection: "row", gap: 8 }}>
-                  <AText autoDir size={13} line={20} color={ink.ink} numberOfLines={1} style={{ flex: 1 }}>
-                    {r.name}
-                  </AText>
-                  {r.end ? (
-                    <AText size={12} line={20} color={ink.ink2}>
-                      {r.end}
-                    </AText>
-                  ) : null}
+        ) : connection.game ? (
+          <PanelRow name={t`Last stream`} end={connection.game} />
+        ) : null
+      ) : null}
+      {shown.length ? (
+        <View style={{ gap: 4 }}>
+          {shown.map((r) => (
+            <PanelRow
+              key={r.id}
+              mono
+              leading={
+                <View style={{ width: 24, height: 24, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+                  <Icon name="code" size="xs" color={ink.ink2} />
                 </View>
-              ))}
-            </View>
-          ) : games ? (
-            <AText size={13} line={20} color={ink.ink2}>
-              {t`No games to show.`}
-            </AText>
-          ) : null}
-          {rows.length > 3 ? (
-            <Pressable accessibilityRole="button" accessibilityState={{ expanded: all }} onPress={() => setAll((v) => !v)} style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -12 }}>
-              <AText size={13} line={20} weight="semibold" color={ink.ink}>
-                {all ? t`Show less` : t`Show all ${rows.length}`}
-              </AText>
-            </Pressable>
-          ) : null}
-        </>
-      )}
-    </View>
+              }
+              name={r.name}
+              href={serviceUrl("github", r.url)}
+              end={[r.language, t`${number(r.stars)} stars`].filter(Boolean).join(" · ")}
+            />
+          ))}
+        </View>
+      ) : null}
+      {repos.length > FIRST_ROWS ? <MoreButton label={all ? t`Show less` : t`Show all ${repos.length}`} expanded={all} onPress={() => setAll((v) => !v)} /> : null}
+    </Panel>
   );
 }
 
@@ -340,38 +573,62 @@ function Interests({ profile, first }: { profile: FullProfile; first: boolean })
               accessibilityRole="tab"
               accessibilityState={{ selected: current === i.id }}
               onPress={() => setPicked(i.id)}
-              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 6, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? ink.ink2 : ink.line, backgroundColor: current === i.id ? ink.chipPressed : "transparent" }}
+              // the open tab is turned round: ink on the surface (web ProfileInterests Tabs)
+              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.row, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? "transparent" : ink.line, backgroundColor: current === i.id ? ink.ink : "transparent" }}
             >
-              <AText size={12} line={16} weight="semibold" color={ink.ink}>
+              <AText variant="caption" weight="medium" color={current === i.id ? ink.ring : ink.ink}>
                 {i.label}
               </AText>
             </Pressable>
           ))}
         </View>
       ) : null}
-      <InterestPanel key={current} games={current === "games" ? profile.games : undefined} connection={current === "games" ? undefined : connection} />
+      {current === "games" && profile.games ? <SteamPanel key="games" games={profile.games} /> : connection ? <ServicePanel key={current} connection={connection as Connection} /> : null}
     </Section>
   );
 }
 
-/** Server roles as chips with their colour */
-function Roles({ member, first }: { member?: ServerMember; first: boolean }) {
+/**
+ * Server roles as chips with their colour. The card says only "Roles" and,
+ * for someone who may change them, ends the row with a + that opens the
+ * role picker (web ProfileRoles: shown then even with no role yet).
+ */
+function Roles({ member, first, card }: { member?: ServerMember; first: boolean; card?: boolean }) {
   const { t } = useLingui();
   const ink = useInk();
-  const f = useFields(member, (m) => ({
-    server: m.server?.name ?? "",
-    roles: m.orderedRoles.filter((r) => (m.server ? m.server.roles.has(r.id) : true)).map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
-  }));
-  if (!f || !f.roles.length) return null;
+  const f = useFields(member, (m) => {
+    const server = m.server;
+    const mine = server?.member;
+    return {
+      server: server?.name ?? "",
+      roles: m.orderedRoles.filter((r) => (server ? server.roles.has(r.id) : true)).map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
+      // web roleAccess canEditRoles: the owner, or Assign Roles for yourself and those below you
+      editable: !!server && (!!server.owner?.self || (server.havePermission("AssignRoles") && (!!m.user?.self || (!!mine && m.inferiorTo(mine))))),
+    };
+  });
+  const add = card && f?.editable && member;
+  if (!f || (!f.roles.length && !add)) return null;
   const server = f.server;
   return (
-    <Section first={first} title={server ? t`Roles in ${server}` : t`Roles`}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+    <Section first={first} title={server && !card ? t`Roles in ${server}` : t`Roles`}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         {[...f.roles].reverse().map((r) => (
-          <Chip key={r.id} leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: r.colour && HEX.test(r.colour) ? r.colour : ink.ink2 }} />}>
+          <Chip key={r.id} leading={<View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: r.colour && HEX.test(r.colour) ? r.colour : ink.ink2 }} />}>
             <ChipText>{r.name}</ChipText>
           </Chip>
         ))}
+        {add ? (
+          <Pressable
+            testID="profile-add-role"
+            accessibilityRole="button"
+            accessibilityLabel={t`Add role`}
+            onPress={() => openLayer(member.id.user, member.id.server, "roles")}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            style={({ pressed }) => ({ width: 28, height: 28, alignItems: "center", justifyContent: "center", borderRadius: radius.row, borderWidth: 1, borderColor: ink.line, backgroundColor: pressed ? ink.chipPressed : ink.chip })}
+          >
+            <Icon name="plus" size="sm" color={ink.ink} />
+          </Pressable>
+        ) : null}
       </View>
     </Section>
   );
@@ -422,7 +679,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   const f = JSON.parse(friends) as { id: string; name: string; avatar?: string }[];
   const count = (text: string) => (
     <Pressable testID="profile-mutual-open" accessibilityRole="button" accessibilityState={{ expanded: false }} onPress={() => setOpened(true)} style={{ minHeight: 44, justifyContent: "center", marginVertical: -12 }}>
-      <AText size={13} line={20} weight="medium" color={ink.ink} style={{ textDecorationLine: "underline" }}>
+      <AText variant="smallLoose" weight="medium" color={ink.ink} style={{ textDecorationLine: "underline" }}>
         {text}
       </AText>
     </Pressable>
@@ -430,7 +687,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   return (
     <Section first={first} title={t`In common`} label={t`Servers and friends in common`}>
       {!s.length && !f.length ? (
-        <AText testID="mutual-none" size={13} line={20} color={ink.ink2}>
+        <AText testID="mutual-none" variant="smallLoose" color={ink.ink2}>
           {t`No servers or friends in common.`}
         </AText>
       ) : !opened ? (
@@ -439,7 +696,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
             <>
               <View style={{ flexDirection: "row", paddingStart: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 {s.slice(0, 3).map((x) => (
-                  <View key={x.id} style={{ marginStart: -8, borderRadius: 8, borderWidth: 2, borderColor: ink.ring }}>
+                  <View key={x.id} style={{ marginStart: -8, borderRadius: radius.row, borderWidth: 2, borderColor: ink.ring }}>
                     <Avatar url={x.icon} name={x.name} size={20} square />
                   </View>
                 ))}
@@ -448,7 +705,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
             </>
           ) : null}
           {s.length && f.length ? (
-            <AText size={13} line={20} color={ink.muted} accessibilityElementsHidden>
+            <AText variant="smallLoose" color={ink.muted} accessibilityElementsHidden>
               ·
             </AText>
           ) : null}
@@ -458,7 +715,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
         <>
           {s.length ? (
             <View testID="mutual-servers" style={{ gap: 4 }}>
-              <AText size={12} line={16} weight="medium" color={ink.muted}>
+              <AText variant="caption" weight="medium" color={ink.muted}>
                 {t`Servers`}
               </AText>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -480,7 +737,7 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
           ) : null}
           {f.length ? (
             <View testID="mutual-friends" style={{ gap: 4 }}>
-              <AText size={12} line={16} weight="medium" color={ink.muted}>
+              <AText variant="caption" weight="medium" color={ink.muted}>
                 {t`Friends`}
               </AText>
               <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -547,7 +804,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           minHeight: 64,
           paddingVertical: 8,
           paddingHorizontal: 12,
-          borderRadius: 10,
+          borderRadius: radius.md,
           borderWidth: 1,
           borderColor: focused ? (ink.themed ? ink.ink : palette.focus) : ink.line,
           backgroundColor: ink.chip,
@@ -559,7 +816,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           ...inputDirStyle(text),
         }}
       />
-      <AText size={12} line={16} color={ink.muted}>
+      <AText variant="caption" color={ink.muted}>
         {t`Only you can see this. It stays on this device.`}
       </AText>
     </Section>
@@ -567,8 +824,9 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
 }
 
 /**
- * Everything below the name (web ProfileBody, full): the person's sections
- * in their order, then roles here, what you share, and your note.
+ * Everything below the name (web ProfileBody): the person's sections in
+ * their order, then roles here, what you share, and (on the full profile)
+ * your note. `card` draws it for the small card: no note, "Roles" alone.
  */
 export function ProfileBody({
   user,
@@ -578,7 +836,9 @@ export function ProfileBody({
   self,
   onLeave,
   onRetry,
+  card,
 }: {
+  card?: boolean;
   user: User;
   member?: ServerMember;
   profile?: FullProfile;
@@ -589,6 +849,7 @@ export function ProfileBody({
 }) {
   const { t } = useLingui();
   const ink = useInk();
+  const activities = useActivities(user);
   if (state === "loading") return <ProfileSkeleton />;
   const sections = visibleSections(profile?.sections);
   const interests = interestsAt(sections);
@@ -599,23 +860,29 @@ export function ProfileBody({
       key: "error",
       draw: () => (
         <View testID="profile-load-error" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText size={13} line={20} color={ink.ink2} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+          <AText variant="smallLoose" color={ink.ink2} style={{ flex: 1 }} accessibilityLiveRegion="polite">
             {t`Couldn't load this profile.`}
           </AText>
           <ProfileButton testID="profile-retry" label={t`Try again`} onPress={onRetry} />
         </View>
       ),
     });
+  // what they are doing right now, above everything else (web ProfileActivity)
+  if (activities.length) parts.push({ key: "activity", draw: (first) => <ProfileActivity activities={activities} first={first} /> });
+  // the person's sections in their order; Member since always goes last (web ProfileBody)
   for (const id of sections) {
-    if (id === "member_since") parts.push({ key: id, draw: (first) => <Joined user={user} member={member} first={first} /> });
-    else if (id === "about" && profile?.content) parts.push({ key: id, draw: (first) => <Bio content={profile.content} first={first} /> });
+    if (id === "about" && profile?.content) parts.push({ key: id, draw: (first) => <Bio content={profile.content} first={first} /> });
     else if (id === "links" && profile && safeProfileLinks(profile.links).length) parts.push({ key: id, draw: (first) => <Links links={profile.links} first={first} /> });
+    else if (id === "creations" && profile?.creator) parts.push({ key: id, draw: (first) => <CommunityCreations user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
+    else if (id === "wearing" && profile?.creator) parts.push({ key: id, draw: (first) => <ProfileWearing user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
-  // a bot: About this bot, Created by, Commands (web: before Roles)
-  if (user.bot) parts.push({ key: "bot", draw: (first) => <BotSections user={user} first={first} /> });
-  if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} /> });
+  if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
+  if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} card={card} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
-  if (!self) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
+  // the facts about the account: what a bot is and who made it, then since when they are here
+  if (user.bot) parts.push({ key: "bot", draw: (first) => <BotAbout user={user} first={first} /> });
+  if (sections.includes("member_since")) parts.push({ key: "member_since", draw: (first) => <Joined user={user} member={member} first={first} /> });
+  if (!self && !card) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
   return <View style={{ gap: 12 }}>{parts.map((p, i) => <View key={p.key}>{p.draw(i === 0)}</View>)}</View>;
 }

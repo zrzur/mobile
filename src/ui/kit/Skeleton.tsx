@@ -16,6 +16,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import { type DimensionValue, View } from "react-native";
 import Animated, { cancelAnimation, Easing, makeMutable, useAnimatedStyle, withRepeat, withTiming } from "react-native-reanimated";
+import { radius as radii } from "@/theme/tokens";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -39,7 +40,7 @@ function useSharedPulse(still: boolean) {
   }, [still]);
 }
 
-export function Skeleton({ width, height, radius = 6, round }: { width: DimensionValue; height: number; radius?: number; round?: boolean }) {
+export function Skeleton({ width, height, radius = radii.sm, round }: { width: DimensionValue; height: number; radius?: number; round?: boolean }) {
   const { palette } = useTheme();
   const still = useReduceMotion();
   useSharedPulse(still);

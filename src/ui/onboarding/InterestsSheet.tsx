@@ -15,6 +15,7 @@ import { Button } from "@/ui/kit/Button";
 import { isLobbyColour } from "@/ui/settings/lobby";
 
 import { interestsKey } from "./onboardingLogic";
+import { radius } from "@/theme/tokens";
 
 /** Remember that the window was answered (Skip, Done, or closed) */
 export function markInterestsAnswered(serverId: string, userId: string | undefined) {
@@ -76,21 +77,21 @@ export function InterestsSheet({ server, visible, onClose }: { server: Server; v
   return (
     <Sheet visible={visible} onClose={close} testID="interests-sheet">
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="shield-check" size={22} color={palette.accentText} />
-        <AText size={18} line={26} weight="bold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+        <Icon name="shield-check" size="xl" color={palette.accentText} />
+        <AText variant="subheading" weight="bold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
           {t`Welcome to ${name}`}
         </AText>
       </View>
-      <AText size={15} line={22} color={palette.fg2}>
+      <AText variant="body" color={palette.fg2}>
         {t`Pick what interests you. You get each role right away and can change it any time from the server menu.`}
       </AText>
       {data.questions.map((q) => (
         <View key={q.id} style={{ gap: 8 }}>
-          <AText size={15} line={20} weight="bold" color={palette.fg}>
+          <AText variant="bodyTight" weight="bold" color={palette.fg}>
             {q.question}
           </AText>
           {q.description ? (
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {q.description}
             </AText>
           ) : null}
@@ -110,7 +111,7 @@ export function InterestsSheet({ server, visible, onClose }: { server: Server; v
                   style={({ pressed }) => ({
                     minHeight: 48,
                     paddingHorizontal: 12,
-                    borderRadius: 12,
+                    borderRadius: radius.card,
                     flexDirection: "row",
                     alignItems: "center",
                     gap: 12,
@@ -120,19 +121,19 @@ export function InterestsSheet({ server, visible, onClose }: { server: Server; v
                     opacity: answering && !assigned && answering !== o!.id ? 0.6 : 1,
                   })}
                 >
-                  <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: isLobbyColour(o!.colour) ? o!.colour : palette.muted }} />
+                  <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: isLobbyColour(o!.colour) ? o!.colour : palette.muted }} />
                   <View style={{ flex: 1, minWidth: 0, paddingVertical: 8, gap: 2 }}>
-                    <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+                    <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
                       {o!.label}
                     </AText>
                     {roleName !== o!.label ? (
-                      <AText size={12} line={16} weight="medium" color={palette.muted} numberOfLines={1}>
+                      <AText variant="caption" weight="medium" color={palette.muted} numberOfLines={1}>
                         {t`Role: ${roleName}`}
                       </AText>
                     ) : null}
                   </View>
-                  <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: assigned ? palette.accent : palette.borderStrong, backgroundColor: assigned ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-                    {answering === o!.id ? <ActivityIndicator size="small" color={assigned ? palette.onAccent : palette.fg2} /> : <Icon name={assigned ? "check" : "plus"} size={14} color={assigned ? palette.onAccent : palette.fg2} />}
+                  <View style={{ width: 22, height: 22, borderRadius: radius.full, borderWidth: 1.5, borderColor: assigned ? palette.accent : palette.borderStrong, backgroundColor: assigned ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
+                    {answering === o!.id ? <ActivityIndicator size="small" color={assigned ? palette.onAccent : palette.fg2} /> : <Icon name={assigned ? "check" : "plus"} size="sm" color={assigned ? palette.onAccent : palette.fg2} />}
                   </View>
                 </Pressable>
               );
@@ -141,7 +142,7 @@ export function InterestsSheet({ server, visible, onClose }: { server: Server; v
         </View>
       ))}
       {error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}

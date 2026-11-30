@@ -22,6 +22,7 @@ import { Button } from "@/ui/kit";
 import { DiscoverySection, FeaturesSection, InvitesSharingSection } from "./OverviewExtras";
 import { TicketsSection } from "./Tickets";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 type Picked = { uri: string; name: string; type: string } | null | undefined;
 
@@ -121,14 +122,14 @@ export function OverviewPage({ server }: { server: Server }) {
               <Avatar url={iconUrl} name={shownName} size={96} square />
             </Pressable>
             <View style={{ flex: 1, alignItems: "flex-start" }}>
-              <Pressable accessibilityRole="button" testID="overview-icon-change" onPress={async () => setIcon(await pick([1, 1]))} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 10, backgroundColor: pressed ? palette.navHover : "transparent" })}>
-                <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+              <Pressable accessibilityRole="button" testID="overview-icon-change" onPress={async () => setIcon(await pick([1, 1]))} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}>
+                <AText variant="label" weight="semibold" color={palette.accentText}>
                   {t`Change server icon`}
                 </AText>
               </Pressable>
               {iconUrl ? (
-                <Pressable accessibilityRole="button" onPress={() => setIcon(null)} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 10, backgroundColor: pressed ? palette.navHover : "transparent" })}>
-                <AText size={14} line={20} weight="semibold" color={palette.danger}>
+                <Pressable accessibilityRole="button" onPress={() => setIcon(null)} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}>
+                <AText variant="label" weight="semibold" color={palette.danger}>
                   {t`Remove server icon`}
                 </AText>
               </Pressable>
@@ -147,26 +148,26 @@ export function OverviewPage({ server }: { server: Server }) {
             style={{ minHeight: 80, textAlignVertical: "top" }}
           />
           <View style={{ gap: 8 }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Server banner`}
             </AText>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t`Change server banner`}
               onPress={async () => setBanner(await pick([16, 9]))}
-              style={{ aspectRatio: 16 / 9, borderRadius: 14, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}
+              style={{ aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}
             >
-              {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size={28} color={palette.muted} />}
+              {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size="hero" color={palette.muted} />}
             </Pressable>
             <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24 }}>
-              <Pressable accessibilityRole="button" testID="overview-banner-change" onPress={async () => setBanner(await pick([16, 9]))} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 10, backgroundColor: pressed ? palette.navHover : "transparent" })}>
-                <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+              <Pressable accessibilityRole="button" testID="overview-banner-change" onPress={async () => setBanner(await pick([16, 9]))} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}>
+                <AText variant="label" weight="semibold" color={palette.accentText}>
                   {t`Change server banner`}
                 </AText>
               </Pressable>
               {bannerUrl ? (
-                <Pressable accessibilityRole="button" onPress={() => setBanner(null)} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: 10, backgroundColor: pressed ? palette.navHover : "transparent" })}>
-                <AText size={14} line={20} weight="semibold" color={palette.danger}>
+                <Pressable accessibilityRole="button" onPress={() => setBanner(null)} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}>
+                <AText variant="label" weight="semibold" color={palette.danger}>
                   {t`Remove server banner`}
                 </AText>
               </Pressable>
@@ -195,7 +196,7 @@ export function OverviewPage({ server }: { server: Server }) {
             control={<Toggle label={t`Forums`} value={!s.forumsOff} onChange={(on) => auto(() => editServer(server, { forums_disabled: !on }))()} />}
           />
         </RowGroup>
-        <AText size={13} line={18} color={palette.muted} style={{ marginTop: 8 }}>
+        <AText variant="small" color={palette.muted} style={{ marginTop: 8 }}>
           {t`When one is off, nobody can add to it, the owner included. Nothing is deleted: everything already there can still be read.`}
         </AText>
       </SettingsSection>
@@ -214,7 +215,7 @@ export function OverviewPage({ server }: { server: Server }) {
             control={<Toggle label={t`Lobby`} value={s.lobby} onChange={(on) => auto(() => editServer(server, (s) => ({ lobby: { ...(s.lobby ?? {}), enabled: on } })))()} />}
           />
         </RowGroup>
-        <AText size={13} line={18} color={palette.muted} style={{ marginTop: 8 }}>
+        <AText variant="small" color={palette.muted} style={{ marginTop: 8 }}>
           {t`Turning one off hides its row and keeps what you made: planned events and the lobby design stay saved.`}
         </AText>
       </SettingsSection>
@@ -232,7 +233,7 @@ export function OverviewPage({ server }: { server: Server }) {
             { value: "Mentions", title: t`Mentions only`, text: t`Members are notified only when someone mentions them.` },
           ]}
         />
-        <AText size={13} line={18} color={palette.muted} style={{ marginTop: 8 }}>
+        <AText variant="small" color={palette.muted} style={{ marginTop: 8 }}>
           {t`Each member can still choose their own setting.`}
         </AText>
       </SettingsSection>
@@ -389,7 +390,7 @@ function ServerOwnership({ server }: { server: Server }) {
     <SettingsSection title={t`Danger zone`} description={t`Give the server to someone else, or delete it.`}>
       <View style={{ gap: 16 }}>
         <View style={{ gap: 8 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Owner`}
           </AText>
           <RowGroup>
@@ -405,7 +406,7 @@ function ServerOwnership({ server }: { server: Server }) {
           </RowGroup>
         </View>
         <View style={{ gap: 8 }}>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Delete`}
           </AText>
           <RowGroup>
@@ -435,7 +436,7 @@ function ServerOwnership({ server }: { server: Server }) {
       >
         {picked ? (
           <>
-            <AText size={15} line={22} color={palette.fg2}>
+            <AText variant="body" color={palette.fg2}>
               {t`${picked.name} becomes the owner and can remove you. Type the server name to confirm.`}
             </AText>
             {nameField}
@@ -453,7 +454,7 @@ function ServerOwnership({ server }: { server: Server }) {
               testID="transfer-member"
             />
             {searching ? (
-              <AText size={13} line={18} color={palette.muted}>
+              <AText variant="small" color={palette.muted}>
                 {t`Searching…`}
               </AText>
             ) : null}
@@ -476,26 +477,26 @@ function ServerOwnership({ server }: { server: Server }) {
                       alignItems: "center",
                       gap: 12,
                       borderTopWidth: i ? 1 : 0,
-                      borderTopColor: palette.divider,
+                      borderTopColor: palette.borderSubtle,
                       backgroundColor: pressed ? palette.navSelected : "transparent",
                     })}
                   >
                     <Avatar url={u.avatar} name={u.name} size={24} />
                     <View style={{ flex: 1 }}>
-                      <AText autoDir size={15} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                      <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} numberOfLines={1}>
                         {u.name}
                       </AText>
-                      <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={1}>
+                      <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
                         {`@${u.username}`}
                       </AText>
                     </View>
-                    <Icon name="caret-right" size={16} color={palette.muted} />
+                    <Icon name="caret-right" size="md" color={palette.muted} />
                   </Pressable>
                 ))}
               </RowGroup>
             ) : null}
             {error ? (
-              <AText size={13} line={18} color={palette.danger}>
+              <AText variant="small" color={palette.danger}>
                 {error}
               </AText>
             ) : null}

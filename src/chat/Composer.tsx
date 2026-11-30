@@ -6,8 +6,9 @@ import { File, Paths } from "expo-file-system";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
+import Animated, { KeyboardState, Keyframe, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
@@ -21,21 +22,109 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
+import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
 
-import { applyCompletion, findTrigger } from "./autocomplete";
+import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, typedCommand, useChannelCommands, type ApplicationCommand } from "./interactions";
+import { filterCommands } from "./interactions/logic";
+import { applyBuiltin, builtinCommand } from "./format/builtinCommands";
+import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
 import { commandName } from "./interactions/types";
 import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState, splitBySize } from "./limits";
+import { writeLongMessageFile } from "./longMessage/file";
+import { canBecomeFile, type LongMessageRules, messageLength, pastedLongText } from "./longMessage/longMessage";
 import type { OutboxFile } from "./outbox/rules";
 import { sendMessage as queueMessage } from "./outbox/store";
 import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
-import { type Suggestion, Suggestions } from "./Suggestions";
+import { type Suggestion, Suggestions, suggestionsFor } from "./Suggestions";
+import type { ChatPin } from "./keyboardPin";
 import type { PickedFile } from "./upload";
+import { radius } from "@/theme/tokens";
+import { isRTL } from "@/ui/kit/direction";
+
+import { FlockDots } from "./FlockDots";
+import { useLayoutKind } from "@/ui/app/useWide";
+
+/** web zRiseIn: the typing line rises 4 px into place, 160 ms */
+const riseIn = new Keyframe({
+  0: { transform: [{ translateY: 4 }], opacity: 0 },
+  100: { transform: [{ translateY: 0 }], opacity: 1 },
+}).duration(160);
+
+/**
+ * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
+ * with the accent only when there is something to send; it presses to 0.9
+ * (100 ms) and on send the plane flies off up and forward, then comes back
+ * from the other side (280 ms; mirrored in Arabic). Reduce motion: still.
+ */
+function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: boolean; saving: boolean; sendOn: boolean; disabled: boolean; onSend: () => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  const scale = useSharedValue(1);
+  const x = useSharedValue(0);
+  const y = useSharedValue(0);
+  const fade = useSharedValue(1);
+  const press = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  const flight = useAnimatedStyle(() => ({ opacity: fade.get(), transform: [{ translateX: x.get() }, { translateY: y.get() }] }));
+  const fly = () => {
+    if (reduce || editing) return;
+    const ahead = isRTL() ? -5 : 5;
+    x.set(withSequence(withTiming(ahead, { duration: 112 }), withTiming(-ahead, { duration: 0 }), withTiming(0, { duration: 168 })));
+    y.set(withSequence(withTiming(-5, { duration: 112 }), withTiming(5, { duration: 0 }), withTiming(0, { duration: 168 })));
+    fade.set(withSequence(withTiming(0, { duration: 112 }), withTiming(1, { duration: 168 })));
+  };
+  return (
+    <Pressable
+      testID="composer-send"
+      accessibilityRole="button"
+      accessibilityLabel={editing ? t`Save` : t`Send message`}
+      accessibilityState={{ disabled: !sendOn, busy: saving }}
+      disabled={disabled}
+      onPressIn={() => {
+        if (!reduce) scale.set(withTiming(0.9, { duration: 100 }));
+      }}
+      onPressOut={() => scale.set(withTiming(1, { duration: 100 }))}
+      onPress={() => {
+        if (sendOn) fly();
+        onSend();
+      }}
+      style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+    >
+      {({ pressed }) => (
+        // web: the 40 px button fills with the accent only when there is something to send
+        <Animated.View
+          style={[
+            {
+              width: 40,
+              height: 40,
+              borderRadius: radius.md,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
+              opacity: sendOn || saving ? 1 : 0.4,
+            },
+            press,
+          ]}
+        >
+          {saving ? (
+            <ActivityIndicator size="small" color={palette.onAccent} />
+          ) : (
+            <Animated.View style={flight}>
+              <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
+            </Animated.View>
+          )}
+        </Animated.View>
+      )}
+    </Pressable>
+  );
+}
 
 export type ComposerMode = { kind: "reply"; message: Message; mention: boolean } | { kind: "edit"; message: Message } | null;
 
@@ -61,6 +150,14 @@ export type ComposerTools = {
   sendFile: (file: PickedFile) => void;
   /** Close the "+" panel */
   closePanel: () => void;
+  /**
+   * A sheet opens over the box (GIFs, a poll): the space under the box keeps
+   * its height (the keyboard's or the panel's) while the sheet is up, so the
+   * box does not drop behind it; `releaseSpace` when it closes (the keyboard
+   * comes back if it was up).
+   */
+  holdSpace: () => void;
+  releaseSpace: (refocus?: boolean) => void;
 };
 
 type DraftFile = OutboxFile & { id: string };
@@ -98,8 +195,11 @@ function useKeyboardHeight() {
   );
 }
 
-/** The panel's height: the keyboard's, so swapping them moves nothing */
-const panelHeight = (bottomInset: number) => Math.max(260, (lastKeyboard || 300) - bottomInset);
+/** The panel's height: the keyboard's last height over the safe area, so swapping them moves nothing */
+const panelHeight = (keyboardSpace: number, bottomInset: number) => Math.max(260, keyboardSpace > 0 ? keyboardSpace : (lastKeyboard || 300) - bottomInset);
+
+/** A sheet's exit (SheetModal, 250 ms) before the keyboard may come back */
+const AFTER_SHEET_MS = 300;
 
 /** The image on the clipboard, saved as a PNG in the cache (undefined when there is none) */
 async function clipboardImageFile(): Promise<PickedFile | undefined> {
@@ -109,7 +209,7 @@ async function clipboardImageFile(): Promise<PickedFile | undefined> {
   const name = `pasted-${Date.now()}.png`;
   const file = new File(Paths.cache, name);
   file.create();
-  file.write(base64, { encoding: "base64" });
+  file.writeSync(base64, { encoding: "base64" });
   return { uri: file.uri, name, type: "image/png", size: Math.round((base64.length * 3) / 4) };
 }
 
@@ -136,6 +236,7 @@ function durationWords(locale: string, seconds: number) {
 export function ComposerInfo({ channel, onToast }: { channel: Channel | undefined; onToast?: (text: string) => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
   const client = useClient();
   const slow = useSlowmode(channel);
   const typing = useSolid(
@@ -157,29 +258,35 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
   return (
     <View style={{ minHeight: 24, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
       {people.length ? (
-        <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }} accessibilityLiveRegion="polite" testID="typing-line">
+        <Animated.View
+          entering={reduce ? undefined : riseIn}
+          style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 8 }}
+          accessibilityLiveRegion="polite"
+          testID="typing-line"
+        >
+          <FlockDots color={palette.muted} moving />
           <View style={{ flexDirection: "row" }}>
             {people.slice(0, 3).map(([id, name, avatar], i) => (
-              <View key={id} style={{ marginStart: i ? -6 : 0, borderRadius: 9, borderWidth: 1, borderColor: palette.frame }}>
+              <View key={id} style={{ marginStart: i ? -6 : 0, borderRadius: radius.full, borderWidth: 1, borderColor: palette.frame }}>
                 <Avatar url={avatar || undefined} name={name} size={16} />
               </View>
             ))}
           </View>
-          <AText size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <AText variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
             {names.length === 1 ? (
               <Trans>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names[0]}
                 </AText>{" "}
                 is typing…
               </Trans>
             ) : names.length < 5 ? (
               <Trans>
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names.slice(0, -1).join(", ")}
                 </AText>{" "}
                 and{" "}
-                <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+                <AText variant="small" weight="semibold" color={palette.fg2}>
                   {names[names.length - 1]}
                 </AText>{" "}
                 are typing…
@@ -188,7 +295,7 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
               <Trans>Several people are typing…</Trans>
             )}
           </AText>
-        </View>
+        </Animated.View>
       ) : (
         <View style={{ flex: 1 }} />
       )}
@@ -201,8 +308,8 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
           hitSlop={{ top: 10, bottom: 10 }}
           style={{ flexDirection: "row", alignItems: "center", gap: 4 }}
         >
-          <Icon name="clock" size={14} color={slow.left ? palette.warningText : palette.muted} />
-          <AText size={12} line={16} weight="semibold" color={slow.left ? palette.warningText : palette.muted} style={{ fontVariant: ["tabular-nums"] }}>
+          <Icon name="clock" size="sm" color={slow.left ? palette.warningText : palette.muted} />
+          <AText variant="caption" weight="semibold" color={slow.left ? palette.warningText : palette.muted} style={{ fontVariant: ["tabular-nums"] }}>
             {slow.immune ? t`Slowmode immune` : slow.left > 0 ? digitalTime(slow.left) : t`Slowmode is enabled.`}
           </AText>
         </Pressable>
@@ -227,17 +334,17 @@ function ReplyBar({ message, mention, self, onToggle, onDismiss }: { message: Me
   return (
     <View
       testID="composer-reply-bar"
-      style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: 10, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
     >
-      <AText size={13} line={20} color={palette.fg2}>
+      <AText variant="smallLoose" color={palette.fg2}>
         {t`Replying to`}
       </AText>
       <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }}>
         <Avatar url={f?.avatar} name={f?.name} size={16} />
-        <AText autoDir size={13} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "50%" }}>
+        <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "50%" }}>
           {f?.name ?? ""}
         </AText>
-        <AText autoDir size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <AText autoDir variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
           {f?.text || (f?.files ? t`Sent an attachment` : "")}
         </AText>
       </View>
@@ -254,14 +361,14 @@ function ReplyBar({ message, mention, self, onToggle, onDismiss }: { message: Me
           }}
           style={{ minWidth: 44, height: 44, paddingHorizontal: 4, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4 }}
         >
-          <Icon name="at" size={16} color={mention ? palette.accentText : palette.muted} />
-          <AText size={12} line={16} weight="semibold" color={mention ? palette.accentText : palette.muted}>
+          <Icon name="at" size="md" color={mention ? palette.accentText : palette.muted} />
+          <AText variant="caption" weight="semibold" color={mention ? palette.accentText : palette.muted}>
             {mention ? t`On` : t`Off`}
           </AText>
         </Pressable>
       ) : null}
       <Pressable testID="composer-mode-cancel" accessibilityRole="button" accessibilityLabel={t`Cancel`} onPress={onDismiss} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x-circle" size={18} color={palette.muted} />
+        <Icon name="x-circle" size="menu" color={palette.muted} />
       </Pressable>
     </View>
   );
@@ -272,7 +379,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
-    <View testID="composer-files" style={{ padding: 10, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.floating }}>
+    <View testID="composer-files" style={{ padding: 10, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.floating }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={{ gap: 10, alignItems: "stretch" }}>
         {files.map((f, i) => {
           const image = f.type.startsWith("image/");
@@ -280,33 +387,33 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
           const ext = f.name.includes(".") ? f.name.split(".").pop()!.slice(0, 5) : "";
           return (
             <View key={f.id} style={{ flexDirection: "row", gap: 10 }}>
-              {i === max ? <View aria-hidden style={{ width: 2, borderRadius: 2, backgroundColor: palette.borderStrong }} /> : null}
+              {i === max ? <View aria-hidden style={{ width: 2, borderRadius: radius.bar, backgroundColor: palette.borderStrong }} /> : null}
               <View
                 testID={`composer-file-${i}`}
                 accessibilityHint={i >= max ? t`Sent in the next message` : undefined}
-                style={{ width: 164, padding: 6, gap: 2, borderRadius: 10, backgroundColor: palette.field, opacity: i >= max ? 0.45 : 1 }}
+                style={{ width: 164, padding: 6, gap: 2, borderRadius: radius.md, backgroundColor: palette.field, opacity: i >= max ? 0.45 : 1 }}
               >
-                <View style={{ height: 104, marginBottom: 6, borderRadius: 7, overflow: "hidden", backgroundColor: palette.navHover, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ height: 104, marginBottom: 6, borderRadius: radius.row, overflow: "hidden", backgroundColor: palette.navHover, alignItems: "center", justifyContent: "center" }}>
                   {image || video ? (
                     <Image source={{ uri: f.uri }} style={{ width: "100%", height: "100%" }} contentFit="cover" blurRadius={f.spoiler ? 18 : 0} accessibilityIgnoresInvertColors />
                   ) : (
                     <View style={{ alignItems: "center", gap: 6 }}>
-                      <Icon name={f.type.startsWith("audio/") ? "music-note" : f.type.startsWith("text/") ? "file-text" : "file"} size={28} color={palette.iconNeutral} />
+                      <Icon name={f.type.startsWith("audio/") ? "music-note" : f.type.startsWith("text/") ? "file-text" : "file"} size="hero" color={palette.iconNeutral} />
                       {ext ? (
-                        <AText size={11} line={14} weight="bold" color={palette.muted}>
+                        <AText variant="micro" weight="bold" color={palette.muted}>
                           {ext}
                         </AText>
                       ) : null}
                     </View>
                   )}
                   {video ? (
-                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: 17, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
-                      <Icon name="play" size={14} color={palette.onOverlay} />
+                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
+                      <Icon name="play" size="sm" color={palette.onOverlay} />
                     </View>
                   ) : null}
                   {f.spoiler ? (
-                    <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.overlayScrim }}>
-                      <AText size={11} line={14} weight="bold" color={palette.onOverlay}>
+                    <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+                      <AText variant="micro" weight="bold" color={palette.onOverlay}>
                         {t`Spoiler`}
                       </AText>
                     </View>
@@ -319,9 +426,9 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                       accessibilityLabel={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
                       onPress={() => onSpoiler(f.id)}
                       hitSlop={9}
-                      style={{ position: "absolute", top: 6, start: 6, width: 26, height: 26, borderRadius: 13, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
+                      style={{ position: "absolute", top: 6, start: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
                     >
-                      <Icon name={f.spoiler ? "eye" : "eye-slash"} size={14} color={palette.onOverlay} />
+                      <Icon name={f.spoiler ? "eye" : "eye-slash"} size="sm" color={palette.onOverlay} />
                     </Pressable>
                   ) : null}
                   <Pressable
@@ -330,15 +437,15 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     accessibilityLabel={t`Remove ${f.name}`}
                     onPress={() => onRemove(f.id)}
                     hitSlop={9}
-                    style={{ position: "absolute", top: 6, end: 6, width: 26, height: 26, borderRadius: 13, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
+                    style={{ position: "absolute", top: 6, end: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
                   >
-                    <Icon name="x" size={14} color={palette.onOverlay} />
+                    <Icon name="x" size="sm" color={palette.onOverlay} />
                   </Pressable>
                 </View>
-                <AText autoDir size={13} line={17} weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
+                <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
                   {f.name}
                 </AText>
-                <AText size={12} line={15} color={palette.muted} style={{ paddingHorizontal: 2 }}>
+                <AText variant="caption" color={palette.muted} style={{ paddingHorizontal: 2 }}>
                   {humanFileSize(f.size ?? 0)}
                 </AText>
               </View>
@@ -351,9 +458,9 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
             accessibilityRole="button"
             accessibilityLabel={t`Add file`}
             onPress={onAdd}
-            style={({ pressed }) => ({ width: 64, borderRadius: 10, borderWidth: 1.5, borderStyle: "dashed", borderColor: pressed ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" })}
+            style={({ pressed }) => ({ width: 64, borderRadius: radius.md, borderWidth: 1.5, borderStyle: "dashed", borderColor: pressed ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" })}
           >
-            <Icon name="plus" size={22} color={palette.muted} />
+            <Icon name="plus" size="xl" color={palette.muted} />
           </Pressable>
         ) : null}
       </ScrollView>
@@ -373,15 +480,15 @@ function AddTile({ id, icon, label, onPress }: { id: string; icon: IconName; lab
         width: "31.5%",
         height: 84,
         padding: 8,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: pressed ? palette.navSelected : palette.field,
         alignItems: "center",
         justifyContent: "center",
         gap: 6,
       })}
     >
-      <Icon name={icon} size={24} color={palette.fg} />
-      <AText size={13} line={17} weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
+      <Icon name={icon} size="xxl" color={palette.fg} />
+      <AText variant="small" weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
         {label}
       </AText>
     </Pressable>
@@ -403,8 +510,13 @@ function AddTile({ id, icon, label, onPress }: { id: string; icon: IconName; lab
  * Blocked states (timed out, announcement channel, no permission) show in
  * the box itself.
  *
+ * The app's own commands (/shrug, /me…) change the text as it is sent, and
+ * show in the list while the command word is typed (web builtinCommands).
+ *
  * Slots: `actions` adds tiles to the "+" panel, `accessory` draws above
- * the box (the voice recorder), `idleButton` takes Send's place while
+ * the box, `replacement` takes the box's place with its size and look (the
+ * voice recorder; the box stays mounted under it, so nothing typed is
+ * lost), `idleButton` takes Send's place while
  * there is nothing to send (the microphone), `onTools` hands the
  * composer's tools out.
  */
@@ -417,8 +529,11 @@ export function Composer({
   onSent,
   actions,
   accessory,
+  replacement,
   idleButton,
   onTools,
+  onEditLast,
+  pin,
 }: {
   channel: Channel;
   placeholder: string;
@@ -428,9 +543,15 @@ export function Composer({
   onSent: () => void;
   actions?: ComposerAction[];
   accessory?: ReactNode;
+  /** drawn in the box's place, over it (web: the docked voice recorder) */
+  replacement?: ReactNode;
   /** drawn in Send's place while the box is empty and has no files (web: the microphone) */
   idleButton?: ReactNode;
   onTools?: (tools: ComposerTools) => void;
+  /** Up arrow in an empty box (a hardware keyboard): edit your last message (web onEditLastMessage) */
+  onEditLast?: () => void;
+  /** the chat list's pin (chat/keyboardPin): it follows the space under the box frame by frame */
+  pin?: ChatPin;
 }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
@@ -494,43 +615,145 @@ export function Composer({
   const maxLength = limits?.message_length ?? DEFAULT_MESSAGE_LENGTH;
   const maxFiles = limits?.message_attachments ?? DEFAULT_ATTACHMENTS;
   const maxSize = limits?.file_upload_size_limits?.attachments;
-  const length = lengthState(text.length, maxLength);
-  const over = text.length - maxLength;
+  // counted as the server counts (characters, not UTF-16 units: an emoji is one)
+  const textLength = messageLength(text);
+  const length = lengthState(textLength, maxLength);
+  const over = textLength - maxLength;
   const tooLong = length.show && length.over;
+  /** What decides whether text may become `message.txt` here (web longMessageRules) */
+  const longRules: LongMessageRules = {
+    maxLength,
+    canUpload: !!rules?.upload && !editing && !blocked,
+    maxFileSize: maxSize ?? Number.POSITIVE_INFINITY,
+    filesInDraft: files.length,
+    maxFiles,
+  };
+  const canSendAsFile = tooLong && canBecomeFile(text, longRules);
   const ready = (text.trim().length > 0 || files.length > 0) && !saving && !tooLong && !slow.left && !blocked;
 
   // slash commands: the list while the text is "/" and one word
   const query = !editing ? slashQuery(text) : undefined;
   const commands = useChannelCommands(client, rules?.shape, query !== undefined || text.startsWith("/") || commandSheet);
-  const trigger = useMemo(
+  const mentionTrigger = useMemo(
     () => (focused && query === undefined && selection.start === selection.end ? findTrigger(text, selection.end) : undefined),
     [focused, query, text, selection.start, selection.end],
   );
+  // the app's own commands while only the command word is typed (web CommandPicker builtins)
+  const builtinTrigger = useMemo(() => (focused && query !== undefined ? slashTrigger(text) : undefined), [focused, query, text]);
+  const trigger = builtinTrigger ?? mentionTrigger;
+  // the bots' list goes when it has nothing for the word and the app's commands do
+  const botMatches = useMemo(
+    () => (commands.list && query !== undefined ? filterCommands(commands.list.commands, query, (c) => commandName(c, i18n.locale)).length : undefined),
+    [commands.list, query, i18n.locale],
+  );
+  const showBotCommands = query !== undefined && focused && !(builtinTrigger && commands.status !== "loading" && commands.status !== "error" && !botMatches);
 
-  // the keyboard's space under the box, frame by frame; the panel takes it when open
-  const keyboard = useAnimatedKeyboard();
-  const panel = useSharedValue(0);
+  // the keyboard's space under the box, frame by frame; the panel takes it when open.
+  // Android is edge-to-edge (SDK 58): the same options as every other keyboard reader,
+  // so the height counts from the screen bottom like on iOS and the window is left alone
+  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const ownPanel = useSharedValue(0);
+  const panel = pin?.panel ?? ownPanel;
   const bottomInset = insets.bottom;
-  const space = useAnimatedStyle(() => ({ height: Math.max(keyboard.height.get() - bottomInset, panel.get()) }));
-  const panelH = panelHeight(bottomInset);
+  const space = useAnimatedStyle(() => ({ height: composerSpace(keyboard.height.get(), panel.get(), bottomInset) }));
+  // the keyboard's last settled height over the safe area (the panel takes exactly that)
+  const keyboardSpace = useSharedValue(0);
+  // the keyboard is coming up in the panel's place: the panel's space goes once it is covered
+  const handOver = useSharedValue(false);
+  // the tiles stay drawn while their space closes, so it does not go blank first
+  const [lingering, setLingering] = useState(false);
+  const OPEN = KeyboardState.OPEN;
+  useAnimatedReaction(
+    () => ({ h: keyboard.height.get(), open: keyboard.state.get() === OPEN }),
+    ({ h, open }) => {
+      if (open && h - bottomInset > 0) keyboardSpace.set(h - bottomInset);
+      if (!handOver.get()) return;
+      if (keyboardCoversPanel(h, bottomInset, panel.get(), open)) {
+        handOver.set(false);
+        // covered: drop it at once; a smaller keyboard (a hardware keyboard's bar): ease down to it
+        panel.set(h - bottomInset >= panel.get() - 0.5 || reduceMotion ? 0 : withTiming(0, { duration: 250 }));
+        scheduleOnRN(setLingering, false);
+      }
+    },
+    [bottomInset, reduceMotion],
+  );
+  const [panelH, setPanelH] = useState(() => panelHeight(0, bottomInset));
 
   const openPanel = () => {
     setPasteHidden(false);
     void Clipboard.hasImageAsync().then(setClipboardImage, () => setClipboardImage(false));
+    handOver.set(false);
+    const h = panelHeight(keyboardSpace.get(), bottomInset);
+    setPanelH(h);
     if (Keyboard.isVisible()) {
       // the panel takes the keyboard's place without a jump
-      panel.set(panelH);
+      panel.set(h);
       Keyboard.dismiss();
-    } else panel.set(reduceMotion ? panelH : withTiming(panelH, { duration: 250 }));
+    } else panel.set(reduceMotion ? h : withTiming(h, { duration: 250 }));
     setAdding(true);
   };
   const closePanel = useCallback(
     (forKeyboard = false) => {
       setAdding(false);
-      // when the keyboard comes up in its place, the space shrinks once it is there
-      if (!forKeyboard) panel.set(reduceMotion ? 0 : withTiming(0, { duration: 250 }));
+      if (panel.get() <= 0) return;
+      setLingering(true);
+      if (forKeyboard) {
+        // the keyboard comes up in its place: the space goes once the keyboard covers it
+        handOver.set(true);
+        return;
+      }
+      handOver.set(false);
+      if (reduceMotion) {
+        panel.set(0);
+        setLingering(false);
+      } else {
+        panel.set(
+          withTiming(0, { duration: 250 }, (done) => {
+            if (done) scheduleOnRN(setLingering, false);
+          }),
+        );
+      }
     },
-    [panel, reduceMotion],
+    [panel, handOver, reduceMotion],
+  );
+
+  // a sheet over the box (emoji, GIFs, commands, a poll): the space under the box keeps its height
+  // while it is up, and the keyboard comes back afterwards if it was up
+  const heldFrom = useRef<"keyboard" | "panel" | null>(null);
+  const holdSpace = useCallback(() => {
+    const keyboardUp = Keyboard.isVisible();
+    const now = composerSpace(keyboard.height.get(), panel.get(), bottomInset);
+    setAdding(false);
+    handOver.set(false);
+    if (now <= 0) {
+      heldFrom.current = null;
+      return;
+    }
+    heldFrom.current = keyboardUp ? "keyboard" : "panel";
+    setLingering(!keyboardUp);
+    panel.set(now);
+    if (keyboardUp) Keyboard.dismiss();
+  }, [keyboard, panel, handOver, bottomInset]);
+  const releaseSpace = useCallback(
+    (refocus = true) => {
+      const from = heldFrom.current;
+      heldFrom.current = null;
+      if (!from) return;
+      if (from === "keyboard" && refocus) {
+        // after the sheet's exit (one Modal at a time on iOS); the keyboard takes the held space over
+        setTimeout(() => {
+          handOver.set(true);
+          input.current?.focus();
+          // the keyboard did not come (the screen moved on): let the space go
+          setTimeout(() => {
+            if (!Keyboard.isVisible() && heldFrom.current === null) closePanel();
+          }, 700);
+        }, AFTER_SHEET_MS);
+        return;
+      }
+      closePanel();
+    },
+    [handOver, closePanel],
   );
   useEffect(() => {
     const listener = () => closePanel();
@@ -539,10 +762,6 @@ export function Composer({
       panelListeners.delete(listener);
     };
   }, [closePanel]);
-  useEffect(() => {
-    // the keyboard is up: the panel's space is not needed any more
-    if (keyboardHeight > 0) panel.set(0);
-  }, [keyboardHeight, panel]);
 
   function change(value: string) {
     setText(value);
@@ -558,10 +777,10 @@ export function Composer({
       if (tooLarge.length === 1) {
         const file = tooLarge[0];
         const fileSize = humanFileSize(file.size ?? 0);
-        setError(t`The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`);
+        setError(t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`);
       } else {
         const rejectedFiles = tooLarge;
-        setError(t`${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`);
+        setError(t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`);
       }
     } else setError(null);
     setFiles((list) => [...list, ...ok.filter((x) => !list.some((y) => y.uri === x.uri)).map((f) => ({ ...f, id: `${f.uri}#${Math.random().toString(36).slice(2)}` }))]);
@@ -622,19 +841,46 @@ export function Composer({
     setCommand(c);
   }
 
+  /** A long text as `message.txt` in the tray (undefined when it stays text) */
+  function textAsFile(value: string): PickedFile | undefined {
+    if (!canBecomeFile(value, longRules)) return undefined;
+    const file = writeLongMessageFile(value);
+    if (file) addFiles([file]);
+    return file;
+  }
+
+  /**
+   * The whole message, too long to send, becomes `message.txt`; the box is
+   * emptied and the file waits to be sent (or removed) like any other (web sendAsFile)
+   */
+  function sendAsFile(): boolean {
+    if (!textAsFile(text)) return false;
+    change("");
+    setSelection({ start: 0, end: 0 });
+    haptics.light();
+    AccessibilityInfo.announceForAccessibility(t`Your message was turned into the file message.txt.`);
+    input.current?.focus();
+    return true;
+  }
+
   async function send(extra: PickedFile[] = []) {
     if (blocked || saving || slow.left) return;
+    // too long to send as a message: Enter turns it into message.txt first
+    if (!extra.length && tooLong && sendAsFile()) return;
     // a slash command named in full runs instead of being sent as text
     if (!editing && text.startsWith("/") && !extra.length && !files.length && commands.list) {
       const named = typedCommand(text, commands.list.commands, (c) => commandName(c, i18n.locale));
       if (named) return chooseCommand(named);
-      if (slashQuery(text) !== undefined && !slashNote) {
+      if (slashQuery(text) !== undefined && !slashNote && !builtinCommand(text)) {
         setSlashNote(t`No command has this name. Press Enter again to send it as a message.`);
         return;
       }
     }
     const withExtra = extra.length > 0 && !editing && !tooLong;
     if (!ready && !withExtra) return;
+    // the app's own commands change the text first; one that needs text and has none sends nothing
+    const own = editing ? undefined : applyBuiltin(text.trim());
+    if (own === "" && !extra.length) return;
     setError(null);
     if (editing) {
       setSaving(true);
@@ -652,7 +898,7 @@ export function Composer({
       return;
     }
     const all: OutboxFile[] = [...files, ...extra].slice(0, maxFiles).map((f) => ({ uri: f.uri, name: f.name, type: f.type, size: f.size, spoiler: (f as DraftFile).spoiler }));
-    const content = text.trim();
+    const content = own || text.trim();
     const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
     // the box empties at once; the message shows in the chat as "Sending…"
     setText("");
@@ -666,12 +912,58 @@ export function Composer({
   }
 
   function onChangeText(value: string) {
+    // pasted text that would make the message too long becomes message.txt, as on Discord; the
+    // text already in the box stays (a paste is known by the jump, see longMessage PASTE_MIN_CHARS)
+    const pasted = pastedLongText(text, value, longRules);
+    if (pasted && textAsFile(pasted.inserted)) {
+      const kept = pasted.before + pasted.after;
+      const cursor = pasted.before.length;
+      change(kept);
+      setSelection({ start: cursor, end: cursor });
+      requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
+      haptics.light();
+      AccessibilityInfo.announceForAccessibility(t`The pasted text was added as the file message.txt.`);
+      return;
+    }
     change(value);
     // tell others we are typing, at most every 3 seconds
     const at = Date.now();
     if (value && at - typingSent.current > 3000) {
       typingSent.current = at;
       channel.startTyping?.();
+    }
+  }
+
+  /**
+   * A hardware keyboard, as on the web (TextEditor2): Enter sends (inside a
+   * ``` code block it starts a new line), Shift+Enter starts a new line, Up
+   * in an empty box edits your last message, Escape leaves a reply or an
+   * edit, Tab takes the first suggestion. Only the web build gets these
+   * keys: on iOS and Android a TextInput reports only the typed character
+   * (Return is "Enter" from the on-screen keyboard too, without Shift), and
+   * no Escape, arrows or Tab, so there Return keeps starting a new line.
+   */
+  function onHardwareKey(e: { nativeEvent: unknown; preventDefault?: () => void }) {
+    const key = e.nativeEvent as { key: string; shiftKey?: boolean; isComposing?: boolean; ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean };
+    if (key.isComposing) return;
+    const stop = () => (e as { preventDefault?: () => void }).preventDefault?.();
+    if (key.key === "Enter" && !key.shiftKey) {
+      const before = text.slice(0, selection.start);
+      if ((before.match(/```/g)?.length ?? 0) % 2 === 1) return;
+      stop();
+      void send();
+    } else if (key.key === "ArrowUp" && !text && !editing && onEditLast && !key.shiftKey) {
+      stop();
+      onEditLast();
+    } else if (key.key === "Escape" && mode) {
+      stop();
+      if (mode.kind === "edit") setText("");
+      onClearMode();
+    } else if (key.key === "Tab" && !key.shiftKey && trigger) {
+      const first = suggestionsFor(client, channel, trigger)[0];
+      if (!first) return;
+      stop();
+      pickSuggestion(first);
     }
   }
 
@@ -704,15 +996,33 @@ export function Composer({
     },
     sendFile: (file) => void send([file]),
     closePanel: () => closePanel(),
+    holdSpace,
+    releaseSpace,
   };
 
   useEffect(() => {
     onTools?.(tools);
   });
 
+  // a command mention tapped in a message (web requestedCommand): its form opens, or the list shows it
+  const latest = useRef({ list: commands.list, chooseCommand, change });
+  useEffect(() => {
+    latest.current = { list: commands.list, chooseCommand, change };
+  });
+  useEffect(() => {
+    if (editing) return;
+    return onCommandRequest((request) => {
+      const { list, chooseCommand: choose, change: write } = latest.current;
+      const found = list?.commands.find((c) => c._id === request.id);
+      if (found) return choose(found);
+      write(`/${request.name}`);
+      input.current?.focus();
+    });
+  }, [editing]);
+
   /** The commands sheet (the "+" tile and the row button); typing "/" keeps the list above the box */
   function openCommands() {
-    closePanel();
+    holdSpace();
     Keyboard.dismiss();
     setCommandSheet(true);
   }
@@ -720,6 +1030,8 @@ export function Composer({
   /** A command picked in the sheet: the sheet leaves first, then it runs or its form opens */
   function pickFromSheet(c: ApplicationCommand) {
     setCommandSheet(false);
+    // a command runs or its form opens: the keyboard does not come back
+    releaseSpace(false);
     // one Modal at a time on iOS: the form opens once the sheet's exit ran (MessageSheet afterSheet)
     setTimeout(() => chooseCommand(c), 280);
   }
@@ -764,8 +1076,11 @@ export function Composer({
   const visible = window.height - insets.top - (keyboardHeight || (adding ? panelH + bottomInset : 0));
   const maxInput = Math.max(44, Math.floor(visible * (crowded ? 0.2 : 0.4)) - 16);
   const sendOn = ready;
-  // nothing typed or attached: the microphone instead of Send (web draftEmpty)
-  const idle = !!idleButton && !text.trim() && !files.length && !editing && !saving;
+  const layoutKind = useLayoutKind();
+  // nothing typed or attached: the microphone instead of Send (web draftEmpty), on a tablet only. A
+  // phone keeps Send in its place and records from the "+" panel's Voice message (web Composition:
+  // the inline microphone is `!phone`; the phone's send button stays), whatever the server's voice_clips
+  const idle = layoutKind !== "phone" && !!idleButton && !text.trim() && !files.length && !editing && !saving;
   const replySelf = mode?.kind === "reply" && mode.message.authorId === client.user?.id;
   const showPasteChip = focused && clipboardImage && !pasteHidden && !text && !files.length && !!rules?.upload && !editing;
 
@@ -796,9 +1111,9 @@ export function Composer({
         {mode?.kind === "reply" ? (
           <ReplyBar message={mode.message} mention={mode.mention} self={replySelf} onToggle={onToggleMention} onDismiss={onClearMode} />
         ) : mode?.kind === "edit" ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: 10, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}>
-            <Icon name="pencil-simple" size={16} color={palette.muted} />
-            <AText size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}>
+            <Icon name="pencil-simple" size="md" color={palette.muted} />
+            <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
               {t`Edit message`}
             </AText>
             <Pressable
@@ -811,15 +1126,12 @@ export function Composer({
               }}
               style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
             >
-              <Icon name="x-circle" size={18} color={palette.muted} />
+              <Icon name="x-circle" size="menu" color={palette.muted} />
             </Pressable>
           </View>
         ) : null}
-        {query !== undefined && focused ? (
-          <CommandPicker load={commands} query={query} mediaUrl={client.configuration?.features?.autumn?.url} onPick={chooseCommand} />
-        ) : trigger ? (
-          <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} />
-        ) : null}
+        {showBotCommands ? <CommandPicker load={commands} query={query} mediaUrl={client.configuration?.features?.autumn?.url} onPick={chooseCommand} /> : null}
+        {trigger ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
         {accessory}
         {showPasteChip ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
@@ -827,215 +1139,185 @@ export function Composer({
               testID="composer-paste-image"
               accessibilityRole="button"
               onPress={() => void pasteImage()}
-              style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: 999, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
+              style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: radius.full, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
             >
-              <Icon name="image" size={16} color={palette.fg} />
-              <AText size={13} line={18} weight="semibold" color={palette.fg}>
+              <Icon name="image" size="md" color={palette.fg} />
+              <AText variant="small" weight="semibold" color={palette.fg}>
                 {t`Paste image`}
               </AText>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={() => setPasteHidden(true)} style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="x" size={14} color={palette.muted} />
+              <Icon name="x" size="sm" color={palette.muted} />
             </Pressable>
           </View>
         ) : null}
         {tooLong ? (
-          <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: palette.field }}>
-            <Icon name="warning" size={18} color={palette.danger} />
-            <AText size={14} line={20} color={palette.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+          <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
+            <Icon name="warning" size="menu" color={palette.danger} />
+            <AText variant="label" color={palette.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
               <Plural
                 value={over}
                 one={`This message is too long. Remove # character to send it (up to ${maxLength}).`}
                 other={`This message is too long. Remove # characters to send it (up to ${maxLength}).`}
               />
             </AText>
+            {canSendAsFile ? <Button testID="composer-send-as-file" variant="outline" size="sm" label={t`Send as a file`} onPress={() => void sendAsFile()} /> : null}
           </View>
         ) : null}
         {slashNote || error ? (
-          <AText size={13} line={18} color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
+          <AText variant="small" color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
             {error ?? slashNote}
           </AText>
         ) : null}
-        <View
-          style={{
-            // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
-            minHeight: 56,
-            paddingVertical: 5,
-            paddingHorizontal: 5,
-            borderRadius: 12,
-            borderWidth: 1,
-            borderColor: focused ? palette.accent : palette.borderSoft,
-            backgroundColor: palette.field,
-            flexDirection: "row",
-            alignItems: "flex-end",
-            gap: 2,
-            shadowColor: palette.shadow,
-            shadowOpacity: palette.dark ? 0.25 : 0.08,
-            shadowRadius: 12,
-            shadowOffset: { width: 0, height: 4 },
-          }}
-        >
-          {blocked ? (
-            <>
-              <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                <Icon name="prohibit" size={20} color={palette.muted} />
-              </View>
-              <AText testID="composer-blocked" size={14} line={20} color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
-                {blocked === "timeout"
-                  ? t`You are timed out and can't send messages right now.`
-                  : blocked === "announcement"
-                    ? t`This is an announcement channel. Only people who can manage messages post here.`
-                    : t`You don't have permission to send messages in this channel.`}
-              </AText>
-            </>
-          ) : (
-            <>
-              {!editing ? (
-                <Pressable
-                  testID="composer-add"
-                  accessibilityRole="button"
-                  accessibilityLabel={adding ? t`Close` : t`Add`}
-                  accessibilityState={{ expanded: adding }}
-                  onPress={() => {
-                    haptics.selection();
-                    if (adding) {
-                      closePanel(true);
-                      input.current?.focus();
-                    } else openPanel();
-                  }}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
-                >
-                  <Icon name="plus" size={22} color={palette.iconMuted} />
-                </Pressable>
-              ) : (
-                <View style={{ width: 8 }} />
-              )}
-              <TextInput
-                ref={input}
-                testID="composer-input"
-                value={text}
-                onChangeText={onChangeText}
-                onSelectionChange={(e) => setSelection(e.nativeEvent.selection)}
-                placeholder={placeholder}
-                placeholderTextColor={palette.muted}
-                accessibilityLabel={placeholder}
-                selectionColor={palette.accent}
-                cursorColor={palette.accent}
-                multiline
-                scrollEnabled
-                // a chat: Return starts a new line (iMessage); sentences start capitalised; the keyboard follows the theme
-                returnKeyType="default"
-                submitBehavior="newline"
-                autoCapitalize="sentences"
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                // a hardware keyboard in the web build: Enter sends, Shift+Enter starts a new line
-                onKeyPress={
-                  Platform.OS === "web"
-                    ? (e) => {
-                        const key = e.nativeEvent as unknown as { key: string; shiftKey?: boolean };
-                        if (key.key === "Enter" && !key.shiftKey) {
-                          (e as unknown as { preventDefault?: () => void }).preventDefault?.();
-                          void send();
-                        }
-                      }
-                    : undefined
-                }
-                rows={Platform.OS === "web" ? 1 : undefined}
-                onFocus={() => {
-                  setFocused(true);
-                  if (adding) closePanel(true);
-                }}
-                onBlur={() => setFocused(false)}
-                style={{
-                  flex: 1,
-                  maxHeight: maxInput,
-                  minHeight: 44,
-                  paddingTop: 12,
-                  paddingBottom: 12,
-                  paddingHorizontal: 4,
-                  fontSize: 16,
-                  lineHeight: 20,
-                  color: palette.fg,
-                  fontFamily: fontFamily(i18n.locale),
-                  // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)
-                  ...inputDirStyle(text),
-                  textAlignVertical: "center",
-                }}
-              />
-              {rules?.botDm && !editing ? (
-                <Pressable
-                  testID="composer-commands"
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Commands`}
-                  onPress={() => {
-                    haptics.selection();
-                    openCommands();
-                  }}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-                >
-                  <Icon name="terminal" size={22} color={palette.iconMuted} />
-                </Pressable>
-              ) : null}
-              <Pressable
-                testID="composer-emoji"
-                accessibilityRole="button"
-                accessibilityLabel={t`Open emoji picker`}
-                onPress={() => {
-                  closePanel();
-                  setEmoji(true);
-                }}
-                style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-              >
-                <Icon name="smiley" size={22} color={palette.iconMuted} />
-              </Pressable>
-              <View style={{ alignItems: "center" }}>
-                {length.show ? (
-                  <AText testID="composer-length" size={11} line={16} weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
-                    {length.wayOver ? t`Too long` : String(length.left).replace("-", "−")}
-                  </AText>
-                ) : null}
-                {idle ? (
-                  idleButton
+        <View>
+          <View
+            // while the recorder is in its place the box stays mounted (a held microphone keeps its touch) but unseen
+            importantForAccessibility={replacement ? "no-hide-descendants" : "auto"}
+            accessibilityElementsHidden={!!replacement}
+            style={{
+              opacity: replacement ? 0 : 1,
+              // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
+              minHeight: 56,
+              paddingVertical: 5,
+              paddingHorizontal: 5,
+              borderRadius: radius.card,
+              borderWidth: 1,
+              borderColor: focused ? palette.accent : palette.borderSoft,
+              backgroundColor: palette.field,
+              flexDirection: "row",
+              alignItems: "flex-end",
+              gap: 2,
+              shadowColor: palette.shadow,
+              shadowOpacity: palette.dark ? 0.25 : 0.08,
+              shadowRadius: 12,
+              shadowOffset: { width: 0, height: 4 },
+            }}
+          >
+            {blocked ? (
+              <>
+                <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+                  <Icon name="prohibit" size="lg" color={palette.muted} />
+                </View>
+                <AText testID="composer-blocked" variant="label" color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
+                  {blocked === "timeout"
+                    ? t`You are timed out and can't send messages right now.`
+                    : blocked === "announcement"
+                      ? t`This is an announcement channel. Only people who can manage messages post here.`
+                      : t`You don't have permission to send messages in this channel.`}
+                </AText>
+              </>
+            ) : (
+              <>
+                {!editing ? (
+                  <Pressable
+                    testID="composer-add"
+                    accessibilityRole="button"
+                    accessibilityLabel={adding ? t`Close` : t`Add`}
+                    accessibilityState={{ expanded: adding }}
+                    onPress={() => {
+                      haptics.selection();
+                      if (adding) {
+                        closePanel(true);
+                        input.current?.focus();
+                      } else openPanel();
+                    }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
+                  >
+                    <Icon name="plus" size="xl" color={palette.iconMuted} />
+                  </Pressable>
                 ) : (
+                  <View style={{ width: 8 }} />
+                )}
+                <TextInput
+                  ref={input}
+                  testID="composer-input"
+                  value={text}
+                  onChangeText={onChangeText}
+                  onSelectionChange={(e) => setSelection(e.nativeEvent.selection)}
+                  placeholder={placeholder}
+                  placeholderTextColor={palette.muted}
+                  accessibilityLabel={placeholder}
+                  selectionColor={palette.accent}
+                  cursorColor={palette.accent}
+                  multiline
+                  scrollEnabled
+                  // a chat: Return starts a new line (iMessage); sentences start capitalised; the keyboard follows the theme
+                  returnKeyType="default"
+                  submitBehavior="newline"
+                  autoCapitalize="sentences"
+                  keyboardAppearance={palette.dark ? "dark" : "light"}
+                  // a hardware keyboard (web build): see onHardwareKey
+                  onKeyPress={Platform.OS === "web" ? onHardwareKey : undefined}
+                  rows={Platform.OS === "web" ? 1 : undefined}
+                  onFocus={() => {
+                    setFocused(true);
+                    if (adding) closePanel(true);
+                  }}
+                  onBlur={() => setFocused(false)}
+                  style={{
+                    flex: 1,
+                    maxHeight: maxInput,
+                    minHeight: 44,
+                    paddingTop: 12,
+                    paddingBottom: 12,
+                    paddingHorizontal: 4,
+                    fontSize: 16,
+                    lineHeight: 20,
+                    color: palette.fg,
+                    fontFamily: fontFamily(i18n.locale),
+                    // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)
+                    ...inputDirStyle(text),
+                    textAlignVertical: "center",
+                  }}
+                />
+                {rules?.botDm && !editing ? (
+                  <Pressable
+                    testID="composer-commands"
+                    accessibilityRole="button"
+                    accessibilityLabel={t`Commands`}
+                    onPress={() => {
+                      haptics.selection();
+                      openCommands();
+                    }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+                  >
+                    <Icon name="terminal" size="xl" color={palette.iconMuted} />
+                  </Pressable>
+                ) : null}
                 <Pressable
-                  testID="composer-send"
+                  testID="composer-emoji"
                   accessibilityRole="button"
-                  accessibilityLabel={editing ? t`Save` : t`Send message`}
-                  accessibilityState={{ disabled: !sendOn, busy: saving }}
-                  disabled={!sendOn && !(text.startsWith("/") && !editing)}
-                  onPress={() => void send()}
+                  accessibilityLabel={t`Open emoji picker`}
+                  onPress={() => {
+                    // the picker opens over the box; the box stays where it is behind it
+                    holdSpace();
+                    setEmoji(true);
+                  }}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  {({ pressed }) => (
-                    // web: the 40 px button fills with the accent only when there is something to send
-                    <View
-                      style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: 10,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
-                        opacity: sendOn || saving ? 1 : 0.4,
-                      }}
-                    >
-                      {saving ? (
-                        <ActivityIndicator size="small" color={palette.onAccent} />
-                      ) : (
-                        <Icon name={editing ? "check" : "paper-plane-tilt"} size={22} color={sendOn ? palette.onAccent : palette.iconMuted} />
-                      )}
-                    </View>
-                  )}
+                  <Icon name="smiley" size="xl" color={palette.iconMuted} />
                 </Pressable>
-                )}
-              </View>
-            </>
-          )}
+                <View style={{ alignItems: "center" }}>
+                  {length.show ? (
+                    <AText testID="composer-length" variant="microLoose" weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
+                      {length.wayOver ? t`Too long` : String(length.left).replace("-", "−")}
+                    </AText>
+                  ) : null}
+                  {idle ? (
+                    idleButton
+                  ) : (
+                  <SendButton editing={editing} saving={saving} sendOn={sendOn} disabled={!sendOn && !(text.startsWith("/") && !editing)} onSend={() => void send()} />
+                  )}
+                </View>
+              </>
+            )}
+          </View>
+          {replacement ? <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}>{replacement}</View> : null}
         </View>
       </View>
       {/* the keyboard's place: follows it frame by frame; the "+" panel lives here */}
       <Animated.View style={[{ overflow: "hidden" }, space]}>
-        {adding ? (
+        {adding || lingering ? (
           <ScrollView
             testID="composer-add-panel"
             style={{ height: panelH }}
@@ -1048,8 +1330,25 @@ export function Composer({
           </ScrollView>
         ) : null}
       </Animated.View>
-      <EmojiPicker visible={emoji} onClose={() => setEmoji(false)} testID="composer-emoji-picker" onPick={(entry: EmojiEntry) => insertText(entryText(entry))} />
-      <CommandSheet visible={commandSheet} load={commands} nsfw={rules?.nsfw} onClose={() => setCommandSheet(false)} onPick={pickFromSheet} />
+      <EmojiPicker
+        visible={emoji}
+        onClose={() => {
+          setEmoji(false);
+          releaseSpace();
+        }}
+        testID="composer-emoji-picker"
+        onPick={(entry: EmojiEntry) => insertText(entryText(entry))}
+      />
+      <CommandSheet
+        visible={commandSheet}
+        load={commands}
+        nsfw={rules?.nsfw}
+        onClose={() => {
+          setCommandSheet(false);
+          releaseSpace();
+        }}
+        onPick={pickFromSheet}
+      />
       {command ? (
         <CommandForm
           channel={channel}

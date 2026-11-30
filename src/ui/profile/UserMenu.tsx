@@ -9,10 +9,11 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
-import { Icon } from "@/ui/Icon";
+import { Icon, type IconName } from "@/ui/Icon";
+import { PressableRow } from "@/ui/kit/Press";
 import { Chip } from "@/ui/kit/Chip";
 
 import { TIMEOUT_SECONDS, canToggleRole, moderationActions, toggledRoles } from "./logic";
@@ -20,6 +21,7 @@ import { RadioRow, StepButton, StepError, StepPanel } from "./StepPanel";
 import { contrast } from "./theme";
 import { type ProfileLayer, closeProfile, leaveLayer, showLayer } from "./store";
 import { copyToClipboard } from "@/ui/kit/share";
+import { hit, layout, radius } from "@/theme/tokens";
 
 /** What the menu needs to know, read live and as plain values */
 function useMenuFacts(user: User, member: ServerMember | undefined, serverId: string | undefined) {
@@ -147,21 +149,47 @@ export function UserMenu({ user, member, serverId, fromProfile }: { user: User; 
     <View testID="user-menu" style={{ gap: 12 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Avatar url={u.avatar} name={u.name} size={36} />
-        <AText autoDir size={16} line={22} weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+        <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
           {u.name}
         </AText>
       </View>
       {groups
         .filter((g) => g.rows.length)
         .map((g) => (
-          <RowGroup key={g.key}>
-            {g.rows.map((r, i) => (
-              <GroupRow key={r.key} testID={`user-menu-${r.key}`} first={i === 0} icon={r.icon as never} label={r.label} danger={r.danger} onPress={r.onPress} />
+          <View key={g.key} style={{ padding: 4, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            {g.rows.map((r) => (
+              <UserMenuRow key={r.key} testID={`user-menu-${r.key}`} icon={r.icon as IconName} label={r.label} danger={r.danger} onPress={r.onPress} />
             ))}
-          </RowGroup>
+          </View>
         ))}
       <StepError message={error} />
     </View>
+  );
+}
+
+/**
+ * One row of the user menu, as the web's phone menus draw it (ContextMenu,
+ * 2026-11-29): 48 px, 12 px sides and gap, an 18 px icon in a 20 px slot,
+ * 15/500 words, a rounded 8 px box that lights up when pressed.
+ */
+function UserMenuRow({ icon, label, danger, onPress, testID }: { icon: IconName; label: string; danger?: boolean; onPress: () => void; testID?: string }) {
+  const { palette } = useTheme();
+  const colour = danger ? palette.danger : palette.fg;
+  return (
+    <PressableRow
+      testID={testID}
+      accessibilityRole="button"
+      highlight={palette.navSelected}
+      onPress={onPress}
+      style={{ minHeight: hit.row, paddingHorizontal: layout.menuRowPadding, borderRadius: radius.row, flexDirection: "row", alignItems: "center", gap: layout.rowGap }}
+    >
+      <View style={{ width: 20, alignItems: "center", justifyContent: "center" }}>
+        <Icon name={icon} size="menu" color={danger ? palette.danger : palette.iconNeutral} />
+      </View>
+      <AText variant="body" weight="medium" color={colour} numberOfLines={1} style={{ flex: 1 }}>
+        {label}
+      </AText>
+    </PressableRow>
   );
 }
 
@@ -189,7 +217,7 @@ export function RolesPanel({ member }: { member: ServerMember }) {
   };
   return (
     <View testID="roles-panel" style={{ gap: 16 }}>
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {t`Edit ${name}'s roles`}
       </AText>
       <RowGroup>
@@ -207,13 +235,13 @@ export function RolesPanel({ member }: { member: ServerMember }) {
               onPress={() => void toggle(r.id)}
               style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
             >
-              <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-                {on ? <Icon name="check" size={14} color={palette.onAccent} /> : null}
+              <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
+                {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
               </View>
-              <AText size={16} line={22} weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) && contrast(r.colour, palette.field) >= 4.5 ? r.colour : palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+              <AText variant="bodyLarge" weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) && contrast(r.colour, palette.field) >= 4.5 ? r.colour : palette.fg} style={{ flex: 1 }} numberOfLines={1}>
                 {r.name}
               </AText>
-              {lock ? <Icon name="lock-simple" size={16} color={palette.muted} /> : null}
+              {lock ? <Icon name="lock-simple" size="md" color={palette.muted} /> : null}
             </Pressable>
           );
         })}
@@ -272,7 +300,7 @@ export function ModerationPanel({ kind, user, member, serverId }: { kind: "timeo
         }}
       >
         {head}
-        <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+        <AText variant="small" weight="semibold" color={palette.fg2}>
           {t`Duration`}
         </AText>
         <View accessibilityRole="radiogroup" accessibilityLabel={t`Duration`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -310,7 +338,7 @@ export function ModerationPanel({ kind, user, member, serverId }: { kind: "timeo
         }}
       >
         {head}
-        <AText size={15} line={22} color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="body" color={palette.fg2} style={{ textAlign: "center" }}>
           {t`You are about to kick ${username}`}
         </AText>
         <TextField testID="moderation-reason" label={t`Reason (optional)`} placeholder={t`Shown in the audit log`} value={reason} onChangeText={setReason} maxLength={1024} />
@@ -329,11 +357,11 @@ export function ModerationPanel({ kind, user, member, serverId }: { kind: "timeo
         }}
       >
         {head}
-        <AText size={15} line={22} color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="body" color={palette.fg2} style={{ textAlign: "center" }}>
           {t`You are about to ban ${username}`}
         </AText>
         <TextField testID="moderation-reason" label={t`Reason`} placeholder={t`User broke a certain rule…`} value={reason} onChangeText={setReason} maxLength={1024} />
-        <AText size={13} line={18} weight="semibold" color={palette.fg2}>
+        <AText variant="small" weight="semibold" color={palette.fg2}>
           {t`Delete message history`}
         </AText>
         <RowGroup>
@@ -358,10 +386,10 @@ export function ModerationPanel({ kind, user, member, serverId }: { kind: "timeo
         }}
       >
         {head}
-        <AText size={15} line={22} color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="body" color={palette.fg2} style={{ textAlign: "center" }}>
           {t`You are about to ban ${username}`}
         </AText>
-        <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
           {t`This user is not part of the server and may already be banned`}
         </AText>
         <TextField testID="moderation-reason" label={t`Reason`} placeholder={t`User broke a certain rule…`} value={reason} onChangeText={setReason} maxLength={1024} />

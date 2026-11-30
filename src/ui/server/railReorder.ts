@@ -170,7 +170,8 @@ export function placeInFolder(folders: ServerFolder[], folderId: string, serverI
       if (folder.id !== folderId) return { ...folder, servers };
       const at = before ? servers.indexOf(before) : -1;
       const index = at === -1 ? servers.length : at;
-      return { ...folder, servers: [...servers.slice(0, index), serverId, ...servers.slice(index)] };
+      // the folder opens to show where the server landed (web 11-29)
+      return { ...folder, collapsed: false, servers: [...servers.slice(0, index), serverId, ...servers.slice(index)] };
     }),
   );
 }
@@ -198,13 +199,14 @@ export function applyFold(entries: RailEntry[], folders: ServerFolder[], target:
   if (entry.type === "folder") {
     next = write(
       folders.map((f) => {
-        if (f.id === entry.folder.id) return f.servers.includes(incoming) ? f : { ...f, servers: [...f.servers, incoming] };
+        // a closed folder opens to show where the server landed (web 11-29)
+        if (f.id === entry.folder.id) return f.servers.includes(incoming) ? f : { ...f, collapsed: false, servers: [...f.servers, incoming] };
         return { ...f, servers: f.servers.filter((s) => s !== incoming) };
       }),
     );
   } else {
     const claimed = new Set([target, incoming]);
-    next = write([...folders.map((f) => ({ ...f, servers: f.servers.filter((s) => !claimed.has(s)) })), { id: newId, name, servers: [target, incoming] }]);
+    next = write([...folders.map((f) => ({ ...f, servers: f.servers.filter((s) => !claimed.has(s)) })), { id: newId, name, servers: [target, incoming], collapsed: false }]);
     const at = ids.indexOf(target);
     if (at !== -1) ids[at] = newId;
   }

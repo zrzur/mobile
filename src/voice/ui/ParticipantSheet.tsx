@@ -141,14 +141,14 @@ export function ParticipantSheet({ channel, userId, onClose }: { channel: Channe
     <Sheet visible={!!userId} onClose={onClose} testID="participant-sheet">
       <View accessibilityLabel={t`Voice participant actions`} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56 }}>
         <UserAvatar user={user} size={40} />
-        <AText autoDir size={17} line={24} weight="bold" color={palette.header} style={{ flex: 1 }} numberOfLines={1}>
+        <AText autoDir variant="subheadingTight" weight="bold" color={palette.header} style={{ flex: 1 }} numberOfLines={1}>
           {name}
         </AText>
       </View>
       {userId && userId !== self ? <PersonVolume userId={userId} /> : null}
       {rights?.any ? (
         <View style={{ gap: 8 }}>
-          <AText size={13} line={18} weight="semibold" color={palette.muted}>
+          <AText variant="small" weight="semibold" color={palette.muted}>
             {t`Voice moderation`}
           </AText>
           <RowGroup>
@@ -222,7 +222,7 @@ function VolumeRow({ label, value, onChange, testID }: { label: string; value: n
   const { palette } = useTheme();
   return (
     <View>
-      <AText size={13} line={18} weight="semibold" color={palette.muted}>
+      <AText variant="small" weight="semibold" color={palette.muted}>
         {label}
       </AText>
       <Slider label={label} value={value} min={0} max={3} step={0.05} valueText={volumePercent(value)} onChange={onChange} testID={testID} />

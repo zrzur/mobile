@@ -7,7 +7,7 @@ import { Stack, router, useRootNavigationState, useSegments } from "expo-router"
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { View, Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/auth/AuthProvider";
@@ -26,6 +26,18 @@ import { useBrowserTheme } from "@/ui/kit/openLink";
 SplashScreen.preventAutoHideAsync().catch(() => {});
 void loadHapticsPref();
 
+/**
+ * In a browser every scroll area shows a lasting scrollbar, which a phone
+ * never does (iOS and Android show a thin one only while you scroll). The
+ * web preview hides them; scrolling itself is unchanged.
+ */
+if (Platform.OS === "web" && typeof document !== "undefined" && !document.getElementById("zrzur-no-scrollbars")) {
+  const style = document.createElement("style");
+  style.id = "zrzur-no-scrollbars";
+  style.textContent = "*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}";
+  document.head.appendChild(style);
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
   const [languageReady, setLanguageReady] = useState(false);
@@ -36,21 +48,25 @@ export default function RootLayout() {
       .catch(() => setLanguageReady(true));
   }, []);
 
-  if ((!fontsLoaded && !fontError) || !languageReady) return null;
+  const ready = (fontsLoaded || !!fontError) && languageReady;
 
   return (
-    // one gesture root for the whole app (swipe rows, sheets, viewers)
-    <GestureRoot>
-      <I18nProvider i18n={i18n}>
-        <SafeAreaProvider>
-          <ThemeProvider>
-            <AuthProvider>
-              <Routes />
-            </AuthProvider>
-          </ThemeProvider>
-        </SafeAreaProvider>
-      </I18nProvider>
-    </GestureRoot>
+    // the saved session is read (and the account's step asked for) while the
+    // fonts and the language load, not after them: the splash goes sooner
+    <AuthProvider>
+      {ready ? (
+        // one gesture root for the whole app (swipe rows, sheets, viewers)
+        <GestureRoot>
+          <I18nProvider i18n={i18n}>
+            <SafeAreaProvider>
+              <ThemeProvider>
+                <Routes />
+              </ThemeProvider>
+            </SafeAreaProvider>
+          </I18nProvider>
+        </GestureRoot>
+      ) : null}
+    </AuthProvider>
   );
 }
 

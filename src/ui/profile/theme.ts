@@ -11,6 +11,10 @@ const MUTED = 0.84;
 const CHIP = 0.24;
 const INK = "#FFFFFF";
 const SHADE = "#000000";
+/**
+ * The status bubble across the banner's edge: dark glass, the same on every
+ * profile (web ProfileBanner `Bubble`, 2026-11-29). No blur on the phone.
+ */
 /** Every theme is deepened this far, toward the app's darkest surface */
 const DEEPEN_TO = "#11121C";
 const DEEPEN = 0.22;
@@ -60,8 +64,8 @@ export type ProfileColours = {
   /** chips and fields: the darker tint of the chosen colours */
   chip: string;
   chipPressed: string;
-  /** the status bubble across the banner's edge */
-  bubble: string;
+  /** the tonal button inside the card */
+  button: string;
   /** a banner without a picture: a breath of the ink over the gradient */
   banner: string;
 };
@@ -94,7 +98,7 @@ export function profileColours(chosen: string[] | undefined): ProfileColours | n
     line: mixColours(middle, INK, 0.12),
     chip: mixColours(middle, SHADE, CHIP),
     chipPressed: mixColours(middle, SHADE, CHIP * 1.5),
-    bubble: mixColours(top, SHADE, CHIP),
+    button: mixColours(top, SHADE, CHIP),
     banner: mixColours(top, INK, 0.04),
   };
 }

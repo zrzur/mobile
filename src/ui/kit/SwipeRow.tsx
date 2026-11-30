@@ -182,8 +182,8 @@ export function SwipeRow({
       // the edge action grows to fill a long pull
       style={{ flexGrow: i === 0 ? 1 : 0, flexShrink: 0, width: side.length > 1 && i > 0 ? ACTION_WIDTH : undefined, minWidth: ACTION_WIDTH, alignItems: "center", justifyContent: "center", gap: 4, backgroundColor: a.color, overflow: "hidden" }}
     >
-      <Icon name={a.icon} size={22} color={a.ink} />
-      <AText size={12} line={16} weight="semibold" color={a.ink} numberOfLines={1}>
+      <Icon name={a.icon} size="xl" color={a.ink} />
+      <AText variant="caption" weight="semibold" color={a.ink} numberOfLines={1}>
         {a.label}
       </AText>
     </Pressable>

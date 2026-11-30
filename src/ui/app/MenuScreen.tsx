@@ -8,13 +8,13 @@ import { useLingui } from "@lingui/react/macro";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { AText } from "../auth/parts";
-import { ConnectionBanner } from "../ConnectionBanner";
 import { Logo } from "../Logo";
 
 import { PhoneTabs, type Tab } from "./PhoneTabs";
 import { Rail } from "./Rail";
 import { useWide } from "./useWide";
 import { YouSheet } from "./YouSheet";
+import { radius } from "@/theme/tokens";
 
 /**
  * The menu side of the phone layout (web: MainBar): the server rail, the
@@ -30,7 +30,7 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 16, padding: 32 }}>
         <Logo size={72} color={palette.muted} />
-        <AText size={15} line={22} color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="body" color={palette.muted} style={{ textAlign: "center" }}>
           {t`Pick a conversation or a channel.`}
         </AText>
       </View>
@@ -38,14 +38,13 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
   }
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ConnectionBanner />
       <View style={{ flex: 1, flexDirection: "row" }}>
         <Rail selected={serverId} />
         <View
           style={{
             flex: 1,
             marginTop: 8,
-            borderTopStartRadius: 10,
+            borderTopStartRadius: radius.md,
             borderTopWidth: 1,
             borderStartWidth: 1,
             borderColor: palette.borderSubtle,

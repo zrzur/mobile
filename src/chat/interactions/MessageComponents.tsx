@@ -16,6 +16,7 @@ import { knownBlocks, type Restriction, restrictionAllows, safeColour, safeUrl }
 import { EmojiMark, isSelect, menuOptions, type SelectComponent, SelectSheet } from "./SelectSheet";
 import { pressComponent, useInteractionState } from "./store";
 import type { ButtonStyle, Component, ComponentBlock, MediaItem } from "./types";
+import { radius } from "@/theme/tokens";
 
 type Context = { channelId: string; messageId: string; serverId?: string; files: { id: string; url?: string; name?: string }[] };
 
@@ -93,7 +94,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
             ) : null}
           </View>
           {thumb ? (
-            <Image source={{ uri: thumb }} style={{ width: 72, height: 72, borderRadius: 8 }} contentFit="cover" blurRadius={block.thumbnail?.spoiler ? 28 : 0} accessibilityLabel={block.thumbnail?.description ?? t`Image`} />
+            <Image source={{ uri: thumb }} style={{ width: 72, height: 72, borderRadius: radius.row }} contentFit="cover" blurRadius={block.thumbnail?.spoiler ? 28 : 0} accessibilityLabel={block.thumbnail?.description ?? t`Image`} />
           ) : null}
         </View>
       );
@@ -110,20 +111,20 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
                 accessibilityRole="imagebutton"
                 accessibilityLabel={item.description ?? t`Image`}
                 onPress={() => openViewer(viewer, viewer.findIndex((v) => v.url === url))}
-                style={{ width: items.length === 1 ? 280 : 136, height: items.length === 1 ? 200 : 136, borderRadius: 8, overflow: "hidden", backgroundColor: palette.field }}
+                style={{ width: items.length === 1 ? 280 : 136, height: items.length === 1 ? 200 : 136, borderRadius: radius.row, overflow: "hidden", backgroundColor: palette.field }}
               >
                 <Image source={{ uri: url }} style={{ width: "100%", height: "100%" }} contentFit="cover" blurRadius={item.spoiler ? 28 : 0} />
                 {item.spoiler ? (
-                  <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.overlayShadeStrong }}>
-                    <AText size={11} line={14} weight="bold" color={palette.onOverlay}>
+                  <View style={{ position: "absolute", bottom: 6, start: 6, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.overlayShadeStrong }}>
+                    <AText variant="micro" weight="bold" color={palette.onOverlay}>
                       {t`Spoiler`}
                     </AText>
                   </View>
                 ) : null}
               </Pressable>
             ) : (
-              <View key={i} style={{ width: 136, height: 136, borderRadius: 8, backgroundColor: palette.field, alignItems: "center", justifyContent: "center", padding: 8 }}>
-                <AText size={12} line={16} color={palette.muted} style={{ textAlign: "center" }}>
+              <View key={i} style={{ width: 136, height: 136, borderRadius: radius.row, backgroundColor: palette.field, alignItems: "center", justifyContent: "center", padding: 8 }}>
+                <AText variant="caption" color={palette.muted} style={{ textAlign: "center" }}>
                   {t`Image not available`}
                 </AText>
               </View>
@@ -139,10 +140,10 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
         <Pressable
           accessibilityRole="link"
           onPress={() => openLink(file.url!)}
-          style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: palette.field, alignSelf: "flex-start", maxWidth: "100%" }}
+          style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.field, alignSelf: "flex-start", maxWidth: "100%" }}
         >
-          <Icon name="file" size={20} color={palette.iconNeutral} />
-          <AText autoDir size={14} line={18} weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+          <Icon name="file" size="lg" color={palette.iconNeutral} />
+          <AText autoDir variant="labelTight" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
             {file.name ?? ""}
           </AText>
         </Pressable>
@@ -153,7 +154,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
     case "Container": {
       const accent = safeColour(block.accent ?? undefined);
       return (
-        <View style={{ padding: 12, borderRadius: 10, backgroundColor: palette.field, borderStartWidth: accent ? 4 : 0, borderStartColor: accent, gap: 8 }}>
+        <View style={{ padding: 12, borderRadius: radius.md, backgroundColor: palette.field, borderStartWidth: accent ? 4 : 0, borderStartColor: accent, gap: 8 }}>
           {knownBlocks(block.components).map((inner, i) => (
             <BlockView key={i} block={inner} context={context} />
           ))}
@@ -212,15 +213,15 @@ function ComponentView({ component, context }: { component: Component; context: 
           accessibilityLabel={label}
           disabled={!url || component.disabled}
           onPress={() => url && openLink(url)}
-          style={{ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 10, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: palette.tonal, opacity: component.disabled ? 0.5 : 1 }}
+          style={{ minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: radius.md, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, backgroundColor: palette.tonal, opacity: component.disabled ? 0.5 : 1 }}
         >
           {component.emoji ? <EmojiMark emoji={component.emoji} /> : null}
           {label ? (
-            <AText size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+            <AText variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
               {label}
             </AText>
           ) : null}
-          <Icon name="arrow-square-out" size={16} color={palette.iconMuted} />
+          <Icon name="arrow-square-out" size="md" color={palette.iconMuted} />
         </PressScale>
       );
     } else {
@@ -240,7 +241,7 @@ function ComponentView({ component, context }: { component: Component; context: 
             minWidth: 44,
             width: square ? 44 : undefined,
             paddingHorizontal: square ? 0 : 12,
-            borderRadius: 10,
+            borderRadius: radius.md,
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "center",
@@ -251,7 +252,7 @@ function ComponentView({ component, context }: { component: Component; context: 
         >
           {component.emoji ? <EmojiMark emoji={component.emoji} /> : null}
           {label ? (
-            <AText size={14} line={20} weight="semibold" color={c.fg} numberOfLines={1}>
+            <AText variant="label" weight="semibold" color={c.fg} numberOfLines={1}>
               {label}
             </AText>
           ) : null}
@@ -275,12 +276,12 @@ function ComponentView({ component, context }: { component: Component; context: 
           accessibilityState={{ disabled: off, busy, expanded: open }}
           disabled={off}
           onPress={() => setOpen(true)}
-          style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 8, opacity: select.disabled || !allowed ? 0.5 : 1 }}
+          style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 8, opacity: select.disabled || !allowed ? 0.5 : 1 }}
         >
-          <AText autoDir size={15} line={20} color={chosen.length ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir variant="bodyTight" color={chosen.length ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
             {chosen.length ? chosen.join(", ") : (select.placeholder ?? t`Make a selection`)}
           </AText>
-          {busy ? <ActivityIndicator size="small" color={palette.muted} /> : <Icon name="caret-down" size={16} color={palette.iconMuted} />}
+          {busy ? <ActivityIndicator size="small" color={palette.muted} /> : <Icon name="caret-down" size="md" color={palette.iconMuted} />}
         </Pressable>
         <SelectSheet
           visible={open}
@@ -305,8 +306,8 @@ function ComponentView({ component, context }: { component: Component; context: 
       {control}
       {failure ? (
         <View accessibilityRole="alert" style={{ flexBasis: "100%", flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name="warning-circle" size={14} color={palette.danger} />
-          <AText size={13} line={18} color={palette.danger} style={{ flex: 1 }}>
+          <Icon name="warning-circle" size="sm" color={palette.danger} />
+          <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
             {errorText(failure)}
           </AText>
         </View>

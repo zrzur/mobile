@@ -30,6 +30,7 @@ import {
   loadSession,
   saveSession,
 } from "./session";
+import { clearMessageCache } from "@/chat/messageCache";
 
 export type AuthState =
   | { status: "loading" }
@@ -94,6 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error.code === "SessionEnded") {
         // the session was ended elsewhere
         await clearSession(secureStorage);
+        clearMessageCache();
         setSessionEnded(true);
         setState({ status: "signedOut" });
         return;
@@ -162,6 +164,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await clearSession(secureStorage);
         // the closed-app copy of the mutes and levels belongs to this account
         clearNotificationCache();
+        // the saved messages of recent channels belong to this account
+        clearMessageCache();
         forgetRecentPlaces();
         setMfa(null);
         setState({ status: "signedOut" });

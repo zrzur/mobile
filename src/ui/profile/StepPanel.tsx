@@ -7,6 +7,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { radius } from "@/theme/tokens";
 
 /** A step's button: the kit Button sharing the row (quiet = tonal) */
 export function StepButton({
@@ -36,11 +37,11 @@ export function StepError({ message }: { message?: string }) {
   const { palette } = useTheme();
   if (!message) return null;
   return (
-    <View accessibilityLiveRegion="polite" style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: 10, backgroundColor: palette.field }}>
+    <View accessibilityLiveRegion="polite" style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
       <View style={{ paddingTop: 2 }}>
-        <Icon name="warning-circle" size={16} color={palette.danger} />
+        <Icon name="warning-circle" size="md" color={palette.danger} />
       </View>
-      <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+      <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
         {message}
       </AText>
     </View>
@@ -88,11 +89,11 @@ export function StepPanel({
   };
   return (
     <View testID={testID} style={{ gap: 16 }}>
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {text ? (
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {text}
         </AText>
       ) : null}
@@ -128,10 +129,10 @@ export function RadioRow({ label, checked, onPress, first, testID }: { label: st
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
-      <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: checked ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-        {checked ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+      <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: checked ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+        {checked ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
       </View>
-      <AText size={16} line={22} weight="medium" color={palette.fg} style={{ flex: 1 }}>
+      <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1 }}>
         {label}
       </AText>
     </Pressable>

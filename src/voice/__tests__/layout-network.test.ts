@@ -1,4 +1,4 @@
-import { barButtons, oklchToHex, phoneTiles, tileHue, tileTint } from "../layout";
+import { barButtons, DM_BAR, dmCallStatus, hearingButton, oklchToHex, phoneTiles, tileHue, tileTint } from "../layout";
 import { GOOD_NETWORK, nextNetworkState, qualityWarn, rateQuality, remoteVideoFor } from "../network";
 import { clampVolume, personVolume, readVolumes, volumePercent } from "../volumes";
 
@@ -140,5 +140,30 @@ describe("per-person volume", () => {
   });
   it("formats the slider value like the web", () => {
     expect(volumePercent(1.25)).toBe("125%");
+  });
+});
+
+describe("call top row and DM bar (web CallTop, DmCallRoom)", () => {
+  it("the speaker button deafens; crossed out and off while you hear nothing", () => {
+    expect(hearingButton({ deafen: false, canListen: true })).toEqual({ icon: "speaker-high", off: false, disabled: false, label: "deafen" });
+    expect(hearingButton({ deafen: true, canListen: true })).toEqual({ icon: "speaker-slash", off: true, disabled: false, label: "undeafen" });
+  });
+  it("without Listen it is dimmed, but a deafened call can still undeafen", () => {
+    expect(hearingButton({ deafen: false, canListen: false }).disabled).toBe(true);
+    expect(hearingButton({ deafen: true, canListen: false }).disabled).toBe(false);
+  });
+  it("a DM call's line: connecting first, then ringing, else the time", () => {
+    expect(dmCallStatus({ status: "connecting", ringing: true, timer: undefined })).toBe("connecting");
+    expect(dmCallStatus({ status: "reconnecting", ringing: false, timer: "01:00" })).toBe("reconnecting");
+    expect(dmCallStatus({ status: "", ringing: true, timer: "00:03" })).toBe("ringing");
+    expect(dmCallStatus({ status: "", ringing: false, timer: "00:42" })).toBe("time");
+    expect(dmCallStatus({ status: "", ringing: false, timer: undefined })).toBeUndefined();
+  });
+  it("the DM bar: 48 px round buttons and a 64 px hang up (five fit a 375 px phone)", () => {
+    expect(DM_BAR).toEqual({ size: 48, hangUp: 64 });
+    expect(DM_BAR.size * 4 + DM_BAR.hangUp + 8 * 4 + 16 + 2 + 32).toBeLessThanOrEqual(375);
+  });
+  it("a server bar with camera, mic, share, soundboard and hang up keeps 52 px on a 375 px phone", () => {
+    expect(barButtons(5, 375)).toEqual({ size: 52, hangUp: 64 });
   });
 });

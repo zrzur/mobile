@@ -63,21 +63,21 @@ export function ChangelogSheet() {
   return (
     <SheetModal visible onClose={() => setEntry(null)} testID="changelog-dialog" panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name="megaphone" size={22} color={palette.iconNeutral} />
-        <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
+        <Icon name="megaphone" size="xl" color={palette.iconNeutral} />
+        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`What's new`}
         </AText>
       </View>
       {Number.isNaN(published.getTime()) ? null : (
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {longDate(published, i18n.locale)}
         </AText>
       )}
       <ScrollView style={{ flexGrow: 0, maxHeight: 420 }}>
-        <AText autoDir size={15} line={22} weight="semibold" color={palette.fg}>
+        <AText autoDir variant="body" weight="semibold" color={palette.fg}>
           {entry.title}
         </AText>
-        <AText autoDir size={15} line={22} color={palette.fg2} selectable style={{ marginTop: 8 }}>
+        <AText autoDir variant="body" color={palette.fg2} selectable style={{ marginTop: 8 }}>
           {entry.markdown_content}
         </AText>
       </ScrollView>

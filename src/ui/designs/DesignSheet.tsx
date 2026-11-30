@@ -1,17 +1,16 @@
 /**
- * One community design in a sheet (web Designs.tsx DesignDialog): a large
- * preview on your own profile, who made it, what it is, and Apply / Remove,
- * Save to favourites and Report.
+ * One community design in a sheet (web Designs.tsx DesignDialog, size sm):
+ * its name, who made it, Apply / Remove and Save side by side, and Report
+ * on a line of its own. The design page holds the preview and the facts.
  */
 import { Trans, useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText, Button, Icon, PressScale, SheetModal, haptics } from "@/ui/kit";
+import { AText, Icon, type IconName, PressScale, SheetModal, haptics } from "@/ui/kit";
 
 import {
   type CommunityCreator,
@@ -21,11 +20,10 @@ import {
   hasOpenPage,
 } from "./api";
 import { DesignsError } from "./Dock";
-import { wearOf } from "./hooks";
-import { Mirror } from "./Mirror";
 import { CreatorFace, useEditStyle, useMe } from "./parts";
 import { tryOnStore } from "./tryOn";
 import type { UserStyle } from "./style";
+import { radius } from "@/theme/tokens";
 
 /** The style field a community design wears in */
 export const fieldOf = (
@@ -100,8 +98,7 @@ export function CreatorChip({
       <CreatorFace creator={creator} size={22} />
       <AText
         autoDir
-        size={14}
-        line={20}
+        variant="label"
         weight="semibold"
         color={palette.fg}
         numberOfLines={1}
@@ -109,7 +106,7 @@ export function CreatorChip({
       >
         <Trans>
           by{" "}
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
+          <AText variant="label" weight="semibold" color={palette.fg}>
             {creatorName(creator)}
           </AText>
         </Trans>
@@ -119,12 +116,12 @@ export function CreatorChip({
           style={{
             height: 24,
             paddingHorizontal: 8,
-            borderRadius: 6,
+            borderRadius: radius.sm,
             justifyContent: "center",
             backgroundColor: palette.field,
           }}
         >
-          <AText size={12} line={16} weight="semibold" color={palette.fg2}>
+          <AText variant="caption" weight="semibold" color={palette.fg2}>
             {t`Verified creator`}
           </AText>
         </View>
@@ -164,7 +161,7 @@ function SheetBody({
   onChanged,
   onReport,
 }: { given: CommunityItem } & SheetProps) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const me = useMe();
@@ -193,12 +190,6 @@ function SheetBody({
   const ref = `c:${item._id}`;
   const wearing = me?.style[field] === ref;
   const isFavourite = favourite ?? !!item.favourite;
-  const worn: UserStyle = { ...(me?.style ?? {}), ...wearOf(item) };
-  const date = item.published_at
-    ? new Intl.DateTimeFormat(intlLocale(i18n.locale), {
-        dateStyle: "medium",
-      }).format(new Date(item.published_at))
-    : "";
   const creator = details?.creator;
 
   async function run(action: () => Promise<unknown>) {
@@ -217,28 +208,17 @@ function SheetBody({
     }
   }
 
-  const kindLabel =
-    item.kind === "Decoration"
-      ? t`Avatar decoration`
-      : item.kind === "Effect"
-        ? t`Profile effect`
-        : item.kind === "Frame"
-          ? t`Profile frame`
-          : t`Nameplate`;
-
   return (
-    <View style={{ gap: 12, paddingBottom: 8 }}>
+    <View style={{ gap: 16, paddingBottom: 8 }}>
       <AText
         autoDir
-        size={17}
-        line={24}
+        variant="subheadingTight"
         weight="bold"
         color={palette.header}
         accessibilityRole="header"
       >
         {item.name}
       </AText>
-      <Mirror style={worn} />
       {creator ? (
         <CreatorChip
           creator={creator}
@@ -254,80 +234,41 @@ function SheetBody({
           }
         />
       ) : null}
-      {item.description ? (
-        <AText autoDir size={14} line={20} color={palette.fg2}>
-          {item.description}
-        </AText>
-      ) : null}
-      {item.tags?.length ? (
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
-          {item.tags.map((tag) => (
-            <View
-              key={tag}
-              style={{
-                height: 24,
-                paddingHorizontal: 9,
-                borderRadius: 6,
-                justifyContent: "center",
-                backgroundColor: palette.field,
-              }}
-            >
-              <AText size={12} line={16} color={palette.fg2}>
-                #{tag}
-              </AText>
-            </View>
-          ))}
-        </View>
-      ) : null}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
-        <Fact icon="users-three" text={t`Worn by ${item.popularity}`} />
-        {date ? <Fact icon="clock" text={t`Published ${date}`} /> : null}
-        <Fact
-          icon={
-            item.kind === "Decoration" ? "user-circle" : "identification-card"
-          }
-          text={kindLabel}
-        />
-      </View>
       {error ? <DesignsError error={error} /> : null}
-      <View
-        style={{
-          flexDirection: "row",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: 8,
-          marginTop: 4,
-        }}
-      >
+      {/* the two things people come here for, side by side, one width */}
+      <View style={{ flexDirection: "row", gap: 8 }}>
         {wearing ? (
-          <Button
+          <SheetButton
+            testID="design-sheet-remove"
             label={t`Remove`}
-            variant="tonal"
+            icon="x"
             disabled={busy || !me}
             onPress={() => void run(() => wear(field, undefined))}
-            testID="design-sheet-remove"
           />
         ) : (
-          <Button
+          <SheetButton
+            testID="design-sheet-apply"
             label={t`Apply`}
+            icon="sparkle"
+            primary
             disabled={busy || !me}
             onPress={() =>
               void run(() => wear(field, ref, item.file._id)).then(
                 (done) => done && haptics.success(),
               )
             }
-            testID="design-sheet-apply"
           />
         )}
-        <PressScale
+        <SheetButton
           testID="design-sheet-favourite"
-          accessibilityRole="button"
+          label={isFavourite ? t`Saved` : t`Save`}
           accessibilityLabel={
             isFavourite ? t`Remove from favourites` : t`Add to favourites`
           }
-          accessibilityState={{ selected: isFavourite }}
-          aria-pressed={isFavourite}
-          haptic="light"
+          icon="heart"
+          iconColor={isFavourite ? palette.accent : undefined}
+          selected={isFavourite}
+          light
           onPress={() => {
             const on = !isFavourite;
             setFavourite(on);
@@ -335,78 +276,132 @@ function SheetBody({
               (done) => !done && setFavourite(!on),
             );
           }}
-          style={({ pressed }) => ({
-            minHeight: 44,
-            paddingHorizontal: 16,
-            borderRadius: 10,
+        />
+      </View>
+      {wearing ? (
+        <View
+          testID="design-sheet-wearing"
+          style={{
             flexDirection: "row",
             alignItems: "center",
             gap: 8,
-            borderWidth: 1,
-            borderColor: palette.borderSoft,
-            backgroundColor: pressed ? palette.navSelected : palette.field,
-          })}
+            marginTop: -6,
+          }}
         >
-          <Icon
-            name="heart"
-            size={16}
-            color={isFavourite ? palette.accent : palette.fg}
-          />
-          <AText size={14} line={20} weight="semibold" color={palette.fg}>
-            {isFavourite ? t`Saved` : t`Save`}
+          <Icon name="check" size="sm" color={palette.onlineText} />
+          <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
+            {t`You're wearing this. Everyone sees it on your profile.`}
           </AText>
-        </PressScale>
-        {item.creator_id !== me?.id ? (
+        </View>
+      ) : null}
+      {/* the rarer thing, quiet, on a line of its own under a rule */}
+      {item.creator_id !== me?.id ? (
+        <View
+          style={{
+            flexDirection: "row",
+            paddingTop: 12,
+            borderTopWidth: 1,
+            borderTopColor: palette.borderSubtle,
+          }}
+        >
           <PressScale
             testID="design-sheet-report"
             accessibilityRole="button"
             onPress={() => onReport(item)}
             style={({ pressed }) => ({
               minHeight: 44,
+              marginHorizontal: -8,
               paddingHorizontal: 8,
-              borderRadius: 10,
+              borderRadius: radius.row,
               flexDirection: "row",
               alignItems: "center",
-              gap: 8,
-              backgroundColor: pressed ? palette.navHover : "transparent",
+              gap: 6,
+              backgroundColor: pressed ? palette.field : "transparent",
             })}
           >
-            <Icon name="flag" size={14} color={palette.muted} />
-            <AText size={14} line={20} weight="semibold" color={palette.muted}>
+            <Icon name="flag" size="sm" color={palette.muted} />
+            <AText variant="small" weight="semibold" color={palette.muted}>
               {t`Report`}
             </AText>
           </PressScale>
-        ) : null}
-      </View>
-      {wearing ? (
-        <View
-          testID="design-sheet-wearing"
-          style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
-        >
-          <Icon name="check" size={13} color={palette.onlineText} />
-          <AText size={13} line={18} color={palette.muted} style={{ flex: 1 }}>
-            {t`You're wearing this. Everyone sees it on your profile.`}
-          </AText>
         </View>
       ) : null}
     </View>
   );
 }
 
-function Fact({
+/**
+ * Apply / Remove and Save (web Designs.tsx `Buttons`): one width each,
+ * 44 px, a hairline on the raised surface, 15/600; Apply is the fill.
+ */
+function SheetButton({
+  label,
+  accessibilityLabel,
   icon,
-  text,
+  iconColor,
+  primary,
+  selected,
+  light,
+  disabled,
+  onPress,
+  testID,
 }: {
-  icon: "users-three" | "clock" | "user-circle" | "identification-card";
-  text: string;
+  label: string;
+  accessibilityLabel?: string;
+  icon: IconName;
+  iconColor?: string;
+  primary?: boolean;
+  selected?: boolean;
+  /** a light tap on press (Save) */
+  light?: boolean;
+  disabled?: boolean;
+  onPress: () => void;
+  testID?: string;
 }) {
   const { palette } = useTheme();
+  const ink = primary ? palette.onAccent : palette.fg;
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-      <Icon name={icon} size={14} color={palette.muted} />
-      <AText size={13} line={18} color={palette.muted}>
-        {text}
+    <PressScale
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: !!disabled, selected }}
+      aria-pressed={selected}
+      haptic={light ? "light" : undefined}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flex: 1,
+        minWidth: 0,
+        minHeight: 44,
+        paddingHorizontal: 16,
+        borderRadius: radius.md,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+        borderWidth: 1,
+        borderColor: primary ? "transparent" : palette.borderSubtle,
+        backgroundColor: primary
+          ? pressed
+            ? palette.accentPressed
+            : palette.accent
+          : pressed
+            ? palette.navSelected
+            : palette.field,
+        opacity: disabled ? 0.5 : 1,
+      })}
+    >
+      <Icon name={icon} size="md" color={iconColor ?? ink} />
+      <AText
+        variant="bodyTight"
+        weight="semibold"
+        color={ink}
+        numberOfLines={1}
+        style={{ flexShrink: 1 }}
+      >
+        {label}
       </AText>
-    </View>
+    </PressScale>
   );
 }

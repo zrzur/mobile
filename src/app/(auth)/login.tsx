@@ -7,12 +7,13 @@ import { useAuth } from "@/auth/AuthProvider";
 import { Captcha, type CaptchaHandle } from "@/auth/Captcha";
 import { deviceName } from "@/auth/deviceName";
 import { errorDetails, errorText } from "@/auth/errorText";
-import { AuthError, type MfaMethod, login, submitMfa, toAuthError } from "@/auth/flow";
+import { type AccountRestriction, type MfaMethod, login, submitMfa, toAuthError } from "@/auth/flow";
 import { useSubmit } from "@/auth/useSubmit";
 import { checkEmail, required } from "@/auth/validate";
 import { API_URL, fetchInstanceConfig } from "@/lib/apiUrl";
 import { AuthPage } from "@/ui/auth/AuthPage";
-import { MfaSheet } from "@/ui/auth/MfaSheet";
+import { FlowMfaStep } from "@/ui/auth/FlowMfaStep";
+import { FlowRestricted } from "@/ui/auth/FlowRestricted";
 import {
   AuthButton,
   ErrorBox,
@@ -34,7 +35,9 @@ export default function Login() {
   const [captcha, setCaptcha] = useState<string | null>(null);
   const [mfaError, setMfaError] = useState<string>();
   const [mfaBusy, setMfaBusy] = useState(false);
-  const { status, error, setError, run } = useSubmit();
+  // a banned or suspended account: the card says so instead of the form (web FlowRestricted)
+  const [restricted, setRestricted] = useState<{ restriction?: AccountRestriction } | null>(null);
+  const { status, error, run } = useSubmit();
   const passwordRef = useRef<TextInputInstance>(null);
   const emailRef = useRef<TextInputInstance>(null);
   const captchaRef = useRef<CaptchaHandle>(null);
@@ -56,6 +59,14 @@ export default function Login() {
     );
   }
 
+  if (restricted) {
+    return (
+      <AuthPage>
+        <FlowRestricted restriction={restricted.restriction} onBack={() => setRestricted(null)} />
+      </AuthPage>
+    );
+  }
+
   async function submit() {
     const next = { email: checkEmail(i18n, email), password: required(i18n, password) };
     setChecks(next);
@@ -70,7 +81,7 @@ export default function Login() {
           captcha: captcha ?? undefined,
         });
         const outcome = await acceptLogin(result);
-        if (outcome === "disabled") throw new AuthError("Disabled", "Disabled", { type: "Disabled" });
+        if (outcome === "disabled") setRestricted({ restriction: result.kind === "disabled" ? result.restriction : undefined });
       } catch (err) {
         const failure = toAuthError(err);
         // many wrong passwords: the server asks for the security check
@@ -84,8 +95,8 @@ export default function Login() {
     });
   }
 
-  async function confirmMfa(method: MfaMethod, value: string) {
-    if (!mfa) return;
+  async function confirmMfa(method: MfaMethod, value: string): Promise<boolean> {
+    if (!mfa) return false;
     setMfaBusy(true);
     setMfaError(undefined);
     try {
@@ -95,12 +106,34 @@ export default function Login() {
         value,
         friendlyName: deviceName(i18n),
       });
-      await acceptLogin(result);
+      const outcome = await acceptLogin(result);
+      if (outcome === "disabled") setRestricted({ restriction: result.kind === "disabled" ? result.restriction : undefined });
+      return true;
     } catch (err) {
       setMfaError(errorText(i18n, toAuthError(err)));
+      return false;
     } finally {
       setMfaBusy(false);
     }
+  }
+
+  // the second step turns the card (web FlowMfaStep); Back returns to the form
+  if (mfa) {
+    return (
+      <AuthPage>
+        <FlowMfaStep
+          key={mfa.ticket}
+          methods={mfa.methods}
+          busy={mfaBusy}
+          error={mfaError}
+          onSubmit={confirmMfa}
+          onBack={() => {
+            cancelMfa();
+            setMfaError(undefined);
+          }}
+        />
+      </AuthPage>
+    );
   }
 
   return (
@@ -163,20 +196,6 @@ export default function Login() {
           {t`Resend verification`}
         </FlowLink>
       </FlowLinks>
-
-      <MfaSheet
-        key={mfa?.ticket ?? "none"}
-        visible={!!mfa}
-        methods={mfa?.methods ?? []}
-        busy={mfaBusy}
-        error={mfaError}
-        onSubmit={confirmMfa}
-        onCancel={() => {
-          cancelMfa();
-          setMfaError(undefined);
-          setError(new AuthError("Unknown", "Cancelled", { type: "Cancelled" }));
-        }}
-      />
     </AuthPage>
   );
 }

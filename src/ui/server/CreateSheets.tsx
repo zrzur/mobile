@@ -15,6 +15,7 @@ import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 import { MODAL_GAP, newUlid } from "./ulid";
 import { copyToClipboard } from "@/ui/kit/share";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 type CreateKind = "Text" | "Voice" | "Stage" | "Announcement" | "Forum";
 
@@ -69,13 +70,13 @@ export function CreateChannelSheet({ serverId, category, onClose }: { serverId: 
 
   return (
     <Sheet visible onClose={onClose} testID="create-channel">
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {t`Create channel`}
       </AText>
-      <AText size={15} line={22} color={palette.fg2}>
+      <AText variant="body" color={palette.fg2}>
         {title ?? t`Channels are where your community talks.`}
       </AText>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Type`}
       </AText>
       <RowGroup>
@@ -87,8 +88,8 @@ export function CreateChannelSheet({ serverId, category, onClose }: { serverId: 
               title={k.title}
               description={k.text}
               control={
-                <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: kind === k.value ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-                  {kind === k.value ? <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: palette.accent }} /> : null}
+                <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: kind === k.value ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+                  {kind === k.value ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
                 </View>
               }
             />
@@ -135,7 +136,7 @@ export function CreateCategorySheet({ serverId, onClose }: { serverId: string; o
   };
   return (
     <Sheet visible onClose={onClose} testID="create-category">
-      <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
         {t`Create a new category`}
       </AText>
       <TextField label={t`Name`} value={name} onChangeText={setName} maxLength={32} error={error} testID="category-name" />

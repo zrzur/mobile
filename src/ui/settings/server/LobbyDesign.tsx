@@ -32,6 +32,7 @@ import { ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallB
 import { ChipChoice, PickerSheet, RowTool as IconBtn, SelectField, SelectPill } from "./controls";
 import { AddButton } from "./WelcomeQuestions";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 type ColourKey = "accent" | "secondary" | "background" | "surface" | "text";
 type RangeKey = "blend" | "angle" | "banner_height" | "radius" | "channel_limit" | "newcomer_limit";
@@ -56,7 +57,7 @@ function Chip({ on, onPress, children, label }: { on: boolean; onPress: () => vo
       accessibilityState={{ checked: on }}
       aria-checked={on}
       onPress={onPress}
-      style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: 999, flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent" })}
+      style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.full, flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent" })}
     >
       {children}
     </Pressable>
@@ -66,7 +67,7 @@ function Chip({ on, onPress, children, label }: { on: boolean; onPress: () => vo
 function Counter({ value, max }: { value: string; max: number }) {
   const { palette } = useTheme();
   return (
-    <AText size={12} line={16} color={palette.muted} style={{ alignSelf: "flex-end" }}>
+    <AText variant="caption" color={palette.muted} style={{ alignSelf: "flex-end" }}>
       {`${[...value].length}/${max}`}
     </AText>
   );
@@ -218,7 +219,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
     >
       <View style={{ gap: 12 }}>
         {ro ? (
-          <AText size={13} line={18} color={palette.fg2}>
+          <AText variant="small" color={palette.fg2}>
             {t`You can see this but not change it. It needs the permission "${ro}".`}
           </AText>
         ) : null}
@@ -240,7 +241,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 if (await save()) onBack();
               }}
             >
-              <ControlRow icon="eye" title={t`Save and open lobby`} control={<Icon name="caret-right" size={16} color={palette.iconMuted} />} />
+              <ControlRow icon="eye" title={t`Save and open lobby`} control={<Icon name="caret-right" size="md" color={palette.iconMuted} />} />
             </Pressable>
           </RowGroup>
         </View>
@@ -248,7 +249,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
       </View>
 
       {notice && !dirty ? (
-        <AText size={13} line={18} color={palette.fg2} accessibilityLiveRegion="polite" testID="lobby-saved">
+        <AText variant="small" color={palette.fg2} accessibilityLiveRegion="polite" testID="lobby-saved">
           {t`Lobby settings saved. Your members now see this design.`}
         </AText>
       ) : null}
@@ -264,23 +265,23 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               accessibilityState={{ selected: p.on }}
               aria-pressed={p.on}
               onPress={() => (p.accent ? update({ accent: p.accent, appearance: { ...d.appearance, secondary: p.secondary } }) : update({ accent: "", appearance: {} }))}
-              style={{ flexBasis: 100, flexGrow: 1, maxWidth: 160, padding: 8, gap: 8, borderRadius: 12, borderWidth: 2, borderColor: p.on ? palette.accent : palette.borderStrong }}
+              style={{ flexBasis: 100, flexGrow: 1, maxWidth: 160, padding: 8, gap: 8, borderRadius: radius.card, borderWidth: 2, borderColor: p.on ? palette.accent : palette.borderStrong }}
             >
               {/* the swatches show the preset's own colours: lobby colours are server content, not app tokens */}
               {p.accent ? (
-                <View style={{ height: 40, borderRadius: 8, flexDirection: "row", overflow: "hidden" }}>
+                <View style={{ height: 40, borderRadius: radius.row, flexDirection: "row", overflow: "hidden" }}>
                   <View style={{ flex: 1, backgroundColor: p.accent }} />
                   <View style={{ flex: 1, backgroundColor: p.secondary }} />
                 </View>
               ) : (
-                <View style={{ height: 40, borderRadius: 8, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder }} />
+                <View style={{ height: 40, borderRadius: radius.row, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder }} />
               )}
               {p.on ? (
-                <View style={{ position: "absolute", top: 12, end: 12, width: 20, height: 20, borderRadius: 10, backgroundColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
-                  <Icon name="check-circle" size={20} color={palette.accentText} />
+                <View style={{ position: "absolute", top: 12, end: 12, width: 20, height: 20, borderRadius: radius.full, backgroundColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
+                  <Icon name="check-circle" size="lg" color={palette.accentText} />
                 </View>
               ) : null}
-              <AText size={13} line={20} weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 4 }}>
+              <AText variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 4 }}>
                 {p.name}
               </AText>
             </Pressable>
@@ -294,8 +295,8 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             const value = colourOf(f.key);
             const label = f.label;
             return (
-              <View key={f.key} style={{ paddingVertical: 12, paddingHorizontal: 12, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
-                <AText size={15} line={20} weight="medium" color={palette.fg}>
+              <View key={f.key} style={{ paddingVertical: 12, paddingHorizontal: 12, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
+                <AText variant="bodyTight" weight="medium" color={palette.fg}>
                   {label}
                 </AText>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -304,7 +305,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     accessibilityRole="button"
                     accessibilityLabel={t`Pick ${label}`}
                     onPress={() => setSheet({ kind: "colour", key: f.key })}
-                    style={{ width: 44, height: 44, borderRadius: 10, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: isLobbyColour(value) ? value : SWATCH_DEFAULT[f.key] }}
+                    style={{ width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: isLobbyColour(value) ? value : SWATCH_DEFAULT[f.key] }}
                   />
                   <TextInput
                     testID={`lobby-hex-${f.key}`}
@@ -312,12 +313,14 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     value={value}
                     onChangeText={(v) => setColour(f.key, v)}
                     maxLength={7}
+                keyboardAppearance={palette.dark ? "dark" : "light"}
+                returnKeyType="done"
                     placeholder={t`Automatic`}
                     placeholderTextColor={palette.muted}
                     autoCapitalize="none"
                     autoCorrect={false}
                     spellCheck={false}
-                    style={{ flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: palette.frame, borderWidth: 1, borderColor: value && !isLobbyColour(value) ? palette.danger : palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
+                    style={{ flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.frame, borderWidth: 1, borderColor: value && !isLobbyColour(value) ? palette.danger : palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
                   />
                   <IconBtn icon="arrow-counter-clockwise" label={t`Reset ${label}`} disabled={!value} onPress={() => setColour(f.key, "")} />
                 </View>
@@ -331,7 +334,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
         <View style={{ gap: 16 }}>
           <View testID="lobby-layout" style={{ gap: 4 }}>
             <ChipChoice label={t`Arrangement`} value={d.appearance.layout ?? "Split"} options={layoutChoices} onChange={(v) => setLook({ layout: v as LobbyAppearance["layout"] })} />
-            <AText size={13} line={20} color={palette.muted}>
+            <AText variant="smallLoose" color={palette.muted}>
               {t`Cards in two columns or one below the other.`}
             </AText>
           </View>
@@ -345,7 +348,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               ]}
               onChange={(v) => setLook({ density: v as LobbyAppearance["density"] })}
             />
-            <AText size={13} line={20} color={palette.muted}>
+            <AText variant="smallLoose" color={palette.muted}>
               {t`Room between cards and inside them.`}
             </AText>
           </View>
@@ -360,7 +363,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               ]}
               onChange={(v) => setLook({ banner_mode: v as LobbyAppearance["banner_mode"] })}
             />
-            <AText size={13} line={20} color={palette.muted}>
+            <AText variant="smallLoose" color={palette.muted}>
               {t`The picture at the top of the lobby.`}
             </AText>
           </View>
@@ -377,13 +380,13 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               <View
                 key={r.key}
                 testID={`lobby-${r.key}`}
-                style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 56, paddingVertical: 4, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 56, paddingVertical: 4, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}
               >
-                <AText size={15} line={20} weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {label}
                 </AText>
                 <IconBtn icon="minus" label={t`Decrease ${label}`} disabled={value <= r.min} onPress={() => step(-1)} testID={`lobby-${r.key}-down`} />
-                <AText size={15} line={20} weight="semibold" color={palette.fg} style={{ minWidth: 56, textAlign: "center" }}>
+                <AText variant="bodyTight" weight="semibold" color={palette.fg} style={{ minWidth: 56, textAlign: "center" }}>
                   {r.format(value)}
                 </AText>
                 <IconBtn icon="plus" label={t`Increase ${label}`} disabled={value >= r.max} onPress={() => step(1)} testID={`lobby-${r.key}-up`} />
@@ -444,7 +447,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           {d.actions.map((a, i) => {
             const setAction = (patch: Partial<LobbyDraft["actions"][number]>) => update({ actions: d.actions.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-button-${i}`} style={{ gap: 12, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
+              <View key={i} testID={`lobby-button-${i}`} style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
                 <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
                   <View style={{ width: 72 }}>
                     <TextField label={t`Emoji`} value={a.emoji ?? ""} maxLength={8} placeholder="👋" onChangeText={(v) => setAction({ emoji: v || undefined })} />
@@ -455,7 +458,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                   <IconBtn icon="trash" label={t`Remove button`} onPress={() => update({ actions: d.actions.filter((_, j) => j !== i) })} />
                 </View>
                 <View style={{ gap: 8 }}>
-                  <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+                  <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                     {t`Opens`}
                   </AText>
                   <SelectField label={t`Opens`} value={channels.find((c) => c.id === a.channel) ? channelName(a.channel) : "—"} onPress={() => setSheet({ kind: "channel", target: i })} />
@@ -474,14 +477,14 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           {d.sections.map((s, i) => {
             const info = sectionInfo[s.id];
             return (
-              <View key={s.id} testID={`lobby-section-${s.id}`} style={{ paddingTop: 12, paddingBottom: 4, paddingHorizontal: 12, gap: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={s.id} testID={`lobby-section-${s.id}`} style={{ paddingTop: 12, paddingBottom: 4, paddingHorizontal: 12, gap: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 4 }}>
-                  <Icon name={info.icon} size={20} color={palette.iconNeutral} />
+                  <Icon name={info.icon} size="lg" color={palette.iconNeutral} />
                   <View style={{ flex: 1, gap: 2 }}>
-                    <AText size={16} line={22} weight="medium" color={palette.fg}>
+                    <AText variant="bodyLarge" weight="medium" color={palette.fg}>
                       {info.title}
                     </AText>
-                    <AText size={13} line={18} color={palette.muted}>
+                    <AText variant="small" color={palette.muted}>
                       {info.line}
                     </AText>
                   </View>
@@ -513,11 +516,11 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             description={t`Its newest message is the latest news. Empty: your first announcement channel.`}
             control={<SelectPill label={t`News channel`} value={channelName(d.news_channel)} onPress={() => setSheet({ kind: "channel", target: "news" })} testID="lobby-news-channel" />}
           />
-          <View style={{ padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: palette.divider }}>
-            <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <View style={{ padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Main channels`}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`Pick up to nine. None picked: the busiest channels are shown.`}
             </AText>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -526,13 +529,13 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 return (
                   <Chip key={c.id} label={`#${c.name}`} on={at >= 0} onPress={() => update({ channels: toggleIn(d.channels, c.id, MAX_MAIN_CHANNELS) })}>
                     {at >= 0 ? (
-                      <View style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
-                        <AText size={11} line={14} weight="bold" color={palette.onAccent}>
+                      <View style={{ width: 18, height: 18, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
+                        <AText variant="micro" weight="bold" color={palette.onAccent}>
                           {String(at + 1)}
                         </AText>
                       </View>
                     ) : null}
-                    <AText size={14} line={20} color={palette.fg}>
+                    <AText variant="label" color={palette.fg}>
                       {`#${c.name}`}
                     </AText>
                   </Chip>
@@ -549,9 +552,9 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             const n = i + 1;
             const setFaq = (patch: Partial<LobbyDraft["faq"][number]>) => update({ faq: d.faq.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-faq-${i}`} style={{ gap: 12, padding: 16, paddingTop: 8, borderRadius: 14, backgroundColor: palette.field }}>
+              <View key={i} testID={`lobby-faq-${i}`} style={{ gap: 12, padding: 16, paddingTop: 8, borderRadius: radius.lg, backgroundColor: palette.field }}>
                 <View style={{ flexDirection: "row", alignItems: "center", marginEnd: -12 }}>
-                  <AText size={13} line={18} weight="bold" color={palette.fg2} style={{ flex: 1 }}>
+                  <AText variant="small" weight="bold" color={palette.fg2} style={{ flex: 1 }}>
                     {t`Question ${n}`}
                   </AText>
                   <IconBtn icon="caret-up" label={t`Move up`} disabled={i === 0} onPress={() => update({ faq: move(d.faq, i, i - 1) })} />
@@ -569,15 +572,15 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
 
       <SettingsSection title={t`Who runs it`} description={t`The owner is always listed. Pick the roles whose members are shown too, up to ten.`} readOnly={ro}>
         {roles.length === 0 ? (
-          <AText size={13} line={20} color={palette.muted}>
+          <AText variant="smallLoose" color={palette.muted}>
             {t`This server has no roles yet. Make one in Roles first.`}
           </AText>
         ) : null}
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {roles.map((r) => (
             <Chip key={r.id} label={r.name} on={d.staff_roles.includes(r.id)} onPress={() => update({ staff_roles: toggleIn(d.staff_roles, r.id, MAX_STAFF_ROLES) })}>
-              <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />
-              <AText size={14} line={20} color={palette.fg}>
+              <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.pill }} />
+              <AText variant="label" color={palette.fg}>
                 {r.name}
               </AText>
             </Chip>
@@ -600,7 +603,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
       <Sheet visible={!!colourSheet} onClose={() => setSheet(null)} testID="lobby-colour-sheet">
         {colourSheet ? (
           <View style={{ gap: 16 }}>
-            <AText size={16} line={22} weight="semibold" color={palette.header}>
+            <AText variant="bodyLarge" weight="semibold" color={palette.header}>
               {colourSheet.label}
             </AText>
             <View accessibilityRole="radiogroup" accessibilityLabel={colourSheet.label} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -614,7 +617,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     accessibilityState={{ checked: on }}
                     aria-checked={on}
                     onPress={() => setColour(colourSheet.key, c)}
-                    style={{ width: 44, height: 44, borderRadius: 10, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : palette.borderStrong }}
+                    style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : palette.borderStrong }}
                   />
                 );
               })}
@@ -624,11 +627,13 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               value={colourOf(colourSheet.key)}
               onChangeText={(v) => setColour(colourSheet.key, v)}
               maxLength={7}
+                keyboardAppearance={palette.dark ? "dark" : "light"}
+                returnKeyType="done"
               placeholder={t`Automatic`}
               placeholderTextColor={palette.muted}
               autoCapitalize="none"
               autoCorrect={false}
-              style={{ minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
+              style={{ minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
             />
             <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
               <SmallButton label={t`Done`} primary testID="lobby-colour-done" onPress={() => setSheet(null)} />

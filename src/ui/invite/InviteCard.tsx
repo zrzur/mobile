@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { errorDetails, errorText } from "@/auth/errorText";
 import { type AuthError, toAuthError } from "@/auth/flow";
 import { useClient } from "@/client/ClientProvider";
+import { MessageContent } from "@/chat/MessageContent";
 import { useServerIds } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthButton, ErrorBox } from "@/ui/auth/parts";
@@ -18,6 +19,10 @@ import { AText, Button, Skeleton } from "@/ui/kit";
 
 import { type DeadReason, type ServerInviteInfo, deadReason, isInviteCode, memberCount } from "./inviteLogic";
 import { fileUrl, useCdn } from "./media";
+import { radius } from "@/theme/tokens";
+
+/** the description shows at most five lines of message text (24 px each) */
+const DESCRIPTION_LINES = 5;
 
 type Step = "server" | "requested";
 type Load = { state: "loading" } | { state: "dead"; reason: DeadReason | "group"; error?: AuthError } | { state: "ready"; data: ServerInviteInfo };
@@ -71,19 +76,19 @@ function InsideRow({ icon, title, note, end, first }: { icon: IconName; title: s
         borderTopColor: palette.borderSoft,
       }}
     >
-      <Icon name={icon} size={20} color={palette.muted} />
+      <Icon name={icon} size="lg" color={palette.muted} />
       <View style={{ flex: 1, minWidth: 0 }}>
-        <AText autoDir size={15} line={22} weight="medium" color={palette.fg} numberOfLines={note ? undefined : 1}>
+        <AText autoDir variant="body" weight="medium" color={palette.fg} numberOfLines={note ? undefined : 1}>
           {title}
         </AText>
         {note ? (
-          <AText size={13} line={20} color={palette.muted}>
+          <AText variant="smallLoose" color={palette.muted}>
             {note}
           </AText>
         ) : null}
       </View>
       {end ? (
-        <AText size={13} line={20} color={palette.muted}>
+        <AText variant="smallLoose" color={palette.muted}>
           {end}
         </AText>
       ) : null}
@@ -113,12 +118,12 @@ function DeadNotice({ reason, error, onRetry }: { reason: DeadReason | "group"; 
           : t`Links can run out or be switched off. Ask the person who sent it for a new one.`;
   return (
     <View testID={`invite-dead-${reason}`} style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 24, paddingHorizontal: 16, gap: 12 }}>
-      <Icon name={reason === "offline" ? "wifi-slash" : "link"} size={48} color={palette.muted} />
-      <AText size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
+      <Icon name={reason === "offline" ? "wifi-slash" : "link"} size="art" color={palette.muted} />
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText size={15} line={22} color={palette.fg2} style={{ textAlign: "center", maxWidth: 320 }}>
+        <AText variant="body" color={palette.fg2} style={{ textAlign: "center", maxWidth: 320 }}>
           {text}
         </AText>
       ) : null}
@@ -209,23 +214,23 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
         </View>
         <View style={{ paddingHorizontal: 16, gap: 16 }}>
           <View style={{ gap: 8, marginTop: -52 }}>
-            <View style={{ alignSelf: "flex-start", padding: 4, borderRadius: 14, backgroundColor: palette.frame }}>
+            <View style={{ alignSelf: "flex-start", padding: 4, borderRadius: radius.lg, backgroundColor: palette.frame }}>
               <Avatar url={fileUrl(cdn, "icons", data.server_icon)} name={name} size={88} square />
             </View>
-            <AText autoDir size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header" testID="invite-server-name">
+            <AText autoDir variant="title" weight="bold" color={palette.header} accessibilityRole="header" testID="invite-server-name">
               {name}
             </AText>
             <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 16, rowGap: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <Icon name="users" size={16} color={palette.fg2} />
-                <AText size={13} line={20} color={palette.fg2}>
+                <Icon name="users" size="md" color={palette.fg2} />
+                <AText variant="smallLoose" color={palette.fg2}>
                   {t`Members: ${memberCount(data.member_count ?? 0, i18n.locale)}`}
                 </AText>
               </View>
               {!data.custom_link && data.user_name ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1 }}>
                   <Avatar url={fileUrl(cdn, "avatars", data.user_avatar)} name={data.user_name} size={20} />
-                  <AText size={13} line={20} color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
+                  <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
                     {t`${data.user_name} invited you`}
                   </AText>
                 </View>
@@ -233,20 +238,21 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
             </View>
           </View>
           {data.server_description ? (
-            <AText autoDir autoAlign size={15} line={22} color={palette.fg2} numberOfLines={5}>
-              {data.server_description}
-            </AText>
+            // web InvitePage: the description as Markdown, its own direction; at most five lines here
+            <View testID="invite-description" style={{ maxHeight: DESCRIPTION_LINES * 24, overflow: "hidden" }}>
+              <MessageContent content={data.server_description} />
+            </View>
           ) : null}
           {asksFirst && step === "server" && !member ? (
-            <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: 10 }}>
+            <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: radius.md }}>
               <InsideRow first icon="lock-simple" title={t`This server asks before letting people in`} note={t`Someone who runs it will look at your request.`} />
             </View>
           ) : !asksFirst && data.inside?.length ? (
             <View style={{ gap: 8 }}>
-              <AText size={13} line={20} weight="medium" color={palette.muted}>
+              <AText variant="smallLoose" weight="medium" color={palette.muted}>
                 {t`Inside`}
               </AText>
-              <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: 10 }}>
+              <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: radius.md }}>
                 {data.inside.map((channel, i) => (
                   <InsideRow key={`${channel.name}-${i}`} first={i === 0} icon={channel.voice ? "speaker-high" : "hash"} title={channel.name} end={channel.voice ? t`Voice` : undefined} />
                 ))}
@@ -270,10 +276,10 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
       >
         {step === "requested" ? (
           <View accessibilityRole="summary" accessibilityLiveRegion="polite" style={{ gap: 4 }} testID="invite-requested">
-            <AText size={18} line={26} weight="bold" color={palette.header}>
+            <AText variant="subheading" weight="bold" color={palette.header}>
               {t`Request sent`}
             </AText>
-            <AText size={13} line={20} color={palette.fg2}>
+            <AText variant="smallLoose" color={palette.fg2}>
               {t`You'll join this server as soon as someone who runs it approves you.`}
             </AText>
           </View>

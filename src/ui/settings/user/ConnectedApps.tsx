@@ -39,7 +39,7 @@ export function ConnectedAppsPage() {
         <Loading testID="connected-apps-loading" />
       ) : (
         <View style={{ gap: 16 }}>
-          <Note>{t`Apps you allowed to use your account. Revoking one ends its access at once; bots it added stay in servers until their managers remove them.`}</Note>
+          {apps.length ? <Note>{t`Revoking an app ends its access at once. Bots it added stay in their servers.`}</Note> : null}
           <RowGroup>
             {apps.length ? (
               apps.map((app, i) => (
@@ -81,7 +81,8 @@ function AppRow({ app, first, onRevoked }: { app: AuthorizedApp; first: boolean;
   const name = app.application.display_name || app.application.username;
   const avatar = app.application.avatar ? new SdkFile(client, app.application.avatar as never).createFileURL() : undefined;
   const date = longDate(new Date(app.authorized_at), i18n.locale);
-  const scopes = app.scopes.map(scopeText).join(" · ");
+  // two scopes can read the same ("Other access" twice): each phrase once (web)
+  const scopes = [...new Set(app.scopes.map(scopeText))].join(" · ");
   const connected = t`Connected on ${date}`;
 
   const revoke = async () => {
@@ -99,25 +100,43 @@ function AppRow({ app, first, onRevoked }: { app: AuthorizedApp; first: boolean;
   };
 
   return (
-    <View testID={`connected-app-${app.application._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View testID={`connected-app-${app.application._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Avatar url={avatar} name={name} size={36} />
         <View style={{ flex: 1, gap: 2 }}>
-          <AText autoDir size={14} line={20} weight="semibold" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="label" weight="semibold" color={palette.fg} numberOfLines={1}>
             {name}
           </AText>
-          <AText size={13} line={18} color={palette.muted}>
-            {scopes ? `${scopes} · ${connected}` : connected}
-          </AText>
+          {/* while asking, the line says what revoking does instead (web) */}
+          {confirming ? (
+            <AText variant="small" color={palette.muted}>
+              {t`${name} loses access to your account at once.`}
+            </AText>
+          ) : (
+            <>
+              {scopes ? (
+                <AText variant="small" color={palette.muted}>
+                  {scopes}
+                </AText>
+              ) : null}
+              <AText variant="small" color={palette.muted}>
+                {connected}
+              </AText>
+            </>
+          )}
         </View>
       </View>
       {confirming ? (
         <View style={{ gap: 8 }}>
-          <AText size={14} line={20} color={palette.fg2}>
-            {t`${name} loses access to your account at once.`}
-          </AText>
           <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>
-            <TextButton label={t`Cancel`} onPress={() => setConfirming(false)} />
+            <TextButton
+              label={t`Cancel`}
+              disabled={busy}
+              onPress={() => {
+                setConfirming(false);
+                setError(undefined);
+              }}
+            />
             <DangerButton label={t`Yes, revoke`} onPress={() => void revoke()} disabled={busy} testID={`revoke-confirm-${app.application._id}`} />
           </View>
         </View>

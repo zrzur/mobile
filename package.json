@@ -23,7 +23,7 @@
     "@shopify/flash-list": "2.3.2",
     "@solid-primitives/map": "^0.7.4",
     "@solid-primitives/set": "^0.7.4",
-    "@zrzur/sdk": "^2.0.0",
+    "@zrzur/sdk": "^2.1.0",
     "expo": "~58.0.26",
     "expo-audio": "~58.0.12",
     "expo-clipboard": "~58.0.4",

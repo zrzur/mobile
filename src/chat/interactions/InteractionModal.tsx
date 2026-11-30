@@ -173,7 +173,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
             <FieldLabel label={item.label} description={item.description} optional={c.required === false} />
             {list.map((f) => (
               <View key={f.id} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <AText autoDir size={14} line={20} color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                <AText autoDir variant="label" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                   {f.name}
                 </AText>
                 <Button
@@ -213,7 +213,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
   return (
     <SheetModal visible onClose={closeModal} dismissible={false} grabber handleOnly testID="interaction-modal" detents={[0.92]}>
       <View style={{ flex: 1 }}>
-        <AText autoDir size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }}>
+        <AText autoDir variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }}>
           {modal.title}
         </AText>
         <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">

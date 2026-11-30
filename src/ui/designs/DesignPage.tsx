@@ -4,15 +4,17 @@
  * of the same kind under it. Built-in designs (look-…, decoration-…,
  * nameplate-…, colours-…) and community ones (their id) share it.
  */
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { Image } from "expo-image";
 import { useEffect, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { useCdn } from "@/ui/invite/media";
+import { openExternal } from "@/ui/kit/openLink";
 import {
   AText,
   Button,
@@ -28,6 +30,7 @@ import {
   communityApi,
   communityFramesOpen,
   hasOpenPage,
+  makerMayDelete,
 } from "./api";
 import { CreatorChip, fieldOf, useWearDesign } from "./DesignSheet";
 import { type DesignRef, designSlug, parseDesignSlug } from "./designSlug";
@@ -47,6 +50,8 @@ import {
   effectFileUrl,
   wearsAll,
 } from "./style";
+import { radius } from "@/theme/tokens";
+import { ConfirmDialog } from "@/ui/settings/parts";
 
 /** The web app's address of a design: shared links open it in the app or on the web */
 export const designLink = (slug: string) =>
@@ -82,13 +87,15 @@ export function DesignPageScreen({ slug }: { slug: string }) {
   const tryOn = useTryOn();
   const edit = useEditStyle();
   const wearDesign = useWearDesign();
-  const wide = useWindowDimensions().width > 900;
+  const pane = usePaneWidth();
+  const wide = pane.width > 900;
   const [design, setDesign] = useState<Resolved | null>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
   const [copied, setCopied] = useState(false);
   const [replay, setReplay] = useState(0);
   const [version, setVersion] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -267,14 +274,20 @@ export function DesignPageScreen({ slug }: { slug: string }) {
           ? labels.theme(ref.id)
           : labels.decoration(ref.id);
 
+  /** a community design that is not public yet: only its maker sees it */
+  const unpublished = !!design?.community && design.community.item.status !== "Published";
+  const mine = !!design?.community && design.community.item.creator_id === me?.id;
   const effect =
     design?.community?.item.kind === "Effect"
       ? effectFileUrl(cdn, design.community.item.file._id)
       : undefined;
 
+  const item = design?.community?.item;
   return (
+    <>
     <DesignsScreen
       testID="designs-design"
+      onLayout={pane.onLayout}
       back={() =>
         router.canGoBack() ? router.back() : router.replace("/designs" as never)
       }
@@ -283,7 +296,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
     >
       {(actions) =>
         design === undefined
-          ? [<Skeleton key="loading" width="100%" height={360} radius={14} />]
+          ? [<Skeleton key="loading" width="100%" height={360} radius={radius.lg} />]
           : design === null
             ? [
                 <View
@@ -297,10 +310,9 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     gap: 12,
                   }}
                 >
-                  <Icon name="sparkle" size={32} color={palette.fg2} />
+                  <Icon name="sparkle" size="empty" color={palette.fg2} />
                   <AText
-                    size={18}
-                    line={26}
+                    variant="subheading"
                     weight="bold"
                     color={palette.fg}
                     style={{ textAlign: "center" }}
@@ -308,8 +320,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     {t`This design isn't available.`}
                   </AText>
                   <AText
-                    size={15}
-                    line={22}
+                    variant="body"
                     color={palette.fg2}
                     style={{ textAlign: "center" }}
                   >
@@ -341,19 +352,25 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     onPress={() => router.replace("/designs" as never)}
                     style={{ minHeight: 44, justifyContent: "center" }}
                   >
-                    <AText size={13} line={18} color={palette.fg2}>
+                    <AText variant="small" color={palette.fg2}>
                       {t`Designs`}
                     </AText>
                   </PressScale>
-                  <Icon name="caret-right" size={14} color={palette.muted} />
-                  <AText size={13} line={18} color={palette.muted}>
-                    {design.kind}
-                  </AText>
-                  <Icon name="caret-right" size={14} color={palette.muted} />
+                  <Icon name="caret-right" size="sm" color={palette.muted} />
+                  <PressScale
+                    testID="design-crumb-kind"
+                    accessibilityRole="link"
+                    onPress={() => router.push(`/designs/${design.tab}` as never)}
+                    style={{ minHeight: 44, justifyContent: "center" }}
+                  >
+                    <AText variant="small" color={palette.fg2}>
+                      {design.kind}
+                    </AText>
+                  </PressScale>
+                  <Icon name="caret-right" size="sm" color={palette.muted} />
                   <AText
                     autoDir
-                    size={13}
-                    line={18}
+                    variant="small"
                     weight="semibold"
                     color={palette.fg}
                     numberOfLines={1}
@@ -374,57 +391,29 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     accessibilityLabel={t`Preview`}
                     style={{ flex: wide ? 1 : undefined, minWidth: 0, gap: 8 }}
                   >
+                    {/* every design on your own profile, an effect too,
+                        playing over it (web DesignPage, 2026-11-29) */}
+                    <Mirror
+                      style={{ ...design.style, ...communityFile(design) }}
+                      effect={effect}
+                      play={replay}
+                    />
                     {effect ? (
-                      <>
-                        <View
-                          testID="effect-stage"
-                          style={{
-                            width: "100%",
-                            maxWidth: 360,
-                            alignSelf: "center",
-                            aspectRatio: 9 / 16,
-                            borderRadius: 10,
-                            overflow: "hidden",
-                            backgroundColor: palette.frame,
-                            padding: 8,
-                          }}
-                        >
-                          <StyleCard style={{}} feature />
-                          <Image
-                            key={replay}
-                            source={{ uri: effect }}
-                            contentFit="cover"
-                            style={{
-                              position: "absolute",
-                              top: 0,
-                              bottom: 0,
-                              start: 0,
-                              end: 0,
-                            }}
-                            accessibilityIgnoresInvertColors
-                          />
-                        </View>
-                        <Ghost
-                          icon="play"
-                          label={t`Play again`}
-                          onPress={() => setReplay((n) => n + 1)}
-                          testID="effect-play"
-                        />
-                      </>
-                    ) : (
-                      <Mirror
-                        style={{ ...design.style, ...communityFile(design) }}
+                      <Ghost
+                        icon="play"
+                        label={t`Play again`}
+                        onPress={() => setReplay((n) => n + 1)}
+                        testID="effect-play"
                       />
-                    )}
-                    <AText size={12} line={16} color={palette.muted}>
+                    ) : null}
+                    <AText variant="caption" color={palette.muted}>
                       {t`Shown on your own profile.`}
                     </AText>
                   </View>
                   <View style={{ width: wide ? 380 : undefined, gap: 20 }}>
                     <View style={{ gap: 8 }}>
                       <AText
-                        size={13}
-                        line={18}
+                        variant="small"
                         weight="semibold"
                         color={palette.muted}
                       >
@@ -432,8 +421,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       </AText>
                       <AText
                         autoDir
-                        size={28}
-                        line={36}
+                        variant="display"
                         weight="bold"
                         color={palette.fg}
                         accessibilityRole="header"
@@ -442,7 +430,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         {design.name}
                       </AText>
                       {design.description ? (
-                        <AText autoDir size={15} line={24} color={palette.fg2}>
+                        <AText autoDir variant="bodyLoose" color={palette.fg2}>
                           {design.description}
                         </AText>
                       ) : null}
@@ -452,14 +440,13 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         style={{
                           height: 28,
                           paddingHorizontal: 12,
-                          borderRadius: 6,
+                          borderRadius: radius.sm,
                           justifyContent: "center",
                           backgroundColor: palette.field,
                         }}
                       >
                         <AText
-                          size={13}
-                          line={18}
+                          variant="small"
                           weight="semibold"
                           color={palette.fg}
                         >
@@ -467,11 +454,51 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         </AText>
                       </View>
                     </View>
+                    {unpublished ? (
+                      <View
+                        testID="design-unpublished"
+                        style={{
+                          flexDirection: "row",
+                          alignItems: "flex-start",
+                          gap: 10,
+                          paddingVertical: 12,
+                          paddingHorizontal: 14,
+                          borderRadius: radius.md,
+                          backgroundColor: palette.field,
+                        }}
+                      >
+                        <Icon name="eye-slash" size="menu" color={palette.fg2} />
+                        <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                          <AText variant="labelLoose" weight="semibold" color={palette.fg}>
+                            {t`Not published yet`}
+                          </AText>
+                          <AText variant="labelLoose" color={palette.fg2}>
+                            {t`Only you can see this page. Publish it in the Creator Studio, and anyone can use it.`}
+                          </AText>
+                          {mine ? (
+                            <PressScale
+                              testID="design-studio"
+                              accessibilityRole="link"
+                              onPress={() =>
+                                void openExternal(
+                                  designLink(`studio/${design.community!.item._id}`),
+                                )
+                              }
+                              style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -8 }}
+                            >
+                              <AText variant="labelLoose" weight="semibold" color={palette.accentText}>
+                                {t`Open in the Creator Studio`}
+                              </AText>
+                            </PressScale>
+                          ) : null}
+                        </View>
+                      </View>
+                    ) : (
                     <View
                       accessibilityLiveRegion="polite"
                       style={{
                         padding: 20,
-                        borderRadius: 14,
+                        borderRadius: radius.lg,
                         borderWidth: 1,
                         borderColor: palette.borderSubtle,
                         backgroundColor: palette.field,
@@ -483,7 +510,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                           testID="design-worn"
                           style={{
                             minHeight: 48,
-                            borderRadius: 10,
+                            borderRadius: radius.md,
                             flexDirection: "row",
                             alignItems: "center",
                             justifyContent: "center",
@@ -493,12 +520,11 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         >
                           <Icon
                             name="check"
-                            size={18}
+                            size="menu"
                             color={palette.onlineText}
                           />
                           <AText
-                            size={15}
-                            line={20}
+                            variant="bodyTight"
                             weight="semibold"
                             color={palette.onlineText}
                           >
@@ -517,14 +543,15 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       )}
                       <Button
                         label={t`Try it in the fitting room`}
-                        variant="tonal"
-                        disabled={!tryOn.ready}
+                        variant="outline"
                         fill
+                        disabled={!tryOn.ready}
                         onPress={() => tryIt(design)}
                         testID="design-try"
                       />
                       {error ? <DesignsError error={error} /> : null}
                     </View>
+                    )}
                     <View style={{ gap: 12 }}>
                       <Detail term={t`Made by`}>
                         {design.community?.creator ? (
@@ -540,15 +567,14 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             }
                           />
                         ) : (
-                          <AText size={14} line={20} color={palette.fg}>
+                          <AText variant="label" color={palette.fg}>
                             {t`The Zrzur team`}
                           </AText>
                         )}
                       </Detail>
                       <Detail term={t`Link`}>
                         <AText
-                          size={14}
-                          line={20}
+                          variant="label"
                           color={palette.fg}
                           style={{ writingDirection: "ltr" }}
                         >
@@ -560,13 +586,26 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       </Detail>
                     </View>
                     <View style={{ alignItems: "flex-start", gap: 4 }}>
-                      <Ghost
-                        icon={copied ? "check" : "link"}
-                        label={copied ? t`Copied` : t`Copy link`}
-                        onPress={() => copyLink(design)}
-                        testID="design-copy"
-                      />
-                      {design.community ? (
+                      {unpublished ? null : (
+                        <Ghost
+                          icon={copied ? "check" : "link"}
+                          label={copied ? t`Copied` : t`Copy link`}
+                          onPress={() => copyLink(design)}
+                          testID="design-copy"
+                        />
+                      )}
+                      {/* the maker deletes their own design (web Creator Studio), unless a reviewer took it down */}
+                      {design.community && mine && makerMayDelete(design.community.item) ? (
+                        <Ghost
+                          icon="trash"
+                          danger
+                          label={t`Delete`}
+                          onPress={() => setDeleting(true)}
+                          testID="design-delete"
+                        />
+                      ) : null}
+                      {/* nobody reports their own design, or one not out yet */}
+                      {design.community && !mine && !unpublished ? (
                         <Ghost
                           icon="flag"
                           label={t`Report`}
@@ -585,8 +624,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                 similar(design).length ? (
                   <View key="more" style={{ gap: 16, paddingTop: 24 }}>
                     <AText
-                      size={22}
-                      line={30}
+                      variant="title"
                       weight="bold"
                       color={palette.fg}
                       accessibilityRole="header"
@@ -613,7 +651,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             width: wide ? "31%" : "48.5%",
                             padding: 12,
                             gap: 10,
-                            borderRadius: 14,
+                            borderRadius: radius.lg,
                             borderWidth: 1,
                             borderColor: palette.borderSubtle,
                             backgroundColor: palette.field,
@@ -622,8 +660,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                           <StyleCard style={styleOf(ref)} compact />
                           <AText
                             autoDir
-                            size={14}
-                            line={20}
+                            variant="label"
                             weight="semibold"
                             color={palette.fg}
                             numberOfLines={1}
@@ -638,6 +675,28 @@ export function DesignPageScreen({ slug }: { slug: string }) {
               ]
       }
     </DesignsScreen>
+    {item && mine ? (
+      <ConfirmDialog
+        visible={deleting}
+        title={t`Delete this design for good?`}
+        text={t`The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it.`}
+        confirm={t`Delete`}
+        onClose={() => setDeleting(false)}
+        onConfirm={async () => {
+          await communityApi.remove(client, item._id);
+          setDeleting(false);
+          if (router.canGoBack()) router.back();
+          else router.replace("/designs" as never);
+        }}
+      >
+        {item.popularity > 0 ? (
+          <AText variant="body" color={palette.fg2} testID="design-delete-count">
+            {plural(item.popularity, { one: "# person has used this design.", other: "# people have used this design." })}
+          </AText>
+        ) : null}
+      </ConfirmDialog>
+    ) : null}
+    </>
   );
 }
 
@@ -651,7 +710,7 @@ function Detail({
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
-      <AText size={14} line={20} color={palette.muted}>
+      <AText variant="label" color={palette.muted}>
         {term}
       </AText>
       <View style={{ flex: 1, minWidth: 0, alignItems: "flex-start" }}>
@@ -661,18 +720,22 @@ function Detail({
   );
 }
 
+
 function Ghost({
   icon,
   label,
   onPress,
   testID,
+  danger,
 }: {
-  icon: "play" | "check" | "link" | "flag";
+  icon: "play" | "check" | "link" | "flag" | "trash";
   label: string;
   onPress: () => void;
   testID?: string;
+  danger?: boolean;
 }) {
   const { palette } = useTheme();
+  const ink = danger ? palette.danger : palette.fg2;
   return (
     <PressScale
       testID={testID}
@@ -681,7 +744,7 @@ function Ghost({
       style={({ pressed }) => ({
         minHeight: 44,
         paddingHorizontal: 12,
-        borderRadius: 10,
+        borderRadius: radius.md,
         flexDirection: "row",
         alignItems: "center",
         alignSelf: "flex-start",
@@ -689,8 +752,8 @@ function Ghost({
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name={icon} size={18} color={palette.fg2} />
-      <AText size={14} line={20} color={palette.fg2}>
+      <Icon name={icon} size="menu" color={ink} />
+      <AText variant="label" color={ink}>
         {label}
       </AText>
     </PressScale>

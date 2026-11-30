@@ -11,12 +11,15 @@ import { NotificationsController } from "@/notifications/NotificationsController
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SideMenu } from "@/ui/app/SideMenu";
+import { ConnectionPill } from "@/ui/ConnectionBanner";
 import { SCREEN_KINDS, screenMotion } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
-import { useWide } from "@/ui/app/useWide";
+import { useWide, WidePaneContext } from "@/ui/app/useWide";
+import { radius } from "@/theme/tokens";
 import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
+import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 
 /** The server the open page belongs to (for the side menu on tablets) */
 function useCurrentServer(): string | undefined {
@@ -43,10 +46,19 @@ function useCurrentServer(): string | undefined {
   );
 }
 
+/** Full pages bring their own menu: on a tablet the list panel steps aside (web Sidebar fullPage) */
+function useFullPage(): boolean {
+  const page = (useSegments() as string[])[1];
+  return page === "discover" || page === "designs";
+}
+
 function Pages() {
   const { palette } = useTheme();
   const wide = useWide();
   const serverId = useCurrentServer();
+  // a full page whose own menu fills the list slot is laid out like any other page
+  const hasPageMenu = useHasSideMenuSlot();
+  const fullPage = useFullPage() && !hasPageMenu;
   const reduce = useReduceMotion();
   const stack = (
     <Stack
@@ -59,7 +71,10 @@ function Pages() {
       // area, so its header sits under the card's top, not the status bar's
       screenLayout={({ children, options }) =>
         Platform.OS === "ios" && options.presentation === "modal" ? (
-          <SafeAreaProvider style={{ backgroundColor: palette.frame }}>{children}</SafeAreaProvider>
+          // a modal is not in the tablet's page pane: its header keeps the phone's top gap
+          <WidePaneContext.Provider value={false}>
+            <SafeAreaProvider style={{ backgroundColor: palette.frame }}>{children}</SafeAreaProvider>
+          </WidePaneContext.Provider>
         ) : (
           children
         )
@@ -70,11 +85,35 @@ function Pages() {
       ))}
     </Stack>
   );
-  if (!wide) return stack;
+  // web desktop: the frame (rail colour) behind the panels; the page pane starts 8 px under the
+  // top on a hairline, level with the list panel; with no list beside it (a full page) it takes
+  // the rounded corner and the hairline the list would have (web Content sidebar=false).
+  // One tree for both layouts: a Split View drag or a rotation across the breakpoint changes
+  // styles only, so the stack (and every open page) is never mounted again.
   return (
-    <SafeAreaView style={{ flex: 1, flexDirection: "row", backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
-      <SideMenu serverId={serverId} />
-      <View style={{ flex: 1 }}>{stack}</View>
+    <SafeAreaView
+      style={{ flex: 1, flexDirection: "row", backgroundColor: palette.frame }}
+      edges={wide ? ["top", "bottom", "left", "right"] : []}
+    >
+      {wide ? <SideMenu serverId={serverId} fullPage={fullPage} /> : null}
+      <View
+        style={
+          wide
+            ? {
+                flex: 1,
+                minWidth: 0,
+                marginTop: 8,
+                borderTopWidth: 1,
+                borderStartWidth: fullPage ? 1 : 0,
+                borderTopStartRadius: fullPage ? radius.md : 0,
+                borderColor: palette.borderSubtle,
+                overflow: "hidden",
+              }
+            : { flex: 1 }
+        }
+      >
+        <WidePaneContext.Provider value={wide}>{stack}</WidePaneContext.Provider>
+      </View>
     </SafeAreaView>
   );
 }
@@ -97,6 +136,8 @@ export default function AppLayout() {
       <NotificationsController />
       <ProfileSheetHost />
       <CallOverlay />
+      {/* the connection state, floating over every screen (web phone Titlebar status) */}
+      <ConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}

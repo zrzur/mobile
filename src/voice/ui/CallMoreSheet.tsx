@@ -1,44 +1,30 @@
 import { useLingui } from "@lingui/react/macro";
-import { Platform } from "react-native";
+import { router } from "expo-router";
 
 import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
 
 import { call, callStore } from "../call";
 import { deafenLabel } from "../logic";
+import { canShareScreen } from "../native";
 import { useStoreFields } from "../store";
-import { ROUTE_ICON } from "./OutputSheet";
 import { SheetTitle } from "./parts";
-import { useVoiceText } from "./text";
 
 /**
- * The call's "more" sheet (the bar's ... and its drag handle): what does not
- * fit the bar. Only what the web call has: sound output (phones), hearing,
- * screen share (Android), the soundboard (server calls) and the room
- * controls of a room you own. Each row closes this sheet first.
+ * A DM or group call's More (web: DmCallRoom PhoneControls MoreButton):
+ * hearing, screen share (where this device can share) and voice settings.
+ * A server call has no More: its bar holds share and the soundboard, its
+ * top row hearing (web phoneCall.css).
+ *
+ * @param onAway leaving the call screen for another page (voice settings)
  */
-export function CallMoreSheet({
-  visible,
-  live,
-  onClose,
-  onOutput,
-  onSoundboard,
-  onRoomControls,
-}: {
-  visible: boolean;
-  live: boolean;
-  onClose: () => void;
-  onOutput: () => void;
-  onSoundboard?: () => void;
-  onRoomControls?: () => void;
-}) {
+export function CallMoreSheet({ visible, live, onClose, onAway }: { visible: boolean; live: boolean; onClose: () => void; onAway: (go: () => void) => void }) {
   const { t } = useLingui();
-  const text = useVoiceText();
-  const s = useStoreFields(callStore, ["status", "output", "deafen", "canListen", "serverDeafened", "screenshare", "canVideo"] as const);
+  const s = useStoreFields(callStore, ["status", "deafen", "canListen", "serverDeafened", "screenshare", "canVideo"] as const);
   const connected = s.status === "connected";
   const deaf = deafenLabel({ serverDeafened: s.serverDeafened, canListen: s.canListen, deafened: s.deafen });
   const then = (fn: () => void) => () => {
     onClose();
-    // the next sheet opens once this one has slid away
+    // the next step once this sheet has slid away
     setTimeout(fn, 280);
   };
 
@@ -46,15 +32,15 @@ export function CallMoreSheet({
     <Sheet visible={visible} onClose={onClose} testID="call-more-sheet">
       <SheetTitle>{t`More`}</SheetTitle>
       <RowGroup>
-        <GroupRow first testID="call-more-output" icon={ROUTE_ICON[s.output]} label={t`Sound output`} value={text.route(s.output)} chevron onPress={then(onOutput)} />
         <GroupRow
+          first
           testID="call-more-deafen"
-          icon={s.deafen ? "speaker-slash" : "headphones"}
+          icon={s.deafen ? "headphones-slash" : "headphones"}
           label={deaf === "serverDeafened" ? t`Server deafened` : deaf === "missing" ? t`Missing permission` : deaf === "undeafen" ? t`Undeafen` : t`Deafen`}
           selected={s.deafen}
           onPress={!s.canListen && !s.deafen ? undefined : () => void call.toggleDeafen()}
         />
-        {Platform.OS === "android" && live ? (
+        {canShareScreen() && live ? (
           <GroupRow
             testID="call-more-screenshare"
             icon="monitor-arrow-up"
@@ -63,8 +49,13 @@ export function CallMoreSheet({
             onPress={!connected || (!s.canVideo && !s.screenshare) ? undefined : then(() => void call.toggleScreenshare())}
           />
         ) : null}
-        {onSoundboard ? <GroupRow testID="call-more-soundboard" icon="music-note" label={t`Soundboard`} chevron onPress={connected ? then(onSoundboard) : undefined} /> : null}
-        {onRoomControls ? <GroupRow testID="call-more-room" icon="lock-simple" label={t`Room controls`} chevron onPress={then(onRoomControls)} /> : null}
+        <GroupRow
+          testID="call-more-settings"
+          icon="sliders-horizontal"
+          label={t`Voice settings`}
+          chevron
+          onPress={then(() => onAway(() => router.push({ pathname: "/user-settings/[section]", params: { section: "voice" } })))}
+        />
       </RowGroup>
     </Sheet>
   );

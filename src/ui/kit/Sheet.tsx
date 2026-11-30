@@ -11,12 +11,20 @@
  *   dismisses (a soft tap);
  * - `detents` (fractions of the height, e.g. [0.5, 1]) give a resizable
  *   sheet; without them it is as tall as its content, at most 78 %;
- * - rides up with the keyboard on its curve; never under the home indicator;
+ * - rides up with the keyboard on its curve, and gets shorter so its top stays
+ *   on screen; the focused field scrolls into view and Return moves to the
+ *   next field (kit/keyboard FormScope); never under the home indicator;
  * - closes on a scrim tap, Android Back and the VoiceOver escape gesture;
  * - hides while its screen is not in front (`visible && focused`): a page
  *   that lost focus cannot re-render its own state, so a sheet left open
  *   there would stay over the next page;
  * - reduce motion: fades instead of sliding.
+ * - wide screens (iPad, ui/app/useWide): a centred card, as the web's
+ *   dialogs on a tablet or desktop (Dialog.tsx: 440 px, 14 px corners, a
+ *   border and the popover shadow, at most 640-ish tall), rising a little
+ *   and fading in; a menu opened by a long press a moment ago (kit/anchor)
+ *   opens at the finger instead, as the web's context menus, without the
+ *   dimming. Neither drags: a tap outside closes them.
  *
  * SheetModal is the frame without the scroll body, used by ConfirmDialog
  * and other bottom dialogs so they move and dismiss the same way.
@@ -26,6 +34,8 @@ import { useLingui } from "@lingui/react/macro";
 import { useIsFocused } from "expo-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { Modal, Pressable, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from "react-native";
+
+import { isWide } from "@/ui/app/useWide";
 import { type PanGesture, ScrollView as GHScrollView, GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, Extrapolation, interpolate, useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -33,15 +43,23 @@ import { scheduleOnRN } from "react-native-worklets";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
+import { placeMenu, takeAnchor } from "./anchor";
+import { isRTL } from "./direction";
 import { GestureRoot } from "./GestureRoot";
 import { haptics } from "./haptics";
-import { KEYBOARD_OPTIONS, keyboardScrollProps } from "./keyboard";
+import { FormScope, KEYBOARD_OPTIONS, keyboardScrollProps, useRevealInScroll } from "./keyboard";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
+import { radius } from "@/theme/tokens";
 
 const ORIENTATIONS = ["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"] as const;
 /** Without detents a sheet is as tall as its content, at most this share of the screen */
 const MAX_SHARE = 0.78;
+/** Wide screens: the card's width (web Dialog md) and the menu's (web ContextMenu, as wide as a sidebar row) */
+const CARD_WIDTH = 440;
+const MENU_WIDTH = 320;
+/** Wide screens: how far the card rises as it fades in */
+const CARD_RISE = 16;
 
 export type SheetProps = {
   visible: boolean;
@@ -57,6 +75,8 @@ export type SheetProps = {
   dismissible?: boolean;
   /** content-sized sheets stop at this share of the screen (default 0.78) */
   maxShare?: number;
+  /** wide screens: the centred card's width (default 440, the web's dialog) */
+  tabletWidth?: number;
 };
 
 /** Keeps the Modal mounted through the exit animation */
@@ -83,6 +103,7 @@ export function SheetModal({
   maxShare,
   panelStyle,
   role,
+  tabletWidth,
 }: SheetProps & {
   /** draw the grabber and the padded scroll body (Sheet) */
   scroll?: boolean;
@@ -117,6 +138,7 @@ export function SheetModal({
           maxShare={maxShare}
           panelStyle={panelStyle}
           role={role}
+          tabletWidth={tabletWidth}
         >
           {children}
         </SheetBody>
@@ -141,28 +163,36 @@ function SheetBody({
   maxShare = MAX_SHARE,
   panelStyle,
   role,
+  tabletWidth = CARD_WIDTH,
 }: Omit<SheetProps, "visible"> & { open: boolean; onGone: () => void; scroll?: boolean; grabber?: boolean; handleOnly?: boolean; panelStyle?: StyleProp<ViewStyle>; role?: "alert" }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   const insets = useSafeAreaInsets();
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
-  // tablet: a centred card, not a sheet across a 1024 px screen
-  const tablet = windowWidth >= 768;
+  // wide screens: a centred card, not a sheet across a 1024 px screen (follows the window: Split View, rotation)
+  const tablet = isWide(windowWidth, windowHeight);
+  // a menu opened by a long press just now opens at the finger (taken once, as it opens)
+  const [anchor] = useState(takeAnchor);
+  const popover = tablet && !!anchor && !detents?.length;
   const reduce = useReduceMotion();
   const available = Math.max(200, windowHeight - insets.top - 8);
-  const points = detents?.length ? detentOffsets(detents, available) : [0];
-  const panelHeight = detents?.length ? Math.round(Math.max(...detents.map((d) => Math.min(1, d))) * available) : undefined;
+  // web Dialog: never the whole height of a tall screen
+  const cardMax = Math.max(240, Math.min(windowHeight - insets.top - insets.bottom - 64, 680));
+  const points = !tablet && detents?.length ? detentOffsets(detents, available) : [0];
+  const tallestDetent = detents?.length ? Math.max(...detents.map((d) => Math.min(1, d))) : undefined;
+  const panelHeight = tallestDetent === undefined ? undefined : tablet ? Math.round(Math.max(0.6, tallestDetent) * cardMax) : Math.round(tallestDetent * available);
   const [measured, setMeasured] = useState(0);
-  const closed = (measured || windowHeight) + 24;
+  const closed = tablet ? (popover ? CARD_RISE / 2 : CARD_RISE) : (measured || windowHeight) + 24;
   const startIndex = Math.min(points.length - 1, Math.max(0, initialDetent ?? points.length - 1));
 
-  const y = useSharedValue(windowHeight);
+  const y = useSharedValue(tablet ? closed : windowHeight);
   const fade = useSharedValue(reduce ? 0 : 1);
   const index = useSharedValue(startIndex);
   const start = useSharedValue(0);
   const base = useSharedValue(0);
   const scrollY = useSharedValue(0);
   const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const { scroll: revealScroll, onScroll: revealOnScroll, reveal: revealField } = useRevealInScroll();
 
   // in and out
   useEffect(() => {
@@ -179,8 +209,8 @@ function SheetBody({
     }
     const done = () => onGone();
     if (reduce) fade.set(withTiming(0, { duration: FADE_MS }));
-    else y.set(withTiming(closed, { duration: 250, easing: Easing.out(Easing.cubic) }));
-    const timer = setTimeout(done, (reduce ? FADE_MS : 250) + 40);
+    else y.set(withTiming(closed, { duration: tablet ? FADE_MS : 250, easing: Easing.out(Easing.cubic) }));
+    const timer = setTimeout(done, (reduce || tablet ? FADE_MS : 250) + 40);
     return () => clearTimeout(timer);
     // points are derived from the detents and the window; re-run only on these
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -206,7 +236,8 @@ function SheetBody({
 
   const top = points[0] ?? 0;
   const pan: PanGesture = usePanGesture({
-    enabled: dismissible !== false || points.length > 1,
+    // a card or a menu on a wide screen does not drag (web dialogs and menus)
+    enabled: !tablet && (dismissible !== false || points.length > 1),
     activeOffsetY: [-8, 8],
     failOffsetX: [-24, 24],
     onActivate: (e) => {
@@ -246,12 +277,30 @@ function SheetBody({
   const backdrop = useAnimatedStyle(() => ({
     opacity: fade.get() * interpolate(y.get(), [top, closed], [1, 0], Extrapolation.CLAMP),
   }));
-  const frame = useAnimatedStyle(() => ({ paddingBottom: keyboard.height.get() }));
-  const panel = useAnimatedStyle(() => ({
-    opacity: fade.get(),
-    transform: [{ translateY: y.get() }],
-    paddingBottom: keyboard.height.get() > 0 ? 12 : 16 + insets.bottom,
-  }));
+  const bottomInset = insets.bottom;
+  // the card is centred in what the keyboard leaves (a floating iPad keyboard reports none)
+  const frame = useAnimatedStyle(() => ({ paddingBottom: tablet ? Math.max(keyboard.height.get(), bottomInset) + 16 : keyboard.height.get() }));
+  const tallest = panelHeight ?? (tablet ? Math.min(cardMax, popover ? Math.round(windowHeight * maxShare) : cardMax) : Math.round(windowHeight * maxShare));
+  const topRoom = tablet ? windowHeight - insets.top - 32 : windowHeight - insets.top - 8;
+  const panel = useAnimatedStyle(() => {
+    const k = keyboard.height.get();
+    // with the keyboard up the sheet gets shorter, so its top stays under the status bar
+    const cap = k > 0 ? Math.max(120, Math.min(tallest, topRoom - k)) : tallest;
+    // wide screens: the card rises a little and fades in, slightly grown
+    const shown = tablet ? interpolate(y.get(), [0, closed], [1, 0], Extrapolation.CLAMP) : 1;
+    return {
+      opacity: fade.get() * shown,
+      transform: tablet ? [{ translateY: y.get() }, { scale: 0.97 + 0.03 * shown }] : [{ translateY: y.get() }],
+      paddingBottom: tablet ? (popover ? 8 : 16) : k > 0 ? 12 : 16 + bottomInset,
+      maxHeight: cap,
+      ...(panelHeight ? { height: Math.min(panelHeight, cap) } : null),
+    };
+  });
+  // the menu at the finger: placed once its height is known (physical left/top, see below)
+  const place =
+    popover && anchor
+      ? placeMenu(anchor, { width: Math.min(MENU_WIDTH, windowWidth - 16), height: measured || 200 }, { width: windowWidth, height: windowHeight, top: insets.top, bottom: insets.bottom })
+      : undefined;
 
   const canStep = points.length > 1;
   const handle = !!handleOnly && !scroll;
@@ -270,17 +319,54 @@ function SheetBody({
           maxHeight: panelHeight ?? Math.round(windowHeight * maxShare),
           height: panelHeight,
           backgroundColor: palette.frame,
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
-          paddingTop: scroll || grabber ? 12 : 0,
+          borderTopLeftRadius: radius.xl,
+          borderTopRightRadius: radius.xl,
+          // no bar on the sheets (web, owner 2026-11-17): the top 28 px stay the drag zone
+          paddingTop: scroll ? 12 : grabber ? 28 : 0,
         },
-        tablet ? { width: 560, alignSelf: "center" } : null,
+        tablet
+          ? {
+              width: popover ? Math.min(MENU_WIDTH, windowWidth - 16) : Math.min(tabletWidth, windowWidth - 32),
+              alignSelf: "center",
+              // web Dialog / ContextMenu: rounded all round, a border and the popover shadow
+              borderTopLeftRadius: popover ? radius.card : radius.lg,
+              borderTopRightRadius: popover ? radius.card : radius.lg,
+              borderBottomLeftRadius: popover ? radius.card : radius.lg,
+              borderBottomRightRadius: popover ? radius.card : radius.lg,
+              borderWidth: 1,
+              borderColor: palette.popoverBorder,
+              shadowColor: palette.shadow,
+              shadowOpacity: 0.3,
+              shadowRadius: 24,
+              shadowOffset: { width: 0, height: 8 },
+              elevation: 12,
+              paddingTop: scroll ? (popover ? 0 : 4) : grabber ? 20 : 0,
+            }
+          : null,
         panelStyle,
+        place ? { position: "absolute", left: place.left, top: place.top } : null,
         panel,
       ]}
     >
-      {grabber && !scroll ? <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }} /> : null}
-      {scroll ? (
+      {place ? (
+        // the menu's own content keeps the app's direction (its wrapper is LTR for the placement)
+        <View style={{ direction: isRTL() ? "rtl" : "ltr", flexShrink: 1, paddingTop: scroll ? 8 : 0 }}>
+          {scroll ? (
+            <GHScrollView
+              ref={revealScroll}
+              contentContainerStyle={{ paddingHorizontal: 8, gap: 8 }}
+              bounces={false}
+              {...keyboardScrollProps}
+              scrollEventThrottle={16}
+              onScroll={revealOnScroll}
+            >
+              <FormScope reveal={revealField}>{children}</FormScope>
+            </GHScrollView>
+          ) : (
+            <FormScope>{children}</FormScope>
+          )}
+        </View>
+      ) : scroll ? (
         <>
           <View
             accessible={canStep}
@@ -291,9 +377,10 @@ function SheetBody({
               const i = index.get() + (e.nativeEvent.actionName === "increment" ? -1 : 1);
               if (i >= 0 && i < points.length) settle(i);
             }}
-            style={{ alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: palette.borderStrong, marginBottom: 12 }}
+            style={{ alignSelf: "stretch", height: 16 }}
           />
           <GHScrollView
+            ref={revealScroll}
             simultaneousWith={pan}
             contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
             bounces={false}
@@ -301,13 +388,14 @@ function SheetBody({
             scrollEventThrottle={16}
             onScroll={(e) => {
               scrollY.set(e.nativeEvent.contentOffset.y);
+              revealOnScroll(e);
             }}
           >
-            {children}
+            <FormScope reveal={revealField}>{children}</FormScope>
           </GHScrollView>
         </>
       ) : (
-        children
+        <FormScope>{children}</FormScope>
       )}
       {handle ? (
         <GestureDetector gesture={pan}>
@@ -316,11 +404,24 @@ function SheetBody({
       ) : null}
     </Animated.View>
   );
+  const scrim = (
+    // web: dialogs dim the page; a context menu does not
+    <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: popover ? "transparent" : palette.sheetScrim }, backdrop]}>
+      <Pressable style={{ flex: 1 }} onPress={dismissible === false ? undefined : onClose} disabled={dismissible === false} accessibilityRole="button" accessibilityLabel={t`Close`} />
+    </Animated.View>
+  );
+  if (popover) {
+    return (
+      // LTR here, so the menu's left/top are the finger's own (physical) coordinates
+      <View style={{ flex: 1, direction: "ltr" }}>
+        {scrim}
+        {sheet}
+      </View>
+    );
+  }
   return (
-    <Animated.View style={[{ flex: 1, justifyContent: "flex-end", paddingTop: insets.top + 8 }, frame]}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: palette.sheetScrim }, backdrop]}>
-        <Pressable style={{ flex: 1 }} onPress={dismissible === false ? undefined : onClose} disabled={dismissible === false} accessibilityRole="button" accessibilityLabel={t`Close`} />
-      </Animated.View>
+    <Animated.View style={[{ flex: 1, justifyContent: tablet ? "center" : "flex-end", paddingTop: insets.top + (tablet ? 16 : 8) }, frame]}>
+      {scrim}
       {handle ? sheet : <GestureDetector gesture={pan}>{sheet}</GestureDetector>}
     </Animated.View>
   );

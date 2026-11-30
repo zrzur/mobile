@@ -5,50 +5,53 @@ import Svg, { Path } from "react-native-svg";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { ChromeScale } from "@/ui/kit/fontScale";
 
 import { Tabs } from "./userParts";
+import { radius } from "@/theme/tokens";
 
 /**
  * Small pieces shared by the Profile, Sessions, Connections, Connected apps
  * and My data pages (web SettingsStatus, outlined/text buttons, pills, tabs).
  */
 
-/** Placeholder rows (shimmer) while a page's list loads */
+/** A page's list loading (web: a row saying it loads, no placeholder blocks) */
 export function Loading({ testID }: { testID?: string }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
   return (
-    <View testID={testID} style={{ paddingVertical: 16 }}>
-      <SkeletonRows count={4} avatar={36} padding={0} />
+    <View testID={testID} accessibilityRole="progressbar" accessibilityLabel={t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <ActivityIndicator size="small" color={palette.iconNeutral} />
+      </View>
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
+        {t`Loading…`}
+      </AText>
     </View>
   );
 }
 
-/** Web SettingsStatus error box: what failed, the server's words, Try again */
+/** Web danger row: what failed in red, the server's words under it, Try again at the end */
 export function LoadError({ title, error, onRetry, testID }: { title: string; error: unknown; onRetry: () => void; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: 14, backgroundColor: palette.field, gap: 8 }}>
-      <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
-        <View style={{ marginTop: 2 }}>
-          <Icon name="warning-circle" size={16} color={palette.danger} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <AText size={15} line={20} weight="semibold" color={palette.fg}>
-            {title}
-          </AText>
-          <AText size={13} line={18} color={palette.muted}>
-            {describeError(error)}
-          </AText>
-        </View>
+    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <Icon name="warning-circle" size="lg" color={palette.danger} />
       </View>
-      <View style={{ flexDirection: "row" }}>
-        <OutlinedButton label={t`Try again`} onPress={onRetry} testID={testID ? `${testID}-retry` : undefined} />
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
+        <AText variant="label" weight="medium" color={palette.danger}>
+          {title}
+        </AText>
+        <AText variant="small" color={palette.muted}>
+          {describeError(error)}
+        </AText>
       </View>
+      <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" testID={testID ? `${testID}-retry` : undefined} />
     </View>
   );
 }
@@ -92,7 +95,7 @@ export function OutlinedButton({
             style={{
               minHeight: 36,
               paddingHorizontal: 12,
-              borderRadius: 10,
+              borderRadius: radius.md,
               borderWidth: 1,
               borderColor: palette.outlineBorder,
               flexDirection: "row",
@@ -103,8 +106,8 @@ export function OutlinedButton({
               transform: [{ scale: pressed && !disabled && !busy ? 0.98 : 1 }],
             }}
           >
-            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size={16} color={colour} /> : null}
-            <AText size={14} line={20} weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
+            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size="md" color={colour} /> : null}
+            <AText variant="label" weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
               {label}
             </AText>
           </View>
@@ -146,7 +149,7 @@ export function TextButton({
         minHeight: 44,
         minWidth: 44,
         paddingHorizontal: 8,
-        borderRadius: 10,
+        borderRadius: radius.md,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
@@ -155,8 +158,8 @@ export function TextButton({
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      {icon ? <Icon name={icon} size={16} color={colour} /> : null}
-      <AText size={14} line={20} weight="semibold" color={colour}>
+      {icon ? <Icon name={icon} size="md" color={colour} /> : null}
+      <AText variant="label" weight="semibold" color={colour}>
         {label}
       </AText>
     </Pressable>
@@ -168,24 +171,33 @@ export function DangerButton({ label, onPress, disabled, testID }: { label: stri
   return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant="danger" size="sm" />;
 }
 
-/** A small status pill next to a title */
+/** A small status pill next to a title (web SettingsStatus): a 6 px dot and the word on a soft tint of its colour */
 export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "success" | "accent" | "danger" }) {
   const { palette } = useTheme();
-  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg2;
+  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg;
   return (
-    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: palette.pill, alignSelf: "flex-start" }}>
-      <AText size={12} line={16} weight="semibold" color={colour}>
+    <View style={{ height: 20, paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: tint(colour, tone === "neutral" ? 0.07 : 0.12), alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: colour }} />
+      <AText variant="caption" weight="semibold" color={colour}>
         {label}
       </AText>
     </View>
   );
 }
 
+/** A #RRGGBB colour at an opacity (other forms are returned as they are) */
+function tint(hex: string, alpha: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
 /** Muted small text (notes, footers) */
 export function Note({ children, testID }: { children: ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
-    <AText testID={testID} size={13} line={18} color={palette.muted}>
+    <AText testID={testID} variant="small" color={palette.muted}>
       {children}
     </AText>
   );
@@ -204,6 +216,7 @@ export function CheckRow({
   children,
   disabled,
   first,
+  compact,
   testID,
 }: {
   checked: boolean;
@@ -212,6 +225,8 @@ export function CheckRow({
   children: ReactNode;
   disabled?: boolean;
   first?: boolean;
+  /** a box and its text inside a padded panel: no row padding or line (web Checkbox) */
+  compact?: boolean;
   testID?: string;
 }) {
   const { palette } = useTheme();
@@ -225,23 +240,24 @@ export function CheckRow({
       disabled={disabled}
       onPress={() => onChange(!checked)}
       style={({ pressed }) => ({
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
+        minHeight: compact ? 44 : 52,
+        paddingVertical: compact ? 4 : 12,
+        paddingHorizontal: compact ? 0 : 16,
         flexDirection: "row",
         alignItems: "center",
-        gap: 12,
+        gap: compact ? 10 : 12,
         opacity: disabled ? 0.5 : 1,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
+        borderTopWidth: first || compact ? 0 : 1,
+        borderTopColor: palette.borderSubtle,
+        borderRadius: compact ? radius.xs : 0,
+        backgroundColor: pressed && !compact ? palette.navSelected : "transparent",
       })}
     >
       <View
         style={{
           width: 20,
           height: 20,
-          borderRadius: 4,
+          borderRadius: radius.xs,
           borderWidth: 2,
           borderColor: checked ? palette.accent : palette.borderStrong,
           backgroundColor: checked ? palette.accent : "transparent",
@@ -298,26 +314,26 @@ export function NavRow({
         alignItems: "center",
         gap: 12,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
       {leading ?? (icon ? (
         <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size={20} color={danger ? palette.danger : palette.iconNeutral} />
+          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
         </View>
       ) : null)}
       <View style={{ flex: 1, gap: 2 }}>
-        <AText size={14} line={20} weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
+        <AText variant="label" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
           {title}
         </AText>
         {description ? (
-          <AText size={13} line={18} color={palette.muted}>
+          <AText variant="small" color={palette.muted}>
             {description}
           </AText>
         ) : null}
       </View>
-      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size={16} color={palette.iconMuted} />
+      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size="md" color={palette.iconMuted} />
     </Pressable>
   );
 }
@@ -326,9 +342,13 @@ export function NavRow({
 export function EmptyRow({ children, icon }: { children: string; icon?: IconName }) {
   const { palette } = useTheme();
   return (
-    <View style={{ minHeight: 52, paddingVertical: 16, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size={20} color={palette.muted} /> : null}
-      <AText size={14} line={20} color={palette.muted} style={{ flex: 1 }}>
+    <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      {icon ? (
+        <View style={{ width: 24, alignItems: "center" }}>
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
+        </View>
+      ) : null}
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>
@@ -350,7 +370,7 @@ export function Toast({ text, testID = "settings-toast" }: { text: string | null
         start: 16,
         end: 16,
         bottom: 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         paddingVertical: 12,
         paddingHorizontal: 16,
         backgroundColor: palette.floating,
@@ -363,7 +383,7 @@ export function Toast({ text, testID = "settings-toast" }: { text: string | null
         elevation: 12,
       }}
     >
-      <AText size={14} line={20} weight="medium" color={palette.fg}>
+      <AText variant="label" weight="medium" color={palette.fg}>
         {text}
       </AText>
     </View>

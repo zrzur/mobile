@@ -70,13 +70,13 @@ export function BansPage({ server }: { server: Server }) {
           ) : (
             <RowGroup>
               {shown.map((b, i) => (
-                <View key={b.id.user} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 8, paddingStart: 16, paddingEnd: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={b.id.user} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 8, paddingStart: 16, paddingEnd: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   <Avatar url={b.user?.avatar?.createFileURL?.()} name={b.user?.username} size={32} />
                   <View style={{ flex: 1 }}>
-                    <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+                    <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
                       {b.user?.username ?? b.id.user}
                     </AText>
-                    <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={2}>
+                    <AText autoDir variant="small" color={palette.muted} numberOfLines={2}>
                       {b.reason || t`No reason given`}
                     </AText>
                   </View>

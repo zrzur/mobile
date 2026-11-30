@@ -12,6 +12,7 @@ import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Icon, type IconName } from "@/ui/Icon";
 import { AText } from "@/ui/kit/Text";
+import { radius } from "@/theme/tokens";
 
 type Stat = Server["stats"][number];
 
@@ -62,7 +63,7 @@ export function ServerStats({ serverId }: { serverId: string }) {
   };
   return (
     <View testID="server-stats" accessibilityLabel={t`Server stats`} style={{ gap: 1, paddingBottom: 6 }}>
-      <AText size={12} line={16} weight="semibold" color={palette.muted} style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 4 }}>
+      <AText variant="caption" weight="semibold" color={palette.muted} style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: 4 }}>
         {t`Server stats`}
       </AText>
       {data.stats.map((stat) => (
@@ -74,12 +75,12 @@ export function ServerStats({ serverId }: { serverId: string }) {
           style={{ minHeight: 44, marginHorizontal: 8, paddingStart: 12, paddingEnd: 8, flexDirection: "row", alignItems: "center", gap: 8 }}
         >
           <View>
-            <Icon name={ICONS[stat] ?? "hash"} size={20} color={palette.iconMuted} />
-            <View style={{ position: "absolute", bottom: -3, end: -4, width: 13, height: 13, borderRadius: 7, alignItems: "center", justifyContent: "center", backgroundColor: palette.frame }}>
-              <Icon name="lock-simple" size={10} color={palette.muted} />
+            <Icon name={ICONS[stat] ?? "hash"} size="lg" color={palette.iconMuted} />
+            <View style={{ position: "absolute", bottom: -3, end: -4, width: 13, height: 13, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.frame }}>
+              <Icon name="lock-simple" size="xxs" color={palette.muted} />
             </View>
           </View>
-          <AText size={15} line={20} weight="medium" color={palette.fg2} numberOfLines={1} style={{ flex: 1, fontVariant: ["tabular-nums"] }}>
+          <AText variant="bodyTight" weight="medium" color={palette.fg2} numberOfLines={1} style={{ flex: 1, fontVariant: ["tabular-nums"] }}>
             {label(stat)}
           </AText>
         </View>

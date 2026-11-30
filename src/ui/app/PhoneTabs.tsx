@@ -20,6 +20,7 @@ import { scrollTabToTop } from "../kit/scrollToTop";
 import { lastServer } from "./lastServer";
 import { useWide } from "./useWide";
 import { CountBadge } from "./parts";
+import { radius } from "@/theme/tokens";
 
 export type Tab = "servers" | "messages" | "discover" | "mentions";
 
@@ -58,13 +59,14 @@ function TabButton({
       style={{
         minWidth: 44,
         minHeight: 44,
-        borderRadius: 22,
+        borderRadius: radius.full,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
-        gap: 8,
-        paddingStart: active ? 12 : 8,
-        paddingEnd: active ? 16 : 8,
+        // web Tab: 6 px to the label; a resting tab is its 44 px box alone
+        gap: 6,
+        paddingStart: active ? 12 : 0,
+        paddingEnd: active ? 14 : 0,
         backgroundColor: active ? palette.pill : "transparent",
         flexShrink: active ? 1 : 0,
       }}
@@ -77,15 +79,16 @@ function TabButton({
           justifyContent: "center",
         }}
       >
-        <Icon name={icon} size={24} color={active ? palette.accent : palette.fg2} />
+        <Icon name={icon} size="xxl" color={active ? palette.accent : palette.fg2} />
         {badge ? (
-          <View style={{ position: "absolute", top: -8, start: "62%" }}>
+          // web Badge: top -7 at 62 %; the 2 px ring sits outside the 18 px face
+          <View style={{ position: "absolute", top: -9, start: "62%", marginStart: -2 }}>
             <CountBadge count={badge} ring />
           </View>
         ) : null}
       </View>
       {active ? (
-        <AText size={13} line={18} weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
+        <AText variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
           {label}
         </AText>
       ) : null}
@@ -127,8 +130,8 @@ function UpdateRow() {
         borderTopColor: palette.borderSubtle,
       }}
     >
-      <Icon name="arrow-clockwise" size={20} color={palette.iconNeutral} />
-      <AText size={14} line={20} color={palette.fg} style={{ flex: 1 }}>
+      <Icon name="arrow-clockwise" size="lg" color={palette.iconNeutral} />
+      <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
         {t`A new version of Zrzur is ready`}
       </AText>
       <PressScale
@@ -136,9 +139,9 @@ function UpdateRow() {
         accessibilityRole="button"
         haptic="light"
         onPress={applyUpdate}
-        style={({ pressed }) => ({ minWidth: 44, minHeight: 44, paddingHorizontal: 12, borderRadius: 6, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
+        style={({ pressed }) => ({ minWidth: 44, minHeight: 44, paddingHorizontal: 12, borderRadius: radius.sm, justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
       >
-        <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+        <AText variant="label" weight="semibold" color={palette.accentText}>
           {t`Update`}
         </AText>
       </PressScale>
@@ -230,7 +233,7 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           style={{
             width: 56,
             height: 56,
-            borderRadius: 28,
+            borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
             alignItems: "center",
             justifyContent: "center",
@@ -244,8 +247,8 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           style={{
             flex: 1,
             minHeight: 56,
-            paddingHorizontal: 4,
-            borderRadius: 28,
+            paddingHorizontal: 6,
+            borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
             flexDirection: "row",
             alignItems: "center",

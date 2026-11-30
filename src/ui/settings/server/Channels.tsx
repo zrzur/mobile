@@ -15,8 +15,10 @@ import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog, ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
+import { ChannelOrderList } from "./ChannelOrder";
 import { EmptyCard, PickerSheet, RadioDot, RowTool as Tool, SelectPill } from "./controls";
 import { editServer } from "@/ui/server/serverEdit";
+import { radius } from "@/theme/tokens";
 
 const SLOWMODE = [0, 5, 10, 30, 60, 300, 600, 1800, 3600, 7200, 21600];
 const ROOM = [0, 2, 3, 4, 5, 8, 10, 15, 20, 25];
@@ -57,14 +59,14 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
       ? t`Slow mode off`
       : t`Slow mode: ${duration(f.slowmode, i18n.locale)}`;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name={f.icon} size={20} color={palette.iconNeutral} />
+        <Icon name={f.icon} size="lg" color={palette.iconNeutral} />
         <View style={{ flex: 1 }}>
-          <AText autoDir size={16} line={22} weight="medium" color={palette.fg} numberOfLines={1}>
+          <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>
             {f.name}
           </AText>
-          <AText size={13} line={18} color={palette.muted} numberOfLines={1}>
+          <AText variant="small" color={palette.muted} numberOfLines={1}>
             {summary}
           </AText>
         </View>
@@ -145,6 +147,7 @@ export function ChannelsPage({ server }: { server: Server }) {
   const [categoryName, setCategoryName] = useState("");
   const [deletingCategory, setDeletingCategory] = useState<string | null>(null);
   const [categoryError, setCategoryError] = useState<string>();
+  const [reordering, setReordering] = useState(false);
 
   const create = async () => {
     if (!name.trim()) return setError(t`Please fill in this field.`);
@@ -208,6 +211,7 @@ export function ChannelsPage({ server }: { server: Server }) {
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 8 }}>
             <Button testID="new-category" label={t`New category`} icon="folder-plus" variant="tonal" onPress={() => setNewCategory(true)} />
             <Button testID="new-channel" label={t`New channel`} icon="plus" onPress={() => setCreating({})} />
+            {reordering ? null : <Button testID="reorder-channels" label={t`Reorder`} icon="arrows-down-up" variant="tonal" onPress={() => setReordering(true)} />}
           </View>
         ) : null}
         {stats ? (
@@ -217,11 +221,11 @@ export function ChannelsPage({ server }: { server: Server }) {
               [t`Voice rooms`, stats.voice],
               [t`Categories`, stats.categories],
             ].map(([label, value]) => (
-              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field, gap: 4 }}>
-                <AText size={22} line={28} weight="bold" color={palette.header}>
+              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 4 }}>
+                <AText variant="titleTight" weight="bold" color={palette.header}>
                   {String(value)}
                 </AText>
-                <AText size={13} line={18} color={palette.muted}>
+                <AText variant="small" color={palette.muted}>
                   {String(label)}
                 </AText>
               </View>
@@ -230,7 +234,13 @@ export function ChannelsPage({ server }: { server: Server }) {
         ) : null}
       </SettingsSection>
 
-      {categories.map((cat) => {
+      {reordering && canManage ? (
+        <SettingsSection title={t`Order`}>
+          <ChannelOrderList server={server} onDone={() => setReordering(false)} />
+        </SettingsSection>
+      ) : null}
+
+      {reordering ? null : categories.map((cat) => {
         const title = cat.id === "default" ? t`Without category` : cat.title;
         return (
           <SettingsSection
@@ -275,13 +285,13 @@ export function ChannelsPage({ server }: { server: Server }) {
       })}
 
       <Sheet visible={!!creating} onClose={() => setCreating(null)} testID="create-channel">
-        <AText size={18} line={26} weight="bold" color={palette.header}>
+        <AText variant="subheading" weight="bold" color={palette.header}>
           {t`Create channel`}
         </AText>
-        <AText size={15} line={22} color={palette.fg2}>
+        <AText variant="body" color={palette.fg2}>
           {t`Channels are where your community talks.`}
         </AText>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
           {t`Type`}
         </AText>
         <RowGroup>
@@ -306,7 +316,7 @@ export function ChannelsPage({ server }: { server: Server }) {
       </Sheet>
 
       <Sheet visible={newCategory} onClose={() => setNewCategory(false)}>
-        <AText size={18} line={26} weight="bold" color={palette.header}>
+        <AText variant="subheading" weight="bold" color={palette.header}>
           {t`Create a new category`}
         </AText>
         <TextField

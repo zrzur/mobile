@@ -8,6 +8,7 @@ import { AText, Button, Chip, haptics, PressableRow, SearchField, SheetModal, Sk
 import { searchCommands } from "./logic";
 import type { CommandsLoad } from "./store";
 import { type ApplicationCommand, commandName, localized } from "./types";
+import { radius } from "@/theme/tokens";
 
 /**
  * The commands of the bots here as a bottom sheet (the composer's Commands
@@ -67,7 +68,7 @@ export function CommandSheet({
   return (
     <SheetModal visible={visible} onClose={onClose} grabber handleOnly testID="command-sheet" panelStyle={{ flexShrink: 1 }}>
       <View style={{ flexShrink: 1, paddingHorizontal: 16, gap: 12 }}>
-        <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {t`Commands`}
         </AText>
         {all.length > 0 || loading ? (
@@ -102,7 +103,7 @@ export function CommandSheet({
           {loading ? (
             <View accessible accessibilityLabel={t`Loading the commands…`} style={{ gap: 8 }}>
               {[0, 1, 2, 3].map((i) => (
-                <View key={i} style={{ minHeight: 60, borderRadius: 12, padding: 12, gap: 8, backgroundColor: palette.field }}>
+                <View key={i} style={{ minHeight: 60, borderRadius: radius.card, padding: 12, gap: 8, backgroundColor: palette.field }}>
                   <Skeleton width={[96, 120, 80, 104][i]} height={14} />
                   <Skeleton width={(["70%", "55%", "62%", "48%"] as const)[i]} height={12} />
                 </View>
@@ -110,7 +111,7 @@ export function CommandSheet({
             </View>
           ) : failed ? (
             <View testID="command-sheet-error" style={{ gap: 12, paddingVertical: 8 }}>
-              <AText size={14} line={20} color={palette.muted} accessibilityLiveRegion="polite">
+              <AText variant="label" color={palette.muted} accessibilityLiveRegion="polite">
                 {t`Couldn't load the commands.`}
               </AText>
               <View style={{ flexDirection: "row" }}>
@@ -118,11 +119,11 @@ export function CommandSheet({
               </View>
             </View>
           ) : all.length === 0 ? (
-            <AText testID="command-sheet-empty" size={14} line={20} color={palette.muted} style={{ paddingVertical: 8 }}>
+            <AText testID="command-sheet-empty" variant="label" color={palette.muted} style={{ paddingVertical: 8 }}>
               {t`No commands yet`}
             </AText>
           ) : shown.length === 0 ? (
-            <AText testID="command-sheet-no-match" size={14} line={20} color={palette.muted} style={{ paddingVertical: 8 }} accessibilityLiveRegion="polite">
+            <AText testID="command-sheet-no-match" variant="label" color={palette.muted} style={{ paddingVertical: 8 }} accessibilityLiveRegion="polite">
               {t`No commands match`}
             </AText>
           ) : (
@@ -140,21 +141,21 @@ export function CommandSheet({
                     haptics.selection();
                     onPick(command);
                   }}
-                  style={{ minHeight: 60, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, justifyContent: "center", gap: 2, backgroundColor: palette.field }}
+                  style={{ minHeight: 60, paddingHorizontal: 12, paddingVertical: 10, borderRadius: radius.card, justifyContent: "center", gap: 2, backgroundColor: palette.field }}
                 >
-                  <AText autoDir={name} size={15} line={20} weight="bold" color={palette.fg} numberOfLines={1}>
+                  <AText autoDir={name} variant="bodyTight" weight="bold" color={palette.fg} numberOfLines={1}>
                     {`/${name}`}
                   </AText>
                   {detail ? (
                     // a long description is cut, the bot's name always shows
                     <View style={{ flexDirection: "row", alignItems: "center" }}>
                       {description ? (
-                        <AText autoDir={description} size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+                        <AText autoDir={description} variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
                           {description}
                         </AText>
                       ) : null}
                       {bot ? (
-                        <AText autoDir={bot} size={13} line={18} color={palette.muted} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "45%" }}>
+                        <AText autoDir={bot} variant="small" color={palette.muted} numberOfLines={1} style={{ flexShrink: 0, maxWidth: "45%" }}>
                           {description ? ` · ${bot}` : bot}
                         </AText>
                       ) : null}

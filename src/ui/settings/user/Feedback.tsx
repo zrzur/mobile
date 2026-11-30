@@ -17,6 +17,7 @@ import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../part
 import { NavRow, Pill, Tabs } from "./userParts";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { openExternal } from "@/ui/kit/openLink";
+import { radius } from "@/theme/tokens";
 
 const GITHUB = "https://github.com/zrzur";
 
@@ -209,10 +210,10 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
 
   return (
     <Sheet visible onClose={onClose} testID="bug-report">
-      <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {t`Report a bug`}
       </AText>
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Type`}
       </AText>
       <View accessibilityRole="radiogroup" accessibilityLabel={t`Type`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -222,7 +223,7 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
       </View>
       {kind === "feedback" ? (
         <>
-          <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Beta feature`}
           </AText>
           <View accessibilityRole="radiogroup" accessibilityLabel={t`Beta feature`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
@@ -233,7 +234,7 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
         </>
       ) : null}
       {kind === "security" ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {t`Only you and Zrzur's security reviewers can read a security report. Nothing about it is shown on your profile.`}
         </AText>
       ) : null}
@@ -243,17 +244,17 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
       <TextField label={t`Expected`} value={expected} onChangeText={setExpected} maxLength={2000} multiline style={AREA} />
       <TextField label={t`Actual`} value={actual} onChangeText={setActual} maxLength={2000} multiline style={AREA} />
       <TextField label={t`Device (optional)`} value={device} onChangeText={setDevice} maxLength={120} placeholder={t`For example: Windows 11, Firefox`} />
-      <AText size={13} line={20} weight="semibold" color={palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Screenshots (up to 4)`}
       </AText>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <SmallButton label={t`Choose images`} onPress={() => void pick()} testID="bug-shots" />
-        <AText size={13} line={18} color={palette.muted}>
+        <AText variant="small" color={palette.muted}>
           {shots.length ? t`Chosen: ${shots.length}` : t`None chosen`}
         </AText>
       </View>
       {sent ? (
-        <AText size={14} line={20} color={palette.online} accessibilityRole="alert">
+        <AText variant="label" color={palette.online} accessibilityRole="alert">
           {t`Thanks! Your report was sent. Reviewers will look at it.`}
         </AText>
       ) : null}
@@ -262,29 +263,29 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
         <SmallButton label={t`Close`} onPress={onClose} />
         <SmallButton primary label={t`Send report`} disabled={busy || !bugReady({ title, description })} onPress={() => void send()} testID="bug-send" />
       </View>
-      <AText size={16} line={22} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
         {t`My reports`}
       </AText>
       {mine === undefined ? <ActivityIndicator color={palette.muted} /> : null}
       {mine && mine.length === 0 ? (
-        <AText size={14} line={20} color={palette.muted}>
+        <AText variant="label" color={palette.muted}>
           {t`You haven't sent any reports yet.`}
         </AText>
       ) : null}
       {mine?.map((b) => (
-        <View key={b._id} style={{ borderRadius: 12, padding: 12, gap: 8, backgroundColor: palette.field }}>
+        <View key={b._id} style={{ borderRadius: radius.card, padding: 12, gap: 8, backgroundColor: palette.field }}>
           <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-            <AText size={15} line={20} weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
+            <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
               {b.title}
             </AText>
             <Pill tone={b.status === "Fixed" ? "ok" : b.status === "NeedsInfo" ? "warn" : undefined}>{labels.bug[b.status] ?? b.status}</Pill>
             {b.kind === "security" ? <Pill tone="accent">{t`Private`}</Pill> : null}
           </View>
-          <AText size={12} line={16} color={palette.muted}>
+          <AText variant="caption" color={palette.muted}>
             {when(b.created_at, i18n.locale)}
           </AText>
           {b.reviewer_note ? (
-            <AText size={13} line={18} color={palette.fg2}>
+            <AText variant="small" color={palette.fg2}>
               {`“${b.reviewer_note}”`}
             </AText>
           ) : null}
@@ -313,7 +314,7 @@ function FeedbackTab() {
       </RowGroup>
       <RowGroup>
         <NavRow first external icon="chat-circle-dots" title={t`Submit feature suggestion`} description={t`Suggest new Zrzur features once the public repository is available.`} onPress={open} />
-        <NavRow external icon="list-numbers" title={t`Feedback`} description={t`Submit feedback`} onPress={open} />
+        <NavRow external icon="list-numbers" title={t`Submit feedback`} onPress={open} />
         <NavRow external icon="bug" title={t`Bug tracker`} description={t`View currently active bug reports here.`} onPress={open} />
       </RowGroup>
       {reporting ? <BugReportSheet onClose={() => setReporting(false)} beta={[]} /> : null}
@@ -326,10 +327,10 @@ function Fact({ label, children }: { label: string; children: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ gap: 2 }}>
-      <AText size={12} line={16} weight="semibold" color={palette.muted}>
+      <AText variant="caption" weight="semibold" color={palette.muted}>
         {label}
       </AText>
-      <AText size={13} line={18} color={palette.fg2}>
+      <AText variant="small" color={palette.fg2}>
         {children}
       </AText>
     </View>
@@ -374,19 +375,19 @@ function StandingRow({ entry, outOfCourt, onAppealed }: { entry: Entry; outOfCou
   };
 
   return (
-    <View testID={`standing-${entry.action_id}`} style={{ borderRadius: 14, padding: 16, gap: 8, backgroundColor: palette.field }}>
+    <View testID={`standing-${entry.action_id}`} style={{ borderRadius: radius.lg, padding: 16, gap: 8, backgroundColor: palette.field }}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <AText size={15} line={20} weight="semibold" color={palette.fg}>
+        <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {labels.action[entry.kind] ?? entry.kind}
         </AText>
         <Pill>{labels.category[entry.category] ?? entry.category}</Pill>
         {entry.revoked ? <Pill tone="ok">{t`Reversed`}</Pill> : entry.active ? <Pill tone="warn">{t`Active`}</Pill> : null}
         {entry.appeal_status ? <Pill tone="accent">{labels.appeal[entry.appeal_status]}</Pill> : null}
       </View>
-      <AText size={14} line={20} color={palette.fg}>
+      <AText variant="label" color={palette.fg}>
         {entry.public_reason}
       </AText>
-      <AText size={12} line={16} color={palette.muted}>
+      <AText variant="caption" color={palette.muted}>
         {entry.expires_at ? `${when(entry.created_at, i18n.locale)} · ${t`Ends`} ${when(entry.expires_at, i18n.locale)}` : when(entry.created_at, i18n.locale)}
       </AText>
       <View style={{ gap: 8 }}>
@@ -410,7 +411,7 @@ function StandingRow({ entry, outOfCourt, onAppealed }: { entry: Entry; outOfCou
         <Fact label={t`Questions`}>{contact}</Fact>
       </View>
       {entry.appeal_note ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {`${t`Reviewer's answer:`} ${entry.appeal_note}`}
         </AText>
       ) : null}
@@ -467,28 +468,28 @@ function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => vo
   };
   const tone = report.status === "InReview" ? "accent" : report.status === "NeedsInfo" ? "warn" : report.status === "ActionTaken" ? "ok" : undefined;
   return (
-    <View testID={`report-${report._id}`} style={{ borderRadius: 14, padding: 16, gap: 8, backgroundColor: palette.field }}>
+    <View testID={`report-${report._id}`} style={{ borderRadius: radius.lg, padding: 16, gap: 8, backgroundColor: palette.field }}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-        <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ writingDirection: "ltr" }} selectable>
+        <AText variant="label" weight="semibold" color={palette.fg} style={{ writingDirection: "ltr" }} selectable>
           {report.reference}
         </AText>
         <Pill>{labels.kind[report.target_kind] ?? report.target_kind}</Pill>
         <Pill tone={tone}>{labels.receipt[report.status] ?? report.status}</Pill>
       </View>
-      <AText size={14} line={20} color={palette.fg2}>
+      <AText variant="label" color={palette.fg2}>
         {labels.category[report.category] ?? report.category}
       </AText>
-      <AText size={12} line={16} color={palette.muted}>
+      <AText variant="caption" color={palette.muted}>
         {when(report.created_at, i18n.locale)}
       </AText>
       {report.public_note ? (
-        <AText size={13} line={18} color={palette.fg2}>
+        <AText variant="small" color={palette.fg2}>
           {report.public_note}
         </AText>
       ) : null}
       {report.status === "NeedsInfo" && report.info_request ? (
         <View style={{ gap: 8 }}>
-          <AText size={13} line={18} color={palette.fg2}>
+          <AText variant="small" color={palette.fg2}>
             {`${t`A reviewer asked:`} ${report.info_request}`}
           </AText>
           <TextField label={t`Your answer`} value={text} onChangeText={setText} maxLength={1000} multiline style={AREA} />
@@ -533,7 +534,7 @@ function ReportsTab() {
   }, [client, reportsTick]);
 
   const muted = (text: string) => (
-    <AText size={14} line={20} color={palette.muted}>
+    <AText variant="label" color={palette.muted}>
       {text}
     </AText>
   );
@@ -563,15 +564,15 @@ function ReportsTab() {
             <View accessibilityRole="progressbar" accessibilityLabel={t`Standing`} accessibilityValue={{ min: 1, max: 5, now: levelIndex + 1, text: labels.standing[current.level].name }} style={{ flexDirection: "row", gap: 4 }}>
               {STANDING_LEVELS.map((level, i) => (
                 <View key={level} style={{ flex: 1, gap: 4 }}>
-                  <View style={{ height: 6, borderRadius: 3, backgroundColor: i === levelIndex ? (i === 0 ? palette.online : i >= 3 ? palette.danger : palette.idle) : palette.borderStrong }} />
-                  <AText size={11} line={14} color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
+                  <View style={{ height: 6, borderRadius: radius.full, backgroundColor: i === levelIndex ? (i === 0 ? palette.online : i >= 3 ? palette.danger : palette.idle) : palette.borderStrong }} />
+                  <AText variant="micro" color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
                     {labels.standing[level].name}
                   </AText>
                 </View>
               ))}
             </View>
-            <AText size={14} line={20} color={palette.fg}>
-              <AText size={14} line={20} weight="semibold" color={palette.fg}>
+            <AText variant="label" color={palette.fg}>
+              <AText variant="label" weight="semibold" color={palette.fg}>
                 {labels.standing[current.level].name}
               </AText>
               {` — ${labels.standing[current.level].description}`}

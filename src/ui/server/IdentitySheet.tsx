@@ -83,12 +83,12 @@ export function IdentitySheet({ serverId, onClose }: { serverId: string; onClose
   return (
     <Sheet visible onClose={onClose} testID="server-identity">
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="identification-card" size={22} color={palette.accentText} />
-        <AText size={18} line={26} weight="bold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+        <Icon name="identification-card" size="xl" color={palette.accentText} />
+        <AText variant="subheading" weight="bold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
           {t`Change identity on ${serverName}`}
         </AText>
       </View>
-      <AText size={15} line={22} color={palette.fg2}>
+      <AText variant="body" color={palette.fg2}>
         {t`Server only. Empty fields use your main profile.`}
       </AText>
       {me.canAvatar ? (
@@ -96,13 +96,13 @@ export function IdentitySheet({ serverId, onClose }: { serverId: string; onClose
           <Pressable accessibilityRole="button" accessibilityLabel={t`Change server avatar`} onPress={() => void pick()} style={{ opacity: shownAvatar ? 1 : 0.6 }}>
             <Avatar url={shownAvatar ?? me.mainAvatar} name={me.displayName} size={112} />
           </Pressable>
-          <AText size={13} line={18} color={palette.fg2}>
+          <AText variant="small" color={palette.fg2}>
             {shownAvatar ? t`Server avatar` : t`Using your main avatar`}
           </AText>
           {shownAvatar ? (
             <Pressable accessibilityRole="button" onPress={() => setAvatar(null)} style={{ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Icon name="trash" size={16} color={palette.fg2} />
-              <AText size={14} line={20} weight="semibold" color={palette.fg2}>
+              <Icon name="trash" size="md" color={palette.fg2} />
+              <AText variant="label" weight="semibold" color={palette.fg2}>
                 {t`Remove`}
               </AText>
             </Pressable>
@@ -112,13 +112,13 @@ export function IdentitySheet({ serverId, onClose }: { serverId: string; onClose
       {me.canNick ? <TextField testID="identity-nickname" label={t`Nickname`} value={nick} onChangeText={setNickname} maxLength={32} placeholder={me.displayName} autoComplete="off" /> : null}
       <TextField testID="identity-pronouns" label={t`Pronouns`} value={pro} onChangeText={setPronouns} maxLength={24} placeholder={me.mainPronouns ?? t`e.g. they/them`} autoComplete="off" />
       {error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Pressable accessibilityRole="button" onPress={onClose} style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: "center" }}>
-          <AText size={15} line={20} weight="semibold" color={palette.fg2}>
+          <AText variant="bodyTight" weight="semibold" color={palette.fg2}>
             {t`Cancel`}
           </AText>
         </Pressable>

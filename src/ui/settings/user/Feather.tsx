@@ -17,6 +17,7 @@ import { Button } from "@/ui/kit/Button";
 import { ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { LoadLine, Tabs } from "./userParts";
 import { formatPrice, megabytes, periodActive, streamQuality } from "./userPrefs";
+import { radius } from "@/theme/tokens";
 
 type Limits = { message_length: number; attachments: number; video_resolution: number[]; video_framerate: number };
 type Plans = {
@@ -121,9 +122,9 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
   }
 
   const notice = plans && (plans.test_mode || plans.checkout_available === false) ? (
-    <View accessibilityRole="text" style={{ flexDirection: "row", gap: 8, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 14, backgroundColor: palette.field }}>
-      <Icon name="info" size={16} color={palette.link} />
-      <AText size={13} line={18} color={palette.fg2} style={{ flex: 1 }}>
+    <View accessibilityRole="text" style={{ flexDirection: "row", gap: 8, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <Icon name="info" size="md" color={palette.link} />
+      <AText variant="small" color={palette.fg2} style={{ flex: 1 }}>
         {plans.checkout_available === false
           ? t`Purchases aren't open yet. You can look around, but nothing can be bought or charged right now.`
           : plans.provider && plans.provider !== "test"
@@ -135,23 +136,23 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
 
   const featherTab = plans ? (
     <>
-      <View style={{ borderRadius: 14, backgroundColor: palette.field, padding: 16, gap: 8 }}>
-        <Icon name="seal" size={32} color={palette.accentText} />
-        <AText size={22} line={30} weight="bold" color={palette.header}>
+      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 8 }}>
+        <Icon name="seal" size="empty" color={palette.accentText} />
+        <AText variant="title" weight="bold" color={palette.header}>
           {t`Zrzur Feather`}
         </AText>
-        <AText size={16} line={22} weight="semibold" color={palette.accentText}>
+        <AText variant="bodyLarge" weight="semibold" color={palette.accentText}>
           {t`For the people who keep Zrzur flying.`}
         </AText>
-        <AText size={14} line={22} color={palette.fg2}>
+        <AText variant="labelLoose" color={palette.fg2}>
           {t`Everything you need to talk is free, and stays free. Feather gives you bigger files, sharper streams and longer messages, and pays for the servers everyone else uses too.`}
         </AText>
         {active && plus ? (
           <View style={{ gap: 8, paddingTop: 4 }}>
-            <AText size={16} line={22} weight="semibold" color={palette.fg}>
+            <AText variant="bodyLarge" weight="semibold" color={palette.fg}>
               {t`You have Zrzur Feather`}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {plus.source.type === "Gift"
                 ? t`Gifted Feather, ends on ${date(plus.current_period_end)}`
                 : plus.cancel_at_period_end
@@ -164,33 +165,33 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
           </View>
         ) : (
           <View style={{ gap: 2, paddingTop: 4 }}>
-            <AText size={20} line={26} weight="bold" color={palette.fg}>
+            <AText variant="headingTight" weight="bold" color={palette.fg}>
               {price(plans.plus_price)}
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 {t`/month`}
               </AText>
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`Cancel any time`}
             </AText>
           </View>
         )}
       </View>
-      <View accessibilityRole="list" style={{ borderRadius: 14, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View accessibilityRole="list" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
         {[
           { label: t`Perk`, free: t`Free`, feather: t`Feather`, head: true },
           { label: t`Message length`, free: String(plans.free.message_length), feather: String(plans.plus.message_length) },
           { label: t`Uploads`, free: megabytes(plans.free.attachments), feather: megabytes(plans.plus.attachments) },
           { label: t`Screen share`, free: streamQuality(plans.free), feather: streamQuality(plans.plus) },
         ].map((row, i) => (
-          <View key={row.label} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
-            <AText size={14} line={20} weight={row.head ? "semibold" : "medium"} color={row.head ? palette.muted : palette.fg} style={{ flex: 2 }}>
+          <View key={row.label} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
+            <AText variant="label" weight={row.head ? "semibold" : "medium"} color={row.head ? palette.muted : palette.fg} style={{ flex: 2 }}>
               {row.label}
             </AText>
-            <AText size={14} line={20} weight={row.head ? "semibold" : "regular"} color={palette.muted} style={{ flex: 1, writingDirection: "ltr" }}>
+            <AText variant="label" weight={row.head ? "semibold" : "regular"} color={palette.muted} style={{ flex: 1, writingDirection: "ltr" }}>
               {row.free}
             </AText>
-            <AText size={14} line={20} weight="semibold" color={row.head ? palette.muted : palette.accentText} style={{ flex: 1, writingDirection: "ltr" }}>
+            <AText variant="label" weight="semibold" color={row.head ? palette.muted : palette.accentText} style={{ flex: 1, writingDirection: "ltr" }}>
               {row.feather}
             </AText>
           </View>
@@ -271,13 +272,13 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
             overview.supercharges.map((wing, i) => {
               const server = wing.server_id ? client.servers.get(wing.server_id) : undefined;
               return (
-                <View key={wing._id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
-                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="lightning" size={20} color={palette.iconNeutral} />}
+                <View key={wing._id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
+                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="lightning" size="lg" color={palette.iconNeutral} />}
                   <View style={{ flex: 1, gap: 2 }}>
-                    <AText autoDir size={14} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                    <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
                       {server ? server.name : t`Not on a server yet`}
                     </AText>
-                    <AText size={13} line={18} color={palette.muted}>
+                    <AText variant="small" color={palette.muted}>
                       {wing.source === "Plus"
                         ? t`Included with Feather`
                         : wing.cancel_at_period_end

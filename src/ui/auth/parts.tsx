@@ -1,9 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { type ReactNode, forwardRef, useEffect, useState } from "react";
+import { type ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import {
-  Animated,
-  Easing,
-  Platform,
   Pressable,
   Text,
   TextInput,
@@ -12,6 +9,8 @@ import {
   View,
 } from "react-native";
 
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+
 import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -19,7 +18,10 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
+import { useFormField } from "../kit/keyboard";
+import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
+import { radius } from "@/theme/tokens";
 
 export { AText } from "../kit/Text";
 
@@ -28,11 +30,11 @@ export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitl
   const { palette } = useTheme();
   return (
     <View>
-      <AText size={22} line={30} weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
         {children}
       </AText>
       {subtitle ? (
-        <AText size={15} line={24} color={palette.fg2} style={{ marginTop: 4 }}>
+        <AText variant="bodyLoose" color={palette.fg2} style={{ marginTop: 4 }}>
           {subtitle}
         </AText>
       ) : null}
@@ -43,7 +45,7 @@ export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitl
 export function FlowText({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <AText size={15} line={22} color={palette.fg2}>
+    <AText variant="body" color={palette.fg2}>
       {children}
     </AText>
   );
@@ -92,8 +94,8 @@ export function BackButton({ label, onPress }: { label?: string; onPress: () => 
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name="arrow-left" size={18} color={palette.fg2} />
-      <AText size={15} line={22} weight="medium" color={palette.fg2}>
+      <Icon name="arrow-left" size="menu" color={palette.fg2} />
+      <AText variant="body" weight="medium" color={palette.fg2}>
         {text}
       </AText>
     </Pressable>
@@ -137,12 +139,11 @@ export function FlowLink({ children, onPress, testID }: { children: string; onPr
       testID={testID}
       accessibilityRole="link"
       onPress={onPress}
-      style={{ minHeight: 44, paddingHorizontal: 4, borderRadius: 4, justifyContent: "center" }}
+      style={{ minHeight: 44, paddingHorizontal: 4, borderRadius: radius.xs, justifyContent: "center" }}
     >
       {({ pressed }) => (
         <AText
-          size={14}
-          line={21}
+          variant="labelLoose"
           weight="medium"
           color={palette.link}
           style={pressed ? { textDecorationLine: "underline" } : undefined}
@@ -163,13 +164,13 @@ export function ErrorBox({ message, details }: { message: ReactNode; details?: s
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: 14, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
       <View style={{ marginTop: 2 }}>
-        <Icon name="warning-circle" size={16} color={palette.danger} />
+        <Icon name="warning-circle" size="md" color={palette.danger} />
       </View>
       <View style={{ flex: 1 }}>
-        <AText size={14} line={20} color={palette.fg}>
+        <AText variant="smallLoose" color={palette.fg}>
           {message}
         </AText>
         {details ? (
@@ -180,7 +181,7 @@ export function ErrorBox({ message, details }: { message: ReactNode; details?: s
               onPress={() => setOpen((v) => !v)}
               style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
             >
-              <AText size={12} line={16} color={palette.muted}>
+              <AText variant="caption" color={palette.muted}>
                 {(open ? "▾ " : "▸ ") + t`Details`}
               </AText>
             </Pressable>
@@ -204,8 +205,8 @@ export function FieldError({ children }: { children: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessibilityLiveRegion="polite">
-      <Icon name="warning-circle" size={14} color={palette.danger} />
-      <AText size={12} line={16} weight="medium" color={palette.danger} style={{ flexShrink: 1 }}>
+      <Icon name="warning-circle" size="sm" color={palette.danger} />
+      <AText variant="caption" weight="medium" color={palette.danger} style={{ flexShrink: 1 }}>
         {children}
       </AText>
     </View>
@@ -222,6 +223,12 @@ export function FieldError({ children }: { children: string }) {
  * starts on the right even in the English app); fields that only hold Latin
  * text (password, email, URL, numbers, one-time codes, or `latin`) run left
  * to right once typed.
+ *
+ * In a form (kit/keyboard FormScope: sheets, settings pages,
+ * KeyboardScrollView) Return says Next and moves to the field below, the
+ * last says Done, and the focused field scrolls into view above the
+ * keyboard. Email, URL and password fields are never capitalised or
+ * corrected, and passwords tell the system what they are (autofill).
  */
 export const TextField = forwardRef<
   TextInputInstance,
@@ -239,28 +246,41 @@ export const TextField = forwardRef<
   const { t, i18n } = useLingui();
   const [focused, setFocused] = useState(false);
   const [shown, setShown] = useState(false);
+  // the field itself, for the form (Next, scroll into view), and the caller's ref
+  const own = useRef<TextInputInstance | null>(null);
+  const setRef = useCallback(
+    (node: TextInputInstance | null) => {
+      own.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
+  );
+  // the form moves on with Return unless the screen says what Return does
+  const form = useFormField(own, !multiline && rest.returnKeyType === undefined && rest.onSubmitEditing === undefined && rest.editable !== false);
+  const plain = password || rest.keyboardType === "email-address" || rest.keyboardType === "url" || rest.inputMode === "email" || rest.inputMode === "url";
   // an uncontrolled field (no value) still follows what is typed
   const [typed, setTyped] = useState<string | undefined>(undefined);
   const dirStyle = inputDirStyle(rest.value ?? typed ?? rest.defaultValue, { latin: latin || password || isLatinInput(rest) });
   const border = error ? palette.danger : focused ? palette.accent : palette.fieldBorder;
   return (
     <View style={{ gap: 8 }}>
-      <AText size={13} line={20} weight="semibold" color={focused ? palette.fg : palette.fg2}>
+      <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
         {label}
       </AText>
       <View
         style={{
           minHeight: FIELD_HEIGHT,
-          paddingHorizontal: 12,
+          paddingHorizontal: 14,
           flexDirection: "row",
           alignItems: multiline ? "flex-start" : "center",
-          gap: 8,
+          gap: 10,
           borderRadius: RADIUS,
           backgroundColor: palette.field,
         }}
       >
         <TextInput
-          ref={ref}
+          ref={setRef}
           accessibilityLabel={label}
           aria-invalid={!!error}
           placeholderTextColor={palette.muted}
@@ -271,11 +291,17 @@ export const TextField = forwardRef<
           // the keyboard follows the app's theme; passwords are never corrected or capitalised;
           // single-line fields close with Done unless the form asks for Next or Go
           keyboardAppearance={palette.dark ? "dark" : "light"}
-          autoCapitalize={password ? "none" : undefined}
-          autoCorrect={password ? false : undefined}
-          returnKeyType={multiline ? undefined : "done"}
+          autoCapitalize={plain ? "none" : undefined}
+          autoCorrect={plain ? false : undefined}
+          spellCheck={plain ? false : undefined}
+          textContentType={password ? "password" : undefined}
+          autoComplete={password ? "current-password" : undefined}
+          returnKeyType={multiline ? undefined : (form.returnKeyType ?? "done")}
+          submitBehavior={multiline ? undefined : form.submitBehavior}
+          onSubmitEditing={form.onSubmit}
           onFocus={(e) => {
             setFocused(true);
+            form.scope?.reveal?.(own);
             onFocus?.(e);
           }}
           onBlur={(e) => {
@@ -312,7 +338,7 @@ export const TextField = forwardRef<
             onPress={() => setShown((v) => !v)}
             style={{ width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
           >
-            <Icon name={shown ? "eye-slash" : "eye"} size={18} color={palette.muted} />
+            <Icon name={shown ? "eye-slash" : "eye"} size="menu" color={palette.muted} />
           </Pressable>
         ) : null}
         {/* the border sits over the input so the input keeps the full height */}
@@ -337,7 +363,7 @@ export const TextField = forwardRef<
       {error ? (
         <FieldError>{error}</FieldError>
       ) : helper ? (
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {helper}
         </AText>
       ) : null}
@@ -348,30 +374,25 @@ export const TextField = forwardRef<
 /** Height of the one text field and of buttons (web phone: 44 px) */
 export const FIELD_HEIGHT = 44;
 
-/** Fades and slides each flow in, like the web (280 ms) */
+/** The first flow shown appears as it is; only moving between flows animates (web `hasMountedAuthFlow`) */
+let hasMountedAuthFlow = false;
+
+/** Fades and slides each flow in, like the web (280 ms); not the first one, not with reduce motion */
 export function FlowEnter({ children }: { children: ReactNode }) {
-  const value = useState(() => new Animated.Value(0))[0];
+  const reduce = useReduceMotion();
+  const [animate] = useState(() => {
+    const first = !hasMountedAuthFlow;
+    hasMountedAuthFlow = true;
+    return !first;
+  });
+  const progress = useSharedValue(animate && !reduce ? 0 : 1);
   useEffect(() => {
-    Animated.timing(value, {
-      toValue: 1,
-      duration: 280,
-      easing: Easing.bezier(0.05, 0.7, 0.1, 1),
-      // the web build has no native animation module
-      useNativeDriver: Platform.OS !== "web",
-    }).start();
-  }, [value]);
-  return (
-    <Animated.View
-      style={{
-        width: "100%",
-        opacity: value,
-        transform: [
-          { translateX: value.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) },
-          { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) },
-        ],
-      }}
-    >
-      {children}
-    </Animated.View>
-  );
+    if (progress.value === 1) return;
+    progress.value = withTiming(1, { duration: 280, easing: Easing.bezier(0.05, 0.7, 0.1, 1) });
+  }, [progress]);
+  const style = useAnimatedStyle(() => ({
+    opacity: progress.value,
+    transform: [{ translateX: (1 - progress.value) * 20 }, { translateY: (1 - progress.value) * 6 }],
+  }));
+  return <Animated.View style={[{ width: "100%" }, style]}>{children}</Animated.View>;
 }

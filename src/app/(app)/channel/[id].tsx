@@ -3,16 +3,17 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, I18nManager, Pressable, useWindowDimensions, View } from "react-native";
+import Animated, { Easing, FadeIn, Keyframe } from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
-import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
-import { MessageRow } from "@/chat/MessageRow";
+import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
+import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
@@ -21,22 +22,25 @@ import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
 import { showToast } from "@/chat/overlays";
 import { RemindSheet } from "@/chat/RemindSheet";
 import { RichComposer } from "@/chat/RichComposer";
+import { BotStartBar, BotStopped, useBotStopped } from "@/ui/botdm/BotStart";
+import { markStarted } from "@/ui/botdm/botLinks";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { BULK_DELETE_MAX, pickAll, splitByAge, toggleSelected, ulidTime } from "@/chat/selection";
-import { longDate, messageTime } from "@/chat/time";
+import { intlLocale, longDate } from "@/chat/time";
 import { useHistory } from "@/chat/useHistory";
 import { useClient } from "@/client/ClientProvider";
 import { createVisibleRows, RowIdProvider, useAppActive, VisibleRowsProvider } from "@/media/hooks";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { CountBadge, HeaderButton, ScreenHeader } from "@/ui/app/parts";
+import { HeaderButton, ScreenHeader } from "@/ui/app/parts";
+import { hasMemberList, MemberColumn, memberColumn, useMemberColumn } from "@/ui/app/memberColumn";
+import { useLayoutKind } from "@/ui/app/useWide";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
 import { AText } from "@/ui/auth/parts";
 import { presenceColour } from "@/ui/Avatar";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
-import { ConnectionBanner } from "@/ui/ConnectionBanner";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
@@ -45,53 +49,91 @@ import { ConfirmDialog } from "@/ui/settings/parts";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 import { TicketBar } from "@/ui/server/tickets/TicketBar";
 import { OfficialBanner } from "@/ui/threads/OfficialBanner";
+import { MessageRequestBar } from "@/ui/shield/MessageRequestBar";
+import { useIsRequest } from "@/ui/shield/store";
 import { startCall } from "@/voice";
+import { radius } from "@/theme/tokens";
+import { JumpToPresent } from "@/chat/JumpToPresent";
+import { FlockDots } from "@/chat/FlockDots";
+import { withAlpha } from "@/chat/rich/parts";
+import { useNow } from "@/ui/events/useNow";
+import { useReduceMotion } from "@/ui/kit/motion";
+import { relativeTime } from "@/ui/settings/user/sessions-logic";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
-/** "New" divider where the reader left off (web: MessageDivider unread) */
+/**
+ * "New" divider where the reader left off (web: MessageDivider unread): the
+ * accent line draws itself out from the word (360 ms) and the word fades in
+ * after 120 ms. Reduce motion: drawn at once.
+ */
 function UnreadDivider() {
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
   return (
     <View testID="unread-divider" style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-      <View style={{ flex: 1, height: 1, backgroundColor: palette.accent }} />
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        {/* web: FlockDots, three birds in a shallow V */}
-        <View aria-hidden style={{ flexDirection: "row", alignItems: "flex-end", gap: 2, height: 6 }}>
-          <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: 2, marginBottom: 3, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: 2, backgroundColor: palette.accentText }} />
-        </View>
-        <AText size={12} line={16} weight="semibold" color={palette.accentText}>
+      <Animated.View
+        // grows from its end, next to the word (mirrored in Arabic by the row itself)
+        entering={reduce ? undefined : lineGrow}
+        style={{ flex: 1, height: 1, backgroundColor: palette.accent, transformOrigin: I18nManager.isRTL ? "left" : "right" }}
+      />
+      <Animated.View entering={reduce ? undefined : FadeIn.delay(120).duration(300)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <FlockDots color={palette.accentText} />
+        <AText variant="caption" weight="semibold" color={palette.accentText}>
           <Trans>New</Trans>
         </AText>
-      </View>
+      </Animated.View>
     </View>
   );
 }
 
-/** The strip under the header that leads to the first unread message (web: bars/NewMessages) */
+/** web zLineGrow: scaleX 0 → 1 in 360 ms, cubic-bezier(.2,0,0,1) */
+const lineGrow = new Keyframe({
+  0: { transform: [{ scaleX: 0 }] },
+  100: { transform: [{ scaleX: 1 }], easing: Easing.bezier(0.2, 0, 0, 1) },
+}).duration(360);
+
+/** web zDropIn: down from above its own height, 220 ms */
+const dropIn = new Keyframe({
+  0: { transform: [{ translateY: -44 }], opacity: 0 },
+  100: { transform: [{ translateY: 0 }], opacity: 1 },
+}).duration(220);
+
+/**
+ * The strip under the header that leads to the first unread message (web:
+ * bars/NewMessages): "New messages since <how long ago>", a divider, then
+ * "Jump to the beginning" with an up arrow; it drops in (220 ms).
+ */
 function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump: () => void; onDismiss: () => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  // "5 minutes ago" keeps up while the bar shows
+  const now = useNow();
   const at = ulidTime(lastId);
+  const ago = Number.isFinite(at) ? relativeTime(at, now, intlLocale(i18n.locale)) : undefined;
+  const line = withAlpha(palette.onAccent, 0.35);
   return (
-    <View testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent }}>
+    <Animated.View entering={reduce ? undefined : dropIn} testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent }}>
       <Pressable
         testID="new-messages-jump"
         accessibilityRole="button"
         onPress={onJump}
-        style={({ pressed }) => ({ flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 12, paddingEnd: 4, opacity: pressed ? 0.85 : 1 })}
+        style={({ pressed }) => ({ flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12, paddingStart: 14, paddingEnd: 12, opacity: pressed ? 0.85 : 1 })}
       >
-        <AText size={13} line={18} weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flex: 1 }}>
-          {Number.isFinite(at) ? t`New messages since ${messageTime(i18n, new Date(at))}` : t`New`}
+        <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flex: 1 }}>
+          {ago ? t`New messages since ${String(ago)}` : t`New`}
         </AText>
-        <AText size={13} line={18} weight="semibold" color={palette.onAccent} numberOfLines={1}>
-          {t`Jump to the beginning`}
-        </AText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 12, borderStartWidth: 1, borderStartColor: line, alignSelf: "center" }}>
+          <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1}>
+            {t`Jump to the beginning`}
+          </AText>
+          <Icon name="caret-up" size="md" color={palette.onAccent} />
+        </View>
       </Pressable>
       <Pressable testID="new-messages-dismiss" accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={onDismiss} style={{ minWidth: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x" size={16} color={palette.onAccent} />
+        <Icon name="x" size="md" color={palette.onAccent} />
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -100,9 +142,9 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID="selection-bar" style={{ margin: 12, marginTop: 0, padding: 8, borderRadius: 14, backgroundColor: palette.field, gap: 4 }}>
+    <View testID="selection-bar" style={{ margin: 12, marginTop: 0, padding: 8, borderRadius: radius.lg, backgroundColor: palette.field, gap: 4 }}>
       {/* count on its own line; long words (de, ru) wrap the buttons instead of pushing Delete off the screen */}
-      <AText size={14} line={20} weight="semibold" color={palette.fg} style={{ paddingStart: 4, paddingTop: 4 }} accessibilityLiveRegion="polite">
+      <AText variant="label" weight="semibold" color={palette.fg} style={{ paddingStart: 4, paddingTop: 4 }} accessibilityLiveRegion="polite">
         <Plural value={count} one="# selected" other="# selected" />
       </AText>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
@@ -111,7 +153,7 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
         <Button testID="selection-delete" variant="danger" label={t`Delete`} onPress={onDelete} disabled={count === 0} />
       </View>
       {full ? (
-        <AText size={12} line={16} color={palette.muted} style={{ paddingStart: 4 }}>
+        <AText variant="caption" color={palette.muted} style={{ paddingStart: 4 }}>
           <Trans>Up to {BULK_DELETE_MAX} messages at a time.</Trans>
         </AText>
       ) : null}
@@ -123,6 +165,8 @@ type ListRow = ChatRow | ExtraRow<ReturnType<typeof useInteractionEntries>[numbe
 
 /** A channel or conversation (web: TextChannel on a phone) */
 export default function ChannelScreen() {
+  // media and cards size from this pane (an iPad shows the channel list beside it)
+  const pane = usePaneWidth();
   // `message` is the app's jump parameter; `jump` is accepted too (older links)
   const { id, message, jump: jumpParam } = useLocalSearchParams<{ id: string; message?: string; jump?: string }>();
   const linked = message || jumpParam || undefined;
@@ -131,6 +175,10 @@ export default function ChannelScreen() {
   const client = useClient();
   const selfId = useSelfId();
   const channel = useChannel(id);
+  // a bot the person stopped: it can't send messages until it is restarted (web)
+  const botStopped = useBotStopped(channel);
+  // Zrzur Shield: a conversation someone who isn't a friend started (web MessageRequestBar)
+  const messageRequest = useIsRequest(channel);
   const head = useFields(channel, (c) => ({
     type: c.type,
     name: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.type === "SavedMessages" ? "" : c.name,
@@ -141,6 +189,8 @@ export default function ChannelScreen() {
     canReact: c.type === "SavedMessages" || c.type === "DirectMessage" || c.type === "Group" || c.havePermission("React"),
     serverId: c.serverId,
     official: c.type === "DirectMessage" && !!c.recipient?.official,
+    // web ChannelHeader: the description's first line after the name, off phones
+    topic: c.description?.split("\n").shift()?.trim() || undefined,
   }));
   const history = useHistory(channel, linked);
   const { ids, atStart, atEnd, loading, error, loadOlder, loadNewer, jumpTo, present } = history;
@@ -157,6 +207,8 @@ export default function ChannelScreen() {
   const list = useRef<FlashListRef<ListRow>>(null);
   // the reader is at the very bottom: the list stays there while the keyboard moves it
   const pinned = useRef(true);
+  // …frame by frame, on the UI thread, while the keyboard or the "+" panel moves the box
+  const pin = useChatPin(list, useSafeAreaInsets().bottom);
   const scrollTarget = useRef<string | undefined>(undefined);
   // which message rows are on screen: media in rows that left it pauses
   const [visibleRows] = useState(createVisibleRows);
@@ -200,6 +252,18 @@ export default function ChannelScreen() {
     return [...built, ...extraRows(pending, interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
   }, [ids, atStart, atEnd, client, lastRead.id, outbox, interactions, selfId]);
 
+  // the first frames after opening (the cached page, then the fresh one): the list settles at its
+  // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+  useEffect(() => {
+    if (!atEnd || !pinned.current || Date.now() - openedAt.current > 3000) return;
+    const frame = requestAnimationFrame(() => pin.settleAtEnd());
+    return () => cancelAnimationFrame(frame);
+  }, [rows, atEnd, pin]);
+
   // mark as read while the newest messages are on screen
   const lastId = ids[ids.length - 1];
   // only while the app is in front: a locked screen or the app switcher keeps the socket open, but nobody reads
@@ -227,10 +291,15 @@ export default function ChannelScreen() {
   }
   useEffect(() => {
     if (!highlight) return;
-    const timer = setTimeout(() => setHighlight(undefined), 2400);
+    const timer = setTimeout(() => setHighlight(undefined), JUMP_FLASH_MS);
     return () => clearTimeout(timer);
   }, [highlight]);
 
+  // the rows through a ref: `jump` goes to every row, and must not change with each new message
+  const rowsRef = useRef(rows);
+  useEffect(() => {
+    rowsRef.current = rows;
+  });
   const jump = useCallback(
     async (target: string) => {
       const landing = await jumpTo(target);
@@ -238,14 +307,26 @@ export default function ChannelScreen() {
       scrollTarget.current = landing;
       setHighlight(landing);
       // already loaded: the rows don't change, so scroll now
-      const index = rows.findIndex((r) => r.kind === "message" && r.id === landing);
+      const index = rowsRef.current.findIndex((r) => r.kind === "message" && r.id === landing);
       if (index >= 0) {
         scrollTarget.current = undefined;
         list.current?.scrollToIndex({ index, viewPosition: 0.4, animated: true });
       }
     },
-    [jumpTo, rows],
+    [jumpTo],
   );
+
+  // Up in an empty box (a hardware keyboard): edit your last message, as on the web
+  const editLast = useCallback(() => {
+    for (let i = ids.length - 1; i >= 0; i--) {
+      const m = client.messages.get(ids[i]);
+      if (!m || m.authorId !== selfId || m.systemMessage || !m.content) continue;
+      setMode({ kind: "edit", message: m });
+      const index = rowsRef.current.findIndex((r) => r.kind === "message" && r.id === m.id);
+      if (index >= 0) requestAnimationFrame(() => list.current?.scrollToIndex({ index, viewPosition: 0.8, animated: true }));
+      return;
+    }
+  }, [ids, client, selfId]);
 
   const toPresent = useCallback(async () => {
     if (!atEnd) await present();
@@ -258,6 +339,13 @@ export default function ChannelScreen() {
   const callable = head?.type === "DirectMessage" || head?.type === "Group";
   // web ChannelHeader: under 360 px the video call moves into the More sheet, so the name keeps its room
   const narrow = useWindowDimensions().width < 360;
+  // web TextChannel: the member list is a column beside the chat on a desktop-wide window (its
+  // header button turns it off and on, kept), and lies over the chat on demand on a tablet
+  const layoutKind = useLayoutKind();
+  const columnOn = useMemberColumn();
+  const [membersOver, setMembersOver] = useState(false);
+  const members = layoutKind !== "phone" && hasMemberList(head?.type);
+  const membersShown = members && (layoutKind === "desktop" ? columnOn : membersOver);
   const onLongPress = useCallback((m: Message) => setSheet(m), []);
   const onReply = useCallback((m: Message) => setMode({ kind: "reply", message: m, mention: true }), []);
   const onSelect = useCallback((mid: string) => setSelection((s) => (s ? toggleSelected(s.ids, mid) : s)), []);
@@ -274,6 +362,7 @@ export default function ChannelScreen() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+        <PaneWidthProvider width={pane.width}>
         {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
         <View style={{ flex: 1 }}>
           <ScreenHeader back>
@@ -282,10 +371,20 @@ export default function ChannelScreen() {
               onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id } })}
               style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 }}
             >
-              {head && head.type === "TextChannel" ? <Icon name={head.icon} size={18} color={palette.iconMuted} /> : null}
-              <AText autoDir size={16} line={20} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
+              {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
+              {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: head?.topic && layoutKind !== "phone" ? 0 : 1, maxWidth: "70%" }} testID="chat-title">
                 {title}
               </AText>
+              {head?.topic && layoutKind !== "phone" ? (
+                <>
+                  {/* web Divider: a 1 × 24 hairline between the name and the topic */}
+                  <View aria-hidden style={{ width: 1, height: 24, marginHorizontal: 4, backgroundColor: palette.borderSubtle }} />
+                  <AText autoDir variant="label" color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+                    {head.topic}
+                  </AText>
+                </>
+              ) : null}
               {head?.type === "DirectMessage" ? (
                 // web: the presence mark after the name (a ring while offline)
                 <View
@@ -293,7 +392,7 @@ export default function ChannelScreen() {
                   style={{
                     width: 8,
                     height: 8,
-                    borderRadius: 4,
+                    borderRadius: radius.xs,
                     borderWidth: 1.5,
                     borderColor: presenceColour(palette, head.presence ?? "Invisible"),
                     backgroundColor: head.presence && head.presence !== "Invisible" ? presenceColour(palette, head.presence) : "transparent",
@@ -309,14 +408,31 @@ export default function ChannelScreen() {
             ) : null}
             <ChannelHeaderActions
               channelId={id}
+              wide={layoutKind !== "phone"}
+              searchField={layoutKind === "desktop"}
+              members={
+                members ? (
+                  <HeaderButton
+                    testID="header-members"
+                    icon="users"
+                    label={t`Member list`}
+                    active={membersShown}
+                    onPress={() => (layoutKind === "desktop" ? memberColumn.toggle() : setMembersOver((v) => !v))}
+                  />
+                ) : null
+              }
               onNotifications={head && head.type !== "SavedMessages" ? () => afterSheet(() => setBell(true)) : undefined}
               videoCall={callable && channel && narrow ? () => afterSheet(() => startCall(channel, true)) : undefined}
             />
           </ScreenHeader>
+          {/* the chat and, on a wide screen, the member list beside it (web Content: main + sidebar) */}
+          <View style={{ flex: 1, flexDirection: "row" }}>
+          {/* media and cards size from the chat column, not the window (usePaneWidth) */}
+          <View style={{ flex: 1, minWidth: 0 }} onLayout={pane.onLayout}>
           <TicketBar channelId={id} />
-          <ConnectionBanner />
           <AgeGate channelId={id}>
-          {lastRead.id && !selecting ? (
+          {/* hidden while the jump-to-present button shows (web: main:has([data-jump-to-present])) */}
+          {lastRead.id && !selecting && !(away || !atEnd) ? (
             <NewMessagesBar lastId={lastRead.id} onJump={() => void jump(lastRead.id!)} onDismiss={() => setLastRead({ known: true })} />
           ) : null}
 
@@ -328,11 +444,11 @@ export default function ChannelScreen() {
               </View>
             ) : error && ids.length === 0 ? (
               <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-                <AText size={14} line={20} color={palette.muted}>
+                <AText variant="label" color={palette.muted}>
                   {t`Couldn't load messages.`}
                 </AText>
                 <Pressable accessibilityRole="button" onPress={() => void history.reload()} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12 }}>
-                  <AText size={14} line={20} weight="semibold" color={palette.accentText}>
+                  <AText variant="label" weight="semibold" color={palette.accentText}>
                     {t`Try again`}
                   </AText>
                 </Pressable>
@@ -348,11 +464,19 @@ export default function ChannelScreen() {
                 }
                 keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
-                onLayout={() => {
-                  // the keyboard (or the "+" panel) changed the list's height: keep the newest in view
+                onLoad={pin.settleAtEnd}
+                onLayout={(e) => {
+                  pin.onListHeight(e.nativeEvent.layout.height);
+                  pin.attach();
+                  // the list's height changed (the box grew, a bar came): keep the newest in view
                   if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
                 }}
-                onScrollBeginDrag={dismissComposerPanel}
+                onContentSizeChange={pin.onContentSizeChange}
+                onScrollBeginDrag={() => {
+                  dismissComposerPanel();
+                  pin.onScrollBeginDrag();
+                }}
+                onScrollEndDrag={pin.onScrollEndDrag}
                 maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
                 onStartReached={loadOlder}
                 onStartReachedThreshold={0.5}
@@ -363,6 +487,7 @@ export default function ChannelScreen() {
                   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
                   const gap = contentSize.height - contentOffset.y - layoutMeasurement.height;
                   pinned.current = gap < 48;
+                  pin.setPinned(gap < 48 && atEnd);
                   const far = gap > 600;
                   if (far !== away) {
                     setAway(far);
@@ -375,11 +500,14 @@ export default function ChannelScreen() {
                 renderItem={({ item }) => {
                   if (item.kind === "start") {
                     return (
-                      <View style={{ paddingVertical: 24, gap: 8 }}>
-                        <AText size={22} line={29} weight="bold" color={palette.header}>
-                          {title}
-                        </AText>
-                        <AText size={14} line={20} color={palette.muted}>
+                      // web ConversationStart: margin 32 16 24 (the list pads 12), gap 4, no title for your notes
+                      <View style={{ marginTop: 32, marginBottom: 24, marginHorizontal: 4, gap: 4 }}>
+                        {head?.type === "SavedMessages" ? null : (
+                          <AText autoDir variant="title" weight="bold" color={palette.header}>
+                            {title}
+                          </AText>
+                        )}
+                        <AText variant="bodyLoose" color={palette.fg2}>
                           {head?.type === "SavedMessages" ? t`This is the start of your notes.` : t`This is the start of your conversation.`}
                         </AText>
                       </View>
@@ -392,7 +520,7 @@ export default function ChannelScreen() {
                     return (
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
                         <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                        <AText size={12} line={16} weight="semibold" color={palette.muted}>
+                        <AText variant="caption" weight="semibold" color={palette.muted}>
                           {longDate(new Date(item.at), i18n.locale)}
                         </AText>
                         <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
@@ -420,39 +548,7 @@ export default function ChannelScreen() {
                 }}
               />
             )}
-            {away || !atEnd ? (
-              <Pressable
-                testID="jump-to-present"
-                accessibilityRole="button"
-                accessibilityLabel={t`Jump to present`}
-                onPress={() => void toPresent()}
-                style={{
-                  position: "absolute",
-                  end: 12,
-                  bottom: 12,
-                  width: 44,
-                  height: 44,
-                  borderRadius: 14,
-                  backgroundColor: palette.floating,
-                  borderWidth: 1,
-                  borderColor: palette.popoverBorder,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  shadowColor: palette.shadow,
-                  shadowOpacity: 0.45,
-                  shadowRadius: 16,
-                  shadowOffset: { width: 0, height: 12 },
-                  elevation: 12,
-                }}
-              >
-                <Icon name="caret-down" size={16} color={palette.fg} />
-                {unseen > 0 ? (
-                  <View style={{ position: "absolute", top: -6, end: -6 }}>
-                    <CountBadge count={unseen} ring />
-                  </View>
-                ) : null}
-              </Pressable>
-            ) : null}
+            {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} /> : null}
             <ChatToast />
           </View>
           </VisibleRowsProvider>
@@ -467,11 +563,15 @@ export default function ChannelScreen() {
             />
           ) : (
             <>
+              {channel && messageRequest && !head?.official ? <MessageRequestBar channel={channel} /> : null}
               {head?.official ? null : <ComposerInfo channel={channel} onToast={showToast} />}
+              {channel && !messageRequest ? <BotStartBar channel={channel} onStart={() => void toPresent()} /> : null}
               {channel && head?.official ? (
                 <OfficialBanner channel={channel} />
               ) : channel && head?.serverId && mustAcceptRules ? (
                 <RulesGate serverId={head.serverId} />
+              ) : channel && botStopped ? (
+                <BotStopped channel={channel} />
               ) : channel ? (
                 <RichComposer
                   key={mode?.kind === "edit" ? `edit-${mode.message.id}` : `compose-${id}`}
@@ -479,10 +579,14 @@ export default function ChannelScreen() {
                   placeholder={placeholder}
                   mode={mode}
                   onClearMode={() => setMode(null)}
+                  onEditLast={editLast}
+                  pin={pin}
                   onToggleMention={() => setMode((m) => (m?.kind === "reply" ? { ...m, mention: !m.mention } : m))}
                   onSent={() => {
+                    markStarted(id);
                     setLastRead({ known: true });
                     pinned.current = true;
+                    pin.setPinned(true);
                     void toPresent();
                   }}
                 />
@@ -490,6 +594,9 @@ export default function ChannelScreen() {
             </>
           )}
           </AgeGate>
+          </View>
+          {membersShown ? <MemberColumn channelId={id} serverId={head?.serverId || undefined} overlay={layoutKind !== "desktop"} /> : null}
+          </View>
         </View>
 
         <MessageSheet
@@ -531,7 +638,7 @@ export default function ChannelScreen() {
               setSelection(null);
             }}
           >
-            <AText size={15} line={22} color={palette.fg2}>
+            <AText variant="body" color={palette.fg2}>
               <Plural
                 value={bulk.deletable.length}
                 one="# message will be deleted for everyone. This cannot be undone."
@@ -539,7 +646,7 @@ export default function ChannelScreen() {
               />
             </AText>
             {bulk.tooOld.length ? (
-              <AText size={14} line={20} color={palette.muted}>
+              <AText variant="label" color={palette.muted}>
                 <Plural
                   value={bulk.tooOld.length}
                   one="# message is older than 7 days and stays; delete it on its own."
@@ -551,7 +658,8 @@ export default function ChannelScreen() {
         ) : null}
         {bell ? <ChannelMenu channelId={id} visible startPage="level" onClose={() => setBell(false)} /> : null}
         <InteractionModalHost channelId={id} />
-      </SafeAreaView>
+        </PaneWidthProvider>
+    </SafeAreaView>
     </GestureHandlerRootView>
   );
 }

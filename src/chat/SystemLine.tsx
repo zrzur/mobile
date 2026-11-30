@@ -22,6 +22,7 @@ import { callDuration, callLine } from "./callMessage";
 import { glueEnd, isolate, lineDescent, lineFor, NBSP } from "./inlineRun";
 import { MessageContent } from "./MessageContent";
 import { usePollEndedText } from "./rich";
+import { radius } from "@/theme/tokens";
 
 /**
  * A system line (web: messaging/elements/SystemMessage.tsx): the mark at the
@@ -82,7 +83,7 @@ export function SysName({ id, v, avatar, serverId }: { id?: string; v: string; a
           gap: 4,
           paddingStart: 4,
           paddingEnd: 8,
-          borderRadius: 12,
+          borderRadius: radius.card,
           maxWidth: 240,
           backgroundColor: palette.mentionBg,
           opacity: pressed ? 0.7 : 1,
@@ -121,7 +122,7 @@ export function SysChannelLink({ name, voice, message, onPress }: { name: string
           gap: 4,
           paddingStart: 4,
           paddingEnd: 8,
-          borderRadius: 12,
+          borderRadius: radius.card,
           maxWidth: 260,
           backgroundColor: palette.accent,
           opacity: pressed ? 0.8 : 1,
@@ -130,14 +131,14 @@ export function SysChannelLink({ name, voice, message, onPress }: { name: string
         WEB_ALIGN,
       ]}
     >
-      <Icon name={voice ? "speaker-high" : "hash"} size={16} color={palette.onAccent} />
+      <Icon name={voice ? "speaker-high" : "hash"} size="md" color={palette.onAccent} />
       <AText autoDir size={SIZE} line={LINE} weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flexShrink: 1 }}>
         {name}
       </AText>
       {message ? (
         <>
-          <Icon name="caret-right" size={14} color={palette.onAccent} />
-          <Icon name="chat-circle" size={14} color={palette.onAccent} />
+          <Icon name="caret-right" size="sm" color={palette.onAccent} />
+          <Icon name="chat-circle" size="sm" color={palette.onAccent} />
         </>
       ) : null}
     </Pressable>
@@ -239,7 +240,7 @@ function RaidAlert(props: { joins: number; minutes: number; serverId?: string })
       </AText>
       {canAct && state !== "ignored" ? (
         state === "paused" ? (
-          <AText size={14} line={20} color={palette.fg2}>
+          <AText variant="label" color={palette.fg2}>
             {t`Invites are paused for 1 hour.`}
           </AText>
         ) : (
@@ -250,7 +251,7 @@ function RaidAlert(props: { joins: number; minutes: number; serverId?: string })
         )
       ) : null}
       {error ? (
-        <AText size={14} line={20} color={palette.danger} accessibilityRole="alert">
+        <AText variant="label" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}
@@ -498,8 +499,9 @@ export function SystemLine({ message, selfId, serverId, onJump }: { message: Mes
       testID={fields.type === "call_started" ? `call-line-${fields.call?.kind ?? "started"}` : `system-${fields.type}`}
       style={{ flexDirection: "row", alignItems: block ? "flex-start" : "center", minHeight: 28, paddingVertical: 4 }}
     >
-      <View style={{ width: 48, height: lineFor(i18n.locale, LINE), alignItems: "center", justifyContent: "center" }}>
-        <Icon name={mark.icon} size={16} color={tint} />
+      {/* web SystemMessageIcon: the mark at the end of the column, 12 px before the words */}
+      <View style={{ width: 48, height: lineFor(i18n.locale, LINE), alignItems: "flex-end", justifyContent: "center", paddingEnd: 12 }}>
+        <Icon name={mark.icon} size="md" color={tint} />
       </View>
       {block ?? (
         <AText size={SIZE} line={LINE} color={palette.fg} style={{ flex: 1 }}>

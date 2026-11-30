@@ -17,6 +17,7 @@ import { Icon } from "@/ui/Icon";
 import { ACTION_TYPES, type ApiUser, describeEntry, type Entry, type Kind, type Names } from "../auditText";
 import { SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { EmptyCard, LoadError, Loading, PickerSheet, SelectPill } from "./controls";
+import { radius } from "@/theme/tokens";
 
 const PAGE = 50;
 
@@ -77,46 +78,46 @@ function EntryRow({ entry, first, names, users, avatarOf }: { entry: Entry; firs
       accessibilityState={{ expanded: keys.length ? open : undefined, disabled: !keys.length }}
       disabled={!keys.length}
       onPress={() => setOpen(!open)}
-      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
     >
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
         <View style={{ width: 28, height: 28 }}>
           <Avatar url={avatarOf(actor)} name={names.user(entry.user)} size={28} />
-          <View style={{ position: "absolute", bottom: -4, end: -4, width: 16, height: 16, borderRadius: 8, backgroundColor: kindColour(d.kind, palette), alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: palette.field }}>
-            <Icon name={d.icon} size={8} color={palette.onAccent} />
+          <View style={{ position: "absolute", bottom: -4, end: -4, width: 16, height: 16, borderRadius: radius.full, backgroundColor: kindColour(d.kind, palette), alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: palette.field }}>
+            <Icon name={d.icon} size="xxs" color={palette.onAccent} />
           </View>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <AText size={14} line={20} color={palette.fg}>
-            <AText size={14} line={20} weight="semibold" color={palette.header}>
+          <AText variant="label" color={palette.fg}>
+            <AText variant="label" weight="semibold" color={palette.header}>
               {names.user(entry.user)}
             </AText>
             {` ${d.text}`}
           </AText>
           {entry.reason ? (
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {`“${entry.reason}”`}
             </AText>
           ) : null}
         </View>
-        <AText size={12} line={16} color={palette.muted}>
+        <AText variant="caption" color={palette.muted}>
           {clock(time, i18n.locale)}
         </AText>
-        {keys.length ? <Icon name={open ? "caret-up" : "caret-down"} size={14} color={palette.iconMuted} /> : null}
+        {keys.length ? <Icon name={open ? "caret-up" : "caret-down"} size="sm" color={palette.iconMuted} /> : null}
       </View>
       {open ? (
         <View style={{ gap: 8, paddingStart: 40 }}>
           {keys.map((k) => (
             <View key={k} style={{ gap: 2 }}>
-              <AText size={12} line={16} weight="semibold" color={palette.fg2}>
+              <AText variant="caption" weight="semibold" color={palette.fg2}>
                 {fieldLabel(i18n, k)}
               </AText>
               <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
-                <AText size={13} line={18} color={palette.muted} style={{ textDecorationLine: "line-through" }}>
+                <AText variant="small" color={palette.muted} style={{ textDecorationLine: "line-through" }}>
                   {fieldValue(i18n, k, before[k], names.role)}
                 </AText>
-                <Icon name="arrow-right" size={12} color={palette.muted} />
-                <AText size={13} line={18} color={palette.fg}>
+                <Icon name="arrow-right" size="xs" color={palette.muted} />
+                <AText variant="small" color={palette.fg}>
                   {fieldValue(i18n, k, after[k], names.role)}
                 </AText>
               </View>
@@ -254,7 +255,7 @@ export function AuditLogPage({ server }: { server: Server }) {
           ) : (
             groups.map((g) => (
               <View key={g.day} style={{ gap: 8 }}>
-                <AText size={13} line={20} weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
+                <AText variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
                   {g.day}
                 </AText>
                 <RowGroup>

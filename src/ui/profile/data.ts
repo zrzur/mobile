@@ -29,7 +29,33 @@ export type ProfileGames = {
   private: boolean;
   game_count?: number;
   total_hours?: number;
-  games: { appid: number; name: string; hours: number }[];
+  games: SteamGame[];
+  /** newest first */
+  achievements?: SteamAchievement[];
+};
+
+/** One game from a linked Steam account (web LinkedGame) */
+export type SteamGame = {
+  appid: number;
+  name: string;
+  hours: number;
+  achievements_unlocked?: number;
+  achievements_total?: number;
+  /** on Steam's image server: load only through the media proxy */
+  icon_url?: string;
+  header_url?: string;
+  store_url?: string;
+};
+
+/** One unlocked achievement (web LinkedAchievement) */
+export type SteamAchievement = {
+  appid: number;
+  game: string;
+  name: string;
+  description?: string;
+  icon_url?: string;
+  /** `YYYY-MM-DD`, a day without a time */
+  unlocked_on: string;
 };
 
 export type FullProfile = {

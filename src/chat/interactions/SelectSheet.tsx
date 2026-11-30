@@ -9,6 +9,7 @@ import { AText, Button, Icon, PressableRow, SearchField, Sheet } from "@/ui/kit"
 
 import { toggleValue } from "./logic";
 import type { Component, SelectOption } from "./types";
+import { radius } from "@/theme/tokens";
 
 /** One entry of a menu: a bot's option, or a member, role or channel of the server */
 export type MenuOption = { value: string; label: string; description?: string; emoji?: string; avatar?: string; colour?: string; icon?: "hash" | "speaker-high" };
@@ -115,13 +116,13 @@ export function SelectSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText size={18} line={24} weight="semibold" color={palette.header} accessibilityRole="header">
+      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
       {options.length > 8 ? <SearchField value={query} onChange={setQuery} placeholder={t`Search`} compact /> : null}
       <ScrollView style={{ maxHeight: 420 }} keyboardShouldPersistTaps="handled">
         {shown.length === 0 ? (
-          <AText size={14} line={20} color={palette.muted} style={{ paddingVertical: 12 }}>
+          <AText variant="label" color={palette.muted} style={{ paddingVertical: 12 }}>
             {t`Nothing found`}
           </AText>
         ) : (
@@ -141,23 +142,23 @@ export function SelectSheet({
                   }
                   setChosen((list) => toggleValue(list, o.value, max));
                 }}
-                style={{ minHeight: 48, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: on ? palette.navSelected : "transparent" }}
+                style={{ minHeight: 48, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: on ? palette.navSelected : "transparent" }}
               >
                 {o.avatar ? <Avatar url={o.avatar} name={o.label} size={24} /> : null}
-                {o.colour ? <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: o.colour }} /> : null}
-                {o.icon ? <Icon name={o.icon} size={18} color={palette.iconMuted} /> : null}
+                {o.colour ? <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: o.colour }} /> : null}
+                {o.icon ? <Icon name={o.icon} size="menu" color={palette.iconMuted} /> : null}
                 {o.emoji ? <EmojiMark emoji={o.emoji} /> : null}
                 <View style={{ flex: 1, minWidth: 0 }}>
-                  <AText autoDir size={15} line={20} weight="medium" color={palette.fg} numberOfLines={1}>
+                  <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} numberOfLines={1}>
                     {o.label}
                   </AText>
                   {o.description ? (
-                    <AText autoDir size={13} line={18} color={palette.muted} numberOfLines={2}>
+                    <AText autoDir variant="small" color={palette.muted} numberOfLines={2}>
                       {o.description}
                     </AText>
                   ) : null}
                 </View>
-                {on ? <Icon name="check" size={18} color={palette.accentText} /> : null}
+                {on ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
               </PressableRow>
             );
           })
@@ -165,7 +166,7 @@ export function SelectSheet({
       </ScrollView>
       {multi ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText size={13} line={18} color={palette.muted} style={{ flex: 1 }}>
+          <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
             {t`${chosen.length} of ${Number(max)} selected`}
           </AText>
           <Button testID="select-confirm" label={inForm ? t`Done` : t`Confirm`} disabled={chosen.length < min} onPress={() => onSubmit(chosen)} />

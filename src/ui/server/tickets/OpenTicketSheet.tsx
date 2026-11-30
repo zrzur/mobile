@@ -19,6 +19,7 @@ import { haptics } from "@/ui/kit/haptics";
 
 import { initialKind, type TicketKind } from "./ticketLogic";
 import { openTicket } from "./ticketStore";
+import { radius } from "@/theme/tokens";
 
 export const openChannel = (id: string) => router.push({ pathname: "/channel/[id]", params: { id } });
 
@@ -51,20 +52,20 @@ export function OpenTicketSheet({ serverId, types, onClose }: { serverId: string
     <Sheet visible onClose={onClose} testID="open-ticket">
       <View style={{ gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Icon name="ticket" size={22} color={palette.accentText} />
-          <AText size={18} line={26} weight="bold" color={palette.header} accessibilityRole="header">
+          <Icon name="ticket" size="xl" color={palette.accentText} />
+          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {t`Open a ticket`}
           </AText>
         </View>
-        <AText size={14} line={20} color={palette.fg2}>
+        <AText variant="label" color={palette.fg2}>
           {t`A private channel between you and the staff of this server.`}
         </AText>
       </View>
       <View style={{ gap: 8 }}>
-        <AText size={13} line={20} weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
           {t`What is it about?`}
         </AText>
-        <View accessibilityRole="radiogroup" accessibilityLabel={t`What is it about?`} style={{ borderRadius: 14, overflow: "hidden", backgroundColor: palette.field }}>
+        <View accessibilityRole="radiogroup" accessibilityLabel={t`What is it about?`} style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
           {types.map((type, i) => {
             const on = kind === type.id;
             return (
@@ -80,8 +81,8 @@ export function OpenTicketSheet({ serverId, types, onClose }: { serverId: string
                 style={({ pressed }) => ({ minHeight: 48, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent" })}
               >
                 {/* the radio mark: a ring, filled with the action colour when chosen */}
-                <View style={{ width: 18, height: 18, borderRadius: 9, borderWidth: on ? 5 : 2, borderColor: on ? palette.accent : palette.muted }} />
-                <AText autoDir size={14} line={20} weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                <View style={{ width: 18, height: 18, borderRadius: radius.full, borderWidth: on ? 5 : 2, borderColor: on ? palette.accent : palette.muted }} />
+                <AText autoDir variant="label" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {type.name}
                 </AText>
               </Pressable>
@@ -91,7 +92,7 @@ export function OpenTicketSheet({ serverId, types, onClose }: { serverId: string
       </View>
       <TextField label={t`In a few words (optional)`} value={subject} onChangeText={setSubject} maxLength={100} testID="ticket-subject" />
       {error ? (
-        <AText size={13} line={18} color={palette.danger} accessibilityRole="alert">
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}
         </AText>
       ) : null}

@@ -28,6 +28,7 @@ import { badgeMeta } from "@/ui/settings/user/profile-logic";
 
 import { BADGE_ART } from "./badgeArt";
 import { HEX, mixColours, profileColours } from "./theme";
+import { radius } from "@/theme/tokens";
 
 /**
  * The colours a profile is drawn in (web: --profile-ink, --profile-line,
@@ -54,8 +55,6 @@ export type ProfileInk = {
   line: string;
   chip: string;
   chipPressed: string;
-  /** the status bubble */
-  bubble: string;
   link: string;
   /** the tonal button inside the profile */
   button: string;
@@ -82,9 +81,8 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
         line: c.line,
         chip: c.chip,
         chipPressed: c.chipPressed,
-        bubble: c.bubble,
         link: c.ink,
-        button: c.bubble,
+        button: c.button,
         buttonPressed: c.chipPressed,
       };
     // web: accent 55 % over the raised surface, to accent 18 % over the app
@@ -101,7 +99,6 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
       line: palette.borderSubtle,
       chip: palette.field,
       chipPressed: palette.navSelected,
-      bubble: palette.tonal,
       link: palette.link,
       button: palette.tonal,
       buttonPressed: palette.tonalHover,
@@ -206,8 +203,7 @@ export function Section({
           }}
         >
           <AText
-            size={12}
-            line={16}
+            variant="caption"
             weight="semibold"
             color={ink.muted}
             accessibilityRole="header"
@@ -252,7 +248,8 @@ export function Chip({
         maxWidth: "100%",
         minHeight: onPress ? 44 : 28,
         paddingHorizontal: 12,
-        borderRadius: 6,
+        // 8 px inside a profile (web ProfileCard --z-radius-sm)
+        borderRadius: radius.row,
         borderWidth: 1,
         borderColor: ink.line,
         backgroundColor: pressed ? ink.chipPressed : ink.chip,
@@ -274,8 +271,7 @@ export function ChipText({
   const ink = useInk();
   return (
     <AText
-      size={12}
-      line={16}
+      variant="caption"
       weight={strong ? "semibold" : "medium"}
       color={ink.ink}
       numberOfLines={1}
@@ -310,7 +306,7 @@ export function EdgeButton({
         width: 44,
         height: 44,
         flexShrink: 0,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: ink.line,
         alignItems: "center",
@@ -318,7 +314,7 @@ export function EdgeButton({
         backgroundColor: pressed ? ink.chipPressed : ink.chip,
       })}
     >
-      <Icon name={icon} size={18} color={ink.ink} />
+      <Icon name={icon} size="menu" color={ink.ink} />
     </Pressable>
   );
 }
@@ -358,7 +354,7 @@ export function ProfileButton({
         minWidth: 44,
         flexShrink: iconOnly ? 0 : 1,
         paddingHorizontal: iconOnly ? 0 : 16,
-        borderRadius: 10,
+        borderRadius: radius.md,
         borderWidth: 1,
         borderColor: ink.line,
         flexDirection: "row",
@@ -371,12 +367,11 @@ export function ProfileButton({
       {busy ? (
         <ActivityIndicator size="small" color={ink.ink} />
       ) : icon ? (
-        <Icon name={icon} size={16} color={ink.ink} />
+        <Icon name={icon} size="md" color={ink.ink} />
       ) : null}
       {iconOnly ? null : (
         <AText
-          size={15}
-          line={20}
+          variant="bodyTight"
           weight="semibold"
           color={ink.ink}
           numberOfLines={1}
@@ -396,6 +391,7 @@ export function ProfileAvatar({
   size,
   decoration,
   decorationUri,
+  decorationStill,
   presence,
 }: {
   url?: string;
@@ -404,6 +400,12 @@ export function ProfileAvatar({
   decoration?: string;
   /** the decoration's picture when the caller has it (a creator's design too) */
   decorationUri?: string;
+  /**
+   * a creator's decoration as one still frame, under the moving file: it
+   * shows at once and stays if the moving one cannot be drawn (web
+   * AvatarDecoration)
+   */
+  decorationStill?: string;
   presence?: string;
 }) {
   const art =
@@ -412,12 +414,18 @@ export function ProfileAvatar({
       ? decorationArt(decoration)
       : undefined);
   const outer = Math.round(size * 1.5);
+  const place = { position: "absolute", width: outer, height: outer, top: (size - outer) / 2, start: (size - outer) / 2 } as const;
   return (
     <View style={{ width: size, height: size }}>
       <Avatar url={url} name={name} size={size} presence={presence as never} />
+      {decorationStill && decorationStill !== art ? (
+        <Image source={{ uri: decorationStill }} recyclingKey={decorationStill} cachePolicy="memory-disk" accessibilityIgnoresInvertColors style={place} contentFit="contain" pointerEvents="none" />
+      ) : null}
       {art ? (
         <Image
           source={{ uri: art }}
+          recyclingKey={art}
+          cachePolicy="memory-disk"
           accessibilityIgnoresInvertColors
           style={{
             position: "absolute",
@@ -508,20 +516,21 @@ export function BotLabel({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 4,
+        gap: 3,
         height: 16,
-        paddingHorizontal: 4,
-        borderRadius: 4,
+        paddingHorizontal: 5,
+        borderRadius: radius.xs,
         backgroundColor: palette.accent,
         flexShrink: 0,
       }}
     >
-      {verified || official ? (
-        <Icon name="check" size={12} color={palette.onAccent} />
+      {official ? (
+        <Icon name="shield-check" size="xs" color={palette.onAccent} />
+      ) : verified ? (
+        <Icon name="check" size="xs" color={palette.onAccent} />
       ) : null}
       <AText
-        size={11}
-        line={14}
+        variant="micro"
         weight="bold"
         color={palette.onAccent}
         style={{ textTransform: "uppercase", letterSpacing: 0.4 }}

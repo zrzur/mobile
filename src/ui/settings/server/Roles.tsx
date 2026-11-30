@@ -19,6 +19,7 @@ import { PermissionList } from "../PermissionEditor";
 import { ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { EmptyCard, RowTool } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
+import { radius } from "@/theme/tokens";
 
 /** Colours offered for a role; any hex can be typed too */
 const SWATCHES = ["#E0195F", "#FF7AA8", "#C2337A", "#F27488", "#F5B84B", "#55DCC8", "#3FB37F", "#64A9FF", "#8E8CF8", "#B5B6BD"];
@@ -114,13 +115,13 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
       footer={locked ? null : <SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={save} />}
     >
       {locked ? (
-        <View style={{ flexDirection: "row", gap: 12, padding: 16, borderRadius: 14, backgroundColor: palette.field }}>
-          <Icon name="lock-simple" size={20} color={palette.iconMuted} />
+        <View style={{ flexDirection: "row", gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Icon name="lock-simple" size="lg" color={palette.iconMuted} />
           <View style={{ flex: 1, gap: 2 }}>
-            <AText size={14} line={20} weight="semibold" color={palette.fg}>
+            <AText variant="label" weight="semibold" color={palette.fg}>
               {t`You can't change this role`}
             </AText>
-            <AText size={13} line={18} color={palette.muted}>
+            <AText variant="small" color={palette.muted}>
               {t`It is at or above your highest role. Only someone higher can change it.`}
             </AText>
           </View>
@@ -141,7 +142,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                 maxLength={7}
                 style={{ writingDirection: "ltr", textAlign: "left" }}
                 testID="role-colour"
-                end={<View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: HEX.test(colour) ? colour : palette.pill }} />}
+                end={<View style={{ width: 24, height: 24, borderRadius: radius.sm, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: HEX.test(colour) ? colour : palette.pill }} />}
               />
               <View accessibilityRole="radiogroup" accessibilityLabel={t`Role colour`} style={{ flexDirection: "row", flexWrap: "wrap" }}>
                 <Pressable
@@ -152,16 +153,16 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                   onPress={() => setColour("")}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  <View style={{ width: 36, height: 36, borderRadius: 10, borderWidth: 2, borderColor: !colour ? palette.fg : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-                    <Icon name="prohibit" size={18} color={palette.iconMuted} />
+                  <View style={{ width: 36, height: 36, borderRadius: radius.md, borderWidth: 2, borderColor: !colour ? palette.fg : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
+                    <Icon name="prohibit" size="menu" color={palette.iconMuted} />
                   </View>
                 </Pressable>
                 {SWATCHES.map((c) => {
                   const on = colour.toUpperCase() === c;
                   return (
                     <Pressable key={c} accessibilityRole="radio" accessibilityLabel={c} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => setColour(c)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                      <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent", alignItems: "center", justifyContent: "center" }}>
-                        {on ? <Icon name="check" size={16} color={palette.knob} /> : null}
+                      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent", alignItems: "center", justifyContent: "center" }}>
+                        {on ? <Icon name="check" size="md" color={palette.knob} /> : null}
                       </View>
                     </Pressable>
                   );
@@ -170,7 +171,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
             </View>
             <View style={{ gap: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <AText size={13} line={20} weight="semibold" color={palette.fg2} style={{ flex: 1 }}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ flex: 1 }}>
                   {t`Preview`}
                 </AText>
                 <View accessibilityRole="radiogroup" accessibilityLabel={t`Preview`} style={{ flexDirection: "row", gap: 8 }}>
@@ -179,13 +180,13 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                   ))}
                 </View>
               </View>
-              <View style={{ padding: 12, borderRadius: 14, backgroundColor: previewTheme.frame, flexDirection: "row", gap: 12, borderWidth: 1, borderColor: palette.divider }}>
-                <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: palette.accent }} />
+              <View style={{ padding: 12, borderRadius: radius.lg, backgroundColor: previewTheme.frame, flexDirection: "row", gap: 12, borderWidth: 1, borderColor: palette.divider }}>
+                <View style={{ width: 36, height: 36, borderRadius: radius.full, backgroundColor: palette.accent }} />
                 <View style={{ flex: 1 }}>
-                  <AText size={15} line={20} weight="semibold" color={textColour(colour, previewTheme.fg)}>
+                  <AText variant="bodyTight" weight="semibold" color={textColour(colour, previewTheme.fg)}>
                     {name || roleName}
                   </AText>
-                  <AText size={15} line={22} color={previewTheme.fg}>
+                  <AText variant="body" color={previewTheme.fg}>
                     {t`Zrzur rocks!`}
                   </AText>
                 </View>
@@ -204,7 +205,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   {shownIcon ? (
                     <Pressable accessibilityRole="button" accessibilityLabel={t`Remove`} onPress={() => setIcon(null)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                      <Image source={{ uri: shownIcon }} style={{ width: 32, height: 32, borderRadius: 8 }} />
+                      <Image source={{ uri: shownIcon }} style={{ width: 32, height: 32, borderRadius: radius.row }} />
                     </Pressable>
                   ) : null}
                   <Pressable
@@ -216,9 +217,9 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                       const a = r.assets[0];
                       setIcon({ uri: a.uri, name: a.fileName ?? "icon.png", type: a.mimeType ?? "image/png" });
                     }}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 10, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: pressed ? palette.tonalHover : palette.tonal, alignItems: "center", justifyContent: "center" })}
+                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: pressed ? palette.tonalHover : palette.tonal, alignItems: "center", justifyContent: "center" })}
                   >
-                    <Icon name="image" size={20} color={palette.fg} />
+                    <Icon name="image" size="lg" color={palette.fg} />
                   </Pressable>
                 </View>
               }
@@ -361,13 +362,13 @@ export function RolesPage({ server }: { server: Server }) {
         }
       >
         {roles.length === 0 ? (
-          <EmptyCard icon="key" title={t`No roles yet`} text={t`Roles group members and give them permissions and a colour.`} />
+          <EmptyCard icon="shield-check" title={t`No roles yet`} text={t`Roles group members and give them permissions and a colour.`} />
         ) : (
           <RowGroup>
             {roles.map((r, i) => {
               const lock = locked(r.rank);
               return (
-                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", minHeight: 52, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", minHeight: 52, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   <Pressable
                     testID={`role-${r.id}`}
                     accessibilityRole="button"
@@ -375,12 +376,12 @@ export function RolesPage({ server }: { server: Server }) {
                     onPress={() => setOpen(r.id)}
                     style={({ pressed }) => ({ flex: 1, minHeight: 52, flexDirection: "row", alignItems: "center", gap: 12, paddingStart: 16, paddingEnd: 8, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                   >
-                    <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: HEX.test(r.colour ?? "") ? r.colour : palette.pill }} />
-                    {r.icon ? <Image source={{ uri: r.icon }} style={{ width: 20, height: 20, borderRadius: 4 }} /> : null}
-                    <AText autoDir size={16} line={22} weight="medium" color={textColour(r.colour, palette.fg)} numberOfLines={1} style={{ flex: 1 }}>
+                    <View style={{ width: 12, height: 12, borderRadius: radius.full, backgroundColor: HEX.test(r.colour ?? "") ? r.colour : palette.pill }} />
+                    {r.icon ? <Image source={{ uri: r.icon }} style={{ width: 20, height: 20, borderRadius: radius.xs }} /> : null}
+                    <AText autoDir variant="bodyLarge" weight="medium" color={textColour(r.colour, palette.fg)} numberOfLines={1} style={{ flex: 1 }}>
                       {r.name}
                     </AText>
-                    {lock ? <Icon name="lock-simple" size={16} color={palette.muted} /> : null}
+                    {lock ? <Icon name="lock-simple" size="md" color={palette.muted} /> : null}
                   </Pressable>
                   {canEdit && !lock ? (
                     <View style={{ flexDirection: "row", paddingEnd: 4 }}>
@@ -400,13 +401,13 @@ export function RolesPage({ server }: { server: Server }) {
       <SettingsSection title={t`Default permissions`}>
         <RowGroup>
           <Pressable testID="role-everyone" accessibilityRole="button" onPress={() => setOpen("everyone")}>
-            <ControlRow first icon="users" title={t`Everyone`} description={t`What every member can do before any role is added.`} control={<Icon name="caret-right" size={16} color={palette.iconMuted} />} />
+            <ControlRow first icon="users" title={t`Everyone`} description={t`What every member can do before any role is added.`} control={<Icon name="caret-right" size="md" color={palette.iconMuted} />} />
           </Pressable>
         </RowGroup>
       </SettingsSection>
 
       <Sheet visible={creating} onClose={() => setCreating(false)}>
-        <AText size={18} line={26} weight="bold" color={palette.header}>
+        <AText variant="subheading" weight="bold" color={palette.header}>
           {t`Create role`}
         </AText>
         <TextField label={t`Role name`} value={newName} onChangeText={setNewName} maxLength={32} error={error} testID="new-role-name" />

@@ -3,12 +3,13 @@
  * next, every kind in its own shape. A tap on a tile's art tries it on and
  * it lands on you in the dock; a tap on its name opens the design. Laid out
  * like the web's grid (grid.ts): on a phone every tile is the width of the
- * page, one under the other; an iPad gets the web's mixed six-column wall.
+ * page, one under the other; wider, the web's masonry: lanes of about 220 px,
+ * each tile as tall as what is in it, put where the wall is lowest.
  */
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
-import { useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
   type LayoutChangeEvent,
   Pressable,
@@ -23,7 +24,18 @@ import { AText, Icon, PressScale } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
 
 import type { CommunityItem } from "./api";
-import { columnsFor, packGrid, type Shape, spanOf } from "./grid";
+import {
+  GAP,
+  type LanePiece,
+  ROW,
+  columnsFor,
+  laneOf,
+  lanesFor,
+  packGrid,
+  packWall,
+  type Shape,
+  spanOf,
+} from "./grid";
 import { type Tile, usePaged, useTryOn } from "./hooks";
 import { useCast, useStyleLabels, useVibeLine, useVibeText } from "./labels";
 import {
@@ -41,6 +53,8 @@ import {
   useWearer,
 } from "./parts";
 import { ART, LOOKS, THEME_PRESETS, VIBES, effectStillUrl } from "./style";
+import { WornProfile, useHasYou } from "./WornProfile";
+import { radius } from "@/theme/tokens";
 
 export type WallActions = {
   /** a community design's details (a sheet) */
@@ -89,49 +103,174 @@ export function Wall({
   const shapes = paged.shown.map((tile) =>
     spanOf(tile.kind as Shape, !!tile.big, window),
   );
-  const grid = width ? packGrid(shapes, columnsFor(window), width) : undefined;
-  return (
-    <View>
-      <View
-        testID={testID}
-        onLayout={onLayout}
-        style={{ height: grid?.height ?? 0 }}
-      >
-        {grid
-          ? paged.shown.map((tile, i) => {
-              const box = grid.boxes[i];
-              return (
+  // a phone: one tile under the other, each as tall as what is in it (web
+  // watchWall with one lane); a wider screen: the web's masonry
+  const phone = window <= 600;
+  if (phone)
+    return (
+      <View>
+        <View testID={testID} onLayout={onLayout} style={{ gap: GAP }}>
+          {width
+            ? paged.shown.map((tile, i) => (
                 <View
                   key={tile.key}
                   style={{
-                    position: "absolute",
-                    start: box.x,
-                    top: box.y,
-                    width: box.width,
-                    height: box.height,
+                    width,
+                    height: grows(tile)
+                      ? undefined
+                      : shapes[i].rows * ROW + (shapes[i].rows - 1) * GAP,
                   }}
                 >
-                  <WallTile tile={tile} {...actions} />
+                  <WallTile tile={tile} width={width} {...actions} />
                 </View>
-              );
-            })
-          : null}
+              ))
+            : null}
+        </View>
+        <ShowMore state={paged.state} onMore={paged.next} />
       </View>
+    );
+  const lanes = lanesFor(width);
+  return (
+    <View>
+      <Masonry
+        testID={testID}
+        onLayout={onLayout}
+        width={width}
+        pieces={paged.shown.map((tile) => ({
+          key: tile.key,
+          ...laneOf(tile.kind as Shape, !!tile.big, lanes),
+        }))}
+        render={(i, box) => (
+          <WallTile
+            tile={paged.shown[i]}
+            width={box}
+            fit
+            wide={window >= 900}
+            {...actions}
+          />
+        )}
+      />
       <ShowMore state={paged.state} onMore={paged.next} />
     </View>
   );
 }
 
-function WallTile({ tile, ...actions }: { tile: Tile } & WallActions) {
+/**
+ * The web's masonry (pack.ts watchWall): every piece drawn at its lanes'
+ * width, measured once it is drawn (a fixed one has its height), then put
+ * where the wall is lowest. A piece is shown once it has its place.
+ */
+function Masonry({
+  width,
+  pieces,
+  render,
+  onLayout,
+  testID,
+}: {
+  width: number;
+  pieces: (LanePiece & { key: string })[];
+  render: (index: number, width: number) => ReactNode;
+  onLayout: (e: LayoutChangeEvent) => void;
+  testID?: string;
+}) {
+  const [heights, setHeights] = useState<Record<string, number>>({});
+  // the measurements of one frame land together: one layout, not one a tile
+  const pending = useRef<Record<string, number>>({});
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const measure = (key: string, height: number) => {
+    const known = pending.current[key] ?? heights[key];
+    if (known !== undefined && Math.abs(known - height) < 0.5) return;
+    pending.current[key] = height;
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const next = pending.current;
+      pending.current = {};
+      setHeights((prev) => ({ ...prev, ...next }));
+    });
+  };
+  const lanes = lanesFor(width);
+  const lane = width ? (width - GAP * (lanes - 1)) / lanes : 0;
+  const spots = packWall(
+    pieces.map((piece) => ({
+      span: piece.span,
+      rows: (piece.fixed ?? heights[piece.key] ?? 0) + GAP,
+    })),
+    lanes,
+  );
+  let bottom = 0;
+  pieces.forEach((piece, i) => {
+    const height = piece.fixed ?? heights[piece.key];
+    if (height !== undefined) bottom = Math.max(bottom, spots[i].row + height);
+  });
+  return (
+    <View testID={testID} onLayout={onLayout} style={{ height: bottom }}>
+      {width
+        ? pieces.map((piece, i) => {
+            const span =
+              piece.span === "full" ? lanes : Math.min(piece.span, lanes);
+            const box = span * lane + (span - 1) * GAP;
+            const placed =
+              piece.fixed !== undefined || heights[piece.key] !== undefined;
+            return (
+              <View
+                key={piece.key}
+                onLayout={
+                  piece.fixed === undefined
+                    ? (e) => measure(piece.key, e.nativeEvent.layout.height)
+                    : undefined
+                }
+                style={{
+                  position: "absolute",
+                  start: spots[i].col * (lane + GAP),
+                  top: spots[i].row,
+                  width: box,
+                  height: piece.fixed,
+                  opacity: placed ? 1 : 0,
+                }}
+              >
+                {render(i, box)}
+              </View>
+            );
+          })
+        : null}
+    </View>
+  );
+}
+
+/**
+ * A tile drawn as your own profile card (a look, a profile frame): as tall
+ * as the card, on a phone
+ */
+const grows = (tile: Tile) =>
+  tile.kind === "look" ||
+  tile.kind === "frame" ||
+  (tile.kind === "card" && !tile.sample);
+
+function WallTile({
+  tile,
+  width,
+  fit,
+  wide,
+  ...actions
+}: {
+  tile: Tile;
+  width?: number;
+  /** the masonry: every tile as tall as what is in it */
+  fit?: boolean;
+  /** a window 900 px wide or more (the colour band fills its row) */
+  wide?: boolean;
+} & WallActions) {
   switch (tile.kind) {
     case "paint":
-      return <PaintBand />;
+      return <PaintBand fill={wide} />;
     case "maker":
       return <MakerTile tile={tile} onMaker={actions.onMaker} />;
     case "mood":
       return <MoodTile mood={tile.mood!} onMood={actions.onMood} />;
     default:
-      return <DesignTile tile={tile} {...actions} />;
+      return <DesignTile tile={tile} width={width} fit={fit} {...actions} />;
   }
 }
 
@@ -141,8 +280,7 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
     <>
       <AText
         autoDir
-        size={13}
-        line={20}
+        variant="smallLoose"
         weight="semibold"
         color={ART.ink}
         numberOfLines={1}
@@ -152,14 +290,13 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
       {tile.maker ? (
         <AText
           autoDir
-          size={12}
-          line={16}
+          variant="caption"
           color={ART.inkMuted}
           numberOfLines={1}
         >
           <Trans>
             by{" "}
-            <AText size={12} line={16} color={ART.inkMuted}>
+            <AText variant="caption" color={ART.inkMuted}>
               {tile.maker}
             </AText>
           </Trans>
@@ -193,16 +330,25 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
 }
 
 /** A tile with art that tries on, and its caption (web DesignTile) */
-function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
+function DesignTile({
+  tile,
+  width,
+  fit,
+  ...actions
+}: { tile: Tile; width?: number; fit?: boolean } & WallActions) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const tryOn = useTryOn();
   const on = !!tile.wear && tryOn.wearing(tile.wear);
+  // as tall as what is in it (a phone's one lane, the masonry), else the grid's box
+  const natural = !!width && (fit || grows(tile));
+  // the masonry has the web's room round the art (web Art padding)
+  const room = fit ? 12 : 8;
   return (
     <View
       style={{
-        flex: 1,
-        borderRadius: 14,
+        flex: natural ? undefined : 1,
+        borderRadius: radius.lg,
         overflow: "hidden",
         backgroundColor: ART.ground,
       }}
@@ -217,16 +363,35 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
         scale={0.98}
         onPress={() => tile.wear && tryOn.toggle(tile.wear, tile.name)}
         style={{
-          flex: 1,
+          flex: natural ? undefined : 1,
           minHeight: 0,
           alignItems: "center",
           justifyContent: tile.kind === "card" ? "flex-start" : "center",
-          padding: tile.kind === "effect" ? 0 : tile.kind === "plate" ? 0 : 8,
-          paddingHorizontal: tile.kind === "plate" ? 8 : undefined,
+          ...(fit
+            ? {
+                paddingTop: tile.kind === "effect" ? 0 : 12,
+                paddingBottom:
+                  tile.kind === "effect" || tile.kind === "plate"
+                    ? 0
+                    : tile.kind === "card"
+                      ? 12
+                      : 4,
+                paddingHorizontal: tile.kind === "effect" ? 0 : 12,
+                minHeight: tile.kind === "plate" ? 48 : 0,
+              }
+            : {
+                padding:
+                  tile.kind === "effect" ? 0 : tile.kind === "plate" ? 0 : 8,
+                paddingHorizontal: tile.kind === "plate" ? 8 : undefined,
+              }),
           overflow: "hidden",
         }}
       >
-        <TileArt tile={tile} />
+        <TileArt
+          tile={tile}
+          width={natural ? width! - 2 * room : undefined}
+          fit={fit}
+        />
       </PressScale>
       {tile.name ? <Caption tile={tile} {...actions} /> : null}
       {/* tried on: the focus colour round the tile (web data-on) */}
@@ -239,35 +404,97 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
             bottom: 0,
             start: 0,
             end: 0,
-            borderRadius: 14,
+            borderRadius: radius.lg,
             borderWidth: 2,
             borderColor: palette.focus,
           }}
         />
       ) : null}
+      {/* the outline says it is on you; this says it in words (web Worn) */}
+      {on ? (
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{
+            position: "absolute",
+            top: 8,
+            start: 8,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 4,
+            paddingVertical: 2,
+            paddingStart: 6,
+            paddingEnd: 8,
+            borderRadius: radius.full,
+            backgroundColor: palette.accent,
+          }}
+        >
+          <Icon name="check" size="xs" color={palette.onAccent} />
+          <AText variant="microLoose" weight="bold" color={palette.onAccent}>
+            {t`You wear this`}
+          </AText>
+        </View>
+      ) : null}
     </View>
   );
 }
 
-function TileArt({ tile }: { tile: Tile }) {
+/**
+ * A tile's art. `width`: the room it has on a phone, where a look or a
+ * frame round the profile is drawn on your own profile card (web
+ * ProfilePreview), as people will see it.
+ */
+function TileArt({
+  tile,
+  width,
+  fit,
+}: {
+  tile: Tile;
+  width?: number;
+  fit?: boolean;
+}) {
   const me = useMe();
+  const you = useHasYou();
   const wear = tile.wear ?? {};
+  const size = tile.big ? 208 : 96;
   switch (tile.kind) {
     case "effect":
-      return <EffectStill tile={tile} />;
+      // the masonry: the shape of a profile card (web EffectStage)
+      return fit ? (
+        <View style={{ width: "100%", aspectRatio: 5 / 8, overflow: "hidden" }}>
+          <EffectStill tile={tile} />
+        </View>
+      ) : (
+        <EffectStill tile={tile} />
+      );
     case "look":
+      // signed in: your own profile, small, wearing the look; a visitor
+      // sees the sample card
       return (
         <View style={{ width: "100%" }}>
-          <StyleCard style={wear} person={tile.person} compact />
+          {width && you ? (
+            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+          ) : (
+            <StyleCard style={wear} person={tile.person} compact />
+          )}
         </View>
       );
     case "frame":
+      // a decoration reaches half the picture again past it: the tile
+      // holds all of it, never cut at the top
       return (
-        <WornAvatar
-          size={tile.big ? 208 : 72}
-          style={wear}
-          person={tile.person}
-        />
+        <View
+          style={{
+            width: size * 1.5,
+            height: size * 1.5,
+            maxWidth: "100%",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <WornAvatar size={size} style={wear} person={tile.person} />
+        </View>
       );
     case "plate":
       return (
@@ -276,7 +503,14 @@ function TileArt({ tile }: { tile: Tile }) {
         </View>
       );
     case "card":
-      // signed in: your own look with this frame round it
+      // signed in: your own profile as people will see it, with your look
+      // and this frame; a visitor sees the sample card
+      if (width && you && !tile.sample)
+        return (
+          <View style={{ width: "100%" }}>
+            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+          </View>
+        );
       return (
         <View style={{ width: "100%", paddingTop: 4 }}>
           <StyleCard
@@ -305,8 +539,7 @@ function Word({ tile }: { tile: Tile }) {
       <StyledName
         text={wearer.who(tile.person).name}
         style={tile.wear}
-        size={ink ? 16 : 28}
-        line={ink ? 24 : 36}
+        variant={ink ? "bodyLarge" : "display"}
         color={ART.ink}
       />
     </View>
@@ -345,7 +578,7 @@ function EffectStill({ tile }: { tile: Tile }) {
       }}
     >
       <Gradient from={ART.ground} to="#242638" />
-      <Icon name="sparkle" size={40} color={ART.inkMuted} />
+      <Icon name="sparkle" size="art" color={ART.inkMuted} />
     </View>
   );
 }
@@ -372,41 +605,37 @@ function MakerTile({
         alignItems: "flex-start",
         gap: 4,
         padding: 16,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: palette.field,
       }}
     >
       <CreatorFace creator={tile.creator} size={72} />
       <AText
         autoDir
-        size={22}
-        line={30}
+        variant="title"
         weight="bold"
         color={palette.fg}
         numberOfLines={1}
       >
         {tile.name}
       </AText>
-      <AText size={13} line={20} color={palette.fg2}>
+      <AText variant="smallLoose" color={palette.fg2}>
         {plural(tile.count ?? 0, { one: "# design", other: "# designs" })}
       </AText>
     </PressScale>
   );
 }
 
-/** Every profile colour at once: stripes the height of the tile (web PaintBand) */
-function PaintBand() {
+/**
+ * Every profile colour at once: stripes the height of the tile (web
+ * PaintBand). `fill`: a window 900 px wide or more, where the stripes share
+ * the row and the one tried on takes three shares; below, they scroll.
+ */
+function PaintBand({ fill }: { fill?: boolean }) {
   const labels = useStyleLabels();
   const { palette } = useTheme();
   const tryOn = useTryOn();
-  return (
-    <View style={{ flex: 1, borderRadius: 14, overflow: "hidden" }}>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ flexGrow: 1 }}
-      >
-        {THEME_PRESETS.map((preset) => {
+  const stripes = THEME_PRESETS.map((preset) => {
           const wear = { theme: [...preset.colours] };
           const on = tryOn.wearing(wear);
           return (
@@ -419,7 +648,9 @@ function PaintBand() {
               aria-pressed={on}
               onPress={() => tryOn.toggle(wear, labels.theme(preset.id))}
               style={{
-                width: on ? 136 : 72,
+                ...(fill
+                  ? { flex: on ? 3 : 1, minWidth: 0 }
+                  : { width: on ? 136 : 72 }),
                 alignItems: "center",
                 justifyContent: "flex-end",
                 paddingBottom: 8,
@@ -432,13 +663,12 @@ function PaintBand() {
                     maxWidth: "92%",
                     paddingHorizontal: 8,
                     paddingVertical: 2,
-                    borderRadius: 6,
+                    borderRadius: radius.sm,
                     backgroundColor: ART.ground,
                   }}
                 >
                   <AText
-                    size={12}
-                    line={20}
+                    variant="captionLoose"
                     weight="semibold"
                     color={ART.ink}
                     numberOfLines={1}
@@ -463,8 +693,20 @@ function PaintBand() {
               ) : null}
             </Pressable>
           );
-        })}
-      </ScrollView>
+        });
+  return (
+    <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>
+      {fill ? (
+        <View style={{ flex: 1, flexDirection: "row" }}>{stripes}</View>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1 }}
+        >
+          {stripes}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -498,7 +740,7 @@ function MoodTile({
         alignItems: "flex-start",
         overflow: "hidden",
         padding: 20,
-        borderRadius: 14,
+        borderRadius: radius.lg,
         backgroundColor: palette.field,
       }}
     >
@@ -530,12 +772,11 @@ function MoodTile({
           </View>
         ))}
       </View>
-      <AText size={40} line={48} weight="bold" color={palette.fg}>
+      <AText variant="glyph" weight="bold" color={palette.fg}>
         {vibeText(mood)}
       </AText>
       <AText
-        size={13}
-        line={20}
+        variant="smallLoose"
         color={palette.fg2}
         style={{ maxWidth: "50%", marginTop: 8 }}
       >
@@ -558,6 +799,26 @@ export function WallHolders() {
     "holder-wide",
     "holder",
   ];
+  // wider than a phone: the masonry's own shapes (web Holder)
+  if (window > 600) {
+    const lanes = lanesFor(width);
+    const pieces = shapes.map((shape, i) => ({
+      key: String(i),
+      ...laneOf(shape, false, lanes),
+    }));
+    return (
+      <View testID="designs-holders" accessibilityState={{ busy: true }}>
+        <Masonry
+          width={width}
+          onLayout={onLayout}
+          pieces={pieces}
+          render={(i, box) => (
+            <Holder width={box} height={pieces[i].fixed ?? ROW} />
+          )}
+        />
+      </View>
+    );
+  }
   const grid = width
     ? packGrid(
         shapes.map((shape) => spanOf(shape, false, window)),

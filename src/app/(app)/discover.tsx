@@ -3,8 +3,10 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { toAuthError } from "@/auth/flow";
 import { errorDetails, errorText } from "@/auth/errorText";
@@ -12,32 +14,74 @@ import { useClient } from "@/client/ClientProvider";
 import { useServerIds } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { PageMenu } from "@/ui/app/PageMenu";
 import { PhoneTabs } from "@/ui/app/PhoneTabs";
+import { FULL_PAGE_MENU_MIN_WIDTH, useSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { YouSheet } from "@/ui/app/YouSheet";
 import { ErrorBox } from "@/ui/auth/parts";
 import { discoverApi } from "@/ui/discover/api";
-import { BotDetail } from "@/ui/discover/BotDetail";
 import { CardSkeletons, ListingCard, SectionHead } from "@/ui/discover/Cards";
 import { useDiscoverLabels } from "@/ui/discover/labels";
 import { CATEGORIES, type DiscoverKind, type DiscoverQuery, type Listing, PAGE_SIZE, browsePage, findLocal, fromBot, fromServer, mergeResults } from "@/ui/discover/logic";
 import { type IconName } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Chip, HeaderButton, Icon, SearchField, openExternal, usePullRefresh, useScrollToTop } from "@/ui/kit";
+import { DesignsSky, Glow } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { radius } from "@/theme/tokens";
+import { mix } from "@/theme/presets";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
-type Row = { key: string; kind: "card"; listing: Listing } | { key: string; kind: "head"; icon: IconName; title: string; onMore?: () => void } | { key: string; kind: "skeleton" };
+type Row =
+  | { key: string; kind: "words" }
+  | { key: string; kind: "lead" }
+  | { key: string; kind: "card"; listing: Listing }
+  | { key: string; kind: "cards"; listings: Listing[] }
+  | { key: string; kind: "head"; icon: IconName; title: string; onMore?: () => void } | { key: string; kind: "skeleton" };
+
+/** web Rows: one column on a phone, 2 up to 899 px, 3 up to 1099 px, then 4 (the window's width) */
+function discoverColumns(width: number): number {
+  return width <= 600 ? 1 : width < 900 ? 2 : width < 1100 ? 3 : 4;
+}
+
+/** Cards side by side: runs of cards cut into rows of `columns` */
+function inColumns(rows: Row[], columns: number): Row[] {
+  if (columns <= 1) return rows;
+  const out: Row[] = [];
+  let run: Listing[] = [];
+  const flush = () => {
+    for (let i = 0; i < run.length; i += columns) {
+      const listings = run.slice(i, i + columns);
+      out.push({ key: `row-${listings[0].id}-${out.length}`, kind: "cards", listings });
+    }
+    run = [];
+  };
+  for (const row of rows) {
+    if (row.kind === "card") run.push(row.listing);
+    else {
+      flush();
+      out.push(row);
+    }
+  }
+  flush();
+  return out;
+}
 
 const WEBSITE = "https://zrzur.com";
 const APP = "https://app.zrzur.com";
 
+/** The sky at the top of Discover, as tall as the web's on a phone (Hero) */
+const HERO_HEIGHT = 280;
+/** wider windows: the web's Hero section is 340 px tall, the page 24 px from its sides */
+const HERO_HEIGHT_WIDE = 340;
+
 /**
  * Discover (web: src/interface/Discover.tsx at phone width): Servers and
- * Bots, a search that answers on the keystroke, topics as chips, the
- * headline and paid top row (each marked "Ad"), hand-picked, then all;
- * results with Popular / New and Load more. A server opens its own page, a
- * bot opens its details as a sheet.
+ * Bots as text tabs over the sky of birds, the title on the sky, the topics
+ * as big words that stay at the top, the headline and paid top row (each
+ * marked "Ad"), hand-picked, then all; results with Popular / New and Load
+ * more. A server and a bot each open their own page.
  */
 export default function Discover() {
   const { t, i18n } = useLingui();
@@ -46,6 +90,7 @@ export default function Discover() {
   const cdn = useCdn();
   const joined = useServerIds();
   const labels = useDiscoverLabels();
+  const pane = usePaneWidth();
 
   const [kind, setKind] = useState<DiscoverKind>("servers");
   const [filters, setFilters] = useState<Filters>({ sort: "popular" });
@@ -63,7 +108,6 @@ export default function Discover() {
   const [hasMore, setHasMore] = useState(false);
   const [busy, setBusy] = useState<string>();
   const [joinError, setJoinError] = useState<ReturnType<typeof toAuthError> | null>(null);
-  const [bot, setBot] = useState<Listing | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
   const [you, setYou] = useState(false);
   const listRef = useRef<FlashListRef<Row>>(null);
@@ -185,11 +229,6 @@ export default function Discover() {
     setTyped("");
     setFilters((f) => ({ sort: f.sort, category: id && f.category !== id ? id : undefined }));
   };
-  const pickTag = (tag: string) => {
-    setBot(null);
-    setTyped("");
-    setFilters((f) => ({ sort: f.sort, tag }));
-  };
   const clearAll = () => {
     setTyped("");
     setFilters({ sort: "popular" });
@@ -197,7 +236,8 @@ export default function Discover() {
 
   const openListing = (item: Listing) => {
     if (item.promoted) discoverApi.event(client, item.kind, item.id, "click").catch(() => undefined);
-    if (item.kind === "bots") setBot(item);
+    // a bot has its own page, like a server (web 11-27)
+    if (item.kind === "bots") router.push({ pathname: "/discover/bots/[id]", params: { id: item.id } });
     else router.push({ pathname: "/discover/[id]", params: { id: item.link ?? item.id } });
   };
 
@@ -218,7 +258,6 @@ export default function Discover() {
   }
 
   const addBot = (id: string) => {
-    setBot(null);
     router.push({ pathname: "/bot/[id]", params: { id } });
   };
 
@@ -238,12 +277,14 @@ export default function Discover() {
 
   const rows = useMemo((): Row[] => {
     const cards = (items: Listing[], prefix: string): Row[] => items.map((listing) => ({ key: `${prefix}-${listing.id}`, kind: "card", listing }));
+    // the topics first: the one row that stays at the top (web Words, sticky on a phone)
+    const lead: Row[] = [{ key: "words", kind: "words" }, ...(joinError || showResults ? [{ key: "lead", kind: "lead" } as Row] : [])];
     if (showResults) {
-      const out = cards(shown, "r");
+      const out = [...lead, ...cards(shown, "r")];
       if (waiting && !shown.length) out.push({ key: "skeleton", kind: "skeleton" });
       return out;
     }
-    const out: Row[] = [];
+    const out: Row[] = [...lead];
     const paid = [...(page.paid ? [page.paid] : []), ...page.topRow];
     if (paid.length) {
       if (page.topRow.length) out.push({ key: "h-top", kind: "head", icon: "megaphone", title: t`Top row` });
@@ -259,13 +300,19 @@ export default function Discover() {
         kind: "head",
         icon: "squares-four",
         title: kind === "servers" ? t`All servers` : t`All bots`,
-        onMore: page.list.length >= 12 ? () => setFilters((f) => ({ ...f, all: true })) : undefined,
+        // only when the first page may not be everything (web: popular ≥ PAGE_SIZE)
+        onMore: popular.length >= PAGE_SIZE ? () => setFilters((f) => ({ ...f, all: true })) : undefined,
       });
       out.push(...cards(page.list, "a"));
     }
     if (loading && !page.list.length && !page.picked.length) out.push({ key: "skeleton", kind: "skeleton" });
     return out;
-  }, [showResults, shown, waiting, page, kind, loading, t]);
+  }, [showResults, shown, waiting, page, kind, loading, popular.length, joinError, t]);
+  const { width: windowWidth } = useWindowDimensions();
+  const columns = discoverColumns(windowWidth);
+  const gutter = columns > 1 ? 24 : 16;
+  const heroHeight = columns > 1 ? HERO_HEIGHT_WIDE : HERO_HEIGHT;
+  const grid = useMemo(() => inColumns(rows, columns), [rows, columns]);
 
   const resultsTitle = typed.trim() || filters.q ? t`Results for “${typed.trim() || filters.q}”` : filters.tag ? `#${filters.tag}` : filters.category ? labels.category(filters.category) : kind === "bots" ? t`All bots` : t`All servers`;
   const searchLabel = kind === "bots" ? t`Search bots` : t`Search servers`;
@@ -273,19 +320,76 @@ export default function Discover() {
   const unlistedId = useSolid(useCallback(() => client.servers.toList().find((s) => s.ownerId === client.user?.id && !s.discoverable)?.id, [client]));
   const unlisted = unlistedId ? client.servers.get(unlistedId) : undefined;
 
+  // a wide window: Servers, Bots and the topics in the side panel (web Discover sidebar)
+  useSideMenuSlot(
+    <PageMenu
+      testID="discover-menu"
+      title={t`Discover`}
+      groups={[
+        {
+          rows: [
+            { id: "servers", icon: "users-three", label: t`Servers`, selected: kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
+            { id: "bots", icon: "robot", label: t`Bots`, selected: kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+          ],
+        },
+        {
+          title: t`Categories`,
+          rows: [
+            { id: "all", icon: "squares-four", label: t`All`, selected: !filters.category && !filters.tag && !typing, onPress: clearAll, testID: "discover-menu-all" },
+            ...CATEGORIES[kind].map((c) => ({
+              id: c.id,
+              icon: c.icon as IconName,
+              label: labels.category(c.id),
+              selected: filters.category === c.id,
+              onPress: () => (filters.category === c.id ? undefined : pickCategory(c.id)),
+              testID: `discover-menu-${c.id}`,
+            })),
+          ],
+        },
+      ]}
+    />,
+    { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
+  );
+
+  const tabs = [
+    { id: "servers", icon: "users-three", label: t`Servers` },
+    { id: "bots", icon: "robot", label: t`Bots` },
+  ] as const;
+  const hero = !showResults;
+
+  // the one bar (Servers and Bots, the search at its end) and, without a
+  // search or a filter, the sky of birds with the title on its lower part
   const header = (
-    <View style={{ gap: 16, paddingTop: 8, paddingBottom: 12 }}>
-      {/* the one bar: Servers and Bots, and the search at its end */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <View accessibilityRole="tablist" style={{ flexDirection: "row", gap: 8, flex: 1 }}>
-          {(
-            [
-              { id: "servers", icon: "users-three", label: t`Servers` },
-              { id: "bots", icon: "robot", label: t`Bots` },
-            ] as const
-          ).map((tab) => (
-            <Chip key={tab.id} radio icon={tab.icon} selected={kind === tab.id} label={tab.label} onPress={() => switchTab(tab.id)} testID={`discover-tab-${tab.id}`} />
-          ))}
+    <View testID="discover-top" style={{ marginHorizontal: -gutter, paddingHorizontal: gutter, paddingTop: 8, minHeight: hero ? heroHeight : undefined }}>
+      {hero ? (
+        <>
+          <Glow height={heroHeight} />
+          <DesignsSky lit={popular.length + featured.length} />
+        </>
+      ) : null}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
+        <View accessibilityRole="tablist" accessibilityLabel={t`Discover`} style={{ flexDirection: "row", alignSelf: "stretch", gap: 4, flex: 1 }}>
+          {tabs.map((tab) => {
+            const on = kind === tab.id;
+            return (
+              <Pressable
+                key={tab.id}
+                testID={`discover-tab-${tab.id}`}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                aria-selected={on}
+                onPress={() => switchTab(tab.id)}
+                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
+              >
+                <Icon name={tab.icon} size="lg" color={on ? palette.header : palette.muted} />
+                <AText variant="body" weight="semibold" color={on ? palette.header : palette.muted} numberOfLines={1}>
+                  {tab.label}
+                </AText>
+                {/* the open tab: a short underline in the accent */}
+                <View style={{ position: "absolute", start: 12, end: 12, bottom: 0, height: 3, borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs, backgroundColor: on ? palette.accent : "transparent" }} />
+              </Pressable>
+            );
+          })}
         </View>
         <HeaderButton
           icon={searchOpen ? "x" : "magnifying-glass"}
@@ -298,59 +402,77 @@ export default function Discover() {
         />
       </View>
       {searchOpen ? (
-        <View style={{ flexDirection: "row" }}>
+        <View style={{ flexDirection: "row", paddingBottom: 8 }}>
           <SearchField value={typed} onChange={setTyped} placeholder={searchLabel} testID="search-discover" />
         </View>
       ) : null}
 
-      {!showResults ? (
-        <View style={{ gap: 8, paddingTop: 8 }}>
-          <AText size={28} line={36} weight="bold" color={palette.header} accessibilityRole="header">
+      {hero ? (
+        <View style={{ flex: 1, justifyContent: "flex-end", gap: 8, paddingTop: 16, paddingBottom: 24 }}>
+          {/* all in the heading colour (web Hero: the word is no longer lit) */}
+          <AText variant="hero" weight="bold" color={palette.header} accessibilityRole="header" style={{ maxWidth: 520 }}>
             {kind === "servers" ? (
               <Trans>
                 Find your{" "}
-                <AText size={28} line={36} weight="bold" color={palette.accentText}>
+                <AText variant="hero" weight="bold" color={palette.header}>
                   community
                 </AText>
               </Trans>
             ) : (
               <Trans>
                 Find the right{" "}
-                <AText size={28} line={36} weight="bold" color={palette.accentText}>
+                <AText variant="hero" weight="bold" color={palette.header}>
                   bot
                 </AText>
               </Trans>
             )}
           </AText>
-          <AText size={15} line={22} color={palette.fg2}>
-            {kind === "servers"
-              ? t`Communities their owners run and the Zrzur team checks. Look around before you join.`
-              : t`Bots people built for their servers. See what each one does and which permissions it asks for.`}
+          <AText variant="bodyLoose" color={palette.fg2} style={{ maxWidth: 480 }}>
+            {kind === "servers" ? t`Communities reviewed by the Zrzur team.` : t`See what each bot does and which permissions it asks for.`}
           </AText>
         </View>
       ) : null}
+    </View>
+  );
 
-      {/* topics: sideways, the current one lit */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityLabel={t`Categories`} style={{ marginHorizontal: -16 }}>
-        <View style={{ width: 8 }} />
-        <Chip radio label={t`All`} selected={!filters.category && !filters.tag && !typing} onPress={clearAll} testID="discover-category-all" />
-        {CATEGORIES[kind].map((c) => (
-          <Chip key={c.id} radio icon={c.icon as IconName} label={labels.category(c.id)} selected={filters.category === c.id} onPress={() => pickCategory(c.id)} testID={`discover-category-${c.id}`} />
-        ))}
-        {filters.tag ? <Chip selected icon="x" label={`#${filters.tag}`} accessibilityLabel={t`Remove filter`} onPress={() => setFilters((f) => ({ ...f, tag: undefined }))} testID="discover-tag-clear" /> : null}
-        <View style={{ width: 8 }} />
-      </ScrollView>
+  /** The topics as big words, the current one lit (web Words); this row stays at the top */
+  const words = columns > 1 ? (
+    // a wider window: every word, in as many rows as it takes (web Words over 600 px)
+    <View accessibilityLabel={t`Categories`} style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, paddingTop: 12, paddingBottom: 4, backgroundColor: palette.frame }}>
+      <Word wide label={t`All`} on={!filters.category && !filters.tag && !typing} onPress={clearAll} testID="discover-category-all" />
+      {CATEGORIES[kind].map((c) => (
+        <Word wide key={c.id} label={labels.category(c.id)} on={filters.category === c.id} onPress={() => pickCategory(c.id)} testID={`discover-category-${c.id}`} />
+      ))}
+      {filters.tag ? <Word wide label={`#${filters.tag}`} on clear accessibilityLabel={t`Remove filter`} onPress={() => setFilters((f) => ({ ...f, tag: undefined }))} testID="discover-tag-clear" /> : null}
+    </View>
+  ) : (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityLabel={t`Categories`}
+      style={{ marginHorizontal: -16, backgroundColor: palette.frame }}
+      contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4, gap: 16, alignItems: "center" }}
+    >
+      <Word label={t`All`} on={!filters.category && !filters.tag && !typing} onPress={clearAll} testID="discover-category-all" />
+      {CATEGORIES[kind].map((c) => (
+        <Word key={c.id} label={labels.category(c.id)} on={filters.category === c.id} onPress={() => pickCategory(c.id)} testID={`discover-category-${c.id}`} />
+      ))}
+      {filters.tag ? <Word label={`#${filters.tag}`} on clear accessibilityLabel={t`Remove filter`} onPress={() => setFilters((f) => ({ ...f, tag: undefined }))} testID="discover-tag-clear" /> : null}
+    </ScrollView>
+  );
 
+  const lead = (
+    <View style={{ gap: 12, paddingTop: 8, paddingBottom: 12 }}>
       {joinError ? <ErrorBox message={errorText(i18n, joinError)} details={errorDetails(joinError)} /> : null}
 
       {showResults ? (
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <View style={{ flexShrink: 1 }}>
-            <AText autoDir={resultsTitle} size={17} line={24} weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
+            <AText autoDir={resultsTitle} variant="subheadingTight" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1}>
               {resultsTitle}
             </AText>
             {shown.length ? (
-              <AText size={13} line={18} color={palette.muted} accessibilityLiveRegion="polite">
+              <AText variant="small" color={palette.muted} accessibilityLiveRegion="polite">
                 {t`${plural(shown.length, { one: "# result", other: "# results" })}`}
               </AText>
             ) : null}
@@ -368,7 +490,7 @@ export default function Discover() {
     <View style={{ gap: 16, paddingTop: 12 }}>
       {failed ? (
         <View testID="discover-error" style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {t`Discover couldn't be loaded right now.`}
           </AText>
           {failed.type !== "Network" ? <ErrorBox message={errorText(i18n, failed)} details={errorDetails(failed)} /> : null}
@@ -378,10 +500,10 @@ export default function Discover() {
 
       {showResults && !waiting && !failed && !shown.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {t`Nothing matches your search.`}
           </AText>
-          <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
             {t`Try another word, tag or category.`}
           </AText>
           <Button variant="tonal" label={t`Clear filters`} onPress={clearAll} testID="discover-clear" />
@@ -401,53 +523,50 @@ export default function Discover() {
 
       {!showResults && !loading && !failed && !popular.length && !featured.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText size={15} line={22} weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
             {kind === "servers" ? t`No servers are listed yet.` : t`No bots are listed yet.`}
-          </AText>
-          <AText size={14} line={20} color={palette.muted} style={{ textAlign: "center" }}>
-            {kind === "servers" ? t`Server owners can submit theirs from Server settings → Discover.` : t`Bot owners can submit theirs from the bot's settings.`}
           </AText>
         </View>
       ) : null}
 
       {!showResults ? (
-        // for owners: how to get listed
-        <View testID="discover-owners" style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
-          <Icon name={kind === "servers" ? "users-three" : "robot"} size={24} color={palette.accentText} />
-          <View style={{ flex: 1, gap: 8 }}>
-            <AText size={15} line={22} weight="bold" color={palette.header}>
+        // for owners: how to get listed (web Owners: the accent's tint, one column on a phone)
+        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: mix(palette.frame, palette.accent, 0.4), backgroundColor: mix(palette.frame, palette.accent, 0.12) }}>
+          <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.header} />
+          <View style={{ gap: 4 }}>
+            <AText variant="subheading" weight="bold" color={palette.header}>
               {kind === "servers" ? t`Own a server?` : t`Made a bot?`}
             </AText>
-            <AText size={14} line={20} color={palette.fg2}>
-              {kind === "servers" ? t`Server owners can submit theirs from Server settings → Discover.` : t`Bot owners can submit theirs from the bot's settings.`}
+            <AText variant="smallLoose" color={palette.header}>
+              {kind === "servers" ? t`List it from Server settings → Discover.` : t`List it from the bot's settings.`}
             </AText>
-            {kind === "servers" && unlisted ? (
-              <Pressable
-                testID="discover-owners-add"
-                accessibilityRole="button"
-                onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
-                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: 10, justifyContent: "center", alignSelf: "flex-start", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
-              >
-                <AText size={15} line={20} weight="semibold" color={palette.onAccent} numberOfLines={1}>
-                  <Trans>
-                    Add <AText size={15} line={20} weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
-                  </Trans>
-                </AText>
-              </Pressable>
-            ) : (
-              <Pressable
-                testID="discover-owners-link"
-                accessibilityRole="link"
-                onPress={() => void openExternal(kind === "servers" ? `${WEBSITE}/legal/discover-guidelines` : `${APP}/developers`)}
-                style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start" }}
-              >
-                <AText size={14} line={20} weight="semibold" color={palette.link}>
-                  {kind === "servers" ? t`Discover rules` : t`Developer Portal`}
-                </AText>
-                <Icon name="arrow-square-out" size={16} color={palette.link} />
-              </Pressable>
-            )}
           </View>
+          {kind === "servers" && unlisted ? (
+            <Pressable
+              testID="discover-owners-add"
+              accessibilityRole="button"
+              onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
+              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+            >
+              <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={1}>
+                <Trans>
+                  Add <AText variant="bodyTight" weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
+                </Trans>
+              </AText>
+            </Pressable>
+          ) : (
+            <Pressable
+              testID="discover-owners-link"
+              accessibilityRole="link"
+              onPress={() => void openExternal(kind === "servers" ? `${WEBSITE}/legal/discover-guidelines` : `${APP}/developers`)}
+              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+            >
+              <AText variant="label" weight="medium" color={palette.onAccent}>
+                {kind === "servers" ? t`Discover rules` : t`Developer Portal`}
+              </AText>
+              <Icon name="arrow-square-out" size="md" color={palette.onAccent} />
+            </Pressable>
+          )}
         </View>
       ) : null}
       <View style={{ height: 96 }} />
@@ -455,7 +574,9 @@ export default function Discover() {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    // the cards lay themselves out from this pane's width, not the window's (iPad wide layout)
+    <PaneWidthProvider width={pane.width}>
+    <SafeAreaView onLayout={pane.onLayout} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <FlashList
         ref={listRef}
         testID="discover-list"
@@ -463,19 +584,37 @@ export default function Discover() {
         onScroll={pull.onScroll}
         scrollEventThrottle={16}
         {...keyboardScrollProps}
-        data={rows}
+        data={grid}
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
-        contentContainerStyle={{ paddingHorizontal: 16 }}
+        contentContainerStyle={{ paddingHorizontal: gutter }}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
+        // the topics stay at the top while the page scrolls (web Words, sticky on a phone)
+        stickyHeaderIndices={columns > 1 ? undefined : [0]}
         renderItem={({ item: row }) =>
-          row.kind === "head" ? (
+          row.kind === "words" ? (
+            words
+          ) : row.kind === "lead" ? (
+            lead
+          ) : row.kind === "head" ? (
             <View style={{ paddingTop: 12, paddingBottom: 4 }}>
               <SectionHead icon={row.icon} title={row.title} onMore={row.onMore} />
             </View>
           ) : row.kind === "skeleton" ? (
             <CardSkeletons count={3} />
+          ) : row.kind === "cards" ? (
+            // web Rows: equal columns 8 apart, a short last row keeps its gaps
+            <View style={{ flexDirection: "row", gap: 8, paddingBottom: 8 }}>
+              {Array.from({ length: columns }, (_, i) => {
+                const listing = row.listings[i];
+                return (
+                  <View key={listing?.id ?? `gap-${i}`} style={{ flex: 1, minWidth: 0 }}>
+                    {listing ? <ListingCard listing={listing} cdn={cdn} onOpen={() => openListing(listing)} action={action(listing)} /> : null}
+                  </View>
+                );
+              })}
+            </View>
           ) : (
             <View style={{ paddingBottom: 12 }}>
               <ListingCard listing={row.listing} cdn={cdn} onOpen={() => openListing(row.listing)} action={action(row.listing)} />
@@ -485,18 +624,30 @@ export default function Discover() {
       />
       <PhoneTabs current="discover" onYou={() => setYou(true)} />
       <YouSheet visible={you} onClose={() => setYou(false)} />
-      <BotDetail
-        listing={bot}
-        cdn={cdn}
-        onClose={() => setBot(null)}
-        onTag={pickTag}
-        onAdd={addBot}
-        onReport={(item) => {
-          setBot(null);
-          setReport({ kind: "DiscoverBot", id: item.id, label: item.name });
-        }}
-      />
       <ReportSheet spec={report} onClose={() => setReport(null)} />
     </SafeAreaView>
+    </PaneWidthProvider>
+  );
+}
+
+/** One topic as a big word: lit when it is the one shown (web Words, 18 px on a phone) */
+function Word({ label, on, clear, wide, onPress, accessibilityLabel, testID }: { label: string; on: boolean; clear?: boolean; wide?: boolean; onPress: () => void; accessibilityLabel?: string; testID?: string }) {
+  const { palette } = useTheme();
+  const colour = on ? palette.header : palette.muted;
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="link"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ selected: on }}
+      aria-current={on ? "true" : undefined}
+      onPress={onPress}
+      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
+    >
+      <AText autoDir={clear ? label : undefined} variant={wide ? "title" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
+        {label}
+      </AText>
+      {clear ? <Icon name="x" size="md" color={colour} /> : null}
+    </Pressable>
   );
 }
