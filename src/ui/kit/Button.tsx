@@ -16,7 +16,8 @@ export type ButtonSize = "lg" | "md" | "sm";
  * The one button (web: Button). Every size keeps a 44 × 44 tap box, and is
  * drawn at its own height inside it, as the web does on a phone (owner,
  * 2026-11-17: every button drawn 44 px tall looked oversized):
- * - lg: 44 px, 15/600, 22 px side padding (web "xl"): sheet and dialog
+ * - lg: 44 px, 15/600, 16 px side padding (web "xl" has 22, too wide beside
+ *   other buttons in a phone row): sheet and dialog
  *   actions, the sign-in pages
  * - md: 36 px, 15/600, 16 px padding (web "md"): page buttons, the save bar
  * - sm: 32 px, 14/600, 12 px padding (web "sm"): row controls such as
@@ -55,7 +56,7 @@ export function Button({
   const busy = status !== "ready";
   const sm = size === "sm";
   const drawn = size === "sm" ? hit.controlSm : size === "md" ? hit.controlMd : hit.control;
-  const padding = size === "sm" ? 12 : size === "md" ? 16 : 22;
+  const padding = size === "sm" ? 12 : 16;
   const ink =
     variant === "primary" ? palette.onAccent : variant === "danger" ? palette.onAccent : variant === "ghost" ? palette.fg2 : palette.fg;
   const background = (pressed: boolean) => {
