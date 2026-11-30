@@ -332,6 +332,10 @@ msgstr "В среднем {average} в день"
 msgid "{change} in this range"
 msgstr "{change} за этот период"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "{count, plural, one {# member} other {# members}}"
 msgstr "{count, plural, one {# участник} few {# участника} many {# участников} other {# участника}}"
@@ -3433,6 +3437,10 @@ msgstr ""
 msgid "Coin Rush"
 msgstr "Монетный поток"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Collapse"
+msgstr "Свернуть"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Collecting or misusing people's data"
 msgstr "Сбор или неправомерное использование данных людей"
@@ -3888,6 +3896,10 @@ msgstr "Космос"
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
 msgstr "Не удалось найти то, что вы искали."
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Could not load the file. Try again"
+msgstr "Не удалось загрузить файл. Повторить"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -4799,6 +4811,10 @@ msgstr "Дублоны"
 msgid "Download"
 msgstr "Скачать"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Download the file to read all of it."
+msgstr "Скачайте файл, чтобы прочитать его целиком."
+
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
 msgid "Draft"
@@ -5410,6 +5426,10 @@ msgstr "Выдающийся вклад в поиск багов и уязвим
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
 msgstr "Выйти из полноэкранного режима"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Expand"
+msgstr "Развернуть"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -7527,6 +7547,11 @@ msgstr "Загрузить плеер {provider}"
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load {provider} player: {title}"
 msgstr "Загрузить плеер {provider}: {title}"
+
+#. placeholder {0}: humanFileSize(bytes ?? 0)
+#: src/chat/rich/TextPreview.tsx
+msgid "Load file ({0})"
+msgstr "Загрузить файл ({0})"
 
 #: src/app/(app)/discover.tsx
 msgid "Load more"
@@ -12476,6 +12501,10 @@ msgstr "Отправлять и ставить реакции эмодзи с д
 msgid "Send appeal"
 msgstr "Отправить апелляцию"
 
+#: src/chat/Composer.tsx
+msgid "Send as a file"
+msgstr "Отправить файлом"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "Отправить вложения в чат"
@@ -14175,6 +14204,10 @@ msgstr "Владелец показывается всегда. Выберите
 #: src/auth/errorText.ts
 msgid "The password is too short."
 msgstr "Пароль слишком короткий."
+
+#: src/chat/Composer.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "Вставленный текст добавлен как файл message.txt."
 
 #: src/ui/designs/Creators.tsx
 msgid "The people behind the designs"
@@ -17213,6 +17246,10 @@ msgstr "Ваш образ"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "Ваше сообщение"
+
+#: src/chat/Composer.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Ваше сообщение превращено в файл message.txt."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Your nameplate shows behind your name in member lists."

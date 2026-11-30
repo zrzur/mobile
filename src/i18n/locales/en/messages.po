@@ -332,6 +332,10 @@ msgstr "{average} a day on average"
 msgid "{change} in this range"
 msgstr "{change} in this range"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# line} other {# lines}}"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "{count, plural, one {# member} other {# members}}"
 msgstr "{count, plural, one {# member} other {# members}}"
@@ -3433,6 +3437,10 @@ msgstr "Code from your authenticator app"
 msgid "Coin Rush"
 msgstr "Coin Rush"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Collapse"
+msgstr "Collapse"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Collecting or misusing people's data"
 msgstr "Collecting or misusing people's data"
@@ -3888,6 +3896,10 @@ msgstr "Cosmos"
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
 msgstr "Could not find what you requested."
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Could not load the file. Try again"
+msgstr "Could not load the file. Try again"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -4799,6 +4811,10 @@ msgstr "Doubloons"
 msgid "Download"
 msgstr "Download"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Download the file to read all of it."
+msgstr "Download the file to read all of it."
+
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
 msgid "Draft"
@@ -5410,6 +5426,10 @@ msgstr "Exceptional bug and security contributions, recognised by the team."
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
 msgstr "Exit full screen"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Expand"
+msgstr "Expand"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -7527,6 +7547,11 @@ msgstr "Load {provider} player"
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load {provider} player: {title}"
 msgstr "Load {provider} player: {title}"
+
+#. placeholder {0}: humanFileSize(bytes ?? 0)
+#: src/chat/rich/TextPreview.tsx
+msgid "Load file ({0})"
+msgstr "Load file ({0})"
 
 #: src/app/(app)/discover.tsx
 msgid "Load more"
@@ -12476,6 +12501,10 @@ msgstr "Send and react with custom emojis from other servers"
 msgid "Send appeal"
 msgstr "Send appeal"
 
+#: src/chat/Composer.tsx
+msgid "Send as a file"
+msgstr "Send as a file"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "Send attachments to chat"
@@ -14175,6 +14204,10 @@ msgstr "The owner is always listed. Pick the roles whose members are shown too, 
 #: src/auth/errorText.ts
 msgid "The password is too short."
 msgstr "The password is too short."
+
+#: src/chat/Composer.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "The pasted text was added as the file message.txt."
 
 #: src/ui/designs/Creators.tsx
 msgid "The people behind the designs"
@@ -17213,6 +17246,10 @@ msgstr "Your look"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "Your message"
+
+#: src/chat/Composer.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Your message was turned into the file message.txt."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Your nameplate shows behind your name in member lists."

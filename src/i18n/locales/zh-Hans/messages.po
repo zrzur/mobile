@@ -332,6 +332,10 @@ msgstr "平均每天 {average}"
 msgid "{change} in this range"
 msgstr "此范围内 {change}"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, other {# 行}}"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "{count, plural, one {# member} other {# members}}"
 msgstr "{count, plural, other {# 位成员}}"
@@ -3433,6 +3437,10 @@ msgstr ""
 msgid "Coin Rush"
 msgstr "金币狂潮"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Collapse"
+msgstr "收起"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Collecting or misusing people's data"
 msgstr "收集或滥用他人数据"
@@ -3888,6 +3896,10 @@ msgstr "宇宙"
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
 msgstr "找不到你请求的内容。"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Could not load the file. Try again"
+msgstr "无法加载文件。重试"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -4799,6 +4811,10 @@ msgstr "金币"
 msgid "Download"
 msgstr "下载"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Download the file to read all of it."
+msgstr "下载文件以阅读全部内容。"
+
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
 msgid "Draft"
@@ -5410,6 +5426,10 @@ msgstr "在漏洞和安全方面做出杰出贡献，获团队认可。"
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
 msgstr "退出全屏"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Expand"
+msgstr "展开"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -7527,6 +7547,11 @@ msgstr "加载 {provider} 播放器"
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load {provider} player: {title}"
 msgstr "加载 {provider} 播放器：{title}"
+
+#. placeholder {0}: humanFileSize(bytes ?? 0)
+#: src/chat/rich/TextPreview.tsx
+msgid "Load file ({0})"
+msgstr "加载文件（{0}）"
 
 #: src/app/(app)/discover.tsx
 msgid "Load more"
@@ -12476,6 +12501,10 @@ msgstr "发送并使用其他服务器的自定义表情回应"
 msgid "Send appeal"
 msgstr "提交申诉"
 
+#: src/chat/Composer.tsx
+msgid "Send as a file"
+msgstr "作为文件发送"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "在聊天中发送附件"
@@ -14175,6 +14204,10 @@ msgstr "所有者始终会显示。可再选择最多十个身份组，其成员
 #: src/auth/errorText.ts
 msgid "The password is too short."
 msgstr "密码太短。"
+
+#: src/chat/Composer.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "粘贴的文本已作为文件 message.txt 添加。"
 
 #: src/ui/designs/Creators.tsx
 msgid "The people behind the designs"
@@ -17213,6 +17246,10 @@ msgstr "你的造型"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "你的消息"
+
+#: src/chat/Composer.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "你的消息已转为文件 message.txt。"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Your nameplate shows behind your name in member lists."

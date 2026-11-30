@@ -332,6 +332,10 @@ msgstr "{average} par jour en moyenne"
 msgid "{change} in this range"
 msgstr "{change} sur cette période"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, one {# ligne} other {# lignes}}"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "{count, plural, one {# member} other {# members}}"
 msgstr "{count, plural, one {# membre} other {# membres}}"
@@ -3433,6 +3437,10 @@ msgstr ""
 msgid "Coin Rush"
 msgstr "Ruée de pièces"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Collapse"
+msgstr "Réduire"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Collecting or misusing people's data"
 msgstr "Collecter ou détourner les données des gens"
@@ -3888,6 +3896,10 @@ msgstr "Cosmos"
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
 msgstr "Impossible de trouver ce que vous avez demandé."
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Could not load the file. Try again"
+msgstr "Impossible de charger le fichier. Réessayer"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -4799,6 +4811,10 @@ msgstr "Doublons"
 msgid "Download"
 msgstr "Télécharger"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Download the file to read all of it."
+msgstr "Télécharge le fichier pour tout lire."
+
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
 msgid "Draft"
@@ -5410,6 +5426,10 @@ msgstr "Contributions exceptionnelles sur les bugs et la sécurité, reconnues p
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
 msgstr "Quitter le plein écran"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Expand"
+msgstr "Développer"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -7527,6 +7547,11 @@ msgstr "Charger le lecteur {provider}"
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load {provider} player: {title}"
 msgstr "Charger le lecteur {provider} : {title}"
+
+#. placeholder {0}: humanFileSize(bytes ?? 0)
+#: src/chat/rich/TextPreview.tsx
+msgid "Load file ({0})"
+msgstr "Charger le fichier ({0})"
 
 #: src/app/(app)/discover.tsx
 msgid "Load more"
@@ -12476,6 +12501,10 @@ msgstr "Envoyer et réagir avec des émojis personnalisés d'autres serveurs"
 msgid "Send appeal"
 msgstr "Envoyer l'appel"
 
+#: src/chat/Composer.tsx
+msgid "Send as a file"
+msgstr "Envoyer comme fichier"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "Envoyer des pièces jointes dans le chat"
@@ -14175,6 +14204,10 @@ msgstr "Le propriétaire apparaît toujours. Choisis les rôles dont les membres
 #: src/auth/errorText.ts
 msgid "The password is too short."
 msgstr "Le mot de passe est trop court."
+
+#: src/chat/Composer.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "Le texte collé a été joint dans le fichier message.txt."
 
 #: src/ui/designs/Creators.tsx
 msgid "The people behind the designs"
@@ -17213,6 +17246,10 @@ msgstr "Ton look"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "Votre message"
+
+#: src/chat/Composer.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "Ton message est devenu le fichier message.txt."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Your nameplate shows behind your name in member lists."

@@ -332,6 +332,10 @@ msgstr "{average} في اليوم في المتوسط"
 msgid "{change} in this range"
 msgstr "{change} في هذا النطاق"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "{count, plural, one {# line} other {# lines}}"
+msgstr "{count, plural, zero {لا أسطر} one {سطر واحد} two {سطران} few {# أسطر} many {# سطرًا} other {# سطر}}"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "{count, plural, one {# member} other {# members}}"
 msgstr "{count, plural, one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضواً} other {# عضو}}"
@@ -3433,6 +3437,10 @@ msgstr "الرمز من تطبيق المصادقة"
 msgid "Coin Rush"
 msgstr "سيل العملات"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Collapse"
+msgstr "طيّ"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Collecting or misusing people's data"
 msgstr "جمع بيانات الناس أو إساءة استخدامها"
@@ -3888,6 +3896,10 @@ msgstr "كون"
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
 msgstr "لم يتم العثور على طلبك."
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Could not load the file. Try again"
+msgstr "ما قدرنا نحمّل الملف. حاول مرة ثانية"
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -4799,6 +4811,10 @@ msgstr "دنانير الكنز"
 msgid "Download"
 msgstr "تنزيل"
 
+#: src/chat/rich/TextPreview.tsx
+msgid "Download the file to read all of it."
+msgstr "نزّل الملف لتقرأه كاملًا."
+
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
 msgid "Draft"
@@ -5410,6 +5426,10 @@ msgstr "مساهمات استثنائية في الأخطاء والأمان، �
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
 msgstr "الخروج من ملء الشاشة"
+
+#: src/chat/rich/TextPreview.tsx
+msgid "Expand"
+msgstr "توسيع"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Expected"
@@ -7527,6 +7547,11 @@ msgstr "تحميل مشغّل {provider}"
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load {provider} player: {title}"
 msgstr "تحميل مشغّل {provider}: {title}"
+
+#. placeholder {0}: humanFileSize(bytes ?? 0)
+#: src/chat/rich/TextPreview.tsx
+msgid "Load file ({0})"
+msgstr "تحميل الملف ({0})"
 
 #: src/app/(app)/discover.tsx
 msgid "Load more"
@@ -12476,6 +12501,10 @@ msgstr "الإرسال والتفاعل برموز تعبيرية مخصّصة �
 msgid "Send appeal"
 msgstr "إرسال الطعن"
 
+#: src/chat/Composer.tsx
+msgid "Send as a file"
+msgstr "أرسلها كملف"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "إرسال مرفقات في المحادثة"
@@ -14175,6 +14204,10 @@ msgstr "يظهر المالك دائماً. اختر الأدوار التي ي�
 #: src/auth/errorText.ts
 msgid "The password is too short."
 msgstr "كلمة المرور قصيرة جدًا."
+
+#: src/chat/Composer.tsx
+msgid "The pasted text was added as the file message.txt."
+msgstr "أُضيف النص الملصوق كملف message.txt."
 
 #: src/ui/designs/Creators.tsx
 msgid "The people behind the designs"
@@ -17213,6 +17246,10 @@ msgstr "إطلالتك"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "رسالتك"
+
+#: src/chat/Composer.tsx
+msgid "Your message was turned into the file message.txt."
+msgstr "صارت رسالتك ملف message.txt."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Your nameplate shows behind your name in member lists."
