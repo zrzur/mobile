@@ -25,8 +25,8 @@ import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import type { CommunityItem } from "./api";
 import { DesignSheet } from "./DesignSheet";
 import { DOCK_ROOM, Dock } from "./Dock";
-import { isWallFilter, WALL_FILTERS, type WallFilter } from "./gallery";
-import { CHAPTER_PATH, type Chapter, DesignsHeader } from "./Header";
+import { GALLERY_KINDS, isWallFilter, type WallFilter } from "./gallery";
+import { type Chapter, DesignsHeader, openChapter, useChapters } from "./Header";
 import { useKindLabels } from "./labels";
 import { useDesignsSession } from "./hooks";
 import type { WallActions } from "./Wall";
@@ -62,11 +62,7 @@ function useDesignsMenu(chapter: Chapter | undefined) {
   const go = (path: string, on: boolean) => {
     if (!on) router.replace(path as never);
   };
-  const chapters: { id: Chapter; icon: IconName; label: string }[] = [
-    { id: "gallery", icon: "compass", label: t`Gallery` },
-    { id: "creators", icon: "paint-brush", label: t`Creators` },
-    { id: "favourites", icon: "heart", label: t`Favourites` },
-  ];
+  const chapters = useChapters();
   useSideMenuSlot(
     <PageMenu
       testID="designs-menu"
@@ -75,12 +71,12 @@ function useDesignsMenu(chapter: Chapter | undefined) {
         {
           rows: chapters.map((c) => {
             const on = c.id === chapter && (c.id !== "gallery" || kind === "all");
-            return { id: c.id, icon: c.icon, label: c.label, selected: c.id === chapter, onPress: () => go(CHAPTER_PATH[c.id], on), testID: `designs-menu-${c.id}` };
+            return { id: c.id, icon: c.icon, label: c.label, selected: c.id === chapter, onPress: () => !on && openChapter(c.id), testID: `designs-menu-${c.id}` };
           }),
         },
         {
           title: t`Kinds of designs`,
-          rows: WALL_FILTERS.map((k) => ({
+          rows: GALLERY_KINDS.map((k) => ({
             id: k,
             icon: KIND_ICONS[k],
             label: labels[k],

@@ -11,8 +11,11 @@ import { memo, useCallback, useMemo, useState } from "react";
 import {
   I18nManager,
   type LayoutChangeEvent,
+  type StyleProp,
   StyleSheet,
+  type TextStyle,
   View,
+  type ViewStyle,
 } from "react-native";
 import Svg, {
   Defs,
@@ -62,6 +65,7 @@ import {
   userStyleOf,
 } from "./style";
 import { radius, type TypeToken } from "@/theme/tokens";
+import type { Weight } from "@/theme/fonts";
 
 /** The signed-in person, as Designs shows them */
 export type Me = {
@@ -206,16 +210,41 @@ export function CreatorFace({
 export function Decorated({
   size,
   art,
+  still,
   children,
 }: {
   size: number;
   art?: string;
+  /**
+   * a creator's decoration as one still frame (the media server draws it),
+   * under the moving file: it shows at once, and stays if the moving one
+   * cannot be drawn (web AvatarDecoration)
+   */
+  still?: string;
   children: React.ReactNode;
 }) {
   const outer = Math.round(size * 1.5);
+  const place = {
+    position: "absolute",
+    width: outer,
+    height: outer,
+    top: (size - outer) / 2,
+    start: (size - outer) / 2,
+  } as const;
   return (
     <View style={{ width: size, height: size }}>
       {children}
+      {still && still !== art ? (
+        <Image
+          source={{ uri: still }}
+          accessibilityIgnoresInvertColors
+          cachePolicy="memory-disk"
+          recyclingKey={still}
+          contentFit="contain"
+          pointerEvents="none"
+          style={place}
+        />
+      ) : null}
       {art ? (
         <Image
           source={{ uri: art }}
@@ -253,7 +282,11 @@ export function WornAvatar({
   const wearer = useWearer();
   const who = other ? { ...other, avatar: undefined } : wearer.who(person);
   return (
-    <Decorated size={size} art={decorationUrl(style, cdn)}>
+    <Decorated
+      size={size}
+      art={decorationUrl(style, cdn)}
+      still={decorationUrl(style, cdn, false)}
+    >
       <Face
         size={size}
         url={who.avatar}
@@ -270,12 +303,55 @@ export const nameColour = (style: UserStyle | undefined, fallback: string) =>
   style?.name_colour?.[0] ?? fallback;
 
 /**
+ * A name in its ink, with the web's second stacked shadow (a halo's far
+ * glow, a lift's soft drop, an edge's outline) drawn by a copy laid behind:
+ * React Native draws one shadow per text. Only a name with an effect pays
+ * for the copy; every other name is the one text it always was. The copy is
+ * hidden from screen readers and takes no touches.
+ */
+export function InkName({
+  under,
+  style,
+  containerStyle,
+  ...props
+}: React.ComponentProps<typeof AText> & {
+  under?: TextStyle;
+  containerStyle?: StyleProp<ViewStyle>;
+}) {
+  if (!under) return <AText {...props} style={style} />;
+  return (
+    <View style={containerStyle ?? { flexShrink: 1, minWidth: 0 }}>
+      <AText
+        {...props}
+        onPress={undefined}
+        onLongPress={undefined}
+        testID={undefined}
+        accessible={false}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        pointerEvents="none"
+        style={[style, under, UNDER_LAYER]}
+      />
+      <AText {...props} style={style} />
+    </View>
+  );
+}
+
+/**
+ * The copy sits on the name, its box 8 px larger each way (the same 8 px of
+ * padding inside): the text lands on the same place and the wide glow is
+ * not cut at the edge of the name's box (web nameRoom).
+ */
+const UNDER_LAYER = { position: "absolute", top: -8, bottom: -8, start: -8, end: -8, padding: 8 } as const;
+
+/**
  * A display name in a style's font, colour and effect (web nameStyle). The
- * effect is one text shadow on each letter, in the colour the name is drawn
- * in (its own, or `color` when `colour` is off: a plate's ink, a role's
- * colour). Designs are shown on the dark art ground, so it is drawn for a
- * dark surface. On a plate (`shadow`) an effect takes the place of the
- * plate's halo, as the web's own text shadow does.
+ * effect is the web's text shadows on each letter, in the colour the name is
+ * drawn in (its own, or `color` when `colour` is off: a plate's ink, a
+ * role's colour). Designs are shown on the dark art ground, so it is drawn
+ * for a dark surface unless `dark` says otherwise (a list in the app's own
+ * theme). On a plate (`shadow`) an effect takes the place of the plate's
+ * halo, as the web's own text shadow does.
  */
 export function StyledName({
   text,
@@ -285,6 +361,8 @@ export function StyledName({
   colour = true,
   shadow,
   numberOfLines = 1,
+  weight = "bold",
+  dark = true,
 }: {
   text: string;
   style?: UserStyle;
@@ -293,19 +371,24 @@ export function StyledName({
   colour?: boolean;
   shadow?: boolean;
   numberOfLines?: number;
+  /** the weight when the name's font sets none (web: 600 in lists, 700 on cards) */
+  weight?: Weight;
+  /** the surface it sits on is dark (a light theme darkens chosen colours, web nameColourForLight) */
+  dark?: boolean;
 }) {
-  const ink = authorInk(colour ? undefined : color, style, color, true);
+  const ink = authorInk(colour ? undefined : color, style, color, dark);
   return (
-    <AText
+    <InkName
+      under={ink.under}
       autoDir
       variant={variant}
-      weight="bold"
+      weight={weight}
       color={ink.color}
       numberOfLines={numberOfLines}
       style={[nameFontStyle(style?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
     >
       {text}
-    </AText>
+    </InkName>
   );
 }
 

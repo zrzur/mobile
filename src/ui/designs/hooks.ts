@@ -27,16 +27,19 @@ import {
   communityApi,
   communityFramesOpen,
   creatorName,
+  maySeeStudio,
 } from "./api";
 import { EARLY_LIMIT, startEarlyDesigns, takeEarly } from "./early";
 import {
   type TileKind,
   type Wear,
   type WallFilter,
+  composeLooks,
   isGiantFrame,
   moreState,
   needsMore,
   PAGE_TILES,
+  steady,
   weave,
 } from "./gallery";
 import {
@@ -47,16 +50,11 @@ import {
   type Person,
 } from "./labels";
 import { useEditStyle, useMe } from "./parts";
-import { rankCreators } from "./rank";
 import {
-  DECORATIONS,
-  EFFECT_IDS,
   LOOKS,
-  NAMEPLATES,
   NAME_FONTS,
   NAME_GRADIENTS,
   NAME_SOLIDS,
-  PROFILE_FRAME_IDS,
   THEME_PRESETS,
   type UserStyle,
   VIBES,
@@ -325,6 +323,8 @@ export type Tile = {
   makerId?: string;
   creator?: CommunityCreator;
   count?: number;
+  /** a frame tile past the first few: drawn as the sample card, not live */
+  sample?: boolean;
 };
 
 const TILE_KINDS = {
@@ -355,13 +355,15 @@ export function useCommunityTiles() {
   const cast = useCast();
   return useCallback(
     (items: CommunityItem[], creators: Record<string, CommunityCreator>) =>
-      items.map((item, i): Tile => ({
+      items.map((item): Tile => ({
         key: item._id,
         kind: TILE_KINDS[item.kind] ?? "frame",
         name: item.name,
         maker: creatorName(creators[item.creator_id]) || t`A verified maker`,
         wear: wearOf(item),
-        person: cast[i % cast.length],
+        // by the design, not its place: a design arriving above it leaves
+        // every other tile as it was
+        person: cast[steady(item._id, cast.length)],
         slug: item._id,
         item,
       })),
@@ -369,7 +371,12 @@ export function useCommunityTiles() {
   );
 }
 
-/** Everything that ships with Zrzur, made by its own team */
+/**
+ * What ships with Zrzur, made by its own team: ready-made looks, name fonts
+ * and colours. Decorations, nameplates, effects and frames are all
+ * creators' designs (the built-in ones became community designs on
+ * 2026-11-26).
+ */
 export function useBuiltInTiles() {
   const { t } = useLingui();
   const labels = useStyleLabels();
@@ -391,50 +398,6 @@ export function useBuiltInTiles() {
             slug: `look-${look.id}`,
           }),
         ),
-      frames: (): Tile[] =>
-        DECORATIONS.map((id, i) => ({
-          key: `decoration-${id}`,
-          kind: "frame",
-          name: labels.decoration(id),
-          maker: team,
-          wear: { decoration: id, decoration_file: undefined },
-          person: at(i),
-          slug: `decoration-${id}`,
-        })),
-      plates: (): Tile[] =>
-        // drawn plates first, then the signs, then the flags
-        [
-          ...NAMEPLATES.filter((p) => p.group === "theme"),
-          ...NAMEPLATES.filter((p) => p.group === "zodiac"),
-          ...NAMEPLATES.filter(
-            (p) => p.group !== "theme" && p.group !== "zodiac",
-          ),
-        ].map((plate, i) => ({
-          key: `nameplate-${plate.id}`,
-          kind: "plate",
-          name: labels.nameplate(plate.id),
-          maker: team,
-          wear: { nameplate: plate.id, nameplate_file: undefined },
-          person: at(i + 5),
-          slug: `nameplate-${plate.id}`,
-        })),
-      effects: (): Tile[] =>
-        EFFECT_IDS.map((id) => ({
-          key: `effect-${id}`,
-          kind: "effect",
-          name: labels.effect(id),
-          maker: team,
-          wear: { effect: id },
-        })),
-      cards: (): Tile[] =>
-        PROFILE_FRAME_IDS.map((id, i) => ({
-          key: `profile-frame-${id}`,
-          kind: "card",
-          name: labels.frame(id),
-          maker: team,
-          wear: { profile_frame: id, profile_frame_file: undefined },
-          person: at(i + 4),
-        })),
       types: (): Tile[] =>
         NAME_FONTS.filter((font) => font.id !== "default").map((font, i) => ({
           key: `type-${font.id}`,
@@ -448,7 +411,9 @@ export function useBuiltInTiles() {
           (colour, i) => ({
             key: `ink-${colour.join("-")}`,
             kind: "ink",
-            name: "",
+            // a name colour has no name of its own: say what it is, so the
+            // tile has a caption and its button says what it tries on
+            name: colour.length === 1 ? t`Colour` : t`Gradient`,
             wear: { name_colour: [...colour] },
             person: at(i + 2),
           }),
@@ -456,6 +421,15 @@ export function useBuiltInTiles() {
     };
   }, [cast, labels, lookText, t]);
 }
+
+/**
+ * Frame tiles drawn as your own profile card (web LIVE_CARDS); the rest
+ * show the light sample card
+ */
+const LIVE_CARDS = 6;
+
+/** Ready looks put together from the designs there are (web READY_LOOKS) */
+const READY_LOOKS = 6;
 
 /** The tiles of the whole gallery for a filter (web useGalleryTiles) */
 export function useGalleryTiles(input: {
@@ -468,6 +442,7 @@ export function useGalleryTiles(input: {
   const { t } = useLingui();
   const built = useBuiltInTiles();
   const fromCommunity = useCommunityTiles();
+  const lookText = useLookText();
   const cast = useCast();
   const { filter, mood, query, community } = input;
   return useMemo(() => {
@@ -478,40 +453,43 @@ export function useGalleryTiles(input: {
     const large = (list: Tile[], test: (i: number) => boolean) =>
       list.map((tile, i) => ({ ...tile, big: test(i) }));
     const frames = large(
-      [
-        ...mine.filter((tile) => tile.kind === "frame"),
-        ...built.frames(),
-      ].filter(has),
+      mine.filter((tile) => tile.kind === "frame").filter(has),
       isGiantFrame,
     );
-    const plates = [
-      ...mine.filter((tile) => tile.kind === "plate"),
-      ...built.plates(),
-    ].filter(has);
-    const effects = [
-      ...mine.filter((tile) => tile.kind === "effect"),
-      ...built.effects(),
-    ].filter(has);
-    const cards = [
-      ...mine.filter((tile) => tile.kind === "card"),
-      ...built.cards(),
-    ].filter(has);
-    const looks = built.looks(ids).filter(has);
+    const plates = mine.filter((tile) => tile.kind === "plate").filter(has);
+    const effects = mine.filter((tile) => tile.kind === "effect").filter(has);
+    const cards = mine
+      .filter((tile) => tile.kind === "card")
+      .filter(has)
+      .map((tile, i) => (i < LIVE_CARDS ? tile : { ...tile, sample: true }));
+    // whole looks put together from the designs there are, before the
+    // team's own; a mood shows only its own looks
+    const sets: Tile[] = ids
+      ? []
+      : composeLooks(
+          LOOKS.map((look) => look.style),
+          {
+            decorations: frames.map((tile) => tile.wear!),
+            nameplates: plates.map((tile) => tile.wear!),
+            frames: cards.map((tile) => tile.wear!),
+            effects: effects.map((tile) => tile.wear!),
+          },
+          READY_LOOKS,
+        ).map((wear, i): Tile => {
+          const name = lookText(LOOKS[i % LOOKS.length].id)[0];
+          return {
+            key: `set-${i}`,
+            kind: "look",
+            name: t`${name} set`,
+            maker: t`The Zrzur team`,
+            wear,
+            person: cast[(i + 5) % cast.length],
+          };
+        });
+    const looks = [...sets.filter(has), ...built.looks(ids).filter(has)];
     const types = built.types().filter(has);
     const inks = built.inks();
     const paint: Tile = { key: "paint", kind: "paint", name: "" };
-    const makers = rankCreators({
-      items: community.items,
-      creators: community.creators,
-    }).map((entry, i): Tile => ({
-      key: `maker-${entry.creator._id}`,
-      kind: "maker",
-      name: creatorName(entry.creator),
-      makerId: entry.creator.open_page ? entry.creator._id : undefined,
-      creator: entry.creator,
-      count: entry.designs,
-      person: cast[i % cast.length],
-    }));
     const moods = VIBES.filter((vibe) => vibe.id !== "all").map(
       (vibe): Tile => ({
         key: `mood-${vibe.id}`,
@@ -567,7 +545,7 @@ export function useGalleryTiles(input: {
           ink: inks.slice(0, 4),
           paint: [paint],
           mood: moods,
-          maker: makers,
+          // no creators' tiles: the creators' pages are gone (web, 2026-11-30)
           open: mine.length < 6 ? [open] : [],
         });
     }
@@ -579,6 +557,7 @@ export function useGalleryTiles(input: {
     community.creators,
     built,
     fromCommunity,
+    lookText,
     cast,
     t,
   ]);
@@ -625,6 +604,39 @@ export function usePaged<T>(
         options.onMore?.();
     },
   };
+}
+
+/** Who may open Creator Studio, by account: asked once a session (web rememberCreator) */
+const studioAccess = new Map<string, boolean>();
+
+/**
+ * Whether the signed-in person may open Creator Studio (web
+ * useCreatorAccess): the tab shows only for them. Until the server answers
+ * the last answer for this account stands; a failed answer hides it.
+ */
+export function useCreatorAccess() {
+  const client = useClient();
+  const me = useMe();
+  const id = me?.id;
+  const [answer, setAnswer] = useState<{ id: string; may: boolean }>();
+  const known =
+    answer && answer.id === id ? answer.may : id ? studioAccess.get(id) : false;
+  useEffect(() => {
+    if (!id) return;
+    let live = true;
+    communityApi
+      .permissions(client)
+      .then((perms) => maySeeStudio(perms))
+      .catch(() => false)
+      .then((may) => {
+        studioAccess.set(id, may);
+        if (live) setAnswer({ id, may });
+      });
+    return () => {
+      live = false;
+    };
+  }, [client, id]);
+  return !!known;
 }
 
 export { useKindLabels };

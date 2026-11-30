@@ -1,9 +1,10 @@
 /**
  * The bar every Designs screen opens on (web designs/Stage.tsx at phone
- * width): the way back, the name and the search icon on the top line; the
- * search field under it when opened; the chapters as a row of named chips
- * (owner, 2026-11-17: the top line was crowded and its icons hard to reach).
- * Creator Studio stays on the web: it is a desktop workplace.
+ * width): the way back, the feather and the name, the search icon on the
+ * top line; the search field under it when opened; the chapters as a row
+ * of named chips (owner, 2026-11-17: the top line was crowded and its icons
+ * hard to reach). Gallery, Favourites and, for creators only, Creator
+ * Studio, which is a web page on a phone: it opens in the browser.
  */
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
@@ -19,9 +20,15 @@ import {
   type IconName,
   PressScale,
   SearchField,
+  openExternal,
 } from "@/ui/kit";
 import { radius } from "@/theme/tokens";
 
+import { Feather } from "./Feather";
+import { useCreatorAccess } from "./hooks";
+import { STUDIO_URL } from "./routes";
+
+/** The Designs pages a tab leads to; creators' pages have no tab any more (web, 2026-11-30) */
 export type Chapter = "gallery" | "creators" | "favourites";
 
 export const CHAPTER_PATH: Record<Chapter, string> = {
@@ -29,6 +36,49 @@ export const CHAPTER_PATH: Record<Chapter, string> = {
   creators: "/designs/creators",
   favourites: "/designs/favourites",
 };
+
+export type ChapterTab = {
+  id: Chapter | "studio";
+  icon: IconName;
+  label: string;
+  hint: string;
+};
+
+/** The chapters as the web names them: Creator Studio only for those who may open it */
+export function useChapters(): ChapterTab[] {
+  const { t } = useLingui();
+  const studio = useCreatorAccess();
+  return [
+    {
+      id: "gallery",
+      icon: "compass",
+      label: t`Gallery`,
+      hint: t`Find a look you like`,
+    },
+    {
+      id: "favourites",
+      icon: "heart",
+      label: t`Favourites`,
+      hint: t`Designs you saved`,
+    },
+    ...(studio
+      ? [
+          {
+            id: "studio" as const,
+            icon: "upload-simple" as IconName,
+            label: t`Creator Studio`,
+            hint: t`Upload your designs`,
+          },
+        ]
+      : []),
+  ];
+}
+
+/** Open a chapter: Creator Studio is a web page on a phone */
+export function openChapter(id: ChapterTab["id"]) {
+  if (id === "studio") void openExternal(STUDIO_URL);
+  else router.replace(CHAPTER_PATH[id] as never);
+}
 
 /** Leave Designs: back where you came from, or Home */
 export function leaveDesigns() {
@@ -48,40 +98,10 @@ export function DesignsHeader({
   const { t } = useLingui();
   const { palette } = useTheme();
   const [open, setOpen] = useState(false);
-  const chapters: {
-    id: Chapter;
-    icon: IconName;
-    label: string;
-    hint: string;
-  }[] = [
-    {
-      id: "gallery",
-      icon: "compass",
-      label: t`Gallery`,
-      hint: t`Find a look you like`,
-    },
-    {
-      id: "creators",
-      icon: "paint-brush",
-      label: t`Creators`,
-      hint: t`The people who make them`,
-    },
-    {
-      id: "favourites",
-      icon: "heart",
-      label: t`Favourites`,
-      hint: t`Designs you saved`,
-    },
-  ];
+  const chapters = useChapters();
   return (
     <ChromeScale>
-      <View
-        style={{
-          backgroundColor: palette.frame,
-          borderBottomWidth: 1,
-          borderBottomColor: palette.borderSubtle,
-        }}
-      >
+      <View style={{ backgroundColor: palette.frame }}>
         <View
           style={{
             minHeight: 52,
@@ -100,16 +120,28 @@ export function DesignsHeader({
               onPress={back ?? leaveDesigns}
             />
           </View>
-          <AText
-            variant="bodyLarge"
-            weight="bold"
-            color={palette.header}
-            numberOfLines={1}
-            style={{ flex: 1 }}
-            accessibilityRole="header"
+          {/* the feather and the name (web Stage Brand) */}
+          <View
+            style={{
+              flex: 1,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              minWidth: 0,
+            }}
           >
-            {t`Designs`}
-          </AText>
+            <Feather color={palette.header} />
+            <AText
+              variant="bodyLarge"
+              weight="bold"
+              color={palette.header}
+              numberOfLines={1}
+              style={{ flexShrink: 1 }}
+              accessibilityRole="header"
+            >
+              {t`Designs`}
+            </AText>
+          </View>
           {search ? (
             <HeaderButton
               icon={open ? "x" : "magnifying-glass"}
@@ -152,15 +184,13 @@ export function DesignsHeader({
                 <PressScale
                   key={c.id}
                   testID={`designs-chapter-${c.id}`}
-                  accessibilityRole="tab"
+                  accessibilityRole={c.id === "studio" ? "link" : "tab"}
                   accessibilityLabel={c.label}
                   accessibilityHint={c.hint}
                   accessibilityState={{ selected: on }}
                   aria-selected={on}
                   haptic={on ? undefined : "selection"}
-                  onPress={() =>
-                    !on && router.replace(CHAPTER_PATH[c.id] as never)
-                  }
+                  onPress={() => !on && openChapter(c.id)}
                   style={{ minHeight: 44, justifyContent: "center" }}
                 >
                   <View

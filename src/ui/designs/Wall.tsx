@@ -23,7 +23,7 @@ import { AText, Icon, PressScale } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
 
 import type { CommunityItem } from "./api";
-import { columnsFor, packGrid, type Shape, spanOf } from "./grid";
+import { GAP, ROW, columnsFor, packGrid, type Shape, spanOf } from "./grid";
 import { type Tile, usePaged, useTryOn } from "./hooks";
 import { useCast, useStyleLabels, useVibeLine, useVibeText } from "./labels";
 import {
@@ -41,6 +41,7 @@ import {
   useWearer,
 } from "./parts";
 import { ART, LOOKS, THEME_PRESETS, VIBES, effectStillUrl } from "./style";
+import { WornProfile, useHasYou } from "./WornProfile";
 import { radius } from "@/theme/tokens";
 
 export type WallActions = {
@@ -90,7 +91,34 @@ export function Wall({
   const shapes = paged.shown.map((tile) =>
     spanOf(tile.kind as Shape, !!tile.big, window),
   );
-  const grid = width ? packGrid(shapes, columnsFor(window), width) : undefined;
+  // a phone: one tile under the other, each as tall as what is in it (web
+  // watchWall with one lane); a wider screen: the mixed grid
+  const phone = window <= 600;
+  const grid =
+    width && !phone ? packGrid(shapes, columnsFor(window), width) : undefined;
+  if (phone)
+    return (
+      <View>
+        <View testID={testID} onLayout={onLayout} style={{ gap: GAP }}>
+          {width
+            ? paged.shown.map((tile, i) => (
+                <View
+                  key={tile.key}
+                  style={{
+                    width,
+                    height: grows(tile)
+                      ? undefined
+                      : shapes[i].rows * ROW + (shapes[i].rows - 1) * GAP,
+                  }}
+                >
+                  <WallTile tile={tile} width={width} {...actions} />
+                </View>
+              ))
+            : null}
+        </View>
+        <ShowMore state={paged.state} onMore={paged.next} />
+      </View>
+    );
   return (
     <View>
       <View
@@ -123,7 +151,20 @@ export function Wall({
   );
 }
 
-function WallTile({ tile, ...actions }: { tile: Tile } & WallActions) {
+/**
+ * A tile drawn as your own profile card (a look, a profile frame): as tall
+ * as the card, on a phone
+ */
+const grows = (tile: Tile) =>
+  tile.kind === "look" ||
+  tile.kind === "frame" ||
+  (tile.kind === "card" && !tile.sample);
+
+function WallTile({
+  tile,
+  width,
+  ...actions
+}: { tile: Tile; width?: number } & WallActions) {
   switch (tile.kind) {
     case "paint":
       return <PaintBand />;
@@ -132,7 +173,7 @@ function WallTile({ tile, ...actions }: { tile: Tile } & WallActions) {
     case "mood":
       return <MoodTile mood={tile.mood!} onMood={actions.onMood} />;
     default:
-      return <DesignTile tile={tile} {...actions} />;
+      return <DesignTile tile={tile} width={width} {...actions} />;
   }
 }
 
@@ -192,15 +233,21 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
 }
 
 /** A tile with art that tries on, and its caption (web DesignTile) */
-function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
+function DesignTile({
+  tile,
+  width,
+  ...actions
+}: { tile: Tile; width?: number } & WallActions) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const tryOn = useTryOn();
   const on = !!tile.wear && tryOn.wearing(tile.wear);
+  // as tall as what is in it (a phone's one lane), else the grid's box
+  const natural = !!width && grows(tile);
   return (
     <View
       style={{
-        flex: 1,
+        flex: natural ? undefined : 1,
         borderRadius: radius.lg,
         overflow: "hidden",
         backgroundColor: ART.ground,
@@ -216,7 +263,7 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
         scale={0.98}
         onPress={() => tile.wear && tryOn.toggle(tile.wear, tile.name)}
         style={{
-          flex: 1,
+          flex: natural ? undefined : 1,
           minHeight: 0,
           alignItems: "center",
           justifyContent: tile.kind === "card" ? "flex-start" : "center",
@@ -225,7 +272,7 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
           overflow: "hidden",
         }}
       >
-        <TileArt tile={tile} />
+        <TileArt tile={tile} width={natural ? width! - 16 : undefined} />
       </PressScale>
       {tile.name ? <Caption tile={tile} {...actions} /> : null}
       {/* tried on: the focus colour round the tile (web data-on) */}
@@ -244,29 +291,76 @@ function DesignTile({ tile, ...actions }: { tile: Tile } & WallActions) {
           }}
         />
       ) : null}
+      {/* the outline says it is on you; this says it in words (web Worn) */}
+      {on ? (
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{
+            position: "absolute",
+            top: 8,
+            start: 8,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 4,
+            paddingVertical: 2,
+            paddingStart: 6,
+            paddingEnd: 8,
+            borderRadius: radius.full,
+            backgroundColor: palette.accent,
+          }}
+        >
+          <Icon name="check" size="xs" color={palette.onAccent} />
+          <AText variant="microLoose" weight="bold" color={palette.onAccent}>
+            {t`You wear this`}
+          </AText>
+        </View>
+      ) : null}
     </View>
   );
 }
 
-function TileArt({ tile }: { tile: Tile }) {
+/**
+ * A tile's art. `width`: the room it has on a phone, where a look or a
+ * frame round the profile is drawn on your own profile card (web
+ * ProfilePreview), as people will see it.
+ */
+function TileArt({ tile, width }: { tile: Tile; width?: number }) {
   const me = useMe();
+  const you = useHasYou();
   const wear = tile.wear ?? {};
+  const size = tile.big ? 208 : 96;
   switch (tile.kind) {
     case "effect":
       return <EffectStill tile={tile} />;
     case "look":
+      // signed in: your own profile, small, wearing the look; a visitor
+      // sees the sample card
       return (
         <View style={{ width: "100%" }}>
-          <StyleCard style={wear} person={tile.person} compact />
+          {width && you ? (
+            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+          ) : (
+            <StyleCard style={wear} person={tile.person} compact />
+          )}
         </View>
       );
     case "frame":
+      // a decoration reaches half the picture again past it: the tile
+      // holds all of it, never cut at the top
       return (
-        <WornAvatar
-          size={tile.big ? 208 : 72}
-          style={wear}
-          person={tile.person}
-        />
+        <View
+          style={{
+            width: size * 1.5,
+            height: size * 1.5,
+            maxWidth: "100%",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <WornAvatar size={size} style={wear} person={tile.person} />
+        </View>
       );
     case "plate":
       return (
@@ -275,7 +369,14 @@ function TileArt({ tile }: { tile: Tile }) {
         </View>
       );
     case "card":
-      // signed in: your own look with this frame round it
+      // signed in: your own profile as people will see it, with your look
+      // and this frame; a visitor sees the sample card
+      if (width && you && !tile.sample)
+        return (
+          <View style={{ width: "100%" }}>
+            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+          </View>
+        );
       return (
         <View style={{ width: "100%", paddingTop: 4 }}>
           <StyleCard

@@ -149,7 +149,27 @@ export function creatorName(creator?: {
 /** Link to a creator's page only if they opened it */
 export const hasOpenPage = (creator?: CommunityCreator) => !!creator?.open_page;
 
+/** The signed-in person's design rank and permissions (web CommunityPermissions) */
+export type CommunityPermissions = {
+  creator?: "Active" | "Suspended" | "Revoked" | string;
+  permissions: string[];
+};
+
+/**
+ * May open Creator Studio (web maySeeStudio): active creators who may
+ * submit, and suspended creators to see their own designs, read-only.
+ */
+export function maySeeStudio(perms: CommunityPermissions | undefined) {
+  return (
+    (perms?.creator === "Active" &&
+      !!perms.permissions?.includes("cosmetics.submit")) ||
+    perms?.creator === "Suspended"
+  );
+}
+
 export const communityApi = {
+  permissions: (client: Client) =>
+    request<CommunityPermissions>(client, "GET", "/community/permissions"),
   list: (client: Client, kind: CommunityListKind, params: ListParams) =>
     request<CommunityPage>(
       client,

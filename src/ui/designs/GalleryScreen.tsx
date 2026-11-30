@@ -1,35 +1,36 @@
 /**
  * The gallery: one sky, one wall (web designs/Home.tsx DesignsHome). Every
- * design tries on with a tap and lands on you in the dock. With a filter, a
- * mood or a search the sky steps aside and the wall comes first. The kinds
- * are big words in a row that stays at the top; the order (Most worn /
- * Newest) sits at its far end.
+ * design tries on with a tap and lands on you in the dock. The sky steps
+ * aside for a search only: a kind keeps it. The kinds are big words on the
+ * page itself, wrapping onto a second line where the row is short, the one
+ * shown lit with a short mark under it. The most worn come first; there is
+ * no order to pick (owner, 2026-11-30).
  */
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
+import { radius } from "@/theme/tokens";
 import { AText, Icon } from "@/ui/kit";
-import { Segmented } from "@/ui/search/parts";
 
-import type { WallFilter } from "./gallery";
+import { GALLERY_KINDS, type WallFilter } from "./gallery";
 import { useCommunity, useGalleryTiles, useKindLabels } from "./hooks";
 import { useVibeText } from "./labels";
 import { DesignsSky, Glow } from "./parts";
 import { DesignsScreen } from "./Screen";
 import { Wall, WallEmpty, WallHolders } from "./Wall";
 
-const KINDS: WallFilter[] = [
-  "all",
-  "looks",
+/**
+ * The kinds that only creators make: with nothing published, their wall says
+ * the first one could be yours (web CREATORS_ONLY)
+ */
+const CREATORS_ONLY: readonly WallFilter[] = [
+  "community",
   "decorations",
   "nameplates",
   "effects",
   "frames",
-  "colours",
-  "name",
-  "community",
 ];
 
 /** A value that follows another after it has rested for `ms` */
@@ -51,14 +52,15 @@ export function GalleryScreen({
   const query = useSettled(typed.trim(), 300);
   const [filter, setFilter] = useState<WallFilter>(initialFilter);
   const [mood, setMood] = useState<string>();
-  const [sort, setSort] = useState<"popular" | "new">("popular");
   const [version, setVersion] = useState(0);
-  const community = useCommunity({ query, sort }, version);
+  // the most worn first (web: no order to pick)
+  const community = useCommunity({ query, sort: "popular" }, version);
   const tiles = useGalleryTiles({ filter, mood, query, community });
   // the wall waits for the first page from the server (its shapes show meanwhile)
   const [firstPage, setFirstPage] = useState(false);
   if (!firstPage && !community.loading) setFirstPage(true);
-  const quiet = filter === "all" && !query && !mood;
+  // the sky steps aside for a search only: a kind keeps it
+  const quiet = !query;
 
   const clear = () => {
     setTyped("");
@@ -73,7 +75,6 @@ export function GalleryScreen({
       search={{ value: typed, onChange: setTyped }}
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}
-      sticky={0}
       above={
         quiet ? (
           <FlockStage lit={Object.keys(community.creators).length + 1} />
@@ -90,11 +91,6 @@ export function GalleryScreen({
             setFilter(next);
           }}
           onClearMood={() => setMood(undefined)}
-          sort={
-            community.items.length > 1
-              ? { value: sort, onChange: setSort }
-              : undefined
-          }
         />,
         firstPage && tiles.length ? (
           <Wall
@@ -115,7 +111,7 @@ export function GalleryScreen({
           <WallEmpty
             key="empty"
             failed={community.failed}
-            waiting={filter === "community" && !query}
+            waiting={CREATORS_ONLY.includes(filter) && !query}
             onRetry={community.retry}
             onClear={clear}
           />
@@ -161,43 +157,39 @@ function FlockStage({ lit }: { lit: number }) {
   );
 }
 
-/** The kinds as big words: the current one lit, the rest in the dark (web Kinds) */
+/**
+ * Every kind at a glance (web Kinds): words on the page itself, no boxes
+ * round them, wrapping onto a second line where the row is short; the kind
+ * shown is bright, with a short mark in the Designs colour under it.
+ */
 function Kinds({
   filter,
   mood,
   onFilter,
   onClearMood,
-  sort,
 }: {
   filter: WallFilter;
   mood?: string;
   onFilter: (filter: WallFilter) => void;
   onClearMood: () => void;
-  sort?: {
-    value: "popular" | "new";
-    onChange: (value: "popular" | "new") => void;
-  };
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const labels = useKindLabels();
   const vibeText = useVibeText();
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
+    <View
       accessibilityLabel={t`Kinds of designs`}
-      style={{ marginHorizontal: -16, backgroundColor: palette.frame }}
-      contentContainerStyle={{
-        paddingHorizontal: 16,
-        paddingVertical: 4,
-        marginTop: 8,
-        gap: 16,
+      style={{
+        flexDirection: "row",
+        flexWrap: "wrap",
         alignItems: "center",
-        flexGrow: 1,
+        columnGap: 16,
+        marginTop: 8,
+        paddingVertical: 4,
       }}
     >
-      {KINDS.map((kind) => {
+      {GALLERY_KINDS.map((kind) => {
         const on = filter === kind && !mood;
         return (
           <Pressable
@@ -216,12 +208,13 @@ function Kinds({
             })}
           >
             <AText
-              variant="subheading"
+              variant="subheadingTight"
               weight="bold"
               color={on ? palette.fg : palette.muted}
             >
               {labels[kind]}
             </AText>
+            {on ? <Mark /> : null}
           </Pressable>
         );
       })}
@@ -239,26 +232,31 @@ function Kinds({
             opacity: pressed ? 0.7 : 1,
           })}
         >
-          <AText variant="subheading" weight="bold" color={palette.fg}>
+          <AText variant="subheadingTight" weight="bold" color={palette.fg}>
             {vibeText(mood)}
           </AText>
           <Icon name="x" size="md" color={palette.fg} />
+          <Mark />
         </Pressable>
       ) : null}
-      {sort ? (
-        <View style={{ marginStart: "auto", width: 220 }}>
-          <Segmented
-            label={t`Sort`}
-            value={sort.value}
-            onChange={sort.onChange}
-            testID="designs-sort"
-            options={[
-              { value: "popular", label: t`Most worn` },
-              { value: "new", label: t`Newest` },
-            ]}
-          />
-        </View>
-      ) : null}
-    </ScrollView>
+    </View>
+  );
+}
+
+/** The short mark under the kind shown */
+function Mark() {
+  const { palette } = useTheme();
+  return (
+    <View
+      style={{
+        position: "absolute",
+        start: 0,
+        end: 0,
+        bottom: 4,
+        height: 3,
+        borderRadius: radius.full,
+        backgroundColor: palette.accent,
+      }}
+    />
   );
 }
