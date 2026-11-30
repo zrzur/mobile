@@ -3,7 +3,7 @@ import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
@@ -11,19 +11,21 @@ import { useFields } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { PressScale } from "@/ui/kit/Press";
 import { useBadgeText } from "@/ui/settings/user/profile-badge-text";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 
 import { useFullProfile, useTargetMember, useTargetUser } from "./data";
-import { nameRowBadges, profileBadgeIds, statusLine } from "./logic";
+import { actionsRoom, leadIconOnly, nameRowBadges, profileBadgeIds, statusLine } from "./logic";
 import { BadgeMark, BotLabel, EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, ProfileButton, useInk, useProfileInkFor } from "./parts";
 import { ProfileBody } from "./ProfileSections";
 import { usePublicBot } from "./BotSections";
-import { FrameArt, ProfileEffect, useEffectUrl, useFrameUrl } from "./ProfileFrame";
+import { FrameArt, ProfileEffect, useDesignMotion, useEffectUrl, useFrameUrl } from "./ProfileFrame";
 import { frameRoom, framedCardWidth } from "./frame";
-import { userStyleOf } from "@/ui/designs/style";
+import { decorationUrl, userStyleOf } from "@/ui/designs/style";
+import { useCdn } from "@/ui/invite/media";
 import { openLayer } from "./store";
 import { AttachmentViewer } from "@/ui/viewer/AttachmentViewer";
 import { along } from "./theme";
@@ -59,19 +61,45 @@ type Facts = {
   profileEffect?: string;
   profileEffectFile?: string;
   decoration?: string;
+  decorationFile?: string;
 };
+
+/** The row's first, filled button: words and icon, or the icon alone when space is short */
+function LeadButton({ label, icon, iconOnly, busy, onPress, testID }: { label: string; icon: IconName; iconOnly: boolean; busy?: boolean; onPress: () => void; testID: string }) {
+  const { palette } = useTheme();
+  if (!iconOnly) return <Button testID={testID} label={label} icon={icon} status={busy ? "submitting" : "ready"} onPress={onPress} />;
+  return (
+    <PressScale
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ busy: !!busy }}
+      onPress={busy ? undefined : onPress}
+      style={{ width: 44, height: 44 }}
+    >
+      {({ pressed }) => (
+        <View style={{ flex: 1, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent }}>
+          {busy ? <ActivityIndicator size={16} color={palette.onAccent} accessibilityElementsHidden /> : <Icon name={icon} size="menu" color={palette.onAccent} />}
+        </View>
+      )}
+    </PressScale>
+  );
+}
 
 /**
  * Message (the one filled action, the kit Button), the answer to a request,
  * add friend, More. One line beside the avatar: with three buttons or more
- * the ones after the first show their icon alone (web ProfileActions, phone).
+ * the ones after the first show their icon alone (web ProfileActions,
+ * phone), and the first shows its icon alone too when its words would not
+ * fit `room`.
  */
-function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; onLeave: () => void; onMore: () => void; onEdit: () => void }) {
+function Actions({ user, f, room, onLeave, onMore, onEdit }: { user: User; f: Facts; room: number; onLeave: () => void; onMore: () => void; onEdit: () => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const ink = useInk();
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [natural, setNatural] = useState(0);
   const run = (action: () => Promise<unknown>) => {
     setError(undefined);
     action().catch((err) => setError(describeError(err)));
@@ -100,39 +128,42 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
   const { bot: publicBot } = usePublicBot(f.bot ? user.id : undefined);
   const message = !f.self && f.relationship !== "Blocked";
   const addFriend = !f.self && !f.bot && f.relationship === "None";
-  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + (publicBot ? 1 : 0) + 1;
+  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + (publicBot ? 1 : 0) + (f.self ? 1 : 0) + (f.self ? 0 : 1);
   const addBot = () => {
     onLeave();
     router.push({ pathname: "/bot/[id]", params: { id: user.id } });
   };
+  // the filled button that leads the row
+  const lead: { key: string; label: string; icon: IconName; onPress: () => void; busy?: boolean } | undefined = publicBot
+    ? { key: "add-bot", label: t`Add bot`, icon: "plus", onPress: addBot }
+    : f.self
+      ? { key: "edit", label: t`Edit profile`, icon: "pencil-simple", onPress: onEdit }
+      : message
+        ? { key: "message", label: t`Message`, icon: "chat-circle", onPress: () => void openDm(), busy }
+        : undefined;
+  // with four buttons or more the row wraps (a request to answer has words only)
+  const wraps = count >= 4;
+  const leadAlone = !!lead && !wraps && leadIconOnly(natural, count - 1, room);
   return (
     <View style={{ gap: 4, maxWidth: "100%", marginStart: "auto" }}>
-      <View style={{ flexDirection: "row", flexWrap: count >= 4 ? "wrap" : "nowrap", gap: 8, alignItems: "center", justifyContent: "flex-end" }}>
-        {publicBot ? (
-          <View style={{ flexShrink: 1, minWidth: 44 }}>
-            <Button testID="profile-add-bot" label={t`Add bot`} icon="plus" onPress={addBot} />
+      {lead ? (
+        // the lead button as wide as its words, out of sight: whether they fit
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", top: 0, end: 0, width: 600, flexDirection: "row", justifyContent: "flex-end", opacity: 0 }}>
+          <View onLayout={(e) => setNatural(Math.ceil(e.nativeEvent.layout.width))}>
+            <Button label={lead.label} icon={lead.icon} />
           </View>
-        ) : null}
-        {message && publicBot ? (
-          <ProfileButton testID="profile-message" label={t`Message`} icon="chat-circle" iconOnly={count >= 4} busy={busy} onPress={() => void openDm()} />
-        ) : message ? (
-          <View style={{ flexShrink: 1, minWidth: 44 }}>
-            <Button testID="profile-message" label={t`Message`} icon="chat-circle" status={busy ? "submitting" : "ready"} onPress={() => void openDm()} />
-          </View>
-        ) : null}
-        {/* your own profile: Edit profile is the one filled action (web ProfilePrimaryActions) */}
-        {f.self ? (
-          <View style={{ flexShrink: 1, minWidth: 44 }}>
-            <Button testID="profile-edit" label={t`Edit profile`} icon="pencil-simple" onPress={onEdit} />
-          </View>
-        ) : null}
+        </View>
+      ) : null}
+      <View style={{ flexDirection: "row", flexWrap: wraps ? "wrap" : "nowrap", gap: 8, alignItems: "center", justifyContent: "flex-end" }}>
+        {lead ? <LeadButton testID={`profile-${lead.key}`} label={lead.label} icon={lead.icon} iconOnly={leadAlone} busy={lead.busy} onPress={lead.onPress} /> : null}
+        {message && publicBot ? <ProfileButton testID="profile-message" label={t`Message`} icon="chat-circle" iconOnly={count >= 3} busy={busy} onPress={() => void openDm()} /> : null}
         {buttons.map((b, i) => (
           <ProfileButton
             key={b.key}
             testID={`profile-${b.key}`}
             label={b.label}
             icon={b.icon as never}
-            iconOnly={count >= 3 && (message || i > 0) && !!b.icon}
+            iconOnly={count >= 3 && (!!lead || i > 0) && !!b.icon}
             onPress={b.onPress}
           />
         ))}
@@ -149,13 +180,19 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
 }
 
 /** Banner 3:1 with the avatar across its edge, the status beside it, actions at the end */
-function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: { user: User; member?: ServerMember; f: Facts; bannerURL?: string; width: number; onLeave: () => void; onMore: () => void; onEdit: () => void }) {
+function Header({ user, member, f, bannerURL, width, bannerHeight, onLeave, onMore, onEdit }: { user: User; member?: ServerMember; f: Facts; bannerURL?: string; width: number; bannerHeight: number; onLeave: () => void; onMore: () => void; onEdit: () => void }) {
   const ink = useInk();
   const { palette } = useTheme();
   const m = useFields(member, (x) => ({ avatar: x.avatarURL }));
   const { t } = useLingui();
-  const height = Math.round(width / 3);
+  const cdn = useCdn();
+  const motion = useDesignMotion();
+  const height = bannerHeight;
   const avatar = m?.avatar ?? f.avatar;
+  // their decoration, moving as on the web's profile (AvatarDecoration live)
+  const worn = { decoration: f.decoration, decoration_file: f.decorationFile };
+  const decoration = f.decoration ? decorationUrl(worn, cdn, motion) : undefined;
+  const decorationStill = f.decoration ? decorationUrl(worn, cdn, false) : undefined;
   // a tap on the picture or the banner shows it full screen (web: the image viewer)
   const [viewing, setViewing] = useState<"avatar" | "banner" | null>(null);
   const shown = viewing === "banner" ? bannerURL : viewing === "avatar" ? avatar : undefined;
@@ -187,7 +224,7 @@ function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: 
         }}
       >
         <Pressable testID="profile-avatar" accessibilityRole={avatar ? "imagebutton" : undefined} accessibilityLabel={avatar ? t`Avatar` : undefined} disabled={!avatar} onPress={() => setViewing("avatar")}>
-          <ProfileAvatar url={avatar} name={f.name} size={AVATAR} decoration={f.decoration} presence={f.official ? undefined : f.presence} />
+          <ProfileAvatar url={avatar} name={f.name} size={AVATAR} decorationUri={decoration} decorationStill={decorationStill} presence={f.official ? undefined : f.presence} />
         </Pressable>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: 8, paddingTop: 8, paddingStart: INSET + RING + 8, paddingEnd: INSET, minHeight: RING / 2 + 8 }}>
@@ -207,13 +244,13 @@ function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: 
             </View>
           ) : null}
         </View>
-        <Actions user={user} f={f} onLeave={onLeave} onMore={onMore} onEdit={onEdit} />
+        <Actions user={user} f={f} room={actionsRoom(width)} onLeave={onLeave} onMore={onMore} onEdit={onEdit} />
       </View>
     </View>
   );
 }
 
-/** Name (+ official mark, Bot), username#tag to copy • pronouns, every badge */
+/** Name (+ official mark, Bot) with every badge at its line's end, then username#tag to copy • pronouns */
 function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: string; memberPronouns?: string }) {
   const { t } = useLingui();
   const ink = useInk();
@@ -234,16 +271,38 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
   const shown = badge ? badgeText(badge) : null;
   return (
     <View style={{ gap: 4, minWidth: 0 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
-        <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
-          {name}
-        </AText>
-        {f.official ? (
-          <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
-            <Icon name="shield-check" size="menu" color={ink.themed ? ink.ink : palette.accentText} />
+      {/* the badges sit on the name's line at its far end; a long name sends them to the next line (web ProfileIdentity NameRow) */}
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", rowGap: 4, columnGap: 8, minWidth: 0, paddingBottom: badges.length ? 8 : 0 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0, flexShrink: 1 }}>
+          <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+            {name}
+          </AText>
+          {f.official ? (
+            <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
+              <Icon name="shield-check" size="menu" color={ink.themed ? ink.ink : palette.accentText} />
+            </View>
+          ) : null}
+          {f.bot ? <BotLabel official={f.officialBot} verified={f.verifiedBot} /> : null}
+        </View>
+        {badges.length ? (
+          <View style={{ marginStart: "auto", flexShrink: 0 }}>
+            <View testID="profile-badge-row" accessibilityRole="list" accessibilityLabel={t`Profile badges`} style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", marginHorizontal: -12 }}>
+              {badges.map((id) => (
+                <Pressable
+                  key={id}
+                  testID={`profile-badge-${id}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={badgeText(id).name}
+                  accessibilityState={{ expanded: badge === id }}
+                  onPress={() => setBadge(badge === id ? null : id)}
+                  style={({ pressed }) => ({ width: 44, height: 44, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}
+                >
+                  <BadgeMark id={id} size={20} />
+                </Pressable>
+              ))}
+            </View>
           </View>
         ) : null}
-        {f.bot ? <BotLabel official={f.officialBot} verified={f.verifiedBot} /> : null}
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minWidth: 0 }}>
         <Pressable
@@ -252,9 +311,8 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
           accessibilityLabel={t`Copy username`}
           accessibilityHint={copied ? t`Copied!` : undefined}
           onPress={() => void copy()}
-          // a 44 px target on the 20 px line; with badges below it reaches
-          // up into the name instead of down onto them
-          style={{ minHeight: 44, marginTop: badges.length ? -20 : -12, marginBottom: badges.length ? -4 : -12, justifyContent: "center", flexShrink: 1 }}
+          // a 44 px target that keeps the 20 px line where it is (web phone)
+          style={{ minHeight: 44, marginVertical: -12, justifyContent: "center", flexShrink: 1 }}
         >
           <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1}>
             {f.username}
@@ -281,23 +339,6 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
           </>
         ) : null}
       </View>
-      {badges.length ? (
-        <View testID="profile-badge-row" accessibilityRole="list" accessibilityLabel={t`Profile badges`} style={{ flexDirection: "row", flexWrap: "wrap", marginHorizontal: -12 }}>
-          {badges.map((id) => (
-            <Pressable
-              key={id}
-              testID={`profile-badge-${id}`}
-              accessibilityRole="button"
-              accessibilityLabel={badgeText(id).name}
-              accessibilityState={{ expanded: badge === id }}
-              onPress={() => setBadge(badge === id ? null : id)}
-              style={({ pressed }) => ({ width: 44, height: 44, alignItems: "center", justifyContent: "center", opacity: pressed ? 0.8 : 1 })}
-            >
-              <BadgeMark id={id} size={20} />
-            </Pressable>
-          ))}
-        </View>
-      ) : null}
       {shown ? (
         <View testID="profile-badge-tip" style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 2 }} accessibilityLiveRegion="polite">
           <AText variant="smallLoose" weight="semibold" color={ink.ink}>
@@ -498,7 +539,8 @@ export function ProfileView({
     effect: userStyleOf(u).name_effect,
     profileEffect: userStyleOf(u).effect,
     profileEffectFile: userStyleOf(u).effect_file,
-    decoration: u.style?.decoration,
+    decoration: userStyleOf(u).decoration,
+    decorationFile: userStyleOf(u).decoration_file,
   }));
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
@@ -507,6 +549,9 @@ export function ProfileView({
   const frame = useProfileFrame(userId);
   const card = frame ? framedCardWidth(width) : width;
   const room = frameRoom(frame?.frame, card);
+  // 3:1 of the screen's width on a phone, even in a framed card (web
+  // --banner-height: 100vw / 3); the 460 px dialog's is 152
+  const bannerHeight = Math.min(152, Math.round(width / 3));
   const [cardHeight, setCardHeight] = useState(0);
   const effect = useEffectUrl(f?.profileEffect, f?.profileEffectFile);
   const surface = (children: React.ReactNode) => {
@@ -534,7 +579,7 @@ export function ProfileView({
       </InkProvider>
     );
   };
-  if (!user || !f) return surface(<LoadingHead width={card} />);
+  if (!user || !f) return surface(<LoadingHead bannerHeight={bannerHeight} />);
   const name = mf?.name ?? f.name;
   // your own profile: this server's identity, or the Profile settings page
   const edit = () => {
@@ -546,7 +591,7 @@ export function ProfileView({
   };
   return surface(
     <>
-      <Header user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} width={card} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
+      <Header user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} width={card} bannerHeight={bannerHeight} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
       <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: 16, paddingBottom: 12 }}>
         <Identity f={f} memberName={mf?.name} memberPronouns={mf?.pronouns} />
         <ProfileBody user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={onLeave} onRetry={profile.reload} />
@@ -560,9 +605,8 @@ export function ProfileView({
 }
 
 /** Placeholder while the person loads: the banner, the ring, two bars */
-function LoadingHead({ width }: { width: number }) {
+function LoadingHead({ bannerHeight: height }: { bannerHeight: number }) {
   const ink = useInk();
-  const height = Math.round(width / 3);
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View style={{ height, backgroundColor: ink.bannerBg, overflow: "hidden" }}>{ink.bannerTo ? <Gradient from={ink.bannerBg} to={ink.bannerTo} diagonal /> : null}</View>

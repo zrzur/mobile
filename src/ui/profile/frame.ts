@@ -19,9 +19,17 @@
 export const FRAME_TEMPLATE = {
   width: 400,
   height: 510,
+  /** the file's pixels per template px: the pieces are cut in shares of the picture, so this never reaches the screen */
+  density: 2,
   card: { left: 30, top: 70, right: 370, bottom: 470 },
   /** the slices: the frame's band plus what reaches into the card */
   slice: { top: 110, side: 40, bottom: 50 },
+} as const;
+
+/** The file's size in pixels (web FRAME_FILE, the backend's PROFILE_FRAME_FILE_SIZE) */
+export const FRAME_FILE = {
+  width: FRAME_TEMPLATE.width * FRAME_TEMPLATE.density,
+  height: FRAME_TEMPLATE.height * FRAME_TEMPLATE.density,
 } as const;
 
 const T = FRAME_TEMPLATE;

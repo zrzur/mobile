@@ -3,7 +3,8 @@
  * effects/ProfileEffect.tsx). Both are a creator's picture (`c:<id>`); any
  * other value draws nothing. Neither takes a touch nor reaches a screen
  * reader. Under reduced motion a frame is the media server's still of it
- * (the moving file is never fetched) and an effect does not play at all.
+ * (the moving file is never fetched) and an effect does not play at all;
+ * with Profile effects off (Advanced) no effect plays either.
  */
 import { Image } from "expo-image";
 import { type ReactNode, useEffect, useState } from "react";
@@ -12,6 +13,7 @@ import { type LayoutChangeEvent, View } from "react-native";
 import { communityFileUrl, communityStillUrl, effectFileUrl, isCommunityRef } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { useReduceMotion } from "@/ui/kit/motion";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import { radius } from "@/theme/tokens";
 
 import { animationLengthMs, effectPlayMs, framePieces, isFrame } from "./frame";
@@ -96,7 +98,10 @@ export function useEffectUrl(effect: string | undefined, file: string | undefine
  * over. A new `play` plays it again. `idle` shows while nothing plays.
  */
 export function ProfileEffect({ url, play = 0, idle, onEnd, rounded }: { url?: string; play?: number; idle?: ReactNode; onEnd?: () => void; rounded?: boolean }) {
-  const motion = useDesignMotion();
+  // reduced motion, or Profile effects off in Advanced: nothing is fetched or played (frames still draw)
+  const moving = useDesignMotion();
+  const { profileEffects } = useAdvancedPrefs();
+  const motion = moving && profileEffects;
   // the play now showing, by its own key: a new file or play shows nothing until it starts
   const [running, setRunning] = useState<string>();
   const key = url && motion ? `${url}#${play}` : undefined;

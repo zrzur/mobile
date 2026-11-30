@@ -11,7 +11,7 @@ import type { UserStyle } from "@/ui/designs/style";
 import { Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, useInk, useProfileInkFor } from "@/ui/profile/parts";
 import { BioText } from "@/ui/profile/ProfileSections";
 import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
-import { frameRoom } from "@/ui/profile/frame";
+import { frameRoom, framedCardWidth } from "@/ui/profile/frame";
 import { along } from "@/ui/profile/theme";
 
 import { nameFontStyle } from "./profile-look";
@@ -52,26 +52,31 @@ export function ProfilePreview({
   const { palette } = useTheme();
   const ink = useProfileInkFor(look.theme);
   const frame = useFrameUrl(look.profile_frame, look.profile_frame_file);
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const room = frameRoom(frame ? look.profile_frame : undefined, size.width);
+  // the card's width follows from the room it stands in, never from itself:
+  // the frame's room is a share of the card (web FramedCard), so measuring the
+  // card would move it again
+  const [outer, setOuter] = useState(0);
+  const [height, setHeight] = useState(0);
+  const width = frame ? framedCardWidth(outer, 0) : outer;
+  const room = frameRoom(frame ? look.profile_frame : undefined, width);
   return (
     <View accessibilityLabel={t`Profile preview`} style={{ gap: 8 }}>
       <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
         {t`Preview`}
       </AText>
       <InkProvider ink={ink}>
-        <View style={{ paddingTop: frame ? room.top : 0, paddingBottom: frame ? room.bottom : 0, paddingHorizontal: frame ? room.x : 0 }}>
+        <View onLayout={(e) => setOuter(e.nativeEvent.layout.width)} style={{ paddingTop: room.top, paddingBottom: room.bottom, paddingHorizontal: room.x }}>
           <View
             testID={ink.themed ? "profile-themed" : "profile-preview"}
-            onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+            onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
             style={{ borderRadius: radius.card, overflow: "hidden", borderWidth: 1, borderColor: ink.themed ? ink.line : palette.borderSubtle, backgroundColor: ink.surface }}
           >
             <ProfileBackdrop />
             <Card name={name} username={username} tag={tag} pronouns={pronouns} bio={bio} avatarUrl={avatarUrl} bannerUrl={bannerUrl} look={look} />
           </View>
-          {frame && size.width ? (
-            <View pointerEvents="none" style={{ position: "absolute", top: room.top, start: room.x }}>
-              <FrameArt url={frame} width={size.width} height={size.height} />
+          {frame && width && height ? (
+            <View pointerEvents="none" style={{ position: "absolute", top: room.top, left: room.x }}>
+              <FrameArt url={frame} width={width} height={height} />
             </View>
           ) : null}
         </View>

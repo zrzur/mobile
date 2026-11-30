@@ -315,3 +315,22 @@ export function clearMutualCache() {
 
 /** A user id: 26 characters of the ULID alphabet */
 export const isUserId = (value: string) => /^[0-9A-HJKMNP-TV-Z]{26}$/.test(value);
+
+/**
+ * The room the profile's buttons have beside the avatar on a card this
+ * wide: 16 px inset, the 92 px ring and 8 px before them, 16 px after
+ * (web ProfileBanner Edge).
+ */
+export const actionsRoom = (width: number) => Math.max(0, width - (16 + 92 + 8) - 16);
+
+/**
+ * Whether the row's first button shows its icon alone: its words never
+ * shorten with "…" (owner, 2026-11-30: "Nachr…" in a framed card). When the
+ * button as wide as its words (`natural`) and the `others` 44 px buttons
+ * after it, 8 px apart, are wider than `room`, it keeps only its icon (its
+ * words stay for a screen reader). Not measured yet: words.
+ */
+export function leadIconOnly(natural: number, others: number, room: number) {
+  if (!(natural > 0) || !(room > 0)) return false;
+  return natural + others * (44 + 8) > room;
+}

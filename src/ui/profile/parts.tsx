@@ -391,6 +391,7 @@ export function ProfileAvatar({
   size,
   decoration,
   decorationUri,
+  decorationStill,
   presence,
 }: {
   url?: string;
@@ -399,6 +400,12 @@ export function ProfileAvatar({
   decoration?: string;
   /** the decoration's picture when the caller has it (a creator's design too) */
   decorationUri?: string;
+  /**
+   * a creator's decoration as one still frame, under the moving file: it
+   * shows at once and stays if the moving one cannot be drawn (web
+   * AvatarDecoration)
+   */
+  decorationStill?: string;
   presence?: string;
 }) {
   const art =
@@ -407,9 +414,13 @@ export function ProfileAvatar({
       ? decorationArt(decoration)
       : undefined);
   const outer = Math.round(size * 1.5);
+  const place = { position: "absolute", width: outer, height: outer, top: (size - outer) / 2, start: (size - outer) / 2 } as const;
   return (
     <View style={{ width: size, height: size }}>
       <Avatar url={url} name={name} size={size} presence={presence as never} />
+      {decorationStill && decorationStill !== art ? (
+        <Image source={{ uri: decorationStill }} recyclingKey={decorationStill} cachePolicy="memory-disk" accessibilityIgnoresInvertColors style={place} contentFit="contain" pointerEvents="none" />
+      ) : null}
       {art ? (
         <Image
           source={{ uri: art }}
