@@ -41,12 +41,12 @@ export function VoicePage() {
         <RowGroup>
           <ControlRow
             first
+            icon="sparkle"
             title={t`Automatic`}
-            description={t`Zrzur finds the right level for your room.`}
             control={<Toggle label={t`Automatic`} value={voice.autoSensitivity} disabled={!ready} onChange={(autoSensitivity) => setVoice({ autoSensitivity })} testID="voice-auto-sensitivity" />}
           />
           {voice.autoSensitivity ? null : (
-            <StackRow title={t`Threshold`} description={t`Allow microphone access to see your level.`}>
+            <StackRow icon="waveform" title={t`Threshold`}>
               <Slider
                 label={t`Input sensitivity threshold`}
                 value={voice.threshold}
@@ -66,23 +66,25 @@ export function VoicePage() {
         <RowGroup>
           <ControlRow
             first
+            icon="music-note"
             title={t`High quality audio`}
             description={t`For music: 128 kbps stereo, with the processing below turned off.`}
             control={<Toggle label={t`High quality audio`} value={voice.highQuality} disabled={!ready} onChange={(highQuality) => setVoice({ highQuality })} testID="voice-high-quality" />}
           />
           <ControlRow
+            icon="waveform"
             title={t`Noise suppression`}
             description={t`Filters keyboard and fan noise on your device.`}
             control={<Toggle label={t`Noise suppression`} value={voice.noiseSuppression && !processing} disabled={!ready || processing} onChange={(noiseSuppression) => setVoice({ noiseSuppression })} testID="voice-noise" />}
           />
           <ControlRow
+            icon="speaker-low"
             title={t`Echo cancellation`}
-            description={t`Stops others hearing themselves through your speaker.`}
             control={<Toggle label={t`Echo cancellation`} value={voice.echoCancellation && !processing} disabled={!ready || processing} onChange={(echoCancellation) => setVoice({ echoCancellation })} testID="voice-echo" />}
           />
           <ControlRow
+            icon="sliders-horizontal"
             title={t`Automatic gain control`}
-            description={t`Keeps your microphone at a steady level.`}
             control={<Toggle label={t`Automatic gain control`} value={voice.autoGain && !processing} disabled={!ready || processing} onChange={(autoGain) => setVoice({ autoGain })} testID="voice-gain" />}
           />
         </RowGroup>
@@ -90,15 +92,15 @@ export function VoicePage() {
 
       <VoiceMicTest />
 
-      <SettingsSection title={t`Soundboard`} description={t`Short sounds people play in a voice call, on your device.`}>
+      <SettingsSection title={t`Soundboard`}>
         <RowGroup>
           <ControlRow
             first
+            icon="speaker-slash"
             title={t`Mute the soundboard`}
-            description={t`You hear no soundboard sounds in calls.`}
             control={<Toggle label={t`Mute the soundboard`} value={voice.soundboardMuted} disabled={!ready} onChange={(soundboardMuted) => setVoice({ soundboardMuted })} testID="voice-soundboard-mute" />}
           />
-          <StackRow title={t`Soundboard volume`}>
+          <StackRow icon="music-note" title={t`Soundboard volume`}>
             <Slider
               label={t`Soundboard volume`}
               value={voice.soundboardVolume}

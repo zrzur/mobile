@@ -216,6 +216,7 @@ export function CheckRow({
   children,
   disabled,
   first,
+  compact,
   testID,
 }: {
   checked: boolean;
@@ -224,6 +225,8 @@ export function CheckRow({
   children: ReactNode;
   disabled?: boolean;
   first?: boolean;
+  /** a box and its text inside a padded panel: no row padding or line (web Checkbox) */
+  compact?: boolean;
   testID?: string;
 }) {
   const { palette } = useTheme();
@@ -237,16 +240,17 @@ export function CheckRow({
       disabled={disabled}
       onPress={() => onChange(!checked)}
       style={({ pressed }) => ({
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
+        minHeight: compact ? 44 : 52,
+        paddingVertical: compact ? 4 : 12,
+        paddingHorizontal: compact ? 0 : 16,
         flexDirection: "row",
         alignItems: "center",
-        gap: 12,
+        gap: compact ? 10 : 12,
         opacity: disabled ? 0.5 : 1,
-        borderTopWidth: first ? 0 : 1,
+        borderTopWidth: first || compact ? 0 : 1,
         borderTopColor: palette.borderSubtle,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
+        borderRadius: compact ? radius.xs : 0,
+        backgroundColor: pressed && !compact ? palette.navSelected : "transparent",
       })}
     >
       <View

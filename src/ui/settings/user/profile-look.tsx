@@ -464,17 +464,23 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {square(0, t`Main colour`)}
         {square(1, t`Second colour`)}
-        <Button
-          variant="ghost"
-          size="sm"
-          label={t`None`}
-          disabled={!theme.length}
-          onPress={() => {
-            setEditing(null);
-            onChange(undefined);
-          }}
-          testID="theme-none"
-        />
+        {/* a chosen theme can be taken off; with none chosen there is nothing to say (web None) */}
+        {theme.length ? (
+          <View style={{ marginStart: "auto" }}>
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="x"
+              label={t`Remove`}
+              accessibilityLabel={t`Remove profile theme`}
+              onPress={() => {
+                setEditing(null);
+                onChange(undefined);
+              }}
+              testID="theme-none"
+            />
+          </View>
+        ) : null}
       </View>
       {editing !== null ? (
         <HexField

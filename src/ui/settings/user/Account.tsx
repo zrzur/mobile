@@ -1251,23 +1251,18 @@ function PrivacySection() {
           first
           icon="chat-circle"
           title={t`Who can message you`}
-          description={
-            friendsOnly
-              ? t`Under 18, only friends can start a direct message with you. Anyone you write to first can reply.`
-              : t`Friends can always message you, and blocked people never can. Anyone you write to first can reply.`
-          }
+          description={friendsOnly ? t`Under 18, only friends can start a direct message with you. Anyone you write to first can reply.` : undefined}
           below={<SelectBox label={t`Who can message you`} value={dmLabel} disabled={disabled || friendsOnly} onPress={() => setPicking("dm")} testID="privacy-dm" />}
         />
         <AccountRow
           icon="users-three"
           title={t`Who can add you to group chats`}
-          description={t`With Nobody, no one can put you in a group chat, not even friends. You can still make your own.`}
           below={<SelectBox label={t`Who can add you to group chats`} value={groupLabel} disabled={disabled} onPress={() => setPicking("groups")} testID="privacy-groups" />}
         />
         <AccountRow
           icon="play"
           title={t`Always load media players from other sites`}
-          description={t`Off: each site like YouTube or Spotify asks you once. On: every player loads at once and the site learns your IP address.`}
+          description={t`Players load right away, and their sites see your IP address.`}
           controls={
             <Toggle
               label={t`Always load media players from other sites`}
@@ -1311,14 +1306,13 @@ function StreamerSection() {
   const { t } = useLingui();
   const local = useLocalPrefs();
   return (
-    <SettingsSection title={t`Streamer mode`} description={t`Hides your email, your tag, invite links and codes, and message previews from DMs in notifications, so they never show on stream.`}>
+    <SettingsSection title={t`Streamer mode`} description={t`Hides your email, tag, invites and DM previews.`}>
       <RowGroup>
         <AccountRow
           first
           icon="eye-slash"
-          title={t`Streamer mode`}
-          description={t`A small sign at the top shows while it is on.`}
-          controls={<Toggle label={t`Streamer mode`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v })} testID="streamer-mode" />}
+          title={t`Hide private details`}
+          controls={<Toggle label={t`Hide private details`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v })} testID="streamer-mode" />}
         />
       </RowGroup>
     </SettingsSection>

@@ -1,16 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { dateLocale, shortDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
+import { Icon } from "@/ui/Icon";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Chip } from "@/ui/kit/Chip";
 
-import { InlineError, SettingsPage, SmallButton } from "../parts";
+import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
+import { EmptyRow } from "./profile-parts";
 import { LoadLine, NavRow, Pill } from "./userParts";
 import { SUPPORT_CATEGORIES, type SupportCategory, ticketReady } from "./userPrefs";
 import { radius } from "@/theme/tokens";
@@ -228,9 +230,20 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
               </View>
             </>
           ) : (
-            <AText variant="label" color={palette.muted}>
-              {t`This ticket is closed. Write a new one if you still need help.`}
-            </AText>
+            <>
+              <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
+                <Icon name="lock-simple" size="lg" color={palette.iconNeutral} />
+                <AText variant="label" color={palette.muted} style={{ flex: 1 }}>
+                  {t`This ticket is closed. Write a new one if you still need help.`}
+                </AText>
+              </View>
+              {/* a closed ticket can always be reopened (web) */}
+              {ticket.status === "Closed" ? (
+                <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
+                  <SmallButton label={t`Reopen`} disabled={busy} onPress={() => void act(() => client.api.post(`/support/tickets/${id}/reopen` as never))} testID="support-reopen" />
+                </View>
+              ) : null}
+            </>
           )}
         </>
       ) : null}
@@ -245,7 +258,6 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
 /** Contact support (web: ContactSupport) */
 export function SupportPage() {
   const { t, i18n } = useLingui();
-  const { palette } = useTheme();
   const client = useClient();
   const labels = useLabels();
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -292,45 +304,28 @@ export function SupportPage() {
               setTick((n) => n + 1);
             }}
           />
-          {state === "ready" && tickets.length === 0 ? (
-            <AText variant="label" color={palette.muted}>
-              {t`You haven't written to support yet.`}
-            </AText>
-          ) : null}
-          {tickets.length ? (
-            <View style={{ gap: 8 }}>
-              {tickets.map((tk) => (
-                <Pressable
-                  key={tk._id}
-                  testID={`support-ticket-${tk._id}`}
-                  accessibilityRole="button"
-                  onPress={() => setSheet(tk._id)}
-                  style={({ pressed }) => ({
-                    borderRadius: radius.lg,
-                    paddingVertical: 12,
-                    paddingHorizontal: 16,
-                    gap: 4,
-                    backgroundColor: pressed ? palette.navSelected : palette.field,
-                  })}
-                >
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    <AText autoDir variant="bodyLarge" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
-                      {tk.subject}
-                    </AText>
-                    <Pill tone={tk.status === "Answered" ? "accent" : undefined}>{labels.status(tk.status)}</Pill>
-                  </View>
-                  <AText variant="small" color={palette.muted}>
-                    {`${labels.category(tk.category)} · ${new Intl.DateTimeFormat(dateLocale(i18n.locale), { year: "numeric", month: "short", day: "numeric" }).format(new Date(tk.updated_at))}`}
-                  </AText>
-                </Pressable>
-              ))}
-            </View>
+          {/* web: "Your tickets", one row per ticket with its status at the end */}
+          {state === "ready" ? (
+            <SettingsSection title={t`Your tickets`}>
+              <RowGroup>
+                {tickets.length ? (
+                  tickets.map((tk, i) => (
+                    <NavRow
+                      key={tk._id}
+                      first={i === 0}
+                      icon="chat-circle-dots"
+                      title={tk.subject}
+                      description={`${labels.category(tk.category)} · ${new Intl.DateTimeFormat(dateLocale(i18n.locale), { year: "numeric", month: "short", day: "numeric" }).format(new Date(tk.updated_at))}`}
+                      aside={<Pill tone={tk.status === "Answered" ? "accent" : undefined}>{labels.status(tk.status)}</Pill>}
+                      onPress={() => setSheet(tk._id)}
+                      testID={`support-ticket-${tk._id}`}
+                    />
+                  ))
+                ) : (
+                  <EmptyRow icon="tray">{t`You haven't written to support yet.`}</EmptyRow>
+                )}
+              </RowGroup>
+            </SettingsSection>
           ) : null}
         </View>
       </View>

@@ -10,8 +10,8 @@ import { TextField } from "@/ui/auth/parts";
 
 import { DialogSheet, SHEET_SWAP_MS, useMfaTicket, wait } from "../MfaFlow";
 import { SettingsPage, SettingsSection } from "../parts";
-import { EmptyRow, LoadError, Loading, NavRow, Note, useLoad } from "./profile-parts";
-import { type ListedSession, byLastUsed, isAlreadyClosed, readLastUsed, relativeTime, sessionIcon, sessionTitle } from "./sessions-logic";
+import { EmptyRow, LoadError, Loading, NavRow, useLoad } from "./profile-parts";
+import { type ListedSession, byLastUsed, isAlreadyClosed, readLastUsed, relativeTime, sessionDevice, sessionIcon, sessionTitle } from "./sessions-logic";
 
 type Row = { id: string; name: string; createdAt: number; lastUsed?: number; current: boolean };
 
@@ -140,12 +140,20 @@ export function SessionsPage() {
     }
   };
 
+  // a name made at sign-in reads in the current language (web SessionName)
+  const label = (raw: string) => {
+    const device = sessionDevice(raw);
+    if (!device) return sessionTitle(raw);
+    const { browser: name, os } = device;
+    return t`Zrzur for Web (${name} on ${os})`;
+  };
+
   const outTitle =
     signingOut?.kind === "current"
       ? t`Log out of this device?`
       : signingOut?.kind === "one"
         ? (() => {
-            const sessionName = sessionTitle(signingOut.row.name);
+            const sessionName = label(signingOut.row.name);
             return t`Log out of ${sessionName}?`;
           })()
         : t`Log out of all other sessions?`;
@@ -176,14 +184,12 @@ export function SessionsPage() {
         <Loading testID="sessions-loading" />
       ) : (
         <View style={{ gap: 32 }}>
-          <Note>{t`Devices signed in to your account. Unused ones log out by themselves.`}</Note>
           <SettingsSection title={t`This device`}>
             <RowGroup>
             <NavRow
               first
               icon={sessionIcon(current?.name)}
-              title={t`This device`}
-              description={current ? sessionTitle(current.name) : undefined}
+              title={current ? label(current.name) : t`This device`}
               expanded={open === "current"}
               onPress={() => setOpen(open === "current" ? null : "current")}
               testID="session-current"
@@ -211,7 +217,7 @@ export function SessionsPage() {
                   <NavRow
                     first={i === 0}
                     icon={sessionIcon(row.name)}
-                    title={sessionTitle(row.name)}
+                    title={label(row.name)}
                     description={describe(row)}
                     expanded={open === row.id}
                     onPress={() => setOpen(open === row.id ? null : row.id)}

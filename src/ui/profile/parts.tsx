@@ -413,6 +413,8 @@ export function ProfileAvatar({
       {art ? (
         <Image
           source={{ uri: art }}
+          recyclingKey={art}
+          cachePolicy="memory-disk"
           accessibilityIgnoresInvertColors
           style={{
             position: "absolute",

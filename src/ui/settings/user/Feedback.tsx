@@ -314,7 +314,7 @@ function FeedbackTab() {
       </RowGroup>
       <RowGroup>
         <NavRow first external icon="chat-circle-dots" title={t`Submit feature suggestion`} description={t`Suggest new Zrzur features once the public repository is available.`} onPress={open} />
-        <NavRow external icon="list-numbers" title={t`Feedback`} description={t`Submit feedback`} onPress={open} />
+        <NavRow external icon="list-numbers" title={t`Submit feedback`} onPress={open} />
         <NavRow external icon="bug" title={t`Bug tracker`} description={t`View currently active bug reports here.`} onPress={open} />
       </RowGroup>
       {reporting ? <BugReportSheet onClose={() => setReporting(false)} beta={[]} /> : null}

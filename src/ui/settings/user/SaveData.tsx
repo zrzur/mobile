@@ -1,10 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { View } from "react-native";
-
-import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
@@ -18,24 +14,20 @@ import { SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "./userPrefs";
  */
 export function SaveDataPage() {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const [prefs, setPrefs, ready] = useDevicePrefs(SAVE_DATA_KEY, SAVE_DATA_DEFAULTS);
   return (
     <SettingsPage title={t`Save data`} testID="user-save-data">
-      <View style={{ gap: 12 }}>
-        <AText variant="label" color={palette.muted}>
-          {t`For weak or metered internet. The choice is kept on this device only, so your phone and your computer can differ.`}
-        </AText>
+      <SettingsSection title={t`Save data`} description={t`For weak or metered internet.`}>
         <RowGroup>
           <ControlRow
             first
             icon="cloud-arrow-down"
-            title={t`Save data`}
+            title={t`On this device`}
             description={t`Uses less mobile data. You can load anything with a tap.`}
             control={<Toggle label={t`Save data`} value={prefs.enabled} disabled={!ready} onChange={(enabled) => setPrefs({ enabled })} testID="save-data-toggle" />}
           />
         </RowGroup>
-      </View>
+      </SettingsSection>
       <SettingsSection title={t`What changes while it is on`}>
         <RowGroup>
           <InfoRow first icon="image" text={t`Large pictures wait for a tap. Small ones load as usual.`} />

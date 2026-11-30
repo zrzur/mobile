@@ -77,7 +77,7 @@ export function AppearancePage() {
 
   return (
     <SettingsPage title={t`Appearance`} testID="user-appearance">
-      <SettingsSection title={t`Theme`} description={t`Pick a look, then fine-tune accent, layout and fonts below.`}>
+      <SettingsSection title={t`Theme`}>
         {/* web ThemeLibrary: the theme tiles and Mode share one card */}
         <RowGroup>
           <View accessibilityRole="radiogroup" accessibilityLabel={t`Theme`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 16 }}>
@@ -85,7 +85,7 @@ export function AppearancePage() {
               <ThemeTile key={p.id} preset={p} name={text[p.id].name} description={text[p.id].description} on={p.id === effective} onPress={() => setAppearance({ preset: p.id, mode: p.mode, accent: null })} />
             ))}
           </View>
-          <StackRow icon="circle-half" title={t`Mode`} description={t`System follows your device's light or dark setting.`}>
+          <StackRow icon="circle-half" title={t`Mode`}>
             <Segmented<ThemeMode>
               label={t`Mode`}
               value={appearance.mode}
@@ -100,9 +100,9 @@ export function AppearancePage() {
         </RowGroup>
       </SettingsSection>
 
-      <SettingsSection title={t`Colours`} description={t`Accent colours actions and selection. Outline icons stay muted.`}>
+      <SettingsSection title={t`Colours`}>
         <RowGroup>
-          <StackRow first icon="palette" title={t`Accent colour`} description={t`Buttons, switches, links and selected items.`}>
+          <StackRow first icon="palette" title={t`Accent colour`}>
             <View accessibilityRole="radiogroup" accessibilityLabel={t`Accent colour`} style={{ flexDirection: "row", flexWrap: "wrap" }}>
               {ACCENTS.map((c) => {
                 const on = c.toLowerCase() === accent.toLowerCase();
@@ -152,7 +152,7 @@ export function AppearancePage() {
         </RowGroup>
       </SettingsSection>
 
-      <SettingsSection title={t`Animations`} description={t`Choose how each part of Zrzur moves. The preview shows every change right away.`}>
+      <SettingsSection title={t`Animations`}>
         <RowGroup>
           <StackRow first icon="sparkle" title={t`Use animations`} description={animationHelp}>
             <Segmented<Animations>

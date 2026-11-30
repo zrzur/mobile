@@ -25,3 +25,26 @@ export function formatDay(day: string, locale: string): string {
 /** Achievements shown in the profile's strip (web achievementsShown, full profile) */
 export const ACHIEVEMENTS_SHOWN = 20;
 
+
+/** A Steam profile page that may be opened: steamcommunity.com, https only (web steamProfileUrl) */
+export const steamProfileUrl = (url: string | undefined) => (url && /^https:\/\/steamcommunity\.com(\/[^\s]*)?$/i.test(url) ? url : undefined);
+
+const SERVICE_IMAGE_HOSTS: Record<string, RegExp> = {
+  twitch: /^https:\/\/static-cdn\.jtvnw\.net\//i,
+  github: /^https:\/\/avatars\.githubusercontent\.com\//i,
+};
+
+/** A linked account's picture through the media proxy, or none (web serviceImage) */
+export function serviceImage(proxy: (url: string) => string | undefined, service: string, url: string | undefined) {
+  const host = SERVICE_IMAGE_HOSTS[service];
+  return url && host?.test(url) ? proxy(url) : undefined;
+}
+
+/** "Name#1234" as the name and its number (web splitBattleTag) */
+export function splitBattleTag(tag: string): { name: string; number: string } {
+  const at = tag.lastIndexOf("#");
+  return at > 0 ? { name: tag.slice(0, at), number: tag.slice(at) } : { name: tag, number: "" };
+}
+
+/** Achievements in the strip: 14 on the card, 20 on the full profile (web achievementsShown) */
+export const achievementsShownFor = (size: "card" | "full") => (size === "full" ? 20 : 14);

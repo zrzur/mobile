@@ -249,3 +249,26 @@ export function humanSize(bytes: number): string {
   if (bytes >= 1_000) return `${Math.round(bytes / 1_000)} KB`;
   return `${bytes} B`;
 }
+
+const LOOK_KEYS = ["theme", "name_font", "name_colour", "decoration", "nameplate", "effect", "effect_file"] as const;
+
+/**
+ * The whole style to send when the Look changed. The server keeps the style
+ * as one object, so the parts this page does not edit (name effect, frame,
+ * a design's file, a spectrum of more than two name colours) are kept from
+ * what is saved; a part that did not change keeps its saved form.
+ */
+export function mergeStyle(full: Record<string, unknown>, saved: LookStyle, draft: LookStyle): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...full };
+  const next = cleanStyle(draft);
+  for (const key of LOOK_KEYS) {
+    const same = JSON.stringify(saved[key] ?? null) === JSON.stringify(next[key] ?? null);
+    if (same) continue;
+    if (next[key] === undefined) delete out[key];
+    else out[key] = next[key];
+    // a changed decoration or nameplate leaves its old design file behind
+    if (key === "decoration") delete out.decoration_file;
+    if (key === "nameplate") delete out.nameplate_file;
+  }
+  return out;
+}

@@ -19,10 +19,48 @@ export function byLastUsed<T extends { id: string; createdAt: number }>(sessions
   return [...sessions].sort((a, b) => time(b) - time(a));
 }
 
-/** The device icon the web picks from a session name */
+/** Browser names as people know them; the web's sign-in names hold lower-case ids */
+const BROWSERS: Record<string, string> = {
+  chrome: "Chrome",
+  chromium: "Chromium",
+  crios: "Chrome",
+  edge: "Edge",
+  "edge-chromium": "Edge",
+  "edge-ios": "Edge",
+  firefox: "Firefox",
+  fxios: "Firefox",
+  safari: "Safari",
+  ios: "Safari",
+  "ios-webview": "WebView",
+  opera: "Opera",
+  "opera-mini": "Opera Mini",
+  samsung: "Samsung Internet",
+  yandexbrowser: "Yandex",
+  vivaldi: "Vivaldi",
+  brave: "Brave",
+  electron: "Zrzur",
+};
+
+const SYSTEMS: Record<string, string> = { "Mac OS": "macOS", "Android OS": "Android", "Chrome OS": "ChromeOS" };
+
+/**
+ * The browser and OS in a name the web app made at sign-in, such as "Zrzur
+ * for Web (chrome on Mac OS)" in whatever language was in use then (web
+ * sessionDevice). A name the person chose comes back undefined.
+ */
+export function sessionDevice(name: string): { browser: string; os: string } | undefined {
+  const found = /\(([a-z][\w-]*) \S+ ([^()]+)\)$/u.exec(name.trim());
+  if (!found || name.length > 80) return undefined;
+  const id = found[1];
+  const os = found[2].trim();
+  return { browser: BROWSERS[id.toLowerCase()] ?? id.charAt(0).toUpperCase() + id.slice(1), os: SYSTEMS[os] ?? os };
+}
+
+/** The device icon the web picks, judged by the OS alone ("ios-webview" also runs on a Mac) */
 export function sessionIcon(name: string | undefined): IconName {
   if (!name) return "question";
-  return /android|i(Pad|Phone)?os|mobile/i.test(name) ? "device-mobile" : "desktop";
+  const system = sessionDevice(name)?.os ?? name;
+  return /android|i(Pad|Phone)?os|mobile/i.test(system) ? "device-mobile" : "desktop";
 }
 
 /** Session names show with their first letter upper-cased */

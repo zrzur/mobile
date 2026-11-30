@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Client } from "@zrzur/sdk/solid";
 import { Directory, File, Paths } from "expo-file-system";
 import { useCallback, useEffect, useState } from "react";
+import { describeError } from "@/auth/errorText";
 import { Platform, Share, View } from "react-native";
 
 import { intlLocale } from "@/chat/time";
@@ -9,7 +10,7 @@ import { useClient } from "@/client/ClientProvider";
 import { RowGroup } from "@/ui/app/parts";
 
 import { useMfaTicket } from "../MfaFlow";
-import { ControlRow, SettingsPage, SettingsSection, SmallButton } from "../parts";
+import { ControlRow, InlineError, SettingsPage, SmallButton } from "../parts";
 import { type DataExportInfo, DATA_EXPORT_PATH, canRequest, contactOf, waitParts } from "./mydata-logic";
 import { OutlinedButton, Pill, Toast, useLoad, useToast } from "./profile-parts";
 
@@ -57,16 +58,27 @@ export function MyDataPage() {
   const [busy, setBusy] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
-  // refetched every 5 s while the copy is being prepared
+  const [error, setError] = useState<string>();
+  // the wait counts down here, from when the answer came (web: every 5 s);
+  // a copy being prepared is fetched again on the same beat
   const pending = info?.status === "pending";
+  const [elapsed, setElapsed] = useState(0);
   useEffect(() => {
-    if (!pending) return;
-    const timer = setInterval(() => void load(), 5000);
-    return () => clearInterval(timer);
-  }, [pending, load]);
+    // counted from this answer: a new one starts the wait again
+    const start = Date.now();
+    const timer = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - start) / 1000));
+      if (pending) void load();
+    }, 5000);
+    return () => {
+      clearInterval(timer);
+      setElapsed(0);
+    };
+  }, [info, pending, load]);
 
   const request = async () => {
     setBusy(true);
+    setError(undefined);
     try {
       const ticket = await mfa.request();
       if (!ticket) return;
@@ -74,7 +86,8 @@ export function MyDataPage() {
       if (next && typeof next === "object" && "status" in next) setInfo(next);
       else await load();
       showToast(t`We're preparing your copy.`);
-    } catch {
+    } catch (err) {
+      setError(describeError(err));
       await load();
     } finally {
       setBusy(false);
@@ -93,36 +106,35 @@ export function MyDataPage() {
   };
 
   const contact = contactOf(info ?? undefined);
-  const wait = waitParts(info?.next_request_in_seconds ?? 0);
+  const secondsLeft = Math.max(0, (info?.next_request_in_seconds ?? 0) - elapsed);
+  const wait = waitParts(secondsLeft);
   const h = wait.hours;
   const m = wait.minutes;
-  const waiting = !!info && !pending && info.next_request_in_seconds > 0;
+  const waiting = !!info && !pending && secondsLeft > 0;
   const requestText = pending
     ? t`Your copy is being prepared. This page updates by itself.`
     : waiting
       ? t`You can ask again in ${h} h ${m} min.`
-      : t`We prepare it in the background and e-mail you when it's ready. You can ask once every 24 hours.`;
+      : t`A ZIP file, sent by e-mail. Once every 24 hours.`;
   const datetime = info?.expires_at
     ? new Intl.DateTimeFormat(intlLocale(i18n.locale), { dateStyle: "medium", timeStyle: "short" }).format(new Date(info.expires_at))
     : "";
 
   return (
     <SettingsPage title={t`My data`} testID="settings-my-data" footer={<Toast text={toast} testID="my-data-toast" />}>
-      <SettingsSection
-        title={t`My data`}
-        description={t`Get a ZIP file with your account, profile, messages you sent, files you uploaded, servers, purchases, reports you filed, support requests and settings.`}
-      >
+      {/* the page's own title says "My data" (web: a section without a heading) */}
+      <View style={{ gap: 8 }}>
         <RowGroup>
           <ControlRow
             first
             icon="download-simple"
-            title={t`Request a copy`}
+            title={t`A copy of your data`}
             description={requestText}
-            control={<SmallButton primary label={t`Request a copy`} onPress={() => void request()} disabled={!info || busy || !canRequest(info)} testID="my-data-request" />}
+            control={<SmallButton primary label={t`Request a copy`} onPress={() => void request()} disabled={!info || busy || !canRequest(info) || secondsLeft > 0} testID="my-data-request" />}
           />
           {failed ? (
             <ControlRow
-              icon="warning-circle"
+              icon="warning"
               title={t`This page couldn't load`}
               description={t`Check your connection and try again.`}
               control={<OutlinedButton label={t`Try again`} onPress={() => void load()} testID="my-data-retry" />}
@@ -131,16 +143,16 @@ export function MyDataPage() {
           {info?.status === "failed" ? <ControlRow icon="warning" title={t`It didn't work`} description={t`We couldn't prepare your copy. Ask again, or write to ${contact} and we will answer within one month.`} control={null} /> : null}
           {info?.status === "ready" ? (
             <ControlRow
-              icon="check-circle"
+              icon="download-simple"
               title={t`Your copy is ready`}
               description={t`Available until ${datetime}. Then the file is deleted.`}
-              control={
-                <View style={{ alignItems: "flex-end", gap: 8 }}>
-                  <Pill label={t`Ready`} tone="success" />
-                  <OutlinedButton label={t`Download`} onPress={() => void download()} busy={downloading} testID="my-data-download" />
-                </View>
-              }
+              control={<OutlinedButton label={t`Download`} onPress={() => void download()} busy={downloading} disabled={busy} testID="my-data-download" />}
             />
+          ) : null}
+          {info?.status === "ready" ? (
+            <View style={{ paddingHorizontal: 16, paddingBottom: 12 }}>
+              <Pill label={t`Ready`} tone="success" />
+            </View>
           ) : null}
           <ControlRow
             icon="info"
@@ -149,7 +161,8 @@ export function MyDataPage() {
             control={null}
           />
         </RowGroup>
-      </SettingsSection>
+        <InlineError message={error} />
+      </View>
       {mfa.element}
     </SettingsPage>
   );

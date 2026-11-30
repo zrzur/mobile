@@ -77,7 +77,11 @@ export function LanguagePage() {
 
   return (
     <SettingsPage title={t`Language`} testID="user-language">
-      <SettingsSection title={t`Language`} description={t`Untranslated text falls back to English.`}>
+      {/* the page is "Language" already: the box has only its note (web) */}
+      <View style={{ gap: 8 }}>
+        <AText variant="smallLoose" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
+          {t`Untranslated text falls back to English.`}
+        </AText>
         <RowGroup>
           <Pressable
             testID="language-trigger"
@@ -151,7 +155,7 @@ export function LanguagePage() {
             </View>
           ) : null}
         </RowGroup>
-      </SettingsSection>
+      </View>
 
       <SettingsSection title={t`Date and time`}>
         <RowGroup>

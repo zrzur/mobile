@@ -24,26 +24,37 @@ import { useInk } from "./parts";
 import { ACHIEVEMENTS_SHOWN, formatDay, steamImage, steamStoreUrl } from "./steam";
 
 /**
- * A Steam picture, or the name's first letter in its place when there is
- * none or it fails. `wide` takes a game header's shape (460 × 215).
+ * A Steam picture (or another service's, already through the proxy as
+ * `src`), or the name's first letter in its place when there is none or it
+ * fails. `wide` takes a game header's shape (460 × 215); without a header
+ * the game's small `icon` stands large on a blurred copy of itself before
+ * the letter (web SteamTile IconStage).
  */
-export function SteamTile({ url, name, size = 32, round, wide, ground, ink }: { url?: string; name: string; size?: number; round?: boolean; wide?: boolean; ground?: string; ink?: string }) {
+export function SteamTile({ url, src: given, icon, name, size = 32, round, wide, ground, ink }: { url?: string; src?: string; icon?: string; name: string; size?: number; round?: boolean; wide?: boolean; ground?: string; ink?: string }) {
   const client = useClient();
   const profile = useInk();
   const [failed, setFailed] = useState(false);
-  const src = failed ? undefined : steamImage((u) => client.proxyFile(u), url);
+  const [iconFailed, setIconFailed] = useState(false);
+  const proxy = (u: string) => client.proxyFile(u);
+  const src = failed ? undefined : (given ?? steamImage(proxy, url));
+  const stage = wide && !src && !iconFailed ? steamImage(proxy, icon) : undefined;
   const letter = Array.from(name.trim())[0]?.toUpperCase() ?? "?";
   const box = wide ? { width: "100%" as const, aspectRatio: 460 / 215 } : { width: size, height: size };
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={{ ...box, borderRadius: wide ? 0 : round ? radius.full : radius.xs, overflow: "hidden", backgroundColor: ground ?? profile.chipPressed, alignItems: "center", justifyContent: "center" }}
+      style={{ ...box, borderRadius: wide ? 0 : round ? radius.full : radius.xs, overflow: "hidden", backgroundColor: ground ?? profile.chip, alignItems: "center", justifyContent: "center" }}
     >
       {src ? (
-        <Image source={{ uri: src }} style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setFailed(true)} />
+        <Image source={{ uri: src }} recyclingKey={src} cachePolicy="memory-disk" style={{ width: "100%", height: "100%" }} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setFailed(true)} />
+      ) : stage ? (
+        <>
+          <Image source={{ uri: stage }} blurRadius={18} style={{ position: "absolute", top: "-20%", bottom: "-20%", start: "-20%", end: "-20%", opacity: 0.55 }} contentFit="cover" accessibilityIgnoresInvertColors />
+          <Image source={{ uri: stage }} style={{ width: 64, height: 64, borderRadius: radius.xs }} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setIconFailed(true)} />
+        </>
       ) : (
-        <AText variant={wide ? "titleTight" : size >= 32 ? "bodyTight" : "micro"} weight="semibold" color={ink ?? profile.ink2}>
+        <AText variant={wide ? "titleTight" : size >= 32 ? "bodyTight" : "micro"} weight="semibold" color={ink ?? profile.ink}>
           {letter}
         </AText>
       )}
@@ -80,6 +91,10 @@ export function AchievementStrip({ achievements }: { achievements: SteamAchievem
 
 const RANKS = ["#E9C46A", "#D6DBE4", "#D99A6C"];
 const RANK_INK = "#1A1206";
+// Steam's own colours, the same in both themes (brand art, not app chrome)
+const STEAM_BLUE = "#1B2838";
+const STEAM_INK = "#C7D5E0";
+const STEAM_RING = "rgba(102,192,244,0.45)";
 const ALL = "all";
 
 /**
@@ -116,8 +131,9 @@ export function SteamGamesSheet({ games, visible, onClose }: { games: ProfileGam
       </AText>
       <View onLayout={(e: LayoutChangeEvent) => setWidth(Math.floor(e.nativeEvent.layout.width))} style={{ gap: 24 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-          <View style={{ borderRadius: radius.full, borderWidth: 2, borderColor: "rgba(102,192,244,0.45)" }}>
-            <SteamTile name={games.display_name} size={48} round ground="#1B2838" ink="#C7D5E0" />
+          {/* the account's letter on Steam's own deep blue (web SteamGames Avatar) */}
+          <View style={{ borderRadius: radius.full, borderWidth: 2, borderColor: STEAM_RING }}>
+            <SteamTile name={games.display_name} size={48} round ground={STEAM_BLUE} ink={STEAM_INK} />
           </View>
           <View style={{ flex: 1, minWidth: 160 }}>
             <AText autoDir variant="subheading" weight="semibold" color={palette.fg} numberOfLines={1}>
@@ -150,10 +166,10 @@ export function SteamGamesSheet({ games, visible, onClose }: { games: ProfileGam
                           accessibilityHint={store ? t`Open in the Steam store` : undefined}
                           disabled={!store}
                           onPress={() => store && openLink(store)}
-                          style={({ pressed }) => ({ width: card, overflow: "hidden", borderRadius: radius.md, borderWidth: 1, borderColor: pressed ? palette.borderStrong : palette.borderSubtle, backgroundColor: pressed ? palette.navSelected : palette.field })}
+                          style={({ pressed }) => ({ width: card, overflow: "hidden", borderRadius: radius.md, borderWidth: 1, borderColor: pressed ? palette.borderStrong : palette.divider, backgroundColor: pressed ? palette.navSelected : palette.field })}
                         >
                           <View>
-                            <SteamTile url={item.header_url ?? item.icon_url} name={item.name} wide ground={palette.tonal} ink={palette.fg2} />
+                            <SteamTile url={item.header_url} icon={item.icon_url} name={item.name} wide ground={palette.tonal} ink={palette.fg2} />
                             {index < 3 ? (
                               <View accessibilityElementsHidden style={{ position: "absolute", top: 8, start: 8, minWidth: 24, height: 24, paddingHorizontal: 6, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: RANKS[index] }}>
                                 <AText variant="caption" weight="bold" color={RANK_INK} style={{ fontVariant: ["tabular-nums"] }}>
@@ -167,7 +183,7 @@ export function SteamGamesSheet({ games, visible, onClose }: { games: ProfileGam
                               {item.name}
                             </AText>
                             {item.achievements_total ? (
-                              <View style={{ height: 4, marginVertical: 4, borderRadius: radius.full, backgroundColor: palette.borderSubtle, overflow: "hidden" }}>
+                              <View style={{ height: 4, marginVertical: 4, borderRadius: radius.full, backgroundColor: palette.divider, overflow: "hidden" }}>
                                 <View style={{ width: `${share}%`, height: "100%", borderRadius: radius.full, backgroundColor: palette.online }} />
                               </View>
                             ) : null}
@@ -219,7 +235,7 @@ export function SteamGamesSheet({ games, visible, onClose }: { games: ProfileGam
             {/* each achievement is its own box (web 832116c7) */}
             <View style={{ gap: 8 }}>
               {achievements.map((a, i) => (
-                <View key={`${a.appid}-${a.name}-${i}`} testID="steam-achievement" style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+                <View key={`${a.appid}-${a.name}-${i}`} testID="steam-achievement" style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.divider, backgroundColor: palette.field }}>
                   <SteamTile url={a.icon_url} name={a.name} size={40} ground={palette.tonal} ink={palette.fg2} />
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1}>
@@ -240,7 +256,7 @@ export function SteamGamesSheet({ games, visible, onClose }: { games: ProfileGam
           </View>
         ) : null}
 
-        <AText variant="caption" color={palette.fg2} style={{ paddingTop: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
+        <AText variant="caption" color={palette.fg2} style={{ paddingTop: 16, borderTopWidth: 1, borderTopColor: palette.divider }}>
           {t`From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners.`}
         </AText>
       </View>
