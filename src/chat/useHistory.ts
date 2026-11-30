@@ -1,9 +1,11 @@
-import type { Channel, Message } from "@zrzur/sdk/solid";
+import type { Channel, Client, Message } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { batch } from "solid-js";
 
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { type Emitter, useSdkEvent } from "@/sdk/bridge";
 
+import { type RawPage, cachedPage, savePage } from "./messageCache";
 import { addLive, addNewer, addOlder, catchUp, emptyWindow, fromLatest, fromNearby, type HistoryWindow, landingId, PAGE, removeId } from "./history";
 
 type MessageEvents = {
@@ -14,14 +16,47 @@ type MessageEvents = {
 const MAX = 400;
 const ids = (list: Message[]) => list.map((m) => m.id);
 
-async function fetchPage(channel: Channel, target?: string): Promise<{ win: HistoryWindow; landing?: string }> {
+/**
+ * Put a raw page into the client's store. A message the store already has
+ * (from the phone's cache, or an older visit) takes the fresh copy, so edits
+ * made meanwhile show; the SDK's own getOrCreate would keep the old one.
+ */
+function hydratePage(client: Client, page: RawPage, fresh: boolean): string[] {
+  type Store = { has(id: string): boolean; isPartial(id: string): boolean; getOrCreate(id: unknown, data: unknown): unknown; hydrate(type: string, context: unknown, data: unknown): unknown; updateUnderlyingObject(id: string, value: unknown): void };
+  const messages = client.messages as unknown as Store;
+  const users = client.users as unknown as Store;
+  const members = client.serverMembers as unknown as Store;
+  return batch(() => {
+    for (const u of page.users) users.getOrCreate(u._id, u);
+    for (const m of page.members ?? []) members.getOrCreate(m._id, m);
+    return page.messages.map((m) => {
+      if (fresh && messages.has(m._id) && !messages.isPartial(m._id)) messages.updateUnderlyingObject(m._id, messages.hydrate("message", client, m));
+      else messages.getOrCreate(m._id, m);
+      return m._id;
+    });
+  });
+}
+
+async function fetchPage(client: Client, channel: Channel, target?: string): Promise<{ win: HistoryWindow; landing?: string }> {
   if (target) {
     const { messages } = await channel.fetchMessagesWithUsers({ nearby: target, limit: PAGE });
     const win = fromNearby(ids(messages), target, PAGE);
     return { win, landing: landingId(win, target) };
   }
-  const { messages } = await channel.fetchMessagesWithUsers({ limit: PAGE, sort: "Latest" });
-  return { win: fromLatest(ids(messages), PAGE) };
+  // the newest page, read raw so the phone can keep a copy for next time
+  const page = (await client.api.get(`/channels/${channel.id}/messages` as never, { limit: PAGE, sort: "Latest", include_users: true } as never)) as unknown as RawPage;
+  const owner = client.user?.id;
+  if (owner) void savePage(owner, channel.id, page);
+  return { win: fromLatest(hydratePage(client, page, true), PAGE) };
+}
+
+/** The newest page as the phone last saw it, for an instant first frame */
+async function cachedWindow(client: Client, channel: Channel): Promise<HistoryWindow | undefined> {
+  const owner = client.user?.id;
+  if (!owner) return undefined;
+  const page = await cachedPage(owner, channel.id);
+  if (!page?.messages.length) return undefined;
+  return fromLatest(hydratePage(client, page, false), PAGE);
 }
 
 /**
@@ -47,7 +82,7 @@ export function useHistory(channel: Channel | undefined, around?: string) {
       if (!channel) return;
       busy.current = true;
       try {
-        const page = await fetchPage(channel, target);
+        const page = await fetchPage(client, channel, target);
         setWin(page.win);
         setError(null);
         return page.landing;
@@ -58,7 +93,7 @@ export function useHistory(channel: Channel | undefined, around?: string) {
         setLoading(false);
       }
     },
-    [channel],
+    [channel, client],
   );
 
   // first load: the newest page, or around the message the link points at
@@ -67,7 +102,16 @@ export function useHistory(channel: Channel | undefined, around?: string) {
     if (!channel) return;
     let alive = true;
     busy.current = true;
-    fetchPage(channel, around)
+    // the saved copy first (no link target): the channel opens with its messages at once
+    if (!around)
+      void cachedWindow(client, channel)
+        .then((cached) => {
+          if (!alive || !cached || winRef.current.ids.length) return;
+          setWin(cached);
+          setLoading(false);
+        })
+        .catch(() => {});
+    fetchPage(client, channel, around)
       .then((page) => {
         if (!alive) return;
         setWin(page.win);
@@ -82,7 +126,7 @@ export function useHistory(channel: Channel | undefined, around?: string) {
     return () => {
       alive = false;
     };
-  }, [channel, around]);
+  }, [channel, around, client]);
 
   const loadOlder = useCallback(async () => {
     const w = winRef.current;
