@@ -22,7 +22,7 @@ import { MentionDot } from "./railMarks";
 import { AText } from "../kit/Text";
 import { Icon, type IconName } from "../Icon";
 import { PressScale } from "../kit/Press";
-import { ConversationList } from "./ConversationList";
+import { HomeSidebar } from "../home/HomeSidebar";
 import { Rail } from "./Rail";
 import { ServerSheet } from "../server/ServerSheet";
 import { ServerFirstOpen } from "../onboarding/ServerFirstOpen";
@@ -284,7 +284,7 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
               onInvite={() => router.push({ pathname: "/invite/[serverId]", params: { serverId } })}
             />
           ) : (
-            <ConversationList onAddFriend={() => router.push("/friends?add=1")} onCreateGroup={() => router.push("/new-group")} />
+            <HomeSidebar onCreateGroup={() => router.push("/new-group")} />
           )}
         </View>
       )}

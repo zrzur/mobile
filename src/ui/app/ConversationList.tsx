@@ -45,7 +45,8 @@ import { radius } from "@/theme/tokens";
  */
 export const foldSearch = foldText;
 
-function conversationName(c: Channel) {
+/** A conversation's name: the person's for a DM, the group's own otherwise */
+export function conversationName(c: Channel) {
   return c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.name;
 }
 
@@ -86,7 +87,7 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
  * Marks an official account next to its name (web OfficialLabel, BadgeTag):
  * 20 px, the surface fill and border, 12/600
  */
-function OfficialLabel() {
+export function OfficialLabel() {
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
