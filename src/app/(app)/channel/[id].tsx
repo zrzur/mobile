@@ -409,6 +409,7 @@ export default function ChannelScreen() {
             <ChannelHeaderActions
               channelId={id}
               wide={layoutKind !== "phone"}
+              searchField={layoutKind === "desktop"}
               members={
                 members ? (
                   <HeaderButton

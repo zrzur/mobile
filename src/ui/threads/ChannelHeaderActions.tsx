@@ -1,12 +1,16 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert, Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { GroupRow, HeaderButton, RowGroup, Sheet } from "@/ui/app/parts";
 import { openMemberList } from "@/ui/profile/ProfileSheet";
+import { useTheme } from "@/theme/ThemeProvider";
+import { radius } from "@/theme/tokens";
+import { Icon } from "@/ui/Icon";
+import { AText } from "@/ui/kit/Text";
 import type { DetailsTab } from "@/ui/search/detailsTabs";
 
 import { StartThreadHost } from "./StartThreadSheet";
@@ -36,6 +40,7 @@ export function ChannelHeaderActions({
   videoCall,
   wide,
   members,
+  searchField,
 }: {
   channelId: string;
   onNotifications?: () => void;
@@ -44,6 +49,8 @@ export function ChannelHeaderActions({
   wide?: boolean;
   /** the member list button, placed before Search */
   members?: ReactNode;
+  /** a desktop-wide window: Search is a field, not an icon (web SearchBox, 200 × 32) */
+  searchField?: boolean;
 }) {
   const { t } = useLingui();
   const selfId = useSelfId();
@@ -100,6 +107,7 @@ export function ChannelHeaderActions({
       node: (first) => <GroupRow first={first} testID="header-more-settings" icon="gear-six" label={t`Channel settings`} chevron onPress={fromMore(() => router.push({ pathname: "/channel-settings/[id]", params: { id: channelId } }))} />,
     });
 
+  const search = () => router.push({ pathname: "/search/[id]", params: { id: channelId } });
   if (wide) {
     const settings = () => router.push({ pathname: "/channel-settings/[id]", params: { id: channelId } });
     return (
@@ -112,7 +120,11 @@ export function ChannelHeaderActions({
         {canListThreads ? <HeaderButton testID="header-threads" icon="chat-circle" label={t`Threads`} onPress={() => details("threads")} /> : null}
         {!dm ? <HeaderButton testID="header-pins" icon="push-pin" label={t`Pinned messages`} onPress={() => details("pins")} /> : null}
         {members}
-        <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id: channelId } })} />
+        {searchField ? (
+          <SearchBox label={t`Search`} onPress={search} />
+        ) : (
+          <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search messages`} onPress={search} />
+        )}
         {canListThreads ? <StartThreadHost channelId={channelId} /> : null}
       </View>
     );
@@ -133,5 +145,42 @@ export function ChannelHeaderActions({
       ) : null}
       {canListThreads ? <StartThreadHost channelId={channelId} /> : null}
     </View>
+  );
+}
+
+/** The header's search on a desktop-wide window: a field that opens the search page (web SearchBox) */
+function SearchBox({ label, onPress }: { label: string; onPress: () => void }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable
+      testID="header-search"
+      accessibilityRole="search"
+      accessibilityLabel={label}
+      onPress={onPress}
+      // 44 px to tap, the 32 px field drawn inside
+      style={{ minHeight: 44, justifyContent: "center", marginStart: 4 }}
+    >
+      {({ hovered }) => (
+        <View
+          style={{
+            width: 200,
+            height: 32,
+            paddingHorizontal: 10,
+            borderRadius: radius.md,
+            borderWidth: 1,
+            borderColor: hovered ? palette.borderStrong : palette.borderSubtle,
+            backgroundColor: palette.field,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+          }}
+        >
+          <AText variant="label" color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
+            {label}
+          </AText>
+          <Icon name="magnifying-glass" size="md" color={palette.iconMuted} />
+        </View>
+      )}
+    </Pressable>
   );
 }
