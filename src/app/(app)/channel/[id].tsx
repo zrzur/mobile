@@ -45,6 +45,8 @@ import { ConfirmDialog } from "@/ui/settings/parts";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 import { TicketBar } from "@/ui/server/tickets/TicketBar";
 import { OfficialBanner } from "@/ui/threads/OfficialBanner";
+import { MessageRequestBar } from "@/ui/shield/MessageRequestBar";
+import { useIsRequest } from "@/ui/shield/store";
 import { startCall } from "@/voice";
 import { radius } from "@/theme/tokens";
 import { JumpToPresent } from "@/chat/JumpToPresent";
@@ -166,6 +168,8 @@ export default function ChannelScreen() {
   const client = useClient();
   const selfId = useSelfId();
   const channel = useChannel(id);
+  // Zrzur Shield: a conversation someone who isn't a friend started (web MessageRequestBar)
+  const messageRequest = useIsRequest(channel);
   const head = useFields(channel, (c) => ({
     type: c.type,
     name: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.type === "SavedMessages" ? "" : c.name,
@@ -473,6 +477,7 @@ export default function ChannelScreen() {
             />
           ) : (
             <>
+              {channel && messageRequest && !head?.official ? <MessageRequestBar channel={channel} /> : null}
               {head?.official ? null : <ComposerInfo channel={channel} onToast={showToast} />}
               {channel && head?.official ? (
                 <OfficialBanner channel={channel} />

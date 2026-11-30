@@ -16,6 +16,12 @@ import { foldText } from "@/ui/find/fold";
 import { nextUnread } from "@/ui/find/switcher";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { FirstScreen, useFirstRun } from "@/ui/home/FirstScreen";
+import { Decorated, StyledName } from "@/ui/designs/parts";
+import { decorationUrl, userStyleOf } from "@/ui/designs/style";
+import { useCdn } from "@/ui/invite/media";
+import { Icon } from "@/ui/kit";
+import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
+import { noteDirectMessages, useRequestIds } from "@/ui/shield/store";
 
 import { Avatar } from "../Avatar";
 import { AText } from "../kit/Text";
@@ -75,6 +81,27 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
   );
 });
 
+/**
+ * Marks an official account next to its name (web OfficialLabel, BadgeTag):
+ * 20 px, the surface fill and border, 12/600
+ */
+function OfficialLabel() {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  return (
+    <View
+      accessible
+      accessibilityLabel={t`Official`}
+      style={{ flexDirection: "row", alignItems: "center", gap: 4, height: 20, paddingHorizontal: 4, borderRadius: radius.sm, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: palette.tonal, flexShrink: 0 }}
+    >
+      <Icon name="shield-check" size="xs" color={palette.fg} />
+      <AText variant="caption" weight="semibold" color={palette.fg} maxFontSizeMultiplier={1.2}>
+        {t`Official`}
+      </AText>
+    </View>
+  );
+}
+
 /** A conversation's mention count: 20 px, 6 px sides, 11/700 (web HomeSidebarPhone Unread) */
 function ConversationCount({ count }: { count: number }) {
   const { palette } = useTheme();
@@ -96,6 +123,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const { palette } = useTheme();
   const channel = useChannel(id);
   const { store, options, now } = useNotificationOptions();
+  const cdn = useCdn();
   const muted = muteActive(options.channel_mutes[id], now);
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
@@ -108,6 +136,9 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       name: conversationName(c),
       icon: c.type === "DirectMessage" ? user?.avatarURL : c.iconURL,
       presence: user?.presence,
+      // official accounts are the system, not people: no online dot (web HomeSidebarPhone)
+      official: c.type === "DirectMessage" && !!user?.official,
+      style: c.type === "DirectMessage" && user ? userStyleOf(user) : undefined,
       status: user?.status?.text,
       members: c.recipientIds?.size ?? 0,
       preview: text ? (last?.authorId === selfId ? t`You: ${text}` : text) : "",
@@ -186,12 +217,29 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
         backgroundColor: active ? palette.field : "transparent",
       }}
     >
-      <Avatar url={fields.icon} name={fields.name} size={44} square={!fields.dm} presence={fields.dm ? (fields.presence as never) : undefined} />
+      {fields.dm ? (
+        // the person's avatar decoration round the picture (web AvatarDecoration)
+        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn) : undefined}>
+          <Avatar url={fields.icon} name={fields.name} size={44} presence={fields.official ? undefined : (fields.presence as never)} />
+        </Decorated>
+      ) : (
+        <Avatar url={fields.icon} name={fields.name} size={44} square />
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
-            {fields.name}
-          </AText>
+          {fields.dm ? (
+            // the name in the person's own font and colour (web nameStyle)
+            <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
+              <View style={{ flexShrink: 1, minWidth: 0 }}>
+                <StyledName text={fields.name} style={fields.style} variant="bodyLarge" color={palette.fg} />
+              </View>
+              {fields.official ? <OfficialLabel /> : null}
+            </View>
+          ) : (
+            <AText autoDir variant="bodyLarge" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+              {fields.name}
+            </AText>
+          )}
           <AText variant="caption" color={palette.muted}>
             {listTime(i18n, new Date(fields.time))}
           </AText>
@@ -275,10 +323,15 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
     const before = client.channels.size;
     const dms = await client.api.get("/users/dms");
     for (const c of dms) client.channels.getOrCreate(c._id, c);
+    // the SDK drops the message request marks: Zrzur Shield reads them here
+    noteDirectMessages(client, dms as unknown[]);
     return client.channels.size !== before;
   });
 
-  const shown = useMemo(() => {
+  // Zrzur Shield: requests wait in their own group above the conversations
+  const requests = useRequestIds(ids);
+  const requestKey = [...requests].join(",");
+  const matched = useMemo(() => {
     const q = foldSearch(query.trim());
     if (!q) return ids;
     return ids.filter((id) => {
@@ -286,6 +339,10 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       return c ? foldSearch(conversationName(c)).includes(q) : false;
     });
   }, [ids, query, client]);
+  const [shown, requestIds] = useMemo(() => {
+    const waiting = new Set(requestKey ? requestKey.split(",") : []);
+    return [matched.filter((id) => !waiting.has(id)), matched.filter((id) => waiting.has(id))];
+  }, [matched, requestKey]);
 
   const header = (
     <View>
@@ -316,10 +373,15 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
           </ScrollView>
         </>
       ) : null}
+      <MessageRequestsGroup count={requestIds.length}>
+        {requestIds.map((id) => (
+          <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
+        ))}
+      </MessageRequestsGroup>
       <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
         {t`Conversations`}
       </AText>
-      {shown.length === 0 && !(firstRun && !query) ? (
+      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) ? (
         <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`

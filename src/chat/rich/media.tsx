@@ -9,6 +9,7 @@ import { useAppActive, usePlaybackOwner, useRowVisible, useStillMotion, useVideo
 import { callActive } from "@/media/playback";
 import { VideoPoster } from "@/media/poster";
 import { useTheme } from "@/theme/ThemeProvider";
+import { ShieldedMedia, useMediaShield } from "@/ui/shield/ShieldedMedia";
 
 import { mediaBox } from "./embeds";
 import { radius as radii } from "@/theme/tokens";
@@ -46,7 +47,9 @@ export function SizedImage({
   const { palette } = useTheme();
   const { t } = useLingui();
   const box = mediaBox(width, height, room);
+  const shield = useMediaShield();
   return (
+    <ShieldedMedia shield={shield} kind="image" uri={uri} width={box.width} height={box.height} radius={radius}>
     <Pressable
       testID={testID}
       accessibilityRole="imagebutton"
@@ -65,6 +68,7 @@ export function SizedImage({
         transition={0}
       />
     </Pressable>
+    </ShieldedMedia>
   );
 }
 
@@ -84,7 +88,9 @@ export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }:
     height = maxHeight;
     width = height * ratio;
   }
+  const shield = useMediaShield();
   return (
+    <ShieldedMedia shield={shield} kind="image" uri={uri} width={Math.round(width)} height={Math.round(height)} radius={radius}>
     <Image
       source={{ uri }}
       accessibilityIgnoresInvertColors
@@ -100,6 +106,7 @@ export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }:
         if (Math.abs(next - ratio) > 0.01) setRatio(next);
       }}
     />
+    </ShieldedMedia>
   );
 }
 
@@ -107,10 +114,22 @@ export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }:
 export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number; onPress?: () => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
+  const shield = useMediaShield();
+  // Zrzur Shield: too small for the cover's words; blurred until pressed, or left out
+  const [shown, setShown] = useState<string | undefined>();
+  if (shield === "block") return null;
+  const covered = shield === "blur" && shown !== uri;
   return (
-    <Pressable accessibilityRole="imagebutton" accessibilityLabel={t`Image`} disabled={!onPress} onPress={onPress}>
+    <Pressable
+      accessibilityRole="imagebutton"
+      accessibilityLabel={covered ? t`Show` : t`Image`}
+      accessibilityHint={covered ? t`Zrzur Shield blurred this because it's from someone who isn't your friend.` : undefined}
+      disabled={!covered && !onPress}
+      onPress={covered ? () => setShown(uri) : onPress}
+    >
       <Image
         source={{ uri }}
+        blurRadius={covered ? 32 : undefined}
         style={{ width: size, height: size, borderRadius: radii.sm, backgroundColor: palette.field }}
         contentFit="cover"
         cachePolicy="memory-disk"
@@ -185,7 +204,6 @@ export function LazyVideo({
   onLongPress?: () => void;
   testID?: string;
 }) {
-  const { t } = useLingui();
   const [started, setStarted] = useState(gif);
   // a recycled list cell may hand this component another message's video:
   // it must not arrive already started (and play with sound)
@@ -195,6 +213,36 @@ export function LazyVideo({
     setStarted(gif);
   }
   const box = mediaBox(width, height, room);
+  const shield = useMediaShield();
+  const frame = <LazyVideoFrame uri={uri} box={box} started={started} onStart={() => setStarted(true)} onLongPress={onLongPress} testID={testID} gif={gif} />;
+  // Zrzur Shield: the player (and a GIF's loop) waits under the cover until Show
+  return shield ? (
+    <ShieldedMedia shield={shield} kind="video" uri={uri} width={box.width} height={box.height} radius={radii.lg}>
+      {frame}
+    </ShieldedMedia>
+  ) : (
+    frame
+  );
+}
+
+function LazyVideoFrame({
+  uri,
+  box,
+  started,
+  onStart,
+  onLongPress,
+  testID,
+  gif,
+}: {
+  uri: string;
+  box: { width: number; height: number };
+  started: boolean;
+  onStart: () => void;
+  onLongPress?: () => void;
+  testID?: string;
+  gif: boolean;
+}) {
+  const { t } = useLingui();
   if (started) {
     return (
       <View testID={testID}>
@@ -207,7 +255,7 @@ export function LazyVideo({
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={t`Play`}
-      onPress={() => setStarted(true)}
+      onPress={onStart}
       onLongPress={onLongPress}
       delayLongPress={300}
       style={{ width: box.width, height: box.height }}

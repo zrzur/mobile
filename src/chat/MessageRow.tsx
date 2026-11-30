@@ -50,6 +50,8 @@ import { withAlpha } from "./rich/parts";
 import { fitMessageMedia } from "./mediaSize";
 import { authorInk } from "./nameInk";
 import { RollingCount } from "./reactions/RollingCount";
+import { ShieldedMedia } from "@/ui/shield/ShieldedMedia";
+import { useMediaShieldFor } from "@/ui/shield/store";
 
 type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string };
 
@@ -197,8 +199,10 @@ function viewerItems(files: Attachment[], source: Source): MessageViewerItem[] {
   return files.filter((f) => f.url).map((f) => ({ id: f.id, url: f.url!, name: f.name, kind: f.kind, width: f.width, height: f.height, size: f.size, ...source }));
 }
 
-function Attachments({ files, source, onHold }: { files: Attachment[]; source: Source; onHold?: (fileId: string) => void }) {
+function Attachments({ files, source, message, onHold }: { files: Attachment[]; source: Source; message: Message; onHold?: (fileId: string) => void }) {
   const { palette } = useTheme();
+  // Zrzur Shield: pictures from someone who isn't a friend, in DMs (web)
+  const shield = useMediaShieldFor(message);
   const { width } = useWindowDimensions();
   const reduce = useReduceMotion();
   const max = Math.min(420, width - 12 * 2 - 48 - 8);
@@ -213,7 +217,8 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
           // the whole picture in 420 × 420, small ones scaled up to 160 × 120 (web mediaSize.ts)
           const box = fitMessageMedia(f.width, f.height, max);
           return (
-            <Pressable key={f.id} testID={`attachment-${f.id}`} accessibilityRole="imagebutton" accessibilityLabel={f.name} onPress={() => open(f.id)} onLongPress={onHold ? () => onHold(f.id) : undefined} delayLongPress={MENU_DELAY}>
+            <ShieldedMedia key={f.id} shield={shield} kind={f.kind} uri={f.url} width={box.width} height={box.height}>
+            <Pressable testID={`attachment-${f.id}`} accessibilityRole="imagebutton" accessibilityLabel={f.name} onPress={() => open(f.id)} onLongPress={onHold ? () => onHold(f.id) : undefined} delayLongPress={MENU_DELAY}>
               {f.kind === "image" ? (
                 <Image
                   source={{ uri: f.url }}
@@ -228,6 +233,7 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
                 <VideoPoster uri={f.url} width={box.width} height={box.height} />
               )}
             </Pressable>
+            </ShieldedMedia>
           );
         }
         if (f.kind === "audio" && f.url) {
@@ -676,6 +682,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 {f.files.length ? (
                   <Attachments
                     files={f.files}
+                    message={message}
                     source={{ messageId: id, authorId: f.authorId, serverId }}
                     onHold={
                       selecting

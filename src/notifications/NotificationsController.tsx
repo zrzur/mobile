@@ -9,7 +9,7 @@
  *   the system hands out a new token;
  * - while the app is open and connected, a message raises a notification
  *   here, after the web's rules (own messages, the channel on screen,
- *   blocked people, mutes, level, Busy/Focus); pushes from the server stay
+ *   blocked people, mutes, level, Busy/Focus, message requests); pushes from the server stay
  *   quiet then, so nothing shows twice;
  * - a tap on a notification opens its channel, DM or profile;
  * - reading a channel takes its notifications away;
@@ -25,6 +25,7 @@ import { Platform } from "react-native";
 
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
+import { attachShield, isRequestNow } from "@/ui/shield/store";
 
 import { badgeCount } from "./badge";
 import { ANDROID_CHANNELS, messageBody, messageTitle } from "./content";
@@ -125,6 +126,9 @@ export function NotificationsController() {
     [client],
   );
 
+  // Zrzur Shield listens from the start, so it knows which conversations are message requests
+  useEffect(() => attachShield(client), [client]);
+
   useEffect(() => {
     if (ready) store.rememberChannels();
   }, [ready, store]);
@@ -190,6 +194,9 @@ export function NotificationsController() {
   useSdkEvent(events, "messageCreate", (message) => {
     const channel = message.channel;
     if (!channel || Platform.OS === "web") return;
+    // a message request not accepted yet waits quietly in Message requests:
+    // no notification, no sound (the server sends no push for it either)
+    if (isRequestNow(client, channel)) return;
     const us = client.user;
     const options = store.options();
     const serverId = channel.serverId || undefined;

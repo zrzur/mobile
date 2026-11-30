@@ -4,6 +4,8 @@ import { Platform, View } from "react-native";
 
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
+import { MediaShieldContext } from "@/ui/shield/ShieldedMedia";
+import { useMediaShieldFor } from "@/ui/shield/store";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./embeds";
 import { MessageEmbeds } from "./MessageEmbeds";
@@ -35,6 +37,8 @@ export const MessageExtras = memo(function MessageExtras({
   audio?: boolean;
 }) {
   const embeds = useSolid(useCallback(() => message.embeds, [message]));
+  // Zrzur Shield: pictures and videos of link previews from people who aren't friends
+  const shield = useMediaShieldFor(message);
   const f = useFields(message, (m) => ({
     poll: !!m.poll,
     canRemove: canRemoveLinkPreviews({
@@ -60,6 +64,7 @@ export const MessageExtras = memo(function MessageExtras({
   if (!f.files.length && !shown.length && !f.poll) return null;
 
   return (
+    <MediaShieldContext.Provider value={shield}>
     <View testID={`message-extras-${message.id}`}>
       {f.files.map((file) =>
         file.voice ? (
@@ -73,5 +78,6 @@ export const MessageExtras = memo(function MessageExtras({
       ) : null}
       {f.poll ? <PollCard message={message} onLongPress={onLongPress} /> : null}
     </View>
+    </MediaShieldContext.Provider>
   );
 });
