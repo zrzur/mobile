@@ -503,15 +503,17 @@ export function BotLabel({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        gap: 4,
+        gap: 3,
         height: 16,
-        paddingHorizontal: 4,
+        paddingHorizontal: 5,
         borderRadius: radius.xs,
         backgroundColor: palette.accent,
         flexShrink: 0,
       }}
     >
-      {verified || official ? (
+      {official ? (
+        <Icon name="shield-check" size="xs" color={palette.onAccent} />
+      ) : verified ? (
         <Icon name="check" size="xs" color={palette.onAccent} />
       ) : null}
       <AText

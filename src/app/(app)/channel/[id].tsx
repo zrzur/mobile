@@ -3,7 +3,8 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, I18nManager, Pressable, useWindowDimensions, View } from "react-native";
+import Animated, { Easing, FadeIn, Keyframe } from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -12,7 +13,7 @@ import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Co
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
 import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
-import { MessageRow } from "@/chat/MessageRow";
+import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
@@ -23,20 +24,19 @@ import { RemindSheet } from "@/chat/RemindSheet";
 import { RichComposer } from "@/chat/RichComposer";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { BULK_DELETE_MAX, pickAll, splitByAge, toggleSelected, ulidTime } from "@/chat/selection";
-import { longDate, messageTime } from "@/chat/time";
+import { intlLocale, longDate } from "@/chat/time";
 import { useHistory } from "@/chat/useHistory";
 import { useClient } from "@/client/ClientProvider";
 import { createVisibleRows, RowIdProvider, useAppActive, VisibleRowsProvider } from "@/media/hooks";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { CountBadge, HeaderButton, ScreenHeader } from "@/ui/app/parts";
+import { HeaderButton, ScreenHeader } from "@/ui/app/parts";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
 import { AText } from "@/ui/auth/parts";
 import { presenceColour } from "@/ui/Avatar";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
-import { ConnectionBanner } from "@/ui/ConnectionBanner";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
@@ -47,52 +47,86 @@ import { TicketBar } from "@/ui/server/tickets/TicketBar";
 import { OfficialBanner } from "@/ui/threads/OfficialBanner";
 import { startCall } from "@/voice";
 import { radius } from "@/theme/tokens";
+import { JumpToPresent } from "@/chat/JumpToPresent";
+import { FlockDots } from "@/chat/FlockDots";
+import { withAlpha } from "@/chat/rich/parts";
+import { useNow } from "@/ui/events/useNow";
+import { useReduceMotion } from "@/ui/kit/motion";
+import { relativeTime } from "@/ui/settings/user/sessions-logic";
 
-/** "New" divider where the reader left off (web: MessageDivider unread) */
+/**
+ * "New" divider where the reader left off (web: MessageDivider unread): the
+ * accent line draws itself out from the word (360 ms) and the word fades in
+ * after 120 ms. Reduce motion: drawn at once.
+ */
 function UnreadDivider() {
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
   return (
     <View testID="unread-divider" style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-      <View style={{ flex: 1, height: 1, backgroundColor: palette.accent }} />
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-        {/* web: FlockDots, three birds in a shallow V */}
-        <View aria-hidden style={{ flexDirection: "row", alignItems: "flex-end", gap: 2, height: 6 }}>
-          <View style={{ width: 3, height: 3, borderRadius: radius.bar, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: radius.bar, marginBottom: 3, backgroundColor: palette.accentText }} />
-          <View style={{ width: 3, height: 3, borderRadius: radius.bar, backgroundColor: palette.accentText }} />
-        </View>
+      <Animated.View
+        // grows from its end, next to the word (mirrored in Arabic by the row itself)
+        entering={reduce ? undefined : lineGrow}
+        style={{ flex: 1, height: 1, backgroundColor: palette.accent, transformOrigin: I18nManager.isRTL ? "left" : "right" }}
+      />
+      <Animated.View entering={reduce ? undefined : FadeIn.delay(120).duration(300)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <FlockDots color={palette.accentText} />
         <AText variant="caption" weight="semibold" color={palette.accentText}>
           <Trans>New</Trans>
         </AText>
-      </View>
+      </Animated.View>
     </View>
   );
 }
 
-/** The strip under the header that leads to the first unread message (web: bars/NewMessages) */
+/** web zLineGrow: scaleX 0 → 1 in 360 ms, cubic-bezier(.2,0,0,1) */
+const lineGrow = new Keyframe({
+  0: { transform: [{ scaleX: 0 }] },
+  100: { transform: [{ scaleX: 1 }], easing: Easing.bezier(0.2, 0, 0, 1) },
+}).duration(360);
+
+/** web zDropIn: down from above its own height, 220 ms */
+const dropIn = new Keyframe({
+  0: { transform: [{ translateY: -44 }], opacity: 0 },
+  100: { transform: [{ translateY: 0 }], opacity: 1 },
+}).duration(220);
+
+/**
+ * The strip under the header that leads to the first unread message (web:
+ * bars/NewMessages): "New messages since <how long ago>", a divider, then
+ * "Jump to the beginning" with an up arrow; it drops in (220 ms).
+ */
 function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump: () => void; onDismiss: () => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  // "5 minutes ago" keeps up while the bar shows
+  const now = useNow();
   const at = ulidTime(lastId);
+  const ago = Number.isFinite(at) ? relativeTime(at, now, intlLocale(i18n.locale)) : undefined;
+  const line = withAlpha(palette.onAccent, 0.35);
   return (
-    <View testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent }}>
+    <Animated.View entering={reduce ? undefined : dropIn} testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent }}>
       <Pressable
         testID="new-messages-jump"
         accessibilityRole="button"
         onPress={onJump}
-        style={({ pressed }) => ({ flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 12, paddingEnd: 4, opacity: pressed ? 0.85 : 1 })}
+        style={({ pressed }) => ({ flex: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12, paddingStart: 14, paddingEnd: 12, opacity: pressed ? 0.85 : 1 })}
       >
         <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1} style={{ flex: 1 }}>
-          {Number.isFinite(at) ? t`New messages since ${messageTime(i18n, new Date(at))}` : t`New`}
+          {ago ? t`New messages since ${String(ago)}` : t`New`}
         </AText>
-        <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1}>
-          {t`Jump to the beginning`}
-        </AText>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 12, borderStartWidth: 1, borderStartColor: line, alignSelf: "center" }}>
+          <AText variant="small" weight="semibold" color={palette.onAccent} numberOfLines={1}>
+            {t`Jump to the beginning`}
+          </AText>
+          <Icon name="caret-up" size="md" color={palette.onAccent} />
+        </View>
       </Pressable>
       <Pressable testID="new-messages-dismiss" accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={onDismiss} style={{ minWidth: 44, alignItems: "center", justifyContent: "center" }}>
         <Icon name="x" size="md" color={palette.onAccent} />
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -228,7 +262,7 @@ export default function ChannelScreen() {
   }
   useEffect(() => {
     if (!highlight) return;
-    const timer = setTimeout(() => setHighlight(undefined), 2400);
+    const timer = setTimeout(() => setHighlight(undefined), JUMP_FLASH_MS);
     return () => clearTimeout(timer);
   }, [highlight]);
 
@@ -315,9 +349,9 @@ export default function ChannelScreen() {
             />
           </ScreenHeader>
           <TicketBar channelId={id} />
-          <ConnectionBanner />
           <AgeGate channelId={id}>
-          {lastRead.id && !selecting ? (
+          {/* hidden while the jump-to-present button shows (web: main:has([data-jump-to-present])) */}
+          {lastRead.id && !selecting && !(away || !atEnd) ? (
             <NewMessagesBar lastId={lastRead.id} onJump={() => void jump(lastRead.id!)} onDismiss={() => setLastRead({ known: true })} />
           ) : null}
 
@@ -376,11 +410,14 @@ export default function ChannelScreen() {
                 renderItem={({ item }) => {
                   if (item.kind === "start") {
                     return (
-                      <View style={{ paddingVertical: 24, gap: 8 }}>
-                        <AText variant="title" weight="bold" color={palette.header}>
-                          {title}
-                        </AText>
-                        <AText variant="label" color={palette.muted}>
+                      // web ConversationStart: margin 32 16 24 (the list pads 12), gap 4, no title for your notes
+                      <View style={{ marginTop: 32, marginBottom: 24, marginHorizontal: 4, gap: 4 }}>
+                        {head?.type === "SavedMessages" ? null : (
+                          <AText autoDir variant="title" weight="bold" color={palette.header}>
+                            {title}
+                          </AText>
+                        )}
+                        <AText variant="bodyLoose" color={palette.fg2}>
                           {head?.type === "SavedMessages" ? t`This is the start of your notes.` : t`This is the start of your conversation.`}
                         </AText>
                       </View>
@@ -421,39 +458,7 @@ export default function ChannelScreen() {
                 }}
               />
             )}
-            {away || !atEnd ? (
-              <Pressable
-                testID="jump-to-present"
-                accessibilityRole="button"
-                accessibilityLabel={t`Jump to present`}
-                onPress={() => void toPresent()}
-                style={{
-                  position: "absolute",
-                  end: 12,
-                  bottom: 12,
-                  width: 44,
-                  height: 44,
-                  borderRadius: radius.lg,
-                  backgroundColor: palette.floating,
-                  borderWidth: 1,
-                  borderColor: palette.popoverBorder,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  shadowColor: palette.shadow,
-                  shadowOpacity: 0.45,
-                  shadowRadius: 16,
-                  shadowOffset: { width: 0, height: 12 },
-                  elevation: 12,
-                }}
-              >
-                <Icon name="caret-down" size="md" color={palette.fg} />
-                {unseen > 0 ? (
-                  <View style={{ position: "absolute", top: -6, end: -6 }}>
-                    <CountBadge count={unseen} ring />
-                  </View>
-                ) : null}
-              </Pressable>
-            ) : null}
+            {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} /> : null}
             <ChatToast />
           </View>
           </VisibleRowsProvider>

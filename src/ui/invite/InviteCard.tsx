@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { errorDetails, errorText } from "@/auth/errorText";
 import { type AuthError, toAuthError } from "@/auth/flow";
 import { useClient } from "@/client/ClientProvider";
+import { MessageContent } from "@/chat/MessageContent";
 import { useServerIds } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthButton, ErrorBox } from "@/ui/auth/parts";
@@ -19,6 +20,9 @@ import { AText, Button, Skeleton } from "@/ui/kit";
 import { type DeadReason, type ServerInviteInfo, deadReason, isInviteCode, memberCount } from "./inviteLogic";
 import { fileUrl, useCdn } from "./media";
 import { radius } from "@/theme/tokens";
+
+/** the description shows at most five lines of message text (24 px each) */
+const DESCRIPTION_LINES = 5;
 
 type Step = "server" | "requested";
 type Load = { state: "loading" } | { state: "dead"; reason: DeadReason | "group"; error?: AuthError } | { state: "ready"; data: ServerInviteInfo };
@@ -234,9 +238,10 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
             </View>
           </View>
           {data.server_description ? (
-            <AText autoDir autoAlign variant="body" color={palette.fg2} numberOfLines={5}>
-              {data.server_description}
-            </AText>
+            // web InvitePage: the description as Markdown, its own direction; at most five lines here
+            <View testID="invite-description" style={{ maxHeight: DESCRIPTION_LINES * 24, overflow: "hidden" }}>
+              <MessageContent content={data.server_description} />
+            </View>
           ) : null}
           {asksFirst && step === "server" && !member ? (
             <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: radius.md }}>

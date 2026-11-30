@@ -45,6 +45,7 @@ export type VoiceErrorKind =
   | "refused"
   | "deviceAccess"
   | "noDevice"
+  | "notFriends"
   | "failed";
 
 export function voiceErrorKind(error: unknown): VoiceErrorKind {
@@ -76,6 +77,9 @@ export function voiceErrorKind(error: unknown): VoiceErrorKind {
       return "deviceAccess";
     case "NotFoundError":
       return "noDevice";
+    // calling someone who has not accepted your message yet (web 41857468)
+    case "NotFriends":
+      return "notFriends";
     default:
       return "failed";
   }
@@ -206,6 +210,23 @@ export function stageRoles(state: StageState, inCall: string[], me: string) {
   const audience = [...present].filter((id) => !taken.has(id));
   const mine: StageRole = speakers.includes(me) ? "speaker" : hands.includes(me) ? "hand" : "audience";
   return { speakers, hands, audience, mine };
+}
+
+/**
+ * Whether you may act on someone on a stage (give them the floor, send them
+ * back, lower their hand): the server's own rule (stage.rs, assert_outranks;
+ * web stageRoles.mayActOn), so the panel never offers a button the server
+ * refuses. Yourself always; the owner acts on anyone, nobody on the owner;
+ * else only someone of a lower rank. A rank not known here (member not
+ * loaded yet) is left to the server.
+ */
+export function mayActOn(ownerId: string | undefined, me: string, target: string, ranking: (id: string) => number | undefined): boolean {
+  if (target === me || ownerId === undefined || ownerId === me) return true;
+  if (ownerId === target) return false;
+  const ours = ranking(me);
+  const theirs = ranking(target);
+  if (ours === undefined || theirs === undefined) return true;
+  return theirs > ours;
 }
 
 // --- controls ---------------------------------------------------------------

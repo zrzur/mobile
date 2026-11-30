@@ -21,11 +21,13 @@ import { CALL_EDGE } from "../layout";
 import { controlsRoom, type RoomInfo } from "../logic";
 import { useStore, useStoreFields } from "../store";
 import { callView, closeCallView, minimiseCallView, setCallChat } from "../view";
-import { CALL_PULL_START, phaseInCall, pullMinimises, pullOffset } from "../viewLogic";
+import { rings } from "../ringing";
+import { CALL_PULL_START, phaseInCall, pullMinimises, pullOffset, waitingFor } from "../viewLogic";
 import { CallAlone } from "./CallAlone";
 import { CallChatSheet } from "./CallChatSheet";
 import { CallControls } from "./CallControls";
 import { CallHero } from "./CallHero";
+import { DmTiles } from "./DmTiles";
 import { CallMoreSheet } from "./CallMoreSheet";
 import { OutputSheet, ROUTE_ICON } from "./OutputSheet";
 import { ParticipantGrid } from "./ParticipantGrid";
@@ -88,7 +90,10 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
     chat: c.serverId ? (c.server?.channels.find((other) => !other.isVoice)?.id ?? null) : c.id,
     soundboard: c.havePermission("UseSoundboard") && c.havePermission("Speak"),
     managesPermissions: c.havePermission("ManagePermissions"),
+    members: [...c.recipientIds],
   }));
+  const inCall = useStore(callStore, (st) => st.tiles.map((tile) => tile.id).join(","));
+  const ringingKey = useStore(rings, (r) => (r.outgoing?.channelId === channel.id ? r.outgoing.ringing.join(",") : ""));
 
   // the chat sheet belongs to this screen: gone with it
   useEffect(() => () => setCallChat(false), []);
@@ -120,7 +125,15 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
   const mine = controlsRoom(room, selfId, fields.managesPermissions);
   const close = () => setSheet(undefined);
   const live = phase !== "unavailable" && phase !== "failed" && phase !== "ended";
-  const hero = fields.dm && (phase === "ringing" || phase === "unavailable" || phase === "ended" || phase === "failed");
+  // a DM or group call shows its own tiles (web DmCallRoom); the hero only says what went wrong or how it ended
+  const hero = fields.dm && (phase === "unavailable" || phase === "ended" || phase === "failed");
+  const ringingIds = ringingKey ? ringingKey.split(",") : [];
+  // whoever is rung gets a tile beside yours; a DM always shows the other side (web: waitingMembers)
+  const waiting = fields.dm
+    ? waitingFor(fields.members, inCall ? inCall.split(",") : [], selfId)
+        .map((id) => ({ id, ringing: ringingIds.includes(id) }))
+        .filter((person) => !fields.group || person.ringing)
+    : [];
 
   const hangUp = () => {
     setCallChat(false);
@@ -146,15 +159,30 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
       : undefined;
 
   const subtitle =
-    phaseInCall(phase) ? timer : phase === "ringing" ? t`Calling…` : phase === "connecting" || phase === "reconnecting" ? text.status(phase) : undefined;
+    phase === "connecting" || phase === "reconnecting"
+      ? text.status(phase)
+      : phase === "ringing" || (fields.dm && ringingIds.length > 0)
+        ? t`Ringing…`
+        : phaseInCall(phase)
+          ? timer
+          : undefined;
+  // the DM call's top row (web dmCall.css): plain buttons, 17/22 title, status in fg-secondary
+  const dm = fields.dm;
 
   return (
     <View testID="voice-in-call" style={{ flex: 1, backgroundColor: palette.frame }}>
       <GestureDetector gesture={pull}>
         <Animated.View style={[{ flex: 1 }, follow]}>
           {/* top bar: minimise, the call's name (opens its details), sound output, add people */}
-          <View testID="call-top" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: CALL_EDGE, paddingTop: 8, paddingBottom: 8 }}>
-            <TopButton icon="caret-down" label={t`Minimise`} testID="voice-back" onPress={minimise} />
+          <View
+            testID="call-top"
+            style={
+              dm
+                ? { flexDirection: "row", alignItems: "center", gap: 4, height: 56, paddingHorizontal: 4 }
+                : { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: CALL_EDGE, paddingTop: 8, paddingBottom: 8 }
+            }
+          >
+            <TopButton icon="caret-down" iconSize={dm ? "xxl" : "xl"} plain={dm} label={t`Minimise`} testID="voice-back" onPress={minimise} />
             <PressScale
               testID="call-title"
               accessibilityRole="button"
@@ -166,19 +194,26 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                 {fields.server ? <Icon name={fields.stage ? "waveform" : "speaker-high"} size="md" color={palette.muted} /> : null}
-                <AText autoDir variant="subheadingTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+                <AText autoDir variant={dm ? "bodyLarge" : "subheadingTight"} weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {name}
                 </AText>
                 <Icon name="caret-right" size="sm" color={palette.muted} />
               </View>
               {subtitle ? (
-                <AText testID="call-subtitle" variant="small" weight="medium" color={phaseInCall(phase) ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
+                <AText
+                  testID="call-subtitle"
+                  variant={dm ? "caption" : "small"}
+                  weight={dm ? "regular" : "medium"}
+                  color={dm ? palette.fg2 : phaseInCall(phase) ? palette.onlineText : palette.muted}
+                  numberOfLines={1}
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
                   {subtitle}
                 </AText>
               ) : null}
             </PressScale>
-            <TopButton icon={ROUTE_ICON[output]} label={`${t`Sound output`}: ${text.route(output)}`} testID="call-output" onPress={() => setSheet("output")} />
-            {addPeople ? <TopButton icon="user-plus" label={fields.group ? t`Add friends to group` : t`Create invite`} testID="call-add-people" onPress={addPeople} /> : null}
+            <TopButton icon={ROUTE_ICON[output]} plain={dm} label={`${t`Sound output`}: ${text.route(output)}`} testID="call-output" onPress={() => setSheet("output")} />
+            {addPeople ? <TopButton icon="user-plus" plain={dm} label={fields.group ? t`Add friends to group` : t`Create invite`} testID="call-add-people" onPress={addPeople} /> : null}
           </View>
 
           {hero ? (
@@ -188,9 +223,14 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {fields.stage ? <StagePanel channel={channel} /> : null}
               <WeakNetworkSign />
               <View style={{ flex: 1 }}>
-                <ParticipantGrid selfId={selfId} onOpen={(id) => setSheet({ participant: id })} />
+                {dm ? (
+                  <DmTiles selfId={selfId} waiting={waiting} onOpen={(id) => setSheet({ participant: id })} />
+                ) : (
+                  <ParticipantGrid selfId={selfId} onOpen={(id) => setSheet({ participant: id })} />
+                )}
               </View>
-              {phase === "alone" ? <CallAlone channel={channel} selfId={selfId} /> : null}
+              {/* alone with nobody rung: the others' faces and the line that the call stays open (web AloneView) */}
+              {phase === "alone" && waiting.length === 0 ? <CallAlone channel={channel} selfId={selfId} /> : null}
               {mine && room ? (
                 <View style={{ alignItems: "center", paddingTop: 8, paddingBottom: 8 }}>
                   <PillButton icon={room.locked ? "lock-simple" : "lock-simple-open"} label={t`Room controls`} testID="voice-room-controls" onPress={() => setSheet("room")} />

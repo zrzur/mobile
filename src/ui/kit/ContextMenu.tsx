@@ -15,12 +15,19 @@
  * cannot follow the web look; so the Reanimated version is used everywhere.
  */
 import type { ReactNode } from "react";
+import { View } from "react-native";
 import { GestureDetector, useLongPressGesture } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
+import { useTheme } from "@/theme/ThemeProvider";
+import { layout } from "@/theme/tokens";
+
+import { Icon, type IconName } from "../Icon";
 import { buzz } from "./haptics";
 import { PRESS_SPRING, useReduceMotion } from "./motion";
+import { PressableRow } from "./Press";
+import { AText } from "./Text";
 
 /** How long a press must last before the menu opens (ms; matches the rows) */
 export const MENU_DELAY = 300;
@@ -55,5 +62,39 @@ export function ContextMenu({ onOpen, children, enabled = true, lift = 1.04 }: {
     <GestureDetector gesture={press}>
       <Animated.View style={style}>{children}</Animated.View>
     </GestureDetector>
+  );
+}
+
+/**
+ * One row of a menu sheet (web phone menus: FloatingManager + ContextMenu,
+ * 2026-11-29): 50 px, 16 px side padding, an 18 px icon in a 20 px slot,
+ * 14 px to a 16/500 label, a hairline between rows. Put them in a RowGroup;
+ * each group is one card of the menu.
+ */
+export function MenuRow({ icon, label, onPress, danger, first, testID }: { icon: IconName; label: string; onPress: () => void; danger?: boolean; first?: boolean; testID?: string }) {
+  const { palette } = useTheme();
+  return (
+    <PressableRow
+      testID={testID}
+      accessibilityRole="button"
+      highlight={palette.navSelected}
+      onPress={onPress}
+      style={{
+        minHeight: 50,
+        paddingHorizontal: layout.boxPadding,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 14,
+        borderTopWidth: first ? 0 : 1,
+        borderTopColor: palette.divider,
+      }}
+    >
+      <View style={{ width: 20, alignItems: "center", justifyContent: "center" }}>
+        <Icon name={icon} size="menu" color={danger ? palette.danger : palette.iconNeutral} />
+      </View>
+      <AText variant="bodyLargeTight" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+        {label}
+      </AText>
+    </PressableRow>
   );
 }

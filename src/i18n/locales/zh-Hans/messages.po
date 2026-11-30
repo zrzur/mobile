@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: zh-Hans\n"
 
+#. placeholder {0}: file.name
+#: src/chat/Composer.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "“{0}”大小为 {fileSize}。你可以发送不超过 {maxSizeFormatted} 的文件。请缩小文件或改为分享链接。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
 msgstr "“{deletingName}”将立即停止过滤消息。"
@@ -151,8 +156,8 @@ msgstr "{0} dB"
 
 #. placeholder {0}: rejectedFiles.length
 #: src/chat/Composer.tsx
-msgid "{0} files exceed the maximum size limit of {maxSizeFormatted} and were not uploaded."
-msgstr "{0} 个文件超过 {maxSizeFormatted} 的大小上限，未上传。"
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} 个文件超过 {maxSizeFormatted}，未被添加。请缩小文件或改为分享链接。"
 
 #. placeholder {0}: number(connection!.followers)
 #: src/ui/profile/ProfileSections.tsx
@@ -242,6 +247,8 @@ msgid "{0} people"
 msgstr "{0} 人"
 
 #. placeholder {0}: String(count)
+#. placeholder {0}: String(room.count)
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "{0} people are here"
 msgstr "{0} 人在这里"
@@ -299,7 +306,10 @@ msgstr "{count, plural, other {# 条规则}}"
 msgid "{count, plural, one {# selected} other {# selected}}"
 msgstr "{count, plural, other {已选 #}}"
 
+#: src/chat/JumpToPresent.tsx
+#: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "{count} unread"
 msgstr "{count} 条未读"
 
@@ -674,6 +684,7 @@ msgstr "1 小时"
 msgid "1 minute"
 msgstr "1 分钟"
 
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "1 person is here"
 msgstr "1 人在这里"
@@ -1951,7 +1962,6 @@ msgstr "审计日志"
 msgid "Aurora"
 msgstr "极光"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Authenticator app"
@@ -2003,7 +2013,6 @@ msgid "Avatar"
 msgstr "头像"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Avatar decoration"
 msgstr "头像装饰"
@@ -2017,7 +2026,6 @@ msgstr "头像、服务器图标和横幅以预览图加载,不会加载动态�
 #: src/chat/interactions/CommandForm.tsx
 #: src/notifications/NotificationRows.tsx
 #: src/ui/app/parts.tsx
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -2039,6 +2047,10 @@ msgstr "返回分类"
 #: src/voice/ui/StagePanel.tsx
 msgid "Back to listeners"
 msgstr "回到听众席"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "返回登录"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Badges"
@@ -2225,6 +2237,10 @@ msgstr "已屏蔽"
 msgid "Blocked people can't message you or send requests."
 msgstr "被屏蔽的人无法给你发消息或发送请求。"
 
+#: src/chat/MessageRow.tsx
+msgid "Blocked user"
+msgstr "已屏蔽的用户"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Blocked words"
 msgstr "屏蔽词"
@@ -2262,8 +2278,6 @@ msgstr "嘘"
 msgid "Boombox Night"
 msgstr "音响之夜"
 
-#: src/chat/interactions/EphemeralRows.tsx
-#: src/chat/MessageRow.tsx
 #: src/ui/profile/parts.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/server/Webhooks.tsx
@@ -2437,13 +2451,6 @@ msgstr "日历"
 msgid "Call ended"
 msgstr "通话已结束"
 
-#: src/voice/ui/CallAlone.tsx
-#: src/voice/ui/CallHero.tsx
-#: src/voice/ui/CallPill.tsx
-#: src/voice/ui/InCall.tsx
-msgid "Calling…"
-msgstr "正在呼叫…"
-
 #: src/notifications/push.ts
 msgid "Calls"
 msgstr "通话"
@@ -2527,7 +2534,6 @@ msgstr "无法查看此频道"
 #: src/chat/RemindSheet.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
@@ -2550,6 +2556,7 @@ msgstr "无法查看此频道"
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
+#: src/voice/ui/CallPill.tsx
 #: src/voice/ui/InCall.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Cancel"
@@ -3340,6 +3347,10 @@ msgstr "海岸边框"
 msgid "Code"
 msgstr "代码"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Code from your authenticator app"
+msgstr ""
+
 #: src/ui/designs/packLabels.ts
 msgid "Coin Rush"
 msgstr "金币狂潮"
@@ -3513,15 +3524,18 @@ msgstr "配置{0}"
 #: src/app/(setup)/username.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/chat/interactions/SelectSheet.tsx
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Confirm"
 msgstr "确认"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Confirm action"
 msgstr "确认操作"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Confirm it's you"
+msgstr ""
 
 #: src/ui/settings/user/Account.tsx
 msgid "Confirm new password"
@@ -3582,6 +3596,7 @@ msgstr "正在连接"
 msgid "Connecting…"
 msgstr "正在连接…"
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Connection lost"
 msgstr "连接已断开"
@@ -3732,7 +3747,6 @@ msgstr "复制密钥"
 msgid "Copy server ID"
 msgstr "复制服务器 ID"
 
-#: src/chat/MessageSheet.tsx
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Copy text"
 msgstr "复制文本"
@@ -4534,6 +4548,7 @@ msgstr "放弃录音"
 
 #: src/ui/settings/user/Connections.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
 msgstr "断开连接"
 
@@ -5038,6 +5053,14 @@ msgstr "进入频道"
 msgid "Enter code"
 msgstr "输入验证码"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Enter one of the recovery codes you saved."
+msgstr ""
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr ""
+
 #: src/auth/age.ts
 msgid "Enter the year with 4 digits, for example 1994."
 msgstr "请输入 4 位数的年份，例如 1994。"
@@ -5499,6 +5522,7 @@ msgstr "火舌"
 msgid "Flashing or harmful: it could cause seizures"
 msgstr "闪烁或有害内容：可能引发癫痫发作"
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Flip camera"
 msgstr "切换摄像头"
@@ -6817,8 +6841,7 @@ msgstr "继续参与"
 msgid "Jump to message"
 msgstr "跳转到消息"
 
-#: src/app/(app)/channel/[id].tsx
-#: src/ui/threads/ThreadScreen.tsx
+#: src/chat/JumpToPresent.tsx
 msgid "Jump to present"
 msgstr "跳转到现在"
 
@@ -7361,6 +7384,7 @@ msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能�
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/profile-badges.tsx
+#: src/ui/settings/user/profile-parts.tsx
 #: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadsList.tsx
 #: src/voice/ui/SoundboardSheet.tsx
@@ -7445,10 +7469,6 @@ msgstr "退出其他会话"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Logs"
 msgstr "日志"
-
-#: src/ui/settings/user/Sessions.tsx
-msgid "Logs you out of all sessions except this device."
-msgstr "退出除此设备外的所有会话。"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
@@ -8120,6 +8140,7 @@ msgstr "来自 <0/> 的未接来电"
 
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Missing permission"
 msgstr "缺少权限"
 
@@ -8293,6 +8314,7 @@ msgstr "音符"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Mute"
 msgstr "静音"
 
@@ -8322,6 +8344,7 @@ msgid "Mute the soundboard"
 msgstr "静音音效板"
 
 #: src/voice/ui/CallPill.tsx
+#: src/voice/ui/DmTiles.tsx
 msgid "Muted"
 msgstr "静音"
 
@@ -8391,7 +8414,6 @@ msgid "Named in the bot's description."
 msgstr "在机器人的描述中已注明。"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Nameplate"
 msgstr "名牌"
@@ -8501,7 +8523,7 @@ msgstr "显示的新成员数"
 msgid "New message"
 msgstr "新消息"
 
-#. placeholder {0}: messageTime(i18n, new Date(at))
+#. placeholder {0}: String(ago)
 #: src/app/(app)/channel/[id].tsx
 msgid "New messages since {0}"
 msgstr "自 {0} 起的新消息"
@@ -9055,6 +9077,10 @@ msgstr "尚未加入服务器"
 msgid "Not on your profile"
 msgstr "未显示在你的资料中"
 
+#: src/ui/designs/DesignPage.tsx
+msgid "Not published yet"
+msgstr "尚未发布"
+
 #: src/ui/designs/Dock.tsx
 msgid "Not saved yet"
 msgstr "尚未保存"
@@ -9473,6 +9499,10 @@ msgstr "目前只有你在。只要你留在通话中，其他人仍可加入。
 msgid "Only you can see this"
 msgstr "只有你能看到这个"
 
+#: src/ui/designs/DesignPage.tsx
+msgid "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
+msgstr "只有你能看到此页面。在创作者工作室发布后，所有人都能使用。"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "Only you can see this. It stays on this device."
 msgstr "只有你能看到。内容保存在此设备上。"
@@ -9541,6 +9571,10 @@ msgstr "开放 {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
 msgstr "在验证器应用中打开"
+
+#: src/ui/designs/DesignPage.tsx
+msgid "Open in the Creator Studio"
+msgstr "在创作者工作室中打开"
 
 #: src/ui/events/EventCard.tsx
 msgid "Open link"
@@ -9642,9 +9676,17 @@ msgstr "其他"
 msgid "Other access"
 msgstr "其他访问"
 
+#: src/ui/settings/user/Sessions.tsx
+msgid "Other devices"
+msgstr ""
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Other ways"
 msgstr "其他方式"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Other ways to confirm"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Oud Night"
@@ -9767,7 +9809,7 @@ msgid "Partner"
 msgstr "合作伙伴"
 
 #: src/app/(auth)/login.tsx
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Password"
@@ -10205,7 +10247,6 @@ msgstr "播放位置"
 msgid "Plays once when someone opens your profile, for up to 4 seconds."
 msgstr "有人打开你的个人资料时播放一次,最长 4 秒。"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please confirm this action using the selected method."
 msgstr "请使用已选择的方式确认此操作。"
@@ -10242,7 +10283,6 @@ msgstr "请将它们保存在安全的位置。"
 msgid "Please scan or use the token below in your authenticator app."
 msgstr "请在身份验证器应用内扫码或填写下列令牌代码。"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please select a method to authenticate your request."
 msgstr "请选择一种方式验证您的请求。"
@@ -10409,13 +10449,11 @@ msgid "Profile colours"
 msgstr "个人资料颜色"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Profile effect"
 msgstr "个人资料特效"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 msgid "Profile frame"
 msgstr "个人资料边框"
 
@@ -10484,10 +10522,6 @@ msgstr "发布一个设计即可获得创作者徽章。"
 msgid "Publish designs as a Creator; the Zrzur team picks Super Creators by hand."
 msgstr "以创作者身份发布设计;Zrzur 团队会人工挑选超级创作者。"
 
-#: src/ui/designs/DesignSheet.tsx
-msgid "Published {date}"
-msgstr "发布于 {date}"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Published designs: {n}"
 msgstr "已发布的设计：{n}"
@@ -10552,6 +10586,10 @@ msgstr "问题"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Questions and answers"
 msgstr "问答"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "有疑问？请写信至 <0>{SUPPORT}</0>。"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Quick setup"
@@ -10652,6 +10690,10 @@ msgstr "阅读频道中的历史消息"
 msgid "Read past messages sent in channels"
 msgstr "阅读频道中的历史消息"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "阅读社区准则"
+
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/onboarding/RulesGate.tsx
 msgid "Read the rules"
@@ -10665,6 +10707,7 @@ msgstr "就绪"
 msgid "Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like."
 msgstr "现成的音效，所有人免费使用（CC0，来自 Kenney）。试听后添加你喜欢的。"
 
+#: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -10730,7 +10773,7 @@ msgstr "录制语音消息"
 msgid "Recording stopped"
 msgstr "录音已停止"
 
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Recovery code"
 msgstr "恢复码"
@@ -10759,6 +10802,7 @@ msgstr "珊瑚礁环"
 msgid "Reef Swim"
 msgstr "珊瑚礁畅游"
 
+#: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Reference"
 msgstr "参考"
@@ -11341,6 +11385,14 @@ msgstr "丝带与蝴蝶结"
 msgid "Ring Road"
 msgstr "环形公路"
 
+#: src/voice/ui/CallAlone.tsx
+#: src/voice/ui/CallHero.tsx
+#: src/voice/ui/CallPill.tsx
+#: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Ringing…"
+msgstr ""
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rings"
 msgstr "圆环"
@@ -11561,7 +11613,6 @@ msgstr "需接受的规则"
 msgid "Run"
 msgstr "运行"
 
-#: src/ui/profile/BotSections.tsx
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Run by the Zrzur team."
 msgstr "由 Zrzur 团队运营。"
@@ -12025,6 +12076,7 @@ msgstr "自残或自杀"
 msgid "Selling or trading accounts"
 msgstr "出售或交易账号"
 
+#: src/notifications/PushSettings.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/Support.tsx
@@ -12099,6 +12151,10 @@ msgstr "在频道中发送消息"
 #: src/ui/settings/permissions.ts
 msgid "Send messages in threads"
 msgstr "在子区中发送消息"
+
+#: src/notifications/PushSettings.tsx
+msgid "Send one to this device now."
+msgstr "立即向此设备发送一条。"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Send reply"
@@ -12228,6 +12284,7 @@ msgid "Server mute"
 msgstr "服务器静音"
 
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Server muted"
 msgstr "已被服务器静音"
 
@@ -13391,6 +13448,14 @@ msgstr "测试模式：付款在支付服务商的测试环境中进行。请使
 msgid "Test mode: purchases are simulated and nothing is charged. No card details are asked for or stored."
 msgstr "测试模式：购买为模拟，不会扣款。不会询问或保存银行卡信息。"
 
+#: src/notifications/PushSettings.tsx
+msgid "Test notification"
+msgstr "测试通知"
+
+#: src/notifications/PushSettings.tsx
+msgid "Test notification sent."
+msgstr "测试通知已发送。"
+
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Text"
@@ -13565,11 +13630,6 @@ msgstr "无法加载活动。"
 msgid "The Feather badge next to your name on your profile."
 msgstr "个人资料中姓名旁的 Feather 徽章。"
 
-#. placeholder {0}: file.name
-#: src/chat/Composer.tsx
-msgid "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSizeFormatted}."
-msgstr "文件 \"{0}\"（{fileSize}）超过 {maxSizeFormatted} 的大小上限。"
-
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
 msgid "The file could not be uploaded. It may be too large."
@@ -13646,6 +13706,10 @@ msgstr "活动结束 12 个月后名单已删除,数字会保留。"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
 msgstr "公告中最新的一条消息。"
+
+#: src/notifications/PushSettings.tsx
+msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
+msgstr ""
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -13844,6 +13908,18 @@ msgstr "这些设置暂不可用。"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
 msgstr "它们有自己的权限：{leakNames}。请在“概览”中让它们沿用分类设置。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "认为这是误判？请写信至 <0>{SUPPORT}</0> 并附上上方的编号。每份申诉都由人工审核。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "认为这是误判？请写信至 <0>{SUPPORT}</0>。每份申诉都由人工审核。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "此账号目前无法使用。"
 
 #: src/auth/errorText.ts
 msgid "This account is not activated! Please check your account's inbox and try again."
@@ -14231,6 +14307,7 @@ msgstr "此用户名已被使用。"
 msgid "This username is not allowed."
 msgstr "不允许使用此用户名。"
 
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 #: src/voice/ui/text.ts
 msgid "This voice channel is full."
@@ -14704,6 +14781,7 @@ msgstr "取消此频道的成人内容标记？"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Unmute"
 msgstr "取消静音"
 
@@ -14921,6 +14999,10 @@ msgstr "在特定服务器中使用不同的昵称或头像。"
 msgid "Use a real site address, such as https://example.com"
 msgstr "请使用真实网址，例如 https://example.com"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Use a recovery code instead"
+msgstr ""
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Use a single emoji."
 msgstr "请只使用一个表情符号。"
@@ -14977,6 +15059,10 @@ msgstr "使用伊斯兰历"
 #: src/ui/designs/DesignPage.tsx
 msgid "Use this design"
 msgstr "使用此设计"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Use your authenticator app"
+msgstr ""
 
 #. placeholder {0}: isolate(command)
 #. placeholder {0}: used.command
@@ -15103,10 +15189,6 @@ msgstr "已验证机器人"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Verified Bot Developer"
 msgstr "已验证机器人开发者"
-
-#: src/ui/profile/BotSections.tsx
-msgid "Verified by Zrzur"
-msgstr "已通过 Zrzur 验证"
 
 #: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignSheet.tsx
@@ -15497,6 +15579,7 @@ msgstr "我们正在准备你的副本。"
 msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
 msgstr "我们已向您发送验证邮件。请等待邮件送达，最长可能需要 10 分钟。"
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Weak connection"
 msgstr "连接较弱"
@@ -16015,10 +16098,8 @@ msgid "Worldwide"
 msgstr "全球"
 
 #. placeholder {0}: entry.uses
-#. placeholder {0}: item.popularity
 #. placeholder {0}: ranked?.uses ?? 0
 #: src/ui/designs/Creators.tsx
-#: src/ui/designs/DesignSheet.tsx
 msgid "Worn by {0}"
 msgstr "{0} 人穿戴"
 
@@ -16090,6 +16171,7 @@ msgstr "昨天"
 #: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "You"
 msgstr "你"
@@ -16146,6 +16228,10 @@ msgstr "你也可以将此事提交给你选择的经认证的庭外争议解决
 msgid "You can ask again in {h} h {m} min."
 msgstr "你可以在 {h} 小时 {m} 分钟后再次申请。"
 
+#: src/voice/ui/text.ts
+msgid "You can call once they accept your message."
+msgstr "对方接受你的消息后，你才能通话。"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You can follow it under Settings → Reports & standing."
 msgstr "你可以在 设置 → 举报与账号状态 中查看进度。"
@@ -16173,6 +16259,11 @@ msgstr "你可以查看但无法更改。需要“{readOnly}”权限。"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "你可以查看但无法更改。需要“{ro}”权限。"
+
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "你可以在 {0} 再次登录。"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can still change the details below while you wait."
@@ -16225,6 +16316,10 @@ msgstr "你不能举报自己或自己的内容。"
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "你无法在此论坛发布帖子。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "你暂时无法使用 Zrzur。"
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
@@ -16430,9 +16525,21 @@ msgstr "你的账号已进入删除队列。"
 msgid "Your account has been verified!"
 msgstr "您的账户已验证！"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "你的账号已被封禁"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "你的账号已关闭"
+
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Your account is limited"
 msgstr "你的账号受到限制"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "你的账号已被暂停"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
@@ -16658,6 +16765,10 @@ msgstr "Zrzur 助手"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Zrzur Assistant can't be reached right now. Try again soon."
 msgstr "目前无法联系 Zrzur 助手。请稍后再试。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "Zrzur 因违反社区准则关闭了此账号。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Crest"

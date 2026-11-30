@@ -499,7 +499,8 @@ export function SystemLine({ message, selfId, serverId, onJump }: { message: Mes
       testID={fields.type === "call_started" ? `call-line-${fields.call?.kind ?? "started"}` : `system-${fields.type}`}
       style={{ flexDirection: "row", alignItems: block ? "flex-start" : "center", minHeight: 28, paddingVertical: 4 }}
     >
-      <View style={{ width: 48, height: lineFor(i18n.locale, LINE), alignItems: "center", justifyContent: "center" }}>
+      {/* web SystemMessageIcon: the mark at the end of the column, 12 px before the words */}
+      <View style={{ width: 48, height: lineFor(i18n.locale, LINE), alignItems: "flex-end", justifyContent: "center", paddingEnd: 12 }}>
         <Icon name={mark.icon} size="md" color={tint} />
       </View>
       {block ?? (

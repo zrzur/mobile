@@ -41,7 +41,7 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
       testID="call-alone"
       accessible
       accessibilityRole="text"
-      accessibilityLabel={calling ? `${line} ${t`Calling…`}` : line}
+      accessibilityLabel={calling ? `${line} ${t`Ringing…`}` : line}
       accessibilityLiveRegion="polite"
       style={{ alignItems: "center", gap: 12, paddingHorizontal: CALL_EDGE + 8, paddingTop: 16, paddingBottom: 8 }}
     >
@@ -64,7 +64,7 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
       </AText>
       {calling ? (
         <AText variant="small" weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
-          {t`Calling…`}
+          {t`Ringing…`}
         </AText>
       ) : null}
     </View>
@@ -91,7 +91,7 @@ function Face({ ringing, children }: { ringing: boolean; children: ReactNode }) 
       {ringing ? (
         <Animated.View
           pointerEvents="none"
-          style={[{ position: "absolute", width: FACE + 8, height: FACE + 8, borderRadius: (FACE + 8) / 2, borderWidth: 2, borderColor: palette.online }, reduce ? { opacity: 0.5 } : ring]}
+          style={[{ position: "absolute", width: FACE + 8, height: FACE + 8, borderRadius: (FACE + 8) / 2, borderWidth: 2, borderColor: palette.muted }, reduce ? { opacity: 0.5 } : ring]}
         />
       ) : null}
       <View style={{ opacity: 0.5 }}>{children}</View>

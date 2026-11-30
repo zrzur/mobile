@@ -25,7 +25,7 @@ const AVATAR = 120;
 
 /**
  * The person (or group) of a DM call before anyone else is in it: their
- * picture large, the name and one line of state. Calling… with a soft
+ * picture large, the name and one line of state. Ringing… with a soft
  * pulse (still with reduce motion), the build without voice with its note
  * and the join it cannot do, a failed join with Try again, and how the call
  * ended.
@@ -56,7 +56,7 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
   const other = ended?.name;
   const line =
     phase === "ringing"
-      ? t`Calling…`
+      ? t`Ringing…`
       : phase === "unavailable"
         ? t`Voice isn't available in this build.`
         : phase === "failed"
@@ -80,7 +80,7 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
         {ringing ? (
           <Animated.View
             pointerEvents="none"
-            style={[{ position: "absolute", width: AVATAR + 16, height: AVATAR + 16, borderRadius: (AVATAR + 16) / 2, borderWidth: 2, borderColor: palette.online }, reduce ? { opacity: 0.5 } : ring]}
+            style={[{ position: "absolute", width: AVATAR + 16, height: AVATAR + 16, borderRadius: (AVATAR + 16) / 2, borderWidth: 2, borderColor: palette.muted }, reduce ? { opacity: 0.5 } : ring]}
           />
         ) : null}
         <View style={{ opacity: phase === "ended" ? 0.6 : 1 }}>

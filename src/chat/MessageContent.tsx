@@ -19,6 +19,10 @@ import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
 import { radius } from "@/theme/tokens";
+import { Avatar } from "@/ui/Avatar";
+import { Icon } from "@/ui/Icon";
+
+import { roleInk } from "./nameInk";
 
 /** The CDN address of a custom emoji (its own file, so sheets can use it without a require cycle) */
 export { emojiUrl };
@@ -36,9 +40,47 @@ function Spoiler({ children, style }: { children: React.ReactNode; style: TextSt
   );
 }
 
+/** The drawn height of a mention pill (16 px picture, 20 px words) */
+const PILL_HEIGHT = 22;
+
+/**
+ * A mention as the web draws it (markdown/plugins/mentions.tsx): a pill in
+ * the mention tint, radius 12, 2 px before and 6 px after, a 16 px mark
+ * (picture, role dot or channel sign) and the name in 600, no "@" or "#".
+ */
+function MentionPill({ label, color, drop, onPress, children }: { label: string; color: string; drop: number; onPress?: () => void; children: React.ReactNode }) {
+  const { i18n } = useLingui();
+  const { palette } = useTheme();
+  return (
+    <Pressable
+      accessibilityRole={onPress ? "button" : "text"}
+      accessibilityLabel={label}
+      disabled={!onPress}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        height: PILL_HEIGHT,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
+        paddingStart: 2,
+        paddingEnd: 6,
+        borderRadius: radius.card,
+        backgroundColor: palette.mentionPill,
+        opacity: pressed ? 0.8 : 1,
+        transform: drop ? [{ translateY: drop }] : undefined,
+      })}
+    >
+      {children}
+      <Text numberOfLines={1} style={{ fontFamily: fontFamily(i18n.locale, "semibold"), fontSize: 16, lineHeight: 20, color }}>
+        {isolate(label)}
+      </Text>
+    </Pressable>
+  );
+}
+
 /**
  * A message's text, as the web shows it: 16 px, line-height 1.5 (1.625 in
- * Arabic), mentions as tinted pills, custom emoji as images.
+ * Arabic), mentions as pills, custom emoji as images.
  */
 export const MessageContent = memo(function MessageContent({ content, edited, serverId }: { content: string; edited?: string; serverId?: string }) {
   const { i18n } = useLingui();
@@ -61,6 +103,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
   const emojiSize = big ? 44 : 22;
   // an inline picture sits with its bottom on the baseline; the web centres it on the text (vertical-align: middle)
   const emojiDrop = big || Platform.OS === "web" ? 0 : middleDrop(i18n.locale, size, emojiSize);
+  const pillDrop = big || Platform.OS === "web" ? 0 : middleDrop(i18n.locale, size, PILL_HEIGHT);
 
   const inline = (pieces: Inline[], key: string): React.ReactNode[] =>
     pieces.map((p, i) => {
@@ -99,38 +142,38 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
             </Spoiler>
           );
         case "code":
+          // web: #0d1117 / #c9d1d9 in both themes, radius 10, 1 px 4 px padding
           return (
-            <Text key={k} style={{ fontFamily: "monospace", fontSize: 14, backgroundColor: palette.field, color: palette.fg }}>
-              {` ${p.v} `}
+            <Text key={k} style={{ fontFamily: "monospace", fontSize: 14, backgroundColor: palette.codeBg, color: palette.codeFg }}>
+              {`\u2009${p.v}\u2009`}
             </Text>
           );
         case "user": {
           const user = client.users.get(p.id);
+          const member = serverId ? client.serverMembers.getByKey({ server: serverId, user: p.id }) : undefined;
+          const name = member?.nickname ?? user?.displayName ?? user?.username ?? "…";
           return (
-            <Text key={k} accessibilityRole="button" onPress={() => openProfile(p.id, serverId)} style={{ color: palette.accentText, backgroundColor: palette.mentionBg }}>
-              {isolate(`@${(serverId ? client.serverMembers.getByKey({ server: serverId, user: p.id })?.nickname : undefined) ?? user?.displayName ?? user?.username ?? "…"}`)}
-            </Text>
+            <MentionPill key={k} drop={pillDrop} label={name} onPress={() => openProfile(p.id, serverId)} color={roleInk(member?.roleColour) ?? palette.mentionText}>
+              <Avatar url={member?.avatarURL ?? user?.avatarURL} name={name} size={16} />
+            </MentionPill>
           );
         }
         case "role": {
           const role = serverId ? client.servers.get(serverId)?.roles.get(p.id) : undefined;
-          const colour = role?.colour && !role.colour.includes("gradient") ? role.colour : undefined;
+          const colour = roleInk(role?.colour);
           return (
-            <Text key={k} style={{ color: colour ?? palette.accentText, backgroundColor: palette.mentionBg }}>
-              {isolate(`@${role?.name ?? "…"}`)}
-            </Text>
+            <MentionPill key={k} drop={pillDrop} label={role?.name ?? "…"} color={colour ?? palette.mentionText}>
+              {/* web RoleIcon: a 14 px dot in the role colour */}
+              <View style={{ width: 14, height: 14, margin: 1, borderRadius: radius.full, backgroundColor: colour ?? palette.borderStrong }} />
+            </MentionPill>
           );
         }
         case "channel": {
           const channel = client.channels.get(p.id);
           return (
-            <Text
-              key={k}
-              onPress={() => channel && router.push(anyChannelRoute(channel))}
-              style={{ color: palette.accentText, backgroundColor: palette.mentionBg }}
-            >
-              {isolate(`#${channel?.name ?? "…"}`)}
-            </Text>
+            <MentionPill key={k} drop={pillDrop} label={channel?.name ?? "…"} color={palette.mentionText} onPress={channel ? () => router.push(anyChannelRoute(channel)) : undefined}>
+              <Icon name={channel?.isVoice ? "speaker-high" : "hash"} size="md" color={palette.mentionText} />
+            </MentionPill>
           );
         }
         case "emoji": {
@@ -168,8 +211,9 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
   const block = (b: Block, i: number) => {
     if (b.t === "codeblock") {
       return (
-        <View key={i} style={{ backgroundColor: palette.field, borderRadius: radius.row, padding: 8, marginVertical: 4 }}>
-          <Text selectable style={[{ fontFamily: "monospace", fontSize: 13, lineHeight: 19, color: palette.fg }, paragraphSideStyle("ltr")]}>
+        // web Codeblock: the same dark block in both themes, radius 10, as wide as its lines
+        <View key={i} style={{ backgroundColor: palette.codeBg, borderRadius: radius.md, padding: 8, marginVertical: 4, alignSelf: "flex-start", maxWidth: "100%" }}>
+          <Text selectable style={[{ fontFamily: "monospace", fontSize: 13, lineHeight: 19, color: palette.codeFg }, paragraphSideStyle("ltr")]}>
             {b.v}
           </Text>
         </View>
@@ -184,7 +228,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
         <View
           key={i}
           style={[
-            { marginVertical: 4, paddingVertical: 4, paddingHorizontal: 8, borderRadius: radius.xs, backgroundColor: palette.field },
+            { marginVertical: 4, paddingVertical: 4, paddingHorizontal: 8, borderRadius: radius.row, backgroundColor: palette.field },
             atStart ? { borderStartWidth: 4, borderStartColor: palette.borderStrong } : { borderEndWidth: 4, borderEndColor: palette.borderStrong },
           ]}
         >

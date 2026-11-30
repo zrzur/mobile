@@ -1,38 +1,46 @@
 import { useLingui } from "@lingui/react/macro";
-import { useState } from "react";
+import { useEffect } from "react";
 import { useWindowDimensions, View } from "react-native";
 import { type PanGesture, GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
-import { useChannel } from "@/client/hooks";
+import { useClient } from "@/client/ClientProvider";
+import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
 import { SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
 
-import { callStore } from "../call";
+import { call, callStore } from "../call";
+import { micLabel, tileOrder } from "../logic";
 import { useStore, useStoreFields } from "../store";
-import { callView, expandCallView } from "../view";
+import { callView, closeCallView, expandCallView } from "../view";
 import { phaseInCall, type PillBounds, pillSnap, pillVisible } from "../viewLogic";
+import { ControlButton } from "./parts";
 import { useVoiceText } from "./text";
 import { useCallName, useCallPhase, useCallTimer, useOnCallPage } from "./useCall";
 import { radius } from "@/theme/tokens";
 
-const EDGE = 12;
-const HEIGHT = 52;
+const EDGE = 16;
+const HEIGHT = 56;
+/** web PILL_W */
+const WIDTH = 216;
+const FACE = 32;
+/** faces that fit beside the two buttons */
+const FACES = 3;
 
 /**
- * The floating call pill while the call is minimised (a chat app's call
- * bubble, in Zrzur's look): who the call is with, the time or the state,
- * and a muted microphone mark. Tap it to go back to the call; drag it to
- * the other side or up and down out of the way (it settles against an
- * edge, below the header and above the composer). It stays on every page
- * until the call ends.
+ * The floating call pill while the call is minimised (web: the phone pill
+ * of VoiceCallCardPiP): the people's faces (a green ring while they speak,
+ * a red mark when muted), then the microphone and hang up. Tap the faces
+ * to go back to the call; drag it to the other side or up and down out of
+ * the way (it settles against an edge, below the header and above the
+ * composer). It stays on every page until the call ends.
  */
 export function CallPill() {
   const { t } = useLingui();
@@ -50,8 +58,13 @@ export function CallPill() {
   const onCallPage = useOnCallPage(channelId);
   const visible = pillVisible({ phase, expanded: view.expanded, onCallPage });
   const timer = useCallTimer(visible && phaseInCall(phase));
-  const muted = useStore(callStore, (s) => !(s.micOn && !s.deafen && s.canSpeak));
-  const [pillWidth, setPillWidth] = useState(180);
+  const s = useStoreFields(callStore, ["micOn", "deafen", "canSpeak", "serverMuted", "tiles"] as const);
+  const unmuted = s.micOn && !s.deafen && s.canSpeak;
+  const mic = micLabel({ serverMuted: s.serverMuted, canSpeak: s.canSpeak, unmuted });
+  const selfId = useSelfId();
+  const info = useFields(channel, (c) => ({ icon: c.iconURL, recipient: c.type === "DirectMessage" ? c.recipient?.id : undefined }));
+  const client = useClient();
+  const pillWidth = Math.min(WIDTH, width - EDGE * 2);
 
   const bounds: PillBounds = {
     width,
@@ -64,7 +77,7 @@ export function CallPill() {
     edge: EDGE,
   };
   // distance from the start edge, and from the top
-  const x = useSharedValue(Math.max(EDGE, width - 180 - EDGE));
+  const x = useSharedValue(Math.max(EDGE, width - pillWidth - EDGE));
   const y = useSharedValue(insets.top + 64);
   const startX = useSharedValue(0);
   const startY = useSharedValue(0);
@@ -105,31 +118,36 @@ export function CallPill() {
     phaseInCall(phase)
       ? timer
       : phase === "ringing"
-        ? t`Calling…`
+        ? t`Ringing…`
         : phase === "unavailable"
           ? t`Voice isn't available in this build.`
           : text.status(phase === "connecting" || phase === "reconnecting" || phase === "disconnected" ? phase : "connecting");
-  const live = phaseInCall(phase);
+  const byId = new Map(s.tiles.map((tile) => [tile.id, tile]));
+  const ids = tileOrder(
+    s.tiles.map((tile) => tile.id),
+    selfId,
+  );
+  const shown = ids.slice(0, FACES);
+  const label = `${t`Return to call`}: ${name}`;
+  const value = [line, unmuted ? undefined : t`Muted`].filter(Boolean).join(", ");
 
   return (
     <GestureDetector gesture={pan}>
       <Animated.View
         testID="call-pill"
-        onLayout={(e) => {
-          const w = Math.round(e.nativeEvent.layout.width);
-          if (w && Math.abs(w - pillWidth) > 1) {
-            setPillWidth(w);
-            // keep it against its edge once its size is known
-            if (x.get() > EDGE) x.set(Math.max(EDGE, width - w - EDGE));
-          }
-        }}
         style={[
           {
             position: "absolute",
+            width: pillWidth,
             height: HEIGHT,
-            maxWidth: Math.min(240, width - EDGE * 2),
-            borderRadius: HEIGHT / 2,
-            backgroundColor: palette.floating,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+            paddingVertical: 6,
+            paddingStart: 10,
+            paddingEnd: 6,
+            borderRadius: radius.full,
+            backgroundColor: palette.field,
             borderWidth: 1,
             borderColor: palette.popoverBorder,
             shadowColor: palette.shadow,
@@ -144,31 +162,93 @@ export function CallPill() {
         <PressScale
           testID="call-pill-open"
           accessibilityRole="button"
-          accessibilityLabel={`${t`Return to call`}: ${name}`}
-          accessibilityValue={line ? { text: muted ? `${line}, ${t`Muted`}` : line } : undefined}
+          accessibilityLabel={label}
+          accessibilityValue={value ? { text: value } : undefined}
           onPress={() => expandCallView(channelId)}
           haptic="light"
           scale={0.96}
-          style={{ height: HEIGHT, flexDirection: "row", alignItems: "center", gap: 10, paddingStart: 8, paddingEnd: 16 }}
+          style={{ flex: 1, minWidth: 0, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 4, overflow: "hidden" }}
         >
-          <View style={{ width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
-            <Icon name="phone" size="menu" color={live ? palette.onlineText : palette.fg} />
-          </View>
-          <View style={{ flexShrink: 1, minWidth: 0 }}>
-            <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
-              {name}
-            </AText>
-            <AText testID="call-pill-line" variant="caption" weight="medium" color={live ? palette.onlineText : palette.muted} numberOfLines={1} style={{ fontVariant: ["tabular-nums"] }}>
-              {line ?? ""}
-            </AText>
-          </View>
-          {muted ? (
-            <View testID="call-pill-muted">
-              <Icon name="microphone-slash" size="menu" color={palette.danger} />
+          {shown.length ? (
+            shown.map((id) => <PillFace key={id} userId={id} muted={!!byId.get(id)?.micMuted} />)
+          ) : (
+            // before anyone joined: the one being called
+            <View style={{ opacity: 0.6 }}>
+              {info?.recipient ? <UserAvatar user={client.users.get(info.recipient)} size={FACE} /> : <Avatar url={info?.icon} name={name} size={FACE} />}
             </View>
-          ) : null}
+          )}
         </PressScale>
+        <ControlButton
+          size={34}
+          iconSize="menu"
+          testID="call-pill-microphone"
+          icon={unmuted ? "microphone" : "microphone-slash"}
+          tone={unmuted ? "neutral" : "off"}
+          pressed={!unmuted}
+          disabled={!s.canSpeak}
+          label={mic === "serverMuted" ? t`Server muted` : mic === "missing" ? t`Missing permission` : mic === "mute" ? t`Mute` : t`Unmute`}
+          onPress={() => {
+            haptics.light();
+            void call.toggleMute();
+          }}
+        />
+        <ControlButton
+          size={34}
+          width={44}
+          iconSize="menu"
+          testID="call-pill-disconnect"
+          icon="phone-disconnect"
+          tone="danger"
+          label={phase === "ringing" ? t`Cancel` : t`Disconnect`}
+          onPress={() => {
+            haptics.medium();
+            closeCallView();
+            call.leave();
+          }}
+        />
       </Animated.View>
     </GestureDetector>
+  );
+}
+
+/** One face: a 2 px online ring (offset 1) that lights in 90 ms and fades over 300 ms; a red mark when muted */
+function PillFace({ userId, muted }: { userId: string; muted: boolean }) {
+  const { palette } = useTheme();
+  const client = useClient();
+  const reduce = useReduceMotion();
+  const speaking = useStore(callStore, (st) => st.speaking.includes(userId));
+  const ring = useSharedValue(speaking ? 1 : 0);
+  useEffect(() => {
+    ring.set(reduce ? (speaking ? 1 : 0) : withTiming(speaking ? 1 : 0, { duration: speaking ? 90 : 300 }));
+  }, [speaking, reduce, ring]);
+  const ringStyle = useAnimatedStyle(() => ({ opacity: ring.get() }));
+  return (
+    <View testID={`call-pill-face-${userId}`} style={{ width: FACE, height: FACE, flexShrink: 0 }}>
+      <UserAvatar user={client.users.get(userId)} size={FACE} />
+      <Animated.View
+        pointerEvents="none"
+        style={[{ position: "absolute", top: -3, bottom: -3, start: -3, end: -3, borderRadius: radius.full, borderWidth: 2, borderColor: palette.online }, ringStyle]}
+      />
+      {muted ? (
+        <View
+          testID="call-pill-muted"
+          style={{
+            position: "absolute",
+            end: -5,
+            bottom: -5,
+            width: 20,
+            height: 20,
+            borderRadius: radius.full,
+            borderWidth: 2,
+            borderColor: palette.field,
+            backgroundColor: palette.danger,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon name="microphone-slash" size="xxs" color={palette.knob} />
+        </View>
+      ) : null}
+    </View>
   );
 }

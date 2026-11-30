@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { memo, useCallback, useEffect, useState } from "react";
 import { I18nManager, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useClient } from "@/client/ClientProvider";
@@ -42,6 +42,14 @@ import { VideoPoster } from "@/media/poster";
 import { messageTime } from "./time";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
+import { decorationUrl, userStyleOf } from "@/ui/designs/style";
+import { Decorated } from "@/ui/designs/parts";
+import { BotLabel } from "@/ui/profile/parts";
+import { nameFontStyle } from "@/ui/settings/user/profile-look";
+import { withAlpha } from "./rich/parts";
+import { fitMessageMedia } from "./mediaSize";
+import { authorInk } from "./nameInk";
+import { RollingCount } from "./reactions/RollingCount";
 
 type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string };
 
@@ -52,6 +60,24 @@ function fgMix(fg: string, share: number) {
 
 /** The finger gets 44 px around a 28 px chip (web: an unseen ::before area) */
 const CHIP_SLOP = { top: 8, bottom: 8, left: 4, right: 4 };
+
+/**
+ * The 18 px emoji box of a reaction chip; each time `bounce` goes up it
+ * jumps (web bounceEmoji: scale 1.3 and -8° at 35 %, 0.95 and 3° at 70 %,
+ * back in 380 ms). Reduce motion: still.
+ */
+function BouncyEmoji({ bounce, children }: { bounce: number; children: React.ReactNode }) {
+  const reduce = useReduceMotion();
+  const scale = useSharedValue(1);
+  const turn = useSharedValue(0);
+  useEffect(() => {
+    if (!bounce || reduce) return;
+    scale.set(withSequence(withTiming(1.3, { duration: 133 }), withTiming(0.95, { duration: 133 }), withTiming(1, { duration: 114 })));
+    turn.set(withSequence(withTiming(-8, { duration: 133 }), withTiming(3, { duration: 133 }), withTiming(0, { duration: 114 })));
+  }, [bounce, reduce, scale, turn]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }, { rotate: `${turn.get()}deg` }] }));
+  return <Animated.View style={[{ width: 18, height: 18, alignItems: "center", justifyContent: "center", overflow: "visible" }, style]}>{children}</Animated.View>;
+}
 
 /**
  * Reactions (web: elements/Reactions): equal 28 px chips, 18 px emoji box,
@@ -67,6 +93,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
     [...m.reactions.entries()].filter(([, users]) => users.size > 0).map(([emoji, users]) => ({ emoji, count: users.size, mine: !!selfId && users.has(selfId) })),
   );
   const [who, setWho] = useState<string | null>(null);
+  const [bounce, setBounce] = useState<Record<string, number>>({});
   if (!list?.length) return null;
   const rest = fgMix(palette.fg, 0.07);
   return (
@@ -95,6 +122,8 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
                 void message.unreact(r.emoji);
               } else {
                 haptics.selection();
+                // your own reaction gives a little bounce (web bounceEmoji)
+                setBounce((b) => ({ ...b, [r.emoji]: (b[r.emoji] ?? 0) + 1 }));
                 void message.react(r.emoji);
               }
             }}
@@ -112,7 +141,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
               transform: [{ scale: pressed ? 0.96 : 1 }],
             })}
           >
-            <View style={{ width: 18, height: 18, alignItems: "center", justifyContent: "center", overflow: "visible" }}>
+            <BouncyEmoji bounce={bounce[r.emoji] ?? 0}>
               {custom ? (
                 <Image source={{ uri: emojiUrl(cdn, r.emoji) }} style={{ width: 18, height: 18 }} contentFit="contain" cachePolicy="memory-disk" />
               ) : (
@@ -120,10 +149,10 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
                   {r.emoji}
                 </Text>
               )}
+            </BouncyEmoji>
+            <View style={{ minWidth: 8, alignItems: "center" }}>
+              <RollingCount value={r.count} color={r.mine ? palette.accentText : palette.fg2} />
             </View>
-            <AText variant="small" weight="semibold" color={r.mine ? palette.accentText : palette.fg2} style={{ fontVariant: ["tabular-nums"], minWidth: 8, textAlign: "center" }}>
-              {String(r.count)}
-            </AText>
           </Pressable>
         );
       })}
@@ -146,7 +175,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
           })}
         >
           <Icon name="smiley" size="menu" color={palette.iconMuted} />
-          <AText variant="micro" weight="bold" color={palette.iconMuted} style={{ position: "absolute", top: 0, end: 4 }} accessibilityElementsHidden>
+          <AText variant="micro" weight="bold" color={palette.iconMuted} style={{ position: "absolute", top: 1, end: 5, lineHeight: 11 }} accessibilityElementsHidden>
             +
           </AText>
         </Pressable>
@@ -171,6 +200,7 @@ function viewerItems(files: Attachment[], source: Source): MessageViewerItem[] {
 function Attachments({ files, source, onHold }: { files: Attachment[]; source: Source; onHold?: (fileId: string) => void }) {
   const { palette } = useTheme();
   const { width } = useWindowDimensions();
+  const reduce = useReduceMotion();
   const max = Math.min(420, width - 12 * 2 - 48 - 8);
   const open = (id: string) => {
     const items = viewerItems(files, source).filter((f) => f.kind === "image" || f.kind === "video");
@@ -180,21 +210,22 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
     <View style={{ gap: 8, marginTop: 4 }}>
       {files.map((f) => {
         if ((f.kind === "image" || f.kind === "video") && f.url) {
-          const w = f.width ?? max;
-          const h = f.height ?? (f.kind === "video" ? Math.round(max * 0.5625) : max);
-          const scale = Math.min(1, max / w, 320 / h);
+          // the whole picture in 420 × 420, small ones scaled up to 160 × 120 (web mediaSize.ts)
+          const box = fitMessageMedia(f.width, f.height, max);
           return (
             <Pressable key={f.id} testID={`attachment-${f.id}`} accessibilityRole="imagebutton" accessibilityLabel={f.name} onPress={() => open(f.id)} onLongPress={onHold ? () => onHold(f.id) : undefined} delayLongPress={MENU_DELAY}>
               {f.kind === "image" ? (
                 <Image
                   source={{ uri: f.url }}
-                  style={{ width: Math.round(w * scale), height: Math.round(h * scale), borderRadius: radius.lg, backgroundColor: palette.field }}
+                  style={{ width: box.width, height: box.height, borderRadius: radius.md, backgroundColor: palette.field }}
                   cachePolicy="memory-disk"
-                  contentFit="cover"
+                  contentFit="contain"
+                  // fades in once loaded (web arrivingPicture, 280 ms)
+                  transition={reduce ? null : 280}
                   recyclingKey={f.id}
                 />
               ) : (
-                <VideoPoster uri={f.url} width={Math.round(w * scale)} height={Math.round(h * scale)} />
+                <VideoPoster uri={f.url} width={box.width} height={box.height} />
               )}
             </Pressable>
           );
@@ -221,9 +252,8 @@ function Attachments({ files, source, onHold }: { files: Attachment[]; source: S
               gap: 8,
               paddingVertical: 8,
               paddingHorizontal: 12,
+              // no frame on a phone (web --z-box-border: none)
               borderRadius: radius.lg,
-              borderWidth: 1,
-              borderColor: palette.borderSubtle,
               backgroundColor: pressed ? palette.navSelected : palette.field,
               width: max,
             })}
@@ -300,7 +330,12 @@ function InteractionHeader({ userId, name, botId, serverId, selecting }: { userI
   );
 }
 
-function ReplyPreview({ id, onJump }: { id: string; onJump?: (id: string) => void }) {
+/**
+ * The message a reply answers (web MessageReply): the elbow, a 14 px
+ * picture, the name in its role colour ("@" first when the reply pings
+ * them), a file mark when it carried files, then its text.
+ */
+function ReplyPreview({ id, mention, onJump }: { id: string; mention?: boolean; onJump?: (id: string) => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -308,9 +343,14 @@ function ReplyPreview({ id, onJump }: { id: string; onJump?: (id: string) => voi
   const fields = useFields(reply, (m) => ({
     // the SDK name: masquerade, then the webhook's own name (a webhook has no author), nickname, display name, username
     name: m.username ?? "",
+    authorId: m.authorId,
+    role: typeof m.roleColour === "string" ? m.roleColour : undefined,
+    blocked: m.author?.relationship === "Blocked",
     avatar: m.avatarURL,
-    text: m.contentPlain?.trim() || (m.poll ? pollSummary(m.poll).split(/\r?\n/)[0] : "") || (m.attachments?.length ? (m.attachments.length > 1 ? "files" : "file") : ""),
+    files: m.attachments?.length ?? 0,
+    text: m.contentPlain?.trim() || (m.poll ? pollSummary(m.poll).split(/\r?\n/)[0] : "") || "",
   }));
+  const ink = fields ? authorInk(fields.role, undefined, palette.fg2, palette.dark) : undefined;
   return (
     <Pressable
       testID={`reply-jump-${id}`}
@@ -319,16 +359,30 @@ function ReplyPreview({ id, onJump }: { id: string; onJump?: (id: string) => voi
       hitSlop={{ top: 8, bottom: 8 }}
       style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 20, marginStart: 29 }}
     >
-      <View style={{ width: 24, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: radius.sm, marginTop: 8 }} />
-      {fields ? (
+      <View style={{ width: 24, height: 10, borderStartWidth: 2, borderTopWidth: 2, borderColor: palette.borderStrong, borderTopStartRadius: radius.sm, marginTop: 8, marginEnd: 4 }} />
+      {fields?.blocked ? (
+        <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+          {t`Blocked user`}
+        </AText>
+      ) : fields ? (
         <>
           <Avatar url={fields.avatar} name={fields.name} size={14} />
-          <AText autoDir variant="smallLoose" weight="semibold" color={palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
-            {fields.name}
+          <AText autoDir variant="label" weight="medium" color={ink!.color} numberOfLines={1} style={[{ flexShrink: 1 }, ink!.effect]}>
+            {isolate(`${mention ? "@" : ""}${fields.name}`)}
           </AText>
-          <AText autoDir variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
-            {fields.text === "file" ? t`Sent an attachment` : fields.text === "files" ? t`Sent multiple attachments` : fields.text}
-          </AText>
+          {fields.files ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4, flexShrink: 0 }}>
+              <Icon name="file" size="md" color={palette.fg2} />
+              <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ fontStyle: "italic" }}>
+                {fields.files > 1 ? t`Sent multiple attachments` : t`Sent an attachment`}
+              </AText>
+            </View>
+          ) : null}
+          {fields.text ? (
+            <AText autoDir variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
+              {fields.text}
+            </AText>
+          ) : null}
         </>
       ) : (
         <AText variant="smallLoose" color={palette.muted} numberOfLines={1} style={{ flex: 1 }}>
@@ -358,6 +412,33 @@ export type MessageRowProps = {
   /** The add chip after the reactions (opens the reaction picker) */
   onAddReaction?: (message: Message) => void;
 };
+
+/** How long the mark on a message a jump landed on lasts (web zJumpFlash) */
+export const JUMP_FLASH_MS = 1600;
+
+/**
+ * The flash on the message a jump landed on (web zJumpFlash, 1.6 s,
+ * cubic-bezier(.2,0,0,1)): accent 22 % with a 3 px accent bar on the start
+ * edge, 14 % at 60 %, then gone. Reduce motion: a still tint while it lasts.
+ */
+function JumpFlash() {
+  const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  const fade = useSharedValue(reduce ? 0.64 : 1);
+  useEffect(() => {
+    if (reduce) return;
+    const curve = Easing.bezier(0.2, 0, 0, 1);
+    fade.set(withSequence(withTiming(0.64, { duration: JUMP_FLASH_MS * 0.6, easing: curve }), withTiming(0, { duration: JUMP_FLASH_MS * 0.4, easing: curve })));
+  }, [fade, reduce]);
+  const style = useAnimatedStyle(() => ({ opacity: fade.get() }));
+  return (
+    <Animated.View
+      testID="jump-flash"
+      pointerEvents="none"
+      style={[{ position: "absolute", top: 0, bottom: 0, start: -2, end: 0, borderStartWidth: 3, borderStartColor: palette.accent, backgroundColor: withAlpha(palette.accent, 0.22) }, style]}
+    />
+  );
+}
 
 /** Pull a row toward the start side to reply (web: swipeToReply.ts) */
 function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onReply: () => void; children: React.ReactNode }) {
@@ -429,14 +510,21 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const { palette } = useTheme();
   const client = useClient();
   const openProfile = useOpenProfile();
+  const cdn = client.configuration?.features?.autumn?.url;
   const message = useSolid(useCallback(() => client.messages.get(id), [client, id]));
   const f = useFields(message, (m) => ({
     // the SDK name: masquerade, then the webhook's own name (a webhook post has no author, it used to show "…"), nickname, display name, username
     name: m.username ?? "…",
-    colour: typeof m.roleColour === "string" && !m.roleColour.includes("gradient") ? m.roleColour : undefined,
+    // a gradient role is drawn in its first colour (web roleInk)
+    role: typeof m.roleColour === "string" ? m.roleColour : undefined,
+    // their own name style and decoration; a masquerade or webhook wears none
+    style: m.masquerade || m.webhook ? undefined : userStyleOf(m.author),
     avatar: m.avatarURL,
     authorId: m.webhook ? undefined : m.authorId,
     bot: !!m.author?.bot || !!m.webhook,
+    officialBot: !!m.author?.officialBot,
+    verifiedBot: !!m.author?.verifiedBot,
+    pronouns: m.masquerade || m.webhook ? undefined : (m.member?.pronouns ?? m.author?.pronouns) || undefined,
     at: m.createdAt.getTime(),
     edited: !!m.editedAt,
     content: m.content ?? "",
@@ -446,6 +534,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
     channelId: m.channelId,
     system: !!m.systemMessage,
     replies: m.replyIds ?? [],
+    // which replied messages this one pings the author of (web: the "@" before their name)
+    replyMentions: Object.fromEntries((m.replyIds ?? []).map((r) => [r, !!m.mentionIds?.includes(client.messages.get(r)?.authorId ?? "")])),
     mentioned: m.mentioned,
     // voice notes and audio files are drawn by MessageExtras
     // a bot's answer: "<name> used /command" above it (web InteractionHeader)
@@ -471,7 +561,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const authorId = f.authorId;
   const profile = authorId ? () => openProfile(authorId, serverId) : undefined;
   const userMenu = authorId ? () => openUserMenu(authorId, serverId) : undefined;
-  const marked = selected || highlighted;
+  const ink = authorInk(f.role, f.style, palette.fg, palette.dark);
   return (
     <SwipeToReply enabled={!!onReply && !selecting} onReply={() => onReply?.(message)}>
       <PressableRow
@@ -493,11 +583,12 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
           paddingVertical: tail ? 1 : 2,
           marginTop: tail ? 0 : 16,
           borderStartWidth: 2,
-          borderStartColor: marked ? palette.accent : f.mentioned ? palette.mentionBar : "transparent",
-          backgroundColor: marked || f.mentioned ? palette.mentionBg : "transparent",
+          borderStartColor: selected ? palette.accent : f.mentioned ? palette.mentionBar : "transparent",
+          backgroundColor: selected || f.mentioned ? palette.mentionBg : "transparent",
           flexDirection: "row",
         }}
       >
+        {highlighted ? <JumpFlash /> : null}
         {selecting ? (
           <View style={{ width: 32, alignItems: "center", paddingTop: tail ? 2 : 8 }}>
             <View
@@ -519,11 +610,17 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         ) : null}
         <View style={{ flex: 1 }}>
           {f.replies.map((r) => (
-            <ReplyPreview key={r} id={r} onJump={selecting ? undefined : onJump} />
+            <ReplyPreview key={r} id={r} mention={!!f.replyMentions[r]} onJump={selecting ? undefined : onJump} />
           ))}
           {f.interaction ? <InteractionHeader userId={f.interaction.user} name={f.interaction.name} botId={f.interaction.botId} serverId={serverId} selecting={selecting} /> : null}
           <View style={{ flexDirection: "row" }}>
             <View style={{ width: 48, alignItems: "flex-start" }}>
+              {tail && edited ? (
+                // a following message shows "(edited)" in the gutter (web Container: 11 px, centred, 24 px line)
+                <AText variant="micro" color={palette.muted} numberOfLines={1} style={{ width: 48, lineHeight: 24, textAlign: "center" }}>
+                  {edited}
+                </AText>
+              ) : null}
               {!tail ? (
                 <Pressable
                   testID={`message-avatar-${id}`}
@@ -536,30 +633,45 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                   // a 44 px tap box around the 36 px avatar; the picture stays where the web draws it
                   style={{ width: 44, height: 44, margin: -4, padding: 4 }}
                 >
-                  <Avatar url={f.avatar} name={f.name} size={36} />
+                  <Decorated size={36} art={f.style ? decorationUrl(f.style, cdn) : undefined}>
+                    <Avatar url={f.avatar} name={f.name} size={36} />
+                  </Decorated>
                 </Pressable>
               ) : null}
             </View>
             <View style={{ flex: 1, paddingEnd: 4 }}>
               {!tail ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20, flexWrap: "wrap" }}>
-                  <AText autoDir variant="label" weight="medium" color={f.colour ?? palette.fg} numberOfLines={1} onPress={selecting ? undefined : profile} onLongPress={selecting ? undefined : userMenu} style={{ flexShrink: 1 }}>
+                  <AText
+                    autoDir
+                    variant="label"
+                    weight="medium"
+                    color={ink.color}
+                    numberOfLines={1}
+                    onPress={selecting ? undefined : profile}
+                    onLongPress={selecting ? undefined : userMenu}
+                    style={[{ flexShrink: 1 }, nameFontStyle(f.style?.name_font), ink.effect]}
+                  >
                     {f.name}
                   </AText>
-                  {f.bot ? (
-                    <View style={{ paddingHorizontal: 4, borderRadius: radius.xs, backgroundColor: palette.accent }}>
-                      <AText variant="tiny" weight="bold" color={palette.onAccent}>
-                        {t`Bot`}
-                      </AText>
-                    </View>
+                  {f.bot ? <BotLabel official={f.officialBot} verified={f.verifiedBot} /> : null}
+                  {f.pronouns ? (
+                    <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+                      {`${f.pronouns} ·`}
+                    </AText>
                   ) : null}
                   <AText variant="caption" color={palette.muted}>
                     {messageTime(i18n, new Date(f.at))}
                   </AText>
+                  {edited ? (
+                    <AText variant="caption" color={palette.muted}>
+                      {edited}
+                    </AText>
+                  ) : null}
                 </View>
               ) : null}
               <ForwardedFrame origin={f.forwarded} serverId={serverId}>
-                {f.content && !f.hideContent ? <MessageContent content={f.content} edited={edited} serverId={serverId} /> : null}
+                {f.content && !f.hideContent ? <MessageContent content={f.content} serverId={serverId} /> : null}
                 <MessageBlocks message={message} serverId={serverId} selfId={selfId} />
                 {f.files.length ? (
                   <Attachments

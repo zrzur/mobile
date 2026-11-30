@@ -10,7 +10,7 @@ import { ChatToast } from "@/chat/ChatOverlays";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
-import { MessageRow } from "@/chat/MessageRow";
+import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { type ExtraRow, extraRows } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
@@ -25,9 +25,8 @@ import { useClient } from "@/client/ClientProvider";
 import { useHistory } from "@/chat/useHistory";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { CountBadge, ScreenHeader } from "@/ui/app/parts";
+import { ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
-import { ConnectionBanner } from "@/ui/ConnectionBanner";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { TextButton } from "@/ui/search/parts";
 import { Icon } from "@/ui/Icon";
@@ -35,6 +34,7 @@ import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 
 import { writeAccess } from "./threadAccess";
 import { radius } from "@/theme/tokens";
+import { JumpToPresent } from "@/chat/JumpToPresent";
 
 /** The quiet line under the messages of an archived, locked or read-only thread (web: ThreadNotice) */
 function ThreadNotice({ children }: { children: string }) {
@@ -134,7 +134,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   }
   useEffect(() => {
     if (!highlight) return;
-    const timer = setTimeout(() => setHighlight(undefined), 2400);
+    const timer = setTimeout(() => setHighlight(undefined), JUMP_FLASH_MS);
     return () => clearTimeout(timer);
   }, [highlight]);
   const toPresent = useCallback(async () => {
@@ -181,7 +181,6 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
           </Pressable>
           <ChannelHeaderActions channelId={id} />
         </ScreenHeader>
-        <ConnectionBanner />
 
         <View style={{ flex: 1 }}>
           {loading && ids.length === 0 ? (
@@ -267,39 +266,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               }}
             />
           )}
-          {away || !atEnd ? (
-            <Pressable
-              testID="thread-jump-to-present"
-              accessibilityRole="button"
-              accessibilityLabel={t`Jump to present`}
-              onPress={() => void toPresent()}
-              style={{
-                position: "absolute",
-                end: 12,
-                bottom: 12,
-                width: 44,
-                height: 44,
-                borderRadius: radius.lg,
-                backgroundColor: palette.floating,
-                borderWidth: 1,
-                borderColor: palette.popoverBorder,
-                alignItems: "center",
-                justifyContent: "center",
-                shadowColor: palette.shadow,
-                shadowOpacity: 0.45,
-                shadowRadius: 16,
-                shadowOffset: { width: 0, height: 12 },
-                elevation: 12,
-              }}
-            >
-              <Icon name="caret-down" size="md" color={palette.fg} />
-              {unseen > 0 ? (
-                <View style={{ position: "absolute", top: -6, end: -6 }}>
-                  <CountBadge count={unseen} ring />
-                </View>
-              ) : null}
-            </Pressable>
-          ) : null}
+          {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} testID="thread-jump-to-present" /> : null}
           <ChatToast />
         </View>
 

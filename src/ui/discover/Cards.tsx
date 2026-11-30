@@ -2,7 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { type ReactNode, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
@@ -149,10 +149,46 @@ export function ListingMeta({ listing }: { listing: Listing }) {
   );
 }
 
-/** "#tag" labels; `onTag` makes them filters (44 px targets) */
-export function TagRow({ tags, onTag, max }: { tags: string[]; onTag?: (tag: string) => void; max?: number }) {
+/**
+ * "#tag" labels; `onTag` makes them filters (44 px targets). `page`: the
+ * tags of a server's page (web ServerPage Tags): radius 6 on the selected
+ * nav fill, 13/500 in the main colour with a bold mark.
+ */
+export function TagRow({ tags, onTag, max, page }: { tags: string[]; onTag?: (tag: string) => void; max?: number; page?: boolean }) {
   const { palette } = useTheme();
   const shown = max ? tags.slice(0, max) : tags;
+  if (page) {
+    return (
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {shown.map((tag) => {
+          const body = (
+            <AText variant="small" weight="medium" color={palette.fg} numberOfLines={1}>
+              <AText variant="small" weight="bold" color={palette.accentText}>
+                #
+              </AText>
+              {tag}
+            </AText>
+          );
+          const frame = { minHeight: onTag ? 44 : 28, paddingHorizontal: 10, borderRadius: radius.sm, justifyContent: "center" } as const;
+          return onTag ? (
+            <Pressable
+              key={tag}
+              testID={`discover-tag-${tag}`}
+              accessibilityRole="button"
+              onPress={() => onTag(tag)}
+              style={({ pressed }) => ({ ...frame, backgroundColor: pressed ? palette.borderStrong : palette.navSelected })}
+            >
+              {body}
+            </Pressable>
+          ) : (
+            <View key={tag} style={{ ...frame, backgroundColor: palette.navSelected }}>
+              {body}
+            </View>
+          );
+        })}
+      </View>
+    );
+  }
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: onTag ? 8 : 4 }}>
       {shown.map((tag) => {
@@ -198,10 +234,12 @@ export function ListingCard({ listing, cdn, onOpen, action }: { listing: Listing
   const badge = listingBadge(listing);
   const paid = isPaidListing(listing);
   const bot = listing.kind === "bots";
+  const phone = useWindowDimensions().width <= 600;
   return (
     <View
       testID={`discover-card-${listing.id}`}
-      style={{ minHeight: CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}
+      // one card per row on a phone: no empty band under a short one (web CardRoom _phone)
+      style={{ minHeight: phone ? undefined : CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}
     >
       <PressableRow
         testID={`discover-${listing.id}`}
@@ -288,10 +326,11 @@ export function SectionHead({ icon, title, onMore }: { icon: IconName; title: st
 /** Cards that hold the place while the list loads */
 export function CardSkeletons({ count }: { count: number }) {
   const { palette } = useTheme();
+  const phone = useWindowDimensions().width <= 600;
   return (
     <View style={{ gap: 12 }} testID="discover-loading">
       {Array.from({ length: count }, (_, i) => (
-        <View key={i} style={{ height: CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, padding: 12, gap: 12 }}>
+        <View key={i} style={{ height: phone ? undefined : CARD_HEIGHT, borderRadius: radius.lg, overflow: "hidden", borderWidth: 1, borderColor: palette.borderSubtle, padding: 12, gap: 12 }}>
           <Skeleton width="100%" height={BANNER - 12} radius={radius.md} />
           <Skeleton width={52} height={52} radius={radius.lg} />
           <Skeleton width="60%" height={18} />

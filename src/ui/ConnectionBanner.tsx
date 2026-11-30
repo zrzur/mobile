@@ -20,15 +20,6 @@ import { FADE_MS, useReduceMotion } from "@/ui/kit/motion";
 import { AText } from "./auth/parts";
 
 /**
- * The old in-page connection band. The state now shows once, floating over
- * every screen (ConnectionPill in the (app) layout), so a page that still
- * places this draws nothing and nothing moves.
- */
-export function ConnectionBanner() {
-  return null;
-}
-
-/**
  * The connection pill (web: the phone Titlebar status, since 2026-11-18): a
  * floating pill at the top centre, safe area + 8, with the popover lift; it
  * moves nothing. Hidden while connected; "Connecting…" shows only after

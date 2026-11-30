@@ -5,10 +5,19 @@ import type { Session } from "./session";
 /** Ways to answer a second-step (MFA) check */
 export type MfaMethod = "Totp" | "Recovery" | "Password";
 
+/** What the server says about a closed account at sign-in (web FlowRestricted) */
+export type AccountRestriction = {
+  kind: "Banned" | "Suspended" | "Disabled" | (string & {});
+  until?: string;
+  reason?: string;
+  reference?: string;
+  appealable?: boolean;
+};
+
 export type LoginResult =
   | { kind: "success"; session: Session }
   | { kind: "mfa"; ticket: string; methods: MfaMethod[] }
-  | { kind: "disabled" };
+  | { kind: "disabled"; restriction?: AccountRestriction };
 
 /** What can go wrong, in words the screens translate */
 export type AuthErrorCode =
@@ -113,7 +122,7 @@ async function guard<T>(run: () => Promise<T>, context?: "mfa"): Promise<T> {
 type LoginResponse =
   | { result: "Success"; _id: string; user_id: string; token: string }
   | { result: "MFA"; ticket: string; allowed_methods: MfaMethod[] }
-  | { result: "Disabled"; user_id: string };
+  | { result: "Disabled"; user_id: string; restriction?: AccountRestriction };
 
 function toResult(api: Api, response: LoginResponse): LoginResult {
   switch (response.result) {
@@ -134,7 +143,7 @@ function toResult(api: Api, response: LoginResponse): LoginResult {
         methods: response.allowed_methods,
       };
     case "Disabled":
-      return { kind: "disabled" };
+      return response.restriction ? { kind: "disabled", restriction: response.restriction } : { kind: "disabled" };
   }
 }
 

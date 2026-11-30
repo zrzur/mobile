@@ -205,7 +205,7 @@ export default function DiscoverServerPage() {
               {item.category ? <Fact label={t`Category`} value={labels.category(item.category)} /> : null}
               {item.language ? <Fact label={t`Language`} value={labels.language(item.language)} /> : null}
             </View>
-            {item.tags.length ? <TagRow tags={item.tags} /> : null}
+            {item.tags.length ? <TagRow page tags={item.tags} /> : null}
           </Part>
 
           {similar.length ? (

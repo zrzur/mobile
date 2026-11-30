@@ -640,7 +640,13 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
       {/* the banner: the server's picture, or the accent field */}
       {look.banner !== "Hidden" ? (
         look.banner !== "Gradient" && snap.banner ? (
-          <View style={{ height: look.bannerHeight, borderRadius: look.radius, overflow: "hidden", backgroundColor: palette.field }}>
+          // web BannerFrame: a 3:1 strip of at most 320 px, or the height the lobby design chose
+          <View
+            style={[
+              { width: "100%", borderRadius: look.radius, overflow: "hidden", backgroundColor: palette.field },
+              look.pictureHeight !== undefined ? { height: look.pictureHeight } : { aspectRatio: 3, maxHeight: 320 },
+            ]}
+          >
             <Image source={{ uri: snap.banner }} style={{ width: "100%", height: "100%" }} contentFit="cover" cachePolicy="memory-disk" priority="high" accessibilityIgnoresInvertColors />
           </View>
         ) : (

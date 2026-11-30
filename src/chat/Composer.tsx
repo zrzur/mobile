@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Keyframe, useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
@@ -37,6 +37,84 @@ import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
 import { type Suggestion, Suggestions } from "./Suggestions";
 import type { PickedFile } from "./upload";
 import { radius } from "@/theme/tokens";
+import { isRTL } from "@/ui/kit/direction";
+
+import { FlockDots } from "./FlockDots";
+
+/** web zRiseIn: the typing line rises 4 px into place, 160 ms */
+const riseIn = new Keyframe({
+  0: { transform: [{ translateY: 4 }], opacity: 0 },
+  100: { transform: [{ translateY: 0 }], opacity: 1 },
+}).duration(160);
+
+/**
+ * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
+ * with the accent only when there is something to send; it presses to 0.9
+ * (100 ms) and on send the plane flies off up and forward, then comes back
+ * from the other side (280 ms; mirrored in Arabic). Reduce motion: still.
+ */
+function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: boolean; saving: boolean; sendOn: boolean; disabled: boolean; onSend: () => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  const scale = useSharedValue(1);
+  const x = useSharedValue(0);
+  const y = useSharedValue(0);
+  const fade = useSharedValue(1);
+  const press = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  const flight = useAnimatedStyle(() => ({ opacity: fade.get(), transform: [{ translateX: x.get() }, { translateY: y.get() }] }));
+  const fly = () => {
+    if (reduce || editing) return;
+    const ahead = isRTL() ? -5 : 5;
+    x.set(withSequence(withTiming(ahead, { duration: 112 }), withTiming(-ahead, { duration: 0 }), withTiming(0, { duration: 168 })));
+    y.set(withSequence(withTiming(-5, { duration: 112 }), withTiming(5, { duration: 0 }), withTiming(0, { duration: 168 })));
+    fade.set(withSequence(withTiming(0, { duration: 112 }), withTiming(1, { duration: 168 })));
+  };
+  return (
+    <Pressable
+      testID="composer-send"
+      accessibilityRole="button"
+      accessibilityLabel={editing ? t`Save` : t`Send message`}
+      accessibilityState={{ disabled: !sendOn, busy: saving }}
+      disabled={disabled}
+      onPressIn={() => {
+        if (!reduce) scale.set(withTiming(0.9, { duration: 100 }));
+      }}
+      onPressOut={() => scale.set(withTiming(1, { duration: 100 }))}
+      onPress={() => {
+        if (sendOn) fly();
+        onSend();
+      }}
+      style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+    >
+      {({ pressed }) => (
+        // web: the 40 px button fills with the accent only when there is something to send
+        <Animated.View
+          style={[
+            {
+              width: 40,
+              height: 40,
+              borderRadius: radius.md,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
+              opacity: sendOn || saving ? 1 : 0.4,
+            },
+            press,
+          ]}
+        >
+          {saving ? (
+            <ActivityIndicator size="small" color={palette.onAccent} />
+          ) : (
+            <Animated.View style={flight}>
+              <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
+            </Animated.View>
+          )}
+        </Animated.View>
+      )}
+    </Pressable>
+  );
+}
 
 export type ComposerMode = { kind: "reply"; message: Message; mention: boolean } | { kind: "edit"; message: Message } | null;
 
@@ -137,6 +215,7 @@ function durationWords(locale: string, seconds: number) {
 export function ComposerInfo({ channel, onToast }: { channel: Channel | undefined; onToast?: (text: string) => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
   const client = useClient();
   const slow = useSlowmode(channel);
   const typing = useSolid(
@@ -158,7 +237,13 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
   return (
     <View style={{ minHeight: 24, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 10 }}>
       {people.length ? (
-        <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 }} accessibilityLiveRegion="polite" testID="typing-line">
+        <Animated.View
+          entering={reduce ? undefined : riseIn}
+          style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 8 }}
+          accessibilityLiveRegion="polite"
+          testID="typing-line"
+        >
+          <FlockDots color={palette.muted} moving />
           <View style={{ flexDirection: "row" }}>
             {people.slice(0, 3).map(([id, name, avatar], i) => (
               <View key={id} style={{ marginStart: i ? -6 : 0, borderRadius: radius.full, borderWidth: 1, borderColor: palette.frame }}>
@@ -189,7 +274,7 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
               <Trans>Several people are typing…</Trans>
             )}
           </AText>
-        </View>
+        </Animated.View>
       ) : (
         <View style={{ flex: 1 }} />
       )}
@@ -559,10 +644,10 @@ export function Composer({
       if (tooLarge.length === 1) {
         const file = tooLarge[0];
         const fileSize = humanFileSize(file.size ?? 0);
-        setError(t`The file "${file.name}" (${fileSize}) exceeds the maximum size limit of ${maxSizeFormatted}.`);
+        setError(t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`);
       } else {
         const rejectedFiles = tooLarge;
-        setError(t`${rejectedFiles.length} files exceed the maximum size limit of ${maxSizeFormatted} and were not uploaded.`);
+        setError(t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`);
       }
     } else setError(null);
     setFiles((list) => [...list, ...ok.filter((x) => !list.some((y) => y.uri === x.uri)).map((f) => ({ ...f, id: `${f.uri}#${Math.random().toString(36).slice(2)}` }))]);
@@ -998,36 +1083,7 @@ export function Composer({
                 {idle ? (
                   idleButton
                 ) : (
-                <Pressable
-                  testID="composer-send"
-                  accessibilityRole="button"
-                  accessibilityLabel={editing ? t`Save` : t`Send message`}
-                  accessibilityState={{ disabled: !sendOn, busy: saving }}
-                  disabled={!sendOn && !(text.startsWith("/") && !editing)}
-                  onPress={() => void send()}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-                >
-                  {({ pressed }) => (
-                    // web: the 40 px button fills with the accent only when there is something to send
-                    <View
-                      style={{
-                        width: 40,
-                        height: 40,
-                        borderRadius: radius.md,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
-                        opacity: sendOn || saving ? 1 : 0.4,
-                      }}
-                    >
-                      {saving ? (
-                        <ActivityIndicator size="small" color={palette.onAccent} />
-                      ) : (
-                        <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
-                      )}
-                    </View>
-                  )}
-                </Pressable>
+                <SendButton editing={editing} saving={saving} sendOn={sendOn} disabled={!sendOn && !(text.startsWith("/") && !editing)} onSend={() => void send()} />
                 )}
               </View>
             </>

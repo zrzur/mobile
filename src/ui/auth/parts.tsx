@@ -1,9 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, forwardRef, useEffect, useState } from "react";
 import {
-  Animated,
-  Easing,
-  Platform,
   Pressable,
   Text,
   TextInput,
@@ -12,6 +9,8 @@ import {
   View,
 } from "react-native";
 
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+
 import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -19,6 +18,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
+import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
 
@@ -163,13 +163,13 @@ export function ErrorBox({ message, details }: { message: ReactNode; details?: s
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
       <View style={{ marginTop: 2 }}>
         <Icon name="warning-circle" size="md" color={palette.danger} />
       </View>
       <View style={{ flex: 1 }}>
-        <AText variant="label" color={palette.fg}>
+        <AText variant="smallLoose" color={palette.fg}>
           {message}
         </AText>
         {details ? (
@@ -251,10 +251,10 @@ export const TextField = forwardRef<
       <View
         style={{
           minHeight: FIELD_HEIGHT,
-          paddingHorizontal: 12,
+          paddingHorizontal: 14,
           flexDirection: "row",
           alignItems: multiline ? "flex-start" : "center",
-          gap: 8,
+          gap: 10,
           borderRadius: RADIUS,
           backgroundColor: palette.field,
         }}
@@ -348,30 +348,25 @@ export const TextField = forwardRef<
 /** Height of the one text field and of buttons (web phone: 44 px) */
 export const FIELD_HEIGHT = 44;
 
-/** Fades and slides each flow in, like the web (280 ms) */
+/** The first flow shown appears as it is; only moving between flows animates (web `hasMountedAuthFlow`) */
+let hasMountedAuthFlow = false;
+
+/** Fades and slides each flow in, like the web (280 ms); not the first one, not with reduce motion */
 export function FlowEnter({ children }: { children: ReactNode }) {
-  const value = useState(() => new Animated.Value(0))[0];
+  const reduce = useReduceMotion();
+  const [animate] = useState(() => {
+    const first = !hasMountedAuthFlow;
+    hasMountedAuthFlow = true;
+    return !first;
+  });
+  const progress = useSharedValue(animate && !reduce ? 0 : 1);
   useEffect(() => {
-    Animated.timing(value, {
-      toValue: 1,
-      duration: 280,
-      easing: Easing.bezier(0.05, 0.7, 0.1, 1),
-      // the web build has no native animation module
-      useNativeDriver: Platform.OS !== "web",
-    }).start();
-  }, [value]);
-  return (
-    <Animated.View
-      style={{
-        width: "100%",
-        opacity: value,
-        transform: [
-          { translateX: value.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) },
-          { translateY: value.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) },
-        ],
-      }}
-    >
-      {children}
-    </Animated.View>
-  );
+    if (progress.value === 1) return;
+    progress.value = withTiming(1, { duration: 280, easing: Easing.bezier(0.05, 0.7, 0.1, 1) });
+  }, [progress]);
+  const style = useAnimatedStyle(() => ({
+    opacity: progress.value,
+    transform: [{ translateX: (1 - progress.value) * 20 }, { translateY: (1 - progress.value) * 6 }],
+  }));
+  return <Animated.View style={[{ width: "100%" }, style]}>{children}</Animated.View>;
 }

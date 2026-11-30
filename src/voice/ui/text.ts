@@ -40,6 +40,8 @@ export function useVoiceText() {
         return t`Allow microphone or camera access in your browser settings.`;
       case "noDevice":
         return t`No media device was found. Check your device settings.`;
+      case "notFriends":
+        return t`You can call once they accept your message.`;
       case "failed":
         return t`Voice connection failed. Check your connection and try again.`;
     }

@@ -15,6 +15,8 @@ import { ComponentBlocks } from "./MessageComponents";
 import { dismissEphemeral, type PendingInteraction, useInteractionState } from "./store";
 import type { EphemeralMessage } from "./types";
 import { radius } from "@/theme/tokens";
+import { mix } from "@/theme/presets";
+import { BotLabel } from "@/ui/profile/parts";
 
 export type InteractionEntry = { kind: "pending"; at: number; key: string; pending: PendingInteraction } | { kind: "ephemeral"; at: number; key: string; message: EphemeralMessage };
 
@@ -67,14 +69,22 @@ function UsedLine({ label }: { label: string }) {
   );
 }
 
-function BotRow({ botId, at, label, children }: { botId: string; at: number; label?: string; children: ReactNode }) {
+function BotRow({ botId, at, label, onlyYou, children }: { botId: string; at: number; label?: string; onlyYou?: boolean; children: ReactNode }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const bot = client.users.get(botId);
   const name = botName(client, botId, t`The bot`);
   return (
-    <View style={{ marginTop: 16, paddingVertical: 2 }}>
+    <View
+      style={[
+        { marginTop: 16, paddingVertical: 2 },
+        // a private answer (web OnlyYou): accent 7 %, a 3 px accent bar at the start, rounded end corners
+        onlyYou
+          ? { marginTop: 18, marginBottom: 2, backgroundColor: palette.accentWash, borderStartWidth: 3, borderStartColor: palette.accent, borderTopEndRadius: radius.row, borderBottomEndRadius: radius.row }
+          : null,
+      ]}
+    >
       {label ? <UsedLine label={label} /> : null}
       <View style={{ flexDirection: "row" }}>
         <View style={{ width: 48 }}>
@@ -85,11 +95,7 @@ function BotRow({ botId, at, label, children }: { botId: string; at: number; lab
             <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
-            <View style={{ paddingHorizontal: 4, borderRadius: radius.xs, backgroundColor: palette.accent }}>
-              <AText variant="tiny" weight="bold" color={palette.onAccent}>
-                {t`Bot`}
-              </AText>
-            </View>
+            <BotLabel official={!!bot?.officialBot} verified={!!bot?.verifiedBot} />
             <AText variant="caption" color={palette.muted}>
               {messageTime(i18n, new Date(at))}
             </AText>
@@ -132,17 +138,19 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
     );
   }
   const m = entry.message;
+  // web: accent 55 % mixed into the text colour
+  const onlyYou = mix(palette.fg, palette.accent, 0.55);
   return (
     <View testID={`ephemeral-${m._id}`}>
-      <BotRow botId={m.author} at={entry.at} label={labels[m.interaction_id]}>
+      <BotRow botId={m.author} at={entry.at} label={labels[m.interaction_id]} onlyYou>
         {m.content ? <MessageContent content={m.content} edited={m.edited} serverId={serverId} /> : null}
         <ComponentBlocks blocks={m.components} channelId={m.channel_id} messageId={m._id} serverId={serverId} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
-          <Icon name="eye" size="sm" color={palette.muted} />
-          <AText variant="caption" color={palette.muted}>
+          <Icon name="eye" size="sm" color={onlyYou} />
+          <AText variant="caption" color={onlyYou}>
             {t`Only you can see this`}
           </AText>
-          <AText variant="caption" color={palette.muted} aria-hidden>
+          <AText variant="caption" color={onlyYou} aria-hidden>
             ·
           </AText>
           <Pressable

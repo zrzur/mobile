@@ -216,7 +216,7 @@ export function BotDetail({
             {listing.category ? <Fact label={t`Category`} value={labels.category(listing.category)} /> : null}
             {listing.language ? <Fact label={t`Language`} value={labels.language(listing.language)} /> : null}
           </View>
-          {listing.tags.length ? <TagRow tags={listing.tags} onTag={onTag} /> : null}
+          {listing.tags.length ? <TagRow page tags={listing.tags} onTag={onTag} /> : null}
         </Part>
 
         {invite ? (

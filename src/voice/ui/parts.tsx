@@ -6,7 +6,7 @@ import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { PressScale } from "@/ui/kit/Press";
-import { radius } from "@/theme/tokens";
+import { type IconSizeToken, radius } from "@/theme/tokens";
 
 export type Tone = "neutral" | "off" | "on" | "danger";
 
@@ -27,6 +27,7 @@ export function ControlButton({
   size = 52,
   width,
   radius,
+  iconSize,
 }: {
   icon: IconName;
   label: string;
@@ -41,6 +42,8 @@ export function ControlButton({
   width?: number;
   /** corner radius; round when left out */
   radius?: number;
+  /** the icon's size; 22 from 48 px up, else 20 */
+  iconSize?: IconSizeToken;
 }) {
   const { palette } = useTheme();
   const fill = tone === "danger" ? palette.dangerFill : tone === "off" ? dangerMuted(palette.danger) : tone === "on" ? palette.accent : palette.tonal;
@@ -53,7 +56,8 @@ export function ControlButton({
       accessibilityState={{ disabled: !!disabled, selected: isPressed }}
       disabled={disabled}
       onPress={onPress}
-      hitSlop={4}
+      // a 44 px tap box for the small pill buttons too
+      hitSlop={Math.max(4, Math.ceil((44 - size) / 2))}
       scale={disabled ? 1 : 0.94}
       style={{ flexShrink: 0 }}
     >
@@ -68,7 +72,7 @@ export function ControlButton({
           opacity: disabled ? 0.4 : 1,
         }}
       >
-        <Icon name={icon} size={size >= 48 ? 22 : 20} color={color} />
+        <Icon name={icon} size={iconSize ?? (size >= 48 ? "xl" : "lg")} color={color} />
       </View>
     </PressScale>
   );
@@ -82,7 +86,8 @@ export function dangerMuted(danger: string): string {
 /**
  * A 44 px tile of the call's top row (web: CallTop TopButton): the raised
  * surface; "off" (you hear nothing) in the danger colour on its muted
- * surface.
+ * surface. `plain` is the DM call's top row (web dmCall.css): no surface,
+ * radius 12, the hover fill only while pressed.
  */
 export function TopButton({
   icon,
@@ -91,6 +96,8 @@ export function TopButton({
   onLongPress,
   off,
   disabled,
+  plain,
+  iconSize = "xl",
   testID,
 }: {
   icon: IconName;
@@ -99,6 +106,8 @@ export function TopButton({
   onLongPress?: () => void;
   off?: boolean;
   disabled?: boolean;
+  plain?: boolean;
+  iconSize?: IconSizeToken;
   testID?: string;
 }) {
   const { palette } = useTheme();
@@ -114,19 +123,21 @@ export function TopButton({
       scale={disabled ? 1 : 0.94}
       style={{ flexShrink: 0 }}
     >
-      <View
-        style={{
-          width: 44,
-          height: 44,
-          borderRadius: radius.lg,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: off ? dangerMuted(palette.danger) : palette.field,
-          opacity: disabled ? 0.4 : 1,
-        }}
-      >
-        <Icon name={icon} size="xl" color={off ? palette.danger : palette.fg} />
-      </View>
+      {({ pressed }) => (
+        <View
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: plain ? radius.card : radius.lg,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: off ? dangerMuted(palette.danger) : plain ? (pressed ? palette.navHover : "transparent") : palette.field,
+            opacity: disabled ? 0.4 : 1,
+          }}
+        >
+          <Icon name={icon} size={iconSize} color={off ? palette.danger : palette.fg} />
+        </View>
+      )}
     </PressScale>
   );
 }
@@ -191,8 +202,26 @@ export function BigButton({
  * match every other button (danger = the destructive fill with white text,
  * text = the ghost button).
  */
-export function PillButton({ label, icon, onPress, disabled, testID, tone = "tonal" }: { label: string; icon?: IconName; onPress: () => void; disabled?: boolean; testID?: string; tone?: "tonal" | "primary" | "danger" | "text" }) {
-  return <Button label={label} icon={icon} onPress={onPress} disabled={disabled} testID={testID} variant={tone === "text" ? "ghost" : tone} />;
+export function PillButton({
+  label,
+  icon,
+  onPress,
+  disabled,
+  testID,
+  tone = "tonal",
+  size,
+  fill,
+}: {
+  label: string;
+  icon?: IconName;
+  onPress: () => void;
+  disabled?: boolean;
+  testID?: string;
+  tone?: "tonal" | "primary" | "danger" | "text";
+  size?: "sm" | "md" | "lg";
+  fill?: boolean;
+}) {
+  return <Button label={label} icon={icon} onPress={onPress} disabled={disabled} testID={testID} variant={tone === "text" ? "ghost" : tone} size={size} fill={fill} />;
 }
 
 /** A line of muted text, or an alert in the danger colour */

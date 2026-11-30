@@ -7,6 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#. placeholder {0}: file.name
+#: src/chat/Composer.tsx
+msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
+msgstr "\"{0}\" حجمه {fileSize}. يمكنك إرسال ملفات حتى {maxSizeFormatted}. صغّر حجمه أو شارك رابطًا إليه بدلًا من ذلك."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
 msgstr "سيتوقف \"{deletingName}\" عن تصفية الرسائل فورًا."
@@ -151,8 +156,8 @@ msgstr "{0} ديسيبل"
 
 #. placeholder {0}: rejectedFiles.length
 #: src/chat/Composer.tsx
-msgid "{0} files exceed the maximum size limit of {maxSizeFormatted} and were not uploaded."
-msgstr "{0} ملفات تتجاوز الحد الأقصى للحجم ({maxSizeFormatted}) ولم تُرفع."
+msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
+msgstr "{0} ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك."
 
 #. placeholder {0}: number(connection!.followers)
 #: src/ui/profile/ProfileSections.tsx
@@ -242,6 +247,8 @@ msgid "{0} people"
 msgstr "{0} أشخاص"
 
 #. placeholder {0}: String(count)
+#. placeholder {0}: String(room.count)
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "{0} people are here"
 msgstr "عدد الموجودين: {0}"
@@ -299,7 +306,10 @@ msgstr "{count, plural, zero {# قواعد} one {قاعدة واحدة} two {ق�
 msgid "{count, plural, one {# selected} other {# selected}}"
 msgstr "{count, plural, one {محدد واحد} two {محددان} few {# محددة} many {# محدداً} other {# محدد}}"
 
+#: src/chat/JumpToPresent.tsx
+#: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
+#: src/ui/app/ServerPanel.tsx
 msgid "{count} unread"
 msgstr "{count} غير مقروءة"
 
@@ -674,6 +684,7 @@ msgstr "ساعة واحدة"
 msgid "1 minute"
 msgstr "دقيقة واحدة"
 
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "1 person is here"
 msgstr "شخص واحد هنا"
@@ -1951,7 +1962,6 @@ msgstr "سجل التدقيق"
 msgid "Aurora"
 msgstr "شفق"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Authenticator app"
@@ -2003,7 +2013,6 @@ msgid "Avatar"
 msgstr "الصورة الرمزية"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Avatar decoration"
 msgstr "زينة الصورة"
@@ -2017,7 +2026,6 @@ msgstr "تُحمَّل الصور الرمزية وأيقونات السيرفر
 #: src/chat/interactions/CommandForm.tsx
 #: src/notifications/NotificationRows.tsx
 #: src/ui/app/parts.tsx
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -2039,6 +2047,10 @@ msgstr "العودة إلى الفئات"
 #: src/voice/ui/StagePanel.tsx
 msgid "Back to listeners"
 msgstr "العودة إلى المستمعين"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Badges"
@@ -2225,6 +2237,10 @@ msgstr "المحجوبون"
 msgid "Blocked people can't message you or send requests."
 msgstr "لا يستطيع المحجوبون مراسلتك أو إرسال طلبات إليك."
 
+#: src/chat/MessageRow.tsx
+msgid "Blocked user"
+msgstr "مستخدم محجوب"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Blocked words"
 msgstr "كلمات محظورة"
@@ -2262,8 +2278,6 @@ msgstr "بووو"
 msgid "Boombox Night"
 msgstr "ليلة الموسيقى"
 
-#: src/chat/interactions/EphemeralRows.tsx
-#: src/chat/MessageRow.tsx
 #: src/ui/profile/parts.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/server/Webhooks.tsx
@@ -2437,13 +2451,6 @@ msgstr "التقويم"
 msgid "Call ended"
 msgstr "انتهت المكالمة"
 
-#: src/voice/ui/CallAlone.tsx
-#: src/voice/ui/CallHero.tsx
-#: src/voice/ui/CallPill.tsx
-#: src/voice/ui/InCall.tsx
-msgid "Calling…"
-msgstr "جارٍ الاتصال…"
-
 #: src/notifications/push.ts
 msgid "Calls"
 msgstr "المكالمات"
@@ -2527,7 +2534,6 @@ msgstr "لا يستطيع رؤية هذه القناة"
 #: src/chat/RemindSheet.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
@@ -2550,6 +2556,7 @@ msgstr "لا يستطيع رؤية هذه القناة"
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
+#: src/voice/ui/CallPill.tsx
 #: src/voice/ui/InCall.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Cancel"
@@ -3340,6 +3347,10 @@ msgstr "إطار الساحل"
 msgid "Code"
 msgstr "برمجي"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Code from your authenticator app"
+msgstr "الرمز من تطبيق المصادقة"
+
 #: src/ui/designs/packLabels.ts
 msgid "Coin Rush"
 msgstr "سيل العملات"
@@ -3513,15 +3524,18 @@ msgstr "ضبط {0}"
 #: src/app/(setup)/username.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/chat/interactions/SelectSheet.tsx
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Confirm"
 msgstr "تأكيد"
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Confirm action"
 msgstr "تأكيد الإجراء"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Confirm it's you"
+msgstr "أكّد أنه أنت"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Confirm new password"
@@ -3582,6 +3596,7 @@ msgstr "جارٍ الاتصال"
 msgid "Connecting…"
 msgstr "جارٍ الاتصال…"
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Connection lost"
 msgstr "انقطع الاتصال"
@@ -3732,7 +3747,6 @@ msgstr "نسخ السر"
 msgid "Copy server ID"
 msgstr "نسخ معرّف السيرفر"
 
-#: src/chat/MessageSheet.tsx
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Copy text"
 msgstr "نسخ النص"
@@ -4534,6 +4548,7 @@ msgstr "حذف التسجيل"
 
 #: src/ui/settings/user/Connections.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
 msgstr "قطع الاتصال"
 
@@ -5038,6 +5053,14 @@ msgstr "دخول القناة"
 msgid "Enter code"
 msgstr "أدخل الرمز"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Enter one of the recovery codes you saved."
+msgstr "أدخل أحد رموز الاسترداد التي حفظتها."
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Enter the 6-digit code from your authenticator app."
+msgstr "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة."
+
 #: src/auth/age.ts
 msgid "Enter the year with 4 digits, for example 1994."
 msgstr "أدخل السنة بأربعة أرقام، مثل 1994."
@@ -5499,6 +5522,7 @@ msgstr "ألسنة اللهب"
 msgid "Flashing or harmful: it could cause seizures"
 msgstr "وميض أو ضرر: قد يسبب نوبات صرع"
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Flip camera"
 msgstr "قلب الكاميرا"
@@ -6817,8 +6841,7 @@ msgstr "تابع من حيث توقفت"
 msgid "Jump to message"
 msgstr "الانتقال إلى الرسالة"
 
-#: src/app/(app)/channel/[id].tsx
-#: src/ui/threads/ThreadScreen.tsx
+#: src/chat/JumpToPresent.tsx
 msgid "Jump to present"
 msgstr "الانتقال إلى أحدث الرسائل"
 
@@ -7361,6 +7384,7 @@ msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0}
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/profile-badges.tsx
+#: src/ui/settings/user/profile-parts.tsx
 #: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadsList.tsx
 #: src/voice/ui/SoundboardSheet.tsx
@@ -7445,10 +7469,6 @@ msgstr "تسجيل الخروج من الجلسات الأخرى"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Logs"
 msgstr "السجلات"
-
-#: src/ui/settings/user/Sessions.tsx
-msgid "Logs you out of all sessions except this device."
-msgstr "يسجّل خروجك من جميع الجلسات ما عدا هذا الجهاز."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
@@ -8120,6 +8140,7 @@ msgstr "مكالمة فائتة من <0/>"
 
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Missing permission"
 msgstr "لا تملك الصلاحية"
 
@@ -8293,6 +8314,7 @@ msgstr "نوتات"
 #: src/ui/app/ConversationList.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Mute"
 msgstr "كتم"
 
@@ -8322,6 +8344,7 @@ msgid "Mute the soundboard"
 msgstr "كتم لوحة الأصوات"
 
 #: src/voice/ui/CallPill.tsx
+#: src/voice/ui/DmTiles.tsx
 msgid "Muted"
 msgstr "مكتوم"
 
@@ -8391,7 +8414,6 @@ msgid "Named in the bot's description."
 msgstr "مذكورة في وصف البوت."
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Nameplate"
 msgstr "لوحة الاسم"
@@ -8501,7 +8523,7 @@ msgstr "الأعضاء الجدد المعروضون"
 msgid "New message"
 msgstr "رسالة جديدة"
 
-#. placeholder {0}: messageTime(i18n, new Date(at))
+#. placeholder {0}: String(ago)
 #: src/app/(app)/channel/[id].tsx
 msgid "New messages since {0}"
 msgstr "رسائل جديدة {0}"
@@ -9055,6 +9077,10 @@ msgstr "ليست على سيرفر بعد"
 msgid "Not on your profile"
 msgstr "ليس في ملفك الشخصي"
 
+#: src/ui/designs/DesignPage.tsx
+msgid "Not published yet"
+msgstr "لم يُنشر بعد"
+
 #: src/ui/designs/Dock.tsx
 msgid "Not saved yet"
 msgstr "لم يُحفظ بعد"
@@ -9473,6 +9499,10 @@ msgstr "أنت وحدك هنا. يمكن للآخرين الانضمام ما د
 msgid "Only you can see this"
 msgstr "هذه الرسالة تظهر لك وحدك"
 
+#: src/ui/designs/DesignPage.tsx
+msgid "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
+msgstr "أنت فقط ترى هذه الصفحة. انشره من استوديو المصمّمين، وعندها يقدر الجميع يستخدمه."
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "Only you can see this. It stays on this device."
 msgstr "لا يراها أحد غيرك، وتبقى على هذا الجهاز."
@@ -9541,6 +9571,10 @@ msgstr "مفتوح لمدة {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
 msgstr "فتح في تطبيق المصادقة"
+
+#: src/ui/designs/DesignPage.tsx
+msgid "Open in the Creator Studio"
+msgstr "افتح في استوديو المصمّمين"
 
 #: src/ui/events/EventCard.tsx
 msgid "Open link"
@@ -9642,9 +9676,17 @@ msgstr "أخرى"
 msgid "Other access"
 msgstr "وصول آخر"
 
+#: src/ui/settings/user/Sessions.tsx
+msgid "Other devices"
+msgstr "أجهزة أخرى"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Other ways"
 msgstr "طرق أخرى"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Other ways to confirm"
+msgstr "طرق أخرى للتأكيد"
 
 #: src/ui/designs/packLabels.ts
 msgid "Oud Night"
@@ -9767,7 +9809,7 @@ msgid "Partner"
 msgstr "شريك"
 
 #: src/app/(auth)/login.tsx
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Password"
@@ -10205,7 +10247,6 @@ msgstr "موضع التشغيل"
 msgid "Plays once when someone opens your profile, for up to 4 seconds."
 msgstr "يعمل مرة واحدة عند فتح ملفك الشخصي، لمدة تصل إلى 4 ثوانٍ."
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please confirm this action using the selected method."
 msgstr "يرجى تأكيد هذا الإجراء بالطريقة المختارة."
@@ -10242,7 +10283,6 @@ msgstr "الرجاء حفظ هذه الرموز في مكان آمن."
 msgid "Please scan or use the token below in your authenticator app."
 msgstr "امسح الرمز ضوئيًا أو أدخل الرمز أدناه في تطبيق المصادقة."
 
-#: src/ui/auth/MfaSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please select a method to authenticate your request."
 msgstr "يرجى اختيار طريقة لتأكيد طلبك."
@@ -10409,13 +10449,11 @@ msgid "Profile colours"
 msgstr "ألوان الملف الشخصي"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Profile effect"
 msgstr "مؤثر الملف الشخصي"
 
 #: src/ui/designs/DesignPage.tsx
-#: src/ui/designs/DesignSheet.tsx
 msgid "Profile frame"
 msgstr "إطار الملف الشخصي"
 
@@ -10484,10 +10522,6 @@ msgstr "انشر تصميمًا لتحصل على شارة «مصمم»."
 msgid "Publish designs as a Creator; the Zrzur team picks Super Creators by hand."
 msgstr "انشر تصاميم بصفتك مصممًا، ويختار فريق زرزور المصممين المتميزين يدويًا."
 
-#: src/ui/designs/DesignSheet.tsx
-msgid "Published {date}"
-msgstr "نُشر في {date}"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Published designs: {n}"
 msgstr "التصاميم المنشورة: {n}"
@@ -10552,6 +10586,10 @@ msgstr "للاستفسار"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Questions and answers"
 msgstr "أسئلة وأجوبة"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Questions? Write to <0>{SUPPORT}</0>."
+msgstr "لديك سؤال؟ اكتب إلى <0>{SUPPORT}</0>."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Quick setup"
@@ -10652,6 +10690,10 @@ msgstr "قراءة الرسائل السابقة في القناة"
 msgid "Read past messages sent in channels"
 msgstr "قراءة الرسائل السابقة في القنوات"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Read the Community Guidelines"
+msgstr "اقرأ إرشادات المجتمع"
+
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/onboarding/RulesGate.tsx
 msgid "Read the rules"
@@ -10665,6 +10707,7 @@ msgstr "جاهزة"
 msgid "Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like."
 msgstr "أصوات جاهزة ومجانية للجميع (CC0، من Kenney). استمع ثم أضف ما يعجبك."
 
+#: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -10730,7 +10773,7 @@ msgstr "سجّل رسالة صوتية"
 msgid "Recording stopped"
 msgstr "توقّف التسجيل"
 
-#: src/ui/auth/MfaSheet.tsx
+#: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
 msgid "Recovery code"
 msgstr "رمز الاسترداد"
@@ -10759,6 +10802,7 @@ msgstr "حلقة المرجان"
 msgid "Reef Swim"
 msgstr "سباحة الشِعاب"
 
+#: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Reference"
 msgstr "الرقم المرجعي"
@@ -11341,6 +11385,14 @@ msgstr "الشريط والعقدة"
 msgid "Ring Road"
 msgstr "الطريق الدائري"
 
+#: src/voice/ui/CallAlone.tsx
+#: src/voice/ui/CallHero.tsx
+#: src/voice/ui/CallPill.tsx
+#: src/voice/ui/DmTiles.tsx
+#: src/voice/ui/InCall.tsx
+msgid "Ringing…"
+msgstr "يرنّ…"
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rings"
 msgstr "حلقات"
@@ -11561,7 +11613,6 @@ msgstr "القواعد المطلوب قبولها"
 msgid "Run"
 msgstr "تشغيل"
 
-#: src/ui/profile/BotSections.tsx
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Run by the Zrzur team."
 msgstr "يديره فريق زرزور."
@@ -12025,6 +12076,7 @@ msgstr "إيذاء النفس أو الانتحار"
 msgid "Selling or trading accounts"
 msgstr "بيع الحسابات أو المتاجرة بها"
 
+#: src/notifications/PushSettings.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/Support.tsx
@@ -12099,6 +12151,10 @@ msgstr "إرسال رسائل في القنوات"
 #: src/ui/settings/permissions.ts
 msgid "Send messages in threads"
 msgstr "إرسال رسائل في الخيوط"
+
+#: src/notifications/PushSettings.tsx
+msgid "Send one to this device now."
+msgstr "أرسل إشعارًا إلى هذا الجهاز الآن."
 
 #: src/ui/settings/user/Support.tsx
 msgid "Send reply"
@@ -12228,6 +12284,7 @@ msgid "Server mute"
 msgstr "كتم من السيرفر"
 
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Server muted"
 msgstr "مكتوم من السيرفر"
 
@@ -13391,6 +13448,14 @@ msgstr "وضع الاختبار: تتم المدفوعات في بيئة الا�
 msgid "Test mode: purchases are simulated and nothing is charged. No card details are asked for or stored."
 msgstr "وضع التجربة: عمليات الشراء محاكاة فقط ولا يُدفع أي مبلغ. لا نطلب بيانات بطاقة ولا نحفظها."
 
+#: src/notifications/PushSettings.tsx
+msgid "Test notification"
+msgstr "إشعار تجريبي"
+
+#: src/notifications/PushSettings.tsx
+msgid "Test notification sent."
+msgstr "تم إرسال الإشعار التجريبي."
+
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Text"
@@ -13565,11 +13630,6 @@ msgstr "تعذّر تحميل الفعاليات."
 msgid "The Feather badge next to your name on your profile."
 msgstr "شارة ريشة بجانب اسمك في ملفك الشخصي."
 
-#. placeholder {0}: file.name
-#: src/chat/Composer.tsx
-msgid "The file \"{0}\" ({fileSize}) exceeds the maximum size limit of {maxSizeFormatted}."
-msgstr "الملف «{0}» ({fileSize}) يتجاوز الحد الأقصى للحجم ({maxSizeFormatted})."
-
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
 msgid "The file could not be uploaded. It may be too large."
@@ -13646,6 +13706,10 @@ msgstr "أُزيلت الأسماء بعد 12 شهرًا من الفعالية. 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
 msgstr "أحدث رسالة في إعلاناتك."
+
+#: src/notifications/PushSettings.tsx
+msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
+msgstr "تعذّر عرض الإشعار. تأكّد من أن إشعارات Zrzur مفعّلة في إعدادات هاتفك."
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -13844,6 +13908,18 @@ msgstr "هذه الإعدادات غير متاحة بعد."
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
 msgstr "لديها صلاحيات خاصة بها: {leakNames}. اجعلها تتبع الفئة من نظرة عامة."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
+msgstr "تظن أن هذا خطأ؟ اكتب إلى <0>{SUPPORT}</0> مع المرجع أعلاه. يراجع شخص كل اعتراض."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Think this is a mistake? Write to <0>{SUPPORT}</0>. A person reviews every appeal."
+msgstr "تظن أن هذا خطأ؟ اكتب إلى <0>{SUPPORT}</0>. يراجع شخص كل اعتراض."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account can't be used right now."
+msgstr "لا يمكن استخدام هذا الحساب الآن."
 
 #: src/auth/errorText.ts
 msgid "This account is not activated! Please check your account's inbox and try again."
@@ -14231,6 +14307,7 @@ msgstr "اسم المستخدم هذا مستخدم بالفعل."
 msgid "This username is not allowed."
 msgstr "اسم المستخدم هذا غير مسموح به."
 
+#: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 #: src/voice/ui/text.ts
 msgid "This voice channel is full."
@@ -14704,6 +14781,7 @@ msgstr "إلغاء تحديد هذه القناة كمحتوى للبالغين�
 #: src/ui/app/ConversationList.tsx
 #: src/ui/settings/user/Notifications.tsx
 #: src/voice/ui/CallControls.tsx
+#: src/voice/ui/CallPill.tsx
 msgid "Unmute"
 msgstr "إلغاء الكتم"
 
@@ -14921,6 +14999,10 @@ msgstr "استخدم لقبًا أو صورة رمزية مختلفة في سي�
 msgid "Use a real site address, such as https://example.com"
 msgstr "استخدم عنوان موقع حقيقيًا، مثل https://example.com"
 
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Use a recovery code instead"
+msgstr "استخدم رمز استرداد بدلًا من ذلك"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Use a single emoji."
 msgstr "استخدم إيموجي واحدًا فقط."
@@ -14977,6 +15059,10 @@ msgstr "استخدام التقويم الهجري"
 #: src/ui/designs/DesignPage.tsx
 msgid "Use this design"
 msgstr "استخدم هذا التصميم"
+
+#: src/ui/auth/FlowMfaStep.tsx
+msgid "Use your authenticator app"
+msgstr "استخدم تطبيق المصادقة"
 
 #. placeholder {0}: isolate(command)
 #. placeholder {0}: used.command
@@ -15103,10 +15189,6 @@ msgstr "بوت موثّق"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Verified Bot Developer"
 msgstr "مطوّر بوت موثّق"
-
-#: src/ui/profile/BotSections.tsx
-msgid "Verified by Zrzur"
-msgstr "موثّق من زرزور"
 
 #: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignSheet.tsx
@@ -15497,6 +15579,7 @@ msgstr "نجهّز نسختك الآن."
 msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
 msgstr "أرسلنا إليك رسالة تحقق. قد تستغرق حتى 10 دقائق لتصل."
 
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Weak connection"
 msgstr "اتصال ضعيف"
@@ -16015,10 +16098,8 @@ msgid "Worldwide"
 msgstr "في جميع أنحاء العالم"
 
 #. placeholder {0}: entry.uses
-#. placeholder {0}: item.popularity
 #. placeholder {0}: ranked?.uses ?? 0
 #: src/ui/designs/Creators.tsx
-#: src/ui/designs/DesignSheet.tsx
 msgid "Worn by {0}"
 msgstr "يستخدمه {0}"
 
@@ -16090,6 +16171,7 @@ msgstr "أمس"
 #: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "You"
 msgstr "أنت"
@@ -16146,6 +16228,10 @@ msgstr "يمكنك أيضاً عرض هذا على هيئة معتمدة لتس�
 msgid "You can ask again in {h} h {m} min."
 msgstr "يمكنك الطلب مجددًا بعد {h} س {m} د."
 
+#: src/voice/ui/text.ts
+msgid "You can call once they accept your message."
+msgstr "يمكنك الاتصال بعد أن يقبل رسالتك."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You can follow it under Settings → Reports & standing."
 msgstr "يمكنك متابعته من الإعدادات ← البلاغات ووضع الحساب."
@@ -16173,6 +16259,11 @@ msgstr "يمكنك رؤية هذا لكن لا يمكنك تغييره. يتطل
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "يمكنك رؤية هذا لكن لا يمكنك تغييره. يحتاج إلى الصلاحية \"{ro}\"."
+
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You can sign in again on {0}."
+msgstr "يمكنك تسجيل الدخول من جديد في {0}."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can still change the details below while you wait."
@@ -16225,6 +16316,10 @@ msgstr "لا يمكنك الإبلاغ عن نفسك أو عن محتواك."
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "لا يمكنك بدء منشورات في هذا المنتدى."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You can't use Zrzur for a while."
+msgstr "لا يمكنك استخدام زرزور لفترة."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
@@ -16430,9 +16525,21 @@ msgstr "تمت جدولة حسابك للحذف."
 msgid "Your account has been verified!"
 msgstr "تم التحقق من حسابك!"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is banned"
+msgstr "حسابك محظور"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is closed"
+msgstr "حسابك مغلق"
+
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Your account is limited"
 msgstr "حسابك مقيّد"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is suspended"
+msgstr "حسابك موقوف"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
@@ -16658,6 +16765,10 @@ msgstr "زرزور المساعد"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Zrzur Assistant can't be reached right now. Try again soon."
 msgstr "تعذّر الوصول إلى زرزور المساعد الآن. حاول مرة أخرى بعد قليل."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Zrzur closed this account for breaking the Community Guidelines."
+msgstr "أغلقت زرزور هذا الحساب لمخالفته إرشادات المجتمع."
 
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Crest"

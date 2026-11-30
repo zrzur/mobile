@@ -8,7 +8,7 @@ import { chooseUsername } from "@/auth/flow";
 import { useSubmit } from "@/auth/useSubmit";
 import { checkLength } from "@/auth/validate";
 import { AuthPage } from "@/ui/auth/AuthPage";
-import { AuthButton, ErrorBox, FlowActions, FlowTitle, TextField } from "@/ui/auth/parts";
+import { AuthButton, ErrorBox, FlowActions, FlowText, FlowTitle, TextField } from "@/ui/auth/parts";
 
 /** Choose a username (web: FlowLogin, Onboarding state) */
 export default function Username() {
@@ -30,8 +30,11 @@ export default function Username() {
 
   return (
     <AuthPage switchTo={null}>
-      {/* the explanation sits under the title like the age step's (web FlowTitle subtitle: 4 px) */}
-      <FlowTitle subtitle={t`Pick a username that you want people to be able to find you by. This can be changed later in your user settings.`}>{t`Choose a username`}</FlowTitle>
+      {/* web FlowLogin: a title with no subtitle, then the explanation as FlowText (24 px under it) */}
+      <FlowTitle>{t`Choose a username`}</FlowTitle>
+      <FlowText>
+        {t`Pick a username that you want people to be able to find you by. This can be changed later in your user settings.`}
+      </FlowText>
       <View style={{ gap: 16 }}>
         <TextField
           label={t`Username`}
