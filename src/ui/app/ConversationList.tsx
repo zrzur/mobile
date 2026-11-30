@@ -10,7 +10,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { useNotificationOptions } from "@/notifications/hooks";
+import { useNotificationStore } from "@/notifications/hooks";
 import { muteActive } from "@/notifications/levels";
 import { foldText } from "@/ui/find/fold";
 import { nextUnread } from "@/ui/find/switcher";
@@ -123,9 +123,18 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(id);
-  const { store, options, now } = useNotificationOptions();
+  const store = useNotificationStore();
   const cdn = useCdn();
-  const muted = muteActive(options.channel_mutes[id], now);
+  // only this row's mute, and the day for the time label: the store's
+  // minute tick re-renders a row when one of them changes, not every row
+  // every minute
+  const muted = useSolid(useCallback(() => muteActive(store.options().channel_mutes[id], store.now()), [store, id]));
+  const today = useSolid(
+    useCallback(() => {
+      const d = new Date(store.now());
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    }, [store]),
+  );
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
     const plain = last?.contentPlain?.trim();
@@ -242,7 +251,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
             </AText>
           )}
           <AText variant="caption" color={palette.muted}>
-            {listTime(i18n, new Date(fields.time))}
+            {listTime(i18n, new Date(fields.time), new Date(today))}
           </AText>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>

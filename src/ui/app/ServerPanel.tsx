@@ -123,7 +123,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
           ) : null}
           <View>
             {fields.custom ? (
-              <Image source={{ uri: fields.custom }} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
+              <Image source={{ uri: fields.custom }} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
             ) : (
               <Icon name={fields.icon} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
             )}
@@ -231,7 +231,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const { palette } = useTheme();
   const server = useServer(serverId);
   const [query, setQuery] = useState("");
-  const [, setVersion] = useState(0);
+  // bumped when a category opens or closes (the set lives outside React)
+  const [version, setVersion] = useState(0);
   // the channel or category whose long-press menu is open (one at a time)
   const [menuFor, setMenuFor] = useState<string>();
   const [category, setCategory] = useState<string>();
@@ -291,7 +292,9 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
       }
     }
     return out;
-  }, [sections, query, serverId, t]);
+    // `version`: a category was opened or closed (closedSections changed)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sections, query, serverId, t, version]);
 
   // unread and mentioned channels by row, for the callout (web: data-unread rows)
   const unreadKey = useSolid(

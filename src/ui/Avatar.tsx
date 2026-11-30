@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { memo } from "react";
 import { View } from "react-native";
-import { SvgXml } from "react-native-svg";
+import { type JsxAST, SvgAst, parse } from "react-native-svg";
 
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -11,6 +11,24 @@ import type { Palette } from "@/theme/palette";
 import { defaultAvatarXml } from "./defaultAvatar";
 import { initialsText } from "./initials";
 import { AText } from "./kit/Text";
+
+/**
+ * The pack's faces, parsed once each: lists show the same few faces over and
+ * over, and SvgXml parsed the XML again for every row that mounted.
+ */
+const packAsts = new Map<string, JsxAST | null>();
+function packAst(xml: string): JsxAST | null {
+  let ast = packAsts.get(xml);
+  if (ast === undefined) {
+    try {
+      ast = parse(xml);
+    } catch {
+      ast = null;
+    }
+    packAsts.set(xml, ast);
+  }
+  return ast;
+}
 
 type Presence = "Online" | "Idle" | "Focus" | "Busy" | "Invisible" | undefined;
 
@@ -59,7 +77,7 @@ export const Avatar = memo(function Avatar({
     <View style={{ width: size, height: size }}>
       {pack ? (
         <View testID="avatar-pack" style={{ width: size, height: size, borderRadius: radius, overflow: "hidden" }} accessibilityIgnoresInvertColors>
-          <SvgXml xml={pack} width={size} height={size} />
+          <SvgAst ast={packAst(pack)} override={{ width: size, height: size }} />
         </View>
       ) : url ? (
         <Image

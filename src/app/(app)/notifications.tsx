@@ -72,6 +72,8 @@ export default function Notifications() {
         refreshDone.current?.(true);
         refreshDone.current = null;
         setHidden(new Set());
+        // a pull that worked after a failed load takes the error row away
+        setFailed(false);
         setMentions(list);
         for (const m of list) {
           if (!m.content || !/<[@#]/.test(m.contentPlain)) continue;

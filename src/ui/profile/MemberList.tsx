@@ -213,7 +213,7 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
       accessibilityRole="header"
       style={{ height: MEMBER_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
-      {icon ? <Image source={{ uri: icon }} style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+      {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
       <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {`${name} – ${count}`}
       </AText>
@@ -345,11 +345,12 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
   );
 }
 
-function MemberById({ serverId, userId, online, canModerate, boxed }: { serverId: string; userId: string; online: boolean; canModerate: boolean; boxed: boolean }) {
+// memo: a presence change rebuilds the rows, and every row on screen was drawn again
+const MemberById = memo(function MemberById({ serverId, userId, online, canModerate, boxed }: { serverId: string; userId: string; online: boolean; canModerate: boolean; boxed: boolean }) {
   const client = useClient();
   const member = useSolid(useCallback(() => client.serverMembers.getByKey({ server: serverId, user: userId }), [client, serverId, userId]));
   return member ? <ServerMemberRow member={member} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
-}
+});
 
 type GroupRow = { kind: "title"; key: string; count: number } | { kind: "person"; key: string; id: string };
 

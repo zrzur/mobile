@@ -48,21 +48,25 @@ export default function RootLayout() {
       .catch(() => setLanguageReady(true));
   }, []);
 
-  if ((!fontsLoaded && !fontError) || !languageReady) return null;
+  const ready = (fontsLoaded || !!fontError) && languageReady;
 
   return (
-    // one gesture root for the whole app (swipe rows, sheets, viewers)
-    <GestureRoot>
-      <I18nProvider i18n={i18n}>
-        <SafeAreaProvider>
-          <ThemeProvider>
-            <AuthProvider>
-              <Routes />
-            </AuthProvider>
-          </ThemeProvider>
-        </SafeAreaProvider>
-      </I18nProvider>
-    </GestureRoot>
+    // the saved session is read (and the account's step asked for) while the
+    // fonts and the language load, not after them: the splash goes sooner
+    <AuthProvider>
+      {ready ? (
+        // one gesture root for the whole app (swipe rows, sheets, viewers)
+        <GestureRoot>
+          <I18nProvider i18n={i18n}>
+            <SafeAreaProvider>
+              <ThemeProvider>
+                <Routes />
+              </ThemeProvider>
+            </SafeAreaProvider>
+          </I18nProvider>
+        </GestureRoot>
+      ) : null}
+    </AuthProvider>
   );
 }
 

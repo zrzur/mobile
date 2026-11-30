@@ -25,7 +25,14 @@ type ClientValue = {
   reconnect: () => void;
 };
 
-const ClientContext = createContext<ClientValue | null>(null);
+/**
+ * Two contexts: the client itself changes only with the session, the
+ * connection state with every reconnect. Kept apart, a reconnect re-renders
+ * the few parts that show the connection, not every row that asks for the
+ * client (over 150 components call `useClient`).
+ */
+const ClientContext = createContext<Client | null>(null);
+const ConnectionContext = createContext<Omit<ClientValue, "client"> | null>(null);
 
 type GatewayStateEvents = { state: [state: ConnectionState] };
 
@@ -154,25 +161,29 @@ export function ClientProvider({ session, children }: { session: Session; childr
     if (now !== ConnectionState.Connected && now !== ConnectionState.Connecting) client.connect();
   }, [client]);
 
-  const value = useMemo(
-    () => ({ client, status, everConnected, configFailed: failed, reconnect }),
-    [client, status, everConnected, failed, reconnect],
+  const connection = useMemo(
+    () => ({ status, everConnected, configFailed: failed, reconnect }),
+    [status, everConnected, failed, reconnect],
   );
-  return <ClientContext.Provider value={value}>{children}</ClientContext.Provider>;
+  return (
+    <ClientContext.Provider value={client}>
+      <ConnectionContext.Provider value={connection}>{children}</ConnectionContext.Provider>
+    </ClientContext.Provider>
+  );
 }
 
 export function useClient(): Client {
-  const value = useContext(ClientContext);
-  if (!value) throw new Error("useClient outside ClientProvider");
-  return value.client;
+  const client = useContext(ClientContext);
+  if (!client) throw new Error("useClient outside ClientProvider");
+  return client;
 }
 
 export function useLiveStatus(): LiveStatus {
-  return useContext(ClientContext)?.status ?? "connecting";
+  return useContext(ConnectionContext)?.status ?? "connecting";
 }
 
 /** Everything the connection line needs */
 export function useConnection(): Pick<ClientValue, "status" | "everConnected" | "configFailed" | "reconnect"> {
-  const value = useContext(ClientContext);
+  const value = useContext(ConnectionContext);
   return value ?? { status: "connecting", everConnected: false, configFailed: false, reconnect: () => undefined };
 }
