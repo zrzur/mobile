@@ -9,7 +9,7 @@ import { ChromeScale } from "./fontScale";
 import { AText } from "./Text";
 import { PressScale } from "./Press";
 
-export type ButtonVariant = "primary" | "tonal" | "danger" | "ghost";
+export type ButtonVariant = "primary" | "tonal" | "outline" | "danger" | "ghost";
 export type ButtonSize = "lg" | "md" | "sm";
 
 /**
@@ -22,7 +22,8 @@ export type ButtonSize = "lg" | "md" | "sm";
  * - sm: 32 px, 14/600, 12 px padding (web "sm"): row controls such as
  *   "Change" or "Edit"
  * Variants: primary = accent fill, tonal = raised slate with a hairline,
- * danger = destructive fill, ghost = no fill (pressed tint only).
+ * outline = a strong hairline and no fill (web "outlined"), danger =
+ * destructive fill, ghost = no fill (pressed tint only).
  */
 export function Button({
   label,
@@ -66,6 +67,7 @@ export function Button({
         return down ? palette.dangerFillPressed : palette.dangerFill;
       case "tonal":
         return down ? palette.borderStrong : palette.tonal;
+      case "outline":
       case "ghost":
         return down ? palette.navHover : "transparent";
     }
@@ -96,7 +98,7 @@ export function Button({
               paddingHorizontal: padding,
               borderRadius: radius.md,
               borderWidth: 1,
-              borderColor: variant === "tonal" ? palette.tonalBorder : "transparent",
+              borderColor: variant === "tonal" ? palette.tonalBorder : variant === "outline" ? palette.borderStrong : "transparent",
               backgroundColor: background(pressed),
               flexDirection: "row",
               alignItems: "center",

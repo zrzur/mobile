@@ -82,7 +82,7 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
         <RowGroup>
           {list.length ? null : <ControlRow first icon="bookmark-simple" title={t`No tags yet.`} description={t`Add one so members can sort posts.`} control={null} />}
           {list.map((tag, index) => (
-            <View key={tag.id} testID={`forum-tag-${index}`} style={{ paddingHorizontal: 16, paddingVertical: 8, minHeight: 52, borderTopWidth: index || !list.length ? 1 : 0, borderTopColor: palette.divider, justifyContent: "center" }}>
+            <View key={tag.id} testID={`forum-tag-${index}`} style={{ paddingHorizontal: 16, paddingVertical: 8, minHeight: 52, borderTopWidth: index || !list.length ? 1 : 0, borderTopColor: palette.borderSubtle, justifyContent: "center" }}>
               {removing === tag.id ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                   <AText autoDir variant="bodyTight" weight="medium" color={palette.fg} accessibilityRole="alert" style={{ flex: 1 }} numberOfLines={2}>

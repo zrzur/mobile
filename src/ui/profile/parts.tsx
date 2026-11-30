@@ -55,8 +55,6 @@ export type ProfileInk = {
   line: string;
   chip: string;
   chipPressed: string;
-  /** the status bubble */
-  bubble: string;
   link: string;
   /** the tonal button inside the profile */
   button: string;
@@ -83,9 +81,8 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
         line: c.line,
         chip: c.chip,
         chipPressed: c.chipPressed,
-        bubble: c.bubble,
         link: c.ink,
-        button: c.bubble,
+        button: c.button,
         buttonPressed: c.chipPressed,
       };
     // web: accent 55 % over the raised surface, to accent 18 % over the app
@@ -102,7 +99,6 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
       line: palette.borderSubtle,
       chip: palette.field,
       chipPressed: palette.navSelected,
-      bubble: palette.tonal,
       link: palette.link,
       button: palette.tonal,
       buttonPressed: palette.tonalHover,
@@ -252,7 +248,8 @@ export function Chip({
         maxWidth: "100%",
         minHeight: onPress ? 44 : 28,
         paddingHorizontal: 12,
-        borderRadius: radius.sm,
+        // 8 px inside a profile (web ProfileCard --z-radius-sm)
+        borderRadius: radius.row,
         borderWidth: 1,
         borderColor: ink.line,
         backgroundColor: pressed ? ink.chipPressed : ink.chip,

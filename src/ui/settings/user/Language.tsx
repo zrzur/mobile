@@ -102,7 +102,7 @@ export function LanguagePage() {
             </AText>
           </Pressable>
           {open ? (
-            <View style={{ borderTopWidth: 1, borderTopColor: palette.divider, padding: 12, gap: 12 }}>
+            <View style={{ borderTopWidth: 1, borderTopColor: palette.borderSubtle, padding: 12, gap: 12 }}>
               <View style={{ flexDirection: "row", height: 44 }}>
                 <SearchField value={query} onChange={setQuery} placeholder={t`Search languages`} testID="language-search" />
               </View>

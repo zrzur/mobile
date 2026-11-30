@@ -4,6 +4,7 @@
  * a member list. The same picture everywhere in Designs.
  */
 import { useLingui } from "@lingui/react/macro";
+import { Image } from "expo-image";
 import { useState } from "react";
 import { View } from "react-native";
 
@@ -28,10 +29,16 @@ type Place = "profile" | "chat" | "members";
 export function Mirror({
   style,
   label,
+  effect,
+  play = 0,
   testID = "designs-mirror",
 }: {
   style: UserStyle;
   label?: string;
+  /** a profile effect's picture, played over the profile (web effectUrl) */
+  effect?: string;
+  /** a new number plays the effect again (web effectPlay) */
+  play?: number;
   testID?: string;
 }) {
   const { t } = useLingui();
@@ -58,7 +65,19 @@ export function Mirror({
         }}
       >
         {place === "profile" ? (
-          <StyleCard style={style} feature testID="mirror-card" />
+          <View testID={effect ? "effect-stage" : undefined}>
+            <StyleCard style={style} feature testID="mirror-card" />
+            {effect ? (
+              <Image
+                key={play}
+                source={{ uri: effect }}
+                contentFit="cover"
+                pointerEvents="none"
+                style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.md }}
+                accessibilityIgnoresInvertColors
+              />
+            ) : null}
+          </View>
         ) : place === "chat" ? (
           <ChatScene style={style} />
         ) : (

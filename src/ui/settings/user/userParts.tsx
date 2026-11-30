@@ -92,7 +92,7 @@ export function NavRow({
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
       }}
     >
       {icon ? (
@@ -120,7 +120,7 @@ export function NavRow({
 export function InfoRow({ icon, text, first }: { icon: IconName; text: string; first?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ width: 24, height: 20, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
@@ -197,7 +197,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, d
 export function StackRow({ icon, title, description, children, first }: { icon?: IconName; title: string; description?: string; children: ReactNode; first?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         {icon ? (
           <View style={{ width: 24, alignItems: "center" }}>

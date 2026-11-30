@@ -100,7 +100,7 @@ export function EmojiPage({ server }: { server: Server }) {
             {emojis.map((e, i) => {
               const by = e.by;
               return (
-                <View key={e.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingStart: 16, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={e.id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingStart: 16, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   <Image source={{ uri: e.url }} style={{ width: 32, height: 32 }} contentFit="contain" />
                   <View style={{ flex: 1, paddingVertical: 8 }}>
                     <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }} numberOfLines={1}>

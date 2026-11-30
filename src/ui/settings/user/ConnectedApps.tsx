@@ -99,7 +99,7 @@ function AppRow({ app, first, onRevoked }: { app: AuthorizedApp; first: boolean;
   };
 
   return (
-    <View testID={`connected-app-${app.application._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View testID={`connected-app-${app.application._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
         <Avatar url={avatar} name={name} size={36} />
         <View style={{ flex: 1, gap: 2 }}>

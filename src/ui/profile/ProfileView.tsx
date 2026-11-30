@@ -80,8 +80,7 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
     }
   };
   const buttons: { key: string; label: string; icon?: string; onPress: () => void }[] = [];
-  if (f.self) buttons.push({ key: "edit", label: t`Edit profile`, icon: "pencil-simple", onPress: onEdit });
-  else {
+  if (!f.self) {
     if (f.relationship === "Incoming") {
       buttons.push({ key: "accept", label: t`Accept request`, icon: "check", onPress: () => run(() => user.addFriend()) });
       buttons.push({ key: "ignore", label: t`Ignore`, onPress: () => run(() => user.removeFriend()) });
@@ -90,13 +89,19 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
   }
   const message = !f.self && f.relationship !== "Blocked";
   const addFriend = !f.self && !f.bot && f.relationship === "None";
-  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + (f.self ? 0 : 1);
+  const count = buttons.length + (message ? 1 : 0) + (addFriend ? 1 : 0) + 1;
   return (
     <View style={{ gap: 4, maxWidth: "100%", marginStart: "auto" }}>
       <View style={{ flexDirection: "row", flexWrap: count >= 4 ? "wrap" : "nowrap", gap: 8, alignItems: "center", justifyContent: "flex-end" }}>
         {message ? (
           <View style={{ flexShrink: 1, minWidth: 44 }}>
             <Button testID="profile-message" label={t`Message`} icon="chat-circle" status={busy ? "submitting" : "ready"} onPress={() => void openDm()} />
+          </View>
+        ) : null}
+        {/* your own profile: Edit profile is the one filled action (web ProfilePrimaryActions) */}
+        {f.self ? (
+          <View style={{ flexShrink: 1, minWidth: 44 }}>
+            <Button testID="profile-edit" label={t`Edit profile`} icon="pencil-simple" onPress={onEdit} />
           </View>
         ) : null}
         {buttons.map((b, i) => (
@@ -124,6 +129,7 @@ function Actions({ user, f, onLeave, onMore, onEdit }: { user: User; f: Facts; o
 /** Banner 3:1 with the avatar across its edge, the status beside it, actions at the end */
 function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: { user: User; member?: ServerMember; f: Facts; bannerURL?: string; width: number; onLeave: () => void; onMore: () => void; onEdit: () => void }) {
   const ink = useInk();
+  const { palette } = useTheme();
   const m = useFields(member, (x) => ({ avatar: x.avatarURL }));
   const { t } = useLingui();
   const height = Math.round(width / 3);
@@ -165,9 +171,15 @@ function Header({ user, member, f, bannerURL, width, onLeave, onMore, onEdit }: 
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: 8, paddingTop: 8, paddingStart: INSET + RING + 8, paddingEnd: INSET, minHeight: RING / 2 + 8 }}>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: f.status ? 120 : 0, minWidth: f.status ? 120 : 0 }}>
           {f.status ? (
-            <View testID="profile-status-bubble" style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.bubble }}>
+            // dark glass across the banner's edge, the same on every profile (web ProfileBanner Bubble)
+            <View testID="profile-status-bubble" style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.glassEdge, backgroundColor: palette.glassFill }}>
               {/* dir="auto": the status's own letters decide its direction */}
-              <AText variant="caption" color={ink.ink} numberOfLines={1} style={{ writingDirection: RTL_FIRST.test(f.status) ? "rtl" : "ltr" }}>
+              <AText
+                variant="caption"
+                color={palette.onOverlay}
+                numberOfLines={1}
+                style={{ writingDirection: RTL_FIRST.test(f.status) ? "rtl" : "ltr", textShadowColor: palette.glassTextShadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 }}
+              >
                 {f.status}
               </AText>
             </View>
@@ -264,7 +276,7 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
         </View>
       ) : null}
       {shown ? (
-        <View testID="profile-badge-tip" style={{ padding: 12, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 4 }} accessibilityLiveRegion="polite">
+        <View testID="profile-badge-tip" style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 2 }} accessibilityLiveRegion="polite">
           <AText variant="smallLoose" weight="semibold" color={ink.ink}>
             {shown.name}
           </AText>
@@ -495,8 +507,8 @@ function LoadingHead({ width }: { width: number }) {
         <View style={{ width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, backgroundColor: ink.chip }} />
       </View>
       <View style={{ padding: 16, paddingTop: RING / 2 + 16, gap: 12 }}>
-        <View style={{ width: "50%", height: 24, borderRadius: radius.sm, backgroundColor: ink.chip }} />
-        <View style={{ width: "32%", height: 16, borderRadius: radius.sm, backgroundColor: ink.chip }} />
+        <View style={{ width: "50%", height: 24, borderRadius: radius.row, backgroundColor: ink.chip }} />
+        <View style={{ width: "32%", height: 16, borderRadius: radius.row, backgroundColor: ink.chip }} />
       </View>
     </View>
   );

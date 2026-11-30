@@ -51,7 +51,7 @@ export type VisibilityWords = {
 function Row({ first, lead, title, titleColour, description, control, testID, extra, wrap }: { first?: boolean; lead: ReactNode; title: string; titleColour?: string; description?: string; control?: ReactNode; testID?: string; extra?: ReactNode; /** a note: the whole sentence, never cut */ wrap?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ width: 24, alignItems: "center" }}>{lead}</View>
       <View style={{ flex: 1, gap: 2 }}>
         <AText variant="bodyLarge" weight="medium" color={titleColour ?? palette.fg} numberOfLines={wrap ? undefined : 2}>

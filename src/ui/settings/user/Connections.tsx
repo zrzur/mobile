@@ -179,7 +179,7 @@ function ConsentBox({ service, agreed, onChange }: { service: ServiceId; agreed:
 
 function Panel({ children }: { children: ReactNode }) {
   const { palette } = useTheme();
-  return <View style={{ paddingHorizontal: 16, paddingVertical: 16, gap: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>{children}</View>;
+  return <View style={{ paddingHorizontal: 16, paddingVertical: 16, gap: 12, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>{children}</View>;
 }
 
 function Actions({ children }: { children: ReactNode }) {
@@ -403,7 +403,7 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
         ) : null}
 
         {steam && !account.private && account.games?.length ? (
-          <View accessibilityLabel={t`Most played games`} style={{ borderTopWidth: 1, borderTopColor: palette.divider }}>
+          <View accessibilityLabel={t`Most played games`} style={{ borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             {account.games.map((game, i) => {
               const h = game.hours;
               const unlocked = game.achievements_unlocked ?? 0;
@@ -431,7 +431,7 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
         ) : null}
 
         {service === "github" && account.repos?.length ? (
-          <View style={{ borderTopWidth: 1, borderTopColor: palette.divider }}>
+          <View style={{ borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
               <Note>{t`Repositories to show (up to ${MAX_SHOWN_REPOS})`}</Note>
             </View>

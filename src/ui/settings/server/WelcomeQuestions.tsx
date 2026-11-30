@@ -262,7 +262,7 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
                   if (picking) editOption(picking.q, picking.o, { role: r.id });
                   setPicking(null);
                 }}
-                style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+                style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle, backgroundColor: pressed ? palette.navSelected : "transparent" })}
               >
                 {r.id ? <Dot colour={r.colour} /> : null}
                 <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={r.id ? palette.fg : palette.muted} style={{ flex: 1 }}>

@@ -5,7 +5,6 @@ import Svg, { Path } from "react-native-svg";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
@@ -19,37 +18,40 @@ import { radius } from "@/theme/tokens";
  * and My data pages (web SettingsStatus, outlined/text buttons, pills, tabs).
  */
 
-/** Placeholder rows (shimmer) while a page's list loads */
+/** A page's list loading (web: a row saying it loads, no placeholder blocks) */
 export function Loading({ testID }: { testID?: string }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
   return (
-    <View testID={testID} style={{ paddingVertical: 16 }}>
-      <SkeletonRows count={4} avatar={36} padding={0} />
+    <View testID={testID} accessibilityRole="progressbar" accessibilityLabel={t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <ActivityIndicator size="small" color={palette.iconNeutral} />
+      </View>
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
+        {t`Loading…`}
+      </AText>
     </View>
   );
 }
 
-/** Web SettingsStatus error box: what failed, the server's words, Try again */
+/** Web danger row: what failed in red, the server's words under it, Try again at the end */
 export function LoadError({ title, error, onRetry, testID }: { title: string; error: unknown; onRetry: () => void; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
-      <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
-        <View style={{ marginTop: 2 }}>
-          <Icon name="warning-circle" size="md" color={palette.danger} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <AText variant="bodyTight" weight="semibold" color={palette.fg}>
-            {title}
-          </AText>
-          <AText variant="small" color={palette.muted}>
-            {describeError(error)}
-          </AText>
-        </View>
+    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <Icon name="warning-circle" size="lg" color={palette.danger} />
       </View>
-      <View style={{ flexDirection: "row" }}>
-        <OutlinedButton label={t`Try again`} onPress={onRetry} testID={testID ? `${testID}-retry` : undefined} />
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
+        <AText variant="label" weight="medium" color={palette.danger}>
+          {title}
+        </AText>
+        <AText variant="small" color={palette.muted}>
+          {describeError(error)}
+        </AText>
       </View>
+      <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" testID={testID ? `${testID}-retry` : undefined} />
     </View>
   );
 }
@@ -169,17 +171,26 @@ export function DangerButton({ label, onPress, disabled, testID }: { label: stri
   return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant="danger" size="sm" />;
 }
 
-/** A small status pill next to a title */
+/** A small status pill next to a title (web SettingsStatus): a 6 px dot and the word on a soft tint of its colour */
 export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "success" | "accent" | "danger" }) {
   const { palette } = useTheme();
-  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg2;
+  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg;
   return (
-    <View style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.pill, alignSelf: "flex-start" }}>
+    <View style={{ height: 20, paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: tint(colour, tone === "neutral" ? 0.07 : 0.12), alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: colour }} />
       <AText variant="caption" weight="semibold" color={colour}>
         {label}
       </AText>
     </View>
   );
+}
+
+/** A #RRGGBB colour at an opacity (other forms are returned as they are) */
+function tint(hex: string, alpha: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
 }
 
 /** Muted small text (notes, footers) */
@@ -234,7 +245,7 @@ export function CheckRow({
         gap: 12,
         opacity: disabled ? 0.5 : 1,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
@@ -299,7 +310,7 @@ export function NavRow({
         alignItems: "center",
         gap: 12,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed ? palette.navSelected : "transparent",
       })}
     >
@@ -327,9 +338,13 @@ export function NavRow({
 export function EmptyRow({ children, icon }: { children: string; icon?: IconName }) {
   const { palette } = useTheme();
   return (
-    <View style={{ minHeight: 52, paddingVertical: 16, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size="lg" color={palette.muted} /> : null}
-      <AText variant="label" color={palette.muted} style={{ flex: 1 }}>
+    <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      {icon ? (
+        <View style={{ width: 24, alignItems: "center" }}>
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
+        </View>
+      ) : null}
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
         {children}
       </AText>
     </View>

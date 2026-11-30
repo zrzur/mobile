@@ -58,7 +58,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
       ? t`Slow mode off`
       : t`Slow mode: ${duration(f.slowmode, i18n.locale)}`;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Icon name={f.icon} size="lg" color={palette.iconNeutral} />
         <View style={{ flex: 1 }}>

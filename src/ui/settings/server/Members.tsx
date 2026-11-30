@@ -36,7 +36,7 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
   }));
   if (!f) return null;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Avatar url={f.avatar} name={f.name} size={36} />
         <View style={{ flex: 1 }}>
@@ -91,7 +91,7 @@ function RolesSheet({ server, member, onClose }: { server: Server; member: Serve
               accessibilityState={{ checked: on, disabled: lock }}
               onPress={() => setPicked(on ? picked.filter((x) => x !== r.id) : [...picked, r.id])}
               aria-checked={on}
-              style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+              style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
             >
               <CheckBox on={on} />
               <AText variant="bodyLarge" weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) ? r.colour : palette.fg} style={{ flex: 1 }}>
@@ -209,7 +209,7 @@ function Invites({ server }: { server: Server }) {
             const max = v.maxUses;
             const usesText = max ? t`${uses} of ${max} uses` : t`${uses} uses`;
             return (
-              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flex: 1, paddingVertical: 8 }}>
                   <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }}>
                     {v.id}

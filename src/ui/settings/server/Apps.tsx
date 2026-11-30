@@ -78,7 +78,7 @@ function InfoRow({
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed && onPress ? palette.navSelected : "transparent",
       })}
     >
@@ -128,7 +128,7 @@ function BotRow({ server, userId, installedAt, first, manage, onOpen, onKick }: 
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: palette.borderSubtle,
         backgroundColor: pressed && manage ? palette.navSelected : "transparent",
       })}
     >
@@ -538,7 +538,7 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
                     const expanded = open === command._id;
                     const commandName = command.name;
                     return (
-                      <View key={command._id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                      <View key={command._id} style={{ borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                         <Pressable
                           testID={`command-${command._id}`}
                           accessibilityRole="button"

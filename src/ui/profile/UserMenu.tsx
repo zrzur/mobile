@@ -9,10 +9,11 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
-import { Icon } from "@/ui/Icon";
+import { Icon, type IconName } from "@/ui/Icon";
+import { PressableRow } from "@/ui/kit/Press";
 import { Chip } from "@/ui/kit/Chip";
 
 import { TIMEOUT_SECONDS, canToggleRole, moderationActions, toggledRoles } from "./logic";
@@ -20,7 +21,7 @@ import { RadioRow, StepButton, StepError, StepPanel } from "./StepPanel";
 import { contrast } from "./theme";
 import { type ProfileLayer, closeProfile, leaveLayer, showLayer } from "./store";
 import { copyToClipboard } from "@/ui/kit/share";
-import { radius } from "@/theme/tokens";
+import { hit, layout, radius } from "@/theme/tokens";
 
 /** What the menu needs to know, read live and as plain values */
 function useMenuFacts(user: User, member: ServerMember | undefined, serverId: string | undefined) {
@@ -155,14 +156,40 @@ export function UserMenu({ user, member, serverId, fromProfile }: { user: User; 
       {groups
         .filter((g) => g.rows.length)
         .map((g) => (
-          <RowGroup key={g.key}>
-            {g.rows.map((r, i) => (
-              <GroupRow key={r.key} testID={`user-menu-${r.key}`} first={i === 0} icon={r.icon as never} label={r.label} danger={r.danger} onPress={r.onPress} />
+          <View key={g.key} style={{ padding: 4, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            {g.rows.map((r) => (
+              <UserMenuRow key={r.key} testID={`user-menu-${r.key}`} icon={r.icon as IconName} label={r.label} danger={r.danger} onPress={r.onPress} />
             ))}
-          </RowGroup>
+          </View>
         ))}
       <StepError message={error} />
     </View>
+  );
+}
+
+/**
+ * One row of the user menu, as the web's phone menus draw it (ContextMenu,
+ * 2026-11-29): 48 px, 12 px sides and gap, an 18 px icon in a 20 px slot,
+ * 15/500 words, a rounded 8 px box that lights up when pressed.
+ */
+function UserMenuRow({ icon, label, danger, onPress, testID }: { icon: IconName; label: string; danger?: boolean; onPress: () => void; testID?: string }) {
+  const { palette } = useTheme();
+  const colour = danger ? palette.danger : palette.fg;
+  return (
+    <PressableRow
+      testID={testID}
+      accessibilityRole="button"
+      highlight={palette.navSelected}
+      onPress={onPress}
+      style={{ minHeight: hit.row, paddingHorizontal: layout.menuRowPadding, borderRadius: radius.row, flexDirection: "row", alignItems: "center", gap: layout.rowGap }}
+    >
+      <View style={{ width: 20, alignItems: "center", justifyContent: "center" }}>
+        <Icon name={icon} size="menu" color={danger ? palette.danger : palette.iconNeutral} />
+      </View>
+      <AText variant="body" weight="medium" color={colour} numberOfLines={1} style={{ flex: 1 }}>
+        {label}
+      </AText>
+    </PressableRow>
   );
 }
 

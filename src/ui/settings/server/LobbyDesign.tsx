@@ -295,7 +295,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             const value = colourOf(f.key);
             const label = f.label;
             return (
-              <View key={f.key} style={{ paddingVertical: 12, paddingHorizontal: 12, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={f.key} style={{ paddingVertical: 12, paddingHorizontal: 12, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <AText variant="bodyTight" weight="medium" color={palette.fg}>
                   {label}
                 </AText>
@@ -378,7 +378,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               <View
                 key={r.key}
                 testID={`lobby-${r.key}`}
-                style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 56, paddingVertical: 4, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 56, paddingVertical: 4, paddingHorizontal: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}
               >
                 <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {label}
@@ -475,7 +475,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           {d.sections.map((s, i) => {
             const info = sectionInfo[s.id];
             return (
-              <View key={s.id} testID={`lobby-section-${s.id}`} style={{ paddingTop: 12, paddingBottom: 4, paddingHorizontal: 12, gap: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={s.id} testID={`lobby-section-${s.id}`} style={{ paddingTop: 12, paddingBottom: 4, paddingHorizontal: 12, gap: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 4 }}>
                   <Icon name={info.icon} size="lg" color={palette.iconNeutral} />
                   <View style={{ flex: 1, gap: 2 }}>
@@ -514,7 +514,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             description={t`Its newest message is the latest news. Empty: your first announcement channel.`}
             control={<SelectPill label={t`News channel`} value={channelName(d.news_channel)} onPress={() => setSheet({ kind: "channel", target: "news" })} testID="lobby-news-channel" />}
           />
-          <View style={{ padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: palette.divider }}>
+          <View style={{ padding: 16, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Main channels`}
             </AText>

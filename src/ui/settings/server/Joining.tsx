@@ -100,7 +100,7 @@ function JoinRequests({ server, onBack }: { server: Server; onBack: () => void }
             {list.map(({ request, user }, i) => {
               const when = ago(new Date(request.created_at), i18n.locale, now);
               return (
-                <View key={request.user} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={request.user} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   <Avatar url={user?.avatar?.createFileURL?.()} name={user?.username ?? request.user} size={32} />
                   <View style={{ flex: 1, paddingStart: 4 }}>
                     <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>

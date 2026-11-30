@@ -273,7 +273,7 @@ function WebhookRow({
   });
   if (!f) return null;
   return (
-    <View testID={`webhook-row-${hook.id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View testID={`webhook-row-${hook.id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
         <View style={{ paddingTop: 2 }}>
           <Avatar url={f.avatar} name={f.name} size={24} />

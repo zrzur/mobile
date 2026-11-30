@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ComponentProps, type ReactNode, isValidElement, useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -108,7 +108,7 @@ export function SettingsSection({
     <View style={{ gap: 8 }}>
       {/* a wide aside (a button) moves under the title on a narrow phone */}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4 }}>
+        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
           <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
             {title}
           </AText>
@@ -187,18 +187,26 @@ export function RowDivider() {
   return <View pointerEvents="none" style={{ position: "absolute", top: 0, start: layout.gutter, end: layout.gutter, height: border.hairline, backgroundColor: palette.borderSubtle }} />;
 }
 
-/** A row with a title, a description and a control at the end */
+/**
+ * A row with a title, a description and a control at the end (web
+ * SettingsRow). A wide control drops under the words on a narrow phone, and
+ * a row whose control is a Toggle toggles from a tap anywhere on it.
+ */
 export function ControlRow({ title, description, control, icon, first }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean }) {
   const { palette } = useTheme();
-  return (
+  const toggle = isValidElement<ComponentProps<typeof Toggle>>(control) && control.type === Toggle ? control.props : null;
+  const body = (pressed: boolean) => (
     <View
       style={{
         flexDirection: "row",
+        flexWrap: "wrap",
         alignItems: "center",
-        gap: 12,
+        columnGap: 12,
+        rowGap: 8,
         minHeight: 52,
         paddingVertical: 12,
         paddingHorizontal: 16,
+        backgroundColor: pressed ? palette.navSelected : "transparent",
       }}
     >
       {first ? null : <RowDivider />}
@@ -207,7 +215,7 @@ export function ControlRow({ title, description, control, icon, first }: { title
           <Icon name={icon} size="lg" color={palette.iconNeutral} />
         </View>
       ) : null}
-      <View style={{ flex: 1, gap: 2 }}>
+      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
         <AText variant="label" weight="medium" color={palette.fg}>
           {title}
         </AText>
@@ -217,8 +225,25 @@ export function ControlRow({ title, description, control, icon, first }: { title
           </AText>
         ) : null}
       </View>
-      {control}
+      {toggle ? <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>{control}</View> : control}
     </View>
+  );
+  if (!toggle) return body(false);
+  return (
+    <Pressable
+      testID={toggle.testID ? `${toggle.testID}-row` : undefined}
+      accessibilityRole="switch"
+      accessibilityLabel={toggle.label}
+      accessibilityHint={description}
+      accessibilityState={{ checked: toggle.value, disabled: toggle.disabled }}
+      disabled={toggle.disabled}
+      onPress={() => {
+        haptics.selection();
+        toggle.onChange(!toggle.value);
+      }}
+    >
+      {({ pressed }) => body(pressed)}
+    </Pressable>
   );
 }
 
@@ -433,20 +458,24 @@ export function ConfirmDialog({
   };
   return (
     // the shared sheet frame: springs in, drags down to dismiss, rides the keyboard (typed confirmation)
-    <SheetModal visible={visible} onClose={onClose} testID="confirm-dialog" role="alert" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <AText variant="subheading" weight="bold" color={palette.header}>
-            {title}
-          </AText>
-          {text ? (
-            <AText variant="body" color={palette.fg2}>
-              {text}
+    <SheetModal visible={visible} onClose={onClose} testID="confirm-dialog" role="alert" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 28, gap: 20 }}>
+          <View style={{ gap: 4 }}>
+            <AText variant="subheading" weight="bold" color={palette.header}>
+              {title}
             </AText>
-          ) : null}
+            {text ? (
+              <AText variant="body" color={palette.fg2}>
+                {text}
+              </AText>
+            ) : null}
+          </View>
           {children}
           {error ? (
-            <View style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-              <Icon name="warning-circle" size="md" color={palette.danger} />
-              <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
+            <View style={{ flexDirection: "row", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <View style={{ marginTop: 2 }}>
+                <Icon name="warning-circle" size="md" color={palette.danger} />
+              </View>
+              <AText variant="smallLoose" color={palette.fg} style={{ flex: 1 }}>
                 {error}
               </AText>
             </View>

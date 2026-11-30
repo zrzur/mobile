@@ -221,7 +221,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
               <Note>{t`Recommended: 512 × 512 px (1:1). Up to ${avatarSize}. Cropped to a circle; keep faces and logos in the center.`}</Note>
             </View>
           </View>
-          <View style={{ padding: 16, gap: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
+          <View style={{ padding: 16, gap: 12, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
               <Pressable
                 testID="profile-banner-change"
@@ -478,7 +478,7 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
             const label = names[row.id];
             return (
               // web: the switch first, the name, then the move arrows
-              <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <Toggle label={label} value={row.shown} onChange={(shown) => setRows(rows.map((r) => (r.id === row.id ? { ...r, shown } : r)))} testID={`section-${row.id}`} />
                 <AText variant="label" weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
                   {label}

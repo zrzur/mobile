@@ -76,7 +76,7 @@ function RoundButton({ icon, label, onPress, color, testID, disabled }: { icon: 
 function SoundRow({ glyph, name, detail, first, children }: { glyph?: string | null; name: string; detail: string; first?: boolean; children?: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 4, paddingStart: 16, paddingEnd: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <View style={{ width: 28, alignItems: "center" }}>{glyph ? <AText variant="headingTight" color={palette.fg}>{glyph}</AText> : <Icon name="music-note" size="lg" color={palette.iconNeutral} />}</View>
       <View style={{ flex: 1, gap: 2 }}>
         <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1}>

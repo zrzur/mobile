@@ -29,7 +29,7 @@ export type ProfileGames = {
   private: boolean;
   game_count?: number;
   total_hours?: number;
-  games: { appid: number; name: string; hours: number }[];
+  games: { appid: number; name: string; hours: number; icon_url?: string }[];
 };
 
 export type FullProfile = {

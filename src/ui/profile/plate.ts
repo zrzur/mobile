@@ -3,7 +3,7 @@
  * `nameplateLayer` and decorations.css `.z-plate`). Pure maths, so the row
  * and its tests agree.
  */
-import { isCommunityRef, nameplateUrl, type UserStyle } from "@/ui/designs/style";
+import { nameplateUrl, type UserStyle } from "@/ui/designs/style";
 
 /** Height of a member row (web --z-member-row-height) */
 export const MEMBER_ROW = 44;
@@ -56,16 +56,13 @@ export function plateCoverStops(rtl: boolean): { offset: number; opacity: number
 const round = (n: number) => Math.round(n * 10000) / 10000;
 
 /**
- * The plate's picture. Built-in plates keep their emblem at the row's end,
- * which is the other side in right-to-left: the web asks for the file's
- * right-to-left copy (`?rtl#rtl`, its own address so the left-to-right copy
- * is not reused). Community plates are pictures and stay as they are.
+ * The plate's picture, the same file in both directions: in right-to-left
+ * the whole plate is mirrored where it is drawn, art and fade together,
+ * never the words (web decorations.css `.z-plate:dir(rtl)::before`).
  */
-export function plateSource(style: UserStyle | undefined, cdn: string | undefined, rtl: boolean): string | undefined {
+export function plateSource(style: UserStyle | undefined, cdn: string | undefined): string | undefined {
   if (!style?.nameplate) return undefined;
-  const url = nameplateUrl(style, cdn);
-  if (!url) return undefined;
-  return rtl && !isCommunityRef(style.nameplate) ? `${url}?rtl#rtl` : url;
+  return nameplateUrl(style, cdn);
 }
 
 /**

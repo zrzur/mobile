@@ -307,6 +307,12 @@ const TEXT_SHADOW = {
   textShadowRadius: 4,
 } as const;
 
+/**
+ * Right to left, a nameplate is the same plate turned over: the art layer is
+ * mirrored whole, never the words (web decorations.css `.z-plate:dir(rtl)`).
+ */
+const PLATE_MIRROR = I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : null;
+
 /** One row of a member list, on the style's nameplate (web MemberRow) */
 export function MemberRow({
   style,
@@ -396,7 +402,7 @@ export function MemberRow({
         contentFit="fill"
         cachePolicy="memory-disk"
         recyclingKey={plate}
-        style={StyleSheet.absoluteFill}
+        style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
         accessibilityIgnoresInvertColors
       />
       <View
@@ -609,7 +615,7 @@ export function StyleCard({
               contentFit="fill"
               cachePolicy="memory-disk"
               recyclingKey={plate}
-              style={StyleSheet.absoluteFill}
+              style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
               accessibilityIgnoresInvertColors
             />
             <View

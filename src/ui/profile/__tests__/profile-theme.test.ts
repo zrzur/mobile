@@ -19,10 +19,10 @@ describe("profileColours", () => {
     expect(weakestOn(c.ink, c)).toBeGreaterThanOrEqual(4.5);
     expect(weakestOn(c.ink2, c)).toBeGreaterThanOrEqual(4.5);
     expect(weakestOn(c.muted, c)).toBeGreaterThanOrEqual(4.5);
-    // text on a chip and on the bubble
+    // text on a chip and on the tonal button
     expect(contrast(c.ink, c.chip)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(c.muted, c.chip)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(c.ink, c.bubble)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(c.ink, c.button)).toBeGreaterThanOrEqual(4.5);
   });
 
   it("mixes like a see-through layer", () => {

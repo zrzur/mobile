@@ -477,7 +477,7 @@ function ServerOwnership({ server }: { server: Server }) {
                       alignItems: "center",
                       gap: 12,
                       borderTopWidth: i ? 1 : 0,
-                      borderTopColor: palette.divider,
+                      borderTopColor: palette.borderSubtle,
                       backgroundColor: pressed ? palette.navSelected : "transparent",
                     })}
                   >

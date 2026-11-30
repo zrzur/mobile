@@ -152,7 +152,7 @@ function AccountRow({
       {controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : null}
     </View>
   );
-  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, minHeight: 52, justifyContent: "center" as const, gap: 12 };
+  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, minHeight: 52, justifyContent: "center" as const, gap: 12 };
   if (onPress) {
     return (
       <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [style, { backgroundColor: pressed ? palette.navSelected : "transparent" }]}>

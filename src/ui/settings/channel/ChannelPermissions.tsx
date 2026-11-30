@@ -29,7 +29,7 @@ export function NavRow({ first, lead, title, titleColour, description, onPress, 
       testID={testID}
       accessibilityRole="button"
       onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed ? palette.navSelected : "transparent" })}
     >
       {lead ? <View style={{ width: 24, alignItems: "center" }}>{lead}</View> : null}
       <View style={{ flex: 1, gap: 2 }}>
@@ -51,7 +51,7 @@ export function NavRow({ first, lead, title, titleColour, description, onPress, 
 export function NoteRow({ first, icon, title, description, control, testID }: { first?: boolean; icon: IconName; title: string; description?: string; control?: React.ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
+    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
       <Icon name={icon} size="lg" color={palette.iconNeutral} />
       <View style={{ flex: 1, gap: 2 }}>
         <AText variant="bodyLarge" weight="medium" color={palette.fg}>

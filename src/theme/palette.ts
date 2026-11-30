@@ -89,6 +89,10 @@ export type Palette = {
   overlayTextShadow: string;
   /** a hairline on a coloured (user-themed) card */
   onOverlayDivider: string;
+  /** dark glass over a banner (a profile's status bubble): the same in both themes */
+  glassFill: string;
+  glassEdge: string;
+  glassTextShadow: string;
 };
 
 const OVERLAY = {
@@ -100,6 +104,9 @@ const OVERLAY = {
   onOverlay: "#FFFFFF",
   overlayTextShadow: "rgba(0,0,0,0.75)",
   onOverlayDivider: "rgba(255,255,255,0.25)",
+  glassFill: "rgba(0,0,0,0.42)",
+  glassEdge: "rgba(255,255,255,0.18)",
+  glassTextShadow: "rgba(0,0,0,0.35)",
 } as const;
 
 export const DARK: Palette = {

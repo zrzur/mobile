@@ -78,7 +78,7 @@ function EntryRow({ entry, first, names, users, avatarOf }: { entry: Entry; firs
       accessibilityState={{ expanded: keys.length ? open : undefined, disabled: !keys.length }}
       disabled={!keys.length}
       onPress={() => setOpen(!open)}
-      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
     >
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
         <View style={{ width: 28, height: 28 }}>

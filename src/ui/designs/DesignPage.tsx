@@ -6,13 +6,13 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { Image } from "expo-image";
 import { useEffect, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useCdn } from "@/ui/invite/media";
+import { openExternal } from "@/ui/kit/openLink";
 import {
   AText,
   Button,
@@ -268,6 +268,9 @@ export function DesignPageScreen({ slug }: { slug: string }) {
           ? labels.theme(ref.id)
           : labels.decoration(ref.id);
 
+  /** a community design that is not public yet: only its maker sees it */
+  const unpublished = !!design?.community && design.community.item.status !== "Published";
+  const mine = !!design?.community && design.community.item.creator_id === me?.id;
   const effect =
     design?.community?.item.kind === "Effect"
       ? effectFileUrl(cdn, design.community.item.file._id)
@@ -345,9 +348,16 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     </AText>
                   </PressScale>
                   <Icon name="caret-right" size="sm" color={palette.muted} />
-                  <AText variant="small" color={palette.muted}>
-                    {design.kind}
-                  </AText>
+                  <PressScale
+                    testID="design-crumb-kind"
+                    accessibilityRole="link"
+                    onPress={() => router.push(`/designs/${design.tab}` as never)}
+                    style={{ minHeight: 44, justifyContent: "center" }}
+                  >
+                    <AText variant="small" color={palette.fg2}>
+                      {design.kind}
+                    </AText>
+                  </PressScale>
                   <Icon name="caret-right" size="sm" color={palette.muted} />
                   <AText
                     autoDir
@@ -372,48 +382,21 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     accessibilityLabel={t`Preview`}
                     style={{ flex: wide ? 1 : undefined, minWidth: 0, gap: 8 }}
                   >
+                    {/* every design on your own profile, an effect too,
+                        playing over it (web DesignPage, 2026-11-29) */}
+                    <Mirror
+                      style={{ ...design.style, ...communityFile(design) }}
+                      effect={effect}
+                      play={replay}
+                    />
                     {effect ? (
-                      <>
-                        <View
-                          testID="effect-stage"
-                          style={{
-                            width: "100%",
-                            maxWidth: 360,
-                            alignSelf: "center",
-                            aspectRatio: 9 / 16,
-                            borderRadius: radius.md,
-                            overflow: "hidden",
-                            backgroundColor: palette.frame,
-                            padding: 8,
-                          }}
-                        >
-                          <StyleCard style={{}} feature />
-                          <Image
-                            key={replay}
-                            source={{ uri: effect }}
-                            contentFit="cover"
-                            style={{
-                              position: "absolute",
-                              top: 0,
-                              bottom: 0,
-                              start: 0,
-                              end: 0,
-                            }}
-                            accessibilityIgnoresInvertColors
-                          />
-                        </View>
-                        <Ghost
-                          icon="play"
-                          label={t`Play again`}
-                          onPress={() => setReplay((n) => n + 1)}
-                          testID="effect-play"
-                        />
-                      </>
-                    ) : (
-                      <Mirror
-                        style={{ ...design.style, ...communityFile(design) }}
+                      <Ghost
+                        icon="play"
+                        label={t`Play again`}
+                        onPress={() => setReplay((n) => n + 1)}
+                        testID="effect-play"
                       />
-                    )}
+                    ) : null}
                     <AText variant="caption" color={palette.muted}>
                       {t`Shown on your own profile.`}
                     </AText>
@@ -462,6 +445,46 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                         </AText>
                       </View>
                     </View>
+                    {unpublished ? (
+                      <View
+                        testID="design-unpublished"
+                        style={{
+                          flexDirection: "row",
+                          alignItems: "flex-start",
+                          gap: 10,
+                          paddingVertical: 12,
+                          paddingHorizontal: 14,
+                          borderRadius: radius.md,
+                          backgroundColor: palette.field,
+                        }}
+                      >
+                        <Icon name="eye-slash" size="menu" color={palette.fg2} />
+                        <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                          <AText variant="labelLoose" weight="semibold" color={palette.fg}>
+                            {t`Not published yet`}
+                          </AText>
+                          <AText variant="labelLoose" color={palette.fg2}>
+                            {t`Only you can see this page. Publish it in the Creator Studio, and anyone can use it.`}
+                          </AText>
+                          {mine ? (
+                            <PressScale
+                              testID="design-studio"
+                              accessibilityRole="link"
+                              onPress={() =>
+                                void openExternal(
+                                  designLink(`studio/${design.community!.item._id}`),
+                                )
+                              }
+                              style={{ alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginVertical: -8 }}
+                            >
+                              <AText variant="labelLoose" weight="semibold" color={palette.accentText}>
+                                {t`Open in the Creator Studio`}
+                              </AText>
+                            </PressScale>
+                          ) : null}
+                        </View>
+                      </View>
+                    ) : (
                     <View
                       accessibilityLiveRegion="polite"
                       style={{
@@ -511,14 +534,15 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       )}
                       <Button
                         label={t`Try it in the fitting room`}
-                        variant="tonal"
-                        disabled={!tryOn.ready}
+                        variant="outline"
                         fill
+                        disabled={!tryOn.ready}
                         onPress={() => tryIt(design)}
                         testID="design-try"
                       />
                       {error ? <DesignsError error={error} /> : null}
                     </View>
+                    )}
                     <View style={{ gap: 12 }}>
                       <Detail term={t`Made by`}>
                         {design.community?.creator ? (
@@ -553,13 +577,16 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                       </Detail>
                     </View>
                     <View style={{ alignItems: "flex-start", gap: 4 }}>
-                      <Ghost
-                        icon={copied ? "check" : "link"}
-                        label={copied ? t`Copied` : t`Copy link`}
-                        onPress={() => copyLink(design)}
-                        testID="design-copy"
-                      />
-                      {design.community ? (
+                      {unpublished ? null : (
+                        <Ghost
+                          icon={copied ? "check" : "link"}
+                          label={copied ? t`Copied` : t`Copy link`}
+                          onPress={() => copyLink(design)}
+                          testID="design-copy"
+                        />
+                      )}
+                      {/* nobody reports their own design, or one not out yet */}
+                      {design.community && !mine && !unpublished ? (
                         <Ghost
                           icon="flag"
                           label={t`Report`}
@@ -651,6 +678,7 @@ function Detail({
     </View>
   );
 }
+
 
 function Ghost({
   icon,

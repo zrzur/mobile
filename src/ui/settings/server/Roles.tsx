@@ -362,13 +362,13 @@ export function RolesPage({ server }: { server: Server }) {
         }
       >
         {roles.length === 0 ? (
-          <EmptyCard icon="key" title={t`No roles yet`} text={t`Roles group members and give them permissions and a colour.`} />
+          <EmptyCard icon="shield-check" title={t`No roles yet`} text={t`Roles group members and give them permissions and a colour.`} />
         ) : (
           <RowGroup>
             {roles.map((r, i) => {
               const lock = locked(r.rank);
               return (
-                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", minHeight: 52, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={r.id} style={{ flexDirection: "row", alignItems: "center", minHeight: 52, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   <Pressable
                     testID={`role-${r.id}`}
                     accessibilityRole="button"

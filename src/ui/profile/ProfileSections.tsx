@@ -23,7 +23,7 @@ import { Logo } from "@/ui/Logo";
 import type { FullProfile, ProfileConnection, ProfileGames } from "./data";
 import { type Mutual, interestsAt, linkDomain, linkName, mutualFor, safeProfileLinks, serviceUrl, visibleSections } from "./logic";
 import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
-import { BotSections } from "./BotSections";
+import { BotAbout, BotCommands } from "./BotSections";
 import { openProfile } from "./store";
 import { openExternal } from "@/ui/kit/openLink";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
@@ -34,7 +34,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 /** Placeholder bars while the profile loads (web ProfileSkeleton) */
 export function ProfileSkeleton() {
   const ink = useInk();
-  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: radius.sm, backgroundColor: ink.chip }} />;
+  const bar = (width: number | `${number}%`, height = 16) => <View style={{ width, height, borderRadius: radius.row, backgroundColor: ink.chip }} />;
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 12 }}>
       {bar("40%")}
@@ -236,6 +236,42 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
   );
 }
 
+const STEAM_IMAGE_HOSTS = new Set(["media.steampowered.com", "cdn.cloudflare.steamstatic.com"]);
+
+/**
+ * A Steam picture through Zrzur's media proxy (web SteamTile): only Steam's
+ * own image hosts, so viewers never contact Steam. Without one, or when it
+ * fails, the name's first letter stands in its place.
+ */
+function SteamTile({ url, name, size, round }: { url?: string; name: string; size: number; round?: boolean }) {
+  const client = useClient();
+  const ink = useInk();
+  const [failed, setFailed] = useState(false);
+  let src: string | undefined;
+  try {
+    const parsed = url ? new URL(url) : undefined;
+    if (parsed && parsed.protocol === "https:" && STEAM_IMAGE_HOSTS.has(parsed.hostname) && !failed) src = client.proxyFile(url!);
+  } catch {
+    src = undefined;
+  }
+  const letter = Array.from(name.trim())[0]?.toUpperCase() ?? "?";
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: size, height: size, borderRadius: round ? radius.full : radius.xs, overflow: "hidden", backgroundColor: ink.chipPressed, alignItems: "center", justifyContent: "center" }}
+    >
+      {src ? (
+        <Image source={{ uri: src }} style={{ width: size, height: size }} contentFit="cover" accessibilityIgnoresInvertColors onError={() => setFailed(true)} />
+      ) : (
+        <AText variant={size >= 32 ? "bodyTight" : "micro"} weight="semibold" color={ink.ink2}>
+          {letter}
+        </AText>
+      )}
+    </View>
+  );
+}
+
 const SERVICE_NAMES: Record<string, string> = { twitch: "Twitch", github: "GitHub", battlenet: "Battle.net", steam: "Steam" };
 
 /** One Interests panel: name, facts ending in the source, View, then rows */
@@ -255,8 +291,8 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
       : service === "twitch"
         ? [connection!.kind === "partner" ? t`Partner` : connection!.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`]
         : [t`From Battle.net`];
-  const rows: { key: string; name: string; end?: string }[] = games
-    ? games.games.map((g) => ({ key: String(g.appid), name: g.name, end: t`${number(g.hours)} h` }))
+  const rows: { key: string; name: string; end?: string; icon?: string }[] = games
+    ? games.games.map((g) => ({ key: String(g.appid), name: g.name, end: t`${number(g.hours)} h`, icon: g.icon_url }))
     : (connection!.repos ?? []).map((r) => ({ key: String(r.id), name: r.name, end: t`${number(r.stars)} stars` }));
   const shown = all ? rows : rows.slice(0, 3);
   return (
@@ -268,8 +304,9 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
       ) : (
         <>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            {games ? <SteamTile name={games.display_name} size={36} round /> : null}
             <View style={{ flex: 1, minWidth: 0 }}>
-              <AText autoDir variant="label" weight="semibold" color={ink.ink} numberOfLines={1}>
+              <AText autoDir variant={games ? "bodyTight" : "label"} weight="semibold" color={ink.ink} numberOfLines={1}>
                 {name}
               </AText>
               <AText variant="caption" color={ink.ink2} numberOfLines={2}>
@@ -290,12 +327,13 @@ function InterestPanel({ connection, games }: { connection?: ProfileConnection; 
           {shown.length ? (
             <View style={{ gap: 4 }}>
               {shown.map((r) => (
-                <View key={r.key} style={{ flexDirection: "row", gap: 8 }}>
+                <View key={r.key} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  {games ? <SteamTile url={r.icon} name={r.name} size={24} /> : null}
                   <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1} style={{ flex: 1 }}>
                     {r.name}
                   </AText>
                   {r.end ? (
-                    <AText variant="captionLoose" color={ink.ink2}>
+                    <AText variant="caption" color={ink.ink2} style={{ fontVariant: ["tabular-nums"] }}>
                       {r.end}
                     </AText>
                   ) : null}
@@ -340,9 +378,10 @@ function Interests({ profile, first }: { profile: FullProfile; first: boolean })
               accessibilityRole="tab"
               accessibilityState={{ selected: current === i.id }}
               onPress={() => setPicked(i.id)}
-              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.sm, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? ink.ink2 : ink.line, backgroundColor: current === i.id ? ink.chipPressed : "transparent" }}
+              // the open tab is turned round: ink on the surface (web ProfileInterests Tabs)
+              style={{ minHeight: 44, paddingHorizontal: 12, borderRadius: radius.row, justifyContent: "center", borderWidth: 1, borderColor: current === i.id ? "transparent" : ink.line, backgroundColor: current === i.id ? ink.ink : "transparent" }}
             >
-              <AText variant="caption" weight="semibold" color={ink.ink}>
+              <AText variant="caption" weight="medium" color={current === i.id ? ink.ring : ink.ink}>
                 {i.label}
               </AText>
             </Pressable>
@@ -606,16 +645,18 @@ export function ProfileBody({
         </View>
       ),
     });
+  // the person's sections in their order; Member since always goes last (web ProfileBody)
   for (const id of sections) {
-    if (id === "member_since") parts.push({ key: id, draw: (first) => <Joined user={user} member={member} first={first} /> });
-    else if (id === "about" && profile?.content) parts.push({ key: id, draw: (first) => <Bio content={profile.content} first={first} /> });
+    if (id === "about" && profile?.content) parts.push({ key: id, draw: (first) => <Bio content={profile.content} first={first} /> });
     else if (id === "links" && profile && safeProfileLinks(profile.links).length) parts.push({ key: id, draw: (first) => <Links links={profile.links} first={first} /> });
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
-  // a bot: About this bot, Created by, Commands (web: before Roles)
-  if (user.bot) parts.push({ key: "bot", draw: (first) => <BotSections user={user} first={first} /> });
+  if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
   if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
+  // the facts about the account: what a bot is and who made it, then since when they are here
+  if (user.bot) parts.push({ key: "bot", draw: (first) => <BotAbout user={user} first={first} /> });
+  if (sections.includes("member_since")) parts.push({ key: "member_since", draw: (first) => <Joined user={user} member={member} first={first} /> });
   if (!self) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
   return <View style={{ gap: 12 }}>{parts.map((p, i) => <View key={p.key}>{p.draw(i === 0)}</View>)}</View>;
 }

@@ -9,7 +9,7 @@ import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 
 import { DialogSheet, SHEET_SWAP_MS, useMfaTicket, wait } from "../MfaFlow";
-import { SettingsPage } from "../parts";
+import { SettingsPage, SettingsSection } from "../parts";
 import { EmptyRow, LoadError, Loading, NavRow, Note, useLoad } from "./profile-parts";
 import { type ListedSession, byLastUsed, isAlreadyClosed, readLastUsed, relativeTime, sessionIcon, sessionTitle } from "./sessions-logic";
 
@@ -175,9 +175,10 @@ export function SessionsPage() {
       ) : !rows ? (
         <Loading testID="sessions-loading" />
       ) : (
-        <View style={{ gap: 16 }}>
+        <View style={{ gap: 32 }}>
           <Note>{t`Devices signed in to your account. Unused ones log out by themselves.`}</Note>
-          <RowGroup>
+          <SettingsSection title={t`This device`}>
+            <RowGroup>
             <NavRow
               first
               icon={sessionIcon(current?.name)}
@@ -191,8 +192,8 @@ export function SessionsPage() {
             {others.length ? (
               <NavRow
                 icon="sign-out"
+                danger
                 title={t`Log out other sessions`}
-                description={t`Logs you out of all sessions except this device.`}
                 onPress={() => {
                   setOutError(null);
                   setSigningOut({ kind: "all" });
@@ -200,8 +201,10 @@ export function SessionsPage() {
                 testID="sessions-logout-others"
               />
             ) : null}
-          </RowGroup>
-          <RowGroup>
+            </RowGroup>
+          </SettingsSection>
+          <SettingsSection title={t`Other devices`}>
+            <RowGroup>
             {others.length ? (
               others.map((row, i) => (
                 <View key={row.id}>
@@ -218,9 +221,10 @@ export function SessionsPage() {
                 </View>
               ))
             ) : (
-              <EmptyRow>{t`No other device is signed in.`}</EmptyRow>
+              <EmptyRow icon="check-circle">{t`No other device is signed in.`}</EmptyRow>
             )}
-          </RowGroup>
+            </RowGroup>
+          </SettingsSection>
         </View>
       )}
 

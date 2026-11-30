@@ -111,7 +111,7 @@ export function TicketsSection({ server }: { server: Server }) {
             control={<Toggle label={t`Tickets`} value={on} disabled={!manage || pending || stored === undefined} onChange={() => void send(!on, draftOf(stored))} testID="tickets-switch" />}
           />
           {on ? (
-            <View style={{ borderTopWidth: 1, borderTopColor: palette.divider, paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}>
+            <View style={{ borderTopWidth: 1, borderTopColor: palette.borderSubtle, paddingHorizontal: 16, paddingVertical: 12, gap: 8 }}>
               <FieldLabel hint={t`Where a new ticket appears in the channel list.`}>{t`Category for new tickets`}</FieldLabel>
               <SelectField label={t`Category for new tickets`} value={categoryName} disabled={!manage} onPress={() => setPicking(true)} testID="tickets-category" />
             </View>

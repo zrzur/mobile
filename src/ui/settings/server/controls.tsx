@@ -5,7 +5,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -166,8 +165,9 @@ export function SelectField({
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 44,
-        borderRadius: RADIUS,
-        paddingHorizontal: 12,
+        borderRadius: radius.row,
+        paddingStart: 12,
+        paddingEnd: 10,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
@@ -185,56 +185,63 @@ export function SelectField({
   );
 }
 
-/** An empty list: a card with an icon, a strong line and a hint (web empty states) */
+/**
+ * An empty list (web: a plain SettingsRow in the section's box): the icon in
+ * its 24 px slot, a 14/500 title and a muted line, from the start side
+ */
 export function EmptyCard({ icon, title, text, children }: { icon: IconName; title: string; text?: string; children?: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <View style={{ paddingVertical: 24, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "center", gap: 8 }}>
-      <Icon name={icon} size="xxl" color={palette.iconMuted} />
-      <AText variant="label" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
-        {title}
-      </AText>
-      {text ? (
-        <AText variant="smallLoose" color={palette.muted} style={{ textAlign: "center" }}>
-          {text}
-        </AText>
-      ) : null}
-      {children}
+    <View style={{ borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={{ width: 24, alignItems: "center" }}>
+          <Icon name={icon} size="lg" color={palette.iconNeutral} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <AText variant="label" weight="medium" color={palette.fg}>
+            {title}
+          </AText>
+          {text ? (
+            <AText variant="small" color={palette.muted}>
+              {text}
+            </AText>
+          ) : null}
+        </View>
+      </View>
+      {children ? <View style={{ paddingHorizontal: 16, paddingBottom: 12 }}>{children}</View> : null}
     </View>
   );
 }
 
-/** Loading a list: placeholder rows (shimmer) under a line saying what loads */
+/** Loading a list (web: a row saying what loads, no placeholder blocks) */
 export function Loading({ text }: { text?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ paddingVertical: 16, gap: 8 }}>
-      <AText variant="smallLoose" color={palette.muted} style={{ paddingHorizontal: 16 }}>
+    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
+        <ActivityIndicator size="small" color={palette.iconNeutral} />
+      </View>
+      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
         {text ?? t`Loading…`}
       </AText>
-      <SkeletonRows count={4} avatar={32} label={false} />
     </View>
   );
 }
 
-/** A list that failed to load: the reason in plain words and Try again */
+/** A list that failed to load (web: a danger row): the reason in red, Try again at the end */
 export function LoadError({ text, onRetry, testID }: { text: string; onRetry?: () => void; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
-    <View testID={testID} accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>
-      <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4 }}>
+      <View style={{ width: 24, alignItems: "center" }}>
         <Icon name="warning-circle" size="lg" color={palette.danger} />
-        <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-          {text}
-        </AText>
       </View>
-      {onRetry ? (
-        <View style={{ alignSelf: "flex-start" }}>
-          <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" />
-        </View>
-      ) : null}
+      <AText variant="label" weight="medium" color={palette.danger} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, paddingVertical: 4 }}>
+        {text}
+      </AText>
+      {onRetry ? <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" /> : null}
     </View>
   );
 }
@@ -249,7 +256,7 @@ export function Notice({ icon, tone, strong, text, extra, testID }: { icon: Icon
     <View
       testID={testID}
       accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
       <View style={{ width: 36, height: 36, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
         <Icon name={icon} size="lg" color={tone} />

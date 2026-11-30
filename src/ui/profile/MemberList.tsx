@@ -17,7 +17,6 @@ import { Icon } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
 import { Button } from "@/ui/kit/Button";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
-import { isRTL } from "@/ui/kit/direction";
 import { PressableRow } from "@/ui/kit/Press";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
@@ -70,7 +69,12 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
   const base = online ? palette.fg : palette.muted;
   const ink = p.plate ? plateInk(palette.dark, palette.fg) : undefined;
   const halo = ink ? { textShadowColor: ink.halo, textShadowRadius: ink.radius, textShadowOffset: { width: 0, height: 1 } } : undefined;
-  const name = ink?.color ?? (online && p.colour && HEX.test(p.colour) ? p.colour : online && p.ownColour ? p.ownColour : base);
+  // on a plate a role colour keeps its colour and the halo, an own colour
+  // keeps its colour without one, anything else takes the plate's ink (web memberRowLook)
+  const role = online && p.colour && HEX.test(p.colour) ? p.colour : undefined;
+  const own = !role && online && p.ownColour ? p.ownColour : undefined;
+  const name = role ?? own ?? ink?.color ?? base;
+  const nameHalo = own ? undefined : halo;
   const menu = () => openUserMenu(p.id, p.server);
   return (
     <View style={{ height: MEMBER_ROW }}>
@@ -106,7 +110,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), halo]}>
+            <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), nameHalo]}>
               {p.name}
             </AText>
             {p.bot ? <BotLabel official={p.officialBot} verified={p.verifiedBot} /> : null}
@@ -131,11 +135,11 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
 }
 
 /** The parts of a user every row needs */
-function personOf(user: User | undefined, cdn: string | undefined, rtl: boolean, dark: boolean) {
+function personOf(user: User | undefined, cdn: string | undefined, dark: boolean) {
   const style = userStyleOf(user);
   const own = style.name_colour?.[0];
   return {
-    plate: plateSource(style, cdn, rtl),
+    plate: plateSource(style, cdn),
     decoration: style.decoration,
     decorationUri: decorationUrl(style, cdn, false),
     font: style.name_font,
@@ -152,11 +156,10 @@ function personOf(user: User | undefined, cdn: string | undefined, rtl: boolean,
 const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModerate, boxed }: { member: ServerMember; online: boolean; canModerate: boolean; boxed: boolean }) {
   const cdn = useCdn();
   const { palette } = useTheme();
-  const rtl = isRTL();
   const p = useFields(
     member,
     (m): Person => ({
-      ...personOf(m.user, cdn, rtl, palette.dark),
+      ...personOf(m.user, cdn, palette.dark),
       id: m.id.user,
       server: m.id.server,
       name: m.displayName ?? m.user?.displayName ?? "",
@@ -165,7 +168,7 @@ const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModer
       timedOut: !!m.timeout && m.timeout.getTime() > Date.now(),
       owner: !!m.server?.ownerId && m.server.ownerId === m.id.user,
     }),
-    [cdn, rtl, palette.dark],
+    [cdn, palette.dark],
   );
   return p ? <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });
@@ -174,12 +177,11 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: str
   const client = useClient();
   const cdn = useCdn();
   const { palette } = useTheme();
-  const rtl = isRTL();
   const user = useSolid(useCallback(() => client.users.get(userId), [client, userId]));
   const p = useFields(
     user,
     (u): Person & { online: boolean } => ({
-      ...personOf(u, cdn, rtl, palette.dark),
+      ...personOf(u, cdn, palette.dark),
       id: u.id,
       name: u.displayName ?? u.username,
       avatar: u.animatedAvatarURL,
@@ -187,7 +189,7 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: str
       owner: false,
       online: !!u.online,
     }),
-    [cdn, rtl, palette.dark],
+    [cdn, palette.dark],
   );
   return p ? <PersonRow p={p} online={p.online} canModerate={false} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });

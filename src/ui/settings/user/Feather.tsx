@@ -184,7 +184,7 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
           { label: t`Uploads`, free: megabytes(plans.free.attachments), feather: megabytes(plans.plus.attachments) },
           { label: t`Screen share`, free: streamQuality(plans.free), feather: streamQuality(plans.plus) },
         ].map((row, i) => (
-          <View key={row.label} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+          <View key={row.label} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
             <AText variant="label" weight={row.head ? "semibold" : "medium"} color={row.head ? palette.muted : palette.fg} style={{ flex: 2 }}>
               {row.label}
             </AText>
@@ -272,7 +272,7 @@ export function FeatherPage({ tab: initial }: { tab: "feather" | "subscriptions"
             overview.supercharges.map((wing, i) => {
               const server = wing.server_id ? client.servers.get(wing.server_id) : undefined;
               return (
-                <View key={wing._id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+                <View key={wing._id} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                   {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="lightning" size="lg" color={palette.iconNeutral} />}
                   <View style={{ flex: 1, gap: 2 }}>
                     <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
