@@ -72,18 +72,30 @@ function Layer({ target, onReportStep }: { target: ProfileTarget; onReportStep: 
  * edges as a card with its frame round it, 12 px clear of the edges (web
  * UserProfile `data-framed` on a phone): the sheet itself is then clear.
  */
-function ProfileSheetCard({ target, width }: { target: ProfileTarget; width: number }) {
+function ProfileSheetCard({ target, width, wide }: { target: ProfileTarget; width: number; wide: boolean }) {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
   const framed = !!useProfileFrame(target.userId);
+  // wide screens: a centred card as the web's profile dialog, never the whole height of a tall screen
+  const cardHeight = Math.max(320, Math.min(window.height - insets.top - insets.bottom - 64, 760));
   return (
     <View
       testID="profile-sheet"
       style={
-        framed
-          ? { width, height: window.height - insets.top - insets.bottom - 24, marginBottom: insets.bottom + 12 }
-          : { width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }
+        wide
+          ? {
+              width,
+              height: cardHeight,
+              borderRadius: radius.lg,
+              overflow: "hidden",
+              backgroundColor: framed ? "transparent" : palette.frame,
+              borderWidth: framed ? 0 : 1,
+              borderColor: palette.popoverBorder,
+            }
+          : framed
+            ? { width, height: window.height - insets.top - insets.bottom - 24, marginBottom: insets.bottom + 12 }
+            : { width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }
       }
     >
       <ProfileView
@@ -142,19 +154,28 @@ export function ProfileSheetHost() {
       <Modal
         visible={visible}
         transparent
-        animationType="slide"
+        // wide screens: the card fades in over the page (web dialog), a phone's sheet slides up
+        animationType={wide ? "fade" : "slide"}
         statusBarTranslucent
+        supportedOrientations={["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"]}
         onRequestClose={close}
         onDismiss={() => setGone(identityKey)}
       >
         <GestureRoot>
         <KeyboardSafeScreen>
-          <View style={{ flex: 1, backgroundColor: palette.sheetScrim, justifyContent: "flex-end", alignItems: "center" }}>
+          <View style={{ flex: 1, backgroundColor: palette.sheetScrim, justifyContent: wide ? "center" : "flex-end", alignItems: "center" }}>
             <Pressable style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} accessibilityLabel={t`Close`} testID="profile-sheet-scrim" />
             {target && layer === "profile" ? (
-              <ProfileSheetCard target={target} width={width} />
+              <ProfileSheetCard target={target} width={width} wide={wide} />
             ) : target ? (
-              <View testID="profile-layer-sheet" style={{ width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 12, paddingBottom: 16 + insets.bottom }}>
+              <View
+                testID="profile-layer-sheet"
+                style={
+                  wide
+                    ? { width: Math.min(440, window.width - 32), maxHeight: "80%", backgroundColor: palette.frame, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.popoverBorder, paddingTop: 8, paddingBottom: 16 }
+                    : { width, maxHeight: "86%", backgroundColor: palette.frame, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingTop: 12, paddingBottom: 16 + insets.bottom }
+                }
+              >
                 <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
                 <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }} bounces={false} keyboardShouldPersistTaps="handled">
                   <Layer key={`${target.userId}:${target.layer}`} target={target} onReportStep={setReportStep} />

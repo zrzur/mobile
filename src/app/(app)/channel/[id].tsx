@@ -34,6 +34,8 @@ import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton, ScreenHeader } from "@/ui/app/parts";
+import { hasMemberList, MemberColumn, memberColumn, useMemberColumn } from "@/ui/app/memberColumn";
+import { useLayoutKind } from "@/ui/app/useWide";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
 import { AText } from "@/ui/auth/parts";
@@ -335,6 +337,13 @@ export default function ChannelScreen() {
   const callable = head?.type === "DirectMessage" || head?.type === "Group";
   // web ChannelHeader: under 360 px the video call moves into the More sheet, so the name keeps its room
   const narrow = useWindowDimensions().width < 360;
+  // web TextChannel: the member list is a column beside the chat on a desktop-wide window (its
+  // header button turns it off and on, kept), and lies over the chat on demand on a tablet
+  const layoutKind = useLayoutKind();
+  const columnOn = useMemberColumn();
+  const [membersOver, setMembersOver] = useState(false);
+  const members = layoutKind !== "phone" && hasMemberList(head?.type);
+  const membersShown = members && (layoutKind === "desktop" ? columnOn : membersOver);
   const onLongPress = useCallback((m: Message) => setSheet(m), []);
   const onReply = useCallback((m: Message) => setMode({ kind: "reply", message: m, mention: true }), []);
   const onSelect = useCallback((mid: string) => setSelection((s) => (s ? toggleSelected(s.ids, mid) : s)), []);
@@ -350,7 +359,7 @@ export default function ChannelScreen() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={pane.onLayout}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
         <PaneWidthProvider width={pane.width}>
         {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
         <View style={{ flex: 1 }}>
@@ -385,12 +394,25 @@ export default function ChannelScreen() {
                 {narrow ? null : <HeaderButton testID="header-video-call" icon="video-camera" label={t`Start a video call`} onPress={() => startCall(channel, true)} />}
               </>
             ) : null}
+            {members ? (
+              <HeaderButton
+                testID="header-members"
+                icon="users"
+                label={t`Member list`}
+                active={membersShown}
+                onPress={() => (layoutKind === "desktop" ? memberColumn.toggle() : setMembersOver((v) => !v))}
+              />
+            ) : null}
             <ChannelHeaderActions
               channelId={id}
               onNotifications={head && head.type !== "SavedMessages" ? () => afterSheet(() => setBell(true)) : undefined}
               videoCall={callable && channel && narrow ? () => afterSheet(() => startCall(channel, true)) : undefined}
             />
           </ScreenHeader>
+          {/* the chat and, on a wide screen, the member list beside it (web Content: main + sidebar) */}
+          <View style={{ flex: 1, flexDirection: "row" }}>
+          {/* media and cards size from the chat column, not the window (usePaneWidth) */}
+          <View style={{ flex: 1, minWidth: 0 }} onLayout={pane.onLayout}>
           <TicketBar channelId={id} />
           <AgeGate channelId={id}>
           {/* hidden while the jump-to-present button shows (web: main:has([data-jump-to-present])) */}
@@ -556,6 +578,9 @@ export default function ChannelScreen() {
             </>
           )}
           </AgeGate>
+          </View>
+          {membersShown ? <MemberColumn channelId={id} serverId={head?.serverId || undefined} overlay={layoutKind !== "desktop"} /> : null}
+          </View>
         </View>
 
         <MessageSheet

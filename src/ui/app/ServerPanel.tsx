@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef, type ViewToken } from "@shopify/flash-list";
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
-import { router, usePathname } from "expo-router";
+import { usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
@@ -35,6 +35,8 @@ import { SkeletonRows } from "../kit/Skeleton";
 import { foldSearch } from "./ConversationList";
 import { useLastOpened, lastOpened } from "./lastServer";
 import { SearchField, ToolButton } from "./parts";
+import { openFromMenu } from "./openFromMenu";
+import { useWide } from "./useWide";
 import { VoiceOccupancy, VoicePeople } from "./VoiceRoom";
 import { alpha } from "@/ui/lobby/lobbyLogic";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -91,13 +93,14 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     // the highlight is drawn on the inner pill (delayed, so a scroll never flashes it); a long press lifts the row
     <PressableRow
       highlight="transparent"
+      hover="transparent"
       testID={`channel-${id}`}
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       accessibilityState={{ selected: !!selected }}
       onPress={() => {
         lastOpened.set(serverId, id);
-        router.push(fields.voice ? { pathname: "/voice/[id]", params: { id } } : channelRoute({ id, isForum: fields.forum, isThread: fields.thread }));
+        openFromMenu(fields.voice ? { pathname: "/voice/[id]", params: { id } } : channelRoute({ id, isForum: fields.forum, isThread: fields.thread }));
       }}
       onLongPress={onMenu ? () => onMenu(id) : undefined}
       delayLongPress={MENU_DELAY}
@@ -105,7 +108,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
       onAccessibilityAction={onMenu ? (e) => e.nativeEvent.actionName === "longpress" && onMenu(id) : undefined}
       style={{ marginHorizontal: 8, minHeight: 44, paddingVertical: 4 }}
     >
-      {({ pressed }) => (
+      {({ pressed, hovered }) => (
         <View
           style={{
             minHeight: 36,
@@ -115,7 +118,8 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
             flexDirection: "row",
             alignItems: "center",
             gap: 8,
-            backgroundColor: selected ? palette.navSelected : pressed ? palette.navHover : "transparent",
+            // a pointer over the row (iPad trackpad or mouse) tints it as the web's :hover
+            backgroundColor: selected ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
           }}
         >
           {selected ? (
@@ -258,6 +262,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     canCreate: s.havePermission("ManageChannel"),
   }));
   const [creating, setCreating] = useState(false);
+  // the wide layout: the panel already sits 8 px under the top, so the header is the web's 56 px
+  const wide = useWide();
 
   const sections = useSolid(
     useCallback(() => {
@@ -352,7 +358,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </View>
           </View>
         ) : (
-          <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <View style={{ height: wide ? 56 : 64, paddingTop: wide ? 0 : 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
             <ServerBadges flags={head.flags} />
             <AText autoDir variant="bodyTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
               {head.name}

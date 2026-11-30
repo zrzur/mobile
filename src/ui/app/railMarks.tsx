@@ -12,13 +12,14 @@ import { AText } from "../kit/Text";
 const POP = Easing.bezier(0.3, 1.45, 0.55, 1);
 
 /**
- * The 3 px bar on the inline-start edge of a rail tile: 8 tall unread, 32
- * tall selected. Its height glides (web: 220 ms with a small overshoot).
+ * The 3 px bar on the inline-start edge of a rail tile: 8 tall unread, 20
+ * under a pointer, 32 tall selected. Its height glides (web: 220 ms with a small overshoot).
  */
-export function StateBar({ state }: { state: "selected" | "unread" | null }) {
+export function StateBar({ state }: { state: "selected" | "hover" | "unread" | null }) {
   const { palette } = useTheme();
   const reduce = useReduceMotion();
-  const target = state === "selected" ? 32 : state === "unread" ? 8 : 0;
+  // a pointer over the tile (iPad trackpad) grows the bar to 20 (web :hover:before)
+  const target = state === "selected" ? 32 : state === "hover" ? 20 : state === "unread" ? 8 : 0;
   const height = useSharedValue(target);
   useEffect(() => {
     height.set(reduce ? target : withTiming(target, { duration: 220, easing: POP }));

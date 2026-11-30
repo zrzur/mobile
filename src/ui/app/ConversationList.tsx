@@ -35,6 +35,7 @@ import { ChannelMenu } from "./ChannelMenu";
 import { lastOpened, useLastOpened } from "./lastServer";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { HeaderButton, SearchField, ToolButton } from "./parts";
+import { openFromMenu } from "./openFromMenu";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
@@ -60,7 +61,7 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
       scale={0.97}
       onPress={async () => {
         const dm = await user.openDM();
-        router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
+        openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } });
       }}
       style={({ pressed }) => ({
         // 8 px inside the tile: the name never touches the tile's edge
@@ -208,7 +209,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       accessibilityState={{ selected: !!active }}
       onPress={() => {
         lastOpened.set("home", id);
-        router.push({ pathname: "/channel/[id]", params: { id } });
+        openFromMenu({ pathname: "/channel/[id]", params: { id } });
       }}
       // web ChannelContextMenu: a long press lifts the row and opens the conversation's menu
       onLongPress={() => onMenu(id)}
@@ -329,7 +330,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       : [];
     const next = nextUnread(list, undefined);
     const channel = next ? client.channels.get(next.id) : undefined;
-    if (channel) router.push(channelRoute({ id: channel.id, isThread: channel.isThread, isForum: channel.isForum }));
+    if (channel) openFromMenu(channelRoute({ id: channel.id, isThread: channel.isThread, isForum: channel.isForum }));
   };
   // pull to refresh: fetch the conversation list again (a new group or DM shows up)
   const pull = usePullRefresh(async () => {

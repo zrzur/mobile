@@ -3,7 +3,8 @@
  * icons in the rail, chips, cards). The element shrinks a little under the
  * finger, lifts (scale 1.04) when the press is long enough (300 ms), gives
  * a medium haptic and calls `onOpen`, which shows the menu (the app's
- * Sheet-based menus). Taps still reach the child's own onPress; once the
+ * Sheet-based menus; on a wide screen the menu opens at the finger, see
+ * kit/anchor). Taps still reach the child's own onPress; once the
  * long press fires, the tap is cancelled. Reduce motion: no scaling, the
  * haptic stays.
  *
@@ -24,6 +25,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { layout } from "@/theme/tokens";
 
 import { Icon, type IconName } from "../Icon";
+import { notePress } from "./anchor";
 import { buzz } from "./haptics";
 import { PRESS_SPRING, useReduceMotion } from "./motion";
 import { PressableRow } from "./Press";
@@ -35,8 +37,10 @@ export const MENU_DELAY = 300;
 export function ContextMenu({ onOpen, children, enabled = true, lift = 1.04 }: { onOpen: () => void; children: ReactNode; enabled?: boolean; lift?: number }) {
   const reduce = useReduceMotion();
   const scale = useSharedValue(1);
-  const open = () => {
+  const open = (x: number, y: number) => {
     buzz("medium");
+    // where the finger is: a wide screen opens the menu there (kit/Sheet)
+    notePress(x, y);
     onOpen();
   };
   const press = useLongPressGesture({
@@ -47,10 +51,10 @@ export function ContextMenu({ onOpen, children, enabled = true, lift = 1.04 }: {
       "worklet";
       if (!reduce) scale.set(withTiming(0.97, { duration: MENU_DELAY }));
     },
-    onActivate: () => {
+    onActivate: (e) => {
       "worklet";
       if (!reduce) scale.set(withSpring(lift, PRESS_SPRING));
-      scheduleOnRN(open);
+      scheduleOnRN(open, e.absoluteX, e.absoluteY);
     },
     onFinalize: () => {
       "worklet";
