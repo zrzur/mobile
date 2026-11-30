@@ -39,7 +39,7 @@ const AVATAR = 84;
 const INSET = 16;
 const RTL_FIRST = /^[^A-Za-z֐-ࣿ]*[֐-ࣿ]/;
 
-type Facts = {
+export type Facts = {
   name: string;
   username: string;
   discriminator: string;
@@ -250,8 +250,12 @@ function Header({ user, member, f, bannerURL, width, bannerHeight, onLeave, onMo
   );
 }
 
-/** Name (+ official mark, Bot) with every badge at its line's end, then username#tag to copy • pronouns */
-function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: string; memberPronouns?: string }) {
+/**
+ * Name (+ official mark, Bot) with every badge at its line's end, then
+ * username#tag to copy • pronouns. The card's name is 18 px and a tap on it
+ * opens the full profile (web UserCard).
+ */
+export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { f: Facts; memberName?: string; memberPronouns?: string; card?: boolean; onOpenFull?: () => void }) {
   const { t } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
@@ -274,9 +278,17 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
       {/* the badges sit on the name's line at its far end; a long name sends them to the next line (web ProfileIdentity NameRow) */}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", rowGap: 4, columnGap: 8, minWidth: 0, paddingBottom: badges.length ? 8 : 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0, flexShrink: 1 }}>
-          <AText autoDir testID="profile-name" variant="titleTight" weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
-            {name}
-          </AText>
+          {onOpenFull ? (
+            <Pressable testID="profile-name-open" accessibilityRole="button" accessibilityLabel={name} accessibilityHint={t`View full profile`} onPress={onOpenFull} hitSlop={{ top: 10, bottom: 10 }} style={{ flexShrink: 1, minWidth: 0 }}>
+              <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+                {name}
+              </AText>
+            </Pressable>
+          ) : (
+            <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+              {name}
+            </AText>
+          )}
           {f.official ? (
             <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
               <Icon name="shield-check" size="menu" color={ink.themed ? ink.ink : palette.accentText} />
@@ -356,7 +368,7 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
 }
 
 /** "Message @name" box at the foot: sends straight into the DM and opens it (web ProfileMessage) */
-function MessageBox({ user, name, onLeave }: { user: User; name: string; onLeave: () => void }) {
+export function MessageBox({ user, name, onLeave }: { user: User; name: string; onLeave: () => void }) {
   const { t, i18n } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
@@ -478,6 +490,36 @@ function ProfileId({ id }: { id: string }) {
   );
 }
 
+/** What a profile draws of a person, read live and as plain values (the full profile and the card) */
+export function useProfileFacts(user: User | undefined): Facts | undefined {
+  return useFields(user, (u) => ({
+    name: u.displayName,
+    username: u.username,
+    discriminator: u.discriminator,
+    pronouns: u.pronouns,
+    avatar: u.animatedAvatarURL,
+    presence: u.presence as string,
+    status: statusLine(u.statusEmoji, u.status?.text),
+    relationship: u.relationship,
+    // relationship is live; u.self compares with client.user, which is unset
+    // when the profile opens before the gateway is ready (cold start, deep link)
+    self: u.relationship === "User" || u.self,
+    bot: !!u.bot,
+    officialBot: u.officialBot,
+    verifiedBot: u.verifiedBot,
+    official: u.official,
+    badges: u.badges,
+    theme: u.style?.theme,
+    font: u.style?.name_font,
+    colours: u.style?.name_colour,
+    effect: userStyleOf(u).name_effect,
+    profileEffect: userStyleOf(u).effect,
+    profileEffectFile: userStyleOf(u).effect_file,
+    decoration: userStyleOf(u).decoration,
+    decorationFile: userStyleOf(u).decoration_file,
+  }));
+}
+
 /**
  * The frame a person wears on their profile, as this viewer sees it (its
  * still under reduced motion), or none. The sheet asks too: a framed profile
@@ -516,32 +558,7 @@ export function ProfileView({
 }) {
   const user = useTargetUser(userId);
   const member = useTargetMember(serverId, userId);
-  const f = useFields(user, (u) => ({
-    name: u.displayName,
-    username: u.username,
-    discriminator: u.discriminator,
-    pronouns: u.pronouns,
-    avatar: u.animatedAvatarURL,
-    presence: u.presence as string,
-    status: statusLine(u.statusEmoji, u.status?.text),
-    relationship: u.relationship,
-    // relationship is live; u.self compares with client.user, which is unset
-    // when the profile opens before the gateway is ready (cold start, deep link)
-    self: u.relationship === "User" || u.self,
-    bot: !!u.bot,
-    officialBot: u.officialBot,
-    verifiedBot: u.verifiedBot,
-    official: u.official,
-    badges: u.badges,
-    theme: u.style?.theme,
-    font: u.style?.name_font,
-    colours: u.style?.name_colour,
-    effect: userStyleOf(u).name_effect,
-    profileEffect: userStyleOf(u).effect,
-    profileEffectFile: userStyleOf(u).effect_file,
-    decoration: userStyleOf(u).decoration,
-    decorationFile: userStyleOf(u).decoration_file,
-  }));
+  const f = useProfileFacts(user);
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
   const ink = useProfileInkFor(f?.theme);

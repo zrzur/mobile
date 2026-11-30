@@ -27,7 +27,7 @@ import { type ListMember, type MemberListRow, compareNames, groupMembers, status
 import { MemberPlate } from "./MemberPlate";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
-import { openProfile, openUserMenu } from "./store";
+import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -95,7 +95,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         accessibilityLabel={p.name}
         accessibilityHint={status}
         highlight={palette.navSelected}
-        onPress={() => openProfile(p.id, p.server)}
+        onPress={(e) => openProfile(p.id, p.server, tapPoint(e))}
         onLongPress={menu}
         delayLongPress={MENU_DELAY}
         accessibilityActions={[{ name: "longpress" }]}

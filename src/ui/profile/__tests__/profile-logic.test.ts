@@ -23,7 +23,7 @@ import {
   toggledRoles,
   visibleSections,
 } from "../logic";
-import { closeProfile, leaveLayer, openProfile, openUserMenu, profileStore, showLayer } from "../store";
+import { closeProfile, leaveLayer, openProfile, openUserMenu, profileStore, showLayer, tapPoint } from "../store";
 
 describe("sections", () => {
   it("keeps the owner's order and drops unknown ids", () => {
@@ -210,6 +210,24 @@ describe("profile host store", () => {
     showLayer("report");
     leaveLayer();
     expect(profileStore.get()).toBeNull();
+  });
+  it("opens the card at a tap and comes back to it from the menu", () => {
+    openProfile("u", "s", { x: 10, y: 20 });
+    expect(profileStore.get()).toEqual({ userId: "u", serverId: "s", layer: "card", at: { x: 10, y: 20 } });
+    showLayer("menu");
+    showLayer("report");
+    expect(profileStore.get()).toMatchObject({ layer: "report", back: "card" });
+    leaveLayer();
+    expect(profileStore.get()).toMatchObject({ layer: "card", at: { x: 10, y: 20 } });
+    showLayer("profile");
+    expect(profileStore.get()).toMatchObject({ layer: "profile", back: undefined });
+    leaveLayer();
+    expect(profileStore.get()).toBeNull();
+  });
+  it("reads the tap's window point", () => {
+    expect(tapPoint({ nativeEvent: { pageX: 4, pageY: 5 } })).toEqual({ x: 4, y: 5 });
+    expect(tapPoint(undefined)).toBeUndefined();
+    expect(tapPoint({ nativeEvent: {} })).toBeUndefined();
   });
   it("tells listeners", () => {
     const fn = jest.fn();

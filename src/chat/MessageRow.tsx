@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { memo, useCallback, useEffect, useState } from "react";
-import { I18nManager, Pressable, Text, View } from "react-native";
+import { type GestureResponderEvent, I18nManager, Pressable, Text, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -14,7 +14,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
-import { openUserMenu, useOpenProfile } from "@/ui/profile/store";
+import { openUserMenu, tapPoint, useOpenProfile } from "@/ui/profile/store";
 import { ThreadChip } from "@/ui/threads/ThreadChip";
 import type { MessageViewerItem } from "@/ui/viewer/AttachmentViewer";
 import { AudioAttachment } from "@/ui/viewer/MediaPlayers";
@@ -316,7 +316,7 @@ function InteractionHeader({ userId, name, botId, serverId, selecting }: { userI
         accessibilityRole="button"
         accessibilityLabel={shown}
         disabled={selecting}
-        onPress={() => openProfile(userId, serverId)}
+        onPress={(e) => openProfile(userId, serverId, tapPoint(e))}
         onLongPress={() => openUserMenu(userId, serverId)}
         delayLongPress={300}
         hitSlop={{ top: 12, bottom: 12 }}
@@ -573,7 +573,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
 
   const edited = f.edited ? t`(edited)` : undefined;
   const authorId = f.authorId;
-  const profile = authorId ? () => openProfile(authorId, serverId) : undefined;
+  // with the tap: a tablet opens the small card beside it
+  const profile = authorId ? (e?: GestureResponderEvent) => openProfile(authorId, serverId, tapPoint(e)) : undefined;
   const userMenu = authorId ? () => openUserMenu(authorId, serverId) : undefined;
   // "Show name styles" off: names in the role colour or the text colour, the plain font, no effect (web nameView plain)
   const nameLook = nameStyles ? f.style : undefined;

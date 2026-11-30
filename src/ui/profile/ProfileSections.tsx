@@ -30,7 +30,7 @@ import { ProfileActivity, useActivities } from "./ProfileActivity";
 import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
 import { copyToClipboard } from "@/ui/kit/share";
-import { openProfile } from "./store";
+import { openLayer, openProfile } from "./store";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
 import { radius } from "@/theme/tokens";
 
@@ -588,24 +588,47 @@ function Interests({ profile, first }: { profile: FullProfile; first: boolean })
   );
 }
 
-/** Server roles as chips with their colour */
-function Roles({ member, first }: { member?: ServerMember; first: boolean }) {
+/**
+ * Server roles as chips with their colour. The card says only "Roles" and,
+ * for someone who may change them, ends the row with a + that opens the
+ * role picker (web ProfileRoles: shown then even with no role yet).
+ */
+function Roles({ member, first, card }: { member?: ServerMember; first: boolean; card?: boolean }) {
   const { t } = useLingui();
   const ink = useInk();
-  const f = useFields(member, (m) => ({
-    server: m.server?.name ?? "",
-    roles: m.orderedRoles.filter((r) => (m.server ? m.server.roles.has(r.id) : true)).map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
-  }));
-  if (!f || !f.roles.length) return null;
+  const f = useFields(member, (m) => {
+    const server = m.server;
+    const mine = server?.member;
+    return {
+      server: server?.name ?? "",
+      roles: m.orderedRoles.filter((r) => (server ? server.roles.has(r.id) : true)).map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
+      // web roleAccess canEditRoles: the owner, or Assign Roles for yourself and those below you
+      editable: !!server && (!!server.owner?.self || (server.havePermission("AssignRoles") && (!!m.user?.self || (!!mine && m.inferiorTo(mine))))),
+    };
+  });
+  const add = card && f?.editable && member;
+  if (!f || (!f.roles.length && !add)) return null;
   const server = f.server;
   return (
-    <Section first={first} title={server ? t`Roles in ${server}` : t`Roles`}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+    <Section first={first} title={server && !card ? t`Roles in ${server}` : t`Roles`}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         {[...f.roles].reverse().map((r) => (
           <Chip key={r.id} leading={<View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: r.colour && HEX.test(r.colour) ? r.colour : ink.ink2 }} />}>
             <ChipText>{r.name}</ChipText>
           </Chip>
         ))}
+        {add ? (
+          <Pressable
+            testID="profile-add-role"
+            accessibilityRole="button"
+            accessibilityLabel={t`Add role`}
+            onPress={() => openLayer(member.id.user, member.id.server, "roles")}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            style={({ pressed }) => ({ width: 28, height: 28, alignItems: "center", justifyContent: "center", borderRadius: radius.row, borderWidth: 1, borderColor: ink.line, backgroundColor: pressed ? ink.chipPressed : ink.chip })}
+          >
+            <Icon name="plus" size="sm" color={ink.ink} />
+          </Pressable>
+        ) : null}
       </View>
     </Section>
   );
@@ -801,8 +824,9 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
 }
 
 /**
- * Everything below the name (web ProfileBody, full): the person's sections
- * in their order, then roles here, what you share, and your note.
+ * Everything below the name (web ProfileBody): the person's sections in
+ * their order, then roles here, what you share, and (on the full profile)
+ * your note. `card` draws it for the small card: no note, "Roles" alone.
  */
 export function ProfileBody({
   user,
@@ -812,7 +836,9 @@ export function ProfileBody({
   self,
   onLeave,
   onRetry,
+  card,
 }: {
+  card?: boolean;
   user: User;
   member?: ServerMember;
   profile?: FullProfile;
@@ -852,11 +878,11 @@ export function ProfileBody({
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
   if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
-  if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} /> });
+  if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} card={card} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
   // the facts about the account: what a bot is and who made it, then since when they are here
   if (user.bot) parts.push({ key: "bot", draw: (first) => <BotAbout user={user} first={first} /> });
   if (sections.includes("member_since")) parts.push({ key: "member_since", draw: (first) => <Joined user={user} member={member} first={first} /> });
-  if (!self) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
+  if (!self && !card) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
   return <View style={{ gap: 12 }}>{parts.map((p, i) => <View key={p.key}>{p.draw(i === 0)}</View>)}</View>;
 }

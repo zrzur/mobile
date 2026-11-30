@@ -16,6 +16,7 @@ import { ServerIdentitySheet } from "@/ui/settings/user/profile-identity";
 import { attachActivities } from "./activity";
 import { useTargetMember, useTargetUser } from "./data";
 import type { ReportStep } from "./logic";
+import { ProfileCardPopover } from "./ProfileCard";
 import { ProfileView, useProfileFrame } from "./ProfileView";
 import { ReportFlow, type ReportSpec } from "./ReportFlow";
 import { type ProfileTarget, closeProfile, leaveLayer, profileStore } from "./store";
@@ -135,7 +136,9 @@ export function ProfileSheetHost() {
   const [gone, setGone] = useState<string | null>(null);
   const identityServer = useSolid(useCallback(() => (target?.layer === "identity" && target.serverId ? client.servers.get(target.serverId) : undefined), [client, target]));
 
-  const layer = target?.layer;
+  // the small card is a tablet's (web UserCard); a phone shows the full profile for it
+  const layer = target?.layer === "card" && !wide ? "profile" : target?.layer;
+  const card = layer === "card";
   const identity = layer === "identity";
   const visible = !!target && !identity;
   const persistent = (layer === "report" || layer === "reportEffect") && reportStep !== "reason" && reportStep !== "done";
@@ -143,7 +146,7 @@ export function ProfileSheetHost() {
   const close = () => {
     if (persistent) return;
     setReportStep("reason");
-    if (layer === "profile") closeProfile();
+    if (layer === "profile" || card) closeProfile();
     else leaveLayer();
   };
   const identityKey = identity && target ? `${target.userId}:${target.serverId}` : null;
@@ -163,9 +166,12 @@ export function ProfileSheetHost() {
       >
         <GestureRoot>
         <KeyboardSafeScreen>
-          <View style={{ flex: 1, backgroundColor: palette.sheetScrim, justifyContent: wide ? "center" : "flex-end", alignItems: "center" }}>
+          {/* the card floats over the page as the web's popover: no dimming, a tap beside it closes it */}
+          <View style={{ flex: 1, backgroundColor: card ? "transparent" : palette.sheetScrim, justifyContent: wide ? "center" : "flex-end", alignItems: "center" }}>
             <Pressable style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} accessibilityLabel={t`Close`} testID="profile-sheet-scrim" />
-            {target && layer === "profile" ? (
+            {target && card ? (
+              <ProfileCardPopover target={target} />
+            ) : target && layer === "profile" ? (
               <ProfileSheetCard target={target} width={width} wide={wide} />
             ) : target ? (
               <View
