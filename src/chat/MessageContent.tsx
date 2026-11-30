@@ -68,6 +68,8 @@ function MentionPill({ label, color, drop, onPress, children }: { label: string;
         backgroundColor: palette.mentionPill,
         opacity: pressed ? 0.8 : 1,
         transform: drop ? [{ translateY: drop }] : undefined,
+        // in a browser an inline box sits on the baseline by its bottom edge: centre it on the line
+        ...(Platform.OS === "web" ? ({ verticalAlign: "middle" } as object) : null),
       })}
     >
       {children}
@@ -187,7 +189,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
               accessibilityRole="imagebutton"
               accessibilityLabel={`:${client.emojis.get(id)?.name ?? id}:`}
               onPress={() => setPreview(id)}
-              style={{ width: emojiSize, height: emojiSize, transform: emojiDrop ? [{ translateY: emojiDrop }] : undefined }}
+              style={{ width: emojiSize, height: emojiSize, transform: emojiDrop ? [{ translateY: emojiDrop }] : undefined, ...(Platform.OS === "web" ? ({ verticalAlign: "middle" } as object) : null) }}
             >
               <Image source={{ uri: url }} style={{ width: emojiSize, height: emojiSize }} cachePolicy="memory-disk" contentFit="contain" />
             </Pressable>
