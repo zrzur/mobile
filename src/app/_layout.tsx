@@ -7,7 +7,7 @@ import { Stack, router, useRootNavigationState, useSegments } from "expo-router"
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { View, Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/auth/AuthProvider";
@@ -25,6 +25,18 @@ import { useBrowserTheme } from "@/ui/kit/openLink";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 void loadHapticsPref();
+
+/**
+ * In a browser every scroll area shows a lasting scrollbar, which a phone
+ * never does (iOS and Android show a thin one only while you scroll). The
+ * web preview hides them; scrolling itself is unchanged.
+ */
+if (Platform.OS === "web" && typeof document !== "undefined" && !document.getElementById("zrzur-no-scrollbars")) {
+  const style = document.createElement("style");
+  style.id = "zrzur-no-scrollbars";
+  style.textContent = "*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}";
+  document.head.appendChild(style);
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
