@@ -37,4 +37,11 @@ Bundled assets:
   © IBM Corp., SIL Open Font License 1.1.
 - The Zrzur logo (version B, assets/logo/) is the project's own artwork.
 
+Loaded on demand, not bundled:
+
+- Twemoji 14.0.2 emoji graphics, © Twitter, Inc. and other contributors,
+  CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/), served from
+  app.zrzur.com when "Twitter emoji" is chosen; the list of their file
+  names (src/ui/emoji/twemojiKeys.json) comes from the web app.
+
 Every npm dependency keeps its own license; `npx license-checker` lists them.
