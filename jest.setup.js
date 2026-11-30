@@ -60,3 +60,10 @@ jest.mock("react-native-reanimated", () => {
     ReduceMotion: { System: "system", Always: "always", Never: "never" },
   };
 });
+
+// The app loads one language catalog on demand (src/i18n/i18n.ts); tests
+// switch languages freely, so every catalog is there from the start.
+{
+  const { loadCatalog } = require("@/i18n/i18n");
+  for (const locale of ["en", "ar", "de", "es", "fr", "ru", "zh-Hans"]) loadCatalog(locale);
+}
