@@ -99,6 +99,12 @@ function YouHeader({ user, onEdit }: { user: User; onEdit: () => void }) {
   };
   return (
     <View testID="you-profile" style={{ marginHorizontal: -16, marginTop: -16 }}>
+      {/* a themed profile paints its colours behind the card, as on the web's You sheet */}
+      {ink.themed && ink.top && ink.bottom ? (
+        <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}>
+          <Gradient from={ink.top} to={ink.bottom} />
+        </View>
+      ) : null}
       {/* above the body, so the half of the avatar hanging over it still takes the tap */}
       <View style={{ aspectRatio: 3, zIndex: 1 }}>
         <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, overflow: "hidden", backgroundColor: ink.bannerBg }}>
@@ -118,7 +124,7 @@ function YouHeader({ user, onEdit }: { user: User; onEdit: () => void }) {
         </Pressable>
       </View>
       {/* web Edge: from after the ring, 8 px down; the status bubble rides up over the banner's edge */}
-      <View style={{ paddingTop: 8, paddingStart: INSET + AVATAR_RING + 8, paddingEnd: INSET, minHeight: AVATAR_RING / 2 + 8 }}>
+      <View style={{ zIndex: 2, paddingTop: 8, paddingStart: INSET + AVATAR_RING + 8, paddingEnd: INSET, minHeight: AVATAR_RING / 2 + 8 }}>
         {words || custom ? (
           <View
             testID="you-status-bubble"
@@ -250,7 +256,8 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const { palette } = useTheme();
   const client = useClient();
   const billing = useBillingAvailable(client);
-  const lists = savedRemindersEnabled(client);
+  // the server's features arrive after the sheet can open: read them as they come
+  const lists = useSolid(useCallback(() => client.ready() && savedRemindersEnabled(client), [client]));
   const events = eventsEnabled(client);
   const [statusOpen, setStatusOpen] = useState(false);
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
