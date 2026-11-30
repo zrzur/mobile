@@ -7,12 +7,14 @@ import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
 import { Slider, StackRow } from "./userParts";
 import { VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "./userPrefs";
+import { VoiceMicTest } from "./VoiceMicTest";
 
 /**
  * Voice & Video (web: VoiceSettings), the parts that make sense on a phone,
  * kept on this device like the web `voice` store. Left out (spec §15):
  * device pickers, push to talk and its key, game keys, screen share options,
- * the live input meter (needs microphone access while the page is open).
+ * the live input meter (needs microphone access while the page is open) and
+ * the AI noise filters. The microphone test records and plays back a take.
  */
 export function VoicePage() {
   const { t } = useLingui();
@@ -85,6 +87,8 @@ export function VoicePage() {
           />
         </RowGroup>
       </SettingsSection>
+
+      <VoiceMicTest />
 
       <SettingsSection title={t`Soundboard`} description={t`Short sounds people play in a voice call, on your device.`}>
         <RowGroup>

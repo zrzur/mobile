@@ -34,6 +34,7 @@ import { ParticipantGrid } from "./ParticipantGrid";
 import { ParticipantSheet } from "./ParticipantSheet";
 import { PillButton, TopButton } from "./parts";
 import { RoomControlsSheet } from "./RoomControlsSheet";
+import { ScreenStage, useScreenFocus } from "./ScreenStage";
 import { SoundboardSheet } from "./SoundboardSheet";
 import { StagePanel } from "./StagePanel";
 import { useVoiceText } from "./text";
@@ -94,6 +95,9 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
   }));
   const inCall = useStore(callStore, (st) => st.tiles.map((tile) => tile.id).join(","));
   const ringingKey = useStore(rings, (r) => (r.outgoing?.channelId === channel.id ? r.outgoing.ringing.join(",") : ""));
+
+  // someone else's shared screen shows large, the faces in a strip under it
+  const screen = useScreenFocus();
 
   // the chat sheet belongs to this screen: gone with it
   useEffect(() => () => setCallChat(false), []);
@@ -223,7 +227,9 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {fields.stage ? <StagePanel channel={channel} /> : null}
               <WeakNetworkSign />
               <View style={{ flex: 1 }}>
-                {dm ? (
+                {screen.focus ? (
+                  <ScreenStage focus={screen.focus} selfId={selfId} onChoose={screen.choose} onOpen={(id) => setSheet({ participant: id })} />
+                ) : dm ? (
                   <DmTiles selfId={selfId} waiting={waiting} onOpen={(id) => setSheet({ participant: id })} />
                 ) : (
                   <ParticipantGrid selfId={selfId} onOpen={(id) => setSheet({ participant: id })} />

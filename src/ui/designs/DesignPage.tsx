@@ -7,10 +7,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { useCdn } from "@/ui/invite/media";
 import { openExternal } from "@/ui/kit/openLink";
 import {
@@ -83,7 +84,8 @@ export function DesignPageScreen({ slug }: { slug: string }) {
   const tryOn = useTryOn();
   const edit = useEditStyle();
   const wearDesign = useWearDesign();
-  const wide = useWindowDimensions().width > 900;
+  const pane = usePaneWidth();
+  const wide = pane.width > 900;
   const [design, setDesign] = useState<Resolved | null>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
@@ -279,6 +281,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
   return (
     <DesignsScreen
       testID="designs-design"
+      onLayout={pane.onLayout}
       back={() =>
         router.canGoBack() ? router.back() : router.replace("/designs" as never)
       }

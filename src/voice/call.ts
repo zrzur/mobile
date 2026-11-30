@@ -10,7 +10,7 @@ import type { Channel, Client } from "@zrzur/sdk/solid";
 import { applyStageChange, fetchSoundboard, fetchStage, playSound, type SoundboardSound, type StageState } from "@zrzur/sdk/solid/voiceExtras";
 import { createAudioPlayer, requestRecordingPermissionsAsync } from "expo-audio";
 import { requestCameraPermissionsAsync } from "expo-image-picker";
-import type { LocalVideoTrack, Participant, RemoteParticipant, RemoteTrack, RemoteTrackPublication, Room, Track, VideoTrack } from "livekit-client";
+import type { LocalTrack, LocalVideoTrack, Participant, RemoteParticipant, RemoteTrack, RemoteTrackPublication, Room, Track, VideoTrack } from "livekit-client";
 import { PermissionsAndroid, Platform } from "react-native";
 import { createComputed, createRoot } from "solid-js";
 
@@ -42,7 +42,8 @@ import {
 } from "./logic";
 import { voiceRuntime, type VoiceRuntime } from "./native";
 import { type ConnectionQualityName, GOOD_NETWORK, type NetworkLevel, type NetworkState, nextNetworkState, qualityWarn, rateQuality, remoteVideoFor } from "./network";
-import { clearOutgoingRing, rings, startOutgoingRing } from "./ringing";
+import { type Carried, dropCarried, resumeShare, takeCarried, tracksToStop } from "./carryShare";
+import { clearOutgoingRing, restoreOutgoingRing, rings, startOutgoingRing } from "./ringing";
 import { createStore } from "./store";
 import { clampVolume, NO_VOLUMES, type PersonVolumes, personVolume, readVolumes, VOLUMES_KEY } from "./volumes";
 
@@ -145,6 +146,8 @@ class CallController {
   #network: NetworkState = GOOD_NETWORK;
   #networkTimer: ReturnType<typeof setInterval> | undefined;
   #connectedTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The shared screen and camera kept across a rejoin (carryShare.ts) */
+  #carried: Carried<LocalTrack> | undefined;
   /** Set by the overlay: open the room a room maker handed out */
   onRoomMade: ((channel: Channel) => void) | undefined;
 
@@ -234,7 +237,15 @@ class CallController {
     }
 
     const rejoining = !!options.previousSession;
-    this.#teardown(true);
+    // a rejoin after a network drop keeps what was on: the shared screen (the
+    // same capture, shared again) and the camera, and the ring of a caller
+    // nobody has answered yet (web: state.tsx)
+    const carried = rejoining ? (this.#carryFrom(this.#room) ?? this.#carried) : undefined;
+    const ringing = rejoining ? rings.get().outgoing : undefined;
+    this.#carried = undefined;
+    this.#teardown(true, carried);
+    this.#carried = carried;
+    if (ringing?.channelId === channel.id) restoreOutgoingRing(ringing);
     const attempt = ++this.#attempt;
     this.#channel = channel;
     patch({
@@ -312,7 +323,10 @@ class CallController {
       else this.#cue("userJoinVoice");
       this.#watchNetwork(room);
       await this.#applyMicrophone();
-      if (options.video) void this.toggleCamera();
+      const carry = this.#carried;
+      this.#carried = undefined;
+      if (options.video || carry?.camera) void this.toggleCamera();
+      if (carry?.share.length) void this.#resumeShare(room, carry);
       if (!rejoining) this.#ringOthers(room, channel);
       void this.#refreshOutputs();
       this.#rebuild();
@@ -341,6 +355,9 @@ class CallController {
         patch({ channelId: channel.id, error: voiceErrorKind(error) });
         return;
       }
+      // the rejoin gave up: the kept screen is let go
+      dropCarried(this.#carried);
+      this.#carried = undefined;
       patch({ status: "disconnected", canRejoin: canRetryRejoin(error), error: voiceErrorKind(error) });
     }
   }
@@ -382,8 +399,15 @@ class CallController {
     if (callStore.get().status === "idle" || callStore.get().status === "disconnected") patch({ error: undefined });
   }
 
-  #teardown(keepChannel: boolean) {
+  /**
+   * @param carried tracks a rejoin shares again in the new room: the old
+   *   room is closed without stopping them
+   */
+  #teardown(keepChannel: boolean, carried?: Carried<LocalTrack>) {
     ++this.#attempt;
+    // a screen kept for a rejoin that did not happen is let go
+    dropCarried(this.#carried);
+    this.#carried = undefined;
     clearOutgoingRing();
     clearTimeout(this.#noticeTimer);
     clearInterval(this.#networkTimer);
@@ -398,7 +422,16 @@ class CallController {
     this.#room = undefined;
     if (room) {
       room.removeAllListeners();
-      void room.disconnect().catch(() => undefined);
+      if (carried?.share.length) {
+        const stop = tracksToStop(
+          [...room.localParticipant.trackPublications.values()].map((publication) => publication.track as LocalTrack | undefined),
+          carried,
+        );
+        void room
+          .disconnect(false)
+          .catch(() => undefined)
+          .finally(() => stop.forEach((track) => track.stop()));
+      } else void room.disconnect().catch(() => undefined);
       // drop ourselves from the roster at once instead of waiting for the event
       const self = this.#client?.user?.id;
       if (self) this.#channel?.voiceParticipants.delete(self);
@@ -483,6 +516,28 @@ class CallController {
     } catch (error) {
       // the person said no to the system prompt: nothing to show
       if ((error as Error)?.name !== "NotAllowedError") this.#actionError(error);
+    }
+  }
+
+  /** Before a rejoin closes the room: what it shares and whether the camera is on */
+  #carryFrom(room: Room | undefined): Carried<LocalTrack> | undefined {
+    if (!room) return;
+    const tracks = [...room.localParticipant.trackPublications.values()].map((publication) => publication.track as LocalTrack | undefined);
+    return takeCarried(tracks, room.localParticipant.isCameraEnabled);
+  }
+
+  /** After a rejoin: the same screen, shared again in the new room */
+  async #resumeShare(room: Room, carried: Carried<LocalTrack>) {
+    try {
+      const shared = await resumeShare(carried, (track) => room.localParticipant.publishTrack(track, { source: track.source }));
+      if (this.#room !== room) return;
+      if (shared) {
+        patch({ screenshare: room.localParticipant.isScreenShareEnabled });
+        this.#rebuild();
+      }
+    } catch (error) {
+      console.warn("[voice] shared screen not resumed", error);
+      dropCarried(carried);
     }
   }
 

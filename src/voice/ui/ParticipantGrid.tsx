@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { memo } from "react";
-import { ScrollView, useWindowDimensions, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -9,6 +9,7 @@ import { AText } from "@/ui/auth/parts";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { PressScale } from "@/ui/kit/Press";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { call, callStore, type Tile } from "../call";
 import { CALL_EDGE, PHONE_MAX_WIDTH, phoneTiles, TILE_GAP, type TileBox, tileTint } from "../layout";
@@ -35,7 +36,7 @@ function tileBoxes(count: number, width: number): TileBox[] {
  * speaking flag, so audio levels never re-render the grid.
  */
 export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined; onOpen?: (id: string) => void }) {
-  const { width } = useWindowDimensions();
+  const { width, onLayout } = usePaneWidth();
   const tiles = useStore(callStore, (s) => s.tiles);
   const status = useStore(callStore, (s) => s.status);
   // before the room is joined: you alone, so the screen is never empty
@@ -50,6 +51,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
   return (
     <ScrollView
       testID="voice-grid"
+      onLayout={onLayout}
       contentContainerStyle={{ flexGrow: 1, paddingHorizontal: CALL_EDGE, paddingVertical: 4, flexDirection: "row", flexWrap: "wrap", gap: TILE_GAP, justifyContent: "center", alignContent: "center" }}
     >
       {order.map((id, index) => {

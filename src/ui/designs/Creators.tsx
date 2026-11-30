@@ -17,6 +17,7 @@ import {
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Icon, PressScale, Skeleton } from "@/ui/kit";
 
@@ -188,7 +189,8 @@ function Nest({
 export function CreatorsScreen() {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const { width } = useWindowDimensions();
+  const pane = usePaneWidth();
+  const width = pane.width;
   const cdn = useCdn();
   const [version, setVersion] = useState(0);
   const community = useCommunity({ sort: "popular" }, version);
@@ -270,6 +272,7 @@ export function CreatorsScreen() {
   return (
     <DesignsScreen
       testID="designs-creators"
+      onLayout={pane.onLayout}
       chapter="creators"
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}
@@ -337,6 +340,7 @@ export function CreatorScreen({ id }: { id: string }) {
   const client = useClient();
   const cdn = useCdn();
   const window = useWindowDimensions();
+  const pane = usePaneWidth();
   const toTiles = useCommunityTiles();
   const [data, setData] = useState<CreatorProfile | null>();
   const [failed, setFailed] = useState(false);
@@ -390,7 +394,7 @@ export function CreatorScreen({ id }: { id: string }) {
   const signHeight = Math.round(
     Math.min(400, Math.max(240, window.height * 0.44)),
   );
-  const pad = pagePadding(window.width);
+  const pad = pagePadding(pane.width);
   const back = () =>
     router.canGoBack()
       ? router.back()
@@ -399,6 +403,7 @@ export function CreatorScreen({ id }: { id: string }) {
   return (
     <DesignsScreen
       testID="designs-creator"
+      onLayout={pane.onLayout}
       chapter="creators"
       onRefresh={load}
       onChanged={() => setVersion((v) => v + 1)}

@@ -39,6 +39,10 @@ class FakeParticipant {
   isScreenShareEnabled = false;
   publications = new Map<string, Pub>();
   audioTrackPublications = new Map<string, Pub>();
+  trackPublications = new Map<string, { track?: unknown }>();
+  publishTrack = jest.fn(async (track: { source: string }) => {
+    if (track.source === "screen_share") this.isScreenShareEnabled = true;
+  });
   setMicrophoneEnabled = jest.fn(async (on: boolean) => {
     this.publications.set("microphone", { track: { kind: "audio" }, isMuted: !on });
   });
@@ -225,6 +229,39 @@ describe("call controller", () => {
     await call.join(fakeChannel("VoiceChannel") as never);
     expect(FakeRoom.last!.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(false, expect.anything());
     await call.toggleMute();
+  });
+
+  it("shares the same screen again and turns the camera back on after a network drop", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const old = FakeRoom.last!;
+    const live = { readyState: "live" };
+    const screen = { source: "screen_share", mediaStreamTrack: live, stop: jest.fn() };
+    const screenSound = { source: "screen_share_audio", mediaStreamTrack: live, stop: jest.fn() };
+    const mic = { source: "microphone", mediaStreamTrack: live, stop: jest.fn() };
+    old.localParticipant.trackPublications.set("s", { track: screen });
+    old.localParticipant.trackPublications.set("sa", { track: screenSound });
+    old.localParticipant.trackPublications.set("m", { track: mic });
+    old.localParticipant.isCameraEnabled = true;
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2" } as never);
+
+    old.emit("Reconnecting");
+    for (let i = 0; i < 30 && (FakeRoom.last === old || callStore.get().status !== "connected" || !callStore.get().screenshare); i++)
+      await new Promise((resolve) => setImmediate(resolve));
+
+    const fresh = FakeRoom.last!;
+    expect(fresh).not.toBe(old);
+    expect(client.api.post).toHaveBeenCalledWith("/channels/ch1/join_call", expect.objectContaining({ previous_session: "PA_1" }));
+    // the old room closes without ending the capture; the microphone it opened is stopped
+    expect(old.disconnect).toHaveBeenCalledWith(false);
+    expect(screen.stop).not.toHaveBeenCalled();
+    expect(mic.stop).toHaveBeenCalled();
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(1, screen, { source: "screen_share" });
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(2, screenSound, { source: "screen_share_audio" });
+    expect(fresh.localParticipant.setCameraEnabled).toHaveBeenCalledWith(true, expect.anything());
+    expect(callStore.get().screenshare).toBe(true);
+
+    // leaving lets the kept screen go
+    call.leave();
   });
 
   it("turns the camera on and off", async () => {

@@ -127,6 +127,11 @@ export function clearOutgoingRing(channelId?: string) {
   if (out && (!channelId || out.channelId === channelId)) update({ ...rings.get(), outgoing: undefined });
 }
 
+/** A rejoin after a network drop: the ring that was going on goes on */
+export function restoreOutgoingRing(ring: OutgoingRing) {
+  update({ ...rings.get(), outgoing: ring });
+}
+
 /** Stop showing an incoming ring here (declined, joined) */
 export function dismissIncomingRing(channelId: string) {
   update({ ...rings.get(), incoming: rings.get().incoming.filter((ring) => ring.channelId !== channelId) });

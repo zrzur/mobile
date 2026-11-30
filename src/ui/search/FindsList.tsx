@@ -4,13 +4,14 @@ import type { File, Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { memo, type ReactElement, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { useChannel } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { channelRoute } from "@/ui/forum/channelRoute";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { findFiles, findLinks, type FindsKind, findsHas, host, mergeNewest } from "./finds";
 import { EmptyState, TextButton } from "./parts";
@@ -123,7 +124,8 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
 export function FindsList({ channelId, kind, header }: { channelId: string; kind: FindsKind; header?: ReactElement }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const { width } = useWindowDimensions();
+  // the list's own width: on an iPad it sits in the pane beside the side menu
+  const { width, onLayout } = usePaneWidth();
   const channel = useChannel(channelId);
   const [attempt, setAttempt] = useState(0);
   const [failedOnce, setFailedOnce] = useState(false);
@@ -188,6 +190,7 @@ export function FindsList({ channelId, kind, header }: { channelId: string; kind
   return (
     <FlashList
       testID={`finds-${kind}`}
+      onLayout={onLayout}
       data={items}
       numColumns={columns}
       keyExtractor={(item) => item.key}

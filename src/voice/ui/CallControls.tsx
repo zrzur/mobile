@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
-import { useWindowDimensions, View } from "react-native";
+import { View } from "react-native";
 import { type PanGesture, GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { haptics } from "@/ui/kit/haptics";
 import { PressScale } from "@/ui/kit/Press";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { call, callStore } from "../call";
 import { barButtons, CALL_EDGE } from "../layout";
@@ -42,7 +43,7 @@ export function CallControls({
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const { width } = useWindowDimensions();
+  const { width, onLayout } = usePaneWidth();
   const s = useStoreFields(callStore, FIELDS);
   const connected = s.status === "connected";
   const unmuted = s.micOn && !s.deafen && s.canSpeak;
@@ -61,7 +62,7 @@ export function CallControls({
   });
 
   return (
-    <View style={{ alignItems: "center", paddingHorizontal: CALL_EDGE, paddingBottom: 14 }}>
+    <View onLayout={onLayout} style={{ alignItems: "center", paddingHorizontal: CALL_EDGE, paddingBottom: 14 }}>
       <GestureDetector gesture={pull}>
         <PressScale
           testID="voice-controls-handle"

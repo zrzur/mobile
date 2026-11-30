@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
+import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { CenterNote, ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
@@ -27,9 +28,12 @@ export function VoicePage({ id }: { id: string | undefined }) {
   const inThisCall = useStore(callStore, (s) => s.status !== "idle" && s.channelId === id);
   const { info, reload } = useRoomInfo(channel);
   const server = !!channel?.serverId;
+  // on an iPad the page sits beside the side menu: the call lays out from this pane
+  const pane = usePaneWidth();
 
   return (
-    <SafeAreaView testID="voice-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    <SafeAreaView testID="voice-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={pane.onLayout}>
+      <PaneWidthProvider width={pane.width}>
       {!channel ? (
         <>
           <ScreenHeader back>{null}</ScreenHeader>
@@ -49,6 +53,7 @@ export function VoicePage({ id }: { id: string | undefined }) {
           <Lobby channel={channel} room={info} roomLoading={server && !info} />
         </View>
       )}
+      </PaneWidthProvider>
     </SafeAreaView>
   );
 }

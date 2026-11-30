@@ -5,9 +5,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { AText } from "@/ui/kit";
 
 import { useCommunity, useCommunityTiles } from "./hooks";
@@ -45,7 +46,8 @@ export function FavouritesScreen() {
   const { palette } = useTheme();
   const me = useMe();
   // your card beside the title only on a wide screen, as on the web
-  const wide = useWindowDimensions().width >= 900;
+  const pane = usePaneWidth();
+  const wide = pane.width >= 900;
   const [version, setVersion] = useState(0);
   const community = useCommunity({ favourites: true }, version);
   const toTiles = useCommunityTiles();
@@ -61,6 +63,7 @@ export function FavouritesScreen() {
   return (
     <DesignsScreen
       testID="designs-favourites"
+      onLayout={pane.onLayout}
       chapter="favourites"
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}

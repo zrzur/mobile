@@ -6,7 +6,7 @@
  */
 import { router } from "expo-router";
 import { type ReactNode, useCallback, useState } from "react";
-import { ScrollView, View, useWindowDimensions } from "react-native";
+import { type LayoutChangeEvent, ScrollView, View } from "react-native";
 import {
   SafeAreaView,
   useSafeAreaInsets,
@@ -15,6 +15,7 @@ import {
 import { useTheme } from "@/theme/ThemeProvider";
 import { usePullRefresh } from "@/ui/kit";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 
 import type { CommunityItem } from "./api";
@@ -31,7 +32,7 @@ export type ScreenActions = WallActions & {
   version: number;
 };
 
-/** Side padding of a Designs page at this window width */
+/** Side padding of a Designs page this wide (its pane, not the window) */
 export const pagePadding = (width: number) =>
   Math.round(Math.min(40, Math.max(16, width * 0.03)));
 
@@ -45,6 +46,7 @@ export function DesignsScreen({
   sticky,
   above,
   testID,
+  onLayout,
   children,
 }: {
   chapter?: Chapter;
@@ -60,11 +62,15 @@ export function DesignsScreen({
   /** drawn edge to edge before the page's column (a sky, a cover) */
   above?: ReactNode;
   testID?: string;
+  /** the screen's own measured width, for a page that sizes itself from it (usePaneWidth) */
+  onLayout?: (e: LayoutChangeEvent) => void;
   children: (actions: ScreenActions) => ReactNode;
 }) {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  // on an iPad the page sits beside the side menu: its own width, not the window's
+  const pane = usePaneWidth();
+  const width = pane.width;
   useDesignsSession();
   const [open, setOpen] = useState<CommunityItem | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
@@ -96,6 +102,10 @@ export function DesignsScreen({
   return (
     <SafeAreaView
       testID={testID}
+      onLayout={(e) => {
+        pane.onLayout(e);
+        onLayout?.(e);
+      }}
       style={{ flex: 1, backgroundColor: palette.frame }}
       edges={["top", "left", "right"]}
     >
