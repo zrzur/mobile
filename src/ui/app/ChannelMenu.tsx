@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import * as Clipboard from "expo-clipboard";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -39,6 +40,8 @@ export function ChannelMenu({
   const { t } = useLingui();
   const channel = useChannel(channelId);
   const dmBot = useDmBot(channel);
+  // the "Copy … ID" rows only for people who asked for them (Settings → Advanced, web advanced:copy_id)
+  const { copyId } = useAdvancedPrefs();
   const firstPage: MenuPage = startPage === "close" ? "main" : startPage;
   const [page, setPage] = useState<MenuPage | "report">(firstPage);
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
@@ -256,6 +259,7 @@ export function ChannelMenu({
             void shareText({ url: channelLink(channelId, fields.serverId) });
           }}
         />
+        {copyId ? (
         <GroupRow
           icon="copy"
           label={t`Copy channel ID`}
@@ -266,7 +270,8 @@ export function ChannelMenu({
             haptics.success();
           }}
         />
-        {fields.recipientId ? (
+        ) : null}
+        {copyId && fields.recipientId ? (
           <GroupRow
             icon="identification-card"
             label={t`Copy user ID`}

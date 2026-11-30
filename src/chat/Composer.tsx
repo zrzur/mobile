@@ -47,6 +47,7 @@ import { radius } from "@/theme/tokens";
 import { isRTL } from "@/ui/kit/direction";
 
 import { FlockDots } from "./FlockDots";
+import { useLayoutKind } from "@/ui/app/useWide";
 
 /** web zRiseIn: the typing line rises 4 px into place, 160 ms */
 const riseIn = new Keyframe({
@@ -1025,8 +1026,11 @@ export function Composer({
   const visible = window.height - insets.top - (keyboardHeight || (adding ? panelH + bottomInset : 0));
   const maxInput = Math.max(44, Math.floor(visible * (crowded ? 0.2 : 0.4)) - 16);
   const sendOn = ready;
-  // nothing typed or attached: the microphone instead of Send (web draftEmpty)
-  const idle = !!idleButton && !text.trim() && !files.length && !editing && !saving;
+  const layoutKind = useLayoutKind();
+  // nothing typed or attached: the microphone instead of Send (web draftEmpty), on a tablet only. A
+  // phone keeps Send in its place and records from the "+" panel's Voice message (web Composition:
+  // the inline microphone is `!phone`; the phone's send button stays), whatever the server's voice_clips
+  const idle = layoutKind !== "phone" && !!idleButton && !text.trim() && !files.length && !editing && !saving;
   const replySelf = mode?.kind === "reply" && mode.message.authorId === client.user?.id;
   const showPasteChip = focused && clipboardImage && !pasteHidden && !text && !files.length && !!rules?.upload && !editing;
 

@@ -3,7 +3,7 @@ import { FlashList, type FlashListRef, type ViewToken } from "@shopify/flash-lis
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { usePathname } from "expo-router";
-import { memo, useCallback, useMemo, useState, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
@@ -42,6 +42,8 @@ import { alpha } from "@/ui/lobby/lobbyLogic";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 import { channelGlyph } from "@/ui/channelGlyph";
+import { isPrivateCategory } from "@/ui/settings/overrides";
+import { attachRoomMarks, fetchRoomMarks, noteRoomChannels, useRoomMark } from "./roomMarks";
 
 /** The glyph for a channel row (web: SidebarIcon, channelGlyph) */
 export function channelIcon(c: Channel, rulesId?: string): IconName {
@@ -72,6 +74,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
   const { palette } = useTheme();
   const { t } = useLingui();
   const channel = useChannel(id);
+  const room = useRoomMark(id);
   const fields = useFields(channel, (c) => ({
     name: c.name,
     icon: channelIcon(c, rulesId),
@@ -86,6 +89,16 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     locked: c.isVoice ? !c.havePermission("Connect") : !c.havePermission("SendMessage"),
   }));
   if (!fields) return null;
+  // web ServerSidebar: a room maker (speaker-plus) and a locked room (lock) come before the plain voice marks;
+  // the SDK leaves both out of the channel, so they come from the raw data (roomMarks)
+  const glyph: IconName =
+    fields.voice && (fields.icon === "speaker-high" || fields.icon === "waveform") && room
+      ? room.maker
+        ? "speaker-plus"
+        : room.locked
+          ? "lock-simple"
+          : fields.icon
+      : fields.icon;
   // a channel closed to you reads as muted (web ServerSidebar attention)
   const state = selected ? "selected" : fields.unread ? "active" : fields.muted || fields.locked ? "muted" : "normal";
   const text = state === "selected" || state === "active" ? palette.fg : state === "muted" ? palette.muted : palette.fg2;
@@ -129,7 +142,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
             {fields.custom ? (
               <Image source={{ uri: fields.custom }} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
             ) : (
-              <Icon name={fields.icon} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
+              <Icon name={glyph} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
             )}
             {fields.locked ? (
               // web lockBadge: a small lock cut out of the row on the icon's bottom corner
@@ -201,7 +214,7 @@ function useSelectedChannel(serverId: string): string | undefined {
   return fromRoute ?? tapped;
 }
 
-type Row = { kind: "category"; id: string; title: string; open: boolean } | { kind: "channel"; id: string };
+type Row = { kind: "category"; id: string; title: string; open: boolean; private?: boolean } | { kind: "channel"; id: string };
 
 /** A row counts as on screen once half of it shows (the callout) */
 const VIEWABILITY = { itemVisiblePercentThreshold: 50 };
@@ -250,6 +263,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     const before = client.channels.size;
     const data = (await client.api.get(`/servers/${serverId as ""}` as never, { include_channels: true } as never)) as { channels?: unknown[] };
     for (const c of data.channels ?? []) if (c && typeof c === "object") client.channels.getOrCreate((c as { _id: string })._id, c as never);
+    noteRoomChannels(data.channels ?? []);
     return client.channels.size !== before;
   });
 
@@ -268,12 +282,19 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const sections = useSolid(
     useCallback(() => {
       if (!server) return "[]";
+      // web ServerSidebar isPrivate: a category people with no role cannot see wears a small lock
+      const everyone = BigInt(server.defaultPermissions ?? 0);
+      const stored = new Map((server.categories ?? []).map((c) => [c.id, c as { default_permissions?: { a: number; d: number } | null }]));
       return JSON.stringify(
-        server.orderedChannels.map((cat) => ({
-          id: cat.id,
-          title: cat.title,
-          channels: cat.channels.filter(Boolean).map((c) => ({ id: c.id, name: c.name, voice: c.isVoice })),
-        })),
+        server.orderedChannels.map((cat) => {
+          const raw = stored.get(cat.id);
+          return {
+            id: cat.id,
+            title: cat.title,
+            private: !!raw && isPrivateCategory(everyone, raw),
+            channels: cat.channels.filter(Boolean).map((c) => ({ id: c.id, name: c.name, voice: c.isVoice })),
+          };
+        }),
       );
     }, [server]),
   );
@@ -281,12 +302,12 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   const rows = useMemo<Row[]>(() => {
     const q = foldSearch(query.trim());
     const out: Row[] = [];
-    const parsed = JSON.parse(sections) as { id: string; title: string; channels: { id: string; name: string; voice: boolean }[] }[];
-    const push = (id: string, title: string, list: { id: string; name: string }[]) => {
+    const parsed = JSON.parse(sections) as { id: string; title: string; private: boolean; channels: { id: string; name: string; voice: boolean }[] }[];
+    const push = (id: string, title: string, list: { id: string; name: string }[], hidden = false) => {
       const visible = q ? list.filter((c) => foldSearch(c.name).includes(q)) : list;
       if (!visible.length) return;
       const open = q ? true : !closedSections.has(`${serverId}:${id}`);
-      out.push({ kind: "category", id, title, open });
+      out.push({ kind: "category", id, title, open, private: hidden });
       if (open) for (const c of visible) out.push({ kind: "channel", id: c.id });
     };
     for (const cat of parsed) {
@@ -294,13 +315,23 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         push("default-text", t`Text channels`, cat.channels.filter((c) => !c.voice));
         push("default-voice", t`Voice channels`, cat.channels.filter((c) => c.voice));
       } else {
-        push(cat.id, cat.title, cat.channels);
+        push(cat.id, cat.title, cat.channels, cat.private);
       }
     }
     return out;
     // `version`: a category was opened or closed (closedSections changed)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sections, query, serverId, t, version]);
+
+  // room makers and locked rooms: the raw data of this server's voice channels, followed from here on
+  useEffect(() => {
+    attachRoomMarks(client);
+    const parsed = JSON.parse(sections) as { channels: { id: string; voice: boolean }[] }[];
+    fetchRoomMarks(
+      client,
+      parsed.flatMap((cat) => cat.channels.filter((c) => c.voice).map((c) => c.id)),
+    );
+  }, [client, sections]);
 
   // unread and mentioned channels by row, for the callout (web: data-unread rows)
   const unreadKey = useSolid(
@@ -447,6 +478,11 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             <View style={{ transform: [{ rotate: item.open ? (isRTL() ? "-90deg" : "90deg") : "0deg" }] }}>
               <Icon name="caret-right" size="xs" color={palette.muted} />
             </View>
+            {item.private ? (
+              <View accessible accessibilityRole="image" accessibilityLabel={t`Private category`}>
+                <Icon name="lock-simple" size="xs" color={palette.muted} />
+              </View>
+            ) : null}
             <AText autoDir variant="caption" weight="semibold" color={palette.muted} numberOfLines={1}>
               {item.title}
             </AText>

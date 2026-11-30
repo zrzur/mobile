@@ -15,6 +15,9 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { ServerSheet } from "@/ui/server/ServerSheet";
 import { buzz } from "@/ui/kit/haptics";
 import { PressScale } from "@/ui/kit/Press";
+import { AText } from "@/ui/kit/Text";
+import Constants from "expo-constants";
+import { resolveReleaseChannel } from "@/ui/settings/user/buildInfo";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { serverHomeRoute } from "@/ui/server/home";
 import { FolderGhost, FolderTile, useRailEntries } from "@/ui/server/RailFolders";
@@ -31,6 +34,11 @@ import { Logo } from "../Logo";
 
 import { MentionDot, StateBar, UnreadDot, type VoiceMark, VoiceDot } from "./railMarks";
 import { radius } from "@/theme/tokens";
+
+/** The release this build belongs to (web CONFIGURATION.RELEASE_CHANNEL; read as Settings reads it) */
+const RELEASE_CHANNEL = resolveReleaseChannel(
+  ((Constants.expoConfig?.extra ?? {}) as { releaseChannel?: string }).releaseChannel ?? process.env.EXPO_PUBLIC_RELEASE_CHANNEL,
+);
 
 /**
  * Where a server opens beside its channels on a tablet (web ServerHome):
@@ -239,6 +247,22 @@ export function Rail({ selected }: { selected?: string }) {
                     >
                       <Logo size={44} color={palette.mark} />
                     </View>
+                    {/* a beta release says so, quietly, over the logo's bottom edge (web ReleaseBadge overlay) */}
+                    {RELEASE_CHANNEL === "beta" ? (
+                    <View
+                      pointerEvents="none"
+                      accessible
+                      accessibilityRole="text"
+                      accessibilityLabel={t`Beta version: some things may still change.`}
+                      style={{ position: "absolute", start: 0, end: 0, bottom: -6, alignItems: "center" }}
+                    >
+                      <View style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
+                        <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
+                          {t`Beta`}
+                        </AText>
+                      </View>
+                    </View>
+                    ) : null}
                   </>
                 )}
               </PressScale>

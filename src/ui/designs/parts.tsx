@@ -49,6 +49,7 @@ import { Gradient } from "@/ui/profile/parts";
 import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { authorInk } from "@/chat/nameInk";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 
 import type { CommunityCreator } from "./api";
 import { crystalCave } from "./crystalCave";
@@ -376,7 +377,10 @@ export function StyledName({
   /** the surface it sits on is dark (a light theme darkens chosen colours, web nameColourForLight) */
   dark?: boolean;
 }) {
-  const ink = authorInk(colour ? undefined : color, style, color, dark);
+  // "Show name styles" off (Settings → Advanced): the plain name in `color` (web nameView plain)
+  const { nameStyles } = useAdvancedPrefs();
+  const shown = nameStyles ? style : undefined;
+  const ink = authorInk(colour ? undefined : color, shown, color, dark);
   return (
     <InkName
       under={ink.under}
@@ -385,7 +389,7 @@ export function StyledName({
       weight={weight}
       color={ink.color}
       numberOfLines={numberOfLines}
-      style={[nameFontStyle(style?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
+      style={[nameFontStyle(shown?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
     >
       {text}
     </InkName>

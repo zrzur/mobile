@@ -40,11 +40,12 @@ import { ForwardedFrame } from "./forwarded/ForwardedFrame";
 import { forwardOrigin } from "./forwarded/origin";
 import { clearPressedFile, markPressedFile } from "@/media/pressedFile";
 import { VideoPoster } from "@/media/poster";
-import { messageTime } from "./time";
+import { clock, messageTime } from "./time";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
-import { Decorated } from "@/ui/designs/parts";
+import { Decorated, InkName } from "@/ui/designs/parts";
 import { BotLabel } from "@/ui/profile/parts";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { withAlpha } from "./rich/parts";
@@ -510,6 +511,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const client = useClient();
   const openProfile = useOpenProfile();
   const cdn = client.configuration?.features?.autumn?.url;
+  // Settings → Advanced (web appearance:compact_mode, appearance:name_styles)
+  const { compactMode, nameStyles } = useAdvancedPrefs();
   const message = useSolid(useCallback(() => client.messages.get(id), [client, id]));
   const f = useFields(message, (m) => ({
     // the SDK name: masquerade, then the webhook's own name (a webhook post has no author, it used to show "…"), nickname, display name, username
@@ -521,6 +524,9 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
     avatar: m.avatarURL,
     authorId: m.webhook ? undefined : m.authorId,
     bot: !!m.author?.bot || !!m.webhook,
+    // a bot under another name says it is a bot first; else the member's role icon (web Message info)
+    maskedBot: !!m.masquerade && !!m.author?.bot,
+    roleIcon: m.iconRole?.icon ? { url: m.iconRole.icon.previewUrl, name: m.iconRole.name } : undefined,
     officialBot: !!m.author?.officialBot,
     verifiedBot: !!m.author?.verifiedBot,
     pronouns: m.masquerade || m.webhook ? undefined : (m.member?.pronouns ?? m.author?.pronouns) || undefined,
@@ -560,7 +566,42 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const authorId = f.authorId;
   const profile = authorId ? () => openProfile(authorId, serverId) : undefined;
   const userMenu = authorId ? () => openUserMenu(authorId, serverId) : undefined;
-  const ink = authorInk(f.role, f.style, palette.fg, palette.dark);
+  // "Show name styles" off: names in the role colour or the text colour, the plain font, no effect (web nameView plain)
+  const nameLook = nameStyles ? f.style : undefined;
+  const ink = authorInk(f.role, nameLook, palette.fg, palette.dark);
+  // web compact mode: every message as a follow-up (no avatar, no gap), the time and name on its line before the words
+  const compact = compactMode;
+  const flat = tail || compact;
+  const name = (
+    <InkName
+      under={ink.under}
+      autoDir
+      variant="label"
+      weight="medium"
+      color={ink.color}
+      numberOfLines={1}
+      onPress={selecting ? undefined : profile}
+      onLongPress={selecting ? undefined : userMenu}
+      style={[{ flexShrink: 1 }, nameFontStyle(nameLook?.name_font), ink.effect]}
+    >
+      {f.name}
+    </InkName>
+  );
+  const mark =
+    f.roleIcon && !f.maskedBot ? (
+      // the member's role icon after the name (web Message info: a 16 px rounded square)
+      <Image
+        testID={`message-role-icon-${id}`}
+        source={{ uri: f.roleIcon.url }}
+        accessibilityLabel={f.roleIcon.name}
+        accessibilityIgnoresInvertColors
+        cachePolicy="memory-disk"
+        recyclingKey={f.roleIcon.url}
+        style={{ width: 16, height: 16, borderRadius: radius.xs }}
+      />
+    ) : f.bot ? (
+      <BotLabel official={f.officialBot} verified={f.verifiedBot} />
+    ) : null;
   return (
     <SwipeToReply enabled={!!onReply && !selecting} onReply={() => onReply?.(message)}>
       <PressableRow
@@ -579,8 +620,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         delayLongPress={MENU_DELAY}
         accessibilityState={selecting ? { selected: !!selected } : undefined}
         style={{
-          paddingVertical: tail ? 1 : 2,
-          marginTop: tail ? 0 : 16,
+          paddingVertical: flat ? 1 : 2,
+          marginTop: flat ? 0 : 16,
           borderStartWidth: 2,
           borderStartColor: selected ? palette.accent : f.mentioned ? palette.mentionBar : "transparent",
           backgroundColor: selected || f.mentioned ? palette.mentionBg : "transparent",
@@ -613,6 +654,21 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
           ))}
           {f.interaction ? <InteractionHeader userId={f.interaction.user} name={f.interaction.name} botId={f.interaction.botId} serverId={serverId} selecting={selecting} /> : null}
           <View style={{ flexDirection: "row" }}>
+            {compact ? (
+              // web CompactInfo: 12 px in, the time, the name and its mark, a pencil when edited; the words follow
+              <View testID={`message-compact-info-${id}`} style={{ flexShrink: 0, maxWidth: "50%", flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 12, paddingEnd: 8, minHeight: 24 }}>
+                <AText variant="caption" color={palette.muted}>
+                  {clock(new Date(f.at), i18n.locale)}
+                </AText>
+                {name}
+                {mark}
+                {edited ? (
+                  <View accessible accessibilityLabel={edited}>
+                    <Icon name="pencil-simple" size="md" color={palette.muted} />
+                  </View>
+                ) : null}
+              </View>
+            ) : (
             <View style={{ width: 48, alignItems: "flex-start" }}>
               {tail && edited ? (
                 // a following message shows "(edited)" in the gutter (web Container: 11 px, centred, 24 px line)
@@ -632,28 +688,18 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                   // a 44 px tap box around the 36 px avatar; the picture stays where the web draws it
                   style={{ width: 44, height: 44, margin: -4, padding: 4 }}
                 >
-                  <Decorated size={36} art={f.style ? decorationUrl(f.style, cdn) : undefined}>
+                  <Decorated size={36} art={f.style ? decorationUrl(f.style, cdn) : undefined} still={f.style ? decorationUrl(f.style, cdn, false) : undefined}>
                     <Avatar url={f.avatar} name={f.name} size={36} />
                   </Decorated>
                 </Pressable>
               ) : null}
             </View>
+            )}
             <View style={{ flex: 1, paddingEnd: 4 }}>
-              {!tail ? (
+              {!flat ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20, flexWrap: "wrap" }}>
-                  <AText
-                    autoDir
-                    variant="label"
-                    weight="medium"
-                    color={ink.color}
-                    numberOfLines={1}
-                    onPress={selecting ? undefined : profile}
-                    onLongPress={selecting ? undefined : userMenu}
-                    style={[{ flexShrink: 1 }, nameFontStyle(f.style?.name_font), ink.effect]}
-                  >
-                    {f.name}
-                  </AText>
-                  {f.bot ? <BotLabel official={f.officialBot} verified={f.verifiedBot} /> : null}
+                  {name}
+                  {mark}
                   {f.pronouns ? (
                     <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
                       {`${f.pronouns} ·`}

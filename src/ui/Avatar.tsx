@@ -49,6 +49,95 @@ export function presenceColour(palette: Palette, presence: string | undefined): 
 }
 
 /**
+ * The status dot's size on an avatar (web Avatar statusDot with
+ * holepunch="bottom-right"): about a quarter of a small avatar, ~20 % of a
+ * large one, never more than the 10-in-32 dot; the cut round it 2–4 px.
+ */
+export function presenceDotSize(avatar: number) {
+  const scaled = avatar <= 32 ? avatar * 0.27 : 8.6 + (avatar - 32) * 0.16;
+  const diameter = Math.min((avatar * 10) / 32, scaled);
+  const gap = Math.min(4, Math.max(2, avatar * 0.05));
+  return { diameter, gap };
+}
+
+/**
+ * The presence mark (web UserStatus.Graphic and its Masks): online a full
+ * disc, idle a crescent, busy a disc with a bar through it, focus a ring
+ * round a centre dot, offline and invisible a hollow ring. The holes are
+ * the surface's colour, as the web's mask lets the surface through. It sits
+ * in the avatar's bottom end corner, touching its edges, on a disc of the
+ * surface `gap` wider (the web's cut-out).
+ */
+export const PresenceDot = memo(function PresenceDot({ presence, avatar, ring }: { presence: string; avatar: number; ring: string }) {
+  const { diameter: d, gap } = presenceDotSize(avatar);
+  const outer = d + gap * 2;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: "absolute",
+        end: -gap,
+        bottom: -gap,
+        width: outer,
+        height: outer,
+        borderRadius: outer / 2,
+        backgroundColor: ring,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <PresenceMark presence={presence} size={d} ring={ring} />
+    </View>
+  );
+});
+
+/**
+ * The presence shape alone, `size` across (web UserStatus at a size: the
+ * status rows of the You sheet); `ring` is the surface its holes show.
+ */
+export function PresenceMark({ presence, size: d, ring }: { presence: string; size: number; ring: string }) {
+  const { palette } = useTheme();
+  const colour = presenceColour(palette, presence);
+  const hole = (size: number, offset = 0) => ({
+    position: "absolute" as const,
+    width: size,
+    height: size,
+    borderRadius: size / 2,
+    top: (d - size) / 2 + offset,
+    start: (d - size) / 2 + offset,
+  });
+  switch (presence) {
+    case "Online":
+      return <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour }} />;
+    case "Idle":
+      // web: the disc less a 4-in-10 circle 2 up and 2 back (a moon)
+      return (
+        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour, overflow: "hidden" }}>
+          <View style={[hole(d * 0.8, -d * 0.2), { backgroundColor: ring }]} />
+        </View>
+      );
+    case "Busy":
+      // web: a 6-by-2 bar across the middle
+      return (
+        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour, alignItems: "center", justifyContent: "center" }}>
+          <View style={{ width: d * 0.6, height: d * 0.2, backgroundColor: ring }} />
+        </View>
+      );
+    case "Focus":
+      // web: a 1-in-10 ring round a 4-in-10 dot
+      return (
+        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour }}>
+          <View style={[hole(d * 0.8), { backgroundColor: ring }]} />
+          <View style={[hole(d * 0.4), { backgroundColor: colour }]} />
+        </View>
+      );
+    default:
+      // offline and invisible: a 2-in-10 ring, hollow
+      return <View style={{ width: d, height: d, borderRadius: d / 2, borderWidth: d * 0.2, borderColor: colour }} />;
+  }
+}
+
+/**
  * Round picture from the CDN, cached on disk by expo-image (no repeated
  * downloads, decoded at the shown size to keep memory low). Falls back to
  * the initials (two letters, as on the web) on a quiet surface.
@@ -59,6 +148,7 @@ export const Avatar = memo(function Avatar({
   size,
   presence,
   square,
+  ring,
 }: {
   url?: string;
   name?: string;
@@ -66,10 +156,11 @@ export const Avatar = memo(function Avatar({
   presence?: Presence;
   /** servers use a rounded square, like the web */
   square?: boolean;
+  /** the surface round the status dot (the web cuts a hole there): the frame unless the row has its own fill */
+  ring?: string;
 }) {
   const { palette } = useTheme();
   const radius = square ? Math.round(size * 0.3) : size / 2;
-  const dot = Math.max(10, Math.round(size * 0.3));
   const letters = url ? "" : initialsText(name ?? "");
   // no picture of their own: the face from Zrzur's avatar pack (web withDefaultAvatar)
   const pack = defaultAvatarXml(url);
@@ -112,21 +203,7 @@ export const Avatar = memo(function Avatar({
           </AText>
         </View>
       )}
-      {presence ? (
-        <View
-          style={{
-            position: "absolute",
-            end: -1,
-            bottom: -1,
-            width: dot,
-            height: dot,
-            borderRadius: dot / 2,
-            borderWidth: 2,
-            borderColor: palette.frame,
-            backgroundColor: presenceColour(palette, presence),
-          }}
-        />
-      ) : null}
+      {presence ? <PresenceDot presence={presence} avatar={size} ring={ring ?? palette.frame} /> : null}
     </View>
   );
 });

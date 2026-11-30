@@ -17,7 +17,7 @@ import { isolate } from "@/ui/kit/bidi";
 import { Button } from "@/ui/kit/Button";
 import { Chip } from "@/ui/kit/Chip";
 import { haptics } from "@/ui/kit/haptics";
-import { PressableRow } from "@/ui/kit/Press";
+import { PressableRow, PressScale } from "@/ui/kit/Press";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "@/ui/kit/SwipeRow";
@@ -27,6 +27,9 @@ import { dayGroup, placeParts } from "@/ui/inbox/place";
 import { openProfile } from "@/ui/profile/store";
 import { savedRemindersEnabled, useArrivedReminders } from "@/chat/keep";
 import { radius } from "@/theme/tokens";
+import { parseMessage, type Inline } from "@/chat/markdown";
+import { roleInk } from "@/chat/nameInk";
+import { Icon } from "@/ui/Icon";
 
 type Filter = "all" | "mentions" | "friends";
 
@@ -37,13 +40,158 @@ function Bold({ v }: { v: string }) {
   return <Text style={{ color: palette.fg, fontFamily: fontFamily(i18n.locale, "bold") }}>{isolate(v)}</Text>;
 }
 
+/**
+ * A request's answer (web NotificationsPhone Answer): 44 px, 14 px sides,
+ * radius 10, 14/600; the field's own dark fill with no hairline, the accent
+ * for Accept
+ */
+function Answer({ label, onPress, primary }: { label: string; onPress: () => void; primary?: boolean }) {
+  const { palette } = useTheme();
+  return (
+    <PressScale
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      scale={0.96}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: 44,
+        paddingHorizontal: 14,
+        borderRadius: radius.md,
+        justifyContent: "center",
+        backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.navSelected : palette.field,
+      })}
+    >
+      <AText variant="label" weight="semibold" color={primary ? palette.onAccent : palette.fg} numberOfLines={1}>
+        {label}
+      </AText>
+    </PressScale>
+  );
+}
+
+/** A mention in a preview: the web's pill (mentions.tsx), at the quote's 14/20 size */
+function Pill({ label, children }: { label: string; children?: React.ReactNode }) {
+  const { palette } = useTheme();
+  const { i18n } = useLingui();
+  return (
+    <View
+      style={{
+        height: 20,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
+        paddingStart: children ? 2 : 6,
+        paddingEnd: 6,
+        borderRadius: radius.card,
+        backgroundColor: palette.mentionPill,
+        // an inline box sits on the baseline by its bottom: lift it onto the words' middle
+        transform: [{ translateY: 4 }],
+      }}
+    >
+      {children}
+      <Text numberOfLines={1} style={{ fontFamily: fontFamily(i18n.locale, "semibold"), fontSize: 14, lineHeight: 18, color: palette.mentionText }}>
+        {isolate(label)}
+      </Text>
+    </View>
+  );
+}
+
+/**
+ * The mentioning message's words as the chat draws them, two lines at most
+ * (web NotificationsPhone Quote: renderSimpleMarkdown): people, roles and
+ * channels as pills, everything else as its plain words.
+ */
+function MentionQuote({ content, serverId }: { content: string; serverId?: string }) {
+  const { palette } = useTheme();
+  const { i18n } = useLingui();
+  const client = useClient();
+  const blocks = useMemo(() => parseMessage(content), [content]);
+  const inline = (pieces: Inline[], key: string): React.ReactNode[] =>
+    pieces.map((p, i) => {
+      const k = `${key}-${i}`;
+      switch (p.t) {
+        case "text":
+          return p.v;
+        case "code":
+          return p.v;
+        case "bold":
+          return (
+            <Text key={k} style={{ fontFamily: fontFamily(i18n.locale, "bold") }}>
+              {inline(p.c, k)}
+            </Text>
+          );
+        case "italic":
+          return (
+            <Text key={k} style={{ fontStyle: "italic" }}>
+              {inline(p.c, k)}
+            </Text>
+          );
+        case "underline":
+        case "strike":
+        case "spoiler":
+          return <Text key={k}>{inline(p.c, k)}</Text>;
+        case "user": {
+          const user = client.users.get(p.id);
+          const member = serverId ? client.serverMembers.getByKey({ server: serverId, user: p.id }) : undefined;
+          const name = member?.nickname ?? user?.displayName ?? user?.username ?? "…";
+          return (
+            <Pill key={k} label={name}>
+              <Avatar url={member?.avatarURL ?? user?.avatarURL} name={name} size={16} />
+            </Pill>
+          );
+        }
+        case "role": {
+          const role = serverId ? client.servers.get(serverId)?.roles.get(p.id) : undefined;
+          return (
+            <Pill key={k} label={role?.name ?? "…"}>
+              <View style={{ width: 14, height: 14, margin: 1, borderRadius: radius.full, backgroundColor: roleInk(role?.colour) ?? palette.borderStrong }} />
+            </Pill>
+          );
+        }
+        case "channel": {
+          const channel = client.channels.get(p.id);
+          return (
+            <Pill key={k} label={channel?.name ?? "…"}>
+              <Icon name={channel?.isVoice ? "speaker-high" : "hash"} size="sm" color={palette.mentionText} />
+            </Pill>
+          );
+        }
+        case "everyone":
+        case "here":
+          return (
+            <Pill key={k} label={p.t}>
+              <Icon name="at" size="sm" color={palette.mentionText} />
+            </Pill>
+          );
+        case "command":
+          return <Pill key={k} label={`/${p.name}`} />;
+        case "emoji":
+          return `:${client.emojis.get(p.id)?.name ?? p.id}:`;
+        case "link":
+          return p.label ?? p.url;
+        case "time":
+          return shortDate(new Date(p.seconds * 1000), i18n.locale);
+      }
+    });
+  const nodes = blocks.flatMap((b, i) => {
+    const words = b.t === "codeblock" ? [b.v] : inline(b.c, `b${i}`);
+    return i === 0 ? words : [" ", ...words];
+  });
+  return (
+    <AText autoDir variant="label" color={palette.muted} numberOfLines={2}>
+      {nodes}
+    </AText>
+  );
+}
+
 /** Mentions and friend requests (web: NotificationsPhone) */
 export default function Notifications() {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const arrived = useArrivedReminders();
-  const lists = savedRemindersEnabled(client);
+  // the server's features may come after the page opens (a cold start on this page): followed, so the
+  // Reminders and Saved list chips appear as soon as they are known (web: the same switch, read live)
+  const lists = useSolid(useCallback(() => client.configured() && savedRemindersEnabled(client), [client]));
   const [filter, setFilter] = useState<Filter>("all");
   const [mentions, setMentions] = useState<Message[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -147,10 +295,10 @@ export default function Notifications() {
           </Trans>
         </AText>
       </PressableRow>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingStart: 70, paddingEnd: 14, marginTop: 4, marginBottom: -4 }}>
-        <Button size="lg" label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
-        <Button size="lg" variant="tonal" label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
-        <Button size="lg" variant="tonal" label={t`Send message`} onPress={() => sendMessage(user)} />
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingStart: 70, paddingEnd: 14, marginTop: 8 }}>
+        <Answer primary label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
+        <Answer label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
+        <Answer label={t`Send message`} onPress={() => sendMessage(user)} />
       </View>
     </View>
   );
@@ -205,9 +353,14 @@ export default function Notifications() {
             </Trans>
           </AText>
           <View style={{ marginTop: 6, borderStartWidth: 3, borderStartColor: palette.borderStrong, paddingStart: 10 }}>
-            <AText autoDir variant="label" color={palette.muted} numberOfLines={2}>
-              {previews[m.id] ?? m.contentPlain}
-            </AText>
+            {/* the names it mentions are fetched first (previews), so a pill never shows a raw id */}
+            {previews[m.id] !== undefined || !/<[@#%]/.test(m.contentPlain ?? "") ? (
+              <MentionQuote content={m.content ?? ""} serverId={m.channel?.serverId ?? undefined} />
+            ) : (
+              <AText autoDir variant="label" color={palette.muted} numberOfLines={2}>
+                {m.contentPlain}
+              </AText>
+            )}
           </View>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingTop: 3 }}>

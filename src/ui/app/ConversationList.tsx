@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel, User } from "@zrzur/sdk/solid";
-import { router, usePathname } from "expo-router";
+import { usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -13,8 +13,6 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { useNotificationStore } from "@/notifications/hooks";
 import { muteActive } from "@/notifications/levels";
 import { foldText } from "@/ui/find/fold";
-import { nextUnread } from "@/ui/find/switcher";
-import { channelRoute } from "@/ui/forum/channelRoute";
 import { FirstScreen, useFirstRun } from "@/ui/home/FirstScreen";
 import { Decorated, StyledName } from "@/ui/designs/parts";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
@@ -34,7 +32,8 @@ import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/Sw
 import { ChannelMenu } from "./ChannelMenu";
 import { lastOpened, useLastOpened } from "./lastServer";
 import { routeChannelId } from "@/ui/server/routeChannel";
-import { HeaderButton, SearchField, ToolButton } from "./parts";
+import { SearchField, ToolButton } from "./parts";
+import { statusLine } from "@/ui/profile/logic";
 import { openFromMenu } from "./openFromMenu";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
@@ -150,7 +149,8 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       // official accounts are the system, not people: no online dot (web HomeSidebarPhone)
       official: c.type === "DirectMessage" && !!user?.official,
       style: c.type === "DirectMessage" && user ? userStyleOf(user) : undefined,
-      status: user?.status?.text,
+      // web Entry: the custom status (emoji and text) while they are online, "Focus" in focus mode; nothing else
+      status: user ? statusLine(user.statusEmoji, user.statusMessage((p) => (p === "Focus" ? t`Focus` : p))) : "",
       members: c.recipientIds?.size ?? 0,
       preview: text ? (last?.authorId === selfId ? t`You: ${text}` : text) : "",
       time: (c.lastMessageAt ?? c.createdAt).getTime(),
@@ -159,16 +159,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
     };
   }, [selfId, i18n.locale]);
   if (!fields) return null;
-  const presenceWord: Record<string, string> = {
-    Online: t`Online`,
-    Busy: t`Busy`,
-    Focus: t`Focus`,
-    Idle: t`Idle`,
-  };
+  // web Entry: the last message, else a person's status line (no "Online" / "Offline" words), else a group's size
   const secondLine =
     fields.preview ||
     (fields.dm
-      ? (fields.status ?? presenceWord[fields.presence ?? ""] ?? t`Offline`)
+      ? fields.status
       : fields.members === 1
         ? t`${fields.members} member`
         : t`${fields.members} members`);
@@ -230,8 +225,8 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
     >
       {fields.dm ? (
         // the person's avatar decoration round the picture (web AvatarDecoration)
-        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn) : undefined}>
-          <Avatar url={fields.icon} name={fields.name} size={44} presence={fields.official ? undefined : (fields.presence as never)} />
+        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn) : undefined} still={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
+          <Avatar url={fields.icon} name={fields.name} size={44} presence={fields.official ? undefined : ((fields.presence ?? "Invisible") as never)} ring={active ? palette.field : undefined} />
         </Decorated>
       ) : (
         <Avatar url={fields.icon} name={fields.name} size={44} square />
@@ -242,7 +237,8 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
             // the name in the person's own font and colour (web nameStyle)
             <View style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 4 }}>
               <View style={{ flexShrink: 1, minWidth: 0 }}>
-                <StyledName text={fields.name} style={fields.style} variant="bodyLarge" color={palette.fg} />
+                {/* web Name: 16/600 unless their font sets a weight */}
+                <StyledName text={fields.name} style={fields.style} variant="bodyLarge" weight="semibold" color={palette.fg} dark={palette.dark} />
               </View>
               {fields.official ? <OfficialLabel /> : null}
             </View>
@@ -310,28 +306,6 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   useScrollToTop("messages", list);
   const ready = useSolid(useCallback(() => client.ready(), [client]));
   const firstRun = useFirstRun();
-  // "Next unread channel" (web: Alt+Shift+Down): a conversation or channel with something new
-  const unreadIds = useSolid(
-    useCallback(() => {
-      const parts: string[] = [];
-      for (const c of client.channels.values()) {
-        const mentions = c.mentions?.size ?? 0;
-        if (c.unread || mentions) parts.push(`${c.id}:${c.unread ? 1 : 0}:${mentions}`);
-      }
-      return parts.join(",");
-    }, [client]),
-  );
-  const openNextUnread = () => {
-    const list = unreadIds
-      ? unreadIds.split(",").map((part) => {
-          const [id, unread, mentions] = part.split(":");
-          return { id, unread: unread === "1", mentions: Number(mentions) };
-        })
-      : [];
-    const next = nextUnread(list, undefined);
-    const channel = next ? client.channels.get(next.id) : undefined;
-    if (channel) openFromMenu(channelRoute({ id: channel.id, isThread: channel.isThread, isForum: channel.isForum }));
-  };
   // pull to refresh: fetch the conversation list again (a new group or DM shows up)
   const pull = usePullRefresh(async () => {
     const before = client.channels.size;
@@ -360,14 +334,10 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
 
   const header = (
     <View>
-      {/* 24 px above the title as before; the 44 px header buttons sit beside it */}
-      <View style={{ flexDirection: "row", alignItems: "center", paddingTop: 16, paddingStart: 16, paddingEnd: 8, gap: 4 }}>
-        <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
-          {t`Messages`}
-        </AText>
-        {unreadIds ? <HeaderButton icon="chat-circle-dots" label={t`Next unread channel`} onPress={openNextUnread} testID="conversations-next-unread" /> : null}
-        <HeaderButton icon="magnifying-glass" label={t`Go to`} onPress={() => router.push("/find")} testID="conversations-find" />
-      </View>
+      {/* web HomeSidebarPhone Title: the title alone, 16 px above and at the sides */}
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ paddingTop: 16, paddingHorizontal: 16 }}>
+        {t`Messages`}
+      </AText>
       {/* web: 36 px search and tools, 12/16 padding; each keeps a 44 px tap box */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
         <SearchField compact value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />

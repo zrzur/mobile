@@ -369,7 +369,8 @@ export default function ChannelScreen() {
               onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id } })}
               style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44 }}
             >
-              {head && head.type === "TextChannel" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
+              {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
+              {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
               <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
                 {title}
               </AText>

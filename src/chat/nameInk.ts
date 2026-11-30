@@ -57,7 +57,12 @@ function darken(colour: string, share: number) {
   return toHex(rgb(colour).map((v) => v * share));
 }
 
-export type AuthorInk = { color: string; effect?: TextStyle };
+/**
+ * `effect` is the shadow on the letters; `under` a second shadow the web
+ * stacks behind it (a halo's far glow, a lift's soft drop, an edge's
+ * outline), drawn by a copy of the name laid behind (see `InkName`).
+ */
+export type AuthorInk = { color: string; effect?: TextStyle; under?: TextStyle };
 
 export type NameEffect = (typeof NAME_EFFECTS)[number];
 
@@ -87,6 +92,28 @@ export function effectShadow(effect: NameEffect | undefined, colours: { glow: st
 }
 
 /**
+ * The second of the web's stacked shadows, for a copy of the name laid
+ * behind it: a halo's far glow (0 0 14px at 40 %, 30 % on light), an edge's
+ * outline (the web's eight 1–1.5 px offsets, here one tight blur), a lift's
+ * soft drop (0 4px 6px).
+ */
+export function effectUnder(effect: NameEffect | undefined, colours: { glow: string; shine?: string; ring?: string; light: boolean }): TextStyle | undefined {
+  const { glow, light } = colours;
+  if (effect === "halo") return { textShadowColor: alpha(colours.shine ?? glow, light ? 0.3 : 0.4), textShadowRadius: 14, textShadowOffset: { width: 0, height: 0 } };
+  if (effect === "edge") return { textShadowColor: colours.ring ?? darken(glow, 0.4), textShadowRadius: 2, textShadowOffset: { width: 0, height: 0 } };
+  if (effect === "lifted") return { textShadowColor: light ? "rgba(23,25,37,0.28)" : "rgba(0,0,0,0.55)", textShadowRadius: 6, textShadowOffset: { width: 0, height: 4 } };
+  return undefined;
+}
+
+/** The ink with both layers of its effect */
+function withEffect(color: string, effect: NameEffect | undefined, colours: { glow: string; shine?: string; ring?: string; light: boolean }): AuthorInk {
+  const front = effectShadow(effect, colours);
+  if (!front) return { color };
+  const under = effectUnder(effect, colours);
+  return under ? { color, effect: front, under } : { color, effect: front };
+}
+
+/**
  * The colour and shadow of a name. `role` is the member's role colour (or
  * gradient); `style` the person's own name style (none for a masquerade).
  * A role colour comes first and keeps their effect, drawn on each letter in
@@ -99,8 +126,7 @@ export function authorInk(role: string | null | undefined, style: UserStyle | un
   const chosen = (style?.name_colour ?? []).filter((c) => HEX.test(c));
   const list = ink ? [] : dark ? chosen : chosen.map(nameColourForLight);
   const color = ink ?? list[0] ?? fallback;
-  const effect = effectShadow(nameEffectOf(style), { glow: color, shine: ink ?? chosen[0] ?? fallback, ring: list[1], light: !dark });
-  return effect ? { color, effect } : { color };
+  return withEffect(color, nameEffectOf(style), { glow: color, shine: ink ?? chosen[0] ?? fallback, ring: list[1], light: !dark });
 }
 
 /**
@@ -117,8 +143,7 @@ export function profileNameInk(style: UserStyle | undefined, surface: { themed?:
   const shades = chosen.map((c) => readableNameColour(c, surface.themed!));
   const reads = shades.every((s): s is string => !!s);
   const color = reads ? (shades[0] ?? surface.ink) : surface.ink;
-  const effect = effectShadow(nameEffectOf(style), { glow: color, shine: color, ring: reads ? shades[1] : undefined, light: false });
-  return effect ? { color, effect } : { color };
+  return withEffect(color, nameEffectOf(style), { glow: color, shine: color, ring: reads ? shades[1] : undefined, light: false });
 }
 
 /**

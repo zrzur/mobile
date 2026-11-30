@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import type { Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
@@ -58,6 +59,8 @@ export type MessageSheetActions = {
  */
 export function MessageSheet({ message, selfId, onClose, ...actions }: { message: Message | null; selfId?: string; onClose: () => void } & MessageSheetActions) {
   const { t } = useLingui();
+  // "Copy message ID" only for people who asked for it (Settings → Advanced, web advanced:copy_id)
+  const { copyId } = useAdvancedPrefs();
   const { palette } = useTheme();
   const client = useClient();
   const [confirm, setConfirm] = useState<Message | null>(null);
@@ -194,7 +197,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   if (actions.onMarkUnread) linkRows.push({ id: "unread", icon: "eye-slash", label: t`Mark as unread`, onPress: close(() => actions.onMarkUnread?.(message)) });
   linkRows.push({ id: "copy-link", icon: "link", label: t`Copy message link`, onPress: close(copied(link)) });
   linkRows.push({ id: "share", icon: "share-network", label: t`Share`, onPress: close(() => afterSheet(() => void shareText({ message: text || undefined, url: link }))) });
-  linkRows.push({ id: "copy-id", icon: "identification-badge", label: t`Copy message ID`, onPress: close(copied(message.id)) });
+  if (copyId) linkRows.push({ id: "copy-id", icon: "identification-badge", label: t`Copy message ID`, onPress: close(copied(message.id)) });
   if (own && text) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
   if (canManage)
     manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
