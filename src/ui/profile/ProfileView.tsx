@@ -30,6 +30,7 @@ import { along } from "./theme";
 import { profileNameInk } from "@/chat/nameInk";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { userHandle, userTag } from "@/ui/settings/accountLogic";
 
 const RING = 92;
 const AVATAR = 84;
@@ -226,7 +227,7 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
   // their colours and effect as the profile draws them (web profileNameStyle)
   const look = profileNameInk({ name_colour: f.colours, name_effect: f.effect }, { themed: ink.themed && ink.top && ink.bottom ? along(ink.top, ink.bottom) : undefined, ink: ink.ink, dark: palette.dark });
   const copy = async () => {
-    await copyToClipboard(`${f.username}#${f.discriminator}`);
+    await copyToClipboard(userHandle(f));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -257,9 +258,11 @@ function Identity({ f, memberName, memberPronouns }: { f: Facts; memberName?: st
         >
           <AText autoDir variant="smallLoose" color={ink.ink} numberOfLines={1}>
             {f.username}
-            <AText variant="smallLoose" color={ink.muted}>
-              {`#${f.discriminator}`}
-            </AText>
+            {userTag(f) ? (
+              <AText variant="smallLoose" color={ink.muted}>
+                {userTag(f)}
+              </AText>
+            ) : null}
           </AText>
         </Pressable>
         {copied ? (

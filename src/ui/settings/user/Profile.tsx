@@ -42,6 +42,7 @@ import {
 import { DecoratedAvatar, LookPickerSheet, NameStyleSheet, StyledName, ThemeEditor } from "./profile-look";
 import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
 import { radius } from "@/theme/tokens";
+import { userHandle } from "@/ui/settings/accountLogic";
 
 type Tab = "profile" | "badges";
 type Picked = { uri: string; name: string; type: string };
@@ -180,7 +181,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const fontLabel = !look.name_font ? t`Default font` : labels.font(look.name_font);
   const kind = colourKind(look.name_colour);
   const colourLabel = kind === "gradient" ? t`Gradient` : kind === "solid" ? t`Solid colour` : t`No colour`;
-  const handle = me.discriminator ? `${me.username}#${me.discriminator}` : me.username;
+  const handle = userHandle(me);
 
   const pickAvatar = async () => {
     const picked = await pickImage([1, 1]);

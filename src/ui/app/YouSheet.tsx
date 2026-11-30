@@ -26,6 +26,7 @@ import { Button } from "../kit/Button";
 import { AText } from "../kit/Text";
 import { GroupRow, RowGroup, Sheet } from "./parts";
 import { radius } from "@/theme/tokens";
+import { userTag } from "@/ui/settings/accountLogic";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -66,7 +67,7 @@ function YouHeader({ user, name, username, tag, status, onEdit }: { user: User; 
           <StyledName text={name} style={look?.style} variant="headingTight" color={ink.ink} />
           <AText autoDir variant="label" color={ink.ink} numberOfLines={1}>
             {username}
-            <AText variant="label" color={ink.muted}>{`#${tag}`}</AText>
+            {userTag({ username, discriminator: tag }) ? <AText variant="label" color={ink.muted}>{userTag({ username, discriminator: tag })}</AText> : null}
           </AText>
           {status ? (
             <AText autoDir variant="label" color={ink.ink2} numberOfLines={2}>

@@ -18,6 +18,7 @@ import { ConfirmDialog, InlineError, SettingsPage, SettingsSection } from "../pa
 import { CheckBox, ChipChoice, EmptyCard, LoadError, Loading, PickerSheet, RowTool, SelectPill } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { userHandle } from "@/ui/settings/accountLogic";
 
 
 const PAGE = 60;
@@ -29,7 +30,7 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
   const { palette } = useTheme();
   const f = useFields(member, (m) => ({
     name: m.displayName ?? m.user?.displayName ?? "",
-    handle: m.user ? `${m.user.username}#${m.user.discriminator}` : "",
+    handle: m.user ? userHandle(m.user) : "",
     avatar: m.avatarURL ?? m.user?.avatarURL,
     timedOut: !!m.timeout && m.timeout > new Date(),
     roles: m.orderedRoles.map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
