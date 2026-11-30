@@ -21,7 +21,11 @@ export type UserSectionId =
   | "appearance"
   | "notifications"
   | "data"
-  | "language";
+  | "language"
+  | "activity"
+  | "developers"
+  | "notices"
+  | "advanced";
 
 export type UserSection = {
   id: UserSectionId;
@@ -30,6 +34,8 @@ export type UserSection = {
   category: string;
   /** reached by link or tab only, never a row (web `hidden`) */
   hidden?: boolean;
+  /** opens a page outside the app (web: a row with `onClick`/`href`) */
+  external?: boolean;
 };
 
 export type UserSectionGates = {
@@ -37,6 +43,8 @@ export type UserSectionGates = {
   billing: boolean;
   /** the instance allows video (features.limits.default.video) */
   video: boolean;
+  /** the server has rich presence on (web `richPresenceEnabled`: features.rich_presence) */
+  activity?: boolean;
 };
 
 /**
@@ -46,8 +54,11 @@ export type UserSectionGates = {
 export const FEATHER_ON_PHONE = true;
 
 /**
- * Every user settings page in web order. Excluded on the phone (spec §16):
- * Developer Portal, Trust & Safety, Keyboard shortcuts, Desktop, Advanced.
+ * Every user settings page in web order (UserSettings.tsx `list`). Left out
+ * on the phone, as the web leaves them out there: Trust & Safety (staff
+ * tools are off), Keyboard shortcuts (hidden on a touch phone), Desktop.
+ * The last card's pages (Third-party notices, Advanced) are no group rows:
+ * the list draws that card itself, so they are `hidden` here.
  */
 export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[] {
   const user = i18n._(msg`User settings`);
@@ -57,12 +68,16 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
   const profile = i18n._(msg`Profile`);
   const feather = i18n._(msg`Zrzur Feather`);
   const feedback = i18n._(msg`Feedback & reports`);
+  const developers = i18n._(msg`Developers`);
   const out: UserSection[] = [
     { id: "account", title: i18n._(msg`My account`), icon: "user-circle", category: user, hidden: true },
     { id: "profile", title: profile, icon: "user-circle", category: user },
     { id: "badges", title: profile, icon: "medal", category: user, hidden: true },
     { id: "sessions", title: i18n._(msg`Sessions`), icon: "shield-check", category: user },
-    { id: "connections", title: i18n._(msg`Connections`), icon: "game-controller", category: user },
+    // linked accounts: a link, never a game (Activity is next to it)
+    { id: "connections", title: i18n._(msg`Connections`), icon: "link", category: user },
+    // what you are doing right now; hidden while the server has the feature off
+    { id: "activity", title: i18n._(msg`Activity`), icon: "waveform", category: user, hidden: !gates.activity },
     { id: "connected-apps", title: i18n._(msg`Connected apps`), icon: "key", category: user },
     { id: "my-data", title: i18n._(msg`My data`), icon: "download-simple", category: user },
   ];
@@ -73,6 +88,8 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     );
   }
   out.push(
+    // bots are managed in one place: the web's Developer Portal
+    { id: "developers", title: i18n._(msg`Developer Portal`), icon: "robot", category: developers, external: true },
     { id: "support", title: i18n._(msg`Contact support`), icon: "headset", category: help },
     { id: "feedback", title: feedback, icon: "note-pencil", category: help },
     { id: "reports", title: feedback, icon: "note-pencil", category: help, hidden: true },
@@ -81,6 +98,9 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     { id: "notifications", title: i18n._(msg`Notifications`), icon: "bell", category: client },
     { id: "data", title: i18n._(msg`Save data`), icon: "cloud-arrow-down", category: client },
     { id: "language", title: i18n._(msg`Language`), icon: "globe", category: client },
+    // the last card, drawn by the list with What's New, Source code and Log out
+    { id: "notices", title: i18n._(msg`Third-party notices`), icon: "file-text", category: "", hidden: true },
+    { id: "advanced", title: i18n._(msg`Advanced`), icon: "flask", category: "", hidden: true },
   );
   return out;
 }

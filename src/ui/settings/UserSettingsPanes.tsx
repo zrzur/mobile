@@ -2,6 +2,8 @@ import { useSideMenuSlot } from "@/ui/app/sideMenuSlot";
 
 import { SettingsShellProvider, leaveSettings, useSettingsShell } from "./shell";
 import { AccountPage } from "./user/Account";
+import { ActivityPage } from "./user/Activity";
+import { AdvancedPage } from "./user/Advanced";
 import { AppearancePage } from "./user/Appearance";
 import { ConnectedAppsPage } from "./user/ConnectedApps";
 import { ConnectionsPage } from "./user/Connections";
@@ -9,6 +11,7 @@ import { FeatherPage } from "./user/Feather";
 import { FeedbackPage } from "./user/Feedback";
 import { LanguagePage } from "./user/Language";
 import { MyDataPage } from "./user/MyData";
+import { NoticesPage } from "./user/Notices";
 import { NotificationsPage } from "./user/Notifications";
 import { ProfilePage } from "./user/Profile";
 import { SaveDataPage } from "./user/SaveData";
@@ -30,6 +33,8 @@ export function UserSectionContent({ section, tab }: { section: string; tab?: st
       return <SessionsPage />;
     case "connections":
       return <ConnectionsPage />;
+    case "activity":
+      return <ActivityPage />;
     case "connected-apps":
       return <ConnectedAppsPage />;
     case "my-data":
@@ -52,6 +57,10 @@ export function UserSectionContent({ section, tab }: { section: string; tab?: st
       return <SaveDataPage />;
     case "language":
       return <LanguagePage />;
+    case "notices":
+      return <NoticesPage />;
+    case "advanced":
+      return <AdvancedPage />;
     default:
       return <AccountPage />;
   }

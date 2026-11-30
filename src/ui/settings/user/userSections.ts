@@ -9,6 +9,7 @@ export const USER_SECTIONS: ReadonlySet<string> = new Set([
   "badges",
   "sessions",
   "connections",
+  "activity",
   "connected-apps",
   "my-data",
   "plus",
@@ -21,6 +22,7 @@ export const USER_SECTIONS: ReadonlySet<string> = new Set([
   "notifications",
   "data",
   "language",
+  "advanced",
 ]);
 
 /**

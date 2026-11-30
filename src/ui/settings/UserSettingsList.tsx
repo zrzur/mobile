@@ -11,15 +11,23 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
+import { GroupRow } from "@/ui/app/parts";
 import { Icon } from "@/ui/Icon";
 import { openExternal } from "@/ui/kit/openLink";
 import { PressableRow } from "@/ui/kit/Press";
+import { Logo } from "@/ui/Logo";
 
 import { ListCategory, ListRow } from "./server/controls";
+import { developerPortalUrl, resolveReleaseChannel, serverBuildOf, shortCommit, whatsNewUrl } from "./user/buildInfo";
 import { type UserSectionId, userSectionGroups, userSections } from "./userSections";
 
-const WHATS_NEW_URL = "https://zrzur.com/blog";
 const SOURCE_CODE_URL = "https://github.com/zrzur";
+
+/** What the build was made from, when the build wrote it in (app config `extra`, or the EXPO_PUBLIC_ variables) */
+const extra = (Constants.expoConfig?.extra ?? {}) as { commit?: string; releaseChannel?: string };
+const BUILD_COMMIT = shortCommit(extra.commit ?? process.env.EXPO_PUBLIC_GIT_COMMIT);
+/** web VITE_RELEASE_CHANNEL: nothing set (a local or internal build) is a beta, like the web */
+const RELEASE_CHANNEL = resolveReleaseChannel(extra.releaseChannel ?? process.env.EXPO_PUBLIC_RELEASE_CHANNEL);
 
 /** The row a page lights in the list (pages reached by a tab light their list row) */
 export function userListRow(section: string): string {
@@ -37,11 +45,10 @@ export function userListRow(section: string): string {
  */
 export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (section: UserSectionId) => void; onBack: () => void; selected?: string }) {
   const { t, i18n } = useLingui();
-  const { palette, toggle } = useTheme();
+  const { palette } = useTheme();
   const { signOut } = useAuth();
   const client = useClient();
   const version = Constants.expoConfig?.version ?? "";
-  const commit = String((Constants.expoConfig?.extra as { commit?: string } | undefined)?.commit ?? "").slice(0, 7);
 
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
   const me = useFields(self, (u) => ({ name: u.displayName ?? u.username, url: u.avatarURL, presence: u.presence }));
@@ -60,9 +67,11 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
 
   const config = client.configuration;
   const video = !!config?.features?.limits?.default?.video;
-  const groups = useMemo(() => userSectionGroups(userSections(i18n, { billing, video })), [i18n, billing, video]);
+  // web richPresenceEnabled: the server has rich presence on
+  const activity = !!(config?.features as { rich_presence?: boolean } | undefined)?.rich_presence;
+  const groups = useMemo(() => userSectionGroups(userSections(i18n, { billing, video, activity })), [i18n, billing, video, activity]);
   const legal = config?.features?.legal_links;
-  const serverCommit = /^[0-9a-f]{7,64}$/i.test(config?.commit ?? "") ? (config?.commit as string) : "";
+  const server = serverBuildOf(config);
 
   const link = (url: string) => void openExternal(url);
   const menu = selected !== undefined;
@@ -120,74 +129,90 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
 
       {groups.map(([title, list]) => (
         <ListCategory key={title} title={title}>
-          {list.map((s, i) => (
-            <ListRow key={s.id} first={i === 0} icon={s.icon} title={s.title} testID={`user-section-${s.id}`} selected={menu ? lit === s.id : undefined} onPress={() => onOpen(s.id)} />
-          ))}
-          {list.some((s) => s.id === "appearance") ? (
-            <ListRow icon={palette.dark ? "moon" : "sun"} title={t`Theme`} value={palette.dark ? t`Dark` : t`Light`} onPress={toggle} testID="settings-theme" />
-          ) : null}
+          {list.map((s, i) =>
+            s.external ? (
+              // web: the Developer Portal row wears the Zrzur mark (BotIcon) and opens the web's portal
+              <GroupRow
+                key={s.id}
+                first={i === 0}
+                leading={<Logo size={20} color={palette.iconNeutral} />}
+                label={s.title}
+                link
+                chevron
+                onPress={() => link(developerPortalUrl((config as { app?: string } | undefined)?.app))}
+                testID={`user-section-${s.id}`}
+              />
+            ) : (
+              <ListRow key={s.id} first={i === 0} icon={s.icon} title={s.title} testID={`user-section-${s.id}`} selected={menu ? lit === s.id : undefined} onPress={() => onOpen(s.id)} />
+            ),
+          )}
         </ListCategory>
       ))}
 
-      {/* web: the links and Log out are one card */}
+      {/* web: the links, Third-party notices, Advanced and Log out are one card */}
       <ListCategory>
-        <ListRow first icon="megaphone" title={t`What's New`} external onPress={() => link(WHATS_NEW_URL)} testID="user-link-whats-new" />
+        <ListRow first icon="megaphone" title={t`What's New`} external onPress={() => link(whatsNewUrl(i18n.locale))} testID="user-link-whats-new" />
         <ListRow icon="cpu" title={t`Source code`} external onPress={() => link(SOURCE_CODE_URL)} testID="user-link-source" />
-        {/* Third-party notices: no hosted notices file for the phone app yet, so the row is left out */}
+        <ListRow icon="file-text" title={t`Third-party notices`} selected={menu ? lit === "notices" : undefined} onPress={() => onOpen("notices")} testID="user-section-notices" />
+        <ListRow icon="flask" title={t`Advanced`} selected={menu ? lit === "advanced" : undefined} onPress={() => onOpen("advanced")} testID="user-section-advanced" />
         <ListRow icon="sign-out" title={t`Log out`} danger onPress={() => void signOut()} testID="settings-logout" />
       </ListCategory>
 
+      {/* web: the version lines, compact (label 12/16, the names bold), Beta beside the app's */}
       <View style={{ paddingHorizontal: 8 }}>
-        <View style={{ minHeight: 44, justifyContent: "center" }}>
-          <AText variant="small" color={palette.fg2} selectable>
-            <AText variant="small" weight="semibold" color={palette.fg2}>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 4 }}>
+          <AText variant="caption" weight="medium" color={palette.fg2} selectable>
+            <AText variant="caption" weight="bold" color={palette.fg2}>
               {`${t`Zrzur`} ${t`Version:`}`}
             </AText>{" "}
-            <AText variant="small" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
-              {commit ? `${version} (${commit})` : version}
+            <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
+              {BUILD_COMMIT ? `${version} (${BUILD_COMMIT})` : version}
             </AText>
           </AText>
+          {RELEASE_CHANNEL === "beta" ? (
+            // web ReleaseBadge: a quiet neutral pill, it informs and is no action
+            <View
+              accessible
+              accessibilityRole="text"
+              accessibilityLabel={t`Beta version: some things may still change.`}
+              testID="release-badge"
+              style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}
+            >
+              <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
+                {t`Beta`}
+              </AText>
+            </View>
+          ) : null}
         </View>
-        {config?.zrzur ? (
-          <Pressable
-            accessibilityRole="link"
-            testID="server-source-link"
-            onPress={() => link(serverCommit ? `https://github.com/zrzur/backend/tree/${serverCommit}` : "https://github.com/zrzur/backend")}
-            style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }}
-          >
-            <AText variant="small" color={palette.fg2}>
-              <AText variant="small" weight="semibold" color={palette.fg2}>
+        {server ? (
+          <Pressable accessibilityRole="link" testID="server-source-link" hitSlop={{ top: 6, bottom: 6 }} onPress={() => link(server.sourceUrl)} style={{ alignSelf: "flex-start" }}>
+            <AText variant="caption" weight="medium" color={palette.fg2}>
+              <AText variant="caption" weight="bold" color={palette.fg2}>
                 {`${t`Server`} ${t`Version:`}`}
               </AText>{" "}
-              <AText variant="small" color={palette.fg2} style={{ writingDirection: "ltr" }}>
-                {serverCommit ? `${config.zrzur} (${serverCommit.slice(0, 7)})` : config.zrzur}
+              <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }}>
+                {server.commit ? `${server.version} (${server.commit.slice(0, 7)})` : server.version}
               </AText>
             </AText>
           </Pressable>
         ) : null}
         {legal ? (
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-            {legal.terms_of_service ? (
-              <Pressable accessibilityRole="link" onPress={() => link(legal.terms_of_service)} style={{ minHeight: 44, justifyContent: "center" }}>
-                <AText variant="small" color={palette.muted}>
-                  {t`Terms`}
-                </AText>
-              </Pressable>
-            ) : null}
-            {legal.privacy_policy ? (
-              <Pressable accessibilityRole="link" onPress={() => link(legal.privacy_policy)} style={{ minHeight: 44, justifyContent: "center" }}>
-                <AText variant="small" color={palette.muted}>
-                  {t`Privacy`}
-                </AText>
-              </Pressable>
-            ) : null}
-            {legal.guidelines ? (
-              <Pressable accessibilityRole="link" onPress={() => link(legal.guidelines)} style={{ minHeight: 44, justifyContent: "center" }}>
-                <AText variant="small" color={palette.muted}>
-                  {t`Guidelines`}
-                </AText>
-              </Pressable>
-            ) : null}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 6, opacity: 0.5 }}>
+            {(
+              [
+                [legal.terms_of_service, t`Terms`],
+                [legal.privacy_policy, t`Privacy`],
+                [legal.guidelines, t`Guidelines`],
+              ] as const
+            ).map(([url, label]) =>
+              url ? (
+                <Pressable key={label} accessibilityRole="link" hitSlop={{ top: 6, bottom: 12, left: 3, right: 3 }} onPress={() => link(url)}>
+                  <AText variant="caption" weight="medium" color={palette.fg2}>
+                    {label}
+                  </AText>
+                </Pressable>
+              ) : null,
+            )}
           </View>
         ) : null}
       </View>
