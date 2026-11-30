@@ -14,13 +14,16 @@ import { useOpenProfile } from "@/ui/profile/store";
 
 import { middleDrop } from "./inlineRun";
 import { EmojiPreviewSheet } from "./rich/EmojiPreviewSheet";
-import { type Block, type Inline, isEmojiOnly, parseMessage } from "./markdown";
+import { type Block, type Inline, parseMessage } from "./markdown";
 import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
 import { radius, type TypeStyle, type as typeScale } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
+import { useEmojiStyle } from "@/ui/emoji/emojiStyle";
+import { countOnlyEmoji, splitEmoji } from "@/ui/emoji/twemoji";
+import { emojiLine, UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 import { roleInk } from "./nameInk";
 import { CodeBlock } from "./format/CodeBlock";
@@ -127,6 +130,32 @@ const HEADINGS: Record<1 | 2 | 3 | 4 | 5 | 6, TypeStyle> = {
   6: typeScale.small,
 };
 
+/** Emoji in a line of text: 1.4em (web --emoji-size) */
+const INLINE_EMOJI = 1.4;
+/** A message of emoji only (web --emoji-size-large / -medium): one is 40 px, more are 36 */
+const BIG_ONE = 40;
+const BIG_MANY = 36;
+
+/**
+ * How many emoji a message of emoji only has, else 0 (web isOnlyEmoji:
+ * custom and Unicode emoji, spaces and line breaks, nothing else)
+ */
+export function onlyEmojiCount(blocks: Block[]): number {
+  let count = 0;
+  for (const b of blocks) {
+    if (b.t !== "para") return 0;
+    for (const p of b.c) {
+      if (p.t === "emoji") count++;
+      else if (p.t === "text") {
+        const n = countOnlyEmoji(p.v);
+        if (n < 0) return 0;
+        count += n;
+      } else return 0;
+    }
+  }
+  return count;
+}
+
 /** How far a list moves in per level (web: padding-inline-start 1.5em) */
 const LIST_INDENT = 24;
 
@@ -141,56 +170,71 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
   const client = useClient();
   const blocks = useMemo(() => parseMessage(content), [content]);
   const [preview, setPreview] = useState<string | null>(null);
-  const big = useMemo(() => isEmojiOnly(blocks), [blocks]);
+  const emojiStyle = useEmojiStyle();
+  const bigCount = useMemo(() => onlyEmojiCount(blocks), [blocks]);
+  const big = bigCount > 0;
   const cdn = client.configuration?.features?.autumn?.url;
   const rtl = i18n.locale === "ar";
   const layout: TextDir = isRTL() ? "rtl" : "ltr";
-  const size = big ? 44 : 16;
+  const bigSize = bigCount > 1 ? BIG_MANY : BIG_ONE;
+  const size = big ? bigSize : 16;
   const base: TextStyle = {
     fontFamily: fontFamily(i18n.locale),
     fontSize: size,
-    lineHeight: big ? 52 : rtl ? 26 : 24,
+    // emoji only: pictures with a little room (web: line-height 1, 2 px above and below), emoji text at its own line
+    lineHeight: big ? (emojiStyle === "twemoji" ? size + 4 : emojiLine(size)) : rtl ? 26 : 24,
     color: palette.fg,
   };
-  const emojiSize = big ? 44 : 22;
-  // an inline picture sits with its bottom on the baseline; the web centres it on the text (vertical-align: middle)
-  const emojiDrop = big || Platform.OS === "web" ? 0 : middleDrop(i18n.locale, size, emojiSize);
+  /** the drawn size of an emoji in text of `fs` px, and how far down it moves to sit on the text's middle */
+  const emojiBox = (fs: number) => {
+    const px = big ? bigSize : Math.round(fs * INLINE_EMOJI);
+    // an inline picture sits with its bottom on the baseline; the web centres it on the text (vertical-align: middle)
+    return { px, drop: big || Platform.OS === "web" ? 0 : middleDrop(i18n.locale, fs, px) };
+  };
   const pillDrop = big || Platform.OS === "web" ? 0 : middleDrop(i18n.locale, size, PILL_HEIGHT);
 
-  const inline = (pieces: Inline[], key: string): React.ReactNode[] =>
+  /** words with their Unicode emoji drawn in the reader's style */
+  const emojiText = (text: string, key: string, fs: number): React.ReactNode => {
+    const pieces = splitEmoji(text);
+    if (!pieces.some((p) => p.t === "emoji")) return pieces.length === 1 ? pieces[0].v : pieces.map((p) => p.v).join("");
+    const { px, drop } = emojiBox(fs);
+    return pieces.map((p, i) => (p.t === "text" ? p.v : <UnicodeEmoji key={`${key}-e${i}`} emoji={p.v} size={px} drop={drop} inline />));
+  };
+
+  const inline = (pieces: Inline[], key: string, fs = size): React.ReactNode[] =>
     pieces.map((p, i) => {
       const k = `${key}-${i}`;
       switch (p.t) {
         case "text":
-          return p.v;
+          return emojiText(p.v, k, fs);
         case "bold":
           return (
             <Text key={k} style={{ fontFamily: fontFamily(i18n.locale, "bold") }}>
-              {inline(p.c, k)}
+              {inline(p.c, k, fs)}
             </Text>
           );
         case "italic":
           return (
             <Text key={k} style={{ fontStyle: "italic" }}>
-              {inline(p.c, k)}
+              {inline(p.c, k, fs)}
             </Text>
           );
         case "underline":
           return (
             <Text key={k} style={{ textDecorationLine: "underline" }}>
-              {inline(p.c, k)}
+              {inline(p.c, k, fs)}
             </Text>
           );
         case "strike":
           return (
             <Text key={k} style={{ textDecorationLine: "line-through" }}>
-              {inline(p.c, k)}
+              {inline(p.c, k, fs)}
             </Text>
           );
         case "spoiler":
           return (
             <Spoiler key={k} style={base}>
-              {inline(p.c, k)}
+              {inline(p.c, k, fs)}
             </Spoiler>
           );
         case "code":
@@ -231,6 +275,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
         case "emoji": {
           const url = emojiUrl(cdn, p.id);
           const id = p.id;
+          const { px: emojiSize, drop: emojiDrop } = emojiBox(fs);
           return url ? (
             // a tap shows it large with its name (web: EmojiPreview)
             <Pressable
@@ -287,7 +332,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
           accessibilityRole="header"
           style={[base, { fontFamily: fontFamily(i18n.locale, "semibold"), fontSize: size.size, lineHeight: size.line + (rtl ? 2 : 0) }, paragraphSideStyle(dir)]}
         >
-          {inline(b.c, `h${i}`)}
+          {inline(b.c, `h${i}`, size.size)}
           {last}
         </Text>
       );
@@ -297,7 +342,7 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
       const dir = textDirection(directionText(b.c), layout);
       return (
         <Text key={i} style={[base, { fontSize: typeScale.small.size, lineHeight: typeScale.small.line + (rtl ? 2 : 0), color: palette.muted }, paragraphSideStyle(dir)]}>
-          {inline(b.c, `s${i}`)}
+          {inline(b.c, `s${i}`, typeScale.small.size)}
           {last}
         </Text>
       );

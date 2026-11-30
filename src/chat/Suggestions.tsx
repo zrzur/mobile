@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel, Client } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { memo, useMemo } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -10,6 +10,8 @@ import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { searchEmoji } from "@/ui/emoji/data";
+import { isRegionalIndicator, UNICODE_ZWNJ } from "@/ui/emoji/twemoji";
+import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 import { customEmoji, MASS_MENTIONS, type MassMention, mentionChannel, mentionRole, mentionUser, rank, type Trigger } from "./autocomplete";
 import { type BuiltinCommand, builtinMatches } from "./format/builtinCommands";
@@ -72,7 +74,7 @@ export function suggestionsFor(client: Client, channel: Channel, trigger: Trigge
       if (e.name.toLowerCase().startsWith(needle)) out.push({ kind: "emoji", key: `c:${e.id}`, name: e.name, url: cdn ? `${cdn}/emojis/${e.id}` : undefined, insert: customEmoji(e.id) });
     }
   }
-  for (const d of searchEmoji(needle, LIMIT)) out.push({ kind: "emoji", key: `u:${d.emoji}`, name: d.shorthands[0], text: d.emoji, insert: d.emoji });
+  for (const d of searchEmoji(needle, LIMIT)) out.push({ kind: "emoji", key: `u:${d.emoji}`, name: d.shorthands[0], text: d.emoji, insert: isRegionalIndicator(d.emoji) ? UNICODE_ZWNJ + d.emoji : d.emoji });
   return out.slice(0, LIMIT + 2);
 }
 
@@ -139,7 +141,9 @@ export const Suggestions = memo(function Suggestions({ channel, trigger, onPick 
             ) : s.url ? (
               <Image source={{ uri: s.url }} style={{ width: 24, height: 24 }} contentFit="contain" cachePolicy="memory-disk" />
             ) : (
-              <Text style={{ fontSize: 20, width: 24, textAlign: "center" }}>{s.text}</Text>
+              <View style={{ width: 24, alignItems: "center" }}>
+                <UnicodeEmoji emoji={s.text ?? ""} size={20} />
+              </View>
             )}
             {s.kind === "builtin" ? (
               <>

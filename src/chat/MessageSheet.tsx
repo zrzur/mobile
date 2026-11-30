@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -26,6 +26,7 @@ import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFil
 import { sheetFiles } from "./rich/sheetFiles";
 import { MessageApps } from "@/chat/interactions";
 import { radius } from "@/theme/tokens";
+import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 /** Run once the sheet has slid away: one modal at a time (iOS drops a modal opened while another closes) */
 export function afterSheet(fn: () => void) {
@@ -264,7 +265,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
                   transform: [{ scale: pressed ? 0.92 : 1 }],
                 })}
               >
-                <Text style={{ fontSize: 24 }}>{emoji}</Text>
+                <UnicodeEmoji emoji={emoji} size={24} />
               </Pressable>
             ))}
             {actions.onReactMore ? (

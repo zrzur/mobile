@@ -1,8 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
-import { Image } from "expo-image";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -13,26 +12,14 @@ import { autoDirStyle } from "@/ui/kit/bidi";
 import { haptics } from "@/ui/kit/haptics";
 import { useOpenProfile } from "@/ui/profile/store";
 
-import { emojiUrl } from "../MessageContent";
 import { RText, RichSheet, SheetButton, withAlpha } from "../rich/parts";
-import { canRemove, isCustomEmoji, pickGroup, reactionGroups, reactionPath } from "./logic";
+import { canRemove, pickGroup, reactionGroups, reactionPath } from "./logic";
+import { ReactionEmoji } from "./ReactionEmoji";
+import { dropPackMarks } from "@/ui/emoji/twemoji";
 import { radius } from "@/theme/tokens";
 
 /** Run once the sheet has slid away (one modal at a time on iOS) */
 const afterSheet = (fn: () => void) => setTimeout(fn, 280);
-
-function ReactionEmoji({ emoji, size }: { emoji: string; size: number }) {
-  const client = useClient();
-  const cdn = client.configuration?.features?.autumn?.url;
-  if (isCustomEmoji(emoji)) {
-    return <Image source={{ uri: emojiUrl(cdn, emoji) }} style={{ width: size, height: size }} contentFit="contain" cachePolicy="memory-disk" />;
-  }
-  return (
-    <Text style={{ fontSize: size - 2, lineHeight: size }} allowFontScaling={false}>
-      {emoji}
-    </Text>
-  );
-}
 
 /**
  * Who reacted (gap row 37; the web shows it in a tooltip on hover): a hold
@@ -118,7 +105,7 @@ export function WhoReactedSheet({ message, emoji, selfId, serverId, onClose }: {
                 key={g.emoji}
                 testID={`who-reacted-tab-${g.emoji}`}
                 accessibilityRole="tab"
-                accessibilityLabel={`${g.emoji} ${g.users.length}`}
+                accessibilityLabel={`${dropPackMarks(g.emoji)} ${g.users.length}`}
                 accessibilityState={{ selected: on }}
                 onPress={() => {
                   haptics.selection();

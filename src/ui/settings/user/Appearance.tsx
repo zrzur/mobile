@@ -13,21 +13,28 @@ import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
 import { Segmented, StackRow } from "./userParts";
 import { radius } from "@/theme/tokens";
+import { type EmojiStyle, setEmojiStyle, useEmojiStyle } from "@/ui/emoji/emojiStyle";
+import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
+
+/** The emoji the web shows beside its emoji style choice */
+const EMOJI_SAMPLE = ["😀", "❤️", "👋🏽", "🎮", "🎉"];
 
 /** A device with 4 GB or more counts as strong enough for animations */
 const STRONG_DEVICE = (Device.totalMemory ?? 0) >= 4 * 1024 ** 3;
 
 /**
  * Appearance (web: AppearanceMenu), kept on this device. On the phone:
- * theme presets, mode, accent colour and the two animation switches. The
- * web's layout/text sliders, fonts, emoji packs, saved themes and the
- * per-area animation editor are desktop tools and are left out (spec §12).
+ * theme presets, mode, accent colour, the emoji style and the two
+ * animation switches. The web's layout/text sliders, fonts, saved themes
+ * and the per-area animation editor are desktop tools and are left out
+ * (spec §12).
  */
 export function AppearancePage() {
   const { t } = useLingui();
   const { palette, appearance, setAppearance } = useTheme();
   const [deviceReduce, setDeviceReduce] = useState(false);
   const [haptic, setHaptic] = useHapticsSetting();
+  const emojiStyle = useEmojiStyle();
 
   useEffect(() => {
     let live = true;
@@ -119,6 +126,28 @@ export function AppearancePage() {
                 );
               })}
             </View>
+          </StackRow>
+        </RowGroup>
+      </SettingsSection>
+
+      <SettingsSection title={t`Emoji`}>
+        <RowGroup>
+          <StackRow first icon="smiley" title={t`Emoji style`}>
+            {/* web EmojiSample: the emoji in the chosen style */}
+            <View testID="emoji-style-sample" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {EMOJI_SAMPLE.map((emoji) => (
+                <UnicodeEmoji key={emoji} emoji={emoji} size={24} />
+              ))}
+            </View>
+            <Segmented<EmojiStyle>
+              label={t`Emoji style`}
+              value={emojiStyle}
+              onChange={setEmojiStyle}
+              options={[
+                { value: "system", label: t`Your device's emoji` },
+                { value: "twemoji", label: t`Twitter emoji` },
+              ]}
+            />
           </StackRow>
         </RowGroup>
       </SettingsSection>
