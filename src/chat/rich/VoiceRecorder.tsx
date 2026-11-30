@@ -3,6 +3,7 @@ import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } 
 import { File } from "expo-file-system";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Animated, AppState, Linking, Pressable, View } from "react-native";
+import Reanimated, { FadeIn } from "react-native-reanimated";
 
 import { callActive, playback, prepareAudio } from "@/media/playback";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -11,6 +12,7 @@ import { Icon } from "@/ui/Icon";
 import { RText, withAlpha } from "./parts";
 import { fileNameOf, MAX_VOICE_SECONDS, MIN_VOICE_SECONDS, WAVEFORM_BARS, mediaTime, meteringToLevel, pushLevel, VOICE_PREFIX, voiceRenameTo } from "./voice";
 import { haptics } from "@/ui/kit/haptics";
+import { useReduceMotion } from "@/ui/kit/motion";
 import { radius } from "@/theme/tokens";
 
 /** A finished recording, ready for `client.uploadFile("attachments", file)` */
@@ -86,16 +88,18 @@ function Dot({ paused }: { paused: boolean }) {
 }
 
 /**
- * The recording bar shown above the message box (web VoiceRecorder): live
+ * The recorder (web VoiceRecorder): live
  * level meter, timer, discard and send. Recording starts as soon as it
  * opens; the microphone is released whenever it closes. Stops at five
  * minutes ("Limit reached"). With `held`, it is a hold-to-record: letting
- * go (`held` turning false) sends.
+ * go (`held` turning false) sends. `docked`: in the message box's place,
+ * with its size and look (web data-docked), fading in over 140 ms.
  */
 export function VoiceRecorder({
   onSend,
   onClose,
   held,
+  docked,
 }: {
   /** the recording, at least half a second long */
   onSend: (file: VoiceFile) => void;
@@ -103,9 +107,12 @@ export function VoiceRecorder({
   onClose: () => void;
   /** hold-to-record: true while the finger is down; false sends */
   held?: boolean;
+  /** in the message box's place, with its size and look */
+  docked?: boolean;
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
+  const reduceMotion = useReduceMotion();
   const recorder = useAudioRecorder(OPTIONS);
   const [state, setState] = useState<State>("starting");
   const [seconds, setSeconds] = useState(0);
@@ -238,22 +245,45 @@ export function VoiceRecorder({
   const active = state === "recording" || state === "limit" || state === "stopped";
 
   return (
-    <View
+    <Reanimated.View
       testID="voice-recorder"
       accessibilityLabel={t`Voice message`}
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 10,
-        marginBottom: 8,
-        paddingVertical: 2,
-        paddingHorizontal: 4,
-        minHeight: 48,
-        borderRadius: radius.lg,
-        borderWidth: 1,
-        borderColor: palette.borderSubtle,
-        backgroundColor: palette.field,
-      }}
+      entering={docked && !reduceMotion ? FadeIn.duration(140) : undefined}
+      style={
+        docked
+          ? {
+              // the message box's card: 56 px, radius 12, its border, fill and lift (web .z-recorder[data-docked])
+              flex: 1,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+              minHeight: 56,
+              paddingVertical: 5,
+              paddingStart: 5,
+              paddingEnd: 5,
+              borderRadius: radius.card,
+              borderWidth: 1,
+              borderColor: palette.borderSoft,
+              backgroundColor: palette.field,
+              shadowColor: palette.shadow,
+              shadowOpacity: palette.dark ? 0.25 : 0.08,
+              shadowRadius: 12,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          : {
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 10,
+              marginBottom: 8,
+              paddingVertical: 2,
+              paddingHorizontal: 4,
+              minHeight: 48,
+              borderRadius: radius.lg,
+              borderWidth: 1,
+              borderColor: palette.borderSubtle,
+              backgroundColor: palette.field,
+            }
+      }
     >
       <Pressable
         testID="voice-discard"
@@ -325,12 +355,12 @@ export function VoiceRecorder({
           </View>
         )}
       </Pressable>
-    </View>
+    </Reanimated.View>
   );
 }
 
 /**
- * The microphone button for the composer: a tap opens the recording bar
+ * The microphone button for the composer: a tap opens the recorder
  * (as the web), a long press records while held and sends on release.
  * Keep it mounted while recording so the release reaches it.
  */

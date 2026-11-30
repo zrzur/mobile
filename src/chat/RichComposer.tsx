@@ -9,17 +9,18 @@ import { useNow } from "@/ui/events/useNow";
 import { Composer, type ComposerAction, type ComposerTools } from "./Composer";
 import { canCreatePoll, canRecordVoice, canSendGifs, GifPickerSheet, PollCreateSheet, VoiceRecordButton, VoiceRecorder } from "./rich";
 
-type Props = Omit<ComponentProps<typeof Composer>, "actions" | "accessory" | "idleButton" | "onTools"> & { channel: Channel };
+type Props = Omit<ComponentProps<typeof Composer>, "actions" | "accessory" | "replacement" | "idleButton" | "onTools"> & { channel: Channel };
 
 /**
  * The message box with the rich parts (web Composition on a phone): the GIF
  * picker, "Voice message" and "Create poll" as tiles of the "+" panel (in
- * the web's order), the recording bar above the box. Each shows only where the web shows it:
+ * the web's order), the recorder in the message box's place while recording
+ * (the box stays mounted under it, so the draft is kept). Each shows only where the web shows it:
  * GIFs need uploads and embeds; polls need polls on, rich content, no
  * timeout, and Manage Messages in an announcement channel; voice needs
  * uploads. A voice note goes with the text in the box, as on the web.
  * With nothing typed or attached, the microphone takes Send's place: a tap
- * opens the recording bar, a hold records until the finger lifts and sends.
+ * opens the recorder, a hold records until the finger lifts and sends.
  */
 export function RichComposer(props: Props) {
   const { t } = useLingui();
@@ -84,7 +85,7 @@ export function RichComposer(props: Props) {
         idleButton={
           rules?.voice && !editing ? (
             <VoiceRecordButton
-              // the bar is open from a tap: its own Send and Discard finish it
+              // the recorder is open from a tap: its own Send and Discard finish it
               disabled={!!rec && !rec.held}
               onStart={(how) => {
                 tools.current?.closePanel();
@@ -97,9 +98,10 @@ export function RichComposer(props: Props) {
         onTools={(next) => {
           tools.current = next;
         }}
-        accessory={
+        replacement={
           rec ? (
             <VoiceRecorder
+              docked
               held={rec.held}
               onClose={() => setRec(null)}
               onSend={(file) => {

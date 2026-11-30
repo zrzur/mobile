@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { memo, useMemo, useState } from "react";
-import { Platform, Pressable, Text, type TextStyle, View } from "react-native";
+import { Platform, Pressable, ScrollView, Text, type TextStyle, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { fontFamily } from "@/theme/fonts";
@@ -18,11 +18,14 @@ import { type Block, type Inline, isEmojiOnly, parseMessage } from "./markdown";
 import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
-import { radius } from "@/theme/tokens";
+import { radius, type TypeStyle, type as typeScale } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 
 import { roleInk } from "./nameInk";
+import { CodeBlock } from "./format/CodeBlock";
+import { requestCommand } from "./format/commandRequest";
+import { formatTimestamp, type TimestampFormat, timestampTitle, useRelativeClock } from "./format/timestamps";
 
 /** The CDN address of a custom emoji (its own file, so sheets can use it without a require cycle) */
 export { emojiUrl };
@@ -48,13 +51,29 @@ const PILL_HEIGHT = 22;
  * the mention tint, radius 12, 2 px before and 6 px after, a 16 px mark
  * (picture, role dot or channel sign) and the name in 600, no "@" or "#".
  */
-function MentionPill({ label, color, drop, onPress, children }: { label: string; color: string; drop: number; onPress?: () => void; children: React.ReactNode }) {
+function MentionPill({
+  label,
+  color,
+  drop,
+  onPress,
+  hint,
+  children,
+}: {
+  label: string;
+  color: string;
+  drop: number;
+  onPress?: () => void;
+  hint?: string;
+  /** the 16 px mark; none (a command) starts the words 6 px in */
+  children?: React.ReactNode;
+}) {
   const { i18n } = useLingui();
   const { palette } = useTheme();
   return (
     <Pressable
       accessibilityRole={onPress ? "button" : "text"}
       accessibilityLabel={label}
+      accessibilityHint={hint}
       disabled={!onPress}
       onPress={onPress}
       style={({ pressed }) => ({
@@ -62,7 +81,7 @@ function MentionPill({ label, color, drop, onPress, children }: { label: string;
         flexDirection: "row",
         alignItems: "center",
         gap: 4,
-        paddingStart: 2,
+        paddingStart: children ? 2 : 6,
         paddingEnd: 6,
         borderRadius: radius.card,
         backgroundColor: palette.mentionPill,
@@ -81,11 +100,42 @@ function MentionPill({ label, color, drop, onPress, children }: { label: string;
 }
 
 /**
+ * `<t:…>` in a message (web plugins/timestamps.tsx): the moment in the
+ * reader's language and time zone, on the inline-code chip; relative times
+ * follow one shared clock. A tap shows the full moment (the web's tooltip).
+ */
+function Timestamp({ seconds, format, locale }: { seconds: number; format: TimestampFormat; locale: string }) {
+  const { palette } = useTheme();
+  const [full, setFull] = useState(false);
+  useRelativeClock(format === "R" && !full);
+  const title = timestampTitle(seconds, locale);
+  const text = full ? title : formatTimestamp(seconds, format, locale);
+  return (
+    <Text accessibilityLabel={title} onPress={() => setFull((v) => !v)} style={{ backgroundColor: palette.codeBg, color: palette.codeFg }}>
+      {`\u2009${isolate(text)}\u2009`}
+    </Text>
+  );
+}
+
+/** Heading sizes: the web's 2em, 1.6em, 1.4em, 1.2em, 1em and 0.8em of 16 px, on the type scale */
+const HEADINGS: Record<1 | 2 | 3 | 4 | 5 | 6, TypeStyle> = {
+  1: typeScale.display,
+  2: typeScale.headline,
+  3: typeScale.title,
+  4: typeScale.heading,
+  5: { size: 16, line: 24 },
+  6: typeScale.small,
+};
+
+/** How far a list moves in per level (web: padding-inline-start 1.5em) */
+const LIST_INDENT = 24;
+
+/**
  * A message's text, as the web shows it: 16 px, line-height 1.5 (1.625 in
  * Arabic), mentions as pills, custom emoji as images.
  */
 export const MessageContent = memo(function MessageContent({ content, edited, serverId }: { content: string; edited?: string; serverId?: string }) {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const openProfile = useOpenProfile();
   const { palette } = useTheme();
   const client = useClient();
@@ -203,6 +253,20 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
               {isolate(p.label ?? p.url)}
             </Text>
           );
+        case "everyone":
+        case "here":
+          // web mentions.tsx: an "@" mark and the word, in the mention pill
+          return (
+            <MentionPill key={k} drop={pillDrop} label={p.t} color={palette.mentionText}>
+              <Icon name="at" size="md" color={palette.mentionText} />
+            </MentionPill>
+          );
+        case "command":
+          return (
+            <MentionPill key={k} drop={pillDrop} label={`/${p.name}`} color={palette.mentionText} hint={t`Use this command`} onPress={() => requestCommand(p.name, p.id)} />
+          );
+        case "time":
+          return <Timestamp key={k} seconds={p.seconds} format={p.format} locale={i18n.locale} />;
       }
     });
 
@@ -211,17 +275,78 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
     lines.flatMap((line, l) => (l === 0 ? inline(line, `${key}-${l}`) : ["\n", ...inline(line, `${key}-${l}`)]));
 
   const block = (b: Block, i: number) => {
-    if (b.t === "codeblock") {
+    if (b.t === "codeblock") return <CodeBlock key={i} code={b.v} lang={b.lang} />;
+    const last = edited && i === blocks.length - 1 ? <Text style={{ fontSize: 12, color: palette.muted }}>{` ${edited}`}</Text> : null;
+    if (b.t === "heading") {
+      // web h1 to h6: 600, each block in its own direction
+      const size = HEADINGS[b.level];
+      const dir = textDirection(directionText(b.c), layout);
       return (
-        // web Codeblock: the same dark block in both themes, radius 10, as wide as its lines
-        <View key={i} style={{ backgroundColor: palette.codeBg, borderRadius: radius.md, padding: 8, marginVertical: 4, alignSelf: "flex-start", maxWidth: "100%" }}>
-          <Text selectable style={[{ fontFamily: "monospace", fontSize: 13, lineHeight: 19, color: palette.codeFg }, paragraphSideStyle("ltr")]}>
-            {b.v}
+        <Text
+          key={i}
+          accessibilityRole="header"
+          style={[base, { fontFamily: fontFamily(i18n.locale, "semibold"), fontSize: size.size, lineHeight: size.line + (rtl ? 2 : 0) }, paragraphSideStyle(dir)]}
+        >
+          {inline(b.c, `h${i}`)}
+          {last}
+        </Text>
+      );
+    }
+    if (b.t === "subtext") {
+      // web `-# text`: 0.8125em, line-height 1.375, muted
+      const dir = textDirection(directionText(b.c), layout);
+      return (
+        <Text key={i} style={[base, { fontSize: typeScale.small.size, lineHeight: typeScale.small.line + (rtl ? 2 : 0), color: palette.muted }, paragraphSideStyle(dir)]}>
+          {inline(b.c, `s${i}`)}
+          {last}
+        </Text>
+      );
+    }
+    if (b.t === "item") {
+      // web lists: the mark outside the text, 1.5em in per level; disc, then circle; numbers count on from the first
+      const dir = textDirection(directionText(b.c), layout);
+      const sameSide = dir === layout;
+      const mark = b.ordered ? `${b.n ?? 1}.` : b.depth === 0 ? "\u2022" : "\u25E6";
+      return (
+        <View key={i} style={{ flexDirection: sameSide ? "row" : "row-reverse", ...(sameSide ? { paddingStart: b.depth * LIST_INDENT } : { paddingEnd: b.depth * LIST_INDENT }) }}>
+          <Text style={[base, { minWidth: LIST_INDENT, paddingEnd: sameSide ? 4 : 0, paddingStart: sameSide ? 0 : 4, textAlign: "center" }]} importantForAccessibility="no">
+            {mark}
+          </Text>
+          <Text style={[base, { flex: 1 }, paragraphSideStyle(dir)]}>
+            {inline(b.c, `l${i}`)}
+            {last}
           </Text>
         </View>
       );
     }
-    const last = edited && i === blocks.length - 1 ? <Text style={{ fontSize: 12, color: palette.muted }}>{` ${edited}`}</Text> : null;
+    if (b.t === "table") {
+      // web table: 1 px outline borders, header cells in 600; wider than the message, it scrolls sideways
+      const columns = b.head.map((head, c) => [head, ...b.rows.map((row) => row[c] ?? [])]);
+      return (
+        <ScrollView key={i} horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 4, alignSelf: "flex-start", maxWidth: "100%" }}>
+          <View style={{ flexDirection: "row", borderWidth: 1, borderColor: palette.borderStrong }}>
+            {columns.map((cellsOf, c) => (
+              <View key={c} style={{ borderStartWidth: c ? 1 : 0, borderColor: palette.borderStrong }}>
+                {cellsOf.map((cell, r) => (
+                  <View key={r} style={{ minHeight: 32, paddingHorizontal: 8, paddingVertical: 4, justifyContent: "center", borderTopWidth: r ? 1 : 0, borderColor: palette.borderStrong }}>
+                    <Text
+                      numberOfLines={1}
+                      style={[
+                        base,
+                        r === 0 ? { fontFamily: fontFamily(i18n.locale, "semibold") } : null,
+                        { textAlign: b.align[c] === "center" ? "center" : b.align[c] === "end" ? (layout === "rtl" ? "left" : "right") : undefined },
+                      ]}
+                    >
+                      {inline(cell, `t${i}-${c}-${r}`)}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            ))}
+          </View>
+        </ScrollView>
+      );
+    }
     if (b.t === "quote") {
       // web: the blockquote has dir="auto", so its bar sits on the side the quote starts from
       const dir = textDirection(directionText(b.c), layout);
@@ -260,9 +385,24 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
     );
   };
 
+  // list items next to each other form one list
+  const groups: number[][] = [];
+  blocks.forEach((b, at) => {
+    const previous = groups[groups.length - 1];
+    if (b.t === "item" && previous && blocks[previous[0]].t === "item") previous.push(at);
+    else groups.push([at]);
+  });
+
   return (
     <View style={{ gap: 4 }}>
-      {blocks.map(block)}
+      {groups.map((group) =>
+        group.length === 1 && blocks[group[0]].t !== "item" ? (
+          block(blocks[group[0]], group[0])
+        ) : (
+          // the items of one list sit together, without the gap between blocks
+          <View key={`list-${group[0]}`}>{group.map((at) => block(blocks[at], at))}</View>
+        ),
+      )}
       {preview ? <EmojiPreviewSheet id={preview} onClose={() => setPreview(null)} /> : null}
     </View>
   );

@@ -1,11 +1,16 @@
 /**
  * A small, fast parser for the message text Zrzur sends: enough to show
- * messages the way the web app does, without a heavy markdown library.
+ * messages the way the web app does (remark + remark-gfm + its Discord-style
+ * plugins and sanitise.ts), without a heavy markdown library.
  *
- * Blocks: ```code```, > quote, plain lines.
+ * Blocks: ```code```, > quote (lines next to each other are one quote),
+ * `>>> ` (quotes the rest of the message), # to ###### headings, `-# small
+ * text`, bulleted (- or *) and numbered (1. or 1)) lists, | tables |, plain lines.
  * Inline: **bold**, *italic* / _italic_, __underline__, ~~strike~~, `code`,
- * ||spoiler||, <@user>, <@&role>, <#channel>, :custom emoji id:, links.
+ * ||spoiler||, <@user>, <@&role> / <%role>, @everyone, @here (@online),
+ * <#channel>, </command:id>, <t:seconds:format>, :custom emoji id:, links.
  */
+import { type TimestampFormat, timestampFormat, timestampSeconds } from "./format/timestamps";
 
 export type Inline =
   | { t: "text"; v: string }
@@ -14,12 +19,29 @@ export type Inline =
   | { t: "user"; id: string }
   | { t: "role"; id: string }
   | { t: "channel"; id: string }
+  /** @everyone, and @here (or the older @online) for the members who are online */
+  | { t: "everyone" | "here" }
+  /** `</name sub:id>`: a bot command, tapped to use it */
+  | { t: "command"; name: string; id: string }
+  /** `<t:seconds:format>`: a moment in the reader's time zone */
+  | { t: "time"; seconds: number; format: TimestampFormat }
   | { t: "emoji"; id: string }
   | { t: "link"; url: string; label?: string };
 
+/**
+ * Every block but a code block has `c`: its text as inline pieces, so a
+ * place that draws text only (a bio, a preview) can show any block.
+ */
 export type Block =
   | { t: "para"; c: Inline[] }
   | { t: "quote"; c: Inline[] }
+  | { t: "heading"; level: 1 | 2 | 3 | 4 | 5 | 6; c: Inline[] }
+  /** `-# text`: a small, muted line (lines next to each other are one block) */
+  | { t: "subtext"; c: Inline[] }
+  /** one list item; `n` is the number an ordered item shows, `depth` how far it is nested (0 to 2) */
+  | { t: "item"; ordered: boolean; n?: number; depth: number; c: Inline[] }
+  /** a table: `c` is every cell on one line, for places that draw text only */
+  | { t: "table"; head: Inline[][]; rows: Inline[][][]; align: ("start" | "center" | "end" | undefined)[]; c: Inline[] }
   | { t: "codeblock"; lang?: string; v: string };
 
 const PAIRS: [string, "bold" | "underline" | "strike" | "spoiler" | "italic"][] = [
@@ -31,8 +53,41 @@ const PAIRS: [string, "bold" | "underline" | "strike" | "spoiler" | "italic"][] 
   ["_", "italic"],
 ];
 
-const TOKEN =
-  /<@&([0-9A-Z]{26})>|<@([0-9A-Z]{26})>|<#([0-9A-Z]{26})>|:([0-9A-Z]{26}):|\[([^\]\n]{1,200})\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]+[^\s<.,:;"')\]!?])/;
+const ULID = "[0-9A-Z]{26}";
+
+const TOKEN = new RegExp(
+  [
+    `<@&(${ULID})>`, // 1 role
+    `<%(${ULID})>`, // 2 role, as the web writes it
+    `<@(${ULID})>`, // 3 user
+    `<#(${ULID})>`, // 4 channel
+    `:(${ULID}):`, // 5 custom emoji
+    `<\\/([\\p{Ll}\\p{Lo}\\p{N}_-]{1,32}(?: [\\p{Ll}\\p{Lo}\\p{N}_-]{1,32}){0,2}):(${ULID})>`, // 6, 7 command
+    `<t:([0-9]+)(?::(\\w))?>`, // 8, 9 timestamp
+    `(@everyone|@here|@online)`, // 10 mass mention
+    `\\[([^\\]\\n]{1,200})\\]\\((https?:\\/\\/[^\\s)]+)\\)`, // 11, 12 labelled link
+    `<(https?:\\/\\/[^\\s>]+)>`, // 13 link in <> (no preview on the web)
+    `(https?:\\/\\/[^\\s<]+[^\\s<.,:;"')\\]!?])`, // 14 bare link
+  ].join("|"),
+  "u",
+);
+
+/** The inline piece for a token match */
+function tokenPiece(m: RegExpExecArray): Inline {
+  if (m[1] || m[2]) return { t: "role", id: (m[1] || m[2])! };
+  if (m[3]) return { t: "user", id: m[3] };
+  if (m[4]) return { t: "channel", id: m[4] };
+  if (m[5]) return { t: "emoji", id: m[5] };
+  if (m[6] && m[7]) return { t: "command", name: m[6], id: m[7] };
+  if (m[8] !== undefined) {
+    // a number that is no real moment stays as the text that was written
+    const seconds = timestampSeconds(m[8]);
+    return seconds === undefined ? { t: "text", v: m[0] } : { t: "time", seconds, format: timestampFormat(m[9]) };
+  }
+  if (m[10]) return { t: m[10] === "@everyone" ? "everyone" : "here" };
+  if (m[11] && m[12]) return { t: "link", url: m[12], label: m[11] };
+  return { t: "link", url: (m[13] || m[14])! };
+}
 
 /** Parse one line (or quote body) into inline pieces */
 export function parseInline(text: string, depth = 0): Inline[] {
@@ -41,6 +96,13 @@ export function parseInline(text: string, depth = 0): Inline[] {
   const flush = () => {
     if (buffer) out.push({ t: "text", v: buffer });
     buffer = "";
+  };
+  const push = (piece: Inline) => {
+    if (piece.t === "text") buffer += piece.v;
+    else {
+      flush();
+      out.push(piece);
+    }
   };
   let i = 0;
   while (i < text.length) {
@@ -54,7 +116,7 @@ export function parseInline(text: string, depth = 0): Inline[] {
         continue;
       }
     }
-    if (text[i] === "\\" && i + 1 < text.length && /[*_~|`\\<:[]/.test(text[i + 1])) {
+    if (text[i] === "\\" && i + 1 < text.length && /[*_~|`\\<:[@#>-]/.test(text[i + 1])) {
       buffer += text[i + 1];
       i += 2;
       continue;
@@ -78,50 +140,185 @@ export function parseInline(text: string, depth = 0): Inline[] {
       }
     }
     if (matched) continue;
-    const rest = text.slice(i);
-    const m = TOKEN.exec(rest);
-    if (m && m.index === 0) {
-      flush();
-      if (m[1]) out.push({ t: "role", id: m[1] });
-      else if (m[2]) out.push({ t: "user", id: m[2] });
-      else if (m[3]) out.push({ t: "channel", id: m[3] });
-      else if (m[4]) out.push({ t: "emoji", id: m[4] });
-      else if (m[5] && m[6]) out.push({ t: "link", url: m[6], label: m[5] });
-      else if (m[7]) out.push({ t: "link", url: m[7] });
-      i += m[0].length;
-      continue;
+    const c = text[i];
+    // tokens start with one of these; anything else is plain text
+    if (c === "<" || c === ":" || c === "@" || c === "[" || c === "h") {
+      const m = TOKEN.exec(text.slice(i));
+      if (m && m.index === 0) {
+        push(tokenPiece(m));
+        i += m[0].length;
+        continue;
+      }
     }
-    buffer += text[i];
+    buffer += c;
     i++;
   }
   flush();
   return out;
 }
 
+const HEADING = /^ {0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$/;
+const SUBTEXT = /^-#[ \t]+(.*)$/;
+const BULLET = /^( *)[-*][ \t]+(\S.*)$/;
+const NUMBERED = /^( *)(\d{1,9})[.)][ \t]+(\S.*)$/;
+const QUOTE = /^[ \t]*>(?!>>[ \t])[ \t]?(.*)$/;
+const QUOTE_REST = /^[ \t]*>>>[ \t]+(.*)$/;
+const TABLE_RULE = /^[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/;
+
+/** The cells of a table row (`| a | b |` or `a | b`) */
+function cells(line: string): string[] {
+  let row = line.trim();
+  if (row.startsWith("|")) row = row.slice(1);
+  if (row.endsWith("|") && !row.endsWith("\\|")) row = row.slice(0, -1);
+  return row.split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, "|"));
+}
+
+/** Split text outside code blocks into blocks */
+function textBlocks(text: string, blocks: Block[], state: { quoting: boolean }) {
+  const lines = text.split("\n");
+  let para: string[] = [];
+  let quote: string[] | null = null;
+  let small: string[] | null = null;
+  /** the last list item, while more lines may continue it */
+  let item: { block: Extract<Block, { t: "item" }>; lines: string[] } | null = null;
+  /** numbers of ordered lists by depth, while a list goes on */
+  let counters: (number | undefined)[] = [];
+
+  const flushPara = () => {
+    if (para.length) blocks.push({ t: "para", c: parseInline(para.join("\n")) });
+    para = [];
+  };
+  const flushQuote = () => {
+    if (quote) blocks.push({ t: "quote", c: parseInline(quote.join("\n")) });
+    quote = null;
+  };
+  const flushSmall = () => {
+    if (small) blocks.push({ t: "subtext", c: parseInline(small.join("\n")) });
+    small = null;
+  };
+  const flushItem = () => {
+    if (item) item.block.c = parseInline(item.lines.join("\n"));
+    item = null;
+  };
+  const flushAll = () => {
+    flushPara();
+    flushQuote();
+    flushSmall();
+    flushItem();
+  };
+
+  for (let l = 0; l < lines.length; l++) {
+    const line = lines[l];
+    if (state.quoting) {
+      (quote ??= []).push(line);
+      continue;
+    }
+    const rest = QUOTE_REST.exec(line);
+    if (rest) {
+      // `>>> `: this line and every line after it are quoted (web sanitise quoteRest)
+      flushAll();
+      counters = [];
+      state.quoting = true;
+      quote = [rest[1]];
+      continue;
+    }
+    const q = QUOTE.exec(line);
+    if (q) {
+      if (!quote) flushAll();
+      counters = [];
+      (quote ??= []).push(q[1]);
+      continue;
+    }
+    flushQuote();
+
+    const s = SUBTEXT.exec(line);
+    if (s) {
+      if (!small) {
+        flushPara();
+        flushItem();
+      }
+      counters = [];
+      (small ??= []).push(s[1]);
+      continue;
+    }
+    flushSmall();
+
+    const h = HEADING.exec(line);
+    if (h) {
+      flushAll();
+      counters = [];
+      blocks.push({ t: "heading", level: h[1].length as 1 | 2 | 3 | 4 | 5 | 6, c: parseInline(h[2]) });
+      continue;
+    }
+
+    const bullet = BULLET.exec(line);
+    const numbered = bullet ? null : NUMBERED.exec(line);
+    if (bullet || numbered) {
+      flushPara();
+      flushItem();
+      const indent = (bullet ?? numbered)![1].length;
+      const depth = Math.min(2, Math.floor(indent / 2));
+      counters = counters.slice(0, depth + 1);
+      let n: number | undefined;
+      if (numbered) {
+        // an ordered list counts on from its first number, whatever the next ones say (web --start-number)
+        n = counters[depth] === undefined ? Number(numbered[2]) : counters[depth]! + 1;
+        counters[depth] = n;
+      } else counters[depth] = undefined;
+      const block: Extract<Block, { t: "item" }> = { t: "item", ordered: !!numbered, depth, c: [] };
+      if (n !== undefined) block.n = n;
+      blocks.push(block);
+      item = { block, lines: [bullet ? bullet[2] : numbered![3]] };
+      continue;
+    }
+
+    // a table: a row of cells, then a row of dashes with as many cells
+    const next = lines[l + 1];
+    if (line.includes("|") && next !== undefined && TABLE_RULE.test(next) && next.includes("-")) {
+      const head = cells(line);
+      const rule = cells(next);
+      if (rule.length === head.length) {
+        flushAll();
+        counters = [];
+        const align = rule.map((r) => (r.startsWith(":") && r.endsWith(":") ? "center" : r.endsWith(":") ? "end" : r.startsWith(":") ? "start" : undefined));
+        const rows: Inline[][][] = [];
+        l += 2;
+        while (l < lines.length && lines[l].includes("|") && lines[l].trim()) {
+          const row = cells(lines[l]);
+          rows.push(head.map((_, i) => parseInline(row[i] ?? "")));
+          l++;
+        }
+        l--;
+        const headCells = head.map((cell) => parseInline(cell));
+        const flat = [headCells, ...rows].flatMap((row) => row.flatMap((cell, i) => (i ? [{ t: "text" as const, v: " " }, ...cell] : cell)));
+        blocks.push({ t: "table", head: headCells, rows, align, c: flat });
+        continue;
+      }
+    }
+
+    if (item) {
+      // a line right under a list item goes on with it; an empty line ends the list
+      if (line.trim()) {
+        item.lines.push(line.trim());
+        continue;
+      }
+      flushItem();
+      counters = [];
+    }
+    para.push(line);
+  }
+  flushAll();
+}
+
 /** Split a message into blocks */
 export function parseMessage(content: string): Block[] {
   const blocks: Block[] = [];
-  const fence = /```([a-zA-Z0-9_+-]*)\n?([\s\S]*?)```/g;
+  const fence = /```([a-zA-Z0-9_+#-]*)\n?([\s\S]*?)```/g;
+  const state = { quoting: false };
   let last = 0;
   let m: RegExpExecArray | null;
   const pushText = (text: string) => {
-    if (!text) return;
-    const lines = text.split("\n");
-    let para: string[] = [];
-    const flushPara = () => {
-      if (para.length) blocks.push({ t: "para", c: parseInline(para.join("\n")) });
-      para = [];
-    };
-    for (const line of lines) {
-      const quote = /^>\s?(.*)$/.exec(line);
-      if (quote) {
-        flushPara();
-        blocks.push({ t: "quote", c: parseInline(quote[1]) });
-      } else {
-        para.push(line);
-      }
-    }
-    flushPara();
+    if (text) textBlocks(text, blocks, state);
   };
   while ((m = fence.exec(content))) {
     pushText(content.slice(last, m.index).replace(/\n$/, ""));

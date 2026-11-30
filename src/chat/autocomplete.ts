@@ -1,11 +1,13 @@
 /**
  * Suggestions while typing (web: ui/directives/autoComplete.ts): `@` for
- * people and roles, `#` for channels, `:` for emoji. Picking one puts the
- * mention or emoji in place of what was typed.
+ * people, roles, @everyone and @here, `#` for channels, `:` for emoji, and
+ * `/` at the start for the app's own commands. Picking one puts the
+ * mention, emoji or command in place of what was typed.
  */
+import { builtinMatches } from "./format/builtinCommands";
 import { fold } from "./forward";
 
-export type Operator = "@" | "#" | ":";
+export type Operator = "@" | "#" | ":" | "/";
 
 export type Trigger = { operator: Operator; query: string; start: number; end: number };
 
@@ -24,6 +26,16 @@ export function findTrigger(text: string, cursor: number): Trigger | undefined {
   if (query.length > 32) return;
   const start = before.length - query.length - 1;
   return { operator, query, start, end: cursor };
+}
+
+/**
+ * The command word typed at the start (`/sh`), while the app's own commands
+ * (/shrug, /me…) match it; the bot commands have their own list
+ */
+export function slashTrigger(text: string): Trigger | undefined {
+  const m = /^\/(\S*)$/.exec(text);
+  if (!m || !builtinMatches(m[1]).length) return;
+  return { operator: "/", query: m[1], start: 0, end: text.length };
 }
 
 /** Replace the typed word with the pick; a space follows it */
@@ -56,6 +68,11 @@ export function rank<T>(items: Iterable<T>, query: string, names: (item: T) => (
 }
 
 export const mentionUser = (id: string) => `<@${id}>`;
-export const mentionRole = (id: string) => `<@&${id}>`;
+/** A role as the web writes it (`<%id>`; `<@&id>` is still read) */
+export const mentionRole = (id: string) => `<%${id}>`;
 export const mentionChannel = (id: string) => `<#${id}>`;
 export const customEmoji = (id: string) => `:${id}:`;
+
+/** @everyone and @here, for those who may ping them (Mention Everyone) */
+export const MASS_MENTIONS = ["everyone", "here"] as const;
+export type MassMention = (typeof MASS_MENTIONS)[number];

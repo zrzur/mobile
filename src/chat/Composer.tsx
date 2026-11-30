@@ -25,9 +25,12 @@ import { AText, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
 import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
 
-import { applyCompletion, findTrigger } from "./autocomplete";
+import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, typedCommand, useChannelCommands, type ApplicationCommand } from "./interactions";
+import { filterCommands } from "./interactions/logic";
+import { applyBuiltin, builtinCommand } from "./format/builtinCommands";
+import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
 import { commandName } from "./interactions/types";
 import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState, splitBySize } from "./limits";
@@ -489,8 +492,13 @@ function AddTile({ id, icon, label, onPress }: { id: string; icon: IconName; lab
  * Blocked states (timed out, announcement channel, no permission) show in
  * the box itself.
  *
+ * The app's own commands (/shrug, /me…) change the text as it is sent, and
+ * show in the list while the command word is typed (web builtinCommands).
+ *
  * Slots: `actions` adds tiles to the "+" panel, `accessory` draws above
- * the box (the voice recorder), `idleButton` takes Send's place while
+ * the box, `replacement` takes the box's place with its size and look (the
+ * voice recorder; the box stays mounted under it, so nothing typed is
+ * lost), `idleButton` takes Send's place while
  * there is nothing to send (the microphone), `onTools` hands the
  * composer's tools out.
  */
@@ -503,6 +511,7 @@ export function Composer({
   onSent,
   actions,
   accessory,
+  replacement,
   idleButton,
   onTools,
 }: {
@@ -514,6 +523,8 @@ export function Composer({
   onSent: () => void;
   actions?: ComposerAction[];
   accessory?: ReactNode;
+  /** drawn in the box's place, over it (web: the docked voice recorder) */
+  replacement?: ReactNode;
   /** drawn in Send's place while the box is empty and has no files (web: the microphone) */
   idleButton?: ReactNode;
   onTools?: (tools: ComposerTools) => void;
@@ -588,10 +599,19 @@ export function Composer({
   // slash commands: the list while the text is "/" and one word
   const query = !editing ? slashQuery(text) : undefined;
   const commands = useChannelCommands(client, rules?.shape, query !== undefined || text.startsWith("/") || commandSheet);
-  const trigger = useMemo(
+  const mentionTrigger = useMemo(
     () => (focused && query === undefined && selection.start === selection.end ? findTrigger(text, selection.end) : undefined),
     [focused, query, text, selection.start, selection.end],
   );
+  // the app's own commands while only the command word is typed (web CommandPicker builtins)
+  const builtinTrigger = useMemo(() => (focused && query !== undefined ? slashTrigger(text) : undefined), [focused, query, text]);
+  const trigger = builtinTrigger ?? mentionTrigger;
+  // the bots' list goes when it has nothing for the word and the app's commands do
+  const botMatches = useMemo(
+    () => (commands.list && query !== undefined ? filterCommands(commands.list.commands, query, (c) => commandName(c, i18n.locale)).length : undefined),
+    [commands.list, query, i18n.locale],
+  );
+  const showBotCommands = query !== undefined && focused && !(builtinTrigger && commands.status !== "loading" && commands.status !== "error" && !botMatches);
 
   // the keyboard's space under the box, frame by frame; the panel takes it when open
   const keyboard = useAnimatedKeyboard();
@@ -714,13 +734,16 @@ export function Composer({
     if (!editing && text.startsWith("/") && !extra.length && !files.length && commands.list) {
       const named = typedCommand(text, commands.list.commands, (c) => commandName(c, i18n.locale));
       if (named) return chooseCommand(named);
-      if (slashQuery(text) !== undefined && !slashNote) {
+      if (slashQuery(text) !== undefined && !slashNote && !builtinCommand(text)) {
         setSlashNote(t`No command has this name. Press Enter again to send it as a message.`);
         return;
       }
     }
     const withExtra = extra.length > 0 && !editing && !tooLong;
     if (!ready && !withExtra) return;
+    // the app's own commands change the text first; one that needs text and has none sends nothing
+    const own = editing ? undefined : applyBuiltin(text.trim());
+    if (own === "" && !extra.length) return;
     setError(null);
     if (editing) {
       setSaving(true);
@@ -738,7 +761,7 @@ export function Composer({
       return;
     }
     const all: OutboxFile[] = [...files, ...extra].slice(0, maxFiles).map((f) => ({ uri: f.uri, name: f.name, type: f.type, size: f.size, spoiler: (f as DraftFile).spoiler }));
-    const content = text.trim();
+    const content = own || text.trim();
     const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
     // the box empties at once; the message shows in the chat as "Sending…"
     setText("");
@@ -795,6 +818,22 @@ export function Composer({
   useEffect(() => {
     onTools?.(tools);
   });
+
+  // a command mention tapped in a message (web requestedCommand): its form opens, or the list shows it
+  const latest = useRef({ list: commands.list, chooseCommand, change });
+  useEffect(() => {
+    latest.current = { list: commands.list, chooseCommand, change };
+  });
+  useEffect(() => {
+    if (editing) return;
+    return onCommandRequest((request) => {
+      const { list, chooseCommand: choose, change: write } = latest.current;
+      const found = list?.commands.find((c) => c._id === request.id);
+      if (found) return choose(found);
+      write(`/${request.name}`);
+      input.current?.focus();
+    });
+  }, [editing]);
 
   /** The commands sheet (the "+" tile and the row button); typing "/" keeps the list above the box */
   function openCommands() {
@@ -901,11 +940,8 @@ export function Composer({
             </Pressable>
           </View>
         ) : null}
-        {query !== undefined && focused ? (
-          <CommandPicker load={commands} query={query} mediaUrl={client.configuration?.features?.autumn?.url} onPick={chooseCommand} />
-        ) : trigger ? (
-          <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} />
-        ) : null}
+        {showBotCommands ? <CommandPicker load={commands} query={query} mediaUrl={client.configuration?.features?.autumn?.url} onPick={chooseCommand} /> : null}
+        {trigger ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
         {accessory}
         {showPasteChip ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
@@ -942,152 +978,159 @@ export function Composer({
             {error ?? slashNote}
           </AText>
         ) : null}
-        <View
-          style={{
-            // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
-            minHeight: 56,
-            paddingVertical: 5,
-            paddingHorizontal: 5,
-            borderRadius: radius.card,
-            borderWidth: 1,
-            borderColor: focused ? palette.accent : palette.borderSoft,
-            backgroundColor: palette.field,
-            flexDirection: "row",
-            alignItems: "flex-end",
-            gap: 2,
-            shadowColor: palette.shadow,
-            shadowOpacity: palette.dark ? 0.25 : 0.08,
-            shadowRadius: 12,
-            shadowOffset: { width: 0, height: 4 },
-          }}
-        >
-          {blocked ? (
-            <>
-              <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                <Icon name="prohibit" size="lg" color={palette.muted} />
-              </View>
-              <AText testID="composer-blocked" variant="label" color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
-                {blocked === "timeout"
-                  ? t`You are timed out and can't send messages right now.`
-                  : blocked === "announcement"
-                    ? t`This is an announcement channel. Only people who can manage messages post here.`
-                    : t`You don't have permission to send messages in this channel.`}
-              </AText>
-            </>
-          ) : (
-            <>
-              {!editing ? (
-                <Pressable
-                  testID="composer-add"
-                  accessibilityRole="button"
-                  accessibilityLabel={adding ? t`Close` : t`Add`}
-                  accessibilityState={{ expanded: adding }}
-                  onPress={() => {
-                    haptics.selection();
-                    if (adding) {
-                      closePanel(true);
-                      input.current?.focus();
-                    } else openPanel();
-                  }}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
-                >
-                  <Icon name="plus" size="xl" color={palette.iconMuted} />
-                </Pressable>
-              ) : (
-                <View style={{ width: 8 }} />
-              )}
-              <TextInput
-                ref={input}
-                testID="composer-input"
-                value={text}
-                onChangeText={onChangeText}
-                onSelectionChange={(e) => setSelection(e.nativeEvent.selection)}
-                placeholder={placeholder}
-                placeholderTextColor={palette.muted}
-                accessibilityLabel={placeholder}
-                selectionColor={palette.accent}
-                cursorColor={palette.accent}
-                multiline
-                scrollEnabled
-                // a chat: Return starts a new line (iMessage); sentences start capitalised; the keyboard follows the theme
-                returnKeyType="default"
-                submitBehavior="newline"
-                autoCapitalize="sentences"
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                // a hardware keyboard in the web build: Enter sends, Shift+Enter starts a new line
-                onKeyPress={
-                  Platform.OS === "web"
-                    ? (e) => {
-                        const key = e.nativeEvent as unknown as { key: string; shiftKey?: boolean };
-                        if (key.key === "Enter" && !key.shiftKey) {
-                          (e as unknown as { preventDefault?: () => void }).preventDefault?.();
-                          void send();
+        <View>
+          <View
+            // while the recorder is in its place the box stays mounted (a held microphone keeps its touch) but unseen
+            importantForAccessibility={replacement ? "no-hide-descendants" : "auto"}
+            accessibilityElementsHidden={!!replacement}
+            style={{
+              opacity: replacement ? 0 : 1,
+              // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
+              minHeight: 56,
+              paddingVertical: 5,
+              paddingHorizontal: 5,
+              borderRadius: radius.card,
+              borderWidth: 1,
+              borderColor: focused ? palette.accent : palette.borderSoft,
+              backgroundColor: palette.field,
+              flexDirection: "row",
+              alignItems: "flex-end",
+              gap: 2,
+              shadowColor: palette.shadow,
+              shadowOpacity: palette.dark ? 0.25 : 0.08,
+              shadowRadius: 12,
+              shadowOffset: { width: 0, height: 4 },
+            }}
+          >
+            {blocked ? (
+              <>
+                <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+                  <Icon name="prohibit" size="lg" color={palette.muted} />
+                </View>
+                <AText testID="composer-blocked" variant="label" color={palette.fg2} style={{ flex: 1, paddingVertical: 12, paddingEnd: 8 }}>
+                  {blocked === "timeout"
+                    ? t`You are timed out and can't send messages right now.`
+                    : blocked === "announcement"
+                      ? t`This is an announcement channel. Only people who can manage messages post here.`
+                      : t`You don't have permission to send messages in this channel.`}
+                </AText>
+              </>
+            ) : (
+              <>
+                {!editing ? (
+                  <Pressable
+                    testID="composer-add"
+                    accessibilityRole="button"
+                    accessibilityLabel={adding ? t`Close` : t`Add`}
+                    accessibilityState={{ expanded: adding }}
+                    onPress={() => {
+                      haptics.selection();
+                      if (adding) {
+                        closePanel(true);
+                        input.current?.focus();
+                      } else openPanel();
+                    }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
+                  >
+                    <Icon name="plus" size="xl" color={palette.iconMuted} />
+                  </Pressable>
+                ) : (
+                  <View style={{ width: 8 }} />
+                )}
+                <TextInput
+                  ref={input}
+                  testID="composer-input"
+                  value={text}
+                  onChangeText={onChangeText}
+                  onSelectionChange={(e) => setSelection(e.nativeEvent.selection)}
+                  placeholder={placeholder}
+                  placeholderTextColor={palette.muted}
+                  accessibilityLabel={placeholder}
+                  selectionColor={palette.accent}
+                  cursorColor={palette.accent}
+                  multiline
+                  scrollEnabled
+                  // a chat: Return starts a new line (iMessage); sentences start capitalised; the keyboard follows the theme
+                  returnKeyType="default"
+                  submitBehavior="newline"
+                  autoCapitalize="sentences"
+                  keyboardAppearance={palette.dark ? "dark" : "light"}
+                  // a hardware keyboard in the web build: Enter sends, Shift+Enter starts a new line
+                  onKeyPress={
+                    Platform.OS === "web"
+                      ? (e) => {
+                          const key = e.nativeEvent as unknown as { key: string; shiftKey?: boolean };
+                          if (key.key === "Enter" && !key.shiftKey) {
+                            (e as unknown as { preventDefault?: () => void }).preventDefault?.();
+                            void send();
+                          }
                         }
-                      }
-                    : undefined
-                }
-                rows={Platform.OS === "web" ? 1 : undefined}
-                onFocus={() => {
-                  setFocused(true);
-                  if (adding) closePanel(true);
-                }}
-                onBlur={() => setFocused(false)}
-                style={{
-                  flex: 1,
-                  maxHeight: maxInput,
-                  minHeight: 44,
-                  paddingTop: 12,
-                  paddingBottom: 12,
-                  paddingHorizontal: 4,
-                  fontSize: 16,
-                  lineHeight: 20,
-                  color: palette.fg,
-                  fontFamily: fontFamily(i18n.locale),
-                  // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)
-                  ...inputDirStyle(text),
-                  textAlignVertical: "center",
-                }}
-              />
-              {rules?.botDm && !editing ? (
+                      : undefined
+                  }
+                  rows={Platform.OS === "web" ? 1 : undefined}
+                  onFocus={() => {
+                    setFocused(true);
+                    if (adding) closePanel(true);
+                  }}
+                  onBlur={() => setFocused(false)}
+                  style={{
+                    flex: 1,
+                    maxHeight: maxInput,
+                    minHeight: 44,
+                    paddingTop: 12,
+                    paddingBottom: 12,
+                    paddingHorizontal: 4,
+                    fontSize: 16,
+                    lineHeight: 20,
+                    color: palette.fg,
+                    fontFamily: fontFamily(i18n.locale),
+                    // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)
+                    ...inputDirStyle(text),
+                    textAlignVertical: "center",
+                  }}
+                />
+                {rules?.botDm && !editing ? (
+                  <Pressable
+                    testID="composer-commands"
+                    accessibilityRole="button"
+                    accessibilityLabel={t`Commands`}
+                    onPress={() => {
+                      haptics.selection();
+                      openCommands();
+                    }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+                  >
+                    <Icon name="terminal" size="xl" color={palette.iconMuted} />
+                  </Pressable>
+                ) : null}
                 <Pressable
-                  testID="composer-commands"
+                  testID="composer-emoji"
                   accessibilityRole="button"
-                  accessibilityLabel={t`Commands`}
+                  accessibilityLabel={t`Open emoji picker`}
                   onPress={() => {
-                    haptics.selection();
-                    openCommands();
+                    closePanel();
+                    setEmoji(true);
                   }}
                   style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  <Icon name="terminal" size="xl" color={palette.iconMuted} />
+                  <Icon name="smiley" size="xl" color={palette.iconMuted} />
                 </Pressable>
-              ) : null}
-              <Pressable
-                testID="composer-emoji"
-                accessibilityRole="button"
-                accessibilityLabel={t`Open emoji picker`}
-                onPress={() => {
-                  closePanel();
-                  setEmoji(true);
-                }}
-                style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-              >
-                <Icon name="smiley" size="xl" color={palette.iconMuted} />
-              </Pressable>
-              <View style={{ alignItems: "center" }}>
-                {length.show ? (
-                  <AText testID="composer-length" variant="microLoose" weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
-                    {length.wayOver ? t`Too long` : String(length.left).replace("-", "−")}
-                  </AText>
-                ) : null}
-                {idle ? (
-                  idleButton
-                ) : (
-                <SendButton editing={editing} saving={saving} sendOn={sendOn} disabled={!sendOn && !(text.startsWith("/") && !editing)} onSend={() => void send()} />
-                )}
-              </View>
-            </>
-          )}
+                <View style={{ alignItems: "center" }}>
+                  {length.show ? (
+                    <AText testID="composer-length" variant="microLoose" weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>
+                      {length.wayOver ? t`Too long` : String(length.left).replace("-", "−")}
+                    </AText>
+                  ) : null}
+                  {idle ? (
+                    idleButton
+                  ) : (
+                  <SendButton editing={editing} saving={saving} sendOn={sendOn} disabled={!sendOn && !(text.startsWith("/") && !editing)} onSend={() => void send()} />
+                  )}
+                </View>
+              </>
+            )}
+          </View>
+          {replacement ? <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}>{replacement}</View> : null}
         </View>
       </View>
       {/* the keyboard's place: follows it frame by frame; the "+" panel lives here */}
