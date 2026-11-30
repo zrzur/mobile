@@ -315,7 +315,7 @@ export function CategorySettings({ server, categoryId }: { server: Server; categ
         ) : null}
       </ListScreen>
     ) : null;
-  useSideMenuSlot(wide ? list : null);
+  useSideMenuSlot(wide ? list : null, { cover: true });
 
   if (data === undefined) return <ScreenLoading />;
 

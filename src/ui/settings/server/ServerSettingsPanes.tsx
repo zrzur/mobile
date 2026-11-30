@@ -140,7 +140,7 @@ export function ServerSettingsPanes({ server, section, onPick }: { server: Serve
   const sections = useServerSections(server);
   const { value, guard } = useSettingsShell();
   const shown = sections.find((s) => s.id === section)?.id ?? sections[0]?.id ?? "overview";
-  useSideMenuSlot(<ServerSettingsList server={server} sections={sections} selected={shown} onBack={leaveSettings} onOpen={(id) => id !== shown && guard(() => onPick(id))} />);
+  useSideMenuSlot(<ServerSettingsList server={server} sections={sections} selected={shown} onBack={leaveSettings} onOpen={(id) => id !== shown && guard(() => onPick(id))} />, { cover: true });
   return (
     <SettingsShellProvider value={value}>
       <ServerSectionContent key={`${server.id}/${shown}`} server={server} section={shown} />

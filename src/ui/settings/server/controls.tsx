@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -430,9 +430,28 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
   );
 }
 
+/**
+ * The settings menu beside the page on a tablet: flat rows as the web's
+ * settings sidebar (SidebarButton: 34 px, 10 px padding, radius 6, 15/500,
+ * the open page filled and 600), no grouped cards. Off on a phone.
+ */
+export const FlatSettingsMenu = createContext(false);
+
 /** A category: its title 13/20 600 muted, then its rows in one group (radius 14) */
 export function ListCategory({ title, children }: { title?: string; children: ReactNode }) {
   const { palette } = useTheme();
+  const flat = useContext(FlatSettingsMenu);
+  if (flat)
+    return (
+      <View style={{ gap: 2 }}>
+        {title ? (
+          <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 10, paddingBottom: 4 }}>
+            {title}
+          </AText>
+        ) : null}
+        {children}
+      </View>
+    );
   return (
     <View style={{ gap: 12 }}>
       {title ? (
@@ -460,6 +479,7 @@ export function ListRow({
   external,
   testID,
   selected,
+  leading,
 }: {
   icon: IconName;
   title: string;
@@ -472,8 +492,46 @@ export function ListRow({
   testID?: string;
   /** two panes: the page shown beside the list (the row then swaps the page, no arrow) */
   selected?: boolean;
+  /** a picture in the icon's place (the developer portal's Zrzur mark) */
+  leading?: ReactNode;
 }) {
-  return <GroupRow icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} selected={selected} chevron={selected === undefined || external} />;
+  const flat = useContext(FlatSettingsMenu);
+  if (flat) return <FlatRow icon={icon} leading={leading} title={title} onPress={onPress} danger={danger} external={external} testID={testID} selected={selected} />;
+  return <GroupRow leading={leading} icon={icon} label={title} value={value} onPress={onPress} first={first} danger={danger} link={external} testID={testID} selected={selected} chevron={selected === undefined || external} />;
+}
+
+function FlatRow({ icon, leading, title, onPress, danger, external, testID, selected }: { icon: IconName; leading?: ReactNode; title: string; onPress: () => void; danger?: boolean; external?: boolean; testID?: string; selected?: boolean }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole={external ? "link" : "button"}
+      accessibilityState={{ selected: !!selected }}
+      onPress={onPress}
+      style={({ pressed, hovered }) => ({
+        minHeight: 34,
+        paddingHorizontal: 10,
+        borderRadius: radius.sm,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        backgroundColor: selected || pressed ? palette.navSelected : hovered ? palette.navHover : "transparent",
+      })}
+    >
+      {({ hovered }) => {
+        const ink = danger ? palette.danger : selected || hovered ? palette.fg : palette.fg2;
+        return (
+          <>
+            {leading ?? <Icon name={icon} size="lg" color={danger ? palette.danger : selected || hovered ? palette.iconHover : palette.iconMuted} />}
+            <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={ink} numberOfLines={1} style={{ flex: 1 }}>
+              {title}
+            </AText>
+            {external ? <Icon name="caret-right" size="sm" color={palette.iconMuted} /> : null}
+          </>
+        );
+      }}
+    </Pressable>
+  );
 }
 
 /** A labelled row of radio chips (one choice), used inside sheets and dialogs instead of a second sheet */

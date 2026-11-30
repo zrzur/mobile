@@ -29,7 +29,8 @@ import { ServerFirstOpen } from "../onboarding/ServerFirstOpen";
 import { ServerPanel } from "./ServerPanel";
 import { YouSheet } from "./YouSheet";
 import { radius } from "@/theme/tokens";
-import { useSideMenuSlotNode } from "./sideMenuSlot";
+import { FlatSettingsMenu } from "../settings/server/controls";
+import { useSideMenuSlotCover, useSideMenuSlotNode } from "./sideMenuSlot";
 import { RAIL_WIDTH, SIDEBAR_WIDTH } from "./useWide";
 
 /** Tablets and wide windows get the web's desktop arrangement (menu beside the content) */
@@ -242,6 +243,14 @@ export function SideMenu({ serverId, fullPage }: { serverId?: string; fullPage?:
   // a page's own menu (settings, Discover, Designs) takes the list's place
   const pageMenu = useSideMenuSlotNode();
   const panel = !fullPage || pageMenu != null;
+  // settings fill the window on the web: their menu takes the rail's place too, no account card
+  const cover = useSideMenuSlotCover() && pageMenu != null;
+  if (cover)
+    return (
+      <View style={{ width: SIDEBAR_WIDTH, paddingTop: 8 }}>
+        <FlatSettingsMenu.Provider value>{pageMenu}</FlatSettingsMenu.Provider>
+      </View>
+    );
   // the rail and the list end above the floating account card
   const dockRoom = DOCK_HEIGHT + DOCK_GAP * 2;
   return (

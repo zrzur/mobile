@@ -11,7 +11,6 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
-import { GroupRow } from "@/ui/app/parts";
 import { Icon } from "@/ui/Icon";
 import { openExternal } from "@/ui/kit/openLink";
 import { PressableRow } from "@/ui/kit/Press";
@@ -132,13 +131,13 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
           {list.map((s, i) =>
             s.external ? (
               // web: the Developer Portal row wears the Zrzur mark (BotIcon) and opens the web's portal
-              <GroupRow
+              <ListRow
                 key={s.id}
                 first={i === 0}
+                icon={s.icon}
                 leading={<Logo size={20} color={palette.iconNeutral} />}
-                label={s.title}
-                link
-                chevron
+                title={s.title}
+                external
                 onPress={() => link(developerPortalUrl((config as { app?: string } | undefined)?.app))}
                 testID={`user-section-${s.id}`}
               />

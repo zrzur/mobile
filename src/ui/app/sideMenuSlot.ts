@@ -19,7 +19,7 @@ import { isWide } from "./useWide";
 /** The web hides a full page's own menu (Discover, Designs) below this window width */
 export const FULL_PAGE_MENU_MIN_WIDTH = 900;
 
-type Slot = { owner: string; node: ReactNode } | null;
+type Slot = { owner: string; node: ReactNode; cover: boolean } | null;
 
 let slot: Slot = null;
 const listeners = new Set<() => void>();
@@ -28,8 +28,8 @@ function emit() {
   for (const listener of listeners) listener();
 }
 
-function setSlot(owner: string, node: ReactNode) {
-  slot = { owner, node };
+function setSlot(owner: string, node: ReactNode, cover: boolean) {
+  slot = { owner, node, cover };
   emit();
 }
 
@@ -57,14 +57,14 @@ export function useSideMenuSlotNode(): ReactNode | null {
  * Put `node` in the side panel while this page is in front on a wide
  * window (`minWidth`: a wider window only, as the web's full pages).
  */
-export function useSideMenuSlot(node: ReactNode | null, { minWidth = 0 }: { minWidth?: number } = {}) {
+export function useSideMenuSlot(node: ReactNode | null, { minWidth = 0, cover = false }: { minWidth?: number; /** settings: the menu covers the rail and the account bar too (web settings fill the window) */ cover?: boolean } = {}) {
   const owner = useId();
   const focused = useIsFocused();
   const { width, height } = useWindowDimensions();
   const active = node != null && focused && isWide(width, height) && width >= minWidth;
   // the node is new on every render of the page: the menu follows the page's state
   useEffect(() => {
-    if (active) setSlot(owner, node);
+    if (active) setSlot(owner, node, cover);
   });
   useEffect(() => {
     if (!active) clearSlot(owner);
@@ -78,3 +78,10 @@ export function useHasSideMenuSlot(): boolean {
 }
 
 const hasSlot = () => slot != null;
+
+/** The page's menu covers the rail and the account bar (settings) */
+export function useSideMenuSlotCover(): boolean {
+  return useSyncExternalStore(subscribe, readCover, readCover);
+}
+
+const readCover = () => !!slot?.cover;

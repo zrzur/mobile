@@ -73,7 +73,7 @@ export function UserSectionContent({ section, tab }: { section: string; tab?: st
  */
 export function UserSettingsPanes({ section, tab, onPick }: { section: string; tab?: string; onPick: (section: UserSectionId) => void }) {
   const { value, guard } = useSettingsShell();
-  useSideMenuSlot(<UserSettingsList selected={section} onBack={leaveSettings} onOpen={(id) => id !== section && guard(() => onPick(id))} />);
+  useSideMenuSlot(<UserSettingsList selected={section} onBack={leaveSettings} onOpen={(id) => id !== section && guard(() => onPick(id))} />, { cover: true });
   return (
     <SettingsShellProvider value={value}>
       <UserSectionContent key={`${section}/${tab ?? ""}`} section={section} tab={tab} />

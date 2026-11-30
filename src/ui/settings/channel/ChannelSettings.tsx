@@ -88,7 +88,7 @@ export function ChannelSettings({ channel }: { channel: Channel }) {
       ) : null}
     </ListScreen>
   ) : null;
-  useSideMenuSlot(wide ? list : null);
+  useSideMenuSlot(wide ? list : null, { cover: true });
 
   if (!data) return <ScreenLoading />;
 
