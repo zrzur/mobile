@@ -7,6 +7,7 @@ import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
 import { Slider, StackRow } from "./userParts";
 import { VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "./userPrefs";
+import { VoiceCameraTest } from "./VoiceCameraTest";
 import { VoiceMicTest } from "./VoiceMicTest";
 
 /**
@@ -14,7 +15,8 @@ import { VoiceMicTest } from "./VoiceMicTest";
  * kept on this device like the web `voice` store. Left out (spec §15):
  * device pickers, push to talk and its key, game keys, screen share options,
  * the live input meter (needs microphone access while the page is open) and
- * the AI noise filters. The microphone test records and plays back a take.
+ * the AI noise filters. The microphone test records and plays back a take;
+ * the camera test shows the front camera at the size a call sends.
  */
 export function VoicePage() {
   const { t } = useLingui();
@@ -66,31 +68,37 @@ export function VoicePage() {
         <RowGroup>
           <ControlRow
             first
-            icon="music-note"
-            title={t`High quality audio`}
-            description={t`For music: 128 kbps stereo, with the processing below turned off.`}
-            control={<Toggle label={t`High quality audio`} value={voice.highQuality} disabled={!ready} onChange={(highQuality) => setVoice({ highQuality })} testID="voice-high-quality" />}
-          />
-          <ControlRow
             icon="waveform"
             title={t`Noise suppression`}
-            description={t`Filters keyboard and fan noise on your device.`}
+            description={processing ? t`Off in music mode.` : t`Filters keyboard and fan noise on your device.`}
             control={<Toggle label={t`Noise suppression`} value={voice.noiseSuppression && !processing} disabled={!ready || processing} onChange={(noiseSuppression) => setVoice({ noiseSuppression })} testID="voice-noise" />}
           />
           <ControlRow
             icon="speaker-low"
             title={t`Echo cancellation`}
+            description={processing ? t`Off in music mode.` : t`For speakers instead of headphones.`}
             control={<Toggle label={t`Echo cancellation`} value={voice.echoCancellation && !processing} disabled={!ready || processing} onChange={(echoCancellation) => setVoice({ echoCancellation })} testID="voice-echo" />}
           />
           <ControlRow
             icon="sliders-horizontal"
-            title={t`Automatic gain control`}
-            control={<Toggle label={t`Automatic gain control`} value={voice.autoGain && !processing} disabled={!ready || processing} onChange={(autoGain) => setVoice({ autoGain })} testID="voice-gain" />}
+            title={t`Automatic volume`}
+            description={processing ? t`Off in music mode.` : t`Evens out your volume.`}
+            control={<Toggle label={t`Automatic volume`} value={voice.autoGain && !processing} disabled={!ready || processing} onChange={(autoGain) => setVoice({ autoGain })} testID="voice-gain" />}
+          />
+          {/* web VoiceProcessingOptions: music mode last, below what it turns off */}
+          <ControlRow
+            icon="music-note"
+            title={t`Music mode`}
+            description={t`For music and instruments: stereo at 128 kbps, without voice processing.`}
+            control={<Toggle label={t`Music mode`} value={voice.highQuality} disabled={!ready} onChange={(highQuality) => setVoice({ highQuality })} testID="voice-high-quality" />}
           />
         </RowGroup>
       </SettingsSection>
 
       <VoiceMicTest />
+
+      {/* web: the Camera tab, only where the server allows video */}
+      {video ? <VoiceCameraTest /> : null}
 
       <SettingsSection title={t`Soundboard`}>
         <RowGroup>

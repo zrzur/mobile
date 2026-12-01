@@ -79,10 +79,7 @@ msgstr "{0, plural, =0 {还没有人在等候。座位先到先得。} other {�
 msgid "{0, plural, =0 {Not in any servers yet} one {In # server} other {In # servers}}"
 msgstr "{0, plural, =0 {尚未加入任何服务器} other {加入了 # 个服务器}}"
 
-#. placeholder {0}: data!.items.length
-#. placeholder {0}: entry.designs
 #. placeholder {0}: tile.count ?? 0
-#: src/ui/designs/Creators.tsx
 #: src/ui/designs/Wall.tsx
 msgid "{0, plural, one {# design} other {# designs}}"
 msgstr "{0, plural, other {# 个设计}}"
@@ -140,14 +137,6 @@ msgstr "{0, plural, other {剩余 # 个名额}}"
 #: src/chat/rich/PollEnded.tsx
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, other {# 票}}"
-
-#. placeholder {0}: price(plans.plus_price)
-#. placeholder {0}: price(plans.supercharge_price)
-#. placeholder {1}: date(plus.current_period_end)
-#. placeholder {1}: date(wing.current_period_end)
-#: src/ui/settings/user/Feather.tsx
-msgid "{0} a month. Renews on {1}."
-msgstr "每月 {0}。将于 {1} 续订。"
 
 #. placeholder {0}: picked.name
 #: src/ui/settings/server/Overview.tsx
@@ -607,10 +596,6 @@ msgstr "{value} 位用户"
 msgid "{voice} kbps voice"
 msgstr "语音 {voice} kbps"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "/month"
-msgstr "/月"
-
 #: src/chat/SystemLine.tsx
 msgid "<0/> added the bot <1/>"
 msgstr "<0/> 添加了机器人 <1/>"
@@ -1035,6 +1020,10 @@ msgstr "关于此活动"
 msgid "About this server"
 msgstr "关于此服务器"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "About, banner, links and sections."
+msgstr "简介、横幅、链接和板块。"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Abuses commands"
 msgstr "滥用命令"
@@ -1170,9 +1159,10 @@ msgstr "活动"
 
 #: src/ui/profile/ProfileActivity.tsx
 #: src/ui/settings/user/Activity.tsx
+#: src/ui/settings/user/Privacy.tsx
 #: src/ui/settings/userSections.ts
 msgid "Activity"
-msgstr ""
+msgstr "动态"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Activity: {messages} of {minMessages} messages from {authors} of {minAuthors} members in the last {days} days"
@@ -1552,10 +1542,6 @@ msgstr "所有机器人"
 msgid "All commands"
 msgstr "所有命令"
 
-#: src/ui/designs/Creators.tsx
-msgid "All creators"
-msgstr "所有创作者"
-
 #: src/ui/home/HomePage.tsx
 msgid "All designs"
 msgstr "所有设计"
@@ -1655,7 +1641,7 @@ msgstr "高山湖"
 msgid "Always allowed"
 msgstr "始终允许"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Always load media players from other sites"
 msgstr "始终加载其他网站的媒体播放器"
 
@@ -1808,6 +1794,10 @@ msgstr "任何持有邀请的人都会立即加入。"
 #: src/ui/settings/server/Members.tsx
 msgid "Anyone with one of these links can join. Delete a link to stop it working."
 msgstr "任何拥有这些链接之一的人都可以加入。删除链接即可使其失效。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Anyone you write to first can always reply."
+msgstr "你先发消息的人总是可以回复你。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Anything else we should know? (optional)"
@@ -2068,13 +2058,13 @@ msgstr "自动化工具"
 msgid "Automatic"
 msgstr "自动"
 
-#: src/ui/settings/user/Voice.tsx
-msgid "Automatic gain control"
-msgstr "自动增益控制"
-
 #: src/ui/settings/server/assistantWords.ts
 msgid "Automatic roles and panels members pick from."
 msgstr "成员可自行选择的自动角色和面板。"
+
+#: src/ui/settings/user/Voice.tsx
+msgid "Automatic volume"
+msgstr "自动音量"
 
 #. placeholder {0}: fields.rule
 #: src/chat/SystemLine.tsx
@@ -2310,11 +2300,6 @@ msgstr "测试版老兵"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Big Community"
 msgstr "大型社区"
-
-#. placeholder {0}: price(plans.plus_price)
-#: src/ui/settings/user/Feather.tsx
-msgid "Bigger uploads, longer messages, sharper streams and a free Wing, for {0} a month."
-msgstr "更大的上传、更长的消息、更清晰的直播，还有一个免费 Wing，每月 {0}。"
 
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -2571,6 +2556,7 @@ msgstr "平静"
 
 #: src/chat/Composer.tsx
 #: src/lib/permissions.ts
+#: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "Camera"
 msgstr "摄像头"
 
@@ -2581,6 +2567,10 @@ msgstr "相机访问已被阻止。请在手机设置中允许，以便拍照。
 #: src/lib/permissions.ts
 msgid "Camera access is blocked. Allow it in your phone's settings to turn on your camera in calls."
 msgstr "相机访问已被阻止。请在手机设置中允许，以便在通话中开启摄像头。"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "Camera preview"
+msgstr "摄像头预览"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Camera unavailable"
@@ -2659,6 +2649,7 @@ msgstr "无法查看此频道"
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/ConnectedApps.tsx
+#: src/ui/settings/user/Feather.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
@@ -2672,10 +2663,6 @@ msgstr "无法查看此频道"
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Cancel any time"
-msgstr "可随时取消"
-
 #: src/chat/Composer.tsx
 msgid "Cancel editing"
 msgstr "取消编辑"
@@ -2683,10 +2670,6 @@ msgstr "取消编辑"
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel event"
 msgstr "取消活动"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Cancel Feather"
-msgstr "取消 Feather"
 
 #: src/ui/profile/UserMenu.tsx
 msgid "Cancel friend request"
@@ -2732,16 +2715,13 @@ msgctxt "scheduled events"
 msgid "Cancelled"
 msgstr "已取消"
 
-#. placeholder {0}: date(plus.current_period_end)
-#. placeholder {0}: date(wing.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled, ends on {0}"
-msgstr "已取消，于 {0} 结束"
+msgid "Cancelled, ends on {end}"
+msgstr ""
 
-#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled. You keep Feather until {0}."
-msgstr "已取消。你可使用 Feather 至 {0}。"
+msgid "Cancelled. You keep Feather until {end}."
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -2920,10 +2900,6 @@ msgstr "更改时间"
 msgid "Change your answer any time."
 msgstr "你可以随时更改答案。"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Change your card, download invoices and see past payments on our payment partner's secure page."
-msgstr "在我们支付合作伙伴的安全页面上更换银行卡、下载发票并查看过往付款。"
-
 #: src/ui/settings/user/Account.tsx
 msgid "Change your email"
 msgstr "更改你的邮箱"
@@ -3097,6 +3073,10 @@ msgstr "请检查出生年月。"
 #: src/ui/settings/server/Safety.tsx
 msgid "Check the numbers."
 msgstr "请检查数字。"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "Check your camera"
+msgstr "检查你的摄像头"
 
 #: src/ui/designs/parts.tsx
 msgid "Check your connection and try again in a moment."
@@ -3510,6 +3490,10 @@ msgstr "大厅的颜色、布局、欢迎文字、按钮和问题。"
 #: src/ui/designs/packLabels.ts
 msgid "Columns at Dusk"
 msgstr "暮色石柱"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
+msgstr ""
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Comet"
@@ -4141,10 +4125,6 @@ msgstr "创作者"
 msgid "Creator access paused"
 msgstr "创作者权限已暂停"
 
-#: src/ui/designs/Creators.tsx
-msgid "Creator not found"
-msgstr "找不到该创作者"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Creator program"
 msgstr "创作者计划"
@@ -4698,6 +4678,7 @@ msgid "Direct message when a ticket closes"
 msgstr "工单关闭时发送的私信"
 
 #: src/ui/home/HomeSidebar.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Direct messages"
 msgstr "私信"
 
@@ -5295,6 +5276,10 @@ msgstr "娱乐"
 msgid "Equaliser Ring"
 msgstr "均衡器环"
 
+#: src/ui/settings/user/Voice.tsx
+msgid "Evens out your volume."
+msgstr "让你的音量保持平稳。"
+
 #: src/ui/settings/server/Overview.tsx
 msgid "Events"
 msgstr "活动"
@@ -5361,10 +5346,6 @@ msgstr "每天"
 msgid "Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts."
 msgstr "每个列表在 discover.zrzur.com 上都有自己的公开页面。任何人无需账号即可打开，搜索引擎也会收录，并显示预览图以及大致的成员数和在线人数。"
 
-#: src/ui/designs/Creators.tsx
-msgid "Every lit bird in this sky is someone who draws for Zrzur."
-msgstr "这片天空中每一只亮起的鸟，都代表一位为 Zrzur 创作的人。"
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Every member can share an invite link."
 msgstr "每位成员都可以分享邀请链接。"
@@ -5392,7 +5373,7 @@ msgstr "每周"
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Roles.tsx
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Everyone"
 msgstr "所有人"
 
@@ -5453,14 +5434,6 @@ msgstr "所有即将到来的活动"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Everything that changed in this server, who did it and when."
 msgstr "此服务器中的所有变更,以及操作者和时间。"
-
-#: src/ui/designs/Creators.tsx
-msgid "Everything that ships with Zrzur"
-msgstr "Zrzur 自带的全部内容"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Everything you need to talk is free, and stays free. Feather gives you bigger files, sharper streams and longer messages, and pays for the servers everyone else uses too."
-msgstr "聊天所需的一切都是免费的，并将一直免费。Feather 为你提供更大的文件、更清晰的直播和更长的消息，同时也为大家都在用的服务器买单。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Exceptional bug and security contributions, recognised by the team."
@@ -5548,10 +5521,6 @@ msgstr "收藏"
 #: src/ui/designs/Header.tsx
 msgid "Favourites"
 msgstr "收藏"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Feather"
-msgstr "Feather"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Feathers"
@@ -5719,6 +5688,10 @@ msgstr "第一条消息（可选）"
 msgid "First message in a ticket"
 msgstr "工单中的第一条消息"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "First messages from non-friends wait for your OK."
+msgstr "非好友的第一条消息需要你同意。"
+
 #: src/ui/settings/user/Advanced.tsx
 msgid "Fit more messages on screen with tighter spacing."
 msgstr "缩小间距，在屏幕上显示更多消息。"
@@ -5835,12 +5808,12 @@ msgid "For example: Windows 11, Firefox"
 msgstr "例如：Windows 11、Firefox"
 
 #: src/ui/settings/user/Voice.tsx
-msgid "For music: 128 kbps stereo, with the processing below turned off."
-msgstr "适合音乐:128 kbps 立体声,并关闭下方的处理选项。"
+msgid "For music and instruments: stereo at 128 kbps, without voice processing."
+msgstr "适合音乐和乐器：128 kbps 立体声，不做语音处理。"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "For the people who keep Zrzur flying."
-msgstr "献给让 Zrzur 持续翱翔的人。"
+#: src/ui/settings/user/Voice.tsx
+msgid "For speakers instead of headphones."
+msgstr "适用于扬声器而非耳机。"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "For weak or metered internet."
@@ -5854,7 +5827,7 @@ msgstr "为你推荐"
 msgid "Forest"
 msgstr "森林"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Forget"
 msgstr "忘记"
 
@@ -5919,7 +5892,6 @@ msgstr "欺诈链接"
 
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/profile/ProfileTiles.tsx
-#: src/ui/settings/user/Feather.tsx
 msgid "Free"
 msgstr "免费"
 
@@ -5934,6 +5906,7 @@ msgstr "好友"
 #: src/app/(app)/notifications.tsx
 #: src/notifications/push.ts
 #: src/ui/home/HomeSidebar.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Friend requests"
 msgstr "好友请求"
 
@@ -5947,11 +5920,10 @@ msgstr "你发送或收到的好友请求会在这里等待。"
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "Friends"
 msgstr "好友"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Friends and server members"
 msgstr "好友和服务器成员"
 
@@ -5963,7 +5935,7 @@ msgstr "好友筛选"
 msgid "Friends online"
 msgstr "在线好友"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Friends only"
 msgstr "仅好友"
 
@@ -6157,15 +6129,9 @@ msgstr "GIF 和视频在你点按之前不会加载或播放。"
 msgid "GIFs aren't available yet"
 msgstr "GIF 暂不可用"
 
-#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Gift from {giverName}. Ends on {0}, nothing renews."
-msgstr "来自 {giverName} 的礼物。{0} 结束,不会自动续订。"
-
-#. placeholder {0}: date(plus.current_period_end)
-#: src/ui/settings/user/Feather.tsx
-msgid "Gifted Feather, ends on {0}"
-msgstr "赠送的 Feather,{0} 结束"
+msgid "Gift from {giverName}. Ends on {end}, nothing renews."
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Gifts"
@@ -6174,6 +6140,10 @@ msgstr "礼物"
 #: src/ui/designs/packLabels.ts
 msgid "Ginger Cat Ears"
 msgstr "橘猫耳朵"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Give"
+msgstr "赠送"
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
@@ -6207,6 +6177,10 @@ msgstr "把服务器转让给某位成员。你仍是成员。"
 msgid "Give the server to someone else, or delete it."
 msgstr "将服务器转让给他人，或删除服务器。"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Give wing"
+msgstr "赠送羽翼"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
 msgstr "自动授予"
@@ -6223,10 +6197,9 @@ msgstr "账号满三年时自动授予。"
 msgid "Given by the Zrzur team to people who help others with support."
 msgstr "由 Zrzur 团队授予帮助他人解决问题的人。"
 
-#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Given by Zrzur. Ends on {0}, nothing renews."
-msgstr "由 Zrzur 赠送。{0} 到期，不会续订。"
+msgid "Given by Zrzur. Ends on {end}, nothing renews."
+msgstr ""
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
@@ -6370,6 +6343,10 @@ msgstr "大地"
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "Group"
 msgstr "群组"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Group chats"
+msgstr "群聊"
 
 #: src/app/(app)/new-group.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
@@ -6591,10 +6568,6 @@ msgstr "高"
 #: src/ui/settings/user/Appearance.tsx
 msgid "High Contrast"
 msgstr "高对比度"
-
-#: src/ui/settings/user/Voice.tsx
-msgid "High quality audio"
-msgstr "高音质"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Historical"
@@ -7161,10 +7134,6 @@ msgstr "保持不变"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
 msgstr "保留加密的聊天记录"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Keep Feather"
-msgstr "保留 Feather"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Keep in mind:"
@@ -7932,7 +7901,6 @@ msgid "Malware"
 msgstr "恶意软件"
 
 #: src/ui/settings/server/Roles.tsx
-#: src/ui/settings/user/Feather.tsx
 msgid "Manage"
 msgstr "管理"
 
@@ -7987,10 +7955,6 @@ msgstr "管理服务器"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Manage soundboard"
 msgstr "管理音效板"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Manage subscription"
-msgstr "管理订阅"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -8094,6 +8058,10 @@ msgstr "可能"
 #: src/app/(app)/channel-details/[id].tsx
 msgid "Media"
 msgstr "媒体"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Media from other sites"
+msgstr "来自其他网站的媒体"
 
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Media hidden by Zrzur Shield"
@@ -8335,10 +8303,6 @@ msgstr "发消息给 {0}"
 msgid "Message @{name}"
 msgstr "给 @{name} 发消息"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Message length"
-msgstr "消息长度"
-
 #: src/chat/MessageRow.tsx
 msgid "Message not loaded, click to jump"
 msgstr "消息未加载，点击跳转"
@@ -8355,9 +8319,10 @@ msgstr "消息已删除"
 msgid "Message request"
 msgstr ""
 
+#: src/ui/settings/user/Privacy.tsx
 #: src/ui/shield/MessageRequestsGroup.tsx
 msgid "Message requests"
-msgstr ""
+msgstr "消息请求"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
@@ -8591,6 +8556,10 @@ msgstr "最常玩"
 msgid "Most played games"
 msgstr "玩得最多的游戏"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Move"
+msgstr "移动"
+
 #: src/ui/settings/user/Profile.tsx
 msgid "Move {label} down"
 msgstr "下移{label}"
@@ -8638,10 +8607,18 @@ msgstr "移至语音频道"
 msgid "Move up"
 msgstr "上移"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Move wing"
+msgstr "转移羽翼"
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Music"
 msgstr "音乐"
+
+#: src/ui/settings/user/Voice.tsx
+msgid "Music mode"
+msgstr "音乐模式"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Music notes"
@@ -9280,6 +9257,10 @@ msgstr "暂无列出的服务器。"
 msgid "No servers or friends in common."
 msgstr "没有共同的服务器或好友。"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "No servers to show."
+msgstr "没有可显示的服务器。"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "No sounds match your search."
 msgstr "没有与你的搜索匹配的音效。"
@@ -9325,7 +9306,7 @@ msgstr "暂无 Webhook。"
 msgid "No Wings yet"
 msgstr "暂无翅膀"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Nobody"
 msgstr "无人"
 
@@ -9400,6 +9381,10 @@ msgstr "不是错误"
 msgid "Not added"
 msgstr "未添加"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "Not available on this server yet."
+msgstr "此服务器尚不支持。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Not checked"
 msgstr "不检查"
@@ -9448,6 +9433,10 @@ msgstr "未设置"
 #: src/ui/settings/user/Account.tsx
 msgid "Not set up"
 msgstr "未设置"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Not shared."
+msgstr "不分享。"
 
 #: src/ui/profile/BotSections.tsx
 msgid "Not verified by Zrzur"
@@ -9507,6 +9496,10 @@ msgstr "不会为你未打开的页面预先下载内容。"
 #: src/ui/events/MyEventsScreen.tsx
 msgid "Nothing is planned in your servers"
 msgstr "你的服务器中暂无安排"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "Nothing is recorded or sent."
+msgstr "不会录制或发送任何内容。"
 
 #: src/ui/forum/ForumScreen.tsx
 msgid "Nothing matches this filter."
@@ -9594,6 +9587,10 @@ msgstr "共 {0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Off"
 msgstr "关"
+
+#: src/ui/settings/user/Voice.tsx
+msgid "Off in music mode."
+msgstr "音乐模式下关闭。"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Off. Nothing is posted when someone joins."
@@ -9754,9 +9751,17 @@ msgstr "在线"
 msgid "Online now"
 msgstr "当前在线"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "Online status"
+msgstr "在线状态"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Only for the Zrzur team; it is never requested or bought."
 msgstr "仅限 Zrzur 团队；无法申请，也无法购买。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Only friends see your profile, badges, look, online status and activity. Others see your name and picture only."
+msgstr "只有好友能看到你的个人资料、徽章、外观、在线状态和动态。其他人只能看到你的名字和头像。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only in memory while you are online, at most 24 hours."
@@ -9858,12 +9863,17 @@ msgstr "只有你允许的人才能看到这个房间。"
 msgid "Only the roles you let in below can see it."
 msgstr "只有你在下方放行的角色才能看到。"
 
+#: src/ui/profile/ProfileSections.tsx
+msgid "Only their friends see more."
+msgstr "只有其好友能看到更多。"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "仅显示总数，不显示具体是谁。除成员总数外，1 到 4 之间的数字都显示为“少于 5”；机器人不计入活跃成员和语音时长；消息仅统计你可见的频道。数据保留 90 天。"
 
 #: src/app/(app)/forward/[messageId].tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Only you"
 msgstr "仅你自己"
 
@@ -9900,6 +9910,10 @@ msgstr "只有你能看到此列表。"
 msgid "Only your friends see this, because you are under 18 or have not given your age."
 msgstr ""
 
+#: src/ui/settings/user/Activity.tsx
+msgid "Only your friends see this, because your account is private."
+msgstr "只有你的好友能看到，因为你的账号是私密的。"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "Open"
 msgstr "打开"
@@ -9915,11 +9929,6 @@ msgstr "打开"
 #: src/ui/invite/InviteCard.tsx
 msgid "Open {0}"
 msgstr "打开 {0}"
-
-#. placeholder {0}: price(plans.supercharge_price)
-#: src/ui/settings/user/Feather.tsx
-msgid "Open a server's menu and choose Give Wings. Each one is {0} a month."
-msgstr "打开服务器菜单并选择“赠送翅膀”。每个翅膀每月 {0}。"
 
 #: src/ui/server/ServerSheet.tsx
 #: src/ui/server/tickets/OpenTicketSheet.tsx
@@ -10212,6 +10221,10 @@ msgstr "手柄环"
 msgid "Page background"
 msgstr "页面背景"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Paid for a year. Ends on {end}, nothing renews."
+msgstr ""
+
 #. placeholder {0}: name.toString()
 #: src/ui/discover/Cards.tsx
 msgid "Paid placement for <0>{0}</0>, bought by a manager of this server. Everyone who can see this server on Discover sees it in the same place. It is not chosen using your data or messages."
@@ -10312,14 +10325,6 @@ msgstr "爪印跳跃"
 msgid "Paw Ring"
 msgstr "爪印环"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Payment"
-msgstr "支付"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Payment methods and invoices"
-msgstr "支付方式和发票"
-
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Payments and Feather"
@@ -10377,10 +10382,6 @@ msgstr "你从成员列表中封禁的人会显示在这里。"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "People you let in"
 msgstr "你允许的人"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Perk"
-msgstr "权益"
 
 #: src/ui/discover/labels.ts
 msgid "Permission number {n}"
@@ -10472,6 +10473,10 @@ msgstr "选择一个对话或频道。"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Pick a font and colour for your display name."
 msgstr "为你的显示名称选择字体和颜色。"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Pick a server you're in."
+msgstr "选择一个你已加入的服务器。"
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time"
@@ -10631,6 +10636,10 @@ msgstr "像素糖针"
 msgid "Pixel Valley"
 msgstr "像素山谷"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Place"
+msgstr "放置"
+
 #: src/ui/events/EventsScreen.tsx
 msgid "Plan a game night, a tournament or a meetup. Members answer once and keep their place."
 msgstr "策划游戏之夜、比赛或聚会。成员只需回复一次即可保留位置。"
@@ -10679,9 +10688,9 @@ msgstr "播放人们添加到个人资料的短特效。开启“减少动态效
 msgid "Playback position"
 msgstr "播放位置"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Players load right away, and their sites see your IP address."
-msgstr ""
+msgstr "播放器会立即加载，其网站能看到你的 IP 地址。"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
@@ -10833,7 +10842,8 @@ msgid "Preview: {0}"
 msgstr "预览：{0}"
 
 #: src/ui/auth/AuthPage.tsx
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
+#: src/ui/settings/userSections.ts
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Privacy"
 msgstr "隐私"
@@ -10858,6 +10868,10 @@ msgstr "侵犯隐私"
 msgid "Private"
 msgstr "私密"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "Private account"
+msgstr "私密账号"
+
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Private category"
@@ -10877,6 +10891,7 @@ msgstr "私密图片"
 #: src/ui/designs/Mirror.tsx
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
 #: src/ui/settings/user/Profile.tsx
 #: src/ui/settings/userSections.ts
 msgid "Profile"
@@ -10963,10 +10978,6 @@ msgctxt "scheduled events"
 msgid "Publish"
 msgstr "发布"
 
-#: src/ui/designs/Creators.tsx
-msgid "Publish a design and you show up here."
-msgstr "发布一个设计，你就会出现在这里。"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Publish a design to get the Creator badge."
 msgstr "发布一个设计即可获得创作者徽章。"
@@ -10986,10 +10997,6 @@ msgstr "脉冲环"
 #: src/ui/designs/packLabels.ts
 msgid "Pulse Wave"
 msgstr "脉冲波"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Purchases aren't open yet. You can look around, but nothing can be bought or charged right now."
-msgstr "购买尚未开放。你可以随便看看,但目前无法购买,也不会扣费。"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Pure black and white with a bright accent, larger text, clear focus rings and underlined links, for low vision and bright screens."
@@ -11586,10 +11593,9 @@ msgstr "重命名表情"
 msgid "Rename session"
 msgstr "重命名会话"
 
-#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Renews on {0}"
-msgstr "将于 {0} 续订"
+msgid "Renews on {end}"
+msgstr ""
 
 #: src/ui/settings/user/Support.tsx
 msgid "Reopen"
@@ -12330,10 +12336,6 @@ msgstr "天蝎座"
 msgid "Scotland"
 msgstr "苏格兰"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Screen share"
-msgstr "屏幕共享"
-
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Screen share unavailable"
@@ -12456,6 +12458,7 @@ msgid "Search saved messages"
 msgstr "搜索已保存的消息"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/settings/user/Feather.tsx
 msgid "Search servers"
 msgstr "搜索服务器"
 
@@ -12514,10 +12517,6 @@ msgstr "查看全部"
 msgid "See everything coming up"
 msgstr "查看所有即将到来的活动"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "See Feather"
-msgstr "查看 Feather"
-
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "See levels"
 msgstr "查看等级"
@@ -12541,6 +12540,10 @@ msgstr "查看谁在服务器上更改了什么"
 #: src/chat/rich/PollCard.tsx
 msgid "See who voted"
 msgstr "查看投票者"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "See yourself as others do in a call."
+msgstr "看看你在通话中在别人眼里的样子。"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Seen by the Zrzur desktop app"
@@ -12738,6 +12741,10 @@ msgstr "衬线体"
 msgid "Server"
 msgstr "服务器"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "Server and group members"
+msgstr "服务器和群组成员"
+
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/user/profile-identity.tsx
@@ -12838,6 +12845,7 @@ msgstr "服务器统计"
 #: src/ui/discover/BotDetail.tsx
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ProfileSections.tsx
+#: src/ui/settings/user/Feather.tsx
 msgid "Servers"
 msgstr "服务器"
 
@@ -12859,6 +12867,10 @@ msgstr "登录会话"
 #: src/ui/events/EventEditor.tsx
 msgid "Set an end time"
 msgstr "设置结束时间"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Set by your private account."
+msgstr "由你的私密账号决定。"
 
 #: src/ui/server/RailFolders.tsx
 msgid "Set folder colour to {value}"
@@ -12941,6 +12953,18 @@ msgstr ""
 #: src/ui/settings/user/Activity.tsx
 msgid "Share your activity"
 msgstr ""
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Shared friends, servers and groups."
+msgstr "共同的好友、服务器和群组。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Shared with friends and server members."
+msgstr "与好友和服务器成员分享。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Shared with your friends only."
+msgstr "仅与你的好友分享。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Shared without consent"
@@ -13129,7 +13153,7 @@ msgstr "相似社区"
 msgid "Single column"
 msgstr "单列"
 
-#: src/ui/settings/user/Account.tsx
+#: src/ui/settings/user/Privacy.tsx
 msgid "Sites you allowed"
 msgstr "你允许的网站"
 
@@ -13515,8 +13539,9 @@ msgid "Stars in orbit"
 msgstr "轨道星辰"
 
 #: src/ui/botdm/BotStart.tsx
+#: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "Start"
-msgstr ""
+msgstr "开始"
 
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallHero.tsx
@@ -13663,6 +13688,7 @@ msgstr "仍然无法加载。"
 msgid "Stitch Ring"
 msgstr "针脚环"
 
+#: src/ui/settings/user/VoiceCameraTest.tsx
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "Stop"
 msgstr "停止"
@@ -13917,6 +13943,10 @@ msgstr "标签（至少选择一个）"
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "标签由 2–24 个字母、数字、- 或 _ 组成。"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Take off"
+msgstr "取下"
+
 #. placeholder {0}: part.label
 #: src/ui/designs/Dock.tsx
 msgid "Take off {0}"
@@ -14006,14 +14036,6 @@ msgstr "服务条款"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Test message sent to #{channelName}."
 msgstr "测试消息已发送至 #{channelName}。"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Test mode: payments run in the payment provider's test environment. Use its test cards; no real money is charged."
-msgstr "测试模式：付款在支付服务商的测试环境中进行。请使用其测试卡，不会扣除真实款项。"
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Test mode: purchases are simulated and nothing is charged. No card details are asked for or stored."
-msgstr "测试模式：购买为模拟，不会扣款。不会询问或保存银行卡信息。"
 
 #: src/notifications/PushSettings.tsx
 msgid "Test notification"
@@ -14146,6 +14168,14 @@ msgstr "不会授予该机器人任何权限。"
 #: src/ui/settings/server/Apps.tsx
 msgid "The bots in this server."
 msgstr "此服务器中的机器人。"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "The camera could not be opened. Check that Zrzur may use it and that no other app holds it."
+msgstr "无法打开摄像头。请检查 Zrzur 是否有权使用它，以及是否有其他应用正在占用。"
+
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "The camera test can't run during a call."
+msgstr "通话期间无法进行摄像头测试。"
 
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "The channel and all of its messages"
@@ -14317,10 +14347,6 @@ msgstr "密码太短。"
 msgid "The pasted text was added as the file message.txt."
 msgstr "粘贴的文本已作为文件 message.txt 添加。"
 
-#: src/ui/designs/Creators.tsx
-msgid "The people behind the designs"
-msgstr "设计背后的人"
-
 #: src/ui/invite/InviteCard.tsx
 msgid "The people who run it have paused invites for a while. Try the same link again later."
 msgstr "管理者暂时停用了邀请。请稍后再试同一链接。"
@@ -14444,7 +14470,6 @@ msgstr "该用户似乎未达到使用 Zrzur 的年龄"
 msgid "The webhooks could not be loaded."
 msgstr "无法加载 Webhook。"
 
-#: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/designs/hooks.ts
 msgid "The Zrzur team"
@@ -14485,8 +14510,11 @@ msgstr "无论角色权限如何，这些人都无法看到。"
 msgid "These roles are above the Assistant"
 msgstr "这些角色高于助手"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "These settings aren't available right now."
+msgstr "这些设置目前不可用。"
+
 #: src/ui/settings/server/Wings.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "These settings aren't available yet."
 msgstr "这些设置暂不可用。"
 
@@ -14519,6 +14547,10 @@ msgstr "此账号目前无法使用。"
 #: src/auth/errorText.ts
 msgid "This account is not activated! Please check your account's inbox and try again."
 msgstr "此账号尚未激活！请查看你的账号收件箱后重试。"
+
+#: src/ui/profile/ProfileSections.tsx
+msgid "This account is private"
+msgstr "此账号是私密的"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
@@ -14587,10 +14619,6 @@ msgstr "此频道使用自己的权限。"
 #: src/chat/interactions/errorText.ts
 msgid "This command no longer exists."
 msgstr "该命令已不再存在。"
-
-#: src/ui/designs/Creators.tsx
-msgid "This creator has no published designs."
-msgstr "该创作者没有已发布的设计。"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "This design isn't available."
@@ -14773,6 +14801,18 @@ msgstr "此密码曾出现在安全泄露事件中，请使用其他密码。"
 #: src/ui/settings/channel/Visibility.tsx
 msgid "This person is no longer in the server."
 msgstr "此人已不在服务器中。"
+
+#: src/auth/errorText.ts
+msgid "This person's privacy settings don't let you add them to group chats."
+msgstr "此人的隐私设置不允许你将其加入群聊。"
+
+#: src/auth/errorText.ts
+msgid "This person's privacy settings don't let you message them. Try sending a friend request."
+msgstr "此人的隐私设置不允许你给其发私信。请尝试发送好友请求。"
+
+#: src/auth/errorText.ts
+msgid "This person's privacy settings don't let you send them a friend request."
+msgstr "此人的隐私设置不允许你向其发送好友请求。"
 
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
@@ -15103,6 +15143,10 @@ msgstr "标题"
 msgid "To answer one, open a ticket."
 msgstr "要回答其中一个，请开启工单。"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "To look offline, set your status to Invisible."
+msgstr "想显示为离线，请把状态设为隐身。"
+
 #: src/app/(app)/notifications.tsx
 #: src/ui/search/SearchFilters.tsx
 msgid "Today"
@@ -15369,9 +15413,21 @@ msgstr "取消屏蔽用户"
 msgid "Undeafen"
 msgstr "取消拒听"
 
-#: src/ui/settings/user/Account.tsx
-msgid "Under 18, only friends can start a direct message with you. Anyone you write to first can reply."
-msgstr "未满 18 岁时，只有好友可以向你发起私信。你先发消息的人可以回复。"
+#: src/ui/settings/user/Privacy.tsx
+msgid "Under 18 or without a stated age, some choices stay narrower."
+msgstr "未满 18 岁或未填写年龄时，部分选项会更受限。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Under 18: always on."
+msgstr "未满 18 岁：始终开启。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Under 18: friends only."
+msgstr "未满 18 岁：仅限好友。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Under 18: server and group members only."
+msgstr "未满 18 岁：仅限服务器和群组成员。"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -15611,10 +15667,6 @@ msgstr "上传你的设计"
 msgid "Uploading…"
 msgstr "正在上传…"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "Uploads"
-msgstr "上传"
-
 #: src/ui/settings/server/Channels.tsx
 msgid "Use + to add the first one to this category."
 msgstr "点击 + 向此分类添加第一个。"
@@ -15840,7 +15892,6 @@ msgstr "已验证机器人"
 msgid "Verified Bot Developer"
 msgstr "已验证机器人开发者"
 
-#: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignSheet.tsx
 msgid "Verified creator"
 msgstr "已认证创作者"
@@ -15925,7 +15976,6 @@ msgid "View on Steam"
 msgstr "在 Steam 上查看"
 
 #: src/ui/botdm/BotStart.tsx
-#: src/ui/designs/Creators.tsx
 #: src/ui/designs/DesignSheet.tsx
 msgid "View profile"
 msgstr "查看资料"
@@ -16430,6 +16480,10 @@ msgstr "新成员发言前需要满足的条件。"
 msgid "What new members see first."
 msgstr "新成员首先看到的内容。"
 
+#: src/ui/settings/user/VoiceCameraTest.tsx
+msgid "What others see in a call: {size}."
+msgstr "其他人在通话中看到的：{size}。"
+
 #: src/ui/settings/user/Activity.tsx
 msgid "What others see now"
 msgstr ""
@@ -16446,6 +16500,10 @@ msgstr "此频道的用途"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "由此引发的后果"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "What you have in common"
+msgstr "你们的共同点"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
@@ -16603,10 +16661,6 @@ msgstr "由谁回复"
 msgid "Who came"
 msgstr "谁来了"
 
-#: src/ui/settings/user/Account.tsx
-msgid "Who can add you to group chats"
-msgstr "谁可以把你加入群聊"
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Who can join"
 msgstr "谁可以加入"
@@ -16615,9 +16669,9 @@ msgstr "谁可以加入"
 msgid "Who can join, what they must accept, and what they see first."
 msgstr "谁可以加入、需要接受什么,以及首先看到什么。"
 
-#: src/ui/settings/user/Account.tsx
-msgid "Who can message you"
-msgstr "谁可以给你发消息"
+#: src/ui/settings/user/Privacy.tsx
+msgid "Who can reach you"
+msgstr "谁可以联系你"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Who can see this category"
@@ -16626,6 +16680,10 @@ msgstr "谁可以看到此分类"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Who can see this channel"
 msgstr "谁可以看到此频道"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Who can see you"
+msgstr "谁可以看到你"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Who changed what, and when."
@@ -16782,12 +16840,6 @@ msgstr "允许的词语,每行一个"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Worldwide"
 msgstr "全球"
-
-#. placeholder {0}: entry.uses
-#. placeholder {0}: ranked?.uses ?? 0
-#: src/ui/designs/Creators.tsx
-msgid "Worn by {0}"
-msgstr "{0} 人穿戴"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Write a question."
@@ -17080,10 +17132,6 @@ msgstr "你最近有多次违规记录。"
 msgid "You have this role. Choose again to remove it."
 msgstr "你拥有此角色。再次选择可移除。"
 
-#: src/ui/settings/user/Feather.tsx
-msgid "You have Zrzur Feather"
-msgstr "你已拥有 Zrzur Feather"
-
 #: src/app/(app)/friends.tsx
 msgid "You haven't blocked anyone"
 msgstr "你还没有屏蔽任何人"
@@ -17359,11 +17407,6 @@ msgstr "你的 GitHub 用户名、姓名、头像、简介和链接，你的关�
 msgid "Your interests"
 msgstr "你的兴趣"
 
-#. placeholder {0}: date(plus.current_period_end)
-#: src/ui/settings/user/Feather.tsx
-msgid "Your last payment didn't go through. Update your payment method; Feather continues until {0} while the payment is retried."
-msgstr "你上一次付款未成功。请更新付款方式；在重试付款期间，Feather 会持续到 {0}。"
-
 #: src/ui/settings/user/Account.tsx
 msgid "Your login email has been changed."
 msgstr "你的登录邮箱已更改。"
@@ -17446,10 +17489,6 @@ msgstr "你的服务器"
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
 msgstr "你的会话已结束，可能是因为你在另一台设备上退出了登录。请重新登录以继续。"
 
-#: src/ui/designs/Creators.tsx
-msgid "Your spot"
-msgstr "你的位置"
-
 #: src/ui/settings/user/Connections.tsx
 msgid "your Steam name and link, your game count, hours played, your 10 most played games with their achievement counts, and up to 60 of your latest achievements in those games with their name, description and the day you unlocked them (no time of day). We take this from what Steam shows publicly and keep it in the EU. Game pictures and achievement icons come from Steam and load through Zrzur's servers, so Steam does not see who views your profile."
 msgstr "你的 Steam 名称和链接、游戏数量、游戏时长、你游玩最多的 10 款游戏及其成就数，以及这些游戏中你最新的最多 60 个成就的名称、描述和解锁日期（不含具体时间）。我们取自 Steam 公开显示的内容，并保存在欧盟境内。游戏图片和成就图标来自 Steam，并通过 Zrzur 的服务器加载，因此 Steam 看不到谁在查看你的个人资料。"
@@ -17457,10 +17496,6 @@ msgstr "你的 Steam 名称和链接、游戏数量、游戏时长、你游玩�
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
 msgstr ""
-
-#: src/ui/settings/user/Feather.tsx
-msgid "Your subscriptions"
-msgstr "你的订阅"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."

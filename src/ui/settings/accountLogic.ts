@@ -95,9 +95,13 @@ export function parseBirthMonth(value: string | null | undefined): { year: numbe
   return { year: Number(m[1]), month };
 }
 
-/** People aged 16 or 17 (and below the minimum) can only be messaged first by friends */
+/**
+ * People aged 16 or 17, below the minimum, or without a stated age can only
+ * be messaged first by friends (web client/age.ts). `undefined` is "not
+ * loaded yet", not "no age".
+ */
 export function directMessagesFriendsOnly(band: string | undefined): boolean {
-  return band === "teen" || band === "under_minimum";
+  return band === "teen" || band === "under_minimum" || band === "unknown";
 }
 
 /** Ownership can go to a member who is a person and not the owner already */

@@ -21,6 +21,8 @@ type Privacy = {
   /** set by the server: under 18 or no stated age, friends only */
   activity_friends_only?: boolean;
   activity_intro_seen?: boolean;
+  /** a private account: friends only too (newer than SDK 2.1.0) */
+  private_account?: boolean;
 };
 
 /**
@@ -77,7 +79,13 @@ export function ActivityPage() {
             first
             icon="waveform"
             title={t`Share what you are doing`}
-            description={friendsOnly ? t`Only your friends see this, because you are under 18 or have not given your age.` : undefined}
+            description={
+              friendsOnly
+                ? privacy?.private_account
+                  ? t`Only your friends see this, because your account is private.`
+                  : t`Only your friends see this, because you are under 18 or have not given your age.`
+                : undefined
+            }
             control={<Toggle label={t`Share what you are doing`} value={shares} disabled={!privacy} onChange={(on) => void change({ share_activity: on })} testID="activity-share" />}
           />
           {steamFeature ? (

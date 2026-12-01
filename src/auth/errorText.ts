@@ -41,6 +41,10 @@ const BY_TYPE = {
   NotElevated: msg`Your role ranking is too low to take this action.`,
   NotFound: msg`Could not find what you requested.`,
   CannotGiveMissingPermissions: msg`You cannot give yourself missing permissions.`,
+  // someone's privacy settings refused the action (server 2026-11-30)
+  DirectMessagesRestricted: msg`This person's privacy settings don't let you message them. Try sending a friend request.`,
+  FriendRequestsRestricted: msg`This person's privacy settings don't let you send them a friend request.`,
+  GroupInvitesRestricted: msg`This person's privacy settings don't let you add them to group chats.`,
 } as const;
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;

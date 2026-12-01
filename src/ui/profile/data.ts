@@ -66,6 +66,11 @@ export type FullProfile = {
   creator: boolean;
   games?: ProfileGames;
   connections: ProfileConnection[];
+  /**
+   * The server kept the profile from you (a private account, or a profile
+   * shown to fewer people): it sent nothing of it (newer than SDK 2.1.0)
+   */
+  private?: boolean;
 };
 
 /** The person, from the cache or fetched once when unknown */
@@ -102,7 +107,7 @@ export function useFullProfile(userId: string, exists: boolean): Load & { reload
     if (!exists) return;
     let alive = true;
     client.api
-      .raw<ConstructorParameters<typeof UserProfile>[1] & { games?: ProfileGames; connections?: ProfileConnection[] }>("get" as never, `/users/${userId}/profile`)
+      .raw<ConstructorParameters<typeof UserProfile>[1] & { games?: ProfileGames; connections?: ProfileConnection[]; private?: boolean }>("get" as never, `/users/${userId}/profile`)
       .then((data) => {
         if (!alive) return;
         const profile = new UserProfile(client, data);
@@ -117,6 +122,7 @@ export function useFullProfile(userId: string, exists: boolean): Load & { reload
             creator: !!profile.creator,
             games: data.games,
             connections: data.connections ?? [],
+            private: data.private === true,
           },
         });
       })
