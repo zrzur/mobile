@@ -72,7 +72,14 @@ export function useFields<T, R>(target: T | undefined, pick: (target: T) => R, d
   const depsId = depsKey(deps);
   const accessor = useCallback(() => {
     if (!target) return undefined;
-    const value = pickRef.current(target);
+    let value: R;
+    try {
+      value = pickRef.current(target);
+    } catch {
+      // the object went away while its row was still drawn (a message deleted in a bulk
+      // delete has no fields left): keep what was shown until the row goes
+      return last.current?.value;
+    }
     const snapshot = snapshotOf(value);
     if (last.current && last.current.snapshot === snapshot) return last.current.value;
     last.current = { snapshot, value };

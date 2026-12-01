@@ -205,7 +205,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   if (canRemoveLinkPreviews(message))
     manageRows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
   if (canEndThisPoll(message)) manageRows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
-  if (canManage && message.reactions.size > 0)
+  if (canManage && (message.reactions?.size ?? 0) > 0)
     reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => void message.clearReactions()), danger: true });
   if (!own && !message.systemMessage)
     reportRows.push({

@@ -104,7 +104,8 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
   const { palette } = useTheme();
   const { t } = useLingui();
   const list = useFields(message, (m) =>
-    [...m.reactions.entries()].filter(([, users]) => users.size > 0).map(([emoji, users]) => ({ emoji, count: users.size, mine: !!selfId && users.has(selfId) })),
+    // a message deleted while its row is still drawn (a bulk delete) has no reactions left
+    [...(m.reactions?.entries() ?? [])].filter(([, users]) => users.size > 0).map(([emoji, users]) => ({ emoji, count: users.size, mine: !!selfId && users.has(selfId) })),
   );
   const [who, setWho] = useState<string | null>(null);
   const [bounce, setBounce] = useState<Record<string, number>>({});
