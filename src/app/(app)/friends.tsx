@@ -4,7 +4,7 @@ import type { User } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { SvgXml } from "react-native-svg";
 
 import { describeError } from "@/auth/errorText";
@@ -25,7 +25,7 @@ import { openProfile, openUserMenu } from "@/ui/profile/store";
 import { StepButton, StepError } from "@/ui/profile/StepPanel";
 import { HEX, contrast } from "@/ui/profile/theme";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
@@ -264,6 +264,7 @@ export default function Friends() {
   const { add, profile } = useLocalSearchParams<{ add?: string; profile?: string }>();
   const { t } = useLingui();
   const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
   const client = useClient();
   const [tab, setTab] = useState<FriendTab>("online");
   const [query, setQuery] = useState("");
@@ -362,6 +363,8 @@ export default function Friends() {
           <StepError message={t`This profile could not be opened. The account may no longer exist.`} />
         </View>
       ) : null}
+      {/* the list and the empty state end above the keyboard */}
+      <KeyboardSafeScreen inset={insets.bottom}>
       {rows.length ? (
         <FlashList<Row>
           data={rows}
@@ -387,6 +390,7 @@ export default function Friends() {
       ) : (
         empty
       )}
+      </KeyboardSafeScreen>
       <AddFriendSheet visible={adding} onClose={() => setAdding(false)} />
     </SafeAreaView>
   );

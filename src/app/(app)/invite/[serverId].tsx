@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, ScrollView, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { errorDetails, errorText } from "@/auth/errorText";
 import { type AuthError, toAuthError } from "@/auth/flow";
@@ -16,7 +16,7 @@ import { UserAvatar } from "@/ui/Avatar";
 import { DEFAULT_EXPIRY, EXPIRY_CHOICES, USES_CHOICES, inviteLink, inviteRequest, shownFriends } from "@/ui/invite/inviteLogic";
 import { AText, Button, RowGroup, ScreenHeader, SearchField, copyToClipboard, shareText } from "@/ui/kit";
 import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -29,6 +29,7 @@ export default function Invite() {
   const { serverId } = useLocalSearchParams<{ serverId: string }>();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
   const client = useClient();
   const server = useServer(serverId);
   const [link, setLink] = useState<string | null>(null);
@@ -128,6 +129,8 @@ export default function Invite() {
           {t`Invite friends to ${server?.name ?? ""}`}
         </AText>
       </ScreenHeader>
+      {/* the page ends above the keyboard (on an iPad card, above its part over the card) */}
+      <KeyboardSafeScreen inset={insets.bottom}>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} {...keyboardScrollProps}>
         <AText variant="body" color={palette.fg2}>
           {t`Send it straight to a friend, or share the link.`}
@@ -229,6 +232,7 @@ export default function Invite() {
           {expiry !== null ? t`This link expires after ${expiryLabel(expiry)}.` : t`This link never expires.`}
         </AText>
       </ScrollView>
+      </KeyboardSafeScreen>
       <PickerSheet
         testID="invite-expiry-sheet"
         visible={picking === "expiry"}
