@@ -17,7 +17,7 @@ import { ConfirmDialog } from "@/ui/settings/parts";
 import { ThreadMenuCard } from "@/ui/threads/ThreadChip";
 
 import { canForwardMessage, forwardingEnabled } from "./forward";
-import { isKnownSaved, saveMessage, savedRemindersEnabled, unsaveMessage } from "./keep";
+import { saveMessage, savedRemindersEnabled, unsaveMessage, useKnownSaved } from "./keep";
 import { canEndThisPoll, canRemoveLinkPreviews, EndPollDialog, RemovePreviewsDialog } from "./rich";
 import { haptics } from "@/ui/kit/haptics";
 import { saveToPhotos, shareFile, shareText } from "@/ui/kit/share";
@@ -86,6 +86,9 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
     </>
   );
 
+  // before the early return: a hook (the menu says "Remove from saved" right after saving)
+  const savedNow = useKnownSaved(message?.id ?? "");
+
   if (!message)
     return (
       <>
@@ -105,7 +108,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const canForward = !!actions.onForward && forwardingEnabled(client) && canForwardMessage(message);
   const keep = savedRemindersEnabled(client) && !message.systemMessage;
   const toast = actions.onToast ?? (() => {});
-  const saved = isKnownSaved(message.id);
+  const saved = savedNow;
 
   const close = (fn: () => void) => () => {
     onClose();
