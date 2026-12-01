@@ -142,8 +142,9 @@ export const DARK: Palette = {
   online: "#55DCC8",
   onlineText: "#55DCC8",
   warningText: "#F3B96B",
-  dangerFill: "#B85867",
-  dangerFillPressed: "#A04D5A",
+  // web --z-danger-strong (dark): destructive buttons in a clear red, white words
+  dangerFill: "#D92D2D",
+  dangerFillPressed: "#BF2424",
   onSuccess: "#0D0E16",
   onDanger: "#FFFFFF",
   tonal: "#303348",

@@ -474,7 +474,12 @@ export default function ChannelScreen() {
                 keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
                 onLoad={() => {
-                  pin.settleAtEnd();
+                  if (pin.settleAtEnd()) {
+                    // it opened at the newest messages: the first scroll events (from the top, before the
+                    // jump) said "far away", and the jump itself sends none, so Jump to present stayed up
+                    pinned.current = true;
+                    setAway(false);
+                  }
                   // the jump to the newest rows reports no visible rows: ask again, or
                   // posters and voice lengths in the rows on screen never start
                   setTimeout(() => list.current?.recomputeViewableItems(), 250);
@@ -487,8 +492,15 @@ export default function ChannelScreen() {
                 }}
                 onContentSizeChange={(w, h) => {
                   pin.onContentSizeChange(w, h);
-                  // rows that grew or arrived while pinned to the end are on screen now
-                  if (pinned.current) requestAnimationFrame(() => list.current?.recomputeViewableItems());
+                  if (pinned.current && atEnd) {
+                    // the newest row grew (a reaction, a picture, a card): stay at the bottom with it,
+                    // as Discord does; it was left half under the composer
+                    requestAnimationFrame(() => {
+                      // no glide while the channel is still opening
+                      list.current?.scrollToEnd({ animated: Date.now() - openedAt.current > 1500 });
+                      list.current?.recomputeViewableItems();
+                    });
+                  }
                 }}
                 onScrollBeginDrag={() => {
                   dismissComposerPanel();

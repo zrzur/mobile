@@ -59,7 +59,8 @@ export type ChatPin = {
    * scrolled once (web preview; a slow phone the same). A scroll event
    * moves its window to the true offset. Only while the reader is at the end.
    */
-  settleAtEnd: () => void;
+  /** true when it moved the list to its end */
+  settleAtEnd: () => boolean;
 };
 
 type EndScrollable = {
@@ -127,12 +128,14 @@ export function useChatPin(list: RefObject<unknown>, safe: number): ChatPin {
       },
       settleAtEnd: () => {
         const l = list.current as EndScrollable | null;
-        if (!l || !pinned.get()) return;
+        if (!l || !pinned.get()) return false;
         const end = Math.max(0, sizes.current.content - sizes.current.list);
-        if (end <= 0 || !sizes.current.list) return;
+        // shorter than the screen: it is at its end already
+        if (end <= 0 || !sizes.current.list) return !!sizes.current.list;
         // one pixel short, then the end: two real offsets, so the list hears a scroll
         l.scrollToOffset({ offset: end - 1, animated: false });
         requestAnimationFrame(() => (list.current as EndScrollable | null)?.scrollToEnd({ animated: false }));
+        return true;
       },
       onScrollBeginDrag: () => dragging.set(true),
       onScrollEndDrag: () => dragging.set(false),

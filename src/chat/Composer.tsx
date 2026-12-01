@@ -610,7 +610,25 @@ export function Composer({
   }, [channel.id, editing]);
 
   useEffect(() => {
-    if (mode) input.current?.focus();
+    if (!mode) return;
+    if (Platform.OS !== "android") {
+      input.current?.focus();
+      return;
+    }
+    // Reply and Edit come from the message sheet: while it closes, Android keeps the
+    // keyboard for the sheet's window, so the box was focused with no keyboard (Discord
+    // opens it). Focus once the sheet is gone.
+    const first = setTimeout(() => input.current?.focus(), 320);
+    // focused while the sheet's window still had the screen: no keyboard. Focus again.
+    const again = setTimeout(() => {
+      if (Keyboard.isVisible()) return;
+      input.current?.blur();
+      requestAnimationFrame(() => input.current?.focus());
+    }, 700);
+    return () => {
+      clearTimeout(first);
+      clearTimeout(again);
+    };
   }, [mode]);
 
   const limits = client.limits as { message_length?: number; message_attachments?: number; file_upload_size_limits?: Record<string, number> } | undefined;
