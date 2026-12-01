@@ -364,6 +364,26 @@ export default function ChannelScreen() {
   const selecting = !!selection;
 
   const extraData = useMemo(() => ({ highlight, selection, selecting }), [highlight, selection, selecting]);
+  // the newest row on screen means at the bottom, whatever the last scroll event said: a long
+  // message lays out in steps, and the list reaches the end without another scroll event
+  const rowCount = useRef(0);
+  useEffect(() => {
+    rowCount.current = rows.length;
+  }, [rows.length]);
+  const settleCheck = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const checkAtBottom = useCallback(() => {
+    clearTimeout(settleCheck.current);
+    settleCheck.current = setTimeout(() => {
+      const l = list.current;
+      if (!l || !rowCount.current) return;
+      const { endIndex } = l.computeVisibleIndices();
+      if (endIndex >= rowCount.current - 1) {
+        pinned.current = true;
+        setAway(false);
+      }
+    }, 150);
+  }, []);
+  useEffect(() => () => clearTimeout(settleCheck.current), []);
 
   const bulk = selection && confirmBulk ? splitByAge([...selection.ids], confirmBulk) : { deletable: [] as string[], tooOld: [] as string[] };
 
@@ -492,6 +512,7 @@ export default function ChannelScreen() {
                 }}
                 onContentSizeChange={(w, h) => {
                   pin.onContentSizeChange(w, h);
+                  if (atEnd) checkAtBottom();
                   if (pinned.current && atEnd) {
                     // the newest row grew (a reaction, a picture, a card): stay at the bottom with it,
                     // as Discord does; it was left half under the composer
