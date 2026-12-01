@@ -1,7 +1,7 @@
 import type { Client } from "@zrzur/sdk/solid";
 import { batch } from "solid-js";
 
-import { cachedStart, saveStart } from "@/chat/messageCache";
+import { cachedPage, cachedStart, saveStart } from "@/chat/messageCache";
 
 /**
  * The account's servers, channels, people and emoji from the last Ready,
@@ -142,6 +142,33 @@ export function dropStale(client: Client, put: ReturnType<typeof preloadStart>, 
 }
 
 /**
+ * The last message of each conversation the phone kept (the message cache
+ * holds the newest page of the chats opened lately), so the list shows its
+ * "You: …" lines at once instead of after each chat is opened (Discord does).
+ * A message the store has is left as it is; a fresh page replaces these.
+ */
+export async function seedPreviews(client: Client, owner: string, channels: Raw[]) {
+  const wanted = channels
+    .map((c) => c as Raw & { channel_type?: string; last_message_id?: string })
+    .filter((c) => (c.channel_type === "DirectMessage" || c.channel_type === "Group") && typeof c.last_message_id === "string");
+  const found = await Promise.all(
+    wanted.map(async (c) => {
+      const page = await cachedPage(owner, c._id as string).catch(() => undefined);
+      const message = page?.messages.find((m) => m._id === c.last_message_id) as (Raw & { author?: string }) | undefined;
+      return message && page ? { message, author: page.users.find((u) => u._id === message.author) } : undefined;
+    }),
+  );
+  const c = client as unknown as Record<"users" | "messages", Loose>;
+  batch(() => {
+    for (const hit of found) {
+      if (!hit || c.messages.has(hit.message._id)) continue;
+      if (hit.author && !c.users.has(hit.author._id)) c.users.getOrCreate(hit.author._id, { ...hit.author, partial: true });
+      c.messages.getOrCreate(hit.message._id, hit.message);
+    }
+  });
+}
+
+/**
  * Wire one client: the saved copy goes in as soon as it is read (unless the
  * Ready came first), and every Ready is kept for the next start.
  */
@@ -156,6 +183,7 @@ export function attachStartSnapshot(client: Client, owner: string): () => void {
     } catch {
       put = undefined;
     }
+    void seedPreviews(client, owner, data.channels).catch(() => {});
   });
   const onEvent = (event: { type?: string }) => {
     if (event?.type !== "Ready") return;

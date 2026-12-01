@@ -1,8 +1,9 @@
 import { Client } from "@zrzur/sdk/solid";
 
-import { cleanStartData, dropStale, preloadStart, startDataFrom, MAX_START_ITEMS } from "../startSnapshot";
+import { cleanStartData, dropStale, preloadStart, seedPreviews, startDataFrom, MAX_START_ITEMS } from "../startSnapshot";
 
-jest.mock("@/chat/messageCache", () => ({ cachedStart: jest.fn(async () => undefined), saveStart: jest.fn() }));
+const mockPages: Record<string, unknown> = {};
+jest.mock("@/chat/messageCache", () => ({ cachedStart: jest.fn(async () => undefined), saveStart: jest.fn(), cachedPage: jest.fn(async (_o: string, id: string) => mockPages[id]) }));
 
 
 const user = (id: string, extra: object = {}) => ({ _id: id, username: id, discriminator: "0001", relationship: "None", online: false, ...extra });
@@ -61,4 +62,14 @@ it("draws the saved copy at once, then the live Ready replaces and prunes it", (
   expect(client.channels.get("C1")).toBeDefined();
   expect(client.channels.get("C2")).toBeUndefined();
   expect(client.serverMembers.getByKey({ server: "S1", user: "me" })).toBeDefined();
+});
+
+it("shows a conversation's last message from the phone's cache at start", async () => {
+  const client = newClient();
+  const dm = { _id: "D1", channel_type: "DirectMessage", recipients: ["me", "U2"], active: true, last_message_id: "M2" };
+  preloadStart(client, startDataFrom(ready({ channels: [dm] }))!);
+  mockPages.D1 = { messages: [{ _id: "M2", channel: "D1", author: "U2", content: "see you" }, { _id: "M1", channel: "D1", author: "me", content: "hi" }], users: [user("U2")] };
+  await seedPreviews(client, "me", [dm]);
+  expect(client.messages.get("M2")?.content).toBe("see you");
+  expect(client.channels.get("D1")?.lastMessage?.content).toBe("see you");
 });
