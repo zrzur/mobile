@@ -587,7 +587,8 @@ export default function Discover() {
         data={grid}
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
-        contentContainerStyle={{ paddingHorizontal: gutter }}
+        // phones: room under the last cards for the floating tab bar (as the conversation list)
+        contentContainerStyle={{ paddingHorizontal: gutter, paddingBottom: columns > 1 ? 24 : 96 }}
         ListHeaderComponent={header}
         ListFooterComponent={footer}
         // the topics stay at the top while the page scrolls (web Words, sticky on a phone)

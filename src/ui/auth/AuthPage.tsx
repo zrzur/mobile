@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -45,6 +45,8 @@ export function AuthPage({
   const insets = useSafeAreaInsets();
   const phone = width <= 600;
   const card = width > 480;
+
+  if (phone) return <PhoneAuthPage switchTo={switchTo}>{children}</PhoneAuthPage>;
 
   const footerLink = (label: string, url: string) => (
     <Pressable
@@ -169,6 +171,67 @@ export function AuthPage({
                 <Path d={GITHUB} fill={palette.fg2} />
               </Svg>
             </Pressable>
+          </View>
+        </ScrollView>
+      </KeyboardSafeScreen>
+    </SafeAreaView>
+  );
+}
+
+/**
+ * Phones: a plain app sign-in page (owner, 2026-12-01). The logo, the form
+ * and one line to switch between logging in and creating an account. No
+ * sky, theme button or legal row (the sign-up form links the terms itself),
+ * and it only scrolls when the form does not fit (keyboard up, small phone).
+ */
+function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: "signup" | "login" | null }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
+  const insets = useSafeAreaInsets();
+  const [box, setBox] = useState(0);
+  const [content, setContent] = useState(0);
+  const scrolls = content > box + 1;
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
+      <KeyboardSafeScreen inset={insets.bottom}>
+        <ScrollView
+          style={{ flex: 1 }}
+          onLayout={(e) => setBox(e.nativeEvent.layout.height)}
+          onContentSizeChange={(_, height) => setContent(height)}
+          scrollEnabled={scrolls}
+          bounces={false}
+          overScrollMode="never"
+          showsVerticalScrollIndicator={scrolls}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
+          {...keyboardScrollProps}
+        >
+          <View style={{ width: "100%", maxWidth: 400, alignSelf: "center", gap: 28 }}>
+            <View style={{ alignItems: "center" }} accessible accessibilityRole="header" accessibilityLabel={t`Zrzur`}>
+              <Logo size={56} color={palette.mark} />
+            </View>
+            <FlowEnter>
+              <View style={{ gap: 24 }}>{children}</View>
+            </FlowEnter>
+            {switchTo ? (
+              <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", columnGap: 4 }}>
+                <AText variant="labelLoose" color={palette.fg2}>
+                  {switchTo === "signup" ? t`Don't have an account?` : t`Already have an account?`}
+                </AText>
+                <Pressable
+                  testID={switchTo === "signup" ? "switch-signup" : "switch-login"}
+                  accessibilityRole="link"
+                  onPress={() => router.replace(switchTo === "signup" ? "/signup" : "/login")}
+                  hitSlop={8}
+                  style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 4 }}
+                >
+                  {({ pressed }) => (
+                    <AText variant="labelLoose" weight="semibold" color={palette.link} style={pressed ? { textDecorationLine: "underline" } : undefined}>
+                      {switchTo === "signup" ? t`Create account` : t`Log in`}
+                    </AText>
+                  )}
+                </Pressable>
+              </View>
+            ) : null}
           </View>
         </ScrollView>
       </KeyboardSafeScreen>

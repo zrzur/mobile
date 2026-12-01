@@ -139,7 +139,7 @@ export function ChatOverlays() {
 }
 
 /** The chat's short note (web snackbar), see showToast */
-export function ChatToast() {
+export function ChatToast({ bottomInset = 0 }: { bottomInset?: number } = {}) {
   const text = useToastText();
-  return <Toast text={text} testID="chat-toast" />;
+  return <Toast text={text} testID="chat-toast" bottomInset={bottomInset} />;
 }

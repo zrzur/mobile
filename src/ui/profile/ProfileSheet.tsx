@@ -165,7 +165,7 @@ export function ProfileSheetHost() {
         onDismiss={() => setGone(identityKey)}
       >
         <GestureRoot>
-        <KeyboardSafeScreen>
+        <KeyboardSafeScreen inset={insets.bottom}>
           {/* the card floats over the page as the web's popover: no dimming, a tap beside it closes it */}
           <View style={{ flex: 1, backgroundColor: card ? "transparent" : palette.sheetScrim, justifyContent: wide ? "center" : "flex-end", alignItems: "center" }}>
             <Pressable style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} onPress={close} accessibilityLabel={t`Close`} testID="profile-sheet-scrim" />

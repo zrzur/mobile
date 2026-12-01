@@ -33,7 +33,8 @@ export function InboxPage({ title, testID, children }: { title: string; testID: 
         </AText>
         <HeaderButton icon="x" label={t`Close`} size={22} onPress={closePage} testID={`${testID}-close`} />
       </View>
-      {children}
+      {/* its own box, so a page's toast (bottom: 16) sits above the system bar */}
+      <View style={{ flex: 1 }}>{children}</View>
     </SafeAreaView>
   );
 }

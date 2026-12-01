@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -10,6 +10,7 @@ import { PinsList } from "@/ui/search/PinsList";
 
 /** The channel's pinned messages; a tap opens the message in its channel */
 export default function Pins() {
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -21,7 +22,7 @@ export default function Pins() {
         </AText>
       </ScreenHeader>
       <PinsList key={id} channelId={id} />
-      <ChatToast />
+      <ChatToast bottomInset={insets.bottom} />
     </SafeAreaView>
   );
 }

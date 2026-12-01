@@ -355,8 +355,12 @@ export function EmptyRow({ children, icon }: { children: string; icon?: IconName
   );
 }
 
-/** A short note at the bottom of the page (web snackbar / toast) */
-export function Toast({ text, testID = "settings-toast" }: { text: string | null; testID?: string }) {
+/**
+ * A short note at the bottom of the page (web snackbar / toast). `bottomInset`:
+ * the system bar's height, for a toast whose parent reaches the screen's edge
+ * (an absolute view ignores a SafeAreaView's padding)
+ */
+export function Toast({ text, testID = "settings-toast", bottomInset = 0 }: { text: string | null; testID?: string; bottomInset?: number }) {
   const { palette } = useTheme();
   if (!text) return null;
   return (
@@ -369,7 +373,7 @@ export function Toast({ text, testID = "settings-toast" }: { text: string | null
         position: "absolute",
         start: 16,
         end: 16,
-        bottom: 16,
+        bottom: 16 + bottomInset,
         borderRadius: radius.md,
         paddingVertical: 12,
         paddingHorizontal: 16,

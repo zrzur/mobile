@@ -6,6 +6,7 @@ import {
   TextInput,
   type TextInputInstance,
   type TextInputProps,
+  useWindowDimensions,
   View,
 } from "react-native";
 
@@ -28,13 +29,16 @@ export { AText } from "../kit/Text";
 /** h1 22/30 bold, optional subtitle 15/24 */
 export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitle?: ReactNode }) {
   const { palette } = useTheme();
+  // phones: under the centred logo (AuthPage's PhoneAuthPage), the title is centred too
+  const centre = useWindowDimensions().width <= 600;
+  const align = centre ? ({ textAlign: "center" } as const) : undefined;
   return (
     <View>
-      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={align}>
         {children}
       </AText>
       {subtitle ? (
-        <AText variant="bodyLoose" color={palette.fg2} style={{ marginTop: 4 }}>
+        <AText variant="bodyLoose" color={palette.fg2} style={[{ marginTop: 4 }, align]}>
           {subtitle}
         </AText>
       ) : null}

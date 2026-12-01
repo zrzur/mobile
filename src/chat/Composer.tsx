@@ -95,16 +95,17 @@ function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: bo
         if (sendOn) fly();
         onSend();
       }}
-      style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+      hitSlop={4}
+      style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
     >
       {({ pressed }) => (
-        // web: the 40 px button fills with the accent only when there is something to send
+        // a round 34 px button that fills with the accent only when there is something to send
         <Animated.View
           style={[
             {
-              width: 40,
-              height: 40,
-              borderRadius: radius.md,
+              width: 34,
+              height: 34,
+              borderRadius: radius.full,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
@@ -117,7 +118,7 @@ function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: bo
             <ActivityIndicator size="small" color={palette.onAccent} />
           ) : (
             <Animated.View style={flight}>
-              <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
+              <Icon name={editing ? "check" : "paper-plane-tilt"} size="menu" color={sendOn ? palette.onAccent : palette.iconMuted} />
             </Animated.View>
           )}
         </Animated.View>
@@ -1176,21 +1177,19 @@ export function Composer({
             accessibilityElementsHidden={!!replacement}
             style={{
               opacity: replacement ? 0 : 1,
-              // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
-              minHeight: 56,
-              paddingVertical: 5,
-              paddingHorizontal: 5,
-              borderRadius: radius.card,
+              // a phone's message box (owner, 2026-12-01: the 56 px dock looked big and
+              // uneven): a 44 px pill, 40 px slots with 20 px icons, a round Send; it
+              // grows with the text and keeps its round ends
+              minHeight: 44,
+              paddingVertical: 1,
+              paddingHorizontal: 2,
+              borderRadius: 22,
               borderWidth: 1,
-              borderColor: focused ? palette.accent : palette.borderSoft,
+              borderColor: focused ? palette.borderStrong : palette.borderSoft,
               backgroundColor: palette.field,
               flexDirection: "row",
               alignItems: "flex-end",
-              gap: 2,
-              shadowColor: palette.shadow,
-              shadowOpacity: palette.dark ? 0.25 : 0.08,
-              shadowRadius: 12,
-              shadowOffset: { width: 0, height: 4 },
+              gap: 0,
             }}
           >
             {blocked ? (
@@ -1221,9 +1220,10 @@ export function Composer({
                         input.current?.focus();
                       } else openPanel();
                     }}
-                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
+                    hitSlop={4}
+                    style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
                   >
-                    <Icon name="plus" size="xl" color={palette.iconMuted} />
+                    <Icon name="plus" size="lg" color={palette.iconMuted} />
                   </Pressable>
                 ) : (
                   <View style={{ width: 8 }} />
@@ -1257,9 +1257,9 @@ export function Composer({
                   style={{
                     flex: 1,
                     maxHeight: maxInput,
-                    minHeight: 44,
-                    paddingTop: 12,
-                    paddingBottom: 12,
+                    minHeight: 40,
+                    paddingTop: 10,
+                    paddingBottom: 10,
                     paddingHorizontal: 4,
                     fontSize: 16,
                     lineHeight: 20,
@@ -1279,9 +1279,10 @@ export function Composer({
                       haptics.selection();
                       openCommands();
                     }}
-                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+                    hitSlop={4}
+                    style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
                   >
-                    <Icon name="terminal" size="xl" color={palette.iconMuted} />
+                    <Icon name="terminal" size="lg" color={palette.iconMuted} />
                   </Pressable>
                 ) : null}
                 <Pressable
@@ -1293,9 +1294,10 @@ export function Composer({
                     holdSpace();
                     setEmoji(true);
                   }}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
+                  hitSlop={4}
+                  style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
                 >
-                  <Icon name="smiley" size="xl" color={palette.iconMuted} />
+                  <Icon name="smiley" size="lg" color={palette.iconMuted} />
                 </Pressable>
                 <View style={{ alignItems: "center" }}>
                   {length.show ? (
