@@ -316,10 +316,11 @@ describe("Designs addresses", () => {
     expect(designsHref(["01JC3V9X8Q2W5E7R4T6Y1Z0P9A"])).toBe(
       "/designs/01JC3V9X8Q2W5E7R4T6Y1Z0P9A",
     );
-    expect(designsHref(["creators"])).toBe("/designs/creators");
+    // the creators' pages are gone (web, 2026-11-30)
+    expect(designsHref(["creators"])).toBe("/designs");
     expect(designsHref(["favourites"])).toBe("/designs/favourites");
-    expect(designsHref(["creator", "01ABC"])).toBe("/designs/creator/01ABC");
-    expect(designsHref(["creator"])).toBe("/designs/creators");
+    expect(designsHref(["creator", "01ABC"])).toBe("/designs");
+    expect(designsHref(["creator"])).toBe("/designs");
     expect(designsHref(["studio", "drafts"])).toBe("/designs");
     expect(designsHref(["nothing-here"])).toBe("/designs");
   });
@@ -351,10 +352,10 @@ describe("Designs addresses", () => {
     });
     expect(parseDeepLink("zrzur://designs/creator/01ABC")).toEqual({
       kind: "designs",
-      href: "/designs/creator/01ABC",
+      href: "/designs",
     });
-    expect(linkHref({ kind: "designs", href: "/designs/creators" })).toBe(
-      "/designs/creators",
+    expect(linkHref({ kind: "designs", href: "/designs/favourites" })).toBe(
+      "/designs/favourites",
     );
     expect(systemPath("https://app.zrzur.com/designs/nameplates")).toBe(
       "/designs/nameplates",

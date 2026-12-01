@@ -35,11 +35,10 @@ import { useCreatorAccess } from "./hooks";
 import { STUDIO_URL } from "./routes";
 
 /** The Designs pages a tab leads to; creators' pages have no tab any more (web, 2026-11-30) */
-export type Chapter = "gallery" | "creators" | "favourites";
+export type Chapter = "gallery" | "favourites";
 
 export const CHAPTER_PATH: Record<Chapter, string> = {
   gallery: "/designs",
-  creators: "/designs/creators",
   favourites: "/designs/favourites",
 };
 

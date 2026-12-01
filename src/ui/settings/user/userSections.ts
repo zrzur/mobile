@@ -6,6 +6,7 @@
 export const USER_SECTIONS: ReadonlySet<string> = new Set([
   "account",
   "profile",
+  "privacy",
   "badges",
   "sessions",
   "connections",

@@ -823,6 +823,25 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
   );
 }
 
+/** "This account is private" in place of the profile (web ProfileSections PrivateNotice) */
+function PrivateNotice() {
+  const { t } = useLingui();
+  const ink = useInk();
+  return (
+    <View testID="profile-private" style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <Icon name="lock-simple" size="lg" color={ink.ink2} />
+      <View style={{ flex: 1, gap: 2 }}>
+        <AText variant="label" weight="semibold" color={ink.ink}>
+          {t`This account is private`}
+        </AText>
+        <AText variant="smallLoose" color={ink.ink2}>
+          {t`Only their friends see more.`}
+        </AText>
+      </View>
+    </View>
+  );
+}
+
 /**
  * Everything below the name (web ProfileBody): the person's sections in
  * their order, then roles here, what you share, and (on the full profile)
@@ -867,6 +886,13 @@ export function ProfileBody({
         </View>
       ),
     });
+  // a private account (or a profile kept to fewer people): the server sent
+  // nothing of it, so say so instead of drawing empty parts; the note stays
+  if (!self && profile?.private) {
+    parts.push({ key: "private", draw: () => <PrivateNotice /> });
+    if (!card) parts.push({ key: "note", draw: (first) => <Note userId={user.id} first={first} /> });
+    return <View style={{ gap: 12 }}>{parts.map((p, i) => <View key={p.key}>{p.draw(i === 0)}</View>)}</View>;
+  }
   // what they are doing right now, above everything else (web ProfileActivity)
   if (activities.length) parts.push({ key: "activity", draw: (first) => <ProfileActivity activities={activities} first={first} /> });
   // the person's sections in their order; Member since always goes last (web ProfileBody)

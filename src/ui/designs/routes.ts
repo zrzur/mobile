@@ -7,8 +7,9 @@
  *                            effects, frames, colours, name, community)
  *   /designs/<design>        one design's page (look-…, decoration-…, an id)
  *   /designs/favourites      the designs you saved
- *   /designs/creators        everyone who published something
- *   /designs/creator/<id>    one creator and their work
+ *   /designs/creators,       the creators' pages are gone (web, 2026-11-30):
+ *   /designs/creator/<id>    an old link opens Designs; a creator's name
+ *                            opens their profile
  *   /designs/studio          Creator Studio: a web page on a phone (its
  *                            tab opens STUDIO_URL in the browser), so the
  *                            address opens the gallery here
@@ -20,18 +21,11 @@ import { ART_ORIGIN } from "./style";
 /** Creator Studio on the web: creators work there, a phone opens it in the browser */
 export const STUDIO_URL = `${ART_ORIGIN}/designs/studio`;
 
-const RE_ID = /^[0-9A-Za-z]{1,32}$/;
-
 /** The in-app path for what follows `/designs` in an address */
 export function designsHref(rest: string[]): string {
-  const [first, second] = rest;
+  const [first] = rest;
   if (!first) return "/designs";
-  if (first === "favourites" || first === "creators")
-    return `/designs/${first}`;
-  if (first === "creator")
-    return second && RE_ID.test(second)
-      ? `/designs/creator/${second}`
-      : "/designs/creators";
+  if (first === "favourites") return `/designs/${first}`;
   if (isWallFilter(first) || isDesignSlug(first))
     return `/designs/${encodeURIComponent(first)}`;
   return "/designs";

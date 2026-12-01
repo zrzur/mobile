@@ -7,7 +7,8 @@ import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
-import { useChannel, useFields, useServer } from "@/client/hooks";
+import { useChannel, useFields, useSelfId, useServer } from "@/client/hooks";
+import { canJoinVoice, type RoomChannel } from "@/voice/roomAccess";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useClient } from "@/client/ClientProvider";
@@ -27,7 +28,7 @@ import { Icon, type IconName } from "../Icon";
 import { ChannelMenu } from "./ChannelMenu";
 import { MENU_DELAY } from "../kit/ContextMenu";
 import { haptics } from "../kit/haptics";
-import { PressableRow } from "../kit/Press";
+import { HoverPress, PressableRow } from "../kit/Press";
 import { useReduceMotion } from "../kit/motion";
 import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
@@ -74,9 +75,9 @@ function MentionCount({ count }: { count: number }) {
 function RowTool({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   const { palette } = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6} style={{ width: 26, height: 26, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" }}>
+    <HoverPress accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6} style={{ width: 26, height: 26, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" }}>
       {({ hovered }) => <Icon name={icon} size="md" color={hovered ? palette.fg : palette.iconMuted} />}
-    </Pressable>
+    </HoverPress>
   );
 }
 
@@ -85,6 +86,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
   const { t } = useLingui();
   const channel = useChannel(id);
   const room = useRoomMark(id);
+  const selfId = useSelfId();
   const fields = useFields(channel, (c) => ({
     name: c.name,
     icon: channelIcon(c, rulesId),
@@ -96,11 +98,12 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     forum: c.isForum,
     thread: c.isThread,
     // visible but closed to you: read-only text, or a voice room you can't join (web ServerSidebar)
-    locked: c.isVoice ? !c.havePermission("Connect") : !c.havePermission("SendMessage"),
+    // a temporary room its owner locked counts too (web canJoinVoice)
+    locked: c.isVoice ? !canJoinVoice(c as unknown as RoomChannel, room, selfId) : !c.havePermission("SendMessage"),
     // web ChannelEntry tools: invite and settings, on the open channel (touch) or under the pointer
     canInvite: c.havePermission("InviteOthers"),
     canEdit: (["ManageChannel", "ManagePermissions", "ManageWebhooks"] as const).some((perm) => c.havePermission(perm)),
-  }));
+  }), [room, selfId]);
   const wide = useWide();
   const [pointer, setPointer] = useState(false);
   if (!fields) return null;

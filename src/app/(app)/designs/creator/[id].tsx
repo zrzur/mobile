@@ -1,9 +1,6 @@
-import { useLocalSearchParams } from "expo-router";
+import { Redirect } from "expo-router";
 
-import { CreatorScreen } from "@/ui/designs/Creators";
-
-/** One creator and their work (web /designs/creator/<id>) */
+/** The creators' pages are gone (web, 2026-11-30): an old link opens Designs */
 export default function DesignsCreatorPage() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  return <CreatorScreen key={id} id={id} />;
+  return <Redirect href={"/designs" as never} />;
 }

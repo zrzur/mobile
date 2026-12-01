@@ -1,6 +1,6 @@
-import { CreatorsScreen } from "@/ui/designs/Creators";
+import { Redirect } from "expo-router";
 
-/** Everyone who published a design (web /designs/creators) */
+/** The creators' pages are gone (web, 2026-11-30): an old link opens Designs */
 export default function DesignsCreatorsPage() {
-  return <CreatorsScreen />;
+  return <Redirect href={"/designs" as never} />;
 }

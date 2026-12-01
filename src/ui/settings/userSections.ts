@@ -7,6 +7,7 @@ import type { IconName } from "@/ui/Icon";
 export type UserSectionId =
   | "account"
   | "profile"
+  | "privacy"
   | "badges"
   | "sessions"
   | "connections"
@@ -73,6 +74,8 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     { id: "account", title: i18n._(msg`My account`), icon: "user-circle", category: user, hidden: true },
     { id: "profile", title: profile, icon: "user-circle", category: user },
     { id: "badges", title: profile, icon: "medal", category: user, hidden: true },
+    // who can reach you and who sees what of you (web: between Profile and Sessions)
+    { id: "privacy", title: i18n._(msg`Privacy`), icon: "lock-simple", category: user },
     { id: "sessions", title: i18n._(msg`Sessions`), icon: "shield-check", category: user },
     // linked accounts: a link, never a game (Activity is next to it)
     { id: "connections", title: i18n._(msg`Connections`), icon: "link", category: user },

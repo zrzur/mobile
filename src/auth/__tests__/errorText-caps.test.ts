@@ -47,3 +47,13 @@ describe("creation caps use the web's sentences", () => {
     expect(errorText(i18n, err("TooManyServerCreations"))).toBe("Something went wrong. Try again in a moment.");
   });
 });
+
+describe("privacy refusals use the web's sentences", () => {
+  it.each([
+    ["DirectMessagesRestricted", "This person's privacy settings don't let you message them. Try sending a friend request."],
+    ["FriendRequestsRestricted", "This person's privacy settings don't let you send them a friend request."],
+    ["GroupInvitesRestricted", "This person's privacy settings don't let you add them to group chats."],
+  ])("%s", (type, text) => {
+    expect(errorText(i18n, err(type))).toBe(text);
+  });
+});

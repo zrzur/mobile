@@ -13,6 +13,7 @@ import { PressScale } from "@/ui/kit/Press";
 
 import { call, callStore } from "../call";
 import { occupancy, type RoomInfo } from "../logic";
+import { joinRefusal, type RoomChannel } from "../roomAccess";
 import { hasNativeVoice } from "../native";
 import { useStoreFields } from "../store";
 import { BigButton } from "./parts";
@@ -45,10 +46,11 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
     icon: c.type === "Group" ? c.iconURL : undefined,
     stage: c.isStage,
     ids: [...c.voiceParticipants.keys()],
-    connect: c.havePermission("Connect"),
+    // no Connect, or a temporary room its owner locked (web joinRefusal)
+    refusal: joinRefusal(c as unknown as RoomChannel, room, selfId),
     max: c.voice?.maxUsers,
     recipients: c.type === "DirectMessage" ? [c.recipient?.id ?? ""] : [],
-  }));
+  }), [room, selfId]);
   if (!fields) return null;
   const available = hasNativeVoice();
   const count = fields.ids.length;
@@ -106,8 +108,10 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
 
       {/* bottom edge: the one action of this screen */}
       <View testID="voice-lobby-dock" style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, alignItems: "center", gap: 12 }}>
-        {!fields.dm && !fields.connect ? (
+        {!fields.dm && fields.refusal === "permission" ? (
           <DockText>{t`You don't have permission to join.`}</DockText>
+        ) : !fields.dm && fields.refusal === "locked" ? (
+          <DockText>{t`This room is locked. Its owner can let you in.`}</DockText>
         ) : !fields.dm && full ? (
           <DockText>{t`This voice channel is full.`}</DockText>
         ) : failed ? (

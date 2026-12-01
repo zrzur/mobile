@@ -17,7 +17,7 @@
  *   /login/delete/{token}              confirm deleting the account
  *   /login/confirm-change/{token}      confirm or decline a support change
  *   /designs/{…}                       Designs: the gallery, a kind, a design,
- *                                      creators, a creator, favourites
+ *                                      favourites
  *                                      (designs.zrzur.com/{…} is the public site)
  */
 

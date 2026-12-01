@@ -9,7 +9,6 @@ import { Linking, Pressable, Text, View } from "react-native";
 import { checkBirth } from "@/auth/age";
 import { useAuth } from "@/auth/AuthProvider";
 import { describeError } from "@/auth/errorText";
-import { forgetMediaPlayers, setAlwaysLoadMediaPlayers, usePlayerConsent } from "@/chat/rich/playerConsent";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
@@ -24,7 +23,6 @@ import { Button } from "@/ui/kit/Button";
 import {
   MASKED_EMAIL,
   birthMonthValue,
-  directMessagesFriendsOnly,
   hasOldTag,
   isEmail,
   otpauthUri,
@@ -36,7 +34,6 @@ import {
 } from "../accountLogic";
 import { DialogSheet, useMfaTicket } from "../MfaFlow";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
-import { PickerSheet } from "../server/controls";
 import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
 import { OutlinedButton } from "./profile-parts";
 import { copyToClipboard } from "@/ui/kit/share";
@@ -44,9 +41,6 @@ import { radius } from "@/theme/tokens";
 
 type AgeBand = "unknown" | "under_minimum" | "teen" | "adult_declared";
 type AgeInfo = { birth_month?: string | null; band: AgeBand; can_raise?: boolean } | null;
-type DmPrivacy = "Everyone" | "Mutual" | "Friends";
-type GroupPrivacy = "Everyone" | "Friends" | "Nobody";
-type Privacy = { direct_messages: DmPrivacy; group_invites: GroupPrivacy };
 type ChangeRequest = {
   _id: string;
   reason: string;
@@ -55,8 +49,6 @@ type ChangeRequest = {
 };
 type MfaState = { mfa: MFA; totp: boolean; recovery: boolean };
 type RequestTicket = ReturnType<typeof useMfaTicket>["request"];
-
-const PRIVACY_DEFAULTS: Privacy = { direct_messages: "Mutual", group_invites: "Friends" };
 
 /** Loose API calls for routes the typed client doesn't list */
 type LooseApi = {
@@ -74,7 +66,7 @@ type ButtonKind = "tonal" | "primary" | "outlined" | "danger" | "text";
  * The web's small row buttons: the kit Button (sm: a 36 px face in a 44 px
  * tap box); outlined has no kit variant and uses the shared OutlinedButton.
  */
-function RowButton({
+export function RowButton({
   label,
   onPress,
   kind = "tonal",
@@ -100,7 +92,7 @@ function RowButton({
  * 24 slot, 14/500 title, 13/18 muted description); the controls move under
  * the text when space runs out.
  */
-function AccountRow({
+export function AccountRow({
   icon,
   title,
   pill,
@@ -180,39 +172,6 @@ function StatusPill({ state }: { state: "loading" | "on" | "off" }) {
         {state === "loading" ? t`Checking…` : on ? t`Enabled` : t`Not set up`}
       </AText>
     </View>
-  );
-}
-
-/** A select under a row's text (web FloatingSelect on a phone) */
-function SelectBox({ label, value, onPress, disabled, testID }: { label: string; value: string; onPress: () => void; disabled?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="combobox"
-      accessibilityLabel={`${label}: ${value}`}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={{
-        minHeight: 44,
-        borderRadius: radius.md,
-        backgroundColor: palette.frame,
-        borderWidth: 1,
-        borderColor: palette.fieldBorder,
-        paddingStart: 12,
-        paddingEnd: 12,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        opacity: disabled ? 0.5 : 1,
-      }}
-    >
-      <AText variant="bodyTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
-        {value}
-      </AText>
-      <Icon name="caret-down" size="md" color={palette.muted} />
-    </Pressable>
   );
 }
 
@@ -368,7 +327,6 @@ export function AccountPage() {
       <UserSummary user={user} />
       <ChangeRequests />
       <AccountInformation user={user} onOpen={setOpen} onSaved={() => say(t`Saved`)} />
-      <PrivacySection />
       <StreamerSection />
       <SettingsSection title={t`Security`} description={t`Two-factor authentication protects your account even if your password leaks.`}>
         <RowGroup>
@@ -1181,126 +1139,8 @@ function RecoveryDialog({ visible, codes, onClose, onReset }: { visible: boolean
 }
 
 /* ------------------------------------------------------------------ */
-/* Privacy and streamer mode                                            */
+/* Streamer mode                                                        */
 /* ------------------------------------------------------------------ */
-
-function PrivacySection() {
-  const { t } = useLingui();
-  const client = useClient();
-  // the same choice the chat's embeds read (src/chat/rich/playerConsent)
-  const players = usePlayerConsent();
-  const [privacy, setPrivacy] = useState<Privacy | null>(null);
-  const [unavailable, setUnavailable] = useState(false);
-  const [band, setBand] = useState<string>();
-  const [error, setError] = useState<string>();
-  const [picking, setPicking] = useState<"dm" | "groups" | null>(null);
-
-  useEffect(() => {
-    let alive = true;
-    client.users
-      .fetchPrivacy()
-      .then((p) => alive && setPrivacy({ ...PRIVACY_DEFAULTS, ...(p as Partial<Privacy>) }))
-      .catch(() => alive && setUnavailable(true));
-    client.account
-      .fetchAge()
-      .then((a) => alive && setBand(a?.band))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, [client]);
-
-  const current = privacy ?? PRIVACY_DEFAULTS;
-  const disabled = unavailable || !privacy;
-  const friendsOnly = directMessagesFriendsOnly(band);
-
-  const change = async (update: Partial<Privacy>) => {
-    const before = privacy;
-    if (!before) return;
-    setError(undefined);
-    setPrivacy({ ...before, ...update });
-    try {
-      const saved = await client.users.editPrivacy(update);
-      setPrivacy({ ...PRIVACY_DEFAULTS, ...(saved as Partial<Privacy>) });
-    } catch (err) {
-      setPrivacy(before);
-      setError(describeError(err));
-    }
-  };
-
-  const dmOptions: { value: DmPrivacy; label: string }[] = friendsOnly
-    ? [{ value: "Friends", label: t`Friends only` }]
-    : [
-        { value: "Everyone", label: t`Everyone` },
-        { value: "Mutual", label: t`Friends and server members` },
-        { value: "Friends", label: t`Friends only` },
-      ];
-  const groupOptions: { value: GroupPrivacy; label: string }[] = [
-    { value: "Everyone", label: t`Everyone` },
-    { value: "Friends", label: t`Friends` },
-    { value: "Nobody", label: t`Nobody` },
-  ];
-  const dmValue = friendsOnly ? "Friends" : current.direct_messages;
-  const dmLabel = dmOptions.find((o) => o.value === dmValue)?.label ?? t`Friends only`;
-  const groupLabel = groupOptions.find((o) => o.value === current.group_invites)?.label ?? "";
-
-  return (
-    <SettingsSection title={t`Privacy`} description={unavailable ? t`These settings aren't available yet.` : undefined}>
-      <RowGroup>
-        <AccountRow
-          first
-          icon="chat-circle"
-          title={t`Who can message you`}
-          description={friendsOnly ? t`Under 18, only friends can start a direct message with you. Anyone you write to first can reply.` : undefined}
-          below={<SelectBox label={t`Who can message you`} value={dmLabel} disabled={disabled || friendsOnly} onPress={() => setPicking("dm")} testID="privacy-dm" />}
-        />
-        <AccountRow
-          icon="users-three"
-          title={t`Who can add you to group chats`}
-          below={<SelectBox label={t`Who can add you to group chats`} value={groupLabel} disabled={disabled} onPress={() => setPicking("groups")} testID="privacy-groups" />}
-        />
-        <AccountRow
-          icon="play"
-          title={t`Always load media players from other sites`}
-          description={t`Players load right away, and their sites see your IP address.`}
-          controls={
-            <Toggle
-              label={t`Always load media players from other sites`}
-              value={players.always}
-              onChange={setAlwaysLoadMediaPlayers}
-              testID="privacy-media-players"
-            />
-          }
-        />
-        {players.allowed.length > 0 ? (
-          <AccountRow
-            icon="shield"
-            title={t`Sites you allowed`}
-            description={players.allowed.join(" · ")}
-            controls={<RowButton kind="outlined" label={t`Forget`} onPress={forgetMediaPlayers} testID="privacy-forget-players" />}
-          />
-        ) : null}
-      </RowGroup>
-      <InlineError message={error} />
-      <PickerSheet
-        visible={picking === "dm"}
-        title={t`Who can message you`}
-        options={dmOptions}
-        value={dmValue}
-        onPick={(v) => void change({ direct_messages: v })}
-        onClose={() => setPicking(null)}
-      />
-      <PickerSheet
-        visible={picking === "groups"}
-        title={t`Who can add you to group chats`}
-        options={groupOptions}
-        value={current.group_invites}
-        onPick={(v) => void change({ group_invites: v })}
-        onClose={() => setPicking(null)}
-      />
-    </SettingsSection>
-  );
-}
 
 function StreamerSection() {
   const { t } = useLingui();

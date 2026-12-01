@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Client, Message } from "@zrzur/sdk/solid";
+import type { Message } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -38,17 +38,3 @@ export function InboxPage({ title, testID, children }: { title: string; testID: 
   );
 }
 
-/** Whether the server offers Feather here (web: billingAvailable) */
-export function useBillingAvailable(client: Client): boolean {
-  const [billing, setBilling] = useState(false);
-  useEffect(() => {
-    let live = true;
-    (client.api.get("/billing/plans" as never) as Promise<{ available?: boolean }>)
-      .then((plans) => live && setBilling(!!plans?.available))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [client]);
-  return billing;
-}

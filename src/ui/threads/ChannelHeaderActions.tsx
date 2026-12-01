@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { Alert, Pressable, View } from "react-native";
+import { Alert, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { GroupRow, HeaderButton, RowGroup, Sheet } from "@/ui/app/parts";
+import { HoverPress } from "@/ui/kit/Press";
 import { openMemberList } from "@/ui/profile/ProfileSheet";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -152,7 +153,7 @@ export function ChannelHeaderActions({
 function SearchBox({ label, onPress }: { label: string; onPress: () => void }) {
   const { palette } = useTheme();
   return (
-    <Pressable
+    <HoverPress
       testID="header-search"
       accessibilityRole="search"
       accessibilityLabel={label}
@@ -181,6 +182,6 @@ function SearchBox({ label, onPress }: { label: string; onPress: () => void }) {
           <Icon name="magnifying-glass" size="md" color={palette.iconMuted} />
         </View>
       )}
-    </Pressable>
+    </HoverPress>
   );
 }

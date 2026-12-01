@@ -28,9 +28,9 @@ import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { openMyEvents } from "@/ui/events/MyEventsScreen";
-import { useBillingAvailable } from "@/ui/inbox/InboxPage";
 import { startDesigns } from "@/ui/designs/hooks";
 import { eventsEnabled } from "@/ui/server/home";
+import { useBillingShown } from "@/ui/settings/user/billing";
 
 import { Avatar, PresenceMark } from "../Avatar";
 import { Icon } from "../Icon";
@@ -255,7 +255,8 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
-  const billing = useBillingAvailable(client);
+  // Zrzur Plus only when you hold something to see (web billingShown)
+  const billing = useBillingShown(client);
   // the server's features arrive after the sheet can open: read them as they come
   const lists = useSolid(useCallback(() => client.ready() && savedRemindersEnabled(client), [client]));
   const events = eventsEnabled(client);

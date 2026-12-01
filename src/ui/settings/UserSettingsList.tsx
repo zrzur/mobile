@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import Constants from "expo-constants";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { useAuth } from "@/auth/AuthProvider";
@@ -17,6 +17,7 @@ import { PressableRow } from "@/ui/kit/Press";
 import { Logo } from "@/ui/Logo";
 
 import { ListCategory, ListRow } from "./server/controls";
+import { useBillingShown } from "./user/billing";
 import { developerPortalUrl, resolveReleaseChannel, serverBuildOf, shortCommit, whatsNewUrl } from "./user/buildInfo";
 import { type UserSectionId, userSectionGroups, userSections } from "./userSections";
 
@@ -52,17 +53,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
   const me = useFields(self, (u) => ({ name: u.displayName ?? u.username, url: u.avatarURL, presence: u.presence }));
 
-  // Feather shows only where the server offers billing (web: billingAvailable)
-  const [billing, setBilling] = useState(false);
-  useEffect(() => {
-    let live = true;
-    (client.api.get("/billing/plans" as never) as Promise<{ available?: boolean }>)
-      .then((plans) => live && setBilling(!!plans?.available))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [client]);
+  // Zrzur Plus shows only when you hold something to see (web billingShown)
+  const billing = useBillingShown(client);
 
   const config = client.configuration;
   const video = !!config?.features?.limits?.default?.video;

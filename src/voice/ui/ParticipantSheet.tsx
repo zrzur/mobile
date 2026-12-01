@@ -17,6 +17,7 @@ import { useStore } from "../store";
 import { volumePercent } from "../volumes";
 
 import { moderationRights, occupancy, voiceErrorKind } from "../logic";
+import { mayMoveOut } from "../roomAccess";
 import { Note } from "./parts";
 import { useVoiceText } from "./text";
 
@@ -29,7 +30,7 @@ type Action = { kind: "mute" | "deafen"; value: boolean } | { kind: "move"; to: 
  * another voice channel, disconnect. Each moderation change waits for the
  * server's voice state before it says "updated".
  */
-export function ParticipantSheet({ channel, userId, onClose }: { channel: Channel; userId: string | undefined; onClose: () => void }) {
+export function ParticipantSheet({ channel, userId, temporary, onClose }: { channel: Channel; userId: string | undefined; /** a member's temporary room */ temporary?: boolean; onClose: () => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const text = useVoiceText();
@@ -62,7 +63,8 @@ export function ParticipantSheet({ channel, userId, onClose }: { channel: Channe
         present: !!userId && c.voiceParticipants.has(userId),
         mute: !!server?.havePermission("MuteMembers"),
         deafen: !!server?.havePermission("DeafenMembers"),
-        move: c.havePermission("MoveMembers"),
+        // out of a member's temporary room also Move Members in the server (web rtc/moderation.ts)
+        move: mayMoveOut(c.havePermission("MoveMembers"), !!temporary, !!server?.havePermission("MoveMembers")),
         canPublish: member?.canPublish,
         canReceive: member?.canReceive,
         destinations: (server?.channels ?? [])
@@ -70,7 +72,7 @@ export function ParticipantSheet({ channel, userId, onClose }: { channel: Channe
           .map((d) => ({ id: d.id, name: d.name ?? "", label: `${d.name} · ${occupancy(d.voiceParticipants.size, d.voice?.maxUsers).count}${d.voice?.maxUsers ? ` / ${d.voice.maxUsers}` : ""}` })),
       };
     },
-    [member, userId],
+    [member, userId, temporary],
   );
 
   const rights =

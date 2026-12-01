@@ -11,6 +11,7 @@ import { VideoPoster } from "@/media/poster";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ShieldedMedia, useMediaShield } from "@/ui/shield/ShieldedMedia";
 
+import { isPictureReady, markPictureReady } from "../messagePictures";
 import { mediaBox } from "./embeds";
 import { radius as radii } from "@/theme/tokens";
 
@@ -61,11 +62,13 @@ export function SizedImage({
     >
       <Image
         source={{ uri }}
-        style={{ width: box.width, height: box.height, borderRadius: radius, backgroundColor: palette.field }}
+        // a picture already fetched shows without the empty box
+        style={{ width: box.width, height: box.height, borderRadius: radius, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
         contentFit="cover"
         cachePolicy="memory-disk"
         recyclingKey={uri}
         transition={0}
+        onLoad={() => markPictureReady(uri)}
       />
     </Pressable>
     </ShieldedMedia>
@@ -94,11 +97,12 @@ export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }:
     <Image
       source={{ uri }}
       accessibilityIgnoresInvertColors
-      style={{ width: Math.round(width), height: Math.round(height), borderRadius: radius, backgroundColor: palette.field }}
+      style={{ width: Math.round(width), height: Math.round(height), borderRadius: radius, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
       contentFit="contain"
       cachePolicy="memory-disk"
       recyclingKey={uri}
       onLoad={(event) => {
+        markPictureReady(uri);
         const { width: w, height: h } = event.source;
         if (!w || !h) return;
         const next = w / h;
@@ -130,10 +134,11 @@ export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number;
       <Image
         source={{ uri }}
         blurRadius={covered ? 32 : undefined}
-        style={{ width: size, height: size, borderRadius: radii.sm, backgroundColor: palette.field }}
+        style={{ width: size, height: size, borderRadius: radii.sm, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
         contentFit="cover"
         cachePolicy="memory-disk"
         recyclingKey={uri}
+        onLoad={() => markPictureReady(uri)}
       />
     </Pressable>
   );

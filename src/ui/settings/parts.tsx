@@ -144,9 +144,12 @@ export function SettingsSection({
       {/* a wide aside (a button) moves under the title on a narrow phone */}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
-          <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
-            {title}
-          </AText>
+          {/* an empty title: a section without a header (web: no title) */}
+          {title ? (
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
+              {title}
+            </AText>
+          ) : null}
           {description ? (
             <AText variant="smallLoose" color={palette.fg2}>
               {description}

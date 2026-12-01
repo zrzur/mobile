@@ -13,6 +13,7 @@ import { LanguagePage } from "./user/Language";
 import { MyDataPage } from "./user/MyData";
 import { NoticesPage } from "./user/Notices";
 import { NotificationsPage } from "./user/Notifications";
+import { PrivacyPage } from "./user/Privacy";
 import { ProfilePage } from "./user/Profile";
 import { SaveDataPage } from "./user/SaveData";
 import { SessionsPage } from "./user/Sessions";
@@ -29,6 +30,8 @@ export function UserSectionContent({ section, tab }: { section: string; tab?: st
     case "profile":
     case "badges":
       return <ProfilePage tab={section === "badges" || tab === "badges" ? "badges" : "profile"} />;
+    case "privacy":
+      return <PrivacyPage />;
     case "sessions":
       return <SessionsPage />;
     case "connections":
@@ -41,7 +44,7 @@ export function UserSectionContent({ section, tab }: { section: string; tab?: st
       return <MyDataPage />;
     case "plus":
     case "subscriptions":
-      return <FeatherPage tab={section === "subscriptions" ? "subscriptions" : "feather"} />;
+      return <FeatherPage />;
     case "support":
       return <SupportPage />;
     case "feedback":

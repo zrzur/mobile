@@ -96,6 +96,8 @@ describe("birth month", () => {
     expect(directMessagesFriendsOnly("teen")).toBe(true);
     expect(directMessagesFriendsOnly("under_minimum")).toBe(true);
     expect(directMessagesFriendsOnly("adult_declared")).toBe(false);
+    // no stated age counts as under 18, like the web
+    expect(directMessagesFriendsOnly("unknown")).toBe(true);
     expect(directMessagesFriendsOnly(undefined)).toBe(false);
   });
 });

@@ -2,7 +2,8 @@
  * What the channel list needs about voice rooms that the SDK this app ships
  * drops when it reads a channel: whether a voice channel is a room maker
  * (`voice.maker`, web `Channel.isRoomMaker`) and whether a room is locked
- * (`voice.locked`). They are read off the raw channel data the API sends:
+ * (`voice.locked`), hidden (`voice.hidden`) and whose temporary room it is
+ * (`voice.temporary_for`), for the join check (roomAccess `canJoinVoice`). They are read off the raw channel data the API sends:
  * the gateway's `Ready`, `ChannelCreate` and `ChannelUpdate` events while
  * the list is attached, and a channel's own `GET /channels/:id` once per
  * session for a voice channel seen before that.
@@ -10,9 +11,9 @@
 import type { Client } from "@zrzur/sdk/solid";
 import { useSyncExternalStore } from "react";
 
-export type RoomMark = { maker: boolean; locked: boolean };
+export type RoomMark = { maker: boolean; locked: boolean; hidden?: boolean; temporaryFor?: string };
 
-type RawVoice = { maker?: unknown; locked?: unknown } | null | undefined;
+type RawVoice = { maker?: unknown; locked?: unknown; hidden?: unknown; temporary_for?: unknown } | null | undefined;
 
 const known = new Map<string, RoomMark>();
 const asked = new Set<string>();
@@ -25,10 +26,15 @@ function changed() {
 /** Note one channel's voice data; true when its marks changed */
 function put(id: unknown, voice: RawVoice): boolean {
   if (typeof id !== "string") return false;
-  const next: RoomMark = { maker: !!voice?.maker, locked: !!voice?.locked };
+  const next: RoomMark = {
+    maker: !!voice?.maker,
+    locked: !!voice?.locked,
+    hidden: !!voice?.hidden,
+    temporaryFor: typeof voice?.temporary_for === "string" ? voice.temporary_for : undefined,
+  };
   const before = known.get(id);
-  if (before && before.maker === next.maker && before.locked === next.locked) return false;
-  if (!before && !next.maker && !next.locked) {
+  if (before && before.maker === next.maker && before.locked === next.locked && !!before.hidden === next.hidden && before.temporaryFor === next.temporaryFor) return false;
+  if (!before && !next.maker && !next.locked && !next.hidden && !next.temporaryFor) {
     // nothing to mark; remembered so it is not asked for again
     known.set(id, next);
     return false;
