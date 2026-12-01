@@ -9966,6 +9966,10 @@ msgstr "只有你能看到此页面。在创作者工作室发布后，所有人
 msgid "Only you can see this. It stays on this device."
 msgstr "只有你能看到。内容保存在此设备上。"
 
+#: src/app/(app)/channel-details/[id].tsx
+msgid "Only you can see your notes."
+msgstr "只有你能看到你的笔记。"
+
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Only you see this list."
 msgstr "只有你能看到此列表。"

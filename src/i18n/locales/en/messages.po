@@ -9966,6 +9966,10 @@ msgstr "Only you can see this page. Publish it in the Creator Studio, and anyone
 msgid "Only you can see this. It stays on this device."
 msgstr "Only you can see this. It stays on this device."
 
+#: src/app/(app)/channel-details/[id].tsx
+msgid "Only you can see your notes."
+msgstr "Only you can see your notes."
+
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Only you see this list."
 msgstr "Only you see this list."
