@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel, User } from "@zrzur/sdk/solid";
-import { usePathname } from "expo-router";
+import { useFocusEffect, usePathname } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -297,6 +297,8 @@ function useOnlineFriends() {
 
 /** The Messages list on the menu side (web: HomeSidebarPhone) */
 export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: () => void; onCreateGroup: () => void }) {
+  // a row's swipe buttons close when the list is left (they were still open on the way back)
+  useFocusEffect(useCallback(() => () => closeSwipeRows(), []));
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
