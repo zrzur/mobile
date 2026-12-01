@@ -126,3 +126,20 @@ describe("embed keys", () => {
     expect(embedKey("M1", { type: "Text" }, 1)).toBe("M1:1:Text");
   });
 });
+
+describe("fields per row on a phone", () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { fieldRows, fieldsPerRow } = require("../embeds") as typeof import("../embeds");
+  it("fits three on a wide card, fewer beside a thumbnail on a phone", () => {
+    expect(fieldsPerRow(496)).toBe(3);
+    // a 375 pt phone's card at full width: three, as on the web
+    expect(fieldsPerRow(271)).toBe(3);
+    expect(fieldsPerRow(171)).toBe(2);
+    expect(fieldsPerRow(120)).toBe(1);
+  });
+  it("puts no more inline fields in a row than asked", () => {
+    const f = [{ inline: true }, { inline: true }, { inline: true }];
+    expect(fieldRows(f, 2).map((r) => r.length)).toEqual([2, 1]);
+    expect(fieldRows(f).map((r) => r.length)).toEqual([3]);
+  });
+});
