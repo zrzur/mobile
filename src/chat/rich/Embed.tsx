@@ -11,6 +11,7 @@ import { Icon } from "@/ui/Icon";
 import { autoDirStyle } from "@/ui/kit/bidi";
 
 import { FOLD_AT, cardDirection, fieldRows, isGif, isOpenableUrl, isPlayerEmbed } from "./embeds";
+import { messagePictureUrl, type PictureFile } from "../messagePictures";
 import { FreeImage, LazyVideo, SizedImage, Thumb } from "./media";
 import { BOX_RADIUS, RText } from "./parts";
 import { SpecialEmbed } from "./SpecialEmbed";
@@ -240,7 +241,8 @@ function FileMedia({
 }) {
   const { palette } = useTheme();
   const meta = file.metadata as { type?: string; width?: number; height?: number };
-  const url = file.createFileURL() ?? file.originalUrl;
+  // an animated picture from its final address (web messagePictureUrl)
+  const url = (meta.type === "Image" ? messagePictureUrl(file as PictureFile) : file.createFileURL()) ?? file.originalUrl;
   if (meta.type === "Image" && url) {
     return (
       <SizedImage

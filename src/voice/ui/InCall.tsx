@@ -288,7 +288,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
       <OutputSheet visible={sheet === "output"} onClose={close} />
       {fields.server ? <SoundboardSheet channel={channel} visible={sheet === "soundboard"} onClose={close} /> : null}
       {mine && room ? <RoomControlsSheet channel={channel} info={room} visible={sheet === "room"} onClose={close} onChanged={() => onRoomChanged?.()} /> : null}
-      <ParticipantSheet channel={channel} userId={typeof sheet === "object" ? sheet.participant : undefined} onClose={close} />
+      <ParticipantSheet channel={channel} userId={typeof sheet === "object" ? sheet.participant : undefined} temporary={!!room?.temporaryFor} onClose={close} />
       <CallChatSheet channelId={fields.chat ?? undefined} visible={chat && !!fields.chat} onClose={() => setCallChat(false)} />
     </View>
   );

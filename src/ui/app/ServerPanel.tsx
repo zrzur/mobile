@@ -7,7 +7,8 @@ import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
-import { useChannel, useFields, useServer } from "@/client/hooks";
+import { useChannel, useFields, useSelfId, useServer } from "@/client/hooks";
+import { canJoinVoice, type RoomChannel } from "@/voice/roomAccess";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useClient } from "@/client/ClientProvider";
@@ -85,6 +86,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
   const { t } = useLingui();
   const channel = useChannel(id);
   const room = useRoomMark(id);
+  const selfId = useSelfId();
   const fields = useFields(channel, (c) => ({
     name: c.name,
     icon: channelIcon(c, rulesId),
@@ -96,11 +98,12 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     forum: c.isForum,
     thread: c.isThread,
     // visible but closed to you: read-only text, or a voice room you can't join (web ServerSidebar)
-    locked: c.isVoice ? !c.havePermission("Connect") : !c.havePermission("SendMessage"),
+    // a temporary room its owner locked counts too (web canJoinVoice)
+    locked: c.isVoice ? !canJoinVoice(c as unknown as RoomChannel, room, selfId) : !c.havePermission("SendMessage"),
     // web ChannelEntry tools: invite and settings, on the open channel (touch) or under the pointer
     canInvite: c.havePermission("InviteOthers"),
     canEdit: (["ManageChannel", "ManagePermissions", "ManageWebhooks"] as const).some((perm) => c.havePermission(perm)),
-  }));
+  }), [room, selfId]);
   const wide = useWide();
   const [pointer, setPointer] = useState(false);
   if (!fields) return null;

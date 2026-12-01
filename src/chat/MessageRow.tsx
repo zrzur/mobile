@@ -25,6 +25,8 @@ import { PressableRow } from "@/ui/kit/Press";
 import { BACK_EDGE } from "@/ui/kit/swipeMath";
 
 import { MessageContent } from "./MessageContent";
+import { isPictureReady, markPictureReady, messagePictureUrl, type PictureFile } from "./messagePictures";
+import { useSettled } from "./useSettled";
 import { openLink, openViewer, type ViewerItem } from "./overlays";
 import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./rich";
 import { TextPreview } from "./rich/TextPreview";
@@ -195,8 +197,13 @@ function viewerItems(files: Attachment[], source: Source): MessageViewerItem[] {
   return files.filter((f) => f.url).map((f) => ({ id: f.id, url: f.url!, name: f.name, kind: f.kind, width: f.width, height: f.height, size: f.size, ...source }));
 }
 
-function Attachments({ files, source, message, onHold }: { files: Attachment[]; source: Source; message: Message; onHold?: (fileId: string) => void }) {
+function Attachments({ files: current, source, message, onHold }: { files: Attachment[]; source: Source; message: Message; onHold?: (fileId: string) => void }) {
   const { palette } = useTheme();
+  // an edit that changes a picture keeps the previous one until the new one is ready (web createSettled)
+  const files = useSettled(
+    current,
+    current.filter((f) => f.kind === "image" && f.url).map((f) => f.url!),
+  );
   // Zrzur Shield: pictures from someone who isn't a friend, in DMs (web)
   const shield = useMediaShieldFor(message);
   const { width } = usePaneWidth();
@@ -218,12 +225,14 @@ function Attachments({ files, source, message, onHold }: { files: Attachment[]; 
               {f.kind === "image" ? (
                 <Image
                   source={{ uri: f.url }}
-                  style={{ width: box.width, height: box.height, borderRadius: radius.md, backgroundColor: palette.field }}
+                  // a picture already fetched shows at once: no empty box, no fade (web Attachment data-instant)
+                  style={{ width: box.width, height: box.height, borderRadius: radius.md, backgroundColor: isPictureReady(f.url) ? undefined : palette.field }}
                   cachePolicy="memory-disk"
                   contentFit="contain"
                   // fades in once loaded (web arrivingPicture, 280 ms)
-                  transition={reduce ? null : 280}
-                  recyclingKey={f.id}
+                  transition={reduce || isPictureReady(f.url) ? null : 280}
+                  recyclingKey={f.url}
+                  onLoad={() => markPictureReady(f.url)}
                 />
               ) : (
                 <VideoPoster uri={f.url} width={box.width} height={box.height} />
@@ -556,7 +565,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
       const type = a.metadata?.type;
       return {
         id: a.id,
-        url: a.createFileURL?.() ?? a.originalUrl,
+        // an animated picture from its final address (web messagePictureUrl)
+        url: (type === "Image" ? messagePictureUrl(a as PictureFile) : a.createFileURL?.()) ?? a.originalUrl,
         name: a.filename,
         kind: (type === "Image" ? "image" : type === "Video" ? "video" : type === "Audio" ? "audio" : "file") as Attachment["kind"],
         width: (a.metadata as { width?: number })?.width,

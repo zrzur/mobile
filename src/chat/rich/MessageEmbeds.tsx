@@ -7,6 +7,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
 
+import { type EmbedWithPictures, pictureUrlsOf } from "../messagePictures";
+import { useSettled } from "../useSettled";
 import { EmbedView, type EmbedActions } from "./Embed";
 import { cardDirection, embedKey } from "./embeds";
 import { useRoom } from "./parts";
@@ -92,12 +94,14 @@ function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room:
  */
 export function MessageEmbeds({
   message,
-  embeds,
+  embeds: current,
   canRemove,
   ...actions
 }: { message: Message; embeds: readonly MessageEmbed[]; canRemove: boolean } & EmbedActions) {
   const room = useRoom();
   const [asking, setAsking] = useState(false);
+  // an edit that changes a picture keeps the previous one until the new one is ready (web createSettled)
+  const embeds = useSettled(current, pictureUrlsOf({ embeds: current as unknown as EmbedWithPictures[] }));
   if (!embeds.length) return null;
   return (
     <View style={{ gap: 4, marginTop: 4 }}>

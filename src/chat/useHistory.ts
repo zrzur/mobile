@@ -3,9 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { batch } from "solid-js";
 
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
+import { secureStorage } from "@/lib/secureStorage";
 import { type Emitter, useSdkEvent } from "@/sdk/bridge";
+import { readPrefs, SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "@/ui/settings/user/userPrefs";
 
 import { type RawPage, cachedPage, savePage } from "./messageCache";
+import { createArrivals, type MessageWithPictures, pictureUrlsOf, readyPictures } from "./messagePictures";
 import { addLive, addNewer, addOlder, catchUp, emptyWindow, fromLatest, fromNearby, type HistoryWindow, landingId, PAGE, removeId } from "./history";
 
 type MessageEvents = {
@@ -207,12 +210,40 @@ export function useHistory(channel: Channel | undefined, around?: string) {
     };
   }, [status, channel, load]);
 
+  // Save Data: pictures wait for a tap there, so nothing waits for them here
+  const saveData = useRef(false);
+  useEffect(() => {
+    let alive = true;
+    secureStorage
+      .get(SAVE_DATA_KEY)
+      .then((raw) => {
+        if (alive) saveData.current = !!readPrefs(raw, SAVE_DATA_DEFAULTS).enabled;
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // new messages in order; someone else's with pictures waits for them (web Messages onMessage)
+  const [arrivals] = useState(createArrivals);
+  useEffect(() => () => arrivals.clear(), [channel, arrivals]);
+
   const events = client as unknown as Emitter<MessageEvents>;
   useSdkEvent(events, "messageCreate", (message) => {
-    if (message.channelId === channel?.id) setWin((w) => addLive(w, message.id, MAX));
+    if (!channel || message.channelId !== channel.id) return;
+    // only where it is seen: the newest messages loaded, not your own, not while saving data
+    const urls =
+      winRef.current.atEnd && !saveData.current && message.authorId !== client.user?.id
+        ? pictureUrlsOf(message as unknown as MessageWithPictures)
+        : [];
+    // another channel opened meanwhile: `arrivals.clear()` drops what still waits
+    arrivals.arrive(message.id, urls.length ? readyPictures(urls) : undefined, () => setWin((w) => addLive(w, message.id, MAX)));
   });
   useSdkEvent(events, "messageDelete", (message) => {
-    if (message.channelId === channel?.id) setWin((w) => removeId(w, message.id));
+    if (message.channelId !== channel?.id) return;
+    arrivals.drop(message.id);
+    setWin((w) => removeId(w, message.id));
   });
 
   /** Try again after an error (from a button) */
