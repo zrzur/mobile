@@ -32,7 +32,7 @@ import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, typedCommand, useChannelCommands, type ApplicationCommand } from "./interactions";
 import { filterCommands } from "./interactions/logic";
-import { applyBuiltin, builtinCommand } from "./format/builtinCommands";
+import { applyBuiltin, builtinCommand, builtinMatches } from "./format/builtinCommands";
 import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
 import { commandName } from "./interactions/types";
@@ -646,6 +646,9 @@ export function Composer({
     [commands.list, query, i18n.locale],
   );
   const showBotCommands = query !== undefined && focused && !(builtinTrigger && commands.status !== "loading" && commands.status !== "error" && !botMatches);
+  // one box for every command (web): with the bots' list up, the app's own commands go in it, not in a second box
+  const builtinsInPicker = showBotCommands && !!builtinTrigger && commands.status === "ready";
+  const builtinList = useMemo(() => (builtinsInPicker && query !== undefined ? builtinMatches(query) : []), [builtinsInPicker, query]);
 
   // the keyboard's space under the box, frame by frame; the panel takes it when open.
   // Android is edge-to-edge (SDK 58): the same options as every other keyboard reader,
@@ -1128,8 +1131,17 @@ export function Composer({
             </Pressable>
           </View>
         ) : null}
-        {showBotCommands ? <CommandPicker load={commands} query={query} mediaUrl={client.configuration?.features?.autumn?.url} onPick={chooseCommand} /> : null}
-        {trigger ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
+        {showBotCommands ? (
+          <CommandPicker
+            load={commands}
+            query={query}
+            mediaUrl={client.configuration?.features?.autumn?.url}
+            onPick={chooseCommand}
+            builtins={builtinList}
+            onPickBuiltin={(command) => pickSuggestion({ kind: "builtin", id: command.name, name: `/${command.name}`, command, insert: `/${command.name}` })}
+          />
+        ) : null}
+        {trigger && !(builtinsInPicker && trigger === builtinTrigger) ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
         {accessory}
         {showPasteChip ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
