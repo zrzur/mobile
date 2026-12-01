@@ -20,7 +20,7 @@ import { Platform } from "react-native";
 export type ScreenKind = "tab" | "push" | "modal";
 
 export type ScreenMotion = {
-  animation: "default" | "fade" | "none" | "slide_from_bottom";
+  animation: "default" | "fade" | "none" | "slide_from_bottom" | "ios_from_right";
   animationDuration?: number;
   presentation?: "card" | "modal";
   gestureEnabled?: boolean;
@@ -38,7 +38,9 @@ export function screenMotion(kind: ScreenKind, { reduce, wide, os = Platform.OS 
   }
   if (kind === "tab") return { animation: "fade", animationDuration: FADE_DURATION, gestureEnabled: false };
   if (reduce || wide) return { animation: "fade", animationDuration: FADE_DURATION };
-  return { animation: "default", gestureEnabled: true };
+  // Android: the page slides in from the side over the one before (as on iPhone and Discord)
+  // instead of the system's fade-and-grow; iOS keeps its own push with swipe-back
+  return os === "android" ? { animation: "ios_from_right", gestureEnabled: true } : { animation: "default", gestureEnabled: true };
 }
 
 /** Routes in the (app) stack and their kind; anything not listed is a push */

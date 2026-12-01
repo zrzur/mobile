@@ -54,6 +54,8 @@ describe("screen transitions", () => {
   it("tabs cross-fade, pages push natively, tasks are modal", () => {
     expect(screenMotion("tab", { reduce: false, wide: false, os: "ios" }).animation).toBe("fade");
     expect(screenMotion("push", { reduce: false, wide: false, os: "ios" })).toMatchObject({ animation: "default", gestureEnabled: true });
+    // Android pushes slide in from the side as on iPhone, not the system fade-and-grow
+    expect(screenMotion("push", { reduce: false, wide: false, os: "android" })).toMatchObject({ animation: "ios_from_right", gestureEnabled: true });
     expect(screenMotion("modal", { reduce: false, wide: false, os: "ios" })).toMatchObject({ presentation: "modal" });
     expect(screenMotion("modal", { reduce: false, wide: false, os: "android" })).toMatchObject({ animation: "slide_from_bottom" });
   });
