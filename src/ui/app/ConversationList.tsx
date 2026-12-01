@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel, User } from "@zrzur/sdk/solid";
 import { usePathname } from "expo-router";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { listTime } from "@/chat/time";
@@ -35,6 +35,7 @@ import { routeChannelId } from "@/ui/server/routeChannel";
 import { SearchField, ToolButton } from "./parts";
 import { statusLine } from "@/ui/profile/logic";
 import { openFromMenu } from "./openFromMenu";
+import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
@@ -159,6 +160,13 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       mentions: c.mentions?.size ?? 0,
     };
   }, [selfId, i18n.locale]);
+  // a row on screen with a last message the store does not have: ask for it (once)
+  const client = useClient();
+  const live = useSolid(client.ready);
+  const needsPreview = !!fields && !fields.preview && !!channel?.lastMessageId;
+  useEffect(() => {
+    if (live && needsPreview && channel) requestPreview(channel as never);
+  }, [live, needsPreview, channel]);
   if (!fields) return null;
   // web Entry: the last message, else a person's status line (no "Online" / "Offline" words), else a group's size
   const secondLine =
