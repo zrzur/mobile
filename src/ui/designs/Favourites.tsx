@@ -65,6 +65,8 @@ export function FavouritesScreen() {
       testID="designs-favourites"
       onLayout={pane.onLayout}
       chapter="favourites"
+      // "Your look" only on the gallery and the wall (web lookShown)
+      dock={false}
       onRefresh={community.reload}
       onChanged={() => setVersion((v) => v + 1)}
     >

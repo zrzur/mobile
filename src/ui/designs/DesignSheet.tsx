@@ -17,7 +17,6 @@ import {
   type CommunityItem,
   communityApi,
   creatorName,
-  hasOpenPage,
 } from "./api";
 import { DesignsError } from "./Dock";
 import { CreatorFace, useEditStyle, useMe } from "./parts";
@@ -224,14 +223,11 @@ function SheetBody({
           creator={creator}
           verbose
           testID="design-sheet-creator"
-          onPress={
-            hasOpenPage(creator)
-              ? () => {
-                  onClose();
-                  router.push(`/designs/creator/${item.creator_id}` as never);
-                }
-              : undefined
-          }
+          onPress={() => {
+            // their name opens their profile (web, 2026-11-30)
+            onClose();
+            router.push(`/profile/${item.creator_id}` as never);
+          }}
         />
       ) : null}
       {error ? <DesignsError error={error} /> : null}

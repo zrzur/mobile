@@ -123,7 +123,7 @@ export function DesignsScreen({
   chapter?: Chapter;
   search?: { value: string; onChange: (value: string) => void };
   back?: () => void;
-  /** the dock at the bottom (not on a design's own page) */
+  /** the dock at the bottom (the gallery and the wall only, web lookShown) */
   dock?: boolean;
   onRefresh?: () => Promise<unknown>;
   /** a design was applied or saved in the sheet: lists may have changed */
@@ -158,7 +158,7 @@ export function DesignsScreen({
     [],
   );
   const onMaker = useCallback(
-    (id: string) => router.push(`/designs/creator/${id}` as never),
+    (id: string) => router.push(`/profile/${id}` as never),
     [],
   );
   // wider than a phone: the web's padding, from the window (its 3vw)

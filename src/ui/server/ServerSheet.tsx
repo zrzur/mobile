@@ -21,6 +21,7 @@ import { hasInterests } from "@/ui/onboarding/onboardingLogic";
 import { ReportSheet } from "@/ui/profile/ReportFlow";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { canOpenServerSettings } from "@/ui/settings/serverSections";
+import { useUnplacedGrant } from "@/ui/settings/user/billing";
 
 import { CreateCategorySheet, CreateChannelSheet } from "./CreateSheets";
 import { IdentitySheet } from "./IdentitySheet";
@@ -131,6 +132,8 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
   const levelText = useLevelText();
   const folders = useFolders();
   const client = useClient();
+  // a given Feather not on a server yet: "Give Wings" puts it here (web hasUnplacedGrants)
+  const grant = useUnplacedGrant(client, visible);
   // the server's ticket settings: the installed SDK does not keep them, so they are asked for (web: server.tickets)
   const [tickets, setTickets] = useState<ServerTickets | undefined>(() => cachedServerTickets(serverId));
   useEffect(() => {
@@ -232,6 +235,11 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
         <RowGroup>
           {f.unread ? <GroupRow first icon="check-circle" label={t`Mark as read`} onPress={() => go(() => void server.ack().catch(() => undefined))} /> : null}
           {f.interests ? <GroupRow first={!f.unread} icon="smiley" label={t`Your interests`} testID="server-interests" onPress={() => openPanel("interests")} /> : null}
+        </RowGroup>
+      ) : null}
+      {grant.item ? (
+        <RowGroup>
+          <GroupRow first icon="lightning" label={t`Give Wings`} testID="server-give-feather" onPress={() => save(() => grant.place(serverId))} />
         </RowGroup>
       ) : null}
       <RowGroup>

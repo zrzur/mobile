@@ -29,7 +29,6 @@ import {
   type CommunityItemDetails,
   communityApi,
   communityFramesOpen,
-  hasOpenPage,
   makerMayDelete,
 } from "./api";
 import { CreatorChip, fieldOf, useWearDesign } from "./DesignSheet";
@@ -555,17 +554,7 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                     <View style={{ gap: 12 }}>
                       <Detail term={t`Made by`}>
                         {design.community?.creator ? (
-                          <CreatorChip
-                            creator={design.community.creator}
-                            onPress={
-                              hasOpenPage(design.community.creator)
-                                ? () =>
-                                    router.push(
-                                      `/designs/creator/${design.community!.creator!._id}` as never,
-                                    )
-                                : undefined
-                            }
-                          />
+                          <CreatorChip creator={design.community.creator} />
                         ) : (
                           <AText variant="label" color={palette.fg}>
                             {t`The Zrzur team`}

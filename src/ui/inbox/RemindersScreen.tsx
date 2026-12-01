@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
-import { router } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
@@ -20,7 +19,7 @@ import { AText } from "@/ui/kit/Text";
 import { Toast, useToast } from "@/ui/settings/user/profile-parts";
 
 import { EntryAction, InboxEntry } from "./InboxEntry";
-import { InboxPage, openMessage, useBillingAvailable } from "./InboxPage";
+import { InboxPage, openMessage } from "./InboxPage";
 import { agoText } from "./SavedScreen";
 import { radius } from "@/theme/tokens";
 
@@ -41,7 +40,6 @@ export function RemindersScreen() {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
-  const billing = useBillingAvailable(client);
   const changes = useReminderChanges();
   const [answer, setAnswer] = useState<RemindersAnswer>();
   const [failed, setFailed] = useState(false);
@@ -88,8 +86,6 @@ export function RemindersScreen() {
   const lists = useMemo(() => splitReminders(answer?.reminders ?? []), [answer]);
   const full = !canAddReminder(lists.waiting.length, answer?.max_active);
   /** Feather would raise the limit, and can be had here */
-  const featherHelps = billing && !!answer && answer.max_active < answer.max_active_plus;
-
   const remove = async (reminder: Reminder) => {
     try {
       await removeReminder(client, reminder._id);
@@ -213,15 +209,7 @@ export function RemindersScreen() {
             {t`Messages you asked to be reminded of.`}
           </AText>
         )}
-        {featherHelps ? (
-          <Button
-            testID="reminders-feather"
-            size="sm"
-            variant="ghost"
-            label={t`Up to ${answer!.max_active_plus} with Feather`}
-            onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "plus" } })}
-          />
-        ) : null}
+        {/* no "more with Feather" here: the phone sells nothing (store rules) */}
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }} refreshControl={pull.control} onScroll={pull.onScroll} scrollEventThrottle={16} onScrollBeginDrag={closeSwipeRows}>
         {body()}
