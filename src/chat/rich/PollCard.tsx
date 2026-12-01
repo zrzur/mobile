@@ -5,7 +5,7 @@ import { memo, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
-import { intlLocale } from "@/chat/time";
+import { intlLocale, relativeTimeFormat } from "@/chat/time";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ConfirmDialog } from "@/ui/settings/parts";
@@ -90,7 +90,7 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
 
   const votes = t`${plural(pollTotal(poll), { one: "# vote", other: "# votes" })}`;
   const rel = relativeParts(new Date(poll.expires_at).getTime() - now);
-  const ends = new Intl.RelativeTimeFormat(intlLocale(i18n.locale), { numeric: "auto" }).format(rel.value, rel.unit);
+  const ends = relativeTimeFormat(intlLocale(i18n.locale), { numeric: "auto" }).format(rel.value, rel.unit);
 
   return (
     <View

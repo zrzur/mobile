@@ -70,3 +70,26 @@ export function revealDelta(
   if (field.y + field.height > bottom) return field.y + field.height - bottom;
   return 0;
 }
+
+/**
+ * Android: RN's keyboardDidShow `endCoordinates.height` is the IME inset minus
+ * the system bars (ReactRootView.checkForKeyboardEvents), while reanimated's
+ * edge-to-edge height (and every consumer here) counts from the screen bottom.
+ * Adding the navigation bar inset back gives the same measure, so nothing
+ * subtracts the bottom inset twice.
+ */
+export function eventKeyboardHeight(eventHeight: number, navInset: number): number {
+  "worklet";
+  return eventHeight > 0 ? eventHeight + navInset : 0;
+}
+
+/**
+ * The keyboard height to lay out with: reanimated's, or the Keyboard-event
+ * fallback, whichever is taller, until reanimated has shown it sees this
+ * window (`seen`: it reported a height once); from then on reanimated's alone,
+ * so its curve (and an interactive close) is not held up by the later event.
+ */
+export function mergedKeyboard(animated: number, fallback: number, seen: boolean): number {
+  "worklet";
+  return seen ? animated : Math.max(animated, fallback);
+}

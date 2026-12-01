@@ -80,6 +80,9 @@ export default function Verify() {
             password
             autoComplete="new-password"
             textContentType="newPassword"
+            // Return saves, as the button
+            returnKeyType="go"
+            onSubmitEditing={() => void save()}
           />
           {submit.error ? (
             <ErrorBox message={errorText(i18n, submit.error)} details={errorDetails(submit.error)} />

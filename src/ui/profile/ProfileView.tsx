@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 
+import { useWide } from "@/ui/app/useWide";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useFields } from "@/client/hooks";
@@ -562,8 +563,12 @@ export function ProfileView({
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
   const ink = useProfileInkFor(f?.theme);
-  // a frame stands the profile in from the edges as a card, drawn round it (web UserProfile data-framed)
-  const frame = useProfileFrame(userId);
+  // a frame stands the profile in from the edges as a card, drawn round it (web UserProfile
+  // data-framed). Wide screens only: on a phone the profile fills its sheet in the card's
+  // colour, without the frame's art (owner, 2026-12-01)
+  const wideLayout = useWide();
+  const anyFrame = useProfileFrame(userId);
+  const frame = wideLayout ? anyFrame : undefined;
   const card = frame ? framedCardWidth(width) : width;
   const room = frameRoom(frame?.frame, card);
   // 3:1 of the screen's width on a phone, even in a framed card (web

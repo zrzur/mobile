@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { randomUUID } from "expo-crypto";
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, type TextInputInstance, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { fontFamily } from "@/theme/fonts";
@@ -11,6 +11,7 @@ import { TextField } from "@/ui/auth/parts";
 import { AText, Button, inputDirStyle, ParagraphText } from "@/ui/kit";
 import { Choices, Toggle } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
+import { FormScope, keyboardScrollProps, useRevealInScroll } from "@/ui/kit/keyboard";
 
 import { BOX_RADIUS, RADIUS_SM, RText, RichSheet, SheetButton } from "./parts";
 import {
@@ -65,6 +66,17 @@ export function PollCreateSheet({
   const [choosing, setChoosing] = useState(false);
   const [focusKey, setFocusKey] = useState<string>();
   const key = useRef(randomUUID());
+  // the focused field scrolls into view above the keyboard; Return on the question goes to answer 1
+  const { scroll, onScroll, reveal } = useRevealInScroll();
+  const answerFields = useRef(new Map<string, { current: TextInputInstance | null }>());
+  const answerField = (rowKey: string) => {
+    let field = answerFields.current.get(rowKey);
+    if (!field) {
+      field = { current: null };
+      answerFields.current.set(rowKey, field);
+    }
+    return field;
+  };
 
   const problem = draftProblem(question, answers);
   const dirty = !!question || answers.some((a) => a.text);
@@ -137,7 +149,8 @@ export function PollCreateSheet({
 
   return (
     <RichSheet visible={visible} onClose={close} dismissable={!dirty && !sending} testID="create-poll">
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
+      <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={32} {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
+        <FormScope reveal={reveal}>
         <View style={{ gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Icon name="list-checks" size="xl" color={palette.accentText} />
@@ -160,6 +173,13 @@ export function PollCreateSheet({
             onChangeText={setQuestion}
             autoFocus
             multiline
+            // the question wraps, but Return moves on to the first answer
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => {
+              const first = answers[0];
+              if (first) answerField(first.key).current?.focus();
+            }}
           />
           <RText variant="caption" color={palette.muted} style={{ alignSelf: "flex-end", marginTop: 4 }}>
             {`${[...question].length}/${QUESTION_MAX}`}
@@ -196,6 +216,7 @@ export function PollCreateSheet({
                 </Pressable>
                 <TextInput
                   ref={(input) => {
+                    answerField(answer.key).current = input;
                     if (input && focusKey === answer.key) {
                       input.focus();
                       setFocusKey(undefined);
@@ -208,9 +229,16 @@ export function PollCreateSheet({
                   placeholderTextColor={palette.muted}
                   selectionColor={palette.accent}
                   onChangeText={(text) => update(answer.key, { text })}
-                  returnKeyType={index === answers.length - 1 && answers.length < ANSWERS_MAX ? "next" : "done"}
-                  submitBehavior={index === answers.length - 1 ? "submit" : "blurAndSubmit"}
-                  onSubmitEditing={() => index === answers.length - 1 && addAnswer()}
+                  onFocus={() => reveal(answerField(answer.key))}
+                  keyboardAppearance={palette.dark ? "dark" : "light"}
+                  // Next goes to the answer below (the last one adds a row); Done once no row can be added
+                  returnKeyType={index < answers.length - 1 || answers.length < ANSWERS_MAX ? "next" : "done"}
+                  submitBehavior={index < answers.length - 1 || answers.length < ANSWERS_MAX ? "submit" : "blurAndSubmit"}
+                  onSubmitEditing={() => {
+                    const below = answers[index + 1];
+                    if (below) answerField(below.key).current?.focus();
+                    else addAnswer();
+                  }}
                   style={{
                     flex: 1,
                     minWidth: 0,
@@ -406,6 +434,7 @@ export function PollCreateSheet({
             {t`Open for ${durationLabel(duration)}`}
           </RText>
         </View>
+        </FormScope>
       </ScrollView>
 
       <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8 }}>

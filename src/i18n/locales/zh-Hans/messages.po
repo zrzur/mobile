@@ -1647,6 +1647,10 @@ msgstr "快完成了：请打开我们发到你新邮箱的链接，完成更改
 msgid "Alpine Lake"
 msgstr "高山湖"
 
+#: src/ui/auth/AuthPage.tsx
+msgid "Already have an account?"
+msgstr "已有账号？"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Always allowed"
 msgstr "始终允许"
@@ -4823,6 +4827,10 @@ msgstr "不再询问，持续 "
 #: src/ui/settings/server/Members.tsx
 msgid "Don't delete messages"
 msgstr "不删除消息"
+
+#: src/ui/auth/AuthPage.tsx
+msgid "Don't have an account?"
+msgstr "还没有账号？"
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx

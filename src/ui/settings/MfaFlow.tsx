@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { MFA, MFATicket } from "@zrzur/sdk/solid";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Platform, ScrollView, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -11,6 +11,7 @@ import { GroupRow, RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 
 import { type MfaMethod, firstMethod, mfaBody } from "./accountLogic";
 import { radius } from "@/theme/tokens";
@@ -63,7 +64,8 @@ export function DialogSheet({
   const { palette } = useTheme();
   return (
     <SheetModal visible={visible} onClose={onClose} testID={testID} handleOnly maxShare={0.88} panelStyle={{ paddingTop: 24 }}>
-            <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" bounces={false}>
+            {/* the text and fields scroll (keyboard props, the focused field into view); the buttons stay pinned under them */}
+            <KeyboardScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 4, gap: 16 }} bounces={false}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                 {icon ? <Icon name={icon} size="xxl" color={palette.iconNeutral} /> : null}
                 <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
@@ -84,12 +86,12 @@ export function DialogSheet({
                 </AText>
               ) : null}
               {children}
-              <View style={{ gap: 8 }}>
-                {actions.map((a) => (
-                  <DialogButton key={a.label} action={a} />
-                ))}
-              </View>
-            </ScrollView>
+            </KeyboardScrollView>
+            <View style={{ gap: 8, paddingHorizontal: 16, paddingTop: 12 }}>
+              {actions.map((a) => (
+                <DialogButton key={a.label} action={a} />
+              ))}
+            </View>
     </SheetModal>
   );
 }

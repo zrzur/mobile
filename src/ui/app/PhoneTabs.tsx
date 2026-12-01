@@ -2,7 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useUpdates } from "expo-updates";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { Keyboard, View } from "react-native";
+import { Keyboard, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
 import { useConversationIds, useServerIds } from "@/client/hooks";
@@ -47,6 +48,10 @@ function TabButton({
   testID: string;
 }) {
   const { palette } = useTheme();
+  // a narrow phone (under 360 pt) has no room for a word beside the rail: the
+  // tab is a lit pill around its icon, as "N…" read like a fault
+  const { width } = useWindowDimensions();
+  const named = active && width >= 360;
   return (
     <PressScale
       testID={testID}
@@ -65,8 +70,8 @@ function TabButton({
         justifyContent: "center",
         // web Tab: 6 px to the label; a resting tab is its 44 px box alone
         gap: 6,
-        paddingStart: active ? 12 : 0,
-        paddingEnd: active ? 14 : 0,
+        paddingStart: named ? 12 : active ? 10 : 0,
+        paddingEnd: named ? 14 : active ? 10 : 0,
         backgroundColor: active ? palette.pill : "transparent",
         flexShrink: active ? 1 : 0,
       }}
@@ -87,7 +92,7 @@ function TabButton({
           </View>
         ) : null}
       </View>
-      {active ? (
+      {named ? (
         <AText variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
           {label}
         </AText>
@@ -103,6 +108,7 @@ function TabButton({
  */
 function UpdateRow() {
   const { t } = useLingui();
+  const insets = useSafeAreaInsets();
   const { palette } = useTheme();
   const { isUpdatePending } = useUpdates();
   const inCall = useSyncExternalStore(callStore.subscribe, () => callStore.get().status !== "idle");
@@ -117,11 +123,11 @@ function UpdateRow() {
         position: "absolute",
         start: 0,
         end: 0,
-        // on top of the floating tab bar (56 px, 8 px above the edge)
-        bottom: 72,
+        // on top of the floating tab bar (56 px, 8 px above the system bar)
+        bottom: 72 + insets.bottom,
         minHeight: 48,
-        paddingStart: 16,
-        paddingEnd: 4,
+        paddingStart: 16 + insets.left,
+        paddingEnd: 4 + insets.right,
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
@@ -175,6 +181,7 @@ function useMentionsBadge() {
  * pill with its name. Steps aside while the keyboard is open.
  */
 export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void }) {
+  const insets = useSafeAreaInsets();
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -216,9 +223,9 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
         accessibilityLabel={t`Main navigation`}
         style={{
           position: "absolute",
-          start: 8,
-          end: 12,
-          bottom: 8,
+          start: 8 + insets.left,
+          end: 12 + insets.right,
+          bottom: 8 + insets.bottom,
           minHeight: 56,
           flexDirection: "row",
           alignItems: "center",

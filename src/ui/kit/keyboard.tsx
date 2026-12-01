@@ -36,13 +36,69 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
-import Animated, { useAnimatedKeyboard, useAnimatedStyle } from "react-native-reanimated";
+import Animated, { type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { footerPadding, keyboardLift, revealDelta } from "./keyboardMath";
+import { eventKeyboardHeight, footerPadding, keyboardLift, mergedKeyboard, revealDelta } from "./keyboardMath";
 
 /** The same options everywhere (the sheet uses them too): Android is edge-to-edge */
 export const KEYBOARD_OPTIONS = { isStatusBarTranslucentAndroid: true, isNavigationBarTranslucentAndroid: true } as const;
+
+/** How long the Android fallback takes to follow the keyboard (it hears of it once it is up) */
+const FALLBACK_MS = 220;
+
+/**
+ * The keyboard's height over the screen bottom (0 when down), for layout on
+ * the UI thread. Use this instead of useAnimatedKeyboard directly.
+ *
+ * iOS (and the web): reanimated's useAnimatedKeyboard, unchanged.
+ *
+ * Android: reanimated listens for the keyboard on the Activity's window only.
+ * A RN <Modal> (every Sheet / SheetModal) is its own Dialog window, and its
+ * adjustResize does nothing under edge-to-edge, so inside it reanimated may
+ * keep reporting 0 and the sheet stays under the keyboard. A fallback is fed
+ * by RN's Keyboard events (keyboardDidShow / keyboardDidHide; Android has no
+ * keyboardWillChangeFrame), converted to the same measure (eventKeyboardHeight:
+ * the navigation bar inset added back, so the bottom inset is not counted
+ * twice) and eased with withTiming, since the event arrives once the keyboard
+ * is up. The two are merged (mergedKeyboard): the taller one until reanimated
+ * has reported a height once in this component, then reanimated alone, so
+ * screens where it works keep its exact curve and close without waiting.
+ *
+ * NOT VERIFIED ON A DEVICE YET: whether keyboardDidShow fires for a field in
+ * a Modal window (RN reads the IME insets of the Activity's root view) has to
+ * be checked on a real Android phone (a Sheet with a text field: it must sit
+ * on the keyboard, not under it, and go back down when it closes).
+ */
+export function useKeyboardHeight(): SharedValue<number> {
+  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const insets = useSafeAreaInsets();
+  const android = Platform.OS === "android";
+  const nav = insets.bottom;
+  // the keyboard may be up already when this mounts (a sheet opened from a field)
+  const fallback = useSharedValue(android && keyboardShown() ? eventKeyboardHeight(Keyboard.metrics()?.height ?? 0, nav) : 0);
+  const seen = useSharedValue(false);
+  useEffect(() => {
+    if (!android) return;
+    const show = Keyboard.addListener("keyboardDidShow", (e) => {
+      fallback.set(withTiming(eventKeyboardHeight(e.endCoordinates.height, nav), { duration: FALLBACK_MS }));
+    });
+    const hide = Keyboard.addListener("keyboardDidHide", () => {
+      fallback.set(withTiming(0, { duration: FALLBACK_MS }));
+    });
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, [android, fallback, nav]);
+  useAnimatedReaction(
+    () => keyboard.height.get() > 0,
+    (up) => {
+      if (up && !seen.get()) seen.set(true);
+    },
+  );
+  return useDerivedValue(() => (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()));
+}
 
 /** Scroll view props: drag closes the keyboard, taps on controls still land */
 export const keyboardScrollProps = {
@@ -95,9 +151,9 @@ export function KeyboardFooter({
   testID?: string;
 }) {
   const insets = useSafeAreaInsets();
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const keyboard = useKeyboardHeight();
   const safe = insets.bottom;
-  const pad = useAnimatedStyle(() => ({ paddingBottom: footerPadding(keyboard.height.get(), safe, inset, gap) }));
+  const pad = useAnimatedStyle(() => ({ paddingBottom: footerPadding(keyboard.get(), safe, inset, gap) }));
   return (
     <Animated.View testID={testID} style={[style, pad]}>
       {children}
@@ -111,8 +167,8 @@ export function KeyboardFooter({
  * the keyboard.
  */
 export function KeyboardSafeScreen({ children, inset = 0, style }: { children: ReactNode; inset?: number; style?: StyleProp<ViewStyle> }) {
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
-  const lift = useAnimatedStyle(() => ({ paddingBottom: keyboardLift(keyboard.height.get(), inset) }));
+  const keyboard = useKeyboardHeight();
+  const lift = useAnimatedStyle(() => ({ paddingBottom: keyboardLift(keyboard.get(), inset) }));
   return (
     <Animated.View style={[{ flex: 1 }, lift]}>
       {/* the inner view shrinks, so absolute children (bottom: 16) move up with it */}
@@ -233,7 +289,8 @@ export function useRevealInScroll(margin = 24) {
       const sub = Keyboard.addListener("keyboardDidShow", () => {
         sub.remove();
         clearTimeout(timer);
-        setTimeout(() => void run(field), 30);
+        // Android: a sheet in a Modal may still be easing up on the fallback (useKeyboardHeight)
+        setTimeout(() => void run(field), Platform.OS === "android" ? FALLBACK_MS + 30 : 30);
       });
       const timer = setTimeout(() => sub.remove(), 1500);
     },

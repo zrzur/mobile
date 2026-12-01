@@ -44,7 +44,18 @@ export default function StatusSettings() {
         </AText>
       </ScreenHeader>
       <View style={{ padding: 16, gap: 16 }}>
-        <TextField label={t`Custom status`} value={text} onChangeText={setText} maxLength={128} testID="status-text" />
+        <TextField
+          label={t`Custom status`}
+          value={text}
+          onChangeText={setText}
+          maxLength={128}
+          testID="status-text"
+          // Return saves, as the Save button
+          returnKeyType="done"
+          onSubmitEditing={() => {
+            if (!busy) void save(text.trim());
+          }}
+        />
         {error ? <ErrorBox message={errorText(i18n, error)} details={error.technical} /> : null}
         <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
           <BackButton label={t`Clear status`} onPress={() => save("")} />

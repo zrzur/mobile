@@ -17,7 +17,7 @@ import type { Callout } from "./calloutLogic";
  * scrolled off (web: UnreadCallout): "New unreads", or the mention count in
  * the mention colour. A tap scrolls to the nearest of them.
  */
-export function UnreadCalloutPill({ callout, onPress }: { callout: Callout | undefined; onPress: () => void }) {
+export function UnreadCalloutPill({ callout, onPress, bottom = 8 }: { callout: Callout | undefined; onPress: () => void; bottom?: number }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const reduce = useReduceMotion();
@@ -28,7 +28,7 @@ export function UnreadCalloutPill({ callout, onPress }: { callout: Callout | und
   return (
     <View
       pointerEvents="box-none"
-      style={{ position: "absolute", start: 0, end: 0, alignItems: "center", zIndex: 1, ...(callout.direction === "above" ? { top: 8 } : { bottom: 8 }) }}
+      style={{ position: "absolute", start: 0, end: 0, alignItems: "center", zIndex: 1, ...(callout.direction === "above" ? { top: 8 } : { bottom }) }}
     >
       <Animated.View entering={FadeIn.duration(reduce ? 0 : 100)} exiting={FadeOut.duration(reduce ? 0 : 100)}>
         <PressScale

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import type { ReactNode } from "react";
-import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { type ReactNode, useState } from "react";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 
@@ -12,7 +12,7 @@ import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { AText, FlowEnter } from "./parts";
 import { Sky } from "./Sky";
-import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
 
@@ -46,6 +46,8 @@ export function AuthPage({
   const phone = width <= 600;
   const card = width > 480;
 
+  if (phone) return <PhoneAuthPage switchTo={switchTo}>{children}</PhoneAuthPage>;
+
   const footerLink = (label: string, url: string) => (
     <Pressable
       key={url}
@@ -62,7 +64,8 @@ export function AuthPage({
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
       <KeyboardSafeScreen inset={insets.bottom}>
-        <ScrollView
+        {/* keyboard props, Return moves through the fields, the focused one scrolls into view above the keyboard */}
+        <KeyboardScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{
             flexGrow: 1,
@@ -70,7 +73,6 @@ export function AuthPage({
             paddingHorizontal: phone ? 16 : 24,
             paddingBottom: 16,
           }}
-          {...keyboardScrollProps}
         >
           <View style={{ position: "absolute", top: 0, left: 0, right: 0, height: phone ? 176 : 320, overflow: "hidden" }}>
             <Sky color={palette.muted} />
@@ -170,7 +172,69 @@ export function AuthPage({
               </Svg>
             </Pressable>
           </View>
-        </ScrollView>
+        </KeyboardScrollView>
+      </KeyboardSafeScreen>
+    </SafeAreaView>
+  );
+}
+
+/**
+ * Phones: a plain app sign-in page (owner, 2026-12-01). The logo, the form
+ * and one line to switch between logging in and creating an account. No
+ * sky, theme button or legal row (the sign-up form links the terms itself),
+ * and it only scrolls when the form does not fit (keyboard up, small phone).
+ */
+function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: "signup" | "login" | null }) {
+  const { palette } = useTheme();
+  const { t } = useLingui();
+  const insets = useSafeAreaInsets();
+  const [box, setBox] = useState(0);
+  const [content, setContent] = useState(0);
+  const scrolls = content > box + 1;
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
+      <KeyboardSafeScreen inset={insets.bottom}>
+        {/* keyboard props, Return moves through the fields, the focused one scrolls into view above the keyboard */}
+        <KeyboardScrollView
+          style={{ flex: 1 }}
+          onLayout={(e) => setBox(e.nativeEvent.layout.height)}
+          onContentSizeChange={(_, height) => setContent(height)}
+          scrollEnabled={scrolls}
+          bounces={false}
+          overScrollMode="never"
+          // never a scroll bar on the sign-in pages (owner, 2026-12-01)
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
+        >
+          <View style={{ width: "100%", maxWidth: 400, alignSelf: "center", gap: 28 }}>
+            <View style={{ alignItems: "center" }} accessible accessibilityRole="header" accessibilityLabel={t`Zrzur`}>
+              <Logo size={56} color={palette.mark} />
+            </View>
+            <FlowEnter>
+              <View style={{ gap: 24 }}>{children}</View>
+            </FlowEnter>
+            {switchTo ? (
+              <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", alignItems: "center", columnGap: 4 }}>
+                <AText variant="labelLoose" color={palette.fg2}>
+                  {switchTo === "signup" ? t`Don't have an account?` : t`Already have an account?`}
+                </AText>
+                <Pressable
+                  testID={switchTo === "signup" ? "switch-signup" : "switch-login"}
+                  accessibilityRole="link"
+                  onPress={() => router.replace(switchTo === "signup" ? "/signup" : "/login")}
+                  hitSlop={8}
+                  style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 4 }}
+                >
+                  {({ pressed }) => (
+                    <AText variant="labelLoose" weight="semibold" color={palette.link} style={pressed ? { textDecorationLine: "underline" } : undefined}>
+                      {switchTo === "signup" ? t`Create account` : t`Log in`}
+                    </AText>
+                  )}
+                </Pressable>
+              </View>
+            ) : null}
+          </View>
+        </KeyboardScrollView>
       </KeyboardSafeScreen>
     </SafeAreaView>
   );

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { fetchSaved, messageOf, type SavedEntry, unsaveMessage } from "@/chat/keep";
-import { intlLocale } from "@/chat/time";
+import { intlLocale, relativeTimeFormat } from "@/chat/time";
 import { RemindSheet } from "@/chat/RemindSheet";
 import { relativeParts } from "@/chat/rich/poll";
 import { useClient } from "@/client/ClientProvider";
@@ -29,7 +29,7 @@ const PAGE = 30;
 /** "2 days ago" (web: Time format="relative") */
 export function agoText(locale: string, at: number, now = Date.now()) {
   const rel = relativeParts(at - now);
-  return new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto" }).format(rel.value, rel.unit);
+  return relativeTimeFormat(intlLocale(locale), { numeric: "auto" }).format(rel.value, rel.unit);
 }
 
 /**

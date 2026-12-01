@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { type ReactNode, useState } from "react";
-import { Pressable, ScrollView, TextInput, View } from "react-native";
+import { type ReactNode, useRef, useState } from "react";
+import { Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { fontFamily } from "@/theme/fonts";
@@ -9,7 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { keyboardScrollProps, useFormField } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -201,7 +201,12 @@ export function TextButton({ label, onPress, testID }: { label: string; onPress:
   return <Button testID={testID} variant="tonal" label={label} onPress={onPress} />;
 }
 
-/** Labelled input for sheets: one line, or several (`lines`), with a counter */
+/**
+ * Labelled input for sheets: one line, or several (`lines`), with a counter.
+ * In a form (kit/keyboard FormScope) it chains like TextField: a one-line
+ * field's Return says Next and moves to the field below, and the focused
+ * field scrolls into view above the keyboard.
+ */
 export function SheetField({
   label,
   value,
@@ -224,6 +229,8 @@ export function SheetField({
   const { palette } = useTheme();
   const { i18n } = useLingui();
   const [focused, setFocused] = useState(false);
+  const own = useRef<TextInputInstance | null>(null);
+  const form = useFormField(own, !lines);
   return (
     <View style={{ gap: 8 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -235,20 +242,26 @@ export function SheetField({
         </AText>
       </View>
       <TextInput
+        ref={own}
         testID={testID}
         value={value}
         onChangeText={onChange}
         maxLength={max}
         multiline={!!lines}
         keyboardAppearance={palette.dark ? "dark" : "light"}
-        returnKeyType={lines ? undefined : "done"}
+        returnKeyType={lines ? undefined : (form.returnKeyType ?? "done")}
+        submitBehavior={lines ? undefined : form.submitBehavior}
+        onSubmitEditing={form.onSubmit}
         numberOfLines={lines}
         autoFocus={autoFocus}
         placeholder={placeholder}
         accessibilityLabel={label}
         placeholderTextColor={palette.muted}
         selectionColor={palette.accent}
-        onFocus={() => setFocused(true)}
+        onFocus={() => {
+          setFocused(true);
+          form.scope?.reveal?.(own);
+        }}
         onBlur={() => setFocused(false)}
         style={{
           // the kit field (TextField): 44 px, radius 10, field border, accent while focused

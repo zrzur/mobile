@@ -93,7 +93,7 @@ const runtime = {
     Room: FakeRoom,
     RoomEvent: new Proxy({}, { get: (_, key) => String(key) }),
     DisconnectReason: { PARTICIPANT_REMOVED: 4, DUPLICATE_IDENTITY: 2 },
-    VideoPresets: { h720: { resolution: {}, encoding: {} } },
+    VideoPresets: { h540: { resolution: {}, encoding: {} }, h720: { resolution: {}, encoding: {} } },
     ScreenSharePresets: { h720fps15: { encoding: {} } },
     AudioPresets: { speech: {}, musicHighQuality: {} },
   },

@@ -7,6 +7,9 @@ const config = getDefaultConfig(__dirname);
 // Hermes at load time; the app uses a small compatible copy instead.
 const SHIMS = {
   "@vladfrangu/async_event_emitter": path.join(__dirname, "src/shims/async-event-emitter.ts"),
+  // Plain JSON.parse unless a payload may hold a big integer (Hermes takes the
+  // library's slow path for every SDK message). The shim itself gets the real one.
+  "json-with-bigint": path.join(__dirname, "src/shims/json-bigint.ts"),
   // One SolidJS for everyone. Left alone, the SDK's `import` got the ES build
   // and the app's compiled `require` the CommonJS build: two copies, so the
   // screens never heard the SDK's changes (empty server list).
@@ -15,7 +18,7 @@ const SHIMS = {
 };
 const resolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
-  if (SHIMS[moduleName]) return { type: "sourceFile", filePath: SHIMS[moduleName] };
+  if (SHIMS[moduleName] && context.originModulePath !== SHIMS[moduleName]) return { type: "sourceFile", filePath: SHIMS[moduleName] };
   return (resolveRequest ?? context.resolveRequest)(context, moduleName, platform);
 };
 

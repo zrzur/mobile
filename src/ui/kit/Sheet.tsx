@@ -37,7 +37,7 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View, type StyleProp
 
 import { isWide } from "@/ui/app/useWide";
 import { type PanGesture, ScrollView as GHScrollView, GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { Easing, Extrapolation, interpolate, useAnimatedKeyboard, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { Easing, Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -47,7 +47,7 @@ import { placeMenu, takeAnchor } from "./anchor";
 import { isRTL } from "./direction";
 import { GestureRoot } from "./GestureRoot";
 import { haptics } from "./haptics";
-import { FormScope, KEYBOARD_OPTIONS, keyboardScrollProps, useRevealInScroll } from "./keyboard";
+import { FormScope, keyboardScrollProps, useKeyboardHeight, useRevealInScroll } from "./keyboard";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
 import { radius } from "@/theme/tokens";
@@ -191,7 +191,8 @@ function SheetBody({
   const start = useSharedValue(0);
   const base = useSharedValue(0);
   const scrollY = useSharedValue(0);
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  // Android: also hears the keyboard inside this Modal's own window (see useKeyboardHeight; needs a device check)
+  const keyboard = useKeyboardHeight();
   const { scroll: revealScroll, onScroll: revealOnScroll, reveal: revealField } = useRevealInScroll();
 
   // in and out
@@ -279,11 +280,11 @@ function SheetBody({
   }));
   const bottomInset = insets.bottom;
   // the card is centred in what the keyboard leaves (a floating iPad keyboard reports none)
-  const frame = useAnimatedStyle(() => ({ paddingBottom: tablet ? Math.max(keyboard.height.get(), bottomInset) + 16 : keyboard.height.get() }));
+  const frame = useAnimatedStyle(() => ({ paddingBottom: tablet ? Math.max(keyboard.get(), bottomInset) + 16 : keyboard.get() }));
   const tallest = panelHeight ?? (tablet ? Math.min(cardMax, popover ? Math.round(windowHeight * maxShare) : cardMax) : Math.round(windowHeight * maxShare));
   const topRoom = tablet ? windowHeight - insets.top - 32 : windowHeight - insets.top - 8;
   const panel = useAnimatedStyle(() => {
-    const k = keyboard.height.get();
+    const k = keyboard.get();
     // with the keyboard up the sheet gets shorter, so its top stays under the status bar
     const cap = k > 0 ? Math.max(120, Math.min(tallest, topRoom - k)) : tallest;
     // wide screens: the card rises a little and fades in, slightly grown

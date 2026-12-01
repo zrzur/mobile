@@ -226,7 +226,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
     >
       {fields.dm ? (
         // the person's avatar decoration round the picture (web AvatarDecoration)
-        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn) : undefined} still={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
+        <Decorated size={44} art={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
           <Avatar url={fields.icon} name={fields.name} size={44} presence={fields.official ? undefined : ((fields.presence ?? "Invisible") as never)} ring={active ? palette.field : undefined} />
         </Decorated>
       ) : (

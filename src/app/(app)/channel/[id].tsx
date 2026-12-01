@@ -113,7 +113,7 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
   const ago = Number.isFinite(at) ? relativeTime(at, now, intlLocale(i18n.locale)) : undefined;
   const line = withAlpha(palette.onAccent, 0.35);
   return (
-    <Animated.View entering={reduce ? undefined : dropIn} testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent }}>
+    <Animated.View entering={reduce ? undefined : dropIn} testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent, zIndex: 2, elevation: 2 }}>
       <Pressable
         testID="new-messages-jump"
         accessibilityRole="button"
@@ -437,7 +437,8 @@ export default function ChannelScreen() {
           ) : null}
 
           <VisibleRowsProvider rows={visibleRows}>
-          <View style={{ flex: 1 }}>
+          {/* clipped at its top edge: a card scrolled up went over the New messages bar */}
+          <View style={{ flex: 1, overflow: "hidden" }}>
             {loading && ids.length === 0 ? (
               <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
                 <ActivityIndicator color={palette.accent} />

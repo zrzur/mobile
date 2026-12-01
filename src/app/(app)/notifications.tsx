@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { clock, shortDate } from "@/chat/time";
@@ -22,6 +22,7 @@ import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "@/ui/kit/SwipeRow";
 import { Avatar } from "@/ui/Avatar";
+import { Icon, type IconName } from "@/ui/Icon";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { dayGroup, placeParts } from "@/ui/inbox/place";
 import { openProfile } from "@/ui/profile/store";
@@ -29,7 +30,6 @@ import { savedRemindersEnabled, useArrivedReminders } from "@/chat/keep";
 import { radius } from "@/theme/tokens";
 import { parseMessage, type Inline } from "@/chat/markdown";
 import { roleInk } from "@/chat/nameInk";
-import { Icon } from "@/ui/Icon";
 
 type Filter = "all" | "mentions" | "friends";
 
@@ -45,7 +45,12 @@ function Bold({ v }: { v: string }) {
  * radius 10, 14/600; the field's own dark fill with no hairline, the accent
  * for Accept
  */
-function Answer({ label, onPress, primary }: { label: string; onPress: () => void; primary?: boolean }) {
+/**
+ * An answer to a friend request: 36 px, side by side in one row (Accept and
+ * Decline share it, Message is an icon), so a request no longer takes half
+ * a small phone's screen with three buttons on two rows
+ */
+function Answer({ label, onPress, primary, icon }: { label: string; onPress: () => void; primary?: boolean; icon?: IconName }) {
   const { palette } = useTheme();
   return (
     <PressScale
@@ -53,17 +58,25 @@ function Answer({ label, onPress, primary }: { label: string; onPress: () => voi
       accessibilityLabel={label}
       scale={0.96}
       onPress={onPress}
+      hitSlop={4}
       style={({ pressed }) => ({
-        minHeight: 44,
-        paddingHorizontal: 14,
+        minHeight: 36,
+        minWidth: 36,
+        paddingHorizontal: icon ? 0 : 12,
         borderRadius: radius.md,
+        alignItems: "center",
         justifyContent: "center",
+        flex: icon ? 0 : 1,
         backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.navSelected : palette.field,
       })}
     >
-      <AText variant="label" weight="semibold" color={primary ? palette.onAccent : palette.fg} numberOfLines={1}>
-        {label}
-      </AText>
+      {icon ? (
+        <Icon name={icon} size="menu" color={palette.fg} />
+      ) : (
+        <AText variant="label" weight="semibold" color={primary ? palette.onAccent : palette.fg} numberOfLines={1}>
+          {label}
+        </AText>
+      )}
     </PressScale>
   );
 }
@@ -185,6 +198,8 @@ function MentionQuote({ content, serverId }: { content: string; serverId?: strin
 
 /** Mentions and friend requests (web: NotificationsPhone) */
 export default function Notifications() {
+  // a narrow phone: the answers start under the avatar, not under the sentence
+  const narrow = useWindowDimensions().width < 380;
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -295,10 +310,10 @@ export default function Notifications() {
           </Trans>
         </AText>
       </PressableRow>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingStart: 70, paddingEnd: 14, marginTop: 8 }}>
+      <View style={{ flexDirection: "row", gap: 8, paddingStart: narrow ? 14 : 70, paddingEnd: 14, marginTop: 8 }}>
         <Answer primary label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
         <Answer label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
-        <Answer label={t`Send message`} onPress={() => sendMessage(user)} />
+        <Answer label={t`Send message`} icon="chat-circle" onPress={() => sendMessage(user)} />
       </View>
     </View>
   );

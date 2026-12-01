@@ -1647,6 +1647,10 @@ msgstr "بقيت خطوة: افتح الرابط الذي أرسلناه إلى 
 msgid "Alpine Lake"
 msgstr "بحيرة الألب"
 
+#: src/ui/auth/AuthPage.tsx
+msgid "Already have an account?"
+msgstr "عندك حساب؟"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Always allowed"
 msgstr "مسموح دائمًا"
@@ -4823,6 +4827,10 @@ msgstr "لا تسألني مجددًا لمدة "
 #: src/ui/settings/server/Members.tsx
 msgid "Don't delete messages"
 msgstr "لا تحذف الرسائل"
+
+#: src/ui/auth/AuthPage.tsx
+msgid "Don't have an account?"
+msgstr "ما عندك حساب؟"
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx

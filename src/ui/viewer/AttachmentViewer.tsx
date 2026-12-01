@@ -140,7 +140,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
         />
         {bars ? (
           <View
-            style={{ position: "absolute", top: 0, start: 0, end: 0, paddingTop: insets.top + 4, paddingHorizontal: 8, paddingBottom: 4, backgroundColor: BAR, flexDirection: "row", alignItems: "center", gap: 4 }}
+            style={{ position: "absolute", top: 0, start: 0, end: 0, paddingTop: insets.top + 4, paddingStart: 8 + insets.left, paddingEnd: 8 + insets.right, paddingBottom: 4, backgroundColor: BAR, flexDirection: "row", alignItems: "center", gap: 4 }}
           >
             <BarButton icon="x" label={t`Close`} onPress={onClose} testID="viewer-close" />
             <View style={{ flex: 1, minWidth: 0 }}>
@@ -167,7 +167,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
         {bars && more && item ? (
           <View
             testID="viewer-menu"
-            style={{ position: "absolute", top: insets.top + 56, end: 8, minWidth: 220, paddingVertical: 4, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.floating, borderWidth: 1, borderColor: DARK.popoverBorder }}
+            style={{ position: "absolute", top: insets.top + 56, end: 8 + insets.right, minWidth: 220, paddingVertical: 4, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.floating, borderWidth: 1, borderColor: DARK.popoverBorder }}
           >
             <MenuRow
               icon="arrow-square-out"

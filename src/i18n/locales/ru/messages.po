@@ -1647,6 +1647,10 @@ msgstr "Почти готово: перейдите по ссылке, отпр�
 msgid "Alpine Lake"
 msgstr "Альпийское озеро"
 
+#: src/ui/auth/AuthPage.tsx
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Always allowed"
 msgstr "Всегда разрешено"
@@ -4823,6 +4827,10 @@ msgstr "Больше не спрашивать о "
 #: src/ui/settings/server/Members.tsx
 msgid "Don't delete messages"
 msgstr "Не удалять сообщения"
+
+#: src/ui/auth/AuthPage.tsx
+msgid "Don't have an account?"
+msgstr "Нет аккаунта?"
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx

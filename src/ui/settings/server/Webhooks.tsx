@@ -12,6 +12,7 @@ import { SheetModal } from "@/ui/kit/Sheet";
 import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Button } from "@/ui/kit";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { Avatar } from "@/ui/Avatar";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
@@ -217,7 +218,12 @@ function Dialog({
           <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
             {title}
           </AText>
-          {children}
+          {/* the fields scroll on a small phone (the focused one into view above the keyboard); the buttons stay under them */}
+          {children ? (
+            <KeyboardScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: 16 }} bounces={false}>
+              {children}
+            </KeyboardScrollView>
+          ) : null}
           <View style={{ gap: 8 }}>
             {actions.map((a) => (
               <Button key={a.label} testID={a.testID} label={a.label} onPress={a.onPress} disabled={a.disabled} status={a.busy ? "submitting" : "ready"} variant={a.primary ? "primary" : "tonal"} fill />

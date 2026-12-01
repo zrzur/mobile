@@ -36,7 +36,11 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
       </View>
     );
   }
+  // the tab bar floats over the list, measured from the real bottom edge plus the
+  // system bar (Android's three buttons, the iPhone home line): an absolute view
+  // ignores the SafeAreaView's padding, and it sat under Samsung's buttons
   return (
+    <View style={{ flex: 1, backgroundColor: palette.frame }}>
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <View style={{ flex: 1, flexDirection: "row" }}>
         <Rail selected={serverId} />
@@ -54,8 +58,9 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
           {children}
         </View>
       </View>
+    </SafeAreaView>
       <PhoneTabs current={tab} onYou={() => setYou(true)} />
       <YouSheet visible={you} onClose={() => setYou(false)} />
-    </SafeAreaView>
+    </View>
   );
 }

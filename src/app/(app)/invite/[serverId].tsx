@@ -171,6 +171,9 @@ export default function Invite() {
           {t`Or send an invite link to a friend`}
         </AText>
         {error ? <ErrorBox message={errorText(i18n, error)} details={errorDetails(error)} /> : null}
+        {/* no link could be made: the error alone, not an empty box and buttons that do nothing */}
+        {error && !link ? null : (
+        <>
         <View style={{ minHeight: 44, borderRadius: radius.md, backgroundColor: palette.field, paddingHorizontal: 12, justifyContent: "center" }}>
           {link ? (
             // a link reads left to right: in Arabic its start (https://) stays in view
@@ -206,6 +209,8 @@ export default function Invite() {
             <Button fill variant="tonal" icon="share-network" testID="invite-share" label={t`Share`} disabled={!link} onPress={() => link && void shareText({ message: link, url: link })} />
           </View>
         </View>
+        </>
+        )}
 
         {/* web: two selects, one column on phones; each opens its options in a sheet */}
         <View style={{ gap: 4 }}>

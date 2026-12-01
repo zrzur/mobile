@@ -1647,6 +1647,10 @@ msgstr "Presque terminé : ouvre le lien envoyé à ta nouvelle adresse e-mail 
 msgid "Alpine Lake"
 msgstr "Lac alpin"
 
+#: src/ui/auth/AuthPage.tsx
+msgid "Already have an account?"
+msgstr "Déjà un compte ?"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Always allowed"
 msgstr "Toujours autorisé"
@@ -4823,6 +4827,10 @@ msgstr "Ne plus me demander pour "
 #: src/ui/settings/server/Members.tsx
 msgid "Don't delete messages"
 msgstr "Ne pas supprimer les messages"
+
+#: src/ui/auth/AuthPage.tsx
+msgid "Don't have an account?"
+msgstr "Pas encore de compte ?"
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
