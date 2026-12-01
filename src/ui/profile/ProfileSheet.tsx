@@ -77,7 +77,8 @@ function ProfileSheetCard({ target, width, wide }: { target: ProfileTarget; widt
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
-  const framed = !!useProfileFrame(target.userId);
+  // phones never draw the frame (ProfileView): the sheet is the plain tall one
+  const framed = !!useProfileFrame(target.userId) && wide;
   // wide screens: a centred card as the web's profile dialog, never the whole height of a tall screen
   const cardHeight = Math.max(320, Math.min(window.height - insets.top - insets.bottom - 64, 760));
   return (
