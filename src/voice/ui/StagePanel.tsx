@@ -61,6 +61,12 @@ export function StagePanel({ channel }: { channel: Channel }) {
   const [confirmEnd, setConfirmEnd] = useState(false);
 
   const keep = (state: StageState) => call.setStage(state);
+  /** Save (the button, or Return in the field) */
+  const saveTopic = () =>
+    void act(async () => {
+      keep(await editStage(client, channel, topic.trim() || undefined));
+      setEditing(false);
+    });
   async function act(action: () => Promise<unknown>) {
     if (busy) return;
     setBusy(true);
@@ -97,6 +103,14 @@ export function StagePanel({ channel }: { channel: Channel }) {
             accessibilityLabel={t`Topic`}
             placeholder={t`Topic`}
             placeholderTextColor={palette.muted}
+            selectionColor={palette.accent}
+            keyboardAppearance={palette.dark ? "dark" : "light"}
+            // Return saves, as the Save button
+            returnKeyType="done"
+            submitBehavior="blurAndSubmit"
+            onSubmitEditing={() => {
+              if (!busy) saveTopic();
+            }}
             style={{
               flex: 1,
               minHeight: 44,
@@ -173,12 +187,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
             label={t`Save`}
             testID="stage-topic-save"
             disabled={busy}
-            onPress={() =>
-              void act(async () => {
-                keep(await editStage(client, channel, topic.trim() || undefined));
-                setEditing(false);
-              })
-            }
+            onPress={saveTopic}
           />
         </View>
       ) : null}

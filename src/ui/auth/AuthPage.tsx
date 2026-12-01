@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
 
@@ -12,7 +12,7 @@ import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { AText, FlowEnter } from "./parts";
 import { Sky } from "./Sky";
-import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
 
@@ -64,7 +64,8 @@ export function AuthPage({
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
       <KeyboardSafeScreen inset={insets.bottom}>
-        <ScrollView
+        {/* keyboard props, Return moves through the fields, the focused one scrolls into view above the keyboard */}
+        <KeyboardScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{
             flexGrow: 1,
@@ -72,7 +73,6 @@ export function AuthPage({
             paddingHorizontal: phone ? 16 : 24,
             paddingBottom: 16,
           }}
-          {...keyboardScrollProps}
         >
           <View style={{ position: "absolute", top: 0, left: 0, right: 0, height: phone ? 176 : 320, overflow: "hidden" }}>
             <Sky color={palette.muted} />
@@ -172,7 +172,7 @@ export function AuthPage({
               </Svg>
             </Pressable>
           </View>
-        </ScrollView>
+        </KeyboardScrollView>
       </KeyboardSafeScreen>
     </SafeAreaView>
   );
@@ -194,7 +194,8 @@ function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "bottom", "left", "right"]}>
       <KeyboardSafeScreen inset={insets.bottom}>
-        <ScrollView
+        {/* keyboard props, Return moves through the fields, the focused one scrolls into view above the keyboard */}
+        <KeyboardScrollView
           style={{ flex: 1 }}
           onLayout={(e) => setBox(e.nativeEvent.layout.height)}
           onContentSizeChange={(_, height) => setContent(height)}
@@ -204,7 +205,6 @@ function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: 
           // never a scroll bar on the sign-in pages (owner, 2026-12-01)
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
-          {...keyboardScrollProps}
         >
           <View style={{ width: "100%", maxWidth: 400, alignSelf: "center", gap: 28 }}>
             <View style={{ alignItems: "center" }} accessible accessibilityRole="header" accessibilityLabel={t`Zrzur`}>
@@ -234,7 +234,7 @@ function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: 
               </View>
             ) : null}
           </View>
-        </ScrollView>
+        </KeyboardScrollView>
       </KeyboardSafeScreen>
     </SafeAreaView>
   );

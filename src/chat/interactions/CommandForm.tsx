@@ -2,11 +2,12 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import * as DocumentPicker from "expo-document-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Button, Chip, GroupRow, RowGroup, SheetModal, TextField } from "@/ui/kit";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { InlineError } from "@/ui/settings/parts";
 
 import { FieldLabel, PickField } from "./FormParts";
@@ -111,7 +112,8 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
             </AText>
           ) : null}
         </View>
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
+        {/* keyboard props per platform; the focused field scrolls into view above the keyboard */}
+        <KeyboardScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }}>
           {level.subs.length ? (
             <View style={{ gap: 8 }}>
               <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
@@ -156,7 +158,7 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
             ))
           )}
           <InlineError message={error} />
-        </ScrollView>
+        </KeyboardScrollView>
         <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
           {path.length ? <Button variant="ghost" label={t`Back`} onPress={() => setPath((p) => p.slice(0, -1))} /> : null}
           <Button variant="ghost" label={t`Cancel`} onPress={onClose} testID="command-form-cancel" />

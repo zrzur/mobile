@@ -3,9 +3,9 @@ import { useLingui } from "@lingui/react/macro";
 import type { LobbySection, Server } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
@@ -23,6 +23,7 @@ import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { useNow } from "@/ui/events/useNow";
 import { isRTL } from "@/ui/kit/direction";
+import { KeyboardSafeScreen, keyboardScrollProps, useRevealInScroll } from "@/ui/kit/keyboard";
 import { openProfile } from "@/ui/server/home";
 import { contrast, inkOn, isLobbyColour } from "@/ui/settings/lobby";
 
@@ -260,6 +261,7 @@ export function LobbyScreen({ serverId }: { serverId: string }) {
   const client = useClient();
   const server = useServer(serverId);
   const snap = useLobbySnapshot(server);
+  const insets = useSafeAreaInsets();
   useEffect(() => {
     // the server is gone (left, removed): back home, once the session is ready
     if (!server && client.ready()) router.replace("/home");
@@ -280,7 +282,10 @@ export function LobbyScreen({ serverId }: { serverId: string }) {
           </AText>
         </View>
       </ScreenHeader>
-      <Lobby server={server} snap={snap} look={look} />
+      {/* the page ends above the keyboard (the questions search) */}
+      <KeyboardSafeScreen inset={insets.bottom}>
+        <Lobby server={server} snap={snap} look={look} />
+      </KeyboardSafeScreen>
     </SafeAreaView>
   );
 }
@@ -363,6 +368,9 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
   const staff = staffGroups(snap.owner, snap.staffRoles, members ?? []);
   const count = memberCount(snap.approx, members?.length);
   const [faqQuery, setFaqQuery] = useState("");
+  // the questions search scrolls into view above the keyboard
+  const faqField = useRef<TextInputInstance | null>(null);
+  const { scroll, onScroll, reveal } = useRevealInScroll();
   const faq = filterFaq(lobby.faq ?? [], faqQuery);
   const [openFaq, setOpenFaq] = useState<number[]>([]);
   const [acceptError, setAcceptError] = useState<string>();
@@ -471,8 +479,14 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
           <CardTitle look={look}>{t`Questions and answers`}</CardTitle>
           {lobby.faq.length > 6 ? (
             <TextInput
+              ref={faqField}
               value={faqQuery}
               onChangeText={setFaqQuery}
+              onFocus={() => reveal(faqField)}
+              keyboardAppearance={palette.dark ? "dark" : "light"}
+              returnKeyType="search"
+              autoCorrect={false}
+              selectionColor={palette.accent}
               placeholder={t`Search questions`}
               accessibilityLabel={t`Search questions`}
               placeholderTextColor={palette.muted}
@@ -636,7 +650,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
   const since = snap.joinedAt ? new Date(snap.joinedAt).toLocaleDateString(i18n.locale, { year: "numeric", month: "long" }) : "";
 
   return (
-    <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 48 }}>
+    <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={32} {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 48 }}>
       {/* the banner: the server's picture, or the accent field */}
       {look.banner !== "Hidden" ? (
         look.banner !== "Gradient" && snap.banner ? (

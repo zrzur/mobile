@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import * as DocumentPicker from "expo-document-picker";
 import { useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Button, Chip, SheetModal, TextField, Toggle } from "@/ui/kit";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { InlineError } from "@/ui/settings/parts";
 
 import { MessageContent } from "../MessageContent";
@@ -216,7 +217,8 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
         <AText autoDir variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }}>
           {modal.title}
         </AText>
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
+        {/* keyboard props per platform; the focused field scrolls into view above the keyboard */}
+        <KeyboardScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }}>
           {items.map((item, i) =>
             item.kind === "text" ? (
               <MessageContent key={`t${i}`} content={item.content} serverId={serverId} />
@@ -225,7 +227,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
             ),
           )}
           <InlineError message={bad ? undefined : error} />
-        </ScrollView>
+        </KeyboardScrollView>
         <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
           <Button variant="ghost" label={t`Cancel`} onPress={closeModal} testID="interaction-modal-cancel" />
           <Button label={uploading ? t`Uploading…` : t`Submit`} status={sending ? "submitting" : "ready"} disabled={!!uploading} onPress={() => void submit()} testID="interaction-modal-submit" />

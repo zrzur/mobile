@@ -9,7 +9,7 @@ import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
-import { KeyboardSafeScreen } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { useWide } from "@/ui/app/useWide";
 import { ServerIdentitySheet } from "@/ui/settings/user/profile-identity";
 
@@ -84,7 +84,10 @@ function ProfileSheetCard({ target, width, wide }: { target: ProfileTarget; widt
   return (
     <View
       testID="profile-sheet"
-      style={
+      // the keyboard shortens the screen (KeyboardSafeScreen): the card shrinks with it instead of
+      // being pushed off the top, and its scroll view brings the focused field (Note) into view
+      style={[
+        { flexShrink: 1, minHeight: 160 },
         wide
           ? {
               width,
@@ -97,8 +100,8 @@ function ProfileSheetCard({ target, width, wide }: { target: ProfileTarget; widt
             }
           : framed
             ? { width, height: window.height - insets.top - insets.bottom - 24, marginBottom: insets.bottom + 12 }
-            : { width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame }
-      }
+            : { width, height: window.height - 48 - insets.top, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: "hidden", backgroundColor: palette.frame },
+      ]}
     >
       <ProfileView
         key={`${target.userId}:${target.serverId ?? ""}`}
@@ -107,9 +110,9 @@ function ProfileSheetCard({ target, width, wide }: { target: ProfileTarget; widt
         width={width}
         onLeave={closeProfile}
         wrap={(children, surface) => (
-          <ScrollView style={{ flex: 1, backgroundColor: surface }} contentContainerStyle={{ paddingBottom: framed ? 0 : insets.bottom }} keyboardShouldPersistTaps="handled">
+          <KeyboardScrollView style={{ flex: 1, backgroundColor: surface }} contentContainerStyle={{ paddingBottom: framed ? 0 : insets.bottom }}>
             {children}
-          </ScrollView>
+          </KeyboardScrollView>
         )}
       />
     </View>

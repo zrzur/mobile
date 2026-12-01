@@ -3,7 +3,7 @@ import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { emojiUrl } from "@/chat/MessageContent";
@@ -14,6 +14,7 @@ import { SheetModal } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
+import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { canSubmitThread, CUSTOM_EMOJI, toggleTag, validTagEmoji } from "@/ui/forum/tags";
 import { Pill, PillRow, SheetField } from "@/ui/search/parts";
@@ -97,7 +98,8 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
   return (
     <SheetModal visible onClose={closeStartThread} testID="start-thread-sheet" handleOnly maxShare={0.88} dismissible={!busy}>
             <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent", marginBottom: 12 }} />
-            <ScrollView contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }} keyboardShouldPersistTaps="handled" bounces={false}>
+            {/* the fields scroll (the focused one into view above the keyboard); the buttons stay pinned under them */}
+            <KeyboardScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 4, gap: 16 }} bounces={false}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
                 <Icon name={forum ? "note-pencil" : "chat-circle"} size="xl" color={palette.iconNeutral} />
                 <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
@@ -135,17 +137,17 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
                   </AText>
                 </View>
               ) : null}
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end" }}>
-                <Button testID="start-thread-cancel" variant="ghost" label={t`Cancel`} onPress={closeStartThread} disabled={busy} />
-                <Button
-                  testID="start-thread-submit"
-                  label={forum ? t`Post` : t`Start thread`}
-                  onPress={() => void submit()}
-                  disabled={!busy && !ready}
-                  status={busy ? "submitting" : "ready"}
-                />
-              </View>
-            </ScrollView>
+            </KeyboardScrollView>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end", paddingHorizontal: 16, paddingTop: 12 }}>
+              <Button testID="start-thread-cancel" variant="ghost" label={t`Cancel`} onPress={closeStartThread} disabled={busy} />
+              <Button
+                testID="start-thread-submit"
+                label={forum ? t`Post` : t`Start thread`}
+                onPress={() => void submit()}
+                disabled={!busy && !ready}
+                status={busy ? "submitting" : "ready"}
+              />
+            </View>
     </SheetModal>
   );
 }

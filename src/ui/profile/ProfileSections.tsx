@@ -3,7 +3,7 @@ import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Image } from "expo-image";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, type TextInputInstance, View } from "react-native";
 
 import { longDate } from "@/chat/time";
 import { formatTimestamp } from "@/chat/format/timestamps";
@@ -29,6 +29,7 @@ import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
 import { ProfileActivity, useActivities } from "./ProfileActivity";
 import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
+import { useFormScope } from "@/ui/kit/keyboard";
 import { copyToClipboard } from "@/ui/kit/share";
 import { openLayer, openProfile } from "./store";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
@@ -767,6 +768,9 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
   const [value, setValue] = useState<{ key: string; text: string } | null>(null);
   const [focused, setFocused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // the profile sheet's scroll view (KeyboardScrollView) brings the field above the keyboard
+  const field = useRef<TextInputInstance | null>(null);
+  const reveal = useFormScope()?.reveal;
   useEffect(() => {
     let alive = true;
     secureStorage
@@ -788,6 +792,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
   return (
     <Section first={first} title={t`Note`}>
       <TextInput
+        ref={field}
         testID="profile-note"
         multiline
         maxLength={MAX_NOTE}
@@ -798,7 +803,10 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
         placeholder={t`Add a note`}
         placeholderTextColor={ink.muted}
         selectionColor={palette.accent}
-        onFocus={() => setFocused(true)}
+        onFocus={() => {
+          setFocused(true);
+          reveal?.(field);
+        }}
         onBlur={() => setFocused(false)}
         style={{
           minHeight: 64,

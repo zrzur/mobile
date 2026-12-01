@@ -1,4 +1,4 @@
-import { composerSpace, footerPadding, keyboardCoversPanel, keyboardLift, pinnedOffset } from "../keyboardMath";
+import { composerSpace, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, mergedKeyboard, pinnedOffset } from "../keyboardMath";
 
 describe("footerPadding (a bottom bar riding on the keyboard)", () => {
   it("keyboard down: the bar clears the home indicator", () => {
@@ -63,5 +63,26 @@ describe("keyboardCoversPanel", () => {
   });
   it("a keyboard smaller than the panel: once it settled", () => {
     expect(keyboardCoversPanel(70, 34, 302, true)).toBe(true);
+  });
+});
+
+describe("the Android keyboard fallback (sheets in a Modal window)", () => {
+  it("the event height (over the navigation bar) gets the bar back, so it counts from the screen bottom", () => {
+    expect(eventKeyboardHeight(300, 48)).toBe(348);
+    expect(eventKeyboardHeight(0, 48)).toBe(0);
+  });
+
+  it("before reanimated has seen the keyboard, the taller of the two", () => {
+    expect(mergedKeyboard(0, 348, false)).toBe(348);
+    expect(mergedKeyboard(120, 0, false)).toBe(120);
+  });
+
+  it("once reanimated sees this window, its own value alone (no lag on close)", () => {
+    expect(mergedKeyboard(0, 348, true)).toBe(0);
+    expect(mergedKeyboard(200, 348, true)).toBe(200);
+  });
+
+  it("the merged height never double counts the bottom inset", () => {
+    expect(keyboardLift(mergedKeyboard(0, eventKeyboardHeight(300, 48), false), 48)).toBe(300);
   });
 });
