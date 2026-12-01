@@ -32,8 +32,9 @@ jobs:
     name: Release APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    # only the version leaves this job: GitHub drops a job output that contains
+    # a secret's value, and the file name holds "zrzur", the key alias
     outputs:
-      name: ${{ steps.sign.outputs.name }}
       version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -166,7 +167,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ${{ needs.apk.outputs.name }}
+          name: zrzur-android-${{ needs.apk.outputs.version }}
           path: out
       - name: Create the release, or add the APK to it
         env:
@@ -174,7 +175,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
           VERSION: ${{ needs.apk.outputs.version }}
-          NAME: ${{ needs.apk.outputs.name }}
+          NAME: zrzur-android-${{ needs.apk.outputs.version }}
         run: |
           set -euo pipefail
           sum=$(cut -d' ' -f1 out/SHA256SUMS.txt)
