@@ -205,7 +205,7 @@ const Entry = memo(function Entry({ id, active, onMenu }: { id: string; active: 
         icon={
           <View style={{ opacity: fields.muted && !active ? 0.3 : 1 }}>
             {fields.dm ? (
-              <Decorated size={32} art={fields.style ? decorationUrl(fields.style, cdn) : undefined} still={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
+              <Decorated size={32} art={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
                 <Avatar url={fields.icon} name={fields.name} size={32} presence={fields.official ? undefined : ((fields.presence ?? "Invisible") as never)} ring={ring} />
               </Decorated>
             ) : (

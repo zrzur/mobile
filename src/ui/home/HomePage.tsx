@@ -320,7 +320,7 @@ const FriendChip = memo(function FriendChip({ user }: { user: User }) {
         backgroundColor: pressed ? palette.navSelected : hovered ? palette.field : "transparent",
       })}
     >
-      <Decorated size={32} art={fields.style ? decorationUrl(fields.style, cdn) : undefined} still={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
+      <Decorated size={32} art={fields.style ? decorationUrl(fields.style, cdn, false) : undefined}>
         <Avatar url={fields.avatar} name={fields.name} size={32} presence={(fields.presence ?? "Invisible") as never} />
       </Decorated>
       <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>

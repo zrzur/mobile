@@ -14,7 +14,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-import { dateLocale, intlLocale } from "../time";
+import { dateLocale, dateTimeFormat, intlLocale, relativeTimeFormat } from "../time";
 
 export const TIMESTAMP_FORMATS = ["t", "T", "d", "D", "f", "F", "s", "S", "R"] as const;
 export type TimestampFormat = (typeof TIMESTAMP_FORMATS)[number];
@@ -34,7 +34,7 @@ export function timestampFormat(letter: string | undefined): TimestampFormat {
   return (TIMESTAMP_FORMATS as readonly string[]).includes(letter ?? "") ? (letter as TimestampFormat) : "f";
 }
 
-const fmt = (locale: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(dateLocale(locale), options);
+const fmt = (locale: string, options: Intl.DateTimeFormatOptions) => dateTimeFormat(dateLocale(locale), options);
 
 const TIME: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
 const TIME_SECONDS: Intl.DateTimeFormatOptions = { ...TIME, second: "2-digit" };
@@ -49,10 +49,10 @@ export function relativeMoment(ms: number, now: number, locale: string): string 
   const min = sec / 60;
   const hour = min / 60;
   const day = hour / 24;
-  const rtf = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "auto" });
+  const rtf = relativeTimeFormat(intlLocale(locale), { numeric: "auto" });
   const sign = diff < 0 ? -1 : 1;
   const out = (value: number, unit: Intl.RelativeTimeFormatUnit) => rtf.format(sign * Math.max(1, Math.round(value)), unit);
-  if (sec < 45) return new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: "always" }).format(sign * Math.max(1, Math.round(sec)), "second");
+  if (sec < 45) return relativeTimeFormat(intlLocale(locale), { numeric: "always" }).format(sign * Math.max(1, Math.round(sec)), "second");
   if (min < 45) return out(min, "minute");
   if (hour < 22) return out(hour, "hour");
   if (day < 26) return out(day, "day");

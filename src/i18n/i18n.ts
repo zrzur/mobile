@@ -5,6 +5,7 @@ import * as Updates from "expo-updates";
 
 import { secureStorage } from "@/lib/secureStorage";
 
+import { loadIntlData } from "./intlData";
 import { type Locale, isRtl, pickLocale } from "./locale";
 
 const LOCALE_KEY = "zrzur.locale";
@@ -48,6 +49,7 @@ export function loadCatalog(locale: Locale) {
 
 /** Load a language and make it the current one */
 export function activateLocale(locale: Locale) {
+  loadIntlData(locale);
   loadCatalog(locale);
   i18n.activate(locale);
 }

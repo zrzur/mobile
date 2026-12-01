@@ -708,7 +708,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                   // a 44 px tap box around the 36 px avatar; the picture stays where the web draws it
                   style={{ width: 44, height: 44, margin: -4, padding: 4 }}
                 >
-                  <Decorated size={36} art={f.style ? decorationUrl(f.style, cdn) : undefined} still={f.style ? decorationUrl(f.style, cdn, false) : undefined}>
+                  <Decorated size={36} art={f.style ? decorationUrl(f.style, cdn, false) : undefined}>
                     <Avatar url={f.avatar} name={f.name} size={36} />
                   </Decorated>
                 </Pressable>

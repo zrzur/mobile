@@ -1,4 +1,4 @@
-import { intlLocale } from "./time";
+import { intlLocale, numberFormat } from "./time";
 
 /**
  * A call's system line in a DM or group, as the web draws it
@@ -60,7 +60,7 @@ export function durationParts(ms: number): { value: number; unit: DurationUnit }
 export function callDuration(ms: number, locale: string): string {
   const { value, unit } = durationParts(ms);
   try {
-    return new Intl.NumberFormat(intlLocale(locale), { style: "unit", unit, unitDisplay: "long" }).format(value);
+    return numberFormat(intlLocale(locale), { style: "unit", unit, unitDisplay: "long" }).format(value);
   } catch {
     return `${value} ${unit}${value === 1 ? "" : "s"}`;
   }
