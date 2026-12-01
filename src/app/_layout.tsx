@@ -44,7 +44,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     initI18n()
-      .then(({ reload }) => (reload ? reloadApp() : setLanguageReady(true)))
+      // a reload that cannot happen (no updates module) shows the app as it is
+      .then(({ reload }) => (reload ? reloadApp().catch(() => setLanguageReady(true)) : setLanguageReady(true)))
       .catch(() => setLanguageReady(true));
   }, []);
 
