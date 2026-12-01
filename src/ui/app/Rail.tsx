@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel, Server } from "@zrzur/sdk/solid";
-import { type Href, router } from "expo-router";
+import { type Href, router, usePathname } from "expo-router";
 import { memo, useCallback, useMemo, useRef, useState } from "react";
 import { type HostInstance, View } from "react-native";
 import Animated, { useAnimatedRef, useAnimatedScrollHandler } from "react-native-reanimated";
@@ -70,6 +70,7 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
   const drag = useRailDrag();
   // tablets open a server with a lobby on the lobby, beside its channels
   const wide = useWide();
+  const pathname = usePathname();
   const fields = useFields(server, (s) => ({
     name: s.name,
     icon: s.iconURL,
@@ -96,7 +97,11 @@ const ServerTile = memo(function ServerTile({ id, selected }: { id: string; sele
           accessibilityState={{ selected }}
           onPress={() => {
             if (drag && !drag.tapAllowed()) return;
-            router.replace({ pathname: "/server/[id]", params: { id } });
+            // phone, already on a server: keep the screen (rail, tab bar) and swap only the
+            // server, as Discord does; the channel list fades in (server/[id].tsx). Replacing the
+            // whole screen rebuilt everything on every tap
+            if (!wide && pathname.startsWith("/server/")) router.setParams({ id });
+            else router.replace({ pathname: "/server/[id]", params: { id } });
             // tablets open the server's page beside its channels (web ServerHome): the lobby, else
             // the channel open there last, else the default channel
             const home = wide ? wideServerRoute(server) : undefined;

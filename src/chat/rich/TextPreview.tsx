@@ -203,8 +203,12 @@ export function TextPreview({
             </Pressable>
           )
         ) : failed ? (
-          <View style={{ alignItems: "center" }}>
-            <Button variant="ghost" size="sm" label={t`Could not load the file. Try again`} onPress={() => void load()} testID={`text-preview-retry-${id}`} />
+          // the words wrap on a narrow phone; the button stays short (one line ran off both edges)
+          <View style={{ alignItems: "center", gap: 6, paddingVertical: 6, paddingHorizontal: 8 }}>
+            <AText variant="small" color={palette.muted} style={{ textAlign: "center" }}>
+              {t`Could not load the file.`}
+            </AText>
+            <Button variant="ghost" size="sm" label={t`Try again`} onPress={() => void load()} testID={`text-preview-retry-${id}`} />
           </View>
         ) : loading || (eligible && auto !== false) ? (
           <ActivityIndicator color={palette.muted} />
