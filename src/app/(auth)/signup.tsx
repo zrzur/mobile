@@ -12,7 +12,7 @@ import { useSubmit } from "@/auth/useSubmit";
 import { checkConsent, checkEmail, checkLength } from "@/auth/validate";
 import { API_URL, type InstanceConfig, fetchInstanceConfig } from "@/lib/apiUrl";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AuthPage } from "@/ui/auth/AuthPage";
+import { AuthPage, useIsPhone } from "@/ui/auth/AuthPage";
 import { AText, AuthButton, ErrorBox, FlowActions, FlowTitle, TextField } from "@/ui/auth/parts";
 import { openExternal } from "@/ui/kit/openLink";
 import { fontFamily } from "@/theme/fonts";
@@ -41,6 +41,7 @@ function ConsentLink({ url, children }: { url: string; children?: ReactNode }) {
 
 /** Create account (web: FlowCreate). The month and year of birth come at the first entry. */
 export default function SignUp() {
+  const phone = useIsPhone();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const { api, setPendingEmail } = useAuth();
@@ -191,7 +192,8 @@ export default function SignUp() {
           <Captcha ref={captchaRef} siteKey={config.captchaKey} onToken={setCaptcha} onError={() => setCaptcha(null)} />
         ) : null}
         {error ? <ErrorBox message={errorText(i18n, error)} details={errorDetails(error)} /> : null}
-        <FlowActions back={() => router.dismissTo("/login")}>
+        {/* a phone already offers "Log in" under the form: no second way back (owner: few buttons) */}
+        <FlowActions back={phone ? undefined : () => router.dismissTo("/login")}>
           <AuthButton status={status} onPress={submit} testID="signup-submit">
             {t`Create account`}
           </AuthButton>
