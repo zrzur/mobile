@@ -366,7 +366,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
         {t`Conversations`}
       </AText>
-      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) ? (
+      {/* not while the list is still coming: the placeholders below say that */}
+      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) && (ready || query) ? (
         <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`

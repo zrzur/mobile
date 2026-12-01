@@ -196,6 +196,22 @@ export async function savePage(owner: string, channelId: string, page: RawPage) 
   writeSoon(INDEX, () => index);
 }
 
+/** The start-up copy of the account's servers, channels and people (client/startSnapshot.ts) */
+const START = "start.json";
+
+/** The saved start-up copy, when it belongs to `owner` */
+export async function cachedStart(owner: string): Promise<unknown> {
+  const at = generation;
+  const saved = (await readJson(() => fileIn(START))) as { owner?: unknown; data?: unknown } | undefined;
+  if (at !== generation || !saved || saved.owner !== owner) return undefined;
+  return saved.data;
+}
+
+/** Keep the start-up copy (written a few seconds later, off the busy start) */
+export function saveStart(owner: string, data: () => unknown) {
+  writeSoon(START, () => ({ owner, data: data() }), 4000);
+}
+
 /** Forget everything (signing out) */
 export function clearMessageCache() {
   generation++;

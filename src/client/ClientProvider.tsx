@@ -10,6 +10,7 @@ import "@/sdk/rawSystem";
 import { callStore } from "@/voice/call";
 
 import { cachedConfig, saveConfig } from "./configCache";
+import { attachStartSnapshot } from "./startSnapshot";
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
 
@@ -45,6 +46,8 @@ function newClient(session: Session): Client {
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
+  // last start's servers, channels and people, drawn before the live Ready (startSnapshot.ts)
+  attachStartSnapshot(client, session.userId);
   return client;
 }
 
