@@ -1,15 +1,22 @@
 name: Android build
-# Builds a release APK on GitHub's runner and keeps it as a workflow artifact.
-# Nothing is published to Google Play or anywhere else; a maintainer downloads
-# and tests the file by hand. No Expo or EAS account is needed.
+# Builds a release APK on GitHub's runner. Nothing goes to Google Play or any
+# other store, and no Expo or EAS account is needed.
 #
-# Signing: when the repository has the four secrets below, the APK is signed
-# with that key. Without them it stays signed with the debug key and the
-# artifact is named "TEST-debug-signed": fine for testing, not for a store.
+# - Run by hand (Actions > Android build > Run workflow): the APK is kept as a
+#   workflow artifact for 14 days. Without the signing secrets it is signed
+#   with the debug key and named "TEST-debug-signed" (for testing only).
+# - A pushed tag vX.Y.Z (the version in app.json): the APK must be signed with
+#   the release key, and it is published as a GitHub Release of that tag with
+#   its SHA-256 checksum, so people can download and install it.
+#
+# Signing secrets (Settings > Secrets and variables > Actions), added by a
+# maintainer; the key and passwords never go into the repository:
 #   ANDROID_KEYSTORE_BASE64    the keystore (.jks), base64-encoded
 #   ANDROID_KEYSTORE_PASSWORD  keystore password
 #   ANDROID_KEY_ALIAS          key alias
-#   ANDROID_KEY_PASSWORD       key password
+#   ANDROID_KEY_PASSWORD       key password (may be left out when it equals the keystore password)
+# Keep the keystore and its passwords safe: every later update must be signed
+# with the same key, or phones refuse to install it over the old app.
 on:
   workflow_dispatch:
   push:
@@ -25,10 +32,55 @@ jobs:
     name: Release APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      name: ${{ steps.sign.outputs.name }}
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Version and Android version code
+        id: version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./app.json').expo.version")
+          if [ "$REF_TYPE" = tag ] && [ "$REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $REF_NAME does not match app.json's version $version (expected v$version)."
+            exit 1
+          fi
+          # 26.3.4 -> 26030400; a fourth part (26.3.4.1) fills the last two digits.
+          # It only ever grows, so Android installs each release over the one before.
+          code=$(node -e '
+            const p = process.argv[1].split(".").map(Number);
+            if (p.length < 3 || p.length > 4 || p.some(n => !Number.isInteger(n) || n < 0 || n > 99)) process.exit(1);
+            console.log(((p[0] * 100 + p[1]) * 100 + p[2]) * 100 + (p[3] ?? 0));
+          ' "$version")
+          node -e '
+            const fs = require("fs");
+            const app = JSON.parse(fs.readFileSync("app.json", "utf8"));
+            app.expo.android.versionCode = Number(process.argv[1]);
+            fs.writeFileSync("app.json", JSON.stringify(app, null, 2) + "\n");
+          ' "$code"
+          echo "Version $version, versionCode $code"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Release builds need the signing secrets
+        if: github.ref_type == 'tag'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE_BASE64" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$KEYSTORE_PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          if [ -n "$missing" ]; then
+            echo "::error::A tag release must be signed with the release key. Missing repository secrets:$missing"
+            exit 1
+          fi
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -59,26 +111,31 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
           apk=android/app/build/outputs/apk/release/app-release.apk
           test -f "$apk"
           mkdir -p out
-          version=$(node -p "require('./app.json').expo.version")
           if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
             keystore="$RUNNER_TEMP/release.jks"
             printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$keystore"
             apksigner=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner
-            name="zrzur-mobile-android-${version}-$(echo "$REF_NAME" | tr '/' '-')-release"
+            if [ "$REF_TYPE" = tag ]; then
+              name="zrzur-android-${VERSION}"
+            else
+              name="zrzur-mobile-android-${VERSION}-$(echo "$REF_NAME" | tr '/' '-')-release"
+            fi
             # a key without its own password uses the keystore password
             export KEY_PASSWORD="${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
             # apksigner replaces the debug signature with the release one
             "$apksigner" sign --ks "$keystore" --ks-pass env:KEYSTORE_PASSWORD \
               --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
               --out "out/$name.apk" "$apk"
-            "$apksigner" verify --print-certs "out/$name.apk" | grep -E '^Signer #1 certificate (DN|SHA-256)'
             rm -f "$keystore"
+            "$apksigner" verify --print-certs "out/$name.apk" | grep -E '^Signer #1 certificate (DN|SHA-256)'
           else
             name="zrzur-mobile-android-TEST-debug-signed"
             echo "::warning::No release keystore secrets: the APK is signed with the debug key (test build only)."
@@ -94,3 +151,44 @@ jobs:
             out/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    name: Publish the GitHub Release
+    needs: apk
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.apk.outputs.name }}
+          path: out
+      - name: Create the release, or add the APK to it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.apk.outputs.version }}
+          NAME: ${{ needs.apk.outputs.name }}
+        run: |
+          set -euo pipefail
+          sum=$(cut -d' ' -f1 out/SHA256SUMS.txt)
+          cat > notes.md <<EOF
+          Zrzur for Android, version ${VERSION}: a test build for anyone who wants to try the app before it is in a store.
+
+          **Install:** download \`${NAME}.apk\` below on a 64-bit Android phone, open it and allow installing from this source when Android asks. Later versions install over this one and keep you signed in.
+
+          **تثبيت:** نزّل الملف \`${NAME}.apk\` من تحت على موبايل أندرويد، افتحه واسمح بالتثبيت من هالمصدر لما يسألك أندرويد.
+
+          SHA-256: \`${sum}\`
+
+          Built and signed by this repository's Android workflow from tag ${TAG}. The source of this exact build is the tag's commit.
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.apk out/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" out/*.apk out/SHA256SUMS.txt \
+              --verify-tag --title "Zrzur Android ${VERSION}" --notes-file notes.md --prerelease
+          fi
