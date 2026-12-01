@@ -7,6 +7,7 @@ import { useAuth } from "@/auth/AuthProvider";
 import { ChatOverlays } from "@/chat/ChatOverlays";
 import { AppNotices } from "@/ui/notices/AppNotices";
 import { AppDialogHost } from "@/ui/app/AppDialogHost";
+import { pushAvailable } from "@/lib/expoGo";
 import { ClientProvider, useClient } from "@/client/ClientProvider";
 import { NotificationsController } from "@/notifications/NotificationsController";
 import { useSolid } from "@/sdk/bridge";
@@ -134,7 +135,8 @@ export default function AppLayout() {
   return (
     <ClientProvider session={state.session}>
       <Pages />
-      <NotificationsController />
+      {/* Expo Go on Android has no push and throws when it is used (local testing only) */}
+      {pushAvailable ? <NotificationsController /> : null}
       <ProfileSheetHost />
       <CallOverlay />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
