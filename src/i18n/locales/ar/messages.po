@@ -21,6 +21,10 @@ msgstr "سيتوقف \"{deletingName}\" عن تصفية الرسائل فورً�
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "يحتاج «{label}» إلى {0} حرفاً على الأقل."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "«{name}» مش من نوع الملفات اللي بيقبلها هالنموذج."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "يحتاج «{name}» إلى رقم."
@@ -8990,6 +8994,7 @@ msgstr "ليلة الزوّار"
 msgid "no"
 msgstr "لا"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13356,7 +13361,6 @@ msgstr "لون واحد"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "بعض القنوات هنا يراها أشخاص من خارج هذه الفئة"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "بعض القيم غير صالحة."
@@ -16971,6 +16975,7 @@ msgstr "سنة الميلاد"
 msgid "yes"
 msgstr "نعم"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx

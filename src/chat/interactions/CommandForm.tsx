@@ -4,6 +4,7 @@ import * as DocumentPicker from "expo-document-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 
+import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Button, Chip, GroupRow, RowGroup, SheetModal, TextField } from "@/ui/kit";
@@ -11,7 +12,8 @@ import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { InlineError } from "@/ui/settings/parts";
 
 import { FieldLabel, PickField } from "./FormParts";
-import { collectOptions, type FieldValue, levelOf, type OptionResult, wrapOptions } from "./logic";
+import type { CommandPrefill } from "./commandText";
+import { autocompleteOptions, collectOptions, type FieldValue, levelOf, type OptionResult, wrapOptions } from "./logic";
 import { menuOptions } from "./SelectSheet";
 import { AutocompleteTimeout, requestAutocomplete, runCommand, uploadOptionFile } from "./store";
 import { type ApplicationCommand, type CommandOption, commandName, localized, type OptionChoice } from "./types";
@@ -20,14 +22,15 @@ import { type ApplicationCommand, type CommandOption, commandName, localized, ty
  * A picked command's options as a form above the keyboard (web: the
  * CommandBar; on a phone a sheet, not inline `name:value` tokens):
  * sub-commands first as a list, then the fields, required ones first.
- * Run sends the interaction; the answer shows in the chat.
+ * Run sends the interaction; the answer shows in the chat. `prefill` holds
+ * what was typed after the command (`/play game:chess`).
  */
-export function CommandForm({ channel, command, onClose, onDone }: { channel: Channel; command: ApplicationCommand; onClose: () => void; onDone: () => void }) {
+export function CommandForm({ channel, command, prefill, onClose, onDone }: { channel: Channel; command: ApplicationCommand; prefill?: CommandPrefill; onClose: () => void; onDone: () => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
-  const [path, setPath] = useState<CommandOption[]>([]);
-  const [fields, setFields] = useState<Record<string, FieldValue>>({});
+  const [path, setPath] = useState<CommandOption[]>(() => prefill?.path ?? []);
+  const [fields, setFields] = useState<Record<string, FieldValue>>(() => prefill?.fields ?? {});
   const [error, setError] = useState<string>();
   const [bad, setBad] = useState<string>();
   const [sending, setSending] = useState(false);
@@ -78,7 +81,8 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
     } catch (err) {
       setSending(false);
       const type = (err as { type?: string } | null)?.type;
-      setError(type === "FailedValidation" ? t`Some of the values are not valid.` : t`The command could not be used.`);
+      // the server's own words for a value it refused (web describeError)
+      setError(type === "FailedValidation" ? describeError(err) : t`The command could not be used.`);
     }
   }
 
@@ -149,8 +153,8 @@ export function CommandForm({ channel, command, onClose, onDone }: { channel: Ch
                 onPickFile={() => void pickFile(o)}
                 autocomplete={
                   o.autocomplete
-                    ? (signal) =>
-                        requestAutocomplete(client, channel.id, command, wrapOptions(path, collectOptions(level.fields.filter((x) => x.name !== o.name && fields[x.name]), fields).options), o.name, signal)
+                    ? // the focused option goes with its typed text; the server needs it there (web CommandBar)
+                      (signal) => requestAutocomplete(client, channel.id, command, wrapOptions(path, autocompleteOptions(level.fields, fields, o)), o.name, signal)
                     : undefined
                 }
                 serverId={serverId}

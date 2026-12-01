@@ -30,12 +30,13 @@ import { startAccess } from "@/ui/threads/threadAccess";
 
 import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
-import { CommandForm, CommandPicker, CommandSheet, slashQuery, typedCommand, useChannelCommands, type ApplicationCommand } from "./interactions";
-import { filterCommands } from "./interactions/logic";
+import { CommandForm, CommandPicker, CommandSheet, slashQuery, useChannelCommands, type ApplicationCommand } from "./interactions";
+import { type CommandPrefill, prefillCommand } from "./interactions/commandText";
+import { filterCommands, startedCommand, usableCommands } from "./interactions/logic";
 import { applyBuiltin, builtinCommand, builtinMatches } from "./format/builtinCommands";
 import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
-import { commandName } from "./interactions/types";
+import { commandName, localized } from "./interactions/types";
 import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState, splitBySize } from "./limits";
 import { writeLongMessageFile } from "./longMessage/file";
 import { canBecomeFile, type LongMessageRules, messageLength, pastedLongText } from "./longMessage/longMessage";
@@ -571,6 +572,8 @@ export function Composer({
   const [error, setError] = useState<string | null>(null);
   const [selection, setSelection] = useState({ start: text.length, end: text.length });
   const [command, setCommand] = useState<ApplicationCommand | null>(null);
+  // what was typed after a command's name (`/play game:chess`): its form starts with it
+  const [prefill, setPrefill] = useState<CommandPrefill>();
   const [slashNote, setSlashNote] = useState<string | null>(null);
   const [commandSheet, setCommandSheet] = useState(false);
   const [clipboardImage, setClipboardImage] = useState(false);
@@ -827,20 +830,37 @@ export function Composer({
     }
   }
 
-  /** Run a picked command: at once when it asks for nothing, else its form opens */
-  function chooseCommand(c: ApplicationCommand) {
-    // the typed "/name" goes; a draft written before opening the sheet stays
-    if (text.startsWith("/")) change("");
+  /**
+   * A picked command: one that asks for nothing is written as `/name ` and
+   * runs on Send (web pick); else its form opens
+   */
+  function chooseCommand(c: ApplicationCommand, typed?: CommandPrefill) {
     if (!c.options?.length) {
-      haptics.light();
-      runCommand(client, channel.id, c, []).catch(() => {
-        // the failure shows in the chat where the answer would be
+      const word = `/${commandName(c, i18n.locale)} `;
+      change(word);
+      setSelection({ start: word.length, end: word.length });
+      requestAnimationFrame(() => {
+        input.current?.focus();
+        input.current?.setSelection?.(word.length, word.length);
       });
-      onSent();
       return;
     }
+    // the typed "/name" goes; a draft written before opening the sheet stays
+    if (text.startsWith("/")) change("");
     Keyboard.dismiss();
+    setPrefill(typed);
     setCommand(c);
+  }
+
+  /** A command with no options typed in full and sent: it runs */
+  function runTyped(c: ApplicationCommand) {
+    change("");
+    setSelection({ start: 0, end: 0 });
+    haptics.light();
+    runCommand(client, channel.id, c, []).catch(() => {
+      // the failure shows in the chat where the answer would be
+    });
+    onSent();
   }
 
   /** A long text as `message.txt` in the tray (undefined when it stays text) */
@@ -869,10 +889,15 @@ export function Composer({
     if (blocked || saving || slow.left) return;
     // too long to send as a message: Enter turns it into message.txt first
     if (!extra.length && tooLong && sendAsFile()) return;
-    // a slash command named in full runs instead of being sent as text
+    // a slash command named in full (`/name`, or `/name opt:value` typed or pasted) runs or opens
+    // its form with those values, instead of being sent as text (web CommandPicker)
     if (!editing && text.startsWith("/") && !extra.length && !files.length && commands.list) {
-      const named = typedCommand(text, commands.list.commands, (c) => commandName(c, i18n.locale));
-      if (named) return chooseCommand(named);
+      const named = startedCommand(text, usableCommands(commands.list.commands, !!rules?.nsfw), (c) => commandName(c, i18n.locale));
+      if (named && !named.options?.length) return runTyped(named);
+      if (named) {
+        const label = (o: { name: string; name_localizations?: Record<string, string> }) => localized(o.name, o.name_localizations, i18n.locale);
+        return chooseCommand(named, prefillCommand(text, named, label, { yes: t`Yes`, no: t`No` }));
+      }
       if (slashQuery(text) !== undefined && !slashNote && !builtinCommand(text)) {
         setSlashNote(t`No command has this name. Press Enter again to send it as a message.`);
         return;
@@ -1032,8 +1057,8 @@ export function Composer({
   /** A command picked in the sheet: the sheet leaves first, then it runs or its form opens */
   function pickFromSheet(c: ApplicationCommand) {
     setCommandSheet(false);
-    // a command runs or its form opens: the keyboard does not come back
-    releaseSpace(false);
+    // its form opens: the keyboard does not come back; one with no options is written in the box
+    releaseSpace(!c.options?.length);
     // one Modal at a time on iOS: the form opens once the sheet's exit ran (MessageSheet afterSheet)
     setTimeout(() => chooseCommand(c), 280);
   }
@@ -1363,6 +1388,7 @@ export function Composer({
         <CommandForm
           channel={channel}
           command={command}
+          prefill={prefill}
           onClose={() => setCommand(null)}
           onDone={() => {
             setCommand(null);

@@ -21,6 +21,10 @@ msgstr "«{deletingName}» deja de filtrar mensajes de inmediato."
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "«{label}» necesita al menos {0} caracteres."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "«{name}» no es un tipo de archivo que acepte este formulario."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "«{name}» necesita un número."
@@ -8990,6 +8994,7 @@ msgstr "Visita nocturna"
 msgid "no"
 msgstr "no"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13356,7 +13361,6 @@ msgstr "Color sólido"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "Algunos canales de aquí pueden verlos personas ajenas a esta categoría"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Algunos de los valores no son válidos."
@@ -16971,6 +16975,7 @@ msgstr "Año de nacimiento"
 msgid "yes"
 msgstr "sí"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx

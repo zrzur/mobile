@@ -21,6 +21,10 @@ msgstr "„{deletingName}“ filtert Nachrichten sofort nicht mehr."
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "„{label}“ braucht mindestens {0} Zeichen."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "„{name}“ ist kein Dateityp, den dieses Formular annimmt."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "„{name}“ braucht eine Zahl."
@@ -8990,6 +8994,7 @@ msgstr "Nächtlicher Besuch"
 msgid "no"
 msgstr "nein"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13356,7 +13361,6 @@ msgstr "Einfarbig"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "Einige Kanäle hier sind für Personen außerhalb dieser Kategorie sichtbar"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Einige Werte sind ungültig."
@@ -16971,6 +16975,7 @@ msgstr "Geburtsjahr"
 msgid "yes"
 msgstr "ja"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx

@@ -21,6 +21,10 @@ msgstr "«{deletingName}» сразу перестанет фильтроват�
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "Для поля «{label}» нужно не менее {0} символов."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "«{name}» — этот тип файла форма не принимает."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "Для «{name}» нужно число."
@@ -8990,6 +8994,7 @@ msgstr "Ночной визит"
 msgid "no"
 msgstr "нет"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13356,7 +13361,6 @@ msgstr "Сплошной цвет"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "Некоторые каналы здесь могут видеть люди вне этой категории"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Некоторые значения недопустимы."
@@ -16971,6 +16975,7 @@ msgstr "Год рождения"
 msgid "yes"
 msgstr "да"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx

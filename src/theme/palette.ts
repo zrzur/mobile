@@ -36,6 +36,10 @@ export type Palette = {
   /** destructive filled buttons (white text) */
   dangerFill: string;
   dangerFillPressed: string;
+  /** text on a success fill (web --z-on-success: dark ink on the pale dark-theme green, white on the light one) */
+  onSuccess: string;
+  /** text on a danger fill (web --z-on-danger) */
+  onDanger: string;
   tonal: string;
   tonalHover: string;
   tonalBorder: string;
@@ -140,6 +144,8 @@ export const DARK: Palette = {
   warningText: "#F3B96B",
   dangerFill: "#B85867",
   dangerFillPressed: "#A04D5A",
+  onSuccess: "#0D0E16",
+  onDanger: "#FFFFFF",
   tonal: "#303348",
   tonalHover: "#3B3F58",
   tonalBorder: "rgba(240,241,248,0.10)",
@@ -207,6 +213,8 @@ export const LIGHT: Palette = {
   warningText: "#765100",
   dangerFill: "#B4233B",
   dangerFillPressed: "#9E1E33",
+  onSuccess: "#FFFFFF",
+  onDanger: "#FFFFFF",
   tonal: "#E7E8F2",
   tonalHover: "#DADCEA",
   tonalBorder: "rgba(23,25,37,0.10)",
