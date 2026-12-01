@@ -1459,9 +1459,10 @@ msgstr "Adresse oder Dokumente"
 msgid "Address or link"
 msgstr "Adresse oder Link"
 
+#. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
-msgid "Adds {face} to your message."
-msgstr "Fügt {face} an deine Nachricht an."
+msgid "Adds {0} to your message."
+msgstr ""
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -3926,8 +3927,8 @@ msgid "Could not find what you requested."
 msgstr "Was du suchst, konnte nicht gefunden werden."
 
 #: src/chat/rich/TextPreview.tsx
-msgid "Could not load the file. Try again"
-msgstr "Die Datei konnte nicht geladen werden. Erneut versuchen"
+msgid "Could not load the file."
+msgstr "Die Datei konnte nicht geladen werden."
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -15325,6 +15326,7 @@ msgstr "Versuch ein anderes Wort oder stöbere in den Kategorien."
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventCalendar.tsx
