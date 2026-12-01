@@ -1183,7 +1183,7 @@ export function Composer({
               minHeight: 44,
               paddingVertical: 1,
               paddingHorizontal: 2,
-              borderRadius: 22,
+              borderRadius: radius.composer,
               borderWidth: 1,
               borderColor: focused ? palette.borderStrong : palette.borderSoft,
               backgroundColor: palette.field,

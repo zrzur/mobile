@@ -588,13 +588,16 @@ export default function Discover() {
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
         // phones: room under the last cards for the floating tab bar (as the conversation list)
-        contentContainerStyle={{ paddingHorizontal: gutter, paddingBottom: columns > 1 ? 24 : 96 }}
-        ListHeaderComponent={header}
-        ListFooterComponent={footer}
+        // the side margin sits on each row, not on the list: a sticky row is drawn
+        // outside the list's padding and lost it
+        contentContainerStyle={{ paddingBottom: columns > 1 ? 24 : 96 }}
+        ListHeaderComponent={<View style={{ paddingHorizontal: gutter }}>{header}</View>}
+        ListFooterComponent={<View style={{ paddingHorizontal: gutter }}>{footer}</View>}
         // the topics stay at the top while the page scrolls (web Words, sticky on a phone)
         stickyHeaderIndices={columns > 1 ? undefined : [0]}
-        renderItem={({ item: row }) =>
-          row.kind === "words" ? (
+        renderItem={({ item: row }) => (
+          <View style={{ paddingHorizontal: gutter, backgroundColor: row.kind === "words" ? palette.frame : undefined }}>
+          {row.kind === "words" ? (
             words
           ) : row.kind === "lead" ? (
             lead
@@ -620,8 +623,9 @@ export default function Discover() {
             <View style={{ paddingBottom: 12 }}>
               <ListingCard listing={row.listing} cdn={cdn} onOpen={() => openListing(row.listing)} action={action(row.listing)} />
             </View>
-          )
-        }
+          )}
+          </View>
+        )}
       />
       <PhoneTabs current="discover" onYou={() => setYou(true)} />
       <YouSheet visible={you} onClose={() => setYou(false)} />

@@ -526,7 +526,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         )
       }
     />
-    <UnreadCalloutPill callout={callout} onPress={jump} />
+    {/* phones: above the floating tab bar (56 px, 8 px over the list's end) */}
+    <UnreadCalloutPill callout={callout} onPress={jump} bottom={wide ? 8 : 72} />
     {menuFor ? <ChannelMenu channelId={menuFor} visible onClose={() => setMenuFor(undefined)} /> : null}
     {creating ? <CreateChannelSheet serverId={serverId} onClose={() => setCreating(false)} /> : null}
     {category ? <CategoryMenu serverId={serverId} categoryId={category.startsWith("default-") ? "default" : category} onClose={() => setCategory(undefined)} /> : null}

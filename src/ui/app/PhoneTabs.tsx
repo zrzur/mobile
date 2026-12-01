@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useUpdates } from "expo-updates";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { Keyboard, View } from "react-native";
+import { Keyboard, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
@@ -48,6 +48,10 @@ function TabButton({
   testID: string;
 }) {
   const { palette } = useTheme();
+  // a narrow phone (under 360 pt) has no room for a word beside the rail: the
+  // tab is a lit pill around its icon, as "N…" read like a fault
+  const { width } = useWindowDimensions();
+  const named = active && width >= 360;
   return (
     <PressScale
       testID={testID}
@@ -66,8 +70,8 @@ function TabButton({
         justifyContent: "center",
         // web Tab: 6 px to the label; a resting tab is its 44 px box alone
         gap: 6,
-        paddingStart: active ? 12 : 0,
-        paddingEnd: active ? 14 : 0,
+        paddingStart: named ? 12 : active ? 10 : 0,
+        paddingEnd: named ? 14 : active ? 10 : 0,
         backgroundColor: active ? palette.pill : "transparent",
         flexShrink: active ? 1 : 0,
       }}
@@ -88,7 +92,7 @@ function TabButton({
           </View>
         ) : null}
       </View>
-      {active ? (
+      {named ? (
         <AText variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
           {label}
         </AText>
