@@ -135,7 +135,10 @@ jobs:
               --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD \
               --out "out/$name.apk" "$apk"
             rm -f "$keystore"
-            "$apksigner" verify --print-certs "out/$name.apk" | grep -E '^Signer #1 certificate (DN|SHA-256)'
+            # fails here if the signature is not valid; then show who signed it
+            # (newer build tools print "Signer (minSdkVersion=...)" instead of "Signer #1")
+            "$apksigner" verify --print-certs "out/$name.apk" > "$RUNNER_TEMP/certs.txt"
+            grep -E 'certificate (DN|SHA-256 digest):' "$RUNNER_TEMP/certs.txt" || cat "$RUNNER_TEMP/certs.txt"
           else
             name="zrzur-mobile-android-TEST-debug-signed"
             echo "::warning::No release keystore secrets: the APK is signed with the debug key (test build only)."
