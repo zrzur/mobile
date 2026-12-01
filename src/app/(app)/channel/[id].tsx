@@ -27,7 +27,7 @@ import { markStarted } from "@/ui/botdm/botLinks";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { BULK_DELETE_MAX, pickAll, splitByAge, toggleSelected, ulidTime } from "@/chat/selection";
 import { intlLocale, longDate } from "@/chat/time";
-import { useHistory } from "@/chat/useHistory";
+import { prefetchLatest, useHistory } from "@/chat/useHistory";
 import { useClient } from "@/client/ClientProvider";
 import { createVisibleRows, RowIdProvider, useAppActive, VisibleRowsProvider } from "@/media/hooks";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
@@ -57,6 +57,7 @@ import { JumpToPresent } from "@/chat/JumpToPresent";
 import { FlockDots } from "@/chat/FlockDots";
 import { withAlpha } from "@/chat/rich/parts";
 import { useNow } from "@/ui/events/useNow";
+import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { relativeTime } from "@/ui/settings/user/sessions-logic";
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
@@ -175,6 +176,13 @@ export default function ChannelScreen() {
   const client = useClient();
   const selfId = useSelfId();
   const channel = useChannel(id);
+  // opened before the gateway's Ready (a notification, a link, the last place): ask for the
+  // newest messages now; the list takes the answer once the channel is known
+  const [asked] = useState(() => {
+    if (!channel && !message && id) prefetchLatest(client, id);
+    return true;
+  });
+  void asked;
   // a bot the person stopped: it can't send messages until it is restarted (web)
   const botStopped = useBotStopped(channel);
   // Zrzur Shield: a conversation someone who isn't a friend started (web MessageRequestBar)
@@ -479,10 +487,14 @@ export default function ChannelScreen() {
                 }}
                 onScrollEndDrag={pin.onScrollEndDrag}
                 maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
+                // older and newer pages are asked for two screens before the edge, so a
+                // scroll up meets messages, not an empty end that fills all at once (Discord)
                 onStartReached={loadOlder}
-                onStartReachedThreshold={0.5}
+                onStartReachedThreshold={2}
                 onEndReached={atEnd ? undefined : loadNewer}
-                onEndReachedThreshold={0.5}
+                onEndReachedThreshold={2}
+                // more history above: message-shaped placeholders while it comes
+                ListHeaderComponent={!atStart && ids.length ? <SkeletonRows count={3} avatar={40} lines={2} label={false} testID="history-older" /> : null}
                 contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8 }}
                 onScroll={(e) => {
                   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;

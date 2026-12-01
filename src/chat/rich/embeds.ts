@@ -106,11 +106,12 @@ export function canRemoveLinkPreviews(message: PreviewMessage): boolean {
 }
 
 /** Up to three inline fields share a row; any other field takes a row of its own */
-export function fieldRows<F extends { inline?: boolean }>(fields: readonly F[]): F[][] {
+/** Inline fields side by side, at most `perRow` (3 on a wide card, fewer on a phone) */
+export function fieldRows<F extends { inline?: boolean }>(fields: readonly F[], perRow = 3): F[][] {
   const rows: F[][] = [];
   for (const field of fields) {
     const last = rows[rows.length - 1];
-    if (field.inline && last && last[0].inline && last.length < 3) last.push(field);
+    if (field.inline && last && last[0].inline && last.length < perRow) last.push(field);
     else rows.push([field]);
   }
   return rows;
@@ -279,4 +280,9 @@ export function isOpenableUrl(value: string | undefined): value is string {
  */
 export function embedKey(messageId: string, embed: { type: string; url?: string | null }, index: number): string {
   return `${messageId}:${index}:${embed.url ?? embed.type}`;
+}
+
+/** Inline fields per row in a column `width` wide: each at least 76 px, 16 apart (web: 3; a phone beside a thumbnail fewer) */
+export function fieldsPerRow(width: number): number {
+  return Math.max(1, Math.min(3, Math.floor((width + 16) / (76 + 16))));
 }

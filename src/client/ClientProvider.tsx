@@ -9,6 +9,7 @@ import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
 import "@/sdk/rawSystem";
 import { callStore } from "@/voice/call";
 
+import { cachedConfig, saveConfig } from "./configCache";
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
 
@@ -38,7 +39,9 @@ type GatewayStateEvents = { state: [state: ConnectionState] };
 
 /** A client that already carries the session, so the first API calls of child screens are signed in */
 function newClient(session: Session): Client {
-  const client = new Client({ baseURL: session.apiUrl, autoReconnect: true, syncUnreads: true });
+  // last start's root document: the socket opens without waiting for GET / (configCache.ts)
+  const kept = cachedConfig(session.apiUrl) as ConstructorParameters<typeof Client>[1];
+  const client = new Client({ baseURL: session.apiUrl, autoReconnect: true, syncUnreads: true }, kept);
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
@@ -88,6 +91,8 @@ export function ClientProvider({ session, children }: { session: Session; childr
       setGeneration((g) => g + 1);
     };
 
+    const fromCache = client.configured();
+    const apiUrl = client.options.baseURL as string;
     client
       .initConfig()
       .then(() => {
@@ -95,6 +100,17 @@ export function ClientProvider({ session, children }: { session: Session; childr
         attempt.current = 0;
         setFailed(false);
         client.connect();
+        if (fromCache) {
+          // the kept document opened the socket: fetch the real one for next time
+          void client.api
+            .get("/")
+            .then((fresh) => {
+              saveConfig(apiUrl, fresh);
+              // @ts-expect-error the SDK marks it readonly; a newer document replaces the kept one
+              if (alive) client.configuration = fresh;
+            })
+            .catch(() => {});
+        } else if (client.configuration) saveConfig(apiUrl, client.configuration);
       })
       .catch(() => {
         if (!alive) return;

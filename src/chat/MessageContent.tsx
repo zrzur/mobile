@@ -163,7 +163,21 @@ const LIST_INDENT = 24;
  * A message's text, as the web shows it: 16 px, line-height 1.5 (1.625 in
  * Arabic), mentions as pills, custom emoji as images.
  */
-export const MessageContent = memo(function MessageContent({ content, edited, serverId }: { content: string; edited?: string; serverId?: string }) {
+/**
+ * `text`: the size of plain text; a message is 16/24, a bot card's description
+ * 14/20 and its field values 13/20 (web TextEmbed Description and Field)
+ */
+export const MessageContent = memo(function MessageContent({
+  content,
+  edited,
+  serverId,
+  text = { size: 16, line: 24 },
+}: {
+  content: string;
+  edited?: string;
+  serverId?: string;
+  text?: { size: number; line: number };
+}) {
   const { t, i18n } = useLingui();
   const openProfile = useOpenProfile();
   const { palette } = useTheme();
@@ -177,12 +191,12 @@ export const MessageContent = memo(function MessageContent({ content, edited, se
   const rtl = i18n.locale === "ar";
   const layout: TextDir = isRTL() ? "rtl" : "ltr";
   const bigSize = bigCount > 1 ? BIG_MANY : BIG_ONE;
-  const size = big ? bigSize : 16;
+  const size = big ? bigSize : text.size;
   const base: TextStyle = {
     fontFamily: fontFamily(i18n.locale),
     fontSize: size,
     // emoji only: pictures with a little room (web: line-height 1, 2 px above and below), emoji text at its own line
-    lineHeight: big ? (emojiStyle === "twemoji" ? size + 4 : emojiLine(size)) : rtl ? 26 : 24,
+    lineHeight: big ? (emojiStyle === "twemoji" ? size + 4 : emojiLine(size)) : text.line + (rtl ? 2 : 0),
     color: palette.fg,
   };
   /** the drawn size of an emoji in text of `fs` px, and how far down it moves to sit on the text's middle */

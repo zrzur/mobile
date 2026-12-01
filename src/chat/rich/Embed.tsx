@@ -10,7 +10,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
 import { autoDirStyle } from "@/ui/kit/bidi";
 
-import { FOLD_AT, cardDirection, fieldRows, isGif, isOpenableUrl, isPlayerEmbed } from "./embeds";
+import { FOLD_AT, cardDirection, fieldRows, fieldsPerRow, isGif, isOpenableUrl, isPlayerEmbed } from "./embeds";
 import { messagePictureUrl, type PictureFile } from "../messagePictures";
 import { FreeImage, LazyVideo, SizedImage, Thumb } from "./media";
 import { BOX_RADIUS, RText } from "./parts";
@@ -42,6 +42,10 @@ function SmallIcon({ uri, size }: { uri: string; size: number }) {
 }
 
 /** A bot's description: long ones start folded so one card never fills the channel */
+/** web TextEmbed: the description 14/20, a field's value 13/20 */
+const DESCRIPTION_TEXT = { size: 14, line: 20 };
+const FIELD_TEXT = { size: 13, line: 20 };
+
 function LongDescription({ text }: { text: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
@@ -50,7 +54,7 @@ function LongDescription({ text }: { text: string }) {
   return (
     <View>
       <View style={long && !open ? { maxHeight: 240, overflow: "hidden" } : undefined}>
-        <MessageContent content={text} />
+        <MessageContent content={text} text={DESCRIPTION_TEXT} />
       </View>
       {long ? (
         <Pressable
@@ -87,9 +91,8 @@ export const TextEmbedCard = memo(function TextEmbedCard({
   const { i18n } = useLingui();
   const rich = embed.type === "Text" ? (embed as TextEmbed) : undefined;
   const site = embed.type === "Website" ? (embed as WebsiteEmbed) : undefined;
-  const rows = fieldRows(rich?.fields ?? []);
   const dir = cardDirection([embed.title, ...(rich?.fields ?? []).map((f) => f.name), rich?.footer?.text, embed.description]);
-  const maxWidth = Math.min(room, rows.length ? 520 : 420);
+  const maxWidth = Math.min(room, rich?.fields?.length ? 520 : 420);
   const contentWidth = maxWidth - 24;
   const open = (url?: string) => isOpenableUrl(url) && onOpenLink(url);
   const openImage = (image: { url: string; width?: number; height?: number }) => (onOpenImage ? onOpenImage(image) : open(image.url));
@@ -98,7 +101,62 @@ export const TextEmbedCard = memo(function TextEmbedCard({
   const thumbUrl = thumbFile?.createFileURL() ?? rich?.proxiedThumbnailURL ?? (site?.image?.size === "Preview" && !site.video ? site.image.proxiedURL : undefined);
   const special = site && isPlayerEmbed(site.specialContent?.type);
   const footer = rich?.footer?.text;
+  // the words' column: beside a thumbnail it is 100 px narrower; on a phone that leaves room
+  // for one or two fields a row ("Requested by" broke into "Reques / ted by" in three)
+  const textWidth = thumbUrl && contentWidth >= 360 ? contentWidth - (rich ? 88 : 48) - 12 : contentWidth;
+  const rows = fieldRows(rich?.fields ?? [], fieldsPerRow(textWidth));
   const at = rich?.timestamp;
+  // a narrow card with a thumbnail: fields, pictures and the footer go under it at full width
+  const split = !!thumbUrl && contentWidth < 360;
+  const lower = (
+    <>
+          {rows.map((row, r) => (
+            <View key={r} style={{ flexDirection: "row", gap: 16 }}>
+              {row.map((field, f) => (
+                <View key={f} style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                  <RText variant="small" weight="semibold" color={palette.fg} dir={dir}>
+                    {field.name}
+                  </RText>
+                  <MessageContent content={field.value} text={FIELD_TEXT} />
+                </View>
+              ))}
+            </View>
+          ))}
+  
+          {rich?.media ? <FileMedia file={rich.media} room={contentWidth} onOpenLink={onOpenLink} onOpenImage={openImage} onLongPress={onLongPress} /> : null}
+  
+          {rich?.proxiedImageURL ? (
+            <Pressable accessibilityRole="imagebutton" onPress={() => openImage({ url: rich.imageUrl ?? rich.proxiedImageURL! })} onLongPress={onLongPress} delayLongPress={300}>
+              <FreeImage uri={rich.proxiedImageURL} maxWidth={contentWidth} />
+            </Pressable>
+          ) : null}
+  
+          {site && special ? (
+            <SpecialEmbed embed={site} room={contentWidth} onOpenLink={onOpenLink} />
+          ) : site?.video?.proxiedURL ? (
+            <LazyVideo uri={site.video.proxiedURL} width={site.video.width} height={site.video.height} room={contentWidth} onLongPress={onLongPress} />
+          ) : site?.image?.size === "Large" && site.image.proxiedURL ? (
+            <SizedImage
+              uri={site.image.proxiedURL}
+              width={site.image.width}
+              height={site.image.height}
+              room={contentWidth}
+              radius={radius.md}
+              onPress={() => openImage({ url: site.image!.url, width: site.image!.width, height: site.image!.height })}
+              onLongPress={onLongPress}
+            />
+          ) : null}
+  
+          {footer || at ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {rich?.proxiedFooterIconURL ? <SmallIcon uri={rich.proxiedFooterIconURL} size={20} /> : null}
+              <RText variant="caption" color={palette.muted} dir={dir} style={{ flexShrink: 1 }}>
+                {[footer, at ? messageTime(i18n, at) : undefined].filter(Boolean).join(" · ")}
+              </RText>
+            </View>
+          ) : null}
+    </>
+  );
 
   return (
     <View
@@ -107,8 +165,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
         direction: dir,
         maxWidth,
         alignSelf: "flex-start",
-        flexDirection: "row",
-        gap: 12,
+        gap: 8,
         padding: 12,
         borderRadius: BOX_RADIUS,
         backgroundColor: palette.field,
@@ -116,111 +173,70 @@ export const TextEmbedCard = memo(function TextEmbedCard({
         borderStartColor: embed.colour ?? "transparent",
       }}
     >
-      <View style={{ flexShrink: 1, minWidth: 0, gap: 8 }}>
-        {rich?.author ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {rich.proxiedAuthorIconURL ? <SmallIcon uri={rich.proxiedAuthorIconURL} size={20} /> : null}
-            <RText
-              variant="small"
-              weight="semibold"
-              color={palette.fg}
-              dir={dir}
-              numberOfLines={1}
-              onPress={isOpenableUrl(rich.author.url) ? () => open(rich.author?.url) : undefined}
-              style={{ flexShrink: 1 }}
-            >
-              {rich.author.name}
-            </RText>
-          </View>
-        ) : null}
-
-        {site?.siteName ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {site.proxiedIconURL ? <SmallIcon uri={site.proxiedIconURL} size={14} /> : null}
-            <RText variant="caption" weight="medium" color={palette.fg2} dir={dir} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {site.siteName}
-            </RText>
-          </View>
-        ) : null}
-
-        {embed.title ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {rich?.proxiedIconURL ? <SmallIcon uri={rich.proxiedIconURL} size={14} /> : null}
-            <RText
-              testID="embed-title"
-              variant="bodyTight"
-              weight="semibold"
-              color={embed.url ? palette.link : palette.fg}
-              dir={dir}
-              numberOfLines={1}
-              accessibilityRole={embed.url ? "link" : undefined}
-              onPress={isOpenableUrl(embed.url) ? () => open(embed.url) : undefined}
-              onLongPress={onLongPress}
-              style={{ flexShrink: 1 }}
-            >
-              {embed.title}
-            </RText>
-          </View>
-        ) : null}
-
-        {embed.description ? (
-          rich ? (
-            <LongDescription text={embed.description} />
-          ) : (
-            <RText variant="label" color={palette.fg2} dir={dir}>
-              {embed.description}
-            </RText>
-          )
-        ) : null}
-
-        {rows.map((row, r) => (
-          <View key={r} style={{ flexDirection: "row", gap: 16 }}>
-            {row.map((field, f) => (
-              <View key={f} style={{ flex: 1, minWidth: 0, gap: 2 }}>
-                <RText variant="small" weight="semibold" color={palette.fg} dir={dir}>
-                  {field.name}
-                </RText>
-                <MessageContent content={field.value} />
-              </View>
-            ))}
-          </View>
-        ))}
-
-        {rich?.media ? <FileMedia file={rich.media} room={contentWidth} onOpenLink={onOpenLink} onOpenImage={openImage} onLongPress={onLongPress} /> : null}
-
-        {rich?.proxiedImageURL ? (
-          <Pressable accessibilityRole="imagebutton" onPress={() => openImage({ url: rich.imageUrl ?? rich.proxiedImageURL! })} onLongPress={onLongPress} delayLongPress={300}>
-            <FreeImage uri={rich.proxiedImageURL} maxWidth={contentWidth} />
-          </Pressable>
-        ) : null}
-
-        {site && special ? (
-          <SpecialEmbed embed={site} room={contentWidth} onOpenLink={onOpenLink} />
-        ) : site?.video?.proxiedURL ? (
-          <LazyVideo uri={site.video.proxiedURL} width={site.video.width} height={site.video.height} room={contentWidth} onLongPress={onLongPress} />
-        ) : site?.image?.size === "Large" && site.image.proxiedURL ? (
-          <SizedImage
-            uri={site.image.proxiedURL}
-            width={site.image.width}
-            height={site.image.height}
-            room={contentWidth}
-            radius={radius.md}
-            onPress={() => openImage({ url: site.image!.url, width: site.image!.width, height: site.image!.height })}
-            onLongPress={onLongPress}
-          />
-        ) : null}
-
-        {footer || at ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {rich?.proxiedFooterIconURL ? <SmallIcon uri={rich.proxiedFooterIconURL} size={20} /> : null}
-            <RText variant="caption" color={palette.muted} dir={dir} style={{ flexShrink: 1 }}>
-              {[footer, at ? messageTime(i18n, at) : undefined].filter(Boolean).join(" · ")}
-            </RText>
-          </View>
-        ) : null}
+      {/* the words beside the thumbnail; on a narrow card (a phone) only the top part sits beside it */}
+      <View style={{ flexDirection: "row", gap: 12 }}>
+        <View style={{ flex: 1, flexShrink: 1, minWidth: 0, gap: 8 }}>
+          {rich?.author ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {rich.proxiedAuthorIconURL ? <SmallIcon uri={rich.proxiedAuthorIconURL} size={20} /> : null}
+              <RText
+                variant="small"
+                weight="semibold"
+                color={palette.fg}
+                dir={dir}
+                numberOfLines={1}
+                onPress={isOpenableUrl(rich.author.url) ? () => open(rich.author?.url) : undefined}
+                style={{ flexShrink: 1 }}
+              >
+                {rich.author.name}
+              </RText>
+            </View>
+          ) : null}
+  
+          {site?.siteName ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {site.proxiedIconURL ? <SmallIcon uri={site.proxiedIconURL} size={14} /> : null}
+              <RText variant="caption" weight="medium" color={palette.fg2} dir={dir} numberOfLines={1} style={{ flexShrink: 1 }}>
+                {site.siteName}
+              </RText>
+            </View>
+          ) : null}
+  
+          {embed.title ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {rich?.proxiedIconURL ? <SmallIcon uri={rich.proxiedIconURL} size={14} /> : null}
+              <RText
+                testID="embed-title"
+                variant="bodyTight"
+                weight="semibold"
+                color={embed.url ? palette.link : palette.fg}
+                dir={dir}
+                numberOfLines={1}
+                accessibilityRole={embed.url ? "link" : undefined}
+                onPress={isOpenableUrl(embed.url) ? () => open(embed.url) : undefined}
+                onLongPress={onLongPress}
+                style={{ flexShrink: 1 }}
+              >
+                {embed.title}
+              </RText>
+            </View>
+          ) : null}
+  
+          {embed.description ? (
+            rich ? (
+              <LongDescription text={embed.description} />
+            ) : (
+              <RText variant="label" color={palette.fg2} dir={dir}>
+                {embed.description}
+              </RText>
+            )
+          ) : null}
+  
+          {split ? null : lower}
+        </View>
+        {thumbUrl ? <Thumb uri={thumbUrl} size={rich ? 88 : 48} onPress={rich ? () => openImage({ url: thumbUrl }) : undefined} /> : null}
       </View>
-
-      {thumbUrl ? <Thumb uri={thumbUrl} size={rich ? 88 : 48} onPress={rich ? () => openImage({ url: thumbUrl }) : undefined} /> : null}
+      {split ? lower : null}
     </View>
   );
 });

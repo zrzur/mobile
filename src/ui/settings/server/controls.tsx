@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
 import { createContext, type ReactNode, useContext } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
 import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -365,10 +365,15 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
 /** The whole list screen: frame background, 12 px gutters, 16 between blocks */
 export function ListScreen({ children, testID, menu }: { children: ReactNode; testID?: string; menu?: boolean }) {
   const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
+  // the end of the list (and "Nothing found" under the search) stays above the keyboard;
+  // both ways it ends at the bottom safe area (an iPad card: measured, see KeyboardSafeScreen)
   const list = (
-    <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
-      {children}
-    </ScrollView>
+    <KeyboardSafeScreen inset={insets.bottom}>
+      <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
+        {children}
+      </ScrollView>
+    </KeyboardSafeScreen>
   );
   // two panes: the list is the side panel's (ui/settings/shell), already inside the safe area
   if (menu) return list;

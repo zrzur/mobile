@@ -2,7 +2,7 @@
   "expo": {
     "name": "Zrzur",
     "slug": "zrzur",
-    "version": "26.3.5",
+    "version": "26.3.6",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "zrzur",
@@ -114,6 +114,23 @@
       "expo-router",
       "expo-secure-store",
       "expo-localization",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              "@expo-google-fonts/ibm-plex-sans/400Regular/IBMPlexSans_400Regular.ttf",
+              "@expo-google-fonts/ibm-plex-sans/500Medium/IBMPlexSans_500Medium.ttf",
+              "@expo-google-fonts/ibm-plex-sans/600SemiBold/IBMPlexSans_600SemiBold.ttf",
+              "@expo-google-fonts/ibm-plex-sans/700Bold/IBMPlexSans_700Bold.ttf",
+              "@expo-google-fonts/ibm-plex-sans-arabic/400Regular/IBMPlexSansArabic_400Regular.ttf",
+              "@expo-google-fonts/ibm-plex-sans-arabic/500Medium/IBMPlexSansArabic_500Medium.ttf",
+              "@expo-google-fonts/ibm-plex-sans-arabic/600SemiBold/IBMPlexSansArabic_600SemiBold.ttf",
+              "@expo-google-fonts/ibm-plex-sans-arabic/700Bold/IBMPlexSansArabic_700Bold.ttf"
+            ]
+          }
+        }
+      ],
       [
         "expo-splash-screen",
         {

@@ -33,13 +33,15 @@ import {
   type ScrollViewProps,
   type StyleProp,
   type TextInputInstance,
+  useWindowDimensions,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from "react-native";
 import Animated, { type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { eventKeyboardHeight, footerPadding, keyboardLift, mergedKeyboard, revealDelta } from "./keyboardMath";
+import { bottomInset, distanceBelow, eventKeyboardHeight, footerPadding, keyboardLift, mergedKeyboard, revealDelta } from "./keyboardMath";
 
 /** The same options everywhere (the sheet uses them too): Android is edge-to-edge */
 export const KEYBOARD_OPTIONS = { isStatusBarTranslucentAndroid: true, isNavigationBarTranslucentAndroid: true } as const;
@@ -100,6 +102,34 @@ export function useKeyboardHeight(): SharedValue<number> {
   return useDerivedValue(() => (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()));
 }
 
+/** iPad: sheet cards (pageSheet / formSheet) may end above the screen bottom */
+const MEASURE_CARD = Platform.OS === "ios" && Platform.isPad;
+
+/**
+ * How far a container ends above the screen bottom, for an iPad sheet card
+ * that does not reach it (the keyboard is measured from the screen bottom, so
+ * the whole keyboard height would leave a gap over it). Measured in the window
+ * on layout and when the keyboard comes and goes (UIKit may move a form sheet
+ * up itself). Phones and Android measure nothing: `below` stays 0, so
+ * bottomInset(inset, 0) is the inset alone, as before.
+ */
+function useDistanceBelow() {
+  const ref = useRef<ViewInstance | null>(null);
+  const below = useSharedValue(0);
+  const { height } = useWindowDimensions();
+  const measure = useCallback(() => {
+    if (!MEASURE_CARD) return;
+    ref.current?.measureInWindow((_x, y, _w, h) => below.set(distanceBelow(y, h, height)));
+  }, [below, height]);
+  useEffect(() => {
+    if (!MEASURE_CARD) return;
+    measure();
+    const subs = (["keyboardWillShow", "keyboardDidShow", "keyboardDidHide"] as const).map((name) => Keyboard.addListener(name, measure));
+    return () => subs.forEach((s) => s.remove());
+  }, [measure]);
+  return { ref, below, onLayout: MEASURE_CARD ? measure : undefined };
+}
+
 /** Scroll view props: drag closes the keyboard, taps on controls still land */
 export const keyboardScrollProps = {
   keyboardDismissMode: Platform.OS === "ios" ? ("interactive" as const) : ("on-drag" as const),
@@ -152,10 +182,12 @@ export function KeyboardFooter({
 }) {
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardHeight();
+  const { ref, below, onLayout } = useDistanceBelow();
   const safe = insets.bottom;
-  const pad = useAnimatedStyle(() => ({ paddingBottom: footerPadding(keyboard.get(), safe, inset, gap) }));
+  const pad = useAnimatedStyle(() => ({ paddingBottom: footerPadding(keyboard.get(), safe, bottomInset(inset, below.get()), gap) }));
   return (
-    <Animated.View testID={testID} style={[style, pad]}>
+    // its bottom is the column's bottom (the padding grows upwards), so it is the one measured
+    <Animated.View ref={ref} onLayout={onLayout} testID={testID} style={[style, pad]}>
       {children}
     </Animated.View>
   );
@@ -164,13 +196,17 @@ export function KeyboardFooter({
 /**
  * A screen whose content ends above the keyboard. Absolutely placed bars
  * inside (the settings save bar) ride up with it. A tap on empty space closes
- * the keyboard.
+ * the keyboard. Also for part of a screen: wrap a list (flex: 1) that reaches
+ * the bottom, so its end and empty state are not under the keyboard.
+ * On an iPad sheet card only the keyboard's part over the card counts.
  */
 export function KeyboardSafeScreen({ children, inset = 0, style }: { children: ReactNode; inset?: number; style?: StyleProp<ViewStyle> }) {
   const keyboard = useKeyboardHeight();
-  const lift = useAnimatedStyle(() => ({ paddingBottom: keyboardLift(keyboard.get(), inset) }));
+  const { ref, below, onLayout } = useDistanceBelow();
+  const lift = useAnimatedStyle(() => ({ paddingBottom: keyboardLift(keyboard.get(), bottomInset(inset, below.get())) }));
   return (
-    <Animated.View style={[{ flex: 1 }, lift]}>
+    // measured from its outer frame, which the padding does not move
+    <Animated.View ref={ref} onLayout={onLayout} style={[{ flex: 1 }, lift]}>
       {/* the inner view shrinks, so absolute children (bottom: 16) move up with it */}
       <View style={[{ flex: 1 }, style]} {...dismissKeyboardResponder}>
         <FormScope>{children}</FormScope>

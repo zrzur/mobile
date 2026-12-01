@@ -1,10 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
-import { memo, useMemo, useState } from "react";
+import { memo, type ReactNode, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
-import { AText, Chip } from "@/ui/kit";
+import { Icon } from "@/ui/Icon";
+import { AText } from "@/ui/kit";
+
+import type { BuiltinCommand } from "../format/builtinCommands";
+import { BuiltinMark, useBuiltinDetail } from "../Suggestions";
 
 import { filterCommands } from "./logic";
 import type { CommandsLoad } from "./store";
@@ -19,24 +23,31 @@ function appAvatar(app: CommandApplication | undefined, base?: string) {
 
 /**
  * The list above the message box while the text is `/` and a word (web:
- * CommandPicker): the commands of the bots here, the ones whose names start
- * with the word first; chips filter by bot when there are several. A tap
- * picks a command (its options open as a form).
+ * CommandPicker): one box with the bots' commands (names starting with the
+ * word first) and the app's own (/shrug …) after them; with several bots a
+ * rail of their pictures at the start shows one bot's commands only, the
+ * box titled with its name. A tap picks a command (its options open as a form).
  */
 export const CommandPicker = memo(function CommandPicker({
   load,
   query,
   mediaUrl,
   onPick,
+  builtins = [],
+  onPickBuiltin,
 }: {
   load: CommandsLoad;
   query: string;
   /** The file server, for the bots' pictures */
   mediaUrl?: string;
   onPick: (command: ApplicationCommand) => void;
+  /** the app's own commands matching the word, listed after the bots' (not under a bot's filter) */
+  builtins?: BuiltinCommand[];
+  onPickBuiltin?: (command: BuiltinCommand) => void;
 }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const builtinDetail = useBuiltinDetail();
   const [app, setApp] = useState<string>();
   const label = (c: ApplicationCommand) => commandName(c, i18n.locale);
   const apps = useMemo(() => load.list?.applications ?? [], [load.list]);
@@ -68,17 +79,33 @@ export const CommandPicker = memo(function CommandPicker({
           </AText>
         </Pressable>
       ) : (
-        <>
+        <View style={{ flexDirection: "row", flexShrink: 1 }}>
           {apps.length > 1 ? (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={{ gap: 8, paddingHorizontal: 12, paddingTop: 8 }} accessibilityLabel={t`Filter commands by app`}>
-              <Chip label={t`All apps`} selected={!app} onPress={() => setApp(undefined)} />
+            // web Rail: the bots' pictures down the start, All on top
+            <ScrollView
+              accessibilityRole="toolbar"
+              accessibilityLabel={t`Filter commands by app`}
+              keyboardShouldPersistTaps="always"
+              showsVerticalScrollIndicator={false}
+              bounces={false}
+              style={{ flexGrow: 0, borderEndWidth: 1, borderEndColor: palette.borderSubtle }}
+              contentContainerStyle={{ padding: 6, gap: 4, alignItems: "center" }}
+            >
+              <RailButton label={t`All apps`} on={!app} onPress={() => setApp(undefined)} testID="command-app-all">
+                <Icon name="squares-four" size="lg" color={!app ? palette.fg : palette.iconMuted} />
+              </RailButton>
               {apps.map((a) => (
-                <Chip key={a._id} label={a.display_name ?? a.username} selected={app === a._id} onPress={() => setApp(a._id)} testID={`command-app-${a._id}`} />
+                <RailButton key={a._id} label={a.display_name ?? a.username} on={app === a._id} onPress={() => setApp(a._id)} testID={`command-app-${a._id}`}>
+                  <Avatar url={appAvatar(a, mediaUrl)} name={a.display_name ?? a.username} size={28} />
+                </RailButton>
               ))}
             </ScrollView>
           ) : null}
-          <ScrollView keyboardShouldPersistTaps="always" bounces={false}>
-            {list.length === 0 ? (
+          <ScrollView keyboardShouldPersistTaps="always" bounces={false} style={{ flex: 1 }}>
+            <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} style={{ paddingHorizontal: 12, paddingTop: 10, paddingBottom: 4 }} accessibilityRole="header">
+              {app ? (appOf(app)?.display_name ?? appOf(app)?.username ?? t`Commands`) : t`Commands`}
+            </AText>
+            {list.length === 0 && (app || !builtins.length) ? (
               <AText variant="label" color={palette.muted} style={{ padding: 12 }}>
                 {t`No commands match`}
               </AText>
@@ -117,9 +144,62 @@ export const CommandPicker = memo(function CommandPicker({
                 );
               })
             )}
+            {/* the app's own commands, after the bots' (web entries: bots, then builtins) */}
+            {!app
+              ? builtins.map((command) => (
+                  <Pressable
+                    key={`builtin-${command.name}`}
+                    testID={`command-builtin-${command.name}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={`/${command.name}`}
+                    accessibilityHint={builtinDetail(command)}
+                    onPress={() => onPickBuiltin?.(command)}
+                    style={({ pressed }) => ({ minHeight: 52, paddingHorizontal: 12, paddingVertical: 6, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+                  >
+                    <BuiltinMark command={command} />
+                    <View style={{ flex: 1, minWidth: 0 }}>
+                      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                        <AText variant="bodyTight" weight="semibold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1, writingDirection: "ltr" }}>
+                          {`/${command.name}`}
+                        </AText>
+                        <AText variant="caption" color={palette.muted} numberOfLines={1}>
+                          Zrzur
+                        </AText>
+                      </View>
+                      <AText autoDir variant="small" color={palette.fg2} numberOfLines={1}>
+                        {builtinDetail(command)}
+                      </AText>
+                    </View>
+                  </Pressable>
+                ))
+              : null}
           </ScrollView>
-        </>
+        </View>
       )}
     </View>
   );
 });
+
+/** One bot on the rail (web railButton: 36 px, 44 on a phone; lit when chosen) */
+function RailButton({ label, on, onPress, testID, children }: { label: string; on: boolean; onPress: () => void; testID?: string; children: ReactNode }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: on }}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width: 44,
+        height: 44,
+        borderRadius: radius.md,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent",
+      })}
+    >
+      {children}
+    </Pressable>
+  );
+}

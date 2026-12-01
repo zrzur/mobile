@@ -4,7 +4,7 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
@@ -28,7 +28,7 @@ import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Chip, HeaderButton, Icon, SearchField, openExternal, usePullRefresh, useScrollToTop } from "@/ui/kit";
 import { DesignsSky, Glow } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 import { mix } from "@/theme/presets";
 
@@ -86,6 +86,7 @@ const HERO_HEIGHT_WIDE = 340;
 export default function Discover() {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
   const client = useClient();
   const cdn = useCdn();
   const joined = useServerIds();
@@ -577,6 +578,8 @@ export default function Discover() {
     // the cards lay themselves out from this pane's width, not the window's (iPad wide layout)
     <PaneWidthProvider width={pane.width}>
     <SafeAreaView onLayout={pane.onLayout} style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+      {/* the list ends above the keyboard while the search is typed in */}
+      <KeyboardSafeScreen inset={insets.bottom}>
       <FlashList
         ref={listRef}
         testID="discover-list"
@@ -627,6 +630,7 @@ export default function Discover() {
           </View>
         )}
       />
+      </KeyboardSafeScreen>
       <PhoneTabs current="discover" onYou={() => setYou(true)} />
       <YouSheet visible={you} onClose={() => setYou(false)} />
       <ReportSheet spec={report} onClose={() => setReport(null)} />

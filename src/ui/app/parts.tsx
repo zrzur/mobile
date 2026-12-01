@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { router, useNavigation, useRoute } from "expo-router";
-import { type ReactNode, useState } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 
 import { fontFamily } from "@/theme/fonts";
@@ -310,9 +310,42 @@ export function ScreenHeader({
 export { Sheet, type SheetProps } from "../kit/Sheet";
 
 /** A grouped card of rows (radius 14, sheet-group background, hairlines) */
-export function RowGroup({ children }: { children: ReactNode }) {
+/** A RowGroup's own colours, when it sits on a profile's colours (the You sheet) */
+export type RowInk = {
+  fill: string;
+  line: string;
+  pressed: string;
+  /** the box's edge (a glass rim) */
+  edge?: string;
+  /** label, secondary text and icon colours readable on this fill */
+  text?: string;
+  muted?: string;
+  icon?: string;
+};
+const RowInkContext = createContext<RowInk | undefined>(undefined);
+
+/**
+ * Rows in one rounded box. `ink`: the box takes a coloured profile's chip,
+ * line and pressed colours, so it belongs to the colours around it instead of
+ * a dark block on them (owner, 2026-12-01)
+ */
+export function RowGroup({ children, ink }: { children: ReactNode; ink?: RowInk }) {
   const { palette } = useTheme();
-  return <View style={{ borderRadius: radii.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
+  return (
+    <RowInkContext.Provider value={ink}>
+      <View
+        style={{
+          borderRadius: radii.lg,
+          backgroundColor: ink?.fill ?? palette.field,
+          borderWidth: ink?.edge ? 1 : 0,
+          borderColor: ink?.edge,
+          overflow: "hidden",
+        }}
+      >
+        {children}
+      </View>
+    </RowInkContext.Provider>
+  );
 }
 
 /**
@@ -351,14 +384,15 @@ export function GroupRow({
   link?: boolean;
 }) {
   const { palette } = useTheme();
-  const colour = danger ? palette.danger : palette.fg;
+  const rowInk = useContext(RowInkContext);
+  const colour = danger ? palette.danger : (rowInk?.text ?? palette.fg);
   const endIcon = end ?? (chevron ? "caret-right" : undefined);
   return (
     <PressableRow
       testID={testID}
       accessibilityRole={link ? "link" : "button"}
       accessibilityState={selected === undefined ? undefined : { selected }}
-      highlight={palette.navSelected}
+      highlight={rowInk?.pressed ?? palette.navSelected}
       onPress={onPress}
       style={{
         minHeight: 50,
@@ -368,24 +402,24 @@ export function GroupRow({
         alignItems: "center",
         gap: 10,
         borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
+        borderTopColor: rowInk?.line ?? palette.divider,
         backgroundColor: selected ? palette.navSelected : "transparent",
       }}
     >
       {icon || leading ? (
         <View style={{ width: 24, alignItems: "center", justifyContent: "center" }}>
-          {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : palette.iconNeutral} />}
+          {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : (rowInk?.icon ?? palette.iconNeutral)} />}
         </View>
       ) : null}
       <AText variant="bodyTight" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </AText>
       {value ? (
-        <AText variant="label" color={palette.muted} numberOfLines={1}>
+        <AText variant="label" color={rowInk?.muted ?? palette.muted} numberOfLines={1}>
           {value}
         </AText>
       ) : null}
-      {endIcon ? <Icon name={endIcon} size="md" color={palette.iconMuted} /> : null}
+      {endIcon ? <Icon name={endIcon} size="md" color={rowInk?.muted ?? palette.iconMuted} /> : null}
     </PressableRow>
   );
 }

@@ -4,6 +4,7 @@ import type { Channel, Server, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId } from "@/client/hooks";
@@ -20,7 +21,7 @@ import { showSnack } from "@/ui/notices/snack";
 
 import { recentPlaces } from "./recentPlaces";
 import { channelListed, rankItems, type SwitchItem, withFolds } from "./switcher";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
 /** How many results show at once */
@@ -120,6 +121,7 @@ export function buildEntries(client: ReturnType<typeof useClient>, words: { dire
  * chips under the field). Names are matched with Arabic folding.
  */
 export function FindScreen() {
+  const insets = useSafeAreaInsets();
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -226,6 +228,8 @@ export function FindScreen() {
       >
         {query.trim() ? t`Results` : t`Recent and unread places`}
       </AText>
+      {/* the list ends above the keyboard (InboxPage pads the bottom safe area) */}
+      <KeyboardSafeScreen inset={insets.bottom}>
       <ScrollView testID="find-results" {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 8, paddingBottom: 32 }}>
         {results.length === 0 ? (
           <CenterNote icon="magnifying-glass">{t`Nothing found. Try another name.`}</CenterNote>
@@ -266,6 +270,7 @@ export function FindScreen() {
           ))
         )}
       </ScrollView>
+      </KeyboardSafeScreen>
     </InboxPage>
   );
 }

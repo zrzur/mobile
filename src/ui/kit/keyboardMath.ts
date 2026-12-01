@@ -93,3 +93,28 @@ export function mergedKeyboard(animated: number, fallback: number, seen: boolean
   "worklet";
   return seen ? animated : Math.max(animated, fallback);
 }
+
+/**
+ * iPad sheet cards (pageSheet / formSheet) need not reach the screen bottom,
+ * and the keyboard is measured from the screen bottom. How far a container
+ * ends above the screen bottom, from its window frame (measureInWindow) and
+ * the window height; under a pixel counts as none, a container off screen
+ * (still sliding in) as none too.
+ */
+export function distanceBelow(y: number, height: number, windowHeight: number): number {
+  "worklet";
+  const below = windowHeight - (y + height);
+  return below >= 1 ? below : 0;
+}
+
+/**
+ * The inset to lay out with (keyboardLift / footerPadding): the container's
+ * own (`inset`: a safe-area padding under it) or its measured distance to the
+ * screen bottom (`below`, 0 where nothing is measured: phones), whichever is
+ * larger. A card 120 above the bottom then lifts by keyboard − 120, not by the
+ * whole keyboard.
+ */
+export function bottomInset(inset: number, below: number): number {
+  "worklet";
+  return Math.max(inset, below);
+}

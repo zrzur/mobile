@@ -37,6 +37,26 @@ export function typedCommand(text: string, commands: ApplicationCommand[], label
   return found.length === 1 ? found[0] : undefined;
 }
 
+/**
+ * The chat commands a person can type here (web: CommandPicker `usable`):
+ * one per bot and name, NSFW ones only in an NSFW channel.
+ */
+export function usableCommands(commands: ApplicationCommand[], nsfw: boolean): ApplicationCommand[] {
+  return dedupeCommands(commands).filter((c) => c.type === "ChatInput" && (nsfw || !c.nsfw));
+}
+
+/**
+ * The command a draft starts with: `/name` alone or followed by a space and
+ * more text (web: `/name ` typed or pasted chooses the command); only when
+ * exactly one chat command has that name.
+ */
+export function startedCommand(text: string, commands: ApplicationCommand[], label: (command: ApplicationCommand) => string): ApplicationCommand | undefined {
+  const typed = /^\/(\S+)(?:\s|$)/.exec(text)?.[1];
+  if (!typed) return undefined;
+  const found = commands.filter((c) => c.type === "ChatInput" && (label(c) === typed || c.name === typed));
+  return found.length === 1 ? found[0] : undefined;
+}
+
 /** The commands of a DM with a bot: its global ones that work without a server */
 export function dmCommands(bot: CommandApplication, commands: ApplicationCommand[]): ServerCommands {
   return {
@@ -176,18 +196,36 @@ export function resolveOption(option: CommandOption, field: FieldValue | undefin
   }
 }
 
-/** All option values of the form, or the first option that is missing or invalid */
+/**
+ * All option values of the form, or the first option that is missing or
+ * invalid; `lenient` skips what is missing or invalid instead (web collect)
+ */
 export function collectOptions(
   options: CommandOption[],
   fields: Record<string, FieldValue>,
+  lenient = false,
 ): { options: DataOption[]; failed?: { option: CommandOption; error: NonNullable<OptionResult["error"]> } } {
   const out: DataOption[] = [];
   for (const option of options) {
     const result = resolveOption(option, fields[option.name]);
-    if (result.error) return { options: [], failed: { option, error: result.error } };
+    if (result.error) {
+      if (lenient) continue;
+      return { options: [], failed: { option, error: result.error } };
+    }
     if (result.value !== undefined) out.push({ name: option.name, type: option.type, value: result.value });
   }
   return { options: out };
+}
+
+/**
+ * The options sent with an autocomplete request (web CommandBar): the other
+ * options that already hold a valid value, then the focused one with the
+ * text typed so far (the server needs it there to know what is focused).
+ */
+export function autocompleteOptions(options: CommandOption[], fields: Record<string, FieldValue>, focused: CommandOption): DataOption[] {
+  const leaf = collectOptions(options, fields, true).options.filter((o) => o.name !== focused.name);
+  leaf.push({ name: focused.name, type: focused.type, value: fields[focused.name]?.text ?? "" });
+  return leaf;
 }
 
 /** Wrap option values in the chosen sub-command (and group) */
@@ -330,10 +368,79 @@ export function modalProblem(fields: { label: string; component: ModalComponent 
       case "Checkbox":
         break;
       default:
-        if ((Array.isArray(value) ? value : []).length < (("min_values" in c && c.min_values) || 1)) return { kind: "choose", label };
+        // 0 is a real minimum (an optional menu), as on the web and the server
+        if ((Array.isArray(value) ? value : []).length < (("min_values" in c ? c.min_values : undefined) ?? 1)) return { kind: "choose", label };
     }
   }
   return undefined;
+}
+
+/** Whether a form field is marked with ` *` (web FieldView `required`) */
+export function modalFieldRequired(c: ModalComponent): boolean {
+  if (c.type === "Checkbox") return false;
+  if ("required" in c && c.required === false) return false;
+  if (c.type === "StringSelect" || c.type === "UserSelect" || c.type === "RoleSelect" || c.type === "MentionableSelect" || c.type === "ChannelSelect") {
+    return (c.min_values ?? 1) > 0;
+  }
+  return true;
+}
+
+/** A text field without its own `max_length` takes at most this much (web) */
+export const MODAL_TEXT_MAX = 4000;
+
+/** MIME types of the extensions bots name most, so the phone's picker can offer only those */
+const EXTENSION_TYPES: Record<string, string> = {
+  ".pdf": "application/pdf",
+  ".txt": "text/plain",
+  ".csv": "text/csv",
+  ".json": "application/json",
+  ".zip": "application/zip",
+  ".md": "text/markdown",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".mp3": "audio/mpeg",
+  ".ogg": "audio/ogg",
+  ".wav": "audio/wav",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mov": "video/quicktime",
+  ".doc": "application/msword",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".xls": "application/vnd.ms-excel",
+  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ".ppt": "application/vnd.ms-powerpoint",
+  ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+};
+
+/**
+ * What the document picker may offer for a form's `file_types` (web
+ * acceptOf): `image` → `image/*`, a known extension → its MIME type; an
+ * extension the phone cannot name opens the picker to every file (the name
+ * is checked after the pick, `fileTypeAllowed`).
+ */
+export function pickerTypes(fileTypes: string[] | undefined): string[] {
+  if (!fileTypes?.length) return ["*/*"];
+  const out = new Set<string>();
+  for (const kind of fileTypes) {
+    if (!kind.startsWith(".")) out.add(`${kind}/*`);
+    else {
+      const mime = EXTENSION_TYPES[kind.toLowerCase()];
+      if (!mime) return ["*/*"];
+      out.add(mime);
+    }
+  }
+  return [...out];
+}
+
+/** Whether the server takes this file for these `file_types` (server file_type_allowed) */
+export function fileTypeAllowed(fileTypes: string[] | undefined, name: string, mime: string | undefined): boolean {
+  if (!fileTypes?.length) return true;
+  const lower = name.toLowerCase();
+  return fileTypes.some((kind) => (kind === "image" || kind === "video" || kind === "audio" ? !!mime?.startsWith(`${kind}/`) : lower.endsWith(kind.toLowerCase())));
 }
 
 /** What is sent to the bot */
@@ -390,6 +497,24 @@ export function placedAttachments(blocks: unknown[] | undefined): Set<string> {
   };
   visit(knownBlocks(blocks));
   return ids;
+}
+
+/** The blocks inside a card: a card in a card is not drawn (web) */
+export const cardBlocks = (components: unknown[] | undefined) => knownBlocks(components).filter((b) => b.type !== "Container");
+
+/** A bot's emoji given as a custom emoji id (web EmojiView) */
+export const isCustomEmoji = (emoji: string) => /^[0-9A-HJKMNP-TV-Z]{26}$/.test(emoji);
+
+/** Emoji-only buttons are squares: a row of them is a game board (web data-square) */
+export const isSquareButton = (label: string | undefined) => !label?.replace(/[\s​]/g, "");
+
+/** The labels of the picked entries in the reader's list format ("A, B"; web Intl.ListFormat) */
+export function listSummary(labels: string[], locale: string): string {
+  try {
+    return new Intl.ListFormat(locale, { style: "short", type: "unit" }).format(labels);
+  } catch {
+    return labels.join(", ");
+  }
 }
 
 /** A safe `#rrggbb` accent, or undefined */

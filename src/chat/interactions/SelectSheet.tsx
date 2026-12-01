@@ -7,9 +7,12 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { AText, Button, Icon, PressableRow, SearchField, Sheet } from "@/ui/kit";
 
+import { EmojiMark } from "./EmojiMark";
 import { toggleValue } from "./logic";
 import type { Component, SelectOption } from "./types";
 import { radius } from "@/theme/tokens";
+
+export { EmojiMark } from "./EmojiMark";
 
 /** One entry of a menu: a bot's option, or a member, role or channel of the server */
 export type MenuOption = { value: string; label: string; description?: string; emoji?: string; avatar?: string; colour?: string; icon?: "hash" | "speaker-high" };
@@ -34,16 +37,23 @@ export function menuOptions(client: ClientLike, component: { type: string; optio
     serverId
       ? client.serverMembers
           .filter((m) => m.id.server === serverId)
-          .map((m) => ({ value: m.id.user, label: m.nickname ?? m.user?.displayName ?? m.user?.username ?? m.id.user, avatar: m.avatarURL ?? m.user?.avatarURL }))
+          .map((m) => {
+            const username = m.user?.username;
+            const label = m.nickname ?? m.user?.displayName ?? username ?? m.id.user;
+            // the username only adds something when another name is shown (web memberOptions)
+            return { value: m.id.user, label, description: username && username !== label ? username : undefined, avatar: m.avatarURL ?? m.user?.avatarURL };
+          })
       : [];
+  // the server's text channels this person can see, as `#name` (web channelOptions)
   const channels = (): MenuOption[] =>
     (server?.channels ?? [])
+      .filter((c) => c.type === "TextChannel" && c.havePermission("ViewChannel"))
       .filter((c) => {
         const kinds = component.channel_types ?? [];
         if (!kinds.length) return true;
         return (!c.isVoice && kinds.includes("Text")) || (!!c.isVoice && kinds.includes("Voice"));
       })
-      .map((c) => ({ value: c.id, label: c.name ?? "", icon: c.isVoice ? "speaker-high" : "hash" }));
+      .map((c) => ({ value: c.id, label: `#${c.name ?? ""}` }));
   switch (component.type) {
     case "UserSelect":
       return members();
@@ -58,19 +68,9 @@ export function menuOptions(client: ClientLike, component: { type: string; optio
   }
 }
 
-/** A bot's emoji: a custom one by id shows as its picture, else the text itself */
-export function EmojiMark({ emoji, size = 18 }: { emoji: string; size?: number }) {
-  const { palette } = useTheme();
-  return (
-    <AText size={size - 2} line={size + 2} color={palette.fg} accessibilityElementsHidden>
-      {/^[0-9A-Z]{26}$/.test(emoji) ? "" : emoji}
-    </AText>
-  );
-}
-
 /**
  * The list a select opens on a phone (web: SelectMenu panel): a sheet with
- * search when the list is long, one tap for a single choice, ticks and
+ * search above 6 entries, one tap for a single choice, ticks and
  * "x of y selected" with Confirm (Done in a form) for several.
  */
 export function SelectSheet({
@@ -119,7 +119,7 @@ export function SelectSheet({
       <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
         {title}
       </AText>
-      {options.length > 8 ? <SearchField value={query} onChange={setQuery} placeholder={t`Search`} compact /> : null}
+      {options.length > 6 ? <SearchField value={query} onChange={setQuery} placeholder={t`Search`} compact /> : null}
       <ScrollView style={{ maxHeight: 420 }} keyboardShouldPersistTaps="handled">
         {shown.length === 0 ? (
           <AText variant="label" color={palette.muted} style={{ paddingVertical: 12 }}>
@@ -169,7 +169,8 @@ export function SelectSheet({
           <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
             {t`${chosen.length} of ${Number(max)} selected`}
           </AText>
-          <Button testID="select-confirm" label={inForm ? t`Done` : t`Confirm`} disabled={chosen.length < min} onPress={() => onSubmit(chosen)} />
+          {/* in a form Done only closes the list; the form checks the minimum on Submit (web) */}
+          <Button testID="select-confirm" label={inForm ? t`Done` : t`Confirm`} disabled={!inForm && chosen.length < min} onPress={() => onSubmit(chosen)} />
         </View>
       ) : null}
     </Sheet>

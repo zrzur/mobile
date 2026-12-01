@@ -82,26 +82,44 @@ export function suggestionsFor(client: Client, channel: Channel, trigger: Trigge
  * The suggestion list above the message box (web: floating/AutoComplete):
  * at most 44 px rows, tap one to put it in.
  */
+/** What one of the app's own commands does (web CommandPicker builtinText) */
+export function useBuiltinDetail() {
+  const { t } = useLingui();
+  return (command: BuiltinCommand) => {
+    switch (command.name) {
+      case "me":
+        return t`Sends your message in italics, as something you do.`;
+      case "spoiler":
+        return t`Hides your message until someone clicks it.`;
+      default:
+        return t`Adds ${command.face} to your message.`;
+    }
+  };
+}
+
+/** web BuiltinMark: a 28 px round mark, the size of a bot's picture */
+export function BuiltinMark({ command }: { command: BuiltinCommand }) {
+  const { palette } = useTheme();
+  return (
+    <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+      <Icon name={command.name === "me" ? "pencil-simple" : command.name === "spoiler" ? "eye-slash" : "smiley"} size="menu" color={palette.fg2} />
+    </View>
+  );
+}
+
 export const Suggestions = memo(function Suggestions({ channel, trigger, onPick }: { channel: Channel; trigger: Trigger; onPick: (s: Suggestion) => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const list = useMemo(() => suggestionsFor(client, channel, trigger), [client, channel, trigger]);
+  const builtinDetail = useBuiltinDetail();
   if (!list.length) return null;
   const title = trigger.operator === "@" ? t`Members` : trigger.operator === "#" ? t`Channels` : trigger.operator === "/" ? t`Commands` : t`Emoji`;
   /** what a suggestion says under or beside its name */
   const detail = (s: Suggestion) => {
     if (s.kind === "mass") return s.id === "everyone" ? t`Everyone in this channel` : t`Everyone online in this channel`;
     if (s.kind !== "builtin") return undefined;
-    const face = s.command.face;
-    switch (s.command.name) {
-      case "me":
-        return t`Sends your message in italics, as something you do.`;
-      case "spoiler":
-        return t`Hides your message until someone clicks it.`;
-      default:
-        return t`Adds ${face} to your message.`;
-    }
+    return builtinDetail(s.command);
   };
   return (
     <View
@@ -128,10 +146,7 @@ export const Suggestions = memo(function Suggestions({ channel, trigger, onPick 
             ) : s.kind === "mass" ? (
               <Icon name={s.id === "everyone" ? "users-three" : "users"} size="lg" color={palette.iconMuted} />
             ) : s.kind === "builtin" ? (
-              // web BuiltinMark: a 28 px round mark, the size of a bot's picture
-              <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
-                <Icon name={s.command.name === "me" ? "pencil-simple" : s.command.name === "spoiler" ? "eye-slash" : "smiley"} size="menu" color={palette.fg2} />
-              </View>
+              <BuiltinMark command={s.command} />
             ) : s.kind === "channel" ? (
               s.url ? (
                 <Image source={{ uri: s.url }} style={{ width: 24, height: 24, borderRadius: radius.sm }} contentFit="cover" cachePolicy="memory-disk" />

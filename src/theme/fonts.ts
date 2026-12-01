@@ -11,7 +11,13 @@ import {
   IBMPlexSansArabic_700Bold,
 } from "@expo-google-fonts/ibm-plex-sans-arabic";
 
-/** IBM Plex Sans (Latin) and IBM Plex Sans Arabic, weights 400/500/600 (OFL) */
+/**
+ * IBM Plex Sans (Latin) and IBM Plex Sans Arabic, weights 400/500/600/700
+ * (OFL). Android builds also embed these files (app.json, expo-font plugin)
+ * as assets/fonts/<key>.ttf, so the family name is the key and useFonts
+ * finds them loaded at once; iOS, Expo Go and the web load them at runtime.
+ * Keep the keys equal to the file names.
+ */
 export const FONT_FILES = {
   IBMPlexSans_400Regular,
   IBMPlexSans_500Medium,

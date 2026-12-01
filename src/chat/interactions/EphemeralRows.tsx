@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { type API, MessageEmbed } from "@zrzur/sdk/solid";
 import { memo, type ReactNode, useMemo } from "react";
 import { Pressable, View } from "react-native";
 
@@ -8,6 +9,9 @@ import { Avatar } from "@/ui/Avatar";
 import { AText, Icon } from "@/ui/kit";
 
 import { MessageContent } from "../MessageContent";
+import { openLink, openViewer } from "../overlays";
+import { EmbedView } from "../rich/Embed";
+import { useRoom } from "../rich/parts";
 import { messageTime } from "../time";
 import { useInteractionErrorText } from "./errorText";
 import { ulidMs } from "./logic";
@@ -107,6 +111,36 @@ function BotRow({ botId, at, label, onlyYou, children }: { botId: string; at: nu
   );
 }
 
+/** A picture inside an embed, full screen (as in a message) */
+function openImage(image: { url: string; width?: number; height?: number }) {
+  openViewer([{ id: image.url, url: image.url, kind: "image", width: image.width, height: image.height }], 0);
+}
+
+/** A private answer's embeds (web EphemeralMessages), drawn like a message's */
+function EphemeralEmbeds({ id, embeds }: { id: string; embeds: unknown[] | undefined }) {
+  const client = useClient();
+  const room = useRoom();
+  const list = useMemo(
+    () =>
+      (embeds ?? []).flatMap((embed) => {
+        try {
+          return [MessageEmbed.from(client, embed as API.Embed)];
+        } catch {
+          return [];
+        }
+      }),
+    [client, embeds],
+  );
+  if (!list.length) return null;
+  return (
+    <View style={{ gap: 4, marginTop: 4 }}>
+      {list.map((embed, i) => (
+        <EmbedView key={`${id}-${i}`} embed={embed} room={room} onOpenLink={openLink} onOpenImage={openImage} />
+      ))}
+    </View>
+  );
+}
+
 /** One entry: a command on its way, a bot thinking, a failure, or a private answer */
 export const InteractionRow = memo(function InteractionRow({ entry, serverId }: { entry: InteractionEntry; serverId?: string }) {
   const { t } = useLingui();
@@ -144,6 +178,7 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
     <View testID={`ephemeral-${m._id}`}>
       <BotRow botId={m.author} at={entry.at} label={labels[m.interaction_id]} onlyYou>
         {m.content ? <MessageContent content={m.content} edited={m.edited} serverId={serverId} /> : null}
+        <EphemeralEmbeds id={m._id} embeds={m.embeds} />
         <ComponentBlocks blocks={m.components} channelId={m.channel_id} messageId={m._id} serverId={serverId} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
           <Icon name="eye" size="sm" color={onlyYou} />

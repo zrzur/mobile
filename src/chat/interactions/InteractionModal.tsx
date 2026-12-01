@@ -11,7 +11,21 @@ import { InlineError } from "@/ui/settings/parts";
 
 import { MessageContent } from "../MessageContent";
 import { FieldLabel, PickField } from "./FormParts";
-import { initialModalValue, modalAnswers, type ModalComponent, type ModalItem, modalItems, modalProblem, type ModalProblem, type ModalValue, toggleValue } from "./logic";
+import {
+  fileTypeAllowed,
+  initialModalValue,
+  modalAnswers,
+  type ModalComponent,
+  modalFieldRequired,
+  type ModalItem,
+  modalItems,
+  modalProblem,
+  type ModalProblem,
+  MODAL_TEXT_MAX,
+  type ModalValue,
+  pickerTypes,
+  toggleValue,
+} from "./logic";
 import { isSelect, menuOptions } from "./SelectSheet";
 import { closeModal, submitModal, uploadOptionFile, useInteractionState } from "./store";
 import type { Modal } from "./types";
@@ -73,17 +87,28 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
 
   async function addFiles(c: Extract<ModalComponent, { type: "FileUpload" }>) {
     const max = c.max_values ?? 1;
-    const result = await DocumentPicker.getDocumentAsync({ multiple: max > 1, copyToCacheDirectory: true, type: c.file_types?.length ? c.file_types.map((x) => (x.startsWith(".") ? "*/*" : `${x}/*`)) : "*/*" });
-    if (result.canceled) return;
     const have = files[c.custom_id] ?? [];
-    if (have.length + result.assets.length > max) {
+    const room = Math.max(0, max - have.length);
+    const result = await DocumentPicker.getDocumentAsync({ multiple: room > 1, copyToCacheDirectory: true, type: pickerTypes(c.file_types) });
+    if (result.canceled) return;
+    // the server refuses the whole form for one file of a type it does not take: check before uploading
+    const wrong = result.assets.find((a) => !fileTypeAllowed(c.file_types, a.name, a.mimeType));
+    if (wrong) {
+      const name = wrong.name;
+      setError(t`"${name}" is not a type of file this form accepts.`);
+      return;
+    }
+    // more than fit: the first ones are kept, as on the web
+    const chosen = result.assets.slice(0, room);
+    if (!chosen.length) {
       setError(t`This field takes at most ${max} files.`);
       return;
     }
+    setError(undefined);
     setUploading((n) => n + 1);
     try {
       const added: { id: string; name: string }[] = [];
-      for (const a of result.assets) {
+      for (const a of chosen) {
         const fileId = await uploadOptionFile(client, { uri: a.uri, name: a.name, type: a.mimeType ?? "application/octet-stream", size: a.size });
         added.push({ id: fileId, name: a.name });
       }
@@ -122,12 +147,13 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
       case "TextInput":
         return (
           <TextField
-            label={item.label}
+            label={modalFieldRequired(c) ? `${item.label} *` : item.label}
+            accessibilityLabel={item.label}
             helper={item.description}
             value={typeof value === "string" ? value : ""}
             onChangeText={(text) => set(c.custom_id, text)}
             placeholder={c.placeholder ?? undefined}
-            maxLength={c.max_length ?? undefined}
+            maxLength={c.max_length ?? MODAL_TEXT_MAX}
             multiline={c.style === "Paragraph"}
             numberOfLines={c.style === "Paragraph" ? 5 : undefined}
             style={c.style === "Paragraph" ? { minHeight: 112, textAlignVertical: "top" } : undefined}
@@ -151,7 +177,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
         const max = multi ? (c.max_values ?? c.options.length) : 1;
         return (
           <View style={{ gap: 8 }}>
-            <FieldLabel label={item.label} description={item.description} optional={c.required === false} />
+            <FieldLabel label={item.label} description={item.description} required={modalFieldRequired(c)} />
             <View accessibilityRole={multi ? undefined : "radiogroup"} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
               {c.options.map((o) => (
                 <Chip
@@ -171,7 +197,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
         const list = files[c.custom_id] ?? [];
         return (
           <View style={{ gap: 8 }}>
-            <FieldLabel label={item.label} description={item.description} optional={c.required === false} />
+            <FieldLabel label={item.label} description={item.description} required={modalFieldRequired(c)} />
             {list.map((f) => (
               <View key={f.id} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <AText autoDir variant="label" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
@@ -186,7 +212,10 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
                 />
               </View>
             ))}
-            <Button variant="tonal" icon="file" label={uploading ? t`Uploading…` : t`Choose a file`} disabled={!!uploading} onPress={() => void addFiles(c)} />
+            {/* full: no more files to choose (web) */}
+            {list.length < (c.max_values ?? 1) ? (
+              <Button variant="tonal" icon="file" label={uploading ? t`Uploading…` : t`Choose a file`} disabled={!!uploading} onPress={() => void addFiles(c)} />
+            ) : null}
           </View>
         );
       }
@@ -194,7 +223,7 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
         if (!isSelect(c)) return null;
         return (
           <View style={{ gap: 8 }}>
-            <FieldLabel label={item.label} description={item.description} />
+            <FieldLabel label={item.label} description={item.description} required={modalFieldRequired(c)} />
             <PickField
               label={item.label}
               options={menuOptions(client, c, serverId)}

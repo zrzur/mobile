@@ -7,7 +7,7 @@ import { MessageComponentsBlock } from "./interactions/MessageComponents";
  * Extra pieces under a message's text (embeds, polls, voice messages, GIFs,
  * …). Each block decides from the message whether it has anything to draw
  * and returns null otherwise; blocks draw in the order they were added,
- * after the text and before the attachments and reactions.
+ * after the text, files, embeds and poll, before the reactions (web order).
  *
  *   registerMessageBlock("poll", PollBlock);
  *

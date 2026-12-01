@@ -21,6 +21,10 @@ msgstr "سيتوقف \"{deletingName}\" عن تصفية الرسائل فورً�
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "يحتاج «{label}» إلى {0} حرفاً على الأقل."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "«{name}» مش من نوع الملفات اللي بيقبلها هالنموذج."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "يحتاج «{name}» إلى رقم."
@@ -1459,9 +1463,10 @@ msgstr "عنوان أو وثائق"
 msgid "Address or link"
 msgstr "العنوان أو الرابط"
 
+#. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
-msgid "Adds {face} to your message."
-msgstr "يضيف {face} إلى رسالتك."
+msgid "Adds {0} to your message."
+msgstr ""
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -3926,8 +3931,8 @@ msgid "Could not find what you requested."
 msgstr "لم يتم العثور على طلبك."
 
 #: src/chat/rich/TextPreview.tsx
-msgid "Could not load the file. Try again"
-msgstr "ما قدرنا نحمّل الملف. حاول مرة ثانية"
+msgid "Could not load the file."
+msgstr "ما قدرنا نحمّل الملف."
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -8989,6 +8994,7 @@ msgstr "ليلة الزوّار"
 msgid "no"
 msgstr "لا"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13355,7 +13361,6 @@ msgstr "لون واحد"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "بعض القنوات هنا يراها أشخاص من خارج هذه الفئة"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "بعض القيم غير صالحة."
@@ -15325,6 +15330,7 @@ msgstr "جرّب كلمة أخرى أو تصفّح الفئات."
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventCalendar.tsx
@@ -16969,6 +16975,7 @@ msgstr "سنة الميلاد"
 msgid "yes"
 msgstr "نعم"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx

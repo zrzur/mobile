@@ -1,4 +1,4 @@
-import { composerSpace, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, mergedKeyboard, pinnedOffset } from "../keyboardMath";
+import { bottomInset, composerSpace, distanceBelow, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, mergedKeyboard, pinnedOffset } from "../keyboardMath";
 
 describe("footerPadding (a bottom bar riding on the keyboard)", () => {
   it("keyboard down: the bar clears the home indicator", () => {
@@ -84,5 +84,37 @@ describe("the Android keyboard fallback (sheets in a Modal window)", () => {
 
   it("the merged height never double counts the bottom inset", () => {
     expect(keyboardLift(mergedKeyboard(0, eventKeyboardHeight(300, 48), false), 48)).toBe(300);
+  });
+});
+
+describe("iPad sheet cards (the card ends above the screen bottom)", () => {
+  it("distanceBelow: the gap between the card's bottom and the window's", () => {
+    expect(distanceBelow(100, 800, 1024)).toBe(124);
+    expect(distanceBelow(0, 1024, 1024)).toBe(0);
+    // under a pixel, or off screen while sliding in: none
+    expect(distanceBelow(0, 1023.5, 1024)).toBe(0);
+    expect(distanceBelow(900, 800, 1024)).toBe(0);
+  });
+
+  it("a card above the keyboard's reach is not lifted; one partly covered lifts by the covered part", () => {
+    expect(keyboardLift(300, bottomInset(0, 360))).toBe(0);
+    expect(keyboardLift(400, bottomInset(0, 124))).toBe(276);
+    expect(keyboardLift(0, bottomInset(0, 124))).toBe(0);
+  });
+
+  it("phones (nothing measured): exactly the safe-area inset as before", () => {
+    expect(bottomInset(34, 0)).toBe(34);
+    expect(keyboardLift(336, bottomInset(34, 0))).toBe(keyboardLift(336, 34));
+    expect(footerPadding(336, 34, bottomInset(34, 0), 12)).toBe(footerPadding(336, 34, 34, 12));
+  });
+
+  it("a measured gap that includes the safe-area padding is not counted twice", () => {
+    expect(bottomInset(20, 20)).toBe(20);
+    expect(keyboardLift(400, bottomInset(20, 20))).toBe(380);
+  });
+
+  it("a footer at the bottom of a card sits on the keyboard, and needs no home-indicator room when down", () => {
+    expect(footerPadding(400, 20, bottomInset(0, 124), 12)).toBe(288);
+    expect(footerPadding(0, 20, bottomInset(0, 124), 12)).toBe(12);
   });
 });

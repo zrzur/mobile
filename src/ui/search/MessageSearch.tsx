@@ -4,7 +4,7 @@ import type { Channel } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, TextInput, type TextInputInstance, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { MessageRow } from "@/chat/MessageRow";
@@ -24,7 +24,7 @@ import { removeFilter, type ResultRow, resultRows, type SearchScope, type Search
 import { SearchFilters } from "./SearchFilters";
 import { useSearchLabels } from "./searchLabels";
 import { type HasValue, parseSearch, toSearchRequest } from "./searchSyntax";
-import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 
 /** the field's border already shows focus: no browser ring inside it (the web preview) */
 const NO_RING = (Platform.OS === "web" ? { outlineStyle: "none" } : {}) as object;
@@ -87,6 +87,7 @@ export function MessageSearch({ channelId, initialQuery, initialScope }: { chann
 function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel; initialQuery: string; initialScope: SearchScope }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const insets = useSafeAreaInsets();
   const client = useClient();
   const selfId = useSelfId();
   const labels = useSearchLabels();
@@ -316,6 +317,8 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
         </Pressable>
       </View>
 
+      {/* the results and the empty state end above the keyboard */}
+      <KeyboardSafeScreen inset={insets.bottom}>
       <FlashList
         testID="search-results"
         data={rows}
@@ -327,6 +330,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
         contentContainerStyle={{ paddingBottom: 32 }}
         renderItem={({ item }) => (item.kind === "channel" ? <GroupTitle channelId={item.channelId} /> : <ResultMessage id={item.id} channelId={item.channelId} selfId={selfId} />)}
       />
+      </KeyboardSafeScreen>
 
       <SearchFilters
         visible={filters}

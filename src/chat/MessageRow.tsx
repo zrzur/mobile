@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type GestureResponderEvent, I18nManager, Pressable, Text, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
@@ -77,15 +77,22 @@ const CHIP_SLOP = { top: 8, bottom: 8, left: 4, right: 4 };
  */
 function BouncyEmoji({ bounce, children }: { bounce: number; children: React.ReactNode }) {
   const reduce = useReduceMotion();
+  // a plain box until the first bounce: a chip that never bounces holds no animation
+  if (!bounce || reduce) return <View style={EMOJI_BOX}>{children}</View>;
+  return <BouncingEmoji bounce={bounce}>{children}</BouncingEmoji>;
+}
+
+const EMOJI_BOX = { width: 18, height: 18, alignItems: "center", justifyContent: "center", overflow: "visible" } as const;
+
+function BouncingEmoji({ bounce, children }: { bounce: number; children: React.ReactNode }) {
   const scale = useSharedValue(1);
   const turn = useSharedValue(0);
   useEffect(() => {
-    if (!bounce || reduce) return;
     scale.set(withSequence(withTiming(1.3, { duration: 133 }), withTiming(0.95, { duration: 133 }), withTiming(1, { duration: 114 })));
     turn.set(withSequence(withTiming(-8, { duration: 133 }), withTiming(3, { duration: 133 }), withTiming(0, { duration: 114 })));
-  }, [bounce, reduce, scale, turn]);
+  }, [bounce, scale, turn]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }, { rotate: `${turn.get()}deg` }] }));
-  return <Animated.View style={[{ width: 18, height: 18, alignItems: "center", justifyContent: "center", overflow: "visible" }, style]}>{children}</Animated.View>;
+  return <Animated.View style={[EMOJI_BOX, style]}>{children}</Animated.View>;
 }
 
 /**
@@ -455,8 +462,16 @@ function JumpFlash() {
   );
 }
 
-/** Pull a row toward the start side to reply (web: swipeToReply.ts) */
+/**
+ * Pull a row toward the start side to reply (web: swipeToReply.ts). A row
+ * that can't be replied to (or while selecting) gets no gesture at all.
+ */
 function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onReply: () => void; children: React.ReactNode }) {
+  if (!enabled) return <>{children}</>;
+  return <ReplyPull onReply={onReply}>{children}</ReplyPull>;
+}
+
+function ReplyPull({ onReply, children }: { onReply: () => void; children: React.ReactNode }) {
   const { palette } = useTheme();
   const rtl = I18nManager.isRTL;
   const offset = useSharedValue(0);
@@ -464,31 +479,40 @@ function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onRepl
   const accent = palette.accent;
   const field = palette.field;
   const reduce = useReduceMotion();
-  const buzz = () => haptics.light();
-  const pan = usePanGesture({
-    enabled,
-    // only the reply direction starts it; up and down stay a scroll
-    activeOffsetX: rtl ? [-9999, PULL_START] : [-PULL_START, 9999],
-    failOffsetY: [-SCROLL_SLOP, SCROLL_SLOP],
-    // the first 24 px from the back-swipe edge (left in English, right in
-    // Arabic) belong to the stack's swipe-back; in Arabic the reply pull
-    // goes toward that same edge, so the two would fight there
-    hitSlop: rtl ? { right: -BACK_EDGE } : { left: -BACK_EDGE },
-    onUpdate: (e) => {
-      "worklet";
-      const pull = pullDistance(e.translationX, rtl);
-      offset.value = rowOffset(pull);
-      const now = pull >= PULL_ARMED ? 1 : 0;
-      if (now && !armed.value) scheduleOnRN(buzz);
-      armed.value = now;
-    },
-    onFinalize: () => {
-      "worklet";
-      if (armed.value) scheduleOnRN(onReply);
-      armed.value = 0;
-      offset.value = withTiming(0, { duration: reduce ? 100 : 160 });
-    },
-  });
+  // the latest onReply, read when the pull lets go: a new callback each
+  // render must not hand the gesture a new config (which re-sends it to native)
+  const replyRef = useRef(onReply);
+  useEffect(() => {
+    replyRef.current = onReply;
+  }, [onReply]);
+  const reply = useCallback(() => replyRef.current(), []);
+  const config = useMemo(() => {
+    const buzz = () => haptics.light();
+    return {
+      // only the reply direction starts it; up and down stay a scroll
+      activeOffsetX: (rtl ? [-9999, PULL_START] : [-PULL_START, 9999]) as [number, number],
+      failOffsetY: [-SCROLL_SLOP, SCROLL_SLOP] as [number, number],
+      // the first 24 px from the back-swipe edge (left in English, right in
+      // Arabic) belong to the stack's swipe-back; in Arabic the reply pull
+      // goes toward that same edge, so the two would fight there
+      hitSlop: rtl ? { right: -BACK_EDGE } : { left: -BACK_EDGE },
+      onUpdate: (e: { translationX: number }) => {
+        "worklet";
+        const pull = pullDistance(e.translationX, rtl);
+        offset.set(rowOffset(pull));
+        const now = pull >= PULL_ARMED ? 1 : 0;
+        if (now && !armed.get()) scheduleOnRN(buzz);
+        armed.set(now);
+      },
+      onFinalize: () => {
+        "worklet";
+        if (armed.get()) scheduleOnRN(reply);
+        armed.set(0);
+        offset.set(withTiming(0, { duration: reduce ? 100 : 160 }));
+      },
+    };
+  }, [rtl, offset, armed, reply, reduce]);
+  const pan = usePanGesture(config);
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: rtl ? offset.value : -offset.value }] }));
   const mark = useAnimatedStyle(() => {
     const grow = Math.min(1, offset.value / PULL_ARMED);
@@ -498,7 +522,6 @@ function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onRepl
       backgroundColor: armed.value ? accent : field,
     };
   });
-  if (!enabled) return <>{children}</>;
   return (
     <GestureDetector gesture={pan}>
       <View>
@@ -737,7 +760,6 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
               ) : null}
               <ForwardedFrame origin={f.forwarded} serverId={serverId}>
                 {f.content && !f.hideContent ? <MessageContent content={f.content} serverId={serverId} /> : null}
-                <MessageBlocks message={message} serverId={serverId} selfId={selfId} />
                 {f.files.length ? (
                   <Attachments
                     files={f.files}
@@ -756,6 +778,9 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 ) : null}
                 <MessageExtras message={message} onOpenLink={openLink} onOpenImage={openImage} onLongPress={selecting ? undefined : () => onLongPress(message)} />
               </ForwardedFrame>
+              {/* a bot's buttons and menus under its cards, as on the web (Message.tsx: text,
+                  files, embeds, poll, then MessageComponents); they were drawn above the cards */}
+              <MessageBlocks message={message} serverId={serverId} selfId={selfId} />
               <Reactions message={message} selfId={selfId} serverId={serverId} onAdd={selecting ? undefined : onAddReaction} />
               {f.channelId ? <ThreadChip channelId={f.channelId} messageId={id} /> : null}
             </View>

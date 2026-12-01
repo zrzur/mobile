@@ -17,15 +17,16 @@
  * functions of `{ pressed, hovered }` (hovered: a pointer is over it, iPadOS
  * trackpad or mouse); `haptic` fires on press.
  */
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { type GestureResponderEvent, Pressable, type PressableProps, type StyleProp, StyleSheet, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { notePress } from "./anchor";
 import { buzz, type HapticKind } from "./haptics";
-import { Hover } from "./hover";
+import { CAN_HOVER, Hover } from "./hover";
 import { PRESS_SPRING, useReduceMotion } from "./motion";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -106,23 +107,7 @@ export function PressScale({
   );
 }
 
-/** A list row: delayed highlight that fades, hover layer, long-press lift */
-export function PressableRow({
-  highlight,
-  hover,
-  delay = 80,
-  haptic,
-  lift = true,
-  style,
-  children,
-  onPressIn,
-  onPressOut,
-  onPress,
-  onLongPress,
-  onHoverIn,
-  onHoverOut,
-  ...rest
-}: PressProps & {
+type RowProps = PressProps & {
   /** the pressed colour (a palette token: navHover, navSelected, field) */
   highlight: string;
   /** the pointer's hover tint (default palette.navHover; "transparent" when the row draws its own) */
@@ -131,70 +116,139 @@ export function PressableRow({
   delay?: number;
   /** scale up a little while a long press opens its menu */
   lift?: boolean;
-}) {
-  const reduce = useReduceMotion();
+};
+
+type Radius = Pick<ViewStyle, "borderRadius" | "borderTopStartRadius" | "borderTopEndRadius" | "borderBottomStartRadius" | "borderBottomEndRadius">;
+
+/**
+ * A colour layer that fades to 1 while `on` and back to 0 after (90 ms in,
+ * 200 ms out); `onGone` is told once it has faded out. Rows mount it only
+ * while pressed, so an idle row holds no shared value or animated style.
+ */
+function FadeLayer({ on, color, radius, onGone }: { on: boolean; color: string; radius: Radius; onGone?: () => void }) {
+  const opacity = useSharedValue(0);
+  useEffect(() => {
+    if (on) opacity.set(withTiming(1, { duration: 90 }));
+    else
+      opacity.set(
+        withTiming(0, { duration: 200 }, (finished) => {
+          "worklet";
+          if (finished && onGone) scheduleOnRN(onGone);
+        }),
+      );
+  }, [on, opacity, onGone]);
+  const style = useAnimatedStyle(() => ({ opacity: opacity.get() }));
+  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, radius, { backgroundColor: color }, style]} />;
+}
+
+/**
+ * The row itself. `liftStyle`, `onLift` and `onDrop` come from LiftRow when
+ * the row lifts on a long press; without them it is a plain Pressable.
+ */
+function RowBase({
+  highlight,
+  hover,
+  delay = 80,
+  haptic,
+  lift: _lift,
+  style,
+  children,
+  onPressIn,
+  onPressOut,
+  onPress,
+  onLongPress,
+  onHoverIn,
+  onHoverOut,
+  liftStyle,
+  onLift,
+  onDrop,
+  ...rest
+}: RowProps & { liftStyle?: ReturnType<typeof useAnimatedStyle>; onLift?: () => void; onDrop?: () => void }) {
   const { palette } = useTheme();
   const [state, setState] = usePressState();
-  const layer = useSharedValue(0);
-  const hoverLayer = useSharedValue(0);
-  const hoverStyle = useAnimatedStyle(() => ({ opacity: hoverLayer.get() }));
+  // the highlight layer is there from the press until it has faded out
+  const [lit, setLit] = useState(false);
+  const unlight = useCallback(() => setLit(false), []);
   const onHover = (hovered: boolean) => setState((x) => (x.hovered === hovered ? x : { ...x, hovered }));
-  const s = useSharedValue(1);
-  const layerStyle = useAnimatedStyle(() => ({ opacity: layer.get() }));
-  const rowStyle = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }] }));
   const resolved = StyleSheet.flatten(resolve(style, state)) ?? {};
-  const radius = {
+  const radius: Radius = {
     borderRadius: resolved.borderRadius,
     borderTopStartRadius: resolved.borderTopStartRadius,
     borderTopEndRadius: resolved.borderTopEndRadius,
     borderBottomStartRadius: resolved.borderBottomStartRadius,
     borderBottomEndRadius: resolved.borderBottomEndRadius,
   };
-  return (
-    <Hover value={hoverLayer} onChange={onHover}>
-    <AnimatedPressable
-      {...rest}
-      unstable_pressDelay={delay}
-      onPressIn={(e: GestureResponderEvent) => {
-        setState((x) => ({ ...x, pressed: true }));
-        layer.set(withTiming(1, { duration: 90 }));
-        onPressIn?.(e);
-      }}
-      onPressOut={(e: GestureResponderEvent) => {
-        setState((x) => ({ ...x, pressed: false }));
-        layer.set(withTiming(0, { duration: 200 }));
-        s.set(withSpring(1, PRESS_SPRING));
-        onPressOut?.(e);
-      }}
-      onHoverIn={onHoverIn}
-      onHoverOut={onHoverOut}
-      onPress={
-        onPress
-          ? (e: GestureResponderEvent) => {
-              if (haptic) buzz(haptic);
-              onPress(e);
-            }
-          : undefined
-      }
-      onLongPress={
-        onLongPress
-          ? (e: GestureResponderEvent) => {
-              buzz("medium");
-              // where the finger is: a wide screen opens the menu there (kit/Sheet)
-              notePress(e.nativeEvent.pageX, e.nativeEvent.pageY);
-              if (lift && !reduce) s.set(withSpring(1.02, PRESS_SPRING));
-              onLongPress(e);
-            }
-          : undefined
-      }
-      style={[resolved, rowStyle]}
-    >
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, radius, { backgroundColor: hover ?? palette.navHover }, hoverStyle]} />
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, radius, { backgroundColor: highlight }, layerStyle]} />
+  const pressProps: PressableProps = {
+    ...rest,
+    unstable_pressDelay: delay,
+    onPressIn: (e: GestureResponderEvent) => {
+      setState((x) => ({ ...x, pressed: true }));
+      setLit(true);
+      onPressIn?.(e);
+    },
+    onPressOut: (e: GestureResponderEvent) => {
+      setState((x) => ({ ...x, pressed: false }));
+      onDrop?.();
+      onPressOut?.(e);
+    },
+    onHoverIn,
+    onHoverOut,
+    onPress: onPress
+      ? (e: GestureResponderEvent) => {
+          if (haptic) buzz(haptic);
+          onPress(e);
+        }
+      : undefined,
+    onLongPress: onLongPress
+      ? (e: GestureResponderEvent) => {
+          buzz("medium");
+          // where the finger is: a wide screen opens the menu there (kit/Sheet)
+          notePress(e.nativeEvent.pageX, e.nativeEvent.pageY);
+          onLift?.();
+          onLongPress(e);
+        }
+      : undefined,
+  };
+  const layers = (
+    <>
+      {/* the pointer's hover tint: only a device that can hover has the layer */}
+      {CAN_HOVER ? <FadeLayer on={state.hovered} color={hover ?? palette.navHover} radius={radius} /> : null}
+      {lit ? <FadeLayer on={state.pressed} color={highlight} radius={radius} onGone={unlight} /> : null}
       {resolve(children, state)}
-    </AnimatedPressable>
+    </>
+  );
+  return (
+    <Hover onChange={onHover}>
+      {liftStyle ? (
+        <AnimatedPressable {...pressProps} style={[resolved, liftStyle]}>
+          {layers}
+        </AnimatedPressable>
+      ) : (
+        <Pressable {...pressProps} style={resolved}>
+          {layers}
+        </Pressable>
+      )}
     </Hover>
   );
+}
+
+/** A row that lifts (scale 1.02, spring) while a long press opens its menu */
+function LiftRow(props: RowProps) {
+  const s = useSharedValue(1);
+  const liftStyle = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }] }));
+  return <RowBase {...props} liftStyle={liftStyle} onLift={() => s.set(withSpring(1.02, PRESS_SPRING))} onDrop={() => s.set(withSpring(1, PRESS_SPRING))} />;
+}
+
+/**
+ * A list row: delayed highlight that fades, hover layer, long-press lift.
+ * Only a row that can lift (it has `onLongPress`, `lift` is on and reduce
+ * motion is off) holds a shared value while idle; the highlight's layer is
+ * mounted per press. Gaining or losing `onLongPress` remounts the row.
+ */
+export function PressableRow(props: RowProps) {
+  const reduce = useReduceMotion();
+  const lifts = !!props.onLongPress && props.lift !== false && !reduce;
+  return lifts ? <LiftRow {...props} /> : <RowBase {...props} />;
 }
 
 /**

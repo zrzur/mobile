@@ -21,6 +21,10 @@ msgstr "« {deletingName} » arrête de filtrer les messages immédiatement."
 msgid "\"{label}\" needs at least {0} characters."
 msgstr "« {label} » doit contenir au moins {0} caractères."
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "\"{name}\" is not a type of file this form accepts."
+msgstr "« {name} » n’est pas un type de fichier accepté par ce formulaire."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "\"{name}\" needs a number."
 msgstr "« {name} » doit être un nombre."
@@ -1459,8 +1463,9 @@ msgstr "Adresse ou documents"
 msgid "Address or link"
 msgstr "Adresse ou lien"
 
+#. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
-msgid "Adds {face} to your message."
+msgid "Adds {0} to your message."
 msgstr ""
 
 #: src/ui/settings/permissions.ts
@@ -3926,8 +3931,8 @@ msgid "Could not find what you requested."
 msgstr "Impossible de trouver ce que vous avez demandé."
 
 #: src/chat/rich/TextPreview.tsx
-msgid "Could not load the file. Try again"
-msgstr "Impossible de charger le fichier. Réessayer"
+msgid "Could not load the file."
+msgstr "Impossible de charger le fichier."
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
@@ -8989,6 +8994,7 @@ msgstr "Visite nocturne"
 msgid "no"
 msgstr "non"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -13355,7 +13361,6 @@ msgstr "Couleur unie"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "Certains salons ici peuvent être vus par des personnes extérieures à cette catégorie"
 
-#: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Certaines valeurs ne sont pas valides."
@@ -15325,6 +15330,7 @@ msgstr "Essayez un autre mot ou parcourez les catégories."
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventCalendar.tsx
@@ -16969,6 +16975,7 @@ msgstr "Année de naissance"
 msgid "yes"
 msgstr "oui"
 
+#: src/chat/Composer.tsx
 #: src/chat/interactions/CommandForm.tsx
 #: src/ui/search/searchLabels.ts
 #: src/ui/settings/server/AuditLog.tsx
