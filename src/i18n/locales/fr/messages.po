@@ -2654,7 +2654,6 @@ msgstr "Ne peut pas voir ce salon"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "Désactiver le compte"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "Abandonner"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "Abandonner les modifications ?"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "Garder"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "Garder comme tel"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "Continuer à modifier"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "Enregistrer le fichier"
 msgid "Save message"
 msgstr "Enregistrer le message"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "Enregistre ou annule d'abord tes modifications."
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Enregistrer la conversation"
@@ -15593,7 +15596,6 @@ msgstr "a désépinglé un message de {author} dans {channel}"
 msgid "Unread"
 msgstr "Non lus"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
@@ -16585,6 +16587,10 @@ msgstr "À quoi sert ce salon"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "Ce qui a suivi"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "Ce que tu as saisi ici sera perdu."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"

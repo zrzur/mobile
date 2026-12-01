@@ -2654,7 +2654,6 @@ msgstr "Не видит этот канал"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "Отключить аккаунт"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "Отменить"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "Отменить изменения?"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "Оставить"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "Оставить как есть"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "Продолжить редактирование"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "Сохранить файл"
 msgid "Save message"
 msgstr "Сохранить сообщение"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "Сначала сохраните или сбросьте изменения."
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Сохранить переписку"
@@ -15593,7 +15596,6 @@ msgstr "открепил(а) сообщение от {author} в {channel}"
 msgid "Unread"
 msgstr "Непрочитанные"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "Несохранённые изменения"
@@ -16585,6 +16587,10 @@ msgstr "Для чего этот канал"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "К чему это привело"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "Всё, что вы ввели здесь, будет потеряно."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"

@@ -2654,7 +2654,6 @@ msgstr "无法查看此频道"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "停用账号"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "放弃"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "放弃更改？"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "保留"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "保持不变"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "继续编辑"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "保存文件"
 msgid "Save message"
 msgstr "保存消息"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "请先保存或重置你的更改。"
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "保存对话"
@@ -15593,7 +15596,6 @@ msgstr "取消置顶了 {author} 在 {channel} 的一条消息"
 msgid "Unread"
 msgstr "未读"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "未保存的更改"
@@ -16585,6 +16587,10 @@ msgstr "此频道的用途"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "由此引发的后果"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "你在这里输入的内容将会丢失。"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"

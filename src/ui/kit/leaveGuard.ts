@@ -8,23 +8,25 @@
  *   confirmDiscard(go)    the same question for a form inside a Modal
  *                         (event editor): calls `go` when the person discards.
  *
- * The text is the web's SettingsForm nudge: "Unsaved changes" / "Save or
- * reset your changes first.", with a warning tap.
+ * Asked in the app's own dialog (appDialog.ts), not Android's grey system
+ * alert: "Discard changes?", what is lost, Discard and Keep editing.
  */
 import { msg } from "@lingui/core/macro";
 import { usePreventRemove } from "expo-router";
-import { Alert } from "react-native";
 
 import { i18n } from "@/i18n/i18n";
 
-import { haptics } from "./haptics";
+import { showAppDialog } from "./appDialog";
 
 export function confirmDiscard(go: () => void) {
-  haptics.warning();
-  Alert.alert(i18n._(msg`Unsaved changes`), i18n._(msg`Save or reset your changes first.`), [
-    { text: i18n._(msg`Cancel`), style: "cancel" },
-    { text: i18n._(msg`Discard`), style: "destructive", onPress: go },
-  ]);
+  // the dialog gives the warning tap as it opens
+  showAppDialog({
+    title: i18n._(msg`Discard changes?`),
+    text: i18n._(msg`What you entered here will be lost.`),
+    confirm: i18n._(msg`Discard`),
+    cancel: i18n._(msg`Keep editing`),
+    onConfirm: go,
+  });
 }
 
 export function useLeaveGuard(dirty: boolean) {

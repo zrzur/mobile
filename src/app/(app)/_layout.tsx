@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/auth/AuthProvider";
 import { ChatOverlays } from "@/chat/ChatOverlays";
 import { AppNotices } from "@/ui/notices/AppNotices";
+import { AppDialogHost } from "@/ui/app/AppDialogHost";
 import { ClientProvider, useClient } from "@/client/ClientProvider";
 import { NotificationsController } from "@/notifications/NotificationsController";
 import { useSolid } from "@/sdk/bridge";
@@ -142,6 +143,8 @@ export default function AppLayout() {
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}
       <AppNotices />
+      {/* the app's own questions asked from outside a screen (leaving a form) */}
+      <AppDialogHost />
     </ClientProvider>
   );
 }

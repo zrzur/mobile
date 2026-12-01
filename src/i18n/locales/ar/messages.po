@@ -2654,7 +2654,6 @@ msgstr "لا يرى هذه القناة"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "تعطيل الحساب"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "تجاهل التغييرات"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "تجاهل التغييرات؟"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "إبقاء"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "اتركه كما هو"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "متابعة التعديل"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "حفظ الملف"
 msgid "Save message"
 msgstr "احفظ الرسالة"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "احفظ تغييراتك أو تراجع عنها أولًا."
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "حفظ المحادثة"
@@ -15593,7 +15596,6 @@ msgstr "أزال تثبيت رسالة من {author} في {channel}"
 msgid "Unread"
 msgstr "غير مقروء"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
@@ -16585,6 +16587,10 @@ msgstr "ما الغرض من هذه القناة"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "ما سبق هذا القرار"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "سيضيع ما أدخلته هنا."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"

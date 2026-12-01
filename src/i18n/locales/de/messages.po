@@ -2654,7 +2654,6 @@ msgstr "Sieht diesen Kanal nicht"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "Konto deaktivieren"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "Verwerfen"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "Änderungen verwerfen?"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "Behalten"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "Unverändert lassen"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "Weiter bearbeiten"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "Datei speichern"
 msgid "Save message"
 msgstr "Nachricht speichern"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "Speichere oder verwirf zuerst deine Änderungen."
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Unterhaltung speichern"
@@ -15593,7 +15596,6 @@ msgstr "hat die Anheftung einer Nachricht von {author} in {channel} aufgehoben"
 msgid "Unread"
 msgstr "Ungelesen"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
@@ -16585,6 +16587,10 @@ msgstr "Wofür dieser Kanal da ist"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "Worauf das folgte"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "Was du hier eingegeben hast, geht verloren."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"

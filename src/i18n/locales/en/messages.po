@@ -2654,7 +2654,6 @@ msgstr "Can't see this channel"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
 #: src/ui/server/IdentitySheet.tsx
@@ -4719,6 +4718,10 @@ msgstr "Disable account"
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
 msgstr "Discard"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Discard changes?"
+msgstr "Discard changes?"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Discard recording"
@@ -7165,6 +7168,10 @@ msgstr "Keep"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Keep as is"
 msgstr "Keep as is"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "Keep editing"
+msgstr "Keep editing"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep encrypted transcripts"
@@ -12286,10 +12293,6 @@ msgstr "Save file"
 msgid "Save message"
 msgstr "Save message"
 
-#: src/ui/kit/leaveGuard.ts
-msgid "Save or reset your changes first."
-msgstr "Save or reset your changes first."
-
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Save the conversation"
@@ -15593,7 +15596,6 @@ msgstr "unpinned a message by {author} in {channel}"
 msgid "Unread"
 msgstr "Unread"
 
-#: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/parts.tsx
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
@@ -16585,6 +16587,10 @@ msgstr "What this channel is for"
 #: src/ui/settings/user/Feedback.tsx
 msgid "What this followed"
 msgstr "What this followed"
+
+#: src/ui/kit/leaveGuard.ts
+msgid "What you entered here will be lost."
+msgstr "What you entered here will be lost."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "What you have in common"
