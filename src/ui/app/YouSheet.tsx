@@ -36,6 +36,7 @@ import { Avatar, PresenceMark } from "../Avatar";
 import { Icon } from "../Icon";
 import { Button } from "../kit/Button";
 import { AText } from "../kit/Text";
+import { glassInk } from "./glass";
 import { GroupRow, RowGroup } from "./parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
@@ -267,7 +268,10 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const theme = useFields(self, (u) => ({ theme: u.style?.theme }));
   const ink = useProfileInkFor(theme?.theme);
   const painted = ink.themed && ink.top && ink.bottom;
-  const rowInk = painted ? { fill: ink.chip, line: ink.line, pressed: ink.chipPressed } : undefined;
+  // glass over whatever colours a person picked (owner, 2026-12-01): white at low strength
+  // with a lighter rim on a dark colour, stronger on a light one; the words keep the
+  // profile's own readable ink
+  const rowInk = painted ? glassInk(ink.bottom!, ink.ink, ink.ink2) : undefined;
 
   const label: Record<string, string> = {
     Online: t`Online`,
