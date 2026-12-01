@@ -9,6 +9,12 @@ export type Session = {
   userId: string;
   /** The API this session belongs to */
   apiUrl: string;
+  /**
+   * The account was ready (username and age done) when last checked: the next
+   * start opens the app at once and checks again in the background, instead of
+   * waiting for three requests in a row before anything shows
+   */
+  ready?: { username: string; displayName?: string };
 };
 
 const SESSION_KEY = "zrzur.session";

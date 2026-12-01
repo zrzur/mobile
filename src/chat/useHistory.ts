@@ -40,6 +40,30 @@ function hydratePage(client: Client, page: RawPage, fresh: boolean): string[] {
   });
 }
 
+/**
+ * The newest page asked for before the channel is known: a channel opened
+ * straight after start (a notification, a link, the last place) used to wait
+ * for the gateway's Ready before its messages were even requested. The page
+ * only needs the channel's id; the answer waits here until the screen has
+ * its channel. Kept 15 s at most.
+ */
+const early = new Map<string, { at: number; page: Promise<RawPage> }>();
+const EARLY_MS = 15_000;
+
+export function prefetchLatest(client: Client, channelId: string) {
+  const kept = early.get(channelId);
+  if (kept && Date.now() - kept.at < EARLY_MS) return;
+  const page = client.api.get(`/channels/${channelId}/messages` as never, { limit: PAGE, sort: "Latest", include_users: true } as never) as unknown as Promise<RawPage>;
+  page.catch(() => early.delete(channelId));
+  early.set(channelId, { at: Date.now(), page });
+}
+
+function takeEarly(channelId: string): Promise<RawPage> | undefined {
+  const kept = early.get(channelId);
+  early.delete(channelId);
+  return kept && Date.now() - kept.at < EARLY_MS ? kept.page : undefined;
+}
+
 async function fetchPage(client: Client, channel: Channel, target?: string): Promise<{ win: HistoryWindow; landing?: string }> {
   if (target) {
     const { messages } = await channel.fetchMessagesWithUsers({ nearby: target, limit: PAGE });
@@ -47,7 +71,7 @@ async function fetchPage(client: Client, channel: Channel, target?: string): Pro
     return { win, landing: landingId(win, target) };
   }
   // the newest page, read raw so the phone can keep a copy for next time
-  const page = (await client.api.get(`/channels/${channel.id}/messages` as never, { limit: PAGE, sort: "Latest", include_users: true } as never)) as unknown as RawPage;
+  const page = (await (takeEarly(channel.id) ?? client.api.get(`/channels/${channel.id}/messages` as never, { limit: PAGE, sort: "Latest", include_users: true } as never))) as unknown as RawPage;
   const owner = client.user?.id;
   if (owner) void savePage(owner, channel.id, page);
   return { win: fromLatest(hydratePage(client, page, true), PAGE) };

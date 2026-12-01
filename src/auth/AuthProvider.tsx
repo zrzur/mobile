@@ -89,7 +89,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const signedIn = createApi(current.apiUrl, current.token);
     try {
       const account = await nextAccountStep(signedIn);
-      setState({ status: "signedIn", session: current, account });
+      // remember whether it was ready, for the next start (session.ts `ready`)
+      const ready = account.step === "ready" ? { username: account.username, displayName: account.displayName } : undefined;
+      const kept: Session = { ...current, ready };
+      if (JSON.stringify(kept.ready) !== JSON.stringify(current.ready)) void saveSession(secureStorage, kept).catch(() => {});
+      setState({ status: "signedIn", session: kept, account });
     } catch (err) {
       const error = toAuthError(err);
       if (error.code === "SessionEnded") {
@@ -100,7 +104,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setState({ status: "signedOut" });
         return;
       }
-      setState({ status: "signedIn", session: current, account: "offline" });
+      // no answer (offline, server down): an account known to be ready stays open
+      setState({ status: "signedIn", session: current, account: current.ready ? { step: "ready", ...current.ready } : "offline" });
     }
   }, []);
 
@@ -113,6 +118,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const saved = kept && kept.apiUrl === apiUrl ? kept : null;
       if (!saved) {
         setState({ status: "signedOut" });
+        return;
+      }
+      if (saved.ready) {
+        // ready last time: open the app now (it connects at once) and check in the background
+        setState({ status: "signedIn", session: saved, account: { step: "ready", ...saved.ready } });
+        void checkAccount(saved);
         return;
       }
       setState({ status: "signedIn", session: saved, account: "checking" });
