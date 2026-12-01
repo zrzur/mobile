@@ -11,13 +11,15 @@ import { applyStageChange, fetchSoundboard, fetchStage, playSound, type Soundboa
 import { createAudioPlayer, requestRecordingPermissionsAsync } from "expo-audio";
 import { requestCameraPermissionsAsync } from "expo-image-picker";
 import type { LocalTrack, LocalVideoTrack, Participant, RemoteParticipant, RemoteTrack, RemoteTrackPublication, Room, Track, VideoTrack } from "livekit-client";
-import { PermissionsAndroid, Platform } from "react-native";
+import { Dimensions, PermissionsAndroid, PixelRatio, Platform } from "react-native";
 import { createComputed, createRoot } from "solid-js";
 
 import { explainPermission, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
+
+import { screenScale, videoPixelLimit } from "./videoLimits";
 
 import {
   allowedVoiceUrl,
@@ -298,9 +300,12 @@ class CallController {
       adaptiveStream: { pixelDensity: "screen" },
       dynacast: true,
       audioCaptureDefaults: capture,
-      videoCaptureDefaults: { facingMode: callStore.get().facing, resolution: rt.lk.VideoPresets.h720.resolution },
+      // 960 × 540: a phone camera that cannot give it picks a near size (960 × 720,
+      // 1280 × 720), still under the server's limit; asking 720p got 1280 × 960 on
+      // some phones, and the voice server removed the person (videoLimits.ts)
+      videoCaptureDefaults: { facingMode: callStore.get().facing, resolution: rt.lk.VideoPresets.h540.resolution },
       publishDefaults: {
-        videoEncoding: rt.lk.VideoPresets.h720.encoding,
+        videoEncoding: rt.lk.VideoPresets.h540.encoding,
         screenShareEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
         audioPreset: this.#prefs.highQuality ? rt.lk.AudioPresets.musicHighQuality : rt.lk.AudioPresets.speech,
         dtx: !this.#prefs.highQuality,
@@ -519,13 +524,44 @@ class CallController {
     // iOS: no picker mounted, nothing could start the broadcast
     if (!on && Platform.OS === "ios" && !openScreenPicker()) return;
     try {
-      await room.localParticipant.setScreenShareEnabled(!on);
+      if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
+      else await room.localParticipant.setScreenShareEnabled(!on);
       patch({ screenshare: room.localParticipant.isScreenShareEnabled });
       this.#rebuild();
     } catch (error) {
       // the person said no to the system prompt: nothing to show
       if ((error as Error)?.name !== "NotAllowedError") this.#actionError(error);
     }
+  }
+
+  /**
+   * Android shares the whole screen at its own size (1080 × 2400 is about
+   * three times the server's 1280 × 720), and the voice server removes
+   * whoever publishes more than their limit. The capture is scaled down
+   * natively (`android.resolutionScale`, which LiveKit's own
+   * setScreenShareEnabled cannot pass) and published as the screen share.
+   */
+  async #shareAndroidScreen(room: Room) {
+    const rt = this.#rt;
+    if (!rt) return;
+    const screen = Dimensions.get("screen");
+    const ratio = PixelRatio.get();
+    const limit = videoPixelLimit(this.#client?.configuration?.features);
+    const scale = screenScale(screen.width * ratio, screen.height * ratio, limit);
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const webrtc = require("@livekit/react-native-webrtc") as {
+      mediaDevices: { getDisplayMedia(constraints: { android: { resolutionScale: number } }): Promise<{ getVideoTracks(): unknown[] }> };
+    };
+    const stream = await webrtc.mediaDevices.getDisplayMedia({ android: { resolutionScale: scale } });
+    const native = stream.getVideoTracks()[0];
+    if (!native) throw new Error("No screen track");
+    const track = new rt.lk.LocalVideoTrack(native as MediaStreamTrack, undefined, true);
+    track.source = rt.lk.Track.Source.ScreenShare;
+    await room.localParticipant.publishTrack(track, {
+      source: rt.lk.Track.Source.ScreenShare,
+      videoEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
+      simulcast: false,
+    });
   }
 
   /** Before a rejoin closes the room: what it shares and whether the camera is on */
