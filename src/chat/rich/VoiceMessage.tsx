@@ -183,7 +183,9 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
 
   const onTime = (current: number, duration: number, playing: boolean) => {
     if (duration > 0 && Number.isFinite(duration)) audioDuration.remember(src, duration);
-    setTime({ current, duration: duration > 0 && Number.isFinite(duration) ? duration : (audioDuration.peek(src) ?? 0), playing });
+    // the longer of the player's and the file's length (the player says ~0 s for a browser recording)
+    const known = audioDuration.peek(src) ?? 0;
+    setTime({ current, duration: duration > 0 && Number.isFinite(duration) ? Math.max(duration, known) : known, playing });
   };
 
   const failureText = t`This file could not be played. Check your connection and try again.`;

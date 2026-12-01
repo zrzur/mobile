@@ -473,14 +473,23 @@ export default function ChannelScreen() {
                 }
                 keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
-                onLoad={pin.settleAtEnd}
+                onLoad={() => {
+                  pin.settleAtEnd();
+                  // the jump to the newest rows reports no visible rows: ask again, or
+                  // posters and voice lengths in the rows on screen never start
+                  setTimeout(() => list.current?.recomputeViewableItems(), 250);
+                }}
                 onLayout={(e) => {
                   pin.onListHeight(e.nativeEvent.layout.height);
                   pin.attach();
                   // the list's height changed (the box grew, a bar came): keep the newest in view
                   if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
                 }}
-                onContentSizeChange={pin.onContentSizeChange}
+                onContentSizeChange={(w, h) => {
+                  pin.onContentSizeChange(w, h);
+                  // rows that grew or arrived while pinned to the end are on screen now
+                  if (pinned.current) requestAnimationFrame(() => list.current?.recomputeViewableItems());
+                }}
                 onScrollBeginDrag={() => {
                   dismissComposerPanel();
                   pin.onScrollBeginDrag();
