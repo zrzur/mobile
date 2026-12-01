@@ -143,6 +143,11 @@ msgstr "{0, plural, zero {لا أصوات} one {صوت واحد} two {صوتان
 msgid "{0} becomes the owner and can remove you. Type the server name to confirm."
 msgstr "سيصبح {0} المالك ويستطيع إزالتك. اكتب اسم السيرفر للتأكيد."
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} can join now."
+msgstr "صار بإمكان {0} الانضمام."
+
 #. placeholder {0}: vibeText(mood)
 #: src/ui/designs/Wall.tsx
 msgid "{0} collection"
@@ -308,6 +313,11 @@ msgstr "المستودعات: {0}"
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
 msgstr "النجوم: {0}"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} was removed and can't come back until you let them in."
+msgstr "تم إخراج {0} ولن يستطيع العودة حتى تسمح له بالدخول."
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: String(list.length)
@@ -2715,13 +2725,15 @@ msgctxt "scheduled events"
 msgid "Cancelled"
 msgstr "ملغاة"
 
+#. placeholder {0}: date(item.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled, ends on {end}"
-msgstr ""
+msgid "Cancelled, ends on {0}"
+msgstr "أُلغيت، تنتهي في {0}"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled. You keep Feather until {end}."
-msgstr ""
+msgid "Cancelled. You keep Feather until {0}."
+msgstr "أُلغي الاشتراك. يبقى اشتراك بلس معك حتى {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -5640,9 +5652,12 @@ msgid "Find a look you like"
 msgstr "اعثر على إطلالة تعجبك"
 
 #: src/ui/search/SearchFilters.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member"
 msgstr "ابحث عن عضو"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Find a member of this server"
+msgstr "ابحث عن عضو في هذا السيرفر"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -6129,9 +6144,10 @@ msgstr "صور GIF ومقاطع الفيديو لا تُحمَّل ولا تعم
 msgid "GIFs aren't available yet"
 msgstr "صور GIF غير متاحة بعد"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Gift from {giverName}. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Gift from {giverName}. Ends on {0}, nothing renews."
+msgstr "هدية من {giverName}. تنتهي في {0}، ولا يتجدد شيء."
 
 #: src/ui/designs/packLabels.ts
 msgid "Gifts"
@@ -6181,6 +6197,10 @@ msgstr "سلّم السيرفر لشخص آخر، أو احذفه."
 msgid "Give wing"
 msgstr "إهداء جناح"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Give Wings"
+msgstr "أهدِ ريشاً"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
 msgstr "تُمنح تلقائيًا"
@@ -6197,9 +6217,11 @@ msgstr "تُمنح تلقائيًا عندما يبلغ عمر حسابك ثلا
 msgid "Given by the Zrzur team to people who help others with support."
 msgstr "يمنحها فريق زرزور لمن يساعد الآخرين في الدعم."
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Given by Zrzur. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Given by Zrzur. Ends on {0}, nothing renews."
+msgstr "مقدَّم من زرزور. ينتهي في {0}، ولا يتجدد."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
@@ -7365,6 +7387,10 @@ msgstr "السماح لـ {role} برؤية هذه القناة"
 msgid "Let in"
 msgstr "سماح"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let in again"
+msgstr "السماح بالدخول مجددًا"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Let its commands be used in the server"
 msgstr "السماح باستخدام أوامره في السيرفر"
@@ -7380,6 +7406,10 @@ msgstr "دع الأعضاء الجدد يختارون اهتماماتهم وي�
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Let people find and join your server. A moderator reviews every request, and you can take it off at any time."
 msgstr "دع الناس يجدون سيرفرك وينضمون إليه. يراجع مشرف كل طلب، ويمكنك إزالته في أي وقت."
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let someone in"
+msgstr "السماح لشخص بالدخول"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Lets members invite their friends."
@@ -8455,6 +8485,10 @@ msgstr "إطار الكاسيت"
 msgid "Mode"
 msgstr "الوضع"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Moderate room"
+msgstr "إدارة الغرفة"
+
 #: src/ui/discover/labels.ts
 msgid "Moderation"
 msgstr "إشراف"
@@ -8637,6 +8671,11 @@ msgstr "نوتات"
 msgid "Mute"
 msgstr "كتم"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Mute {0} in this room"
+msgstr "كتم {0} في هذه الغرفة"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Mute channel"
 msgstr "كتم القناة"
@@ -8668,6 +8707,10 @@ msgstr "كتم لوحة الأصوات"
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "مكتوم"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Muted here"
+msgstr "مكتوم هنا"
 
 #: src/notifications/NotificationRows.tsx
 msgid "Muted until {time}"
@@ -9331,10 +9374,6 @@ msgstr "لا يستطيع أحد الانضمام بدعوة أو بالرابط
 msgid "Nobody chose this answer yet."
 msgstr "لم يختر أحد هذه الإجابة بعد."
 
-#: src/voice/ui/RoomControlsSheet.tsx
-msgid "Nobody found by that name."
-msgstr "لم يُعثر على أحد بهذا الاسم."
-
 #: src/ui/profile/MemberList.tsx
 msgid "Nobody here yet."
 msgstr "لا أحد هنا بعد."
@@ -9342,6 +9381,10 @@ msgstr "لا أحد هنا بعد."
 #: src/ui/settings/server/Channels.tsx
 msgid "Nobody in the room"
 msgstr "لا أحد في الغرفة"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Nobody in this server by that name."
+msgstr "لا يوجد أحد بهذا الاسم في هذا السيرفر."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "nobody until you switch it on. Then anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends."
@@ -10198,6 +10241,7 @@ msgstr "صلاحيات خاصة"
 
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Owner"
 msgstr "المالك"
 
@@ -10221,9 +10265,10 @@ msgstr "يد التحكّم"
 msgid "Page background"
 msgstr "خلفية الصفحة"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Paid for a year. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Paid for a year. Ends on {0}, nothing renews."
+msgstr "مدفوع لسنة. ينتهي في {0}، دون تجديد."
 
 #. placeholder {0}: name.toString()
 #: src/ui/discover/Cards.tsx
@@ -11361,7 +11406,6 @@ msgstr "تذكيرات هذه الفعالية"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Remove"
 msgstr "إزالة"
 
@@ -11377,6 +11421,11 @@ msgstr "إزالة «{0}»؟"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "إزالة {0}"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Remove {0} from the room"
+msgstr "إخراج {0} من الغرفة"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Remove {name} from this list"
@@ -11569,6 +11618,10 @@ msgstr "أُزيل من «اكتشف»"
 msgid "Removed from saved messages."
 msgstr "أُزيلت من الرسائل المحفوظة."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Removed from the room"
+msgstr "أُخرجوا من الغرفة"
+
 #: src/ui/settings/auditText.ts
 msgid "removed the bot {bot}"
 msgstr "أزال البوت {bot}"
@@ -11593,9 +11646,11 @@ msgstr "إعادة تسمية الإيموجي"
 msgid "Rename session"
 msgstr "إعادة تسمية الجلسة"
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Renews on {end}"
-msgstr ""
+msgid "Renews on {0}"
+msgstr "يتجدد في {0}"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Reopen"
@@ -12352,7 +12407,6 @@ msgstr "خط يدوي"
 #: src/app/(app)/friends.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Search"
 msgstr "بحث"
 
@@ -12475,6 +12529,7 @@ msgid "Search, change roles, time out, kick or ban."
 msgstr "ابحث، غيّر الأدوار، أوقف مؤقتاً، اطرد أو احظر."
 
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Searching…"
 msgstr "جارٍ البحث…"
 
@@ -13314,6 +13369,10 @@ msgstr "أدوار محددة"
 msgid "someone"
 msgstr "شخص ما"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Someone"
+msgstr "أحدهم"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Someone may be at risk"
 msgstr "قد يكون أحدهم في خطر"
@@ -13943,6 +14002,10 @@ msgstr "الوسوم (اختر واحدًا على الأقل)"
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "يتكوّن الوسم من 2 إلى 24 حرفاً أو رقماً أو - أو _."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Take back"
+msgstr "سحب"
+
 #: src/ui/settings/user/Feather.tsx
 msgid "Take off"
 msgstr "إزالة"
@@ -14350,6 +14413,10 @@ msgstr "أُضيف النص الملصوق كملف message.txt."
 #: src/ui/invite/InviteCard.tsx
 msgid "The people who run it have paused invites for a while. Try the same link again later."
 msgstr "أوقف القائمون عليه الدعوات لبعض الوقت. جرّب الرابط نفسه لاحقًا."
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "The people you let in can join and see the room while it is locked or hidden."
+msgstr "من تسمح لهم بالدخول يستطيعون رؤية الغرفة والانضمام إليها وهي مقفلة أو مخفية."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The permissions it was given when it was added, through its own role."
@@ -14817,6 +14884,10 @@ msgstr "إعدادات الخصوصية لدى هذا الشخص لا تسمح �
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "تعذّر فتح هذا الملف الشخصي. ربما لم يعد الحساب موجودًا."
+
+#: src/voice/ui/Lobby.tsx
+msgid "This room is locked. Its owner can let you in."
+msgstr "هذه الغرفة مقفلة. يستطيع صاحبها أن يسمح لك بالدخول."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
@@ -15472,6 +15543,11 @@ msgstr "إلغاء تحديد هذه القناة كمحتوى للبالغين�
 msgid "Unmute"
 msgstr "إلغاء الكتم"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Unmute {0} in this room"
+msgstr "إلغاء كتم {0} في هذه الغرفة"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Unmute channel"
 msgstr "إلغاء كتم القناة"
@@ -15547,11 +15623,6 @@ msgstr "محتوى جنسي غير مرغوب فيه، أو أي شيء يتعل
 #: src/ui/home/FirstScreen.tsx
 msgid "Up late, {name}?"
 msgstr "ساهر حتى الآن يا {name}؟"
-
-#. placeholder {0}: answer!.max_active_plus
-#: src/ui/inbox/RemindersScreen.tsx
-msgid "Up to {0} with Feather"
-msgstr "حتى {0} مع ريشة"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -16940,6 +17011,11 @@ msgstr "تم حظرك من هذا السيرفر."
 #: src/ui/events/EventCard.tsx
 msgid "You are going"
 msgstr "ستحضر"
+
+#. placeholder {0}: nameOf(owner ?? "")
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "You are moderating {0}'s room."
+msgstr "أنت تدير غرفة {0}."
 
 #: src/chat/interactions/errorText.ts
 msgid "You are not allowed to do this."

@@ -28,7 +28,7 @@ import { Icon, type IconName } from "../Icon";
 import { ChannelMenu } from "./ChannelMenu";
 import { MENU_DELAY } from "../kit/ContextMenu";
 import { haptics } from "../kit/haptics";
-import { PressableRow } from "../kit/Press";
+import { HoverPress, PressableRow } from "../kit/Press";
 import { useReduceMotion } from "../kit/motion";
 import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
@@ -75,9 +75,9 @@ function MentionCount({ count }: { count: number }) {
 function RowTool({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
   const { palette } = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6} style={{ width: 26, height: 26, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" }}>
+    <HoverPress accessibilityRole="button" accessibilityLabel={label} onPress={onPress} hitSlop={6} style={{ width: 26, height: 26, borderRadius: radius.xs, alignItems: "center", justifyContent: "center" }}>
       {({ hovered }) => <Icon name={icon} size="md" color={hovered ? palette.fg : palette.iconMuted} />}
-    </Pressable>
+    </HoverPress>
   );
 }
 

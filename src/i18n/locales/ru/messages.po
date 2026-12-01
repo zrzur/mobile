@@ -143,6 +143,11 @@ msgstr "{0, plural, one {# голос} few {# голоса} many {# голосо
 msgid "{0} becomes the owner and can remove you. Type the server name to confirm."
 msgstr "{0} станет владельцем и сможет вас удалить. Введите название сервера для подтверждения."
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} can join now."
+msgstr "{0} теперь может войти."
+
 #. placeholder {0}: vibeText(mood)
 #: src/ui/designs/Wall.tsx
 msgid "{0} collection"
@@ -308,6 +313,11 @@ msgstr "{0} репозиториев"
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
 msgstr "{0} звёзд"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} was removed and can't come back until you let them in."
+msgstr "{0} удалён(а) и не сможет вернуться, пока вы не впустите."
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: String(list.length)
@@ -2715,13 +2725,15 @@ msgctxt "scheduled events"
 msgid "Cancelled"
 msgstr "Отменено"
 
+#. placeholder {0}: date(item.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled, ends on {end}"
-msgstr ""
+msgid "Cancelled, ends on {0}"
+msgstr "Отменено, действует до {0}"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled. You keep Feather until {end}."
-msgstr ""
+msgid "Cancelled. You keep Feather until {0}."
+msgstr "Отменено. Feather останется у вас до {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -3493,7 +3505,7 @@ msgstr "Колонны в сумерках"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
-msgstr ""
+msgstr "Входит в ваш значок команды Zrzur. Бесплатно, платить ничего не нужно, ничего не продлевается."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Comet"
@@ -5640,9 +5652,12 @@ msgid "Find a look you like"
 msgstr "Найдите оформление по душе"
 
 #: src/ui/search/SearchFilters.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member"
 msgstr "Найти участника"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Find a member of this server"
+msgstr "Найти участника этого сервера"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -6129,9 +6144,10 @@ msgstr "GIF и видео не загружаются и не воспроизв
 msgid "GIFs aren't available yet"
 msgstr "GIF пока недоступны"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Gift from {giverName}. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Gift from {giverName}. Ends on {0}, nothing renews."
+msgstr "Подарок от {giverName}. Заканчивается {0}, ничего не продлевается."
 
 #: src/ui/designs/packLabels.ts
 msgid "Gifts"
@@ -6181,6 +6197,10 @@ msgstr "Передайте сервер другому человеку или �
 msgid "Give wing"
 msgstr "Подарить Крыло"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Give Wings"
+msgstr "Подарить Крылья"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
 msgstr "Выдаётся автоматически"
@@ -6197,9 +6217,11 @@ msgstr "Выдаётся автоматически, когда твоему а�
 msgid "Given by the Zrzur team to people who help others with support."
 msgstr "Выдаётся командой Zrzur тем, кто помогает другим в поддержке."
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Given by Zrzur. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Given by Zrzur. Ends on {0}, nothing renews."
+msgstr "Подарок от Zrzur. Заканчивается {0}, ничего не продлевается."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
@@ -7365,6 +7387,10 @@ msgstr "Разрешить {role} видеть этот канал"
 msgid "Let in"
 msgstr "Впустить"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let in again"
+msgstr "Снова впустить"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Let its commands be used in the server"
 msgstr "Разрешить использовать его команды на сервере"
@@ -7380,6 +7406,10 @@ msgstr "Новые участники смогут выбрать интерес
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Let people find and join your server. A moderator reviews every request, and you can take it off at any time."
 msgstr "Позвольте людям находить ваш сервер и присоединяться к нему. Модератор проверяет каждую заявку, а отключить это можно в любой момент."
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let someone in"
+msgstr "Впустить кого-нибудь"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Lets members invite their friends."
@@ -8455,6 +8485,10 @@ msgstr "Рамка «Кассета»"
 msgid "Mode"
 msgstr "Режим"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Moderate room"
+msgstr "Модерировать комнату"
+
 #: src/ui/discover/labels.ts
 msgid "Moderation"
 msgstr "Модерация"
@@ -8637,6 +8671,11 @@ msgstr "Ноты"
 msgid "Mute"
 msgstr "Заглушить"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Mute {0} in this room"
+msgstr "Заглушить {0} в этой комнате"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Mute channel"
 msgstr "Отключить уведомления канала"
@@ -8668,6 +8707,10 @@ msgstr "Отключить звуковую панель"
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "Заглушен"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Muted here"
+msgstr "Заглушён здесь"
 
 #: src/notifications/NotificationRows.tsx
 msgid "Muted until {time}"
@@ -9331,10 +9374,6 @@ msgstr "Никто не может присоединиться по пригл�
 msgid "Nobody chose this answer yet."
 msgstr "Этот ответ пока никто не выбрал."
 
-#: src/voice/ui/RoomControlsSheet.tsx
-msgid "Nobody found by that name."
-msgstr "Никого с таким именем не найдено."
-
 #: src/ui/profile/MemberList.tsx
 msgid "Nobody here yet."
 msgstr "Здесь пока никого нет."
@@ -9342,6 +9381,10 @@ msgstr "Здесь пока никого нет."
 #: src/ui/settings/server/Channels.tsx
 msgid "Nobody in the room"
 msgstr "В комнате никого нет"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Nobody in this server by that name."
+msgstr "На этом сервере никого с таким именем нет."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "nobody until you switch it on. Then anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends."
@@ -10198,6 +10241,7 @@ msgstr "Собственные права"
 
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Owner"
 msgstr "Владелец"
 
@@ -10221,9 +10265,10 @@ msgstr "Кольцо геймпада"
 msgid "Page background"
 msgstr "Фон страницы"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Paid for a year. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Paid for a year. Ends on {0}, nothing renews."
+msgstr "Оплачено на год. Действует до {0}, продления нет."
 
 #. placeholder {0}: name.toString()
 #: src/ui/discover/Cards.tsx
@@ -11361,7 +11406,6 @@ msgstr "Напоминания об этом событии"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Remove"
 msgstr "Удалить"
 
@@ -11377,6 +11421,11 @@ msgstr "Убрать «{0}»?"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "Убрать {0}"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Remove {0} from the room"
+msgstr "Удалить {0} из комнаты"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Remove {name} from this list"
@@ -11569,6 +11618,10 @@ msgstr "Убрано из «Обзора»"
 msgid "Removed from saved messages."
 msgstr "Убрано из сохранённых сообщений."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Removed from the room"
+msgstr "Удалены из комнаты"
+
 #: src/ui/settings/auditText.ts
 msgid "removed the bot {bot}"
 msgstr "удалил(а) бота {bot}"
@@ -11593,9 +11646,11 @@ msgstr "Переименовать эмодзи"
 msgid "Rename session"
 msgstr "Переименовать сессию"
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Renews on {end}"
-msgstr ""
+msgid "Renews on {0}"
+msgstr "Продлится {0}"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Reopen"
@@ -12352,7 +12407,6 @@ msgstr "Рукописный"
 #: src/app/(app)/friends.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Search"
 msgstr "Поиск"
 
@@ -12475,6 +12529,7 @@ msgid "Search, change roles, time out, kick or ban."
 msgstr "Поиск, смена ролей, тайм-аут, исключение или бан."
 
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Searching…"
 msgstr "Поиск…"
 
@@ -13314,6 +13369,10 @@ msgstr "Некоторые роли"
 msgid "someone"
 msgstr "кто-то"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Someone"
+msgstr "Кто-то"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Someone may be at risk"
 msgstr "Кому-то может грозить опасность"
@@ -13943,6 +14002,10 @@ msgstr "Теги (выберите хотя бы один)"
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Теги: от 2 до 24 букв, цифр, - или _."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Take back"
+msgstr "Отозвать"
+
 #: src/ui/settings/user/Feather.tsx
 msgid "Take off"
 msgstr "Снять"
@@ -14350,6 +14413,10 @@ msgstr "Вставленный текст добавлен как файл messa
 #: src/ui/invite/InviteCard.tsx
 msgid "The people who run it have paused invites for a while. Try the same link again later."
 msgstr "Администрация временно приостановила приглашения. Попробуйте ту же ссылку позже."
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "The people you let in can join and see the room while it is locked or hidden."
+msgstr "Те, кого вы впустили, могут видеть комнату и входить в неё, даже когда она закрыта или скрыта."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The permissions it was given when it was added, through its own role."
@@ -14817,6 +14884,10 @@ msgstr "Настройки приватности этого человека н
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "Не удалось открыть этот профиль. Возможно, аккаунта больше нет."
+
+#: src/voice/ui/Lobby.tsx
+msgid "This room is locked. Its owner can let you in."
+msgstr "Эта комната закрыта. Её владелец может вас впустить."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
@@ -15472,6 +15543,11 @@ msgstr "Убрать пометку \"Для взрослых\" с этого к
 msgid "Unmute"
 msgstr "Включить микрофон"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Unmute {0} in this room"
+msgstr "Включить звук {0} в этой комнате"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Unmute channel"
 msgstr "Включить звук канала"
@@ -15547,11 +15623,6 @@ msgstr "Нежелательный сексуальный контент или 
 #: src/ui/home/FirstScreen.tsx
 msgid "Up late, {name}?"
 msgstr "Не спится, {name}?"
-
-#. placeholder {0}: answer!.max_active_plus
-#: src/ui/inbox/RemindersScreen.tsx
-msgid "Up to {0} with Feather"
-msgstr "До {0} с Feather"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -16940,6 +17011,11 @@ msgstr "Вы забанены на этом сервере."
 #: src/ui/events/EventCard.tsx
 msgid "You are going"
 msgstr "Ты идёшь"
+
+#. placeholder {0}: nameOf(owner ?? "")
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "You are moderating {0}'s room."
+msgstr "Вы модерируете комнату {0}."
 
 #: src/chat/interactions/errorText.ts
 msgid "You are not allowed to do this."

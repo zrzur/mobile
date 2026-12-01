@@ -19,7 +19,7 @@ import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius, type TypeToken } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
-import { type CommunityItem, apiBase, communityApi, hasOpenPage, withoutNull } from "@/ui/designs/api";
+import { type CommunityItem, apiBase, communityApi, withoutNull } from "@/ui/designs/api";
 import { useStyleLabels } from "@/ui/designs/labels";
 import { NAMEPLATE_RATIO, type UserStyle, communityFileUrl, communityStillUrl, decorationUrl, effectStillUrl, isCommunityRef, nameplateUrl, userStyleOf } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
@@ -273,7 +273,6 @@ function WornName({ look, wearer, size }: { look: UserStyle; wearer: Wearer; siz
 
 /** Answers kept for the app session: opening the same profile again asks for nothing */
 const creationLists = new Map<string, Promise<CommunityItem[]>>();
-const creatorPages = new Map<string, Promise<boolean>>();
 const designNames = new Map<string, Promise<string | undefined>>();
 
 function useOnce<T>(cache: Map<string, Promise<T>>, key: string | undefined, load: () => Promise<T>): T | undefined {
@@ -311,19 +310,6 @@ function useCreations(userId: string) {
   });
 }
 
-/** Whether a creator opened a page of all their work, and has the rank now (web useCreatorProfile) */
-function useOpenPage(userId: string) {
-  const client = useClient();
-  return (
-    useOnce(creatorPages, userId, () =>
-      communityApi
-        .creator(client, userId)
-        .then((page) => !!page.creator.verified && hasOpenPage(page.creator))
-        .catch(() => false),
-    ) ?? false
-  );
-}
-
 /** A community design's own name (web useDesignName) */
 function useDesignName(ref: string | undefined) {
   const client = useClient();
@@ -346,7 +332,6 @@ function go(path: string, onLeave: () => void) {
 export function CommunityCreations({ user, banner, first, onLeave }: { user: User; banner?: string; first: boolean; onLeave: () => void }) {
   const { t } = useLingui();
   const items = useCreations(user.id) ?? [];
-  const openPage = useOpenPage(user.id);
   const wearer = useFields(user, (u) => ({ name: u.displayName ?? u.username, avatar: u.animatedAvatarURL })) ?? { name: "" };
   const tiles: ProfileTile[] = items.map((item) => {
     const ref = `c:${item._id}`;
@@ -368,7 +353,8 @@ export function CommunityCreations({ user, banner, first, onLeave }: { user: Use
       onPress: () => go(`/designs/${item._id}`, onLeave),
     };
   });
-  return <TileSection title={t`Their creations`} tiles={tiles} first={first} leaves={openPage} onMore={() => go(`/designs/creator/${user.id}`, onLeave)} />;
+  // all of them here, on the profile: creators have no page of their own in Designs any more (web CommunityCreations)
+  return <TileSection title={t`Their creations`} tiles={tiles} first={first} />;
 }
 
 /** The page of a worn design (every one is a creator's, `c:<id>`) */

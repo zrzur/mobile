@@ -143,6 +143,11 @@ msgstr "{0, plural, other {# 票}}"
 msgid "{0} becomes the owner and can remove you. Type the server name to confirm."
 msgstr "{0} 将成为所有者，并可以移除你。请输入服务器名称以确认。"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} can join now."
+msgstr "{0} 现在可以加入了。"
+
 #. placeholder {0}: vibeText(mood)
 #: src/ui/designs/Wall.tsx
 msgid "{0} collection"
@@ -308,6 +313,11 @@ msgstr "{0} 个仓库"
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
 msgstr "{0} 颗星"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "{0} was removed and can't come back until you let them in."
+msgstr "{0} 已被移出，在你允许之前无法回来。"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: String(list.length)
@@ -2715,13 +2725,15 @@ msgctxt "scheduled events"
 msgid "Cancelled"
 msgstr "已取消"
 
+#. placeholder {0}: date(item.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled, ends on {end}"
-msgstr ""
+msgid "Cancelled, ends on {0}"
+msgstr "已取消，于 {0} 结束"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Cancelled. You keep Feather until {end}."
-msgstr ""
+msgid "Cancelled. You keep Feather until {0}."
+msgstr "已取消。你可使用 Feather 至 {0}。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -3493,7 +3505,7 @@ msgstr "暮色石柱"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
-msgstr ""
+msgstr "随你的 Zrzur 团队徽章附带。免费，无需付费，也不会续订。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Comet"
@@ -5640,9 +5652,12 @@ msgid "Find a look you like"
 msgstr "找到你喜欢的风格"
 
 #: src/ui/search/SearchFilters.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member"
 msgstr "查找成员"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Find a member of this server"
+msgstr "查找此服务器的成员"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -6129,9 +6144,10 @@ msgstr "GIF 和视频在你点按之前不会加载或播放。"
 msgid "GIFs aren't available yet"
 msgstr "GIF 暂不可用"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Gift from {giverName}. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Gift from {giverName}. Ends on {0}, nothing renews."
+msgstr "来自 {giverName} 的礼物。{0} 结束，不会自动续订。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Gifts"
@@ -6181,6 +6197,10 @@ msgstr "将服务器转让给他人，或删除服务器。"
 msgid "Give wing"
 msgstr "赠送羽翼"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Give Wings"
+msgstr "赠送羽翼"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
 msgstr "自动授予"
@@ -6197,9 +6217,11 @@ msgstr "账号满三年时自动授予。"
 msgid "Given by the Zrzur team to people who help others with support."
 msgstr "由 Zrzur 团队授予帮助他人解决问题的人。"
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Given by Zrzur. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Given by Zrzur. Ends on {0}, nothing renews."
+msgstr "由 Zrzur 赠送。{0} 到期，不会续订。"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
@@ -7365,6 +7387,10 @@ msgstr "允许 {role} 查看此频道"
 msgid "Let in"
 msgstr "放行"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let in again"
+msgstr "重新放行"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Let its commands be used in the server"
 msgstr "允许在服务器中使用它的命令"
@@ -7380,6 +7406,10 @@ msgstr "让新成员选择兴趣并获得身份组。"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Let people find and join your server. A moderator reviews every request, and you can take it off at any time."
 msgstr "让大家找到并加入你的服务器。每个申请都会由版主审核，你可以随时撤下。"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Let someone in"
+msgstr "允许某人进入"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Lets members invite their friends."
@@ -8455,6 +8485,10 @@ msgstr "混音带边框"
 msgid "Mode"
 msgstr "模式"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Moderate room"
+msgstr "管理房间"
+
 #: src/ui/discover/labels.ts
 msgid "Moderation"
 msgstr "管理"
@@ -8637,6 +8671,11 @@ msgstr "音符"
 msgid "Mute"
 msgstr "静音"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Mute {0} in this room"
+msgstr "在此房间将 {0} 静音"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Mute channel"
 msgstr "静音频道"
@@ -8668,6 +8707,10 @@ msgstr "静音音效板"
 #: src/voice/ui/ScreenStage.tsx
 msgid "Muted"
 msgstr "静音"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Muted here"
+msgstr "在此已静音"
 
 #: src/notifications/NotificationRows.tsx
 msgid "Muted until {time}"
@@ -9331,10 +9374,6 @@ msgstr "任何人都无法通过邀请、自定义链接或“发现”加入。
 msgid "Nobody chose this answer yet."
 msgstr "还没有人选择这个答案。"
 
-#: src/voice/ui/RoomControlsSheet.tsx
-msgid "Nobody found by that name."
-msgstr "没有找到这个名字的人。"
-
 #: src/ui/profile/MemberList.tsx
 msgid "Nobody here yet."
 msgstr "这里还没有人。"
@@ -9342,6 +9381,10 @@ msgstr "这里还没有人。"
 #: src/ui/settings/server/Channels.tsx
 msgid "Nobody in the room"
 msgstr "房间里没有人"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Nobody in this server by that name."
+msgstr "此服务器中没有叫这个名字的人。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "nobody until you switch it on. Then anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends."
@@ -10198,6 +10241,7 @@ msgstr "自有权限"
 
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Owner"
 msgstr "所有者"
 
@@ -10221,9 +10265,10 @@ msgstr "手柄环"
 msgid "Page background"
 msgstr "页面背景"
 
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Paid for a year. Ends on {end}, nothing renews."
-msgstr ""
+msgid "Paid for a year. Ends on {0}, nothing renews."
+msgstr "已支付一年。{0} 结束，不会自动续订。"
 
 #. placeholder {0}: name.toString()
 #: src/ui/discover/Cards.tsx
@@ -11361,7 +11406,6 @@ msgstr "此活动的提醒"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Remove"
 msgstr "移除"
 
@@ -11377,6 +11421,11 @@ msgstr "要移除“{0}”吗？"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "移除 {0}"
+
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Remove {0} from the room"
+msgstr "将 {0} 移出房间"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Remove {name} from this list"
@@ -11569,6 +11618,10 @@ msgstr "已从“发现”中移除"
 msgid "Removed from saved messages."
 msgstr "已从已保存消息中移除。"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Removed from the room"
+msgstr "已移出房间"
+
 #: src/ui/settings/auditText.ts
 msgid "removed the bot {bot}"
 msgstr "移除了机器人 {bot}"
@@ -11593,9 +11646,11 @@ msgstr "重命名表情"
 msgid "Rename session"
 msgstr "重命名会话"
 
+#. placeholder {0}: date(item.current_period_end)
+#. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
-msgid "Renews on {end}"
-msgstr ""
+msgid "Renews on {0}"
+msgstr "将于 {0} 续订"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Reopen"
@@ -12352,7 +12407,6 @@ msgstr "手写体"
 #: src/app/(app)/friends.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
-#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Search"
 msgstr "搜索"
 
@@ -12475,6 +12529,7 @@ msgid "Search, change roles, time out, kick or ban."
 msgstr "搜索、更改角色、禁言、踢出或封禁。"
 
 #: src/ui/settings/server/Overview.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Searching…"
 msgstr "正在搜索…"
 
@@ -13314,6 +13369,10 @@ msgstr "部分角色"
 msgid "someone"
 msgstr "某人"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Someone"
+msgstr "某人"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Someone may be at risk"
 msgstr "有人可能处于危险中"
@@ -13943,6 +14002,10 @@ msgstr "标签（至少选择一个）"
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "标签由 2–24 个字母、数字、- 或 _ 组成。"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Take back"
+msgstr "收回"
+
 #: src/ui/settings/user/Feather.tsx
 msgid "Take off"
 msgstr "取下"
@@ -14350,6 +14413,10 @@ msgstr "粘贴的文本已作为文件 message.txt 添加。"
 #: src/ui/invite/InviteCard.tsx
 msgid "The people who run it have paused invites for a while. Try the same link again later."
 msgstr "管理者暂时停用了邀请。请稍后再试同一链接。"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "The people you let in can join and see the room while it is locked or hidden."
+msgstr "你允许的人在房间锁定或隐藏时也能看到并加入。"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The permissions it was given when it was added, through its own role."
@@ -14817,6 +14884,10 @@ msgstr "此人的隐私设置不允许你向其发送好友请求。"
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "无法打开此个人资料,该账号可能已不存在。"
+
+#: src/voice/ui/Lobby.tsx
+msgid "This room is locked. Its owner can let you in."
+msgstr "此房间已锁定。房主可以让你进入。"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
@@ -15472,6 +15543,11 @@ msgstr "取消此频道的成人内容标记？"
 msgid "Unmute"
 msgstr "取消静音"
 
+#. placeholder {0}: nameOf(id)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Unmute {0} in this room"
+msgstr "在此房间取消 {0} 的静音"
+
 #: src/ui/app/ChannelMenu.tsx
 msgid "Unmute channel"
 msgstr "取消频道静音"
@@ -15547,11 +15623,6 @@ msgstr "不想要的性内容，或任何涉及未成年人的内容"
 #: src/ui/home/FirstScreen.tsx
 msgid "Up late, {name}?"
 msgstr "还没睡吗，{name}？"
-
-#. placeholder {0}: answer!.max_active_plus
-#: src/ui/inbox/RemindersScreen.tsx
-msgid "Up to {0} with Feather"
-msgstr "使用 Feather 最多 {0} 个"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -16940,6 +17011,11 @@ msgstr "你已被此服务器封禁。"
 #: src/ui/events/EventCard.tsx
 msgid "You are going"
 msgstr "你将参加"
+
+#. placeholder {0}: nameOf(owner ?? "")
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "You are moderating {0}'s room."
+msgstr "你正在管理 {0} 的房间。"
 
 #: src/chat/interactions/errorText.ts
 msgid "You are not allowed to do this."

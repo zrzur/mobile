@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { isPictureReady, readyPictures } from "./messagePictures";
 
@@ -13,32 +13,27 @@ import { isPictureReady, readyPictures } from "./messagePictures";
  */
 export function useSettled<T>(value: T, urls: string[], skip = false): T {
   const key = urls.join("\n");
-  // the pictures last shown whole
-  const [settled, setSettled] = useState(key);
-  const shown = useRef(value);
-  const had = settled ? settled.split("\n") : [];
+  // the value and pictures last shown whole
+  const [shown, setShown] = useState({ key, value });
+  const had = shown.key ? shown.key.split("\n") : [];
   const fresh = skip ? [] : urls.filter((url) => !had.includes(url) && !isPictureReady(url));
   const waiting = fresh.length > 0;
   const freshKey = fresh.join("\n");
 
-  useEffect(() => {
-    if (!waiting) {
-      shown.current = value;
-      setSettled(key);
-    }
-  }, [waiting, value, key]);
+  // nothing new to wait for: take the value at once (state adjusted while rendering, as React advises)
+  if (!waiting && (shown.key !== key || shown.value !== value)) setShown({ key, value });
 
   useEffect(() => {
     if (!freshKey) return;
     let live = true;
     void readyPictures(freshKey.split("\n")).then(() => {
-      if (live) setSettled(key);
+      if (live) setShown({ key, value });
     });
     return () => {
       live = false;
     };
-  }, [freshKey, key]);
+  }, [freshKey, key, value]);
 
   // while new pictures come: the last value shown whole
-  return waiting ? shown.current : value;
+  return waiting ? shown.value : value;
 }

@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
+import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
@@ -503,7 +504,7 @@ export function ListRow({
 function FlatRow({ icon, leading, title, onPress, danger, external, testID, selected }: { icon: IconName; leading?: ReactNode; title: string; onPress: () => void; danger?: boolean; external?: boolean; testID?: string; selected?: boolean }) {
   const { palette } = useTheme();
   return (
-    <Pressable
+    <HoverPress
       testID={testID}
       accessibilityRole={external ? "link" : "button"}
       accessibilityState={{ selected: !!selected }}
@@ -530,7 +531,7 @@ function FlatRow({ icon, leading, title, onPress, danger, external, testID, sele
           </>
         );
       }}
-    </Pressable>
+    </HoverPress>
   );
 }
 

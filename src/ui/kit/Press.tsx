@@ -196,3 +196,12 @@ export function PressableRow({
     </Hover>
   );
 }
+
+/**
+ * A Pressable whose `style` and `children` may read `hovered` (an iPad
+ * pointer or mouse over it), with no press animation. React Native's own
+ * Pressable has no hover state on iPadOS and no `hovered` in its types.
+ */
+export function HoverPress(props: PressProps) {
+  return <PressScale scale={1} {...props} />;
+}

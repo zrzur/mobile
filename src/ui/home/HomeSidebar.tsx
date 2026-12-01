@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { type Href, usePathname } from "expo-router";
 import { memo, type ReactNode, useCallback, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields } from "@/client/hooks";
@@ -22,7 +22,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { openExternal } from "@/ui/kit/openLink";
-import { PressableRow } from "@/ui/kit/Press";
+import { HoverPress, PressableRow } from "@/ui/kit/Press";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { AText } from "@/ui/kit/Text";
 import { statusLine } from "@/ui/profile/logic";
@@ -311,7 +311,7 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
         <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">
           {t`Direct messages`}
         </AText>
-        <Pressable
+        <HoverPress
           testID="conversations-new-group"
           accessibilityRole="button"
           accessibilityLabel={t`Create a new group`}
@@ -321,7 +321,7 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
           style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center", borderRadius: radius.xs }}
         >
           {({ hovered, pressed }) => <Icon name="plus" size="lg" color={hovered || pressed ? palette.fg : palette.muted} />}
-        </Pressable>
+        </HoverPress>
       </View>
       {ready && ids.length === 0 ? (
         <AText variant="captionLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 18 }}>

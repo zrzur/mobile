@@ -8,6 +8,7 @@ import { longDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { radius } from "@/theme/tokens";
 import { RowGroup, SearchField } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
@@ -243,7 +244,7 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
                 accessibilityState={{ checked: on }}
                 onPress={() => setTarget(server.id)}
                 testID={`feather-place-server-${server.id}`}
-                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: 8, backgroundColor: on ? palette.navSelected : "transparent" }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: radius.row, backgroundColor: on ? palette.navSelected : "transparent" }}
               >
                 <Avatar url={server.iconURL} name={server.name} size={28} square />
                 <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
