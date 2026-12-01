@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/build-android.yml",
-      "sha256": "561ba8889aecb6c9c40bf684d40224a910505e0d464263d3e8b4f5382499bbab",
-      "bytes": 9402,
+      "sha256": "c20e6eb94b8b3b634d39e7992c0c3737a2aad9ba808cd61622da48d89881ef3c",
+      "bytes": 9544,
       "category": "reviewed-build-and-ci"
     },
     {
