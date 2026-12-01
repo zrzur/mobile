@@ -840,6 +840,10 @@ msgstr "تُرسَل نسخة إلى المكان الذي تختاره، ولا
 msgid "A copy of your data"
 msgstr "نسخة من بياناتك"
 
+#: src/ui/settings/user/Profile.tsx
+msgid "A creator's design"
+msgstr "تصميم من صانع"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "a former member"
 msgstr "عضو سابق"
@@ -849,8 +853,8 @@ msgid "A forum has at most {MAX_TAGS} tags."
 msgstr "يضم المنتدى {MAX_TAGS} وسمًا على الأكثر."
 
 #: src/ui/settings/user/Profile.tsx
-msgid "A frame around your avatar. All of them are free."
-msgstr "إطار حول صورتك الرمزية. جميعها مجانية."
+msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
+msgstr "إطار حول صورتك الرمزية من صنع مبدعي زرزور. كلها مجانية."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -1466,7 +1470,7 @@ msgstr "العنوان أو الرابط"
 #. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
 msgid "Adds {0} to your message."
-msgstr ""
+msgstr "يضيف {0} إلى رسالتك."
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -1907,10 +1911,6 @@ msgstr "موسم المشمش"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Aquarius"
 msgstr "الدلو"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Arab countries"
-msgstr "الدول العربية"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Arabic insults"
@@ -3986,10 +3986,6 @@ msgstr "محتسب منذ {date}."
 msgid "Counters"
 msgstr "العدادات"
 
-#: src/ui/settings/user/Profile.tsx
-msgid "Countries"
-msgstr "الدول"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Cover"
 msgstr "الغلاف"
@@ -4612,6 +4608,10 @@ msgstr "التصاميم"
 #: src/ui/designs/parts.tsx
 msgid "Designs couldn't be loaded"
 msgstr "تعذّر تحميل التصاميم"
+
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Designs couldn't be loaded. Check your connection and try again."
+msgstr "تعذّر تحميل التصاميم. تحقّق من اتصالك وحاول مرة أخرى."
 
 #: src/ui/designs/Wall.tsx
 msgid "Designs made by the community appear here as soon as a creator publishes one."
@@ -12582,6 +12582,10 @@ msgstr "مشكلة أمنية (خاصة)"
 msgid "See all"
 msgstr "عرض الكل"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "See all designs"
+msgstr "عرض كل التصاميم"
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "See everything coming up"
 msgstr "اعرض كل القادم"
@@ -14573,10 +14577,6 @@ msgstr "إبداعاته"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "السمة"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Themes"
-msgstr "سمات"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "There is no channel where you can manage webhooks."
@@ -17450,6 +17450,10 @@ msgstr "نسختك قيد التجهيز. تتحدّث هذه الصفحة تل�
 msgid "Your copy is ready"
 msgstr "نسختك جاهزة"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Your design"
+msgstr "تصميمك"
+
 #: src/ui/designs/hooks.ts
 msgid "Your design could be here"
 msgstr "قد يكون تصميمك هنا"
@@ -17514,10 +17518,6 @@ msgstr "رسالتك"
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."
 msgstr "صارت رسالتك ملف message.txt."
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Your nameplate shows behind your name in member lists."
-msgstr "تظهر لوحة اسمك خلف اسمك في قوائم الأعضاء."
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -17631,10 +17631,6 @@ msgstr "يوسف"
 #: src/ui/designs/labels.ts
 msgid "Zaid"
 msgstr "زيد"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Zodiac"
-msgstr "الأبراج"
 
 #: src/ui/auth/AuthPage.tsx
 #: src/ui/settings/UserSettingsList.tsx

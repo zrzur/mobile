@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { useState } from "react";
-import { Pressable, type TextStyle, View } from "react-native";
+import { ActivityIndicator, Pressable, type TextStyle, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { SearchField, Sheet } from "@/ui/app/parts";
@@ -12,15 +12,20 @@ import { Button } from "@/ui/kit/Button";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { SmallButton } from "../parts";
-import { HEX, NAME_FONTS, NAME_GRADIENTS, NAME_SOLIDS, THEME_MAIN_DEFAULT, THEME_PRESETS, THEME_SECOND_DEFAULT, decorationArt, isCommunityRef } from "./profile-catalog";
+import { HEX, NAME_FONTS, NAME_GRADIENTS, NAME_SOLIDS, THEME_MAIN_DEFAULT, THEME_PRESETS, THEME_SECOND_DEFAULT, isCommunityRef } from "./profile-catalog";
 import { useLookLabels } from "./profile-labels";
+import { communityStillUrl } from "@/ui/designs/style";
+import { useCdn } from "@/ui/invite/media";
 import { colourKind } from "./profile-logic";
 import { TextButton } from "./profile-parts";
 import { radius } from "@/theme/tokens";
 
 /** An avatar with its decoration drawn around it (art 150 % of the avatar) */
-export function DecoratedAvatar({ url, name, size, decoration }: { url?: string; name?: string; size: number; decoration?: string }) {
-  const art = decoration && !isCommunityRef(decoration) ? decorationArt(decoration) : undefined;
+export function DecoratedAvatar({ url, name, size, decoration, file }: { url?: string; name?: string; size: number; decoration?: string; file?: string }) {
+  const cdn = useCdn();
+  // a creator's decoration: one still frame from the media server. Zrzur ships none of its
+  // own any more: an old built-in value leaves the avatar as it is (web AvatarDecoration)
+  const art = isCommunityRef(decoration) ? communityStillUrl(cdn, file) : undefined;
   const outer = Math.round(size * 1.5);
   return (
     <View style={{ width: size, height: size }}>
@@ -82,6 +87,8 @@ export function LookPickerSheet({
   onApply,
   onClose,
   testID,
+  loading,
+  extra,
 }: {
   title: string;
   description?: string;
@@ -97,6 +104,10 @@ export function LookPickerSheet({
   onApply: (id: string | undefined) => void;
   onClose: () => void;
   testID?: string;
+  /** the list is still coming (placeholders, not "nothing matches") */
+  loading?: boolean;
+  /** under the list, above the buttons (a link to the whole gallery) */
+  extra?: React.ReactNode;
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -169,7 +180,11 @@ export function LookPickerSheet({
         </AText>
       </View>
       {!q ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{tileButton({ id: undefined, label: noneLabel })}</View> : null}
-      {shown.length === 0 ? (
+      {loading && shown.length === 0 ? (
+        <View testID={testID ? `${testID}-loading` : undefined} style={{ paddingVertical: 24, alignItems: "center" }}>
+          <ActivityIndicator color={palette.accent} />
+        </View>
+      ) : shown.length === 0 ? (
         <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 24 }}>
           {emptyText}
         </AText>
@@ -194,6 +209,7 @@ export function LookPickerSheet({
           {note}
         </AText>
       ) : null}
+      {extra}
       <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>
         <TextButton label={t`Cancel`} onPress={onClose} />
         <SmallButton primary label={t`Apply`} disabled={chosen === value} onPress={() => onApply(chosen)} testID={testID ? `${testID}-apply` : undefined} />

@@ -9,7 +9,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { BadgeMark as BadgeArt } from "@/ui/profile/parts";
 
 import { InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
 import { BugReportSheet } from "./Feedback";
@@ -28,26 +28,14 @@ type MyBadges = {
   privileged: boolean;
 };
 
-/** A badge mark: its two colours round a medal (the web's art lives in SVG) */
+/**
+ * A badge mark: the badge's own art (web BadgeGlyph, the same pins the
+ * profile shows). `quiet` (a hidden or not yet earned badge) dims it.
+ */
 function BadgeMark({ meta, size, quiet }: { meta: BadgeMeta | undefined; size: number; quiet?: boolean }) {
-  const { palette } = useTheme();
-  const [a, b] = meta?.colours ?? [palette.tonal, palette.tonal];
   return (
-    <View
-      // badge-art: the badge's own two colours (artwork, not theme tokens)
-      testID="badge-art"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size * 0.3,
-        backgroundColor: quiet ? palette.tonal : a,
-        borderWidth: Math.max(2, Math.round(size / 14)),
-        borderColor: quiet ? palette.borderStrong : b,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Icon name="medal" size={Math.round(size * 0.55)} color={quiet ? palette.muted : palette.onOverlay} />
+    <View testID="badge-art" style={{ width: size, height: size, opacity: quiet ? 0.45 : 1 }}>
+      <BadgeArt id={meta?.id ?? ""} size={size} />
     </View>
   );
 }

@@ -437,7 +437,8 @@ export function PollCreateSheet({
         </FormScope>
       </ScrollView>
 
-      <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8 }}>
+      {/* a line over the buttons: words scrolled under them read as cut off without it */}
+      <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
         {banner ? (
           <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
             <Icon name="warning-circle" size="md" color={palette.danger} />

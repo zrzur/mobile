@@ -6,7 +6,10 @@ export type LookStyle = {
   name_font?: string;
   name_colour?: string[];
   decoration?: string;
+  /** a creator's decoration (`c:<id>`): its image */
+  decoration_file?: string;
   nameplate?: string;
+  nameplate_file?: string;
   effect?: string;
   effect_file?: string;
 };
@@ -20,7 +23,7 @@ export function cleanStyle(style: Record<string, unknown> | null | undefined): L
   if (theme.length) out.theme = theme;
   const name = colours(style.name_colour);
   if (name.length) out.name_colour = name;
-  for (const key of ["name_font", "decoration", "nameplate", "effect", "effect_file"] as const) {
+  for (const key of ["name_font", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const) {
     const v = style[key];
     if (typeof v === "string" && v && !(key === "name_font" && v === "default")) out[key] = v;
   }
@@ -250,7 +253,7 @@ export function humanSize(bytes: number): string {
   return `${bytes} B`;
 }
 
-const LOOK_KEYS = ["theme", "name_font", "name_colour", "decoration", "nameplate", "effect", "effect_file"] as const;
+const LOOK_KEYS = ["theme", "name_font", "name_colour", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const;
 
 /**
  * The whole style to send when the Look changed. The server keeps the style
@@ -266,9 +269,9 @@ export function mergeStyle(full: Record<string, unknown>, saved: LookStyle, draf
     if (same) continue;
     if (next[key] === undefined) delete out[key];
     else out[key] = next[key];
-    // a changed decoration or nameplate leaves its old design file behind
-    if (key === "decoration") delete out.decoration_file;
-    if (key === "nameplate") delete out.nameplate_file;
+    // a changed decoration or nameplate leaves its old design file behind (a new one comes with it)
+    if (key === "decoration" && !next.decoration_file) delete out.decoration_file;
+    if (key === "nameplate" && !next.nameplate_file) delete out.nameplate_file;
   }
   return out;
 }

@@ -840,6 +840,10 @@ msgstr "Une copie part à l’endroit que tu choisis. Aucune personne mentionné
 msgid "A copy of your data"
 msgstr ""
 
+#: src/ui/settings/user/Profile.tsx
+msgid "A creator's design"
+msgstr "Un design de créateur"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "a former member"
 msgstr "un ancien membre"
@@ -849,8 +853,8 @@ msgid "A forum has at most {MAX_TAGS} tags."
 msgstr "Un forum peut avoir au maximum {MAX_TAGS} étiquettes."
 
 #: src/ui/settings/user/Profile.tsx
-msgid "A frame around your avatar. All of them are free."
-msgstr "Un cadre autour de ton avatar. Ils sont tous gratuits."
+msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
+msgstr "Un cadre autour de ton avatar, créé par les créateurs de Zrzur. Tous sont gratuits."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -1466,7 +1470,7 @@ msgstr "Adresse ou lien"
 #. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
 msgid "Adds {0} to your message."
-msgstr ""
+msgstr "Ajoute {0} à ton message."
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -1907,10 +1911,6 @@ msgstr "Saison des abricots"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Aquarius"
 msgstr "Verseau"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Arab countries"
-msgstr "Pays arabes"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Arabic insults"
@@ -3986,10 +3986,6 @@ msgstr "Compté depuis le {date}."
 msgid "Counters"
 msgstr "Compteurs"
 
-#: src/ui/settings/user/Profile.tsx
-msgid "Countries"
-msgstr "Pays"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Cover"
 msgstr "Couverture"
@@ -4612,6 +4608,10 @@ msgstr "Designs"
 #: src/ui/designs/parts.tsx
 msgid "Designs couldn't be loaded"
 msgstr "Impossible de charger les designs"
+
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Designs couldn't be loaded. Check your connection and try again."
+msgstr "Impossible de charger les designs. Vérifie ta connexion et réessaie."
 
 #: src/ui/designs/Wall.tsx
 msgid "Designs made by the community appear here as soon as a creator publishes one."
@@ -12582,6 +12582,10 @@ msgstr "Problème de sécurité (privé)"
 msgid "See all"
 msgstr "Tout voir"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "See all designs"
+msgstr "Voir tous les designs"
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "See everything coming up"
 msgstr "Voir tout ce qui arrive"
@@ -14573,10 +14577,6 @@ msgstr "Leurs créations"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "Thème"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Themes"
-msgstr "Thèmes"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "There is no channel where you can manage webhooks."
@@ -17450,6 +17450,10 @@ msgstr "Votre copie est en préparation. Cette page se met à jour toute seule."
 msgid "Your copy is ready"
 msgstr "Votre copie est prête"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Your design"
+msgstr "Ton design"
+
 #: src/ui/designs/hooks.ts
 msgid "Your design could be here"
 msgstr "Ton design pourrait être ici"
@@ -17514,10 +17518,6 @@ msgstr "Votre message"
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."
 msgstr "Ton message est devenu le fichier message.txt."
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Your nameplate shows behind your name in member lists."
-msgstr "Votre plaque de nom s'affiche derrière votre nom dans les listes de membres."
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -17631,10 +17631,6 @@ msgstr "Yusuf"
 #: src/ui/designs/labels.ts
 msgid "Zaid"
 msgstr "Zaid"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Zodiac"
-msgstr "Zodiaque"
 
 #: src/ui/auth/AuthPage.tsx
 #: src/ui/settings/UserSettingsList.tsx

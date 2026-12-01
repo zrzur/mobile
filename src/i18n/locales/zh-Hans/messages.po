@@ -840,6 +840,10 @@ msgstr "副本会发送到你选择的位置。被提及的人不会收到通知
 msgid "A copy of your data"
 msgstr ""
 
+#: src/ui/settings/user/Profile.tsx
+msgid "A creator's design"
+msgstr "创作者的设计"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "a former member"
 msgstr "前成员"
@@ -849,8 +853,8 @@ msgid "A forum has at most {MAX_TAGS} tags."
 msgstr "论坛最多可设置 {MAX_TAGS} 个标签。"
 
 #: src/ui/settings/user/Profile.tsx
-msgid "A frame around your avatar. All of them are free."
-msgstr "头像周围的边框。全部免费。"
+msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
+msgstr "由 Zrzur 创作者制作的头像框。全部免费。"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -1466,7 +1470,7 @@ msgstr "地址或链接"
 #. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
 msgid "Adds {0} to your message."
-msgstr ""
+msgstr "在你的消息中添加 {0}。"
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -1907,10 +1911,6 @@ msgstr "杏子季"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Aquarius"
 msgstr "水瓶座"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Arab countries"
-msgstr "阿拉伯国家"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Arabic insults"
@@ -3986,10 +3986,6 @@ msgstr "自 {date} 起统计。"
 msgid "Counters"
 msgstr "计数器"
 
-#: src/ui/settings/user/Profile.tsx
-msgid "Countries"
-msgstr "国家"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Cover"
 msgstr "封面"
@@ -4612,6 +4608,10 @@ msgstr "设计"
 #: src/ui/designs/parts.tsx
 msgid "Designs couldn't be loaded"
 msgstr "无法加载设计"
+
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Designs couldn't be loaded. Check your connection and try again."
+msgstr "无法加载设计。请检查网络连接后重试。"
 
 #: src/ui/designs/Wall.tsx
 msgid "Designs made by the community appear here as soon as a creator publishes one."
@@ -12582,6 +12582,10 @@ msgstr "安全问题(私密)"
 msgid "See all"
 msgstr "查看全部"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "See all designs"
+msgstr "查看所有设计"
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "See everything coming up"
 msgstr "查看所有即将到来的活动"
@@ -14572,10 +14576,6 @@ msgstr "他们的作品"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
-msgstr "主题"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Themes"
 msgstr "主题"
 
 #: src/ui/settings/server/Webhooks.tsx
@@ -17450,6 +17450,10 @@ msgstr "你的副本正在准备中。此页面会自动更新。"
 msgid "Your copy is ready"
 msgstr "你的副本已准备好"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Your design"
+msgstr "你的设计"
+
 #: src/ui/designs/hooks.ts
 msgid "Your design could be here"
 msgstr "你的设计可以出现在这里"
@@ -17514,10 +17518,6 @@ msgstr "你的消息"
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."
 msgstr "你的消息已转为文件 message.txt。"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Your nameplate shows behind your name in member lists."
-msgstr "你的铭牌会显示在成员列表中你的名字后面。"
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -17631,10 +17631,6 @@ msgstr "优素福"
 #: src/ui/designs/labels.ts
 msgid "Zaid"
 msgstr "扎伊德"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Zodiac"
-msgstr "星座"
 
 #: src/ui/auth/AuthPage.tsx
 #: src/ui/settings/UserSettingsList.tsx

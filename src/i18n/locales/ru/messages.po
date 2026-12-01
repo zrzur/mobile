@@ -840,6 +840,10 @@ msgstr "Копия уйдёт туда, куда ты выберешь. Упом
 msgid "A copy of your data"
 msgstr ""
 
+#: src/ui/settings/user/Profile.tsx
+msgid "A creator's design"
+msgstr "Дизайн автора"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "a former member"
 msgstr "бывший участник"
@@ -849,8 +853,8 @@ msgid "A forum has at most {MAX_TAGS} tags."
 msgstr "В форуме может быть не больше {MAX_TAGS} тегов."
 
 #: src/ui/settings/user/Profile.tsx
-msgid "A frame around your avatar. All of them are free."
-msgstr "Рамка вокруг вашего аватара. Все они бесплатны."
+msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
+msgstr "Рамка вокруг аватара от авторов Zrzur. Все бесплатные."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -1466,7 +1470,7 @@ msgstr "Адрес или ссылка"
 #. placeholder {0}: command.face
 #: src/chat/Suggestions.tsx
 msgid "Adds {0} to your message."
-msgstr ""
+msgstr "Добавляет {0} к сообщению."
 
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/assistantWords.ts
@@ -1907,10 +1911,6 @@ msgstr "Сезон абрикосов"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Aquarius"
 msgstr "Водолей"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Arab countries"
-msgstr "Арабские страны"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Arabic insults"
@@ -3986,10 +3986,6 @@ msgstr "Считается с {date}."
 msgid "Counters"
 msgstr "Счётчики"
 
-#: src/ui/settings/user/Profile.tsx
-msgid "Countries"
-msgstr "Страны"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Cover"
 msgstr "Обложка"
@@ -4612,6 +4608,10 @@ msgstr "Дизайны"
 #: src/ui/designs/parts.tsx
 msgid "Designs couldn't be loaded"
 msgstr "Не удалось загрузить дизайны"
+
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Designs couldn't be loaded. Check your connection and try again."
+msgstr "Не удалось загрузить дизайны. Проверьте подключение и попробуйте снова."
 
 #: src/ui/designs/Wall.tsx
 msgid "Designs made by the community appear here as soon as a creator publishes one."
@@ -12582,6 +12582,10 @@ msgstr "Проблема безопасности (приватно)"
 msgid "See all"
 msgstr "Смотреть все"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "See all designs"
+msgstr "Все дизайны"
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "See everything coming up"
 msgstr "Смотреть всё предстоящее"
@@ -14573,10 +14577,6 @@ msgstr "Их творения"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "Тема"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Themes"
-msgstr "Темы"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "There is no channel where you can manage webhooks."
@@ -17450,6 +17450,10 @@ msgstr "Ваша копия готовится. Эта страница обно
 msgid "Your copy is ready"
 msgstr "Ваша копия готова"
 
+#: src/ui/settings/user/lookShelf.tsx
+msgid "Your design"
+msgstr "Ваш дизайн"
+
 #: src/ui/designs/hooks.ts
 msgid "Your design could be here"
 msgstr "Здесь мог бы быть ваш дизайн"
@@ -17514,10 +17518,6 @@ msgstr "Ваше сообщение"
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."
 msgstr "Ваше сообщение превращено в файл message.txt."
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Your nameplate shows behind your name in member lists."
-msgstr "Ваша плашка имени отображается за вашим именем в списках участников."
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -17631,10 +17631,6 @@ msgstr "Юсуф"
 #: src/ui/designs/labels.ts
 msgid "Zaid"
 msgstr "Зайд"
-
-#: src/ui/settings/user/Profile.tsx
-msgid "Zodiac"
-msgstr "Зодиак"
 
 #: src/ui/auth/AuthPage.tsx
 #: src/ui/settings/UserSettingsList.tsx
