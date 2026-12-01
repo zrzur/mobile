@@ -16,6 +16,7 @@ import { type DetailsTab, centredScrollX, detailsTabs, pickTab, stripOffset } fr
 import { FindsList } from "@/ui/search/FindsList";
 import { PinsList } from "@/ui/search/PinsList";
 import { GroupMemberList, MemberList } from "@/ui/profile/MemberList";
+import { SearchBox } from "@/ui/threads/ChannelHeaderActions";
 import { ThreadsList } from "@/ui/threads/ThreadsList";
 import { radius } from "@/theme/tokens";
 
@@ -146,6 +147,10 @@ export default function ChannelDetails() {
 
   const header = (
     <View>
+      {/* the way in to message search: the phone header's Search opens this page */}
+      <View style={{ paddingHorizontal: 14, paddingTop: 4, paddingBottom: 10 }}>
+        <SearchBox full testID="details-search" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id } })} />
+      </View>
       {/* web Head: 4 px under the top bar, 18 px in, 14 px above the tabs */}
       <View style={{ paddingTop: 4, paddingHorizontal: 18, paddingBottom: 14, gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
@@ -230,8 +235,6 @@ export default function ChannelDetails() {
       <View style={{ minHeight: 64, paddingTop: 8, paddingHorizontal: 6, flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: palette.frame }}>
         <TopButton testID="header-back" icon="arrow-left" label={t`Back`} onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
         <View style={{ flex: 1 }} />
-        {/* web: the channel's own search, in this channel */}
-        <TopButton testID="details-search" icon="magnifying-glass" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id } })} />
         {head && head.type !== "SavedMessages" ? <TopButton testID="details-notifications" icon="bell" label={t`Notifications`} onPress={() => setBell(true)} /> : null}
         {head?.canSettings ? (
           <TopButton testID="channel-details-settings" icon="gear-six" label={t`Channel settings`} onPress={() => router.push({ pathname: "/channel-settings/[id]", params: { id } })} />

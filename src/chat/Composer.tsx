@@ -49,7 +49,6 @@ import { radius } from "@/theme/tokens";
 import { isRTL } from "@/ui/kit/direction";
 
 import { FlockDots } from "./FlockDots";
-import { useLayoutKind } from "@/ui/app/useWide";
 
 /** web zRiseIn: the typing line rises 4 px into place, 160 ms */
 const riseIn = new Keyframe({
@@ -95,17 +94,16 @@ function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: bo
         if (sendOn) fly();
         onSend();
       }}
-      hitSlop={4}
-      style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
+      style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
     >
       {({ pressed }) => (
-        // a round 34 px button that fills with the accent only when there is something to send
+        // web: the 40 px button fills with the accent only when there is something to send
         <Animated.View
           style={[
             {
-              width: 34,
-              height: 34,
-              borderRadius: radius.full,
+              width: 40,
+              height: 40,
+              borderRadius: radius.md,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: sendOn || saving ? (pressed ? palette.accentPressed : palette.accent) : "transparent",
@@ -118,7 +116,7 @@ function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: bo
             <ActivityIndicator size="small" color={palette.onAccent} />
           ) : (
             <Animated.View style={flight}>
-              <Icon name={editing ? "check" : "paper-plane-tilt"} size="menu" color={sendOn ? palette.onAccent : palette.iconMuted} />
+              <Icon name={editing ? "check" : "paper-plane-tilt"} size="xl" color={sendOn ? palette.onAccent : palette.iconMuted} />
             </Animated.View>
           )}
         </Animated.View>
@@ -1077,11 +1075,10 @@ export function Composer({
   const visible = window.height - insets.top - (keyboardHeight || (adding ? panelH + bottomInset : 0));
   const maxInput = Math.max(44, Math.floor(visible * (crowded ? 0.2 : 0.4)) - 16);
   const sendOn = ready;
-  const layoutKind = useLayoutKind();
-  // nothing typed or attached: the microphone instead of Send (web draftEmpty), on a tablet only. A
-  // phone keeps Send in its place and records from the "+" panel's Voice message (web Composition:
-  // the inline microphone is `!phone`; the phone's send button stays), whatever the server's voice_clips
-  const idle = layoutKind !== "phone" && !!idleButton && !text.trim() && !files.length && !editing && !saving;
+  // nothing typed or attached: the microphone beside the emoji instead of Send (web draftEmpty),
+  // on phones too (owner, 2026-12-01: recording sits with the box's other icons); Send comes back
+  // with the first letter
+  const idle = !!idleButton && !text.trim() && !files.length && !editing && !saving;
   const replySelf = mode?.kind === "reply" && mode.message.authorId === client.user?.id;
   const showPasteChip = focused && clipboardImage && !pasteHidden && !text && !files.length && !!rules?.upload && !editing;
 
@@ -1177,19 +1174,21 @@ export function Composer({
             accessibilityElementsHidden={!!replacement}
             style={{
               opacity: replacement ? 0 : 1,
-              // a phone's message box (owner, 2026-12-01: the 56 px dock looked big and
-              // uneven): a 44 px pill, 40 px slots with 20 px icons, a round Send; it
-              // grows with the text and keeps its round ends
-              minHeight: 44,
-              paddingVertical: 1,
-              paddingHorizontal: 2,
-              borderRadius: radius.composer,
+              // web: 56 px dock, 7 px padding, 40 px icon slots; here 44 px tap boxes
+              minHeight: 56,
+              paddingVertical: 5,
+              paddingHorizontal: 5,
+              borderRadius: radius.card,
               borderWidth: 1,
-              borderColor: focused ? palette.borderStrong : palette.borderSoft,
+              borderColor: focused ? palette.accent : palette.borderSoft,
               backgroundColor: palette.field,
               flexDirection: "row",
               alignItems: "flex-end",
-              gap: 0,
+              gap: 2,
+              shadowColor: palette.shadow,
+              shadowOpacity: palette.dark ? 0.25 : 0.08,
+              shadowRadius: 12,
+              shadowOffset: { width: 0, height: 4 },
             }}
           >
             {blocked ? (
@@ -1220,10 +1219,9 @@ export function Composer({
                         input.current?.focus();
                       } else openPanel();
                     }}
-                    hitSlop={4}
-                    style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
                   >
-                    <Icon name="plus" size="lg" color={palette.iconMuted} />
+                    <Icon name="plus" size="xl" color={palette.iconMuted} />
                   </Pressable>
                 ) : (
                   <View style={{ width: 8 }} />
@@ -1257,9 +1255,9 @@ export function Composer({
                   style={{
                     flex: 1,
                     maxHeight: maxInput,
-                    minHeight: 40,
-                    paddingTop: 10,
-                    paddingBottom: 10,
+                    minHeight: 44,
+                    paddingTop: 12,
+                    paddingBottom: 12,
                     paddingHorizontal: 4,
                     fontSize: 16,
                     lineHeight: 20,
@@ -1279,10 +1277,9 @@ export function Composer({
                       haptics.selection();
                       openCommands();
                     }}
-                    hitSlop={4}
-                    style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                   >
-                    <Icon name="terminal" size="lg" color={palette.iconMuted} />
+                    <Icon name="terminal" size="xl" color={palette.iconMuted} />
                   </Pressable>
                 ) : null}
                 <Pressable
@@ -1294,10 +1291,9 @@ export function Composer({
                     holdSpace();
                     setEmoji(true);
                   }}
-                  hitSlop={4}
-                  style={{ width: 40, height: 40, alignItems: "center", justifyContent: "center" }}
+                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                 >
-                  <Icon name="smiley" size="lg" color={palette.iconMuted} />
+                  <Icon name="smiley" size="xl" color={palette.iconMuted} />
                 </Pressable>
                 <View style={{ alignItems: "center" }}>
                   {length.show ? (

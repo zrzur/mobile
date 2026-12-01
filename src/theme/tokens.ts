@@ -30,8 +30,6 @@ export const radius = {
   lg: 14,
   /** server icons, big tiles, folders */
   tile: 16,
-  /** the phone's message box: half its 44 px resting height, round ends that stay round when it grows */
-  composer: 22,
   /** sheets, dialogs and floating bars */
   xl: 20,
   /** the phone tab bar capsule and other large capsules */

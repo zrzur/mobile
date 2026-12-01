@@ -134,8 +134,9 @@ export function ChannelHeaderActions({
   return (
     <View style={{ flexDirection: "row", alignItems: "center" }}>
       {members}
-      <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id: channelId } })} />
-      {canListThreads ? <HeaderButton testID="header-threads" icon="chat-circle" label={t`Threads`} onPress={() => details("threads")} /> : null}
+      {/* phones (owner, 2026-12-01): only Search and More. Search opens the channel's
+          page: message search on top, then members, media, pins, threads, links, files */}
+      <HeaderButton testID="header-search" icon="magnifying-glass" label={t`Search`} onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id: channelId } })} />
       {rows.length ? (
         <>
           <HeaderButton testID="header-more" icon="dots-three" label={t`More`} onPress={() => setMore(true)} />
@@ -149,24 +150,27 @@ export function ChannelHeaderActions({
   );
 }
 
-/** The header's search on a desktop-wide window: a field that opens the search page (web SearchBox) */
-function SearchBox({ label, onPress }: { label: string; onPress: () => void }) {
+/**
+ * A field that opens the search page (web SearchBox): 200 px in a desktop-wide
+ * header; `full` fills its row, 40 px high (the channel page on a phone)
+ */
+export function SearchBox({ label, onPress, full, testID = "header-search" }: { label: string; onPress: () => void; full?: boolean; testID?: string }) {
   const { palette } = useTheme();
   return (
     <HoverPress
-      testID="header-search"
+      testID={testID}
       accessibilityRole="search"
       accessibilityLabel={label}
       onPress={onPress}
       // 44 px to tap, the 32 px field drawn inside
-      style={{ minHeight: 44, justifyContent: "center", marginStart: 4 }}
+      style={{ minHeight: 44, justifyContent: "center", marginStart: full ? 0 : 4 }}
     >
       {({ hovered }) => (
         <View
           style={{
-            width: 200,
-            height: 32,
-            paddingHorizontal: 10,
+            width: full ? "100%" : 200,
+            height: full ? 40 : 32,
+            paddingHorizontal: full ? 12 : 10,
             borderRadius: radius.md,
             borderWidth: 1,
             borderColor: hovered ? palette.borderStrong : palette.borderSubtle,
