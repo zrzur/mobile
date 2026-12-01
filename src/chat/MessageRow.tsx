@@ -760,7 +760,6 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
               ) : null}
               <ForwardedFrame origin={f.forwarded} serverId={serverId}>
                 {f.content && !f.hideContent ? <MessageContent content={f.content} serverId={serverId} /> : null}
-                <MessageBlocks message={message} serverId={serverId} selfId={selfId} />
                 {f.files.length ? (
                   <Attachments
                     files={f.files}
@@ -779,6 +778,9 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 ) : null}
                 <MessageExtras message={message} onOpenLink={openLink} onOpenImage={openImage} onLongPress={selecting ? undefined : () => onLongPress(message)} />
               </ForwardedFrame>
+              {/* a bot's buttons and menus under its cards, as on the web (Message.tsx: text,
+                  files, embeds, poll, then MessageComponents); they were drawn above the cards */}
+              <MessageBlocks message={message} serverId={serverId} selfId={selfId} />
               <Reactions message={message} selfId={selfId} serverId={serverId} onAdd={selecting ? undefined : onAddReaction} />
               {f.channelId ? <ThreadChip channelId={f.channelId} messageId={id} /> : null}
             </View>
