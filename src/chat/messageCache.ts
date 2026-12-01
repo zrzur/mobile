@@ -66,8 +66,14 @@ let folder: Directory | undefined;
 const dir = () => (folder ??= new Directory(Paths.document, FOLDER));
 const fileIn = (name: string) => new File(dir(), name);
 
-async function readJson(file: File): Promise<unknown> {
+/**
+ * Read a JSON file; `open` makes the File inside the try, because the folder
+ * itself can throw where there is no file system (the web build: Paths.document
+ * is not available there)
+ */
+async function readJson(open: () => File): Promise<unknown> {
   try {
+    const file = open();
     if (!file.exists) return undefined;
     return JSON.parse(await file.text());
   } catch {
@@ -119,11 +125,11 @@ let generation = 0;
 
 async function readIndex(): Promise<Index> {
   const at = generation;
-  const saved = await readJson(fileIn(INDEX));
+  const saved = await readJson(() => fileIn(INDEX));
   if (saved !== undefined) return cleanIndex(saved);
   // the old single file: split it into the folder once, then remove it
-  const legacyFile = new File(Paths.document, LEGACY);
-  const legacy = cleanLegacy(await readJson(legacyFile));
+  let legacyFile: File | undefined;
+  const legacy = cleanLegacy(await readJson(() => (legacyFile = new File(Paths.document, LEGACY))));
   // signed out meanwhile: the clear has removed it
   if (at !== generation) return empty();
   const kept = pruneChannels(legacy.channels);
@@ -135,7 +141,7 @@ async function readIndex(): Promise<Index> {
   }
   if (Object.keys(next.channels).length) writeSoon(INDEX, () => index ?? next, 0);
   try {
-    if (legacyFile.exists) legacyFile.delete();
+    if (legacyFile?.exists) legacyFile.delete();
   } catch {
     // read again next time; harmless
   }
@@ -159,7 +165,7 @@ export async function cachedPage(owner: string, channelId: string): Promise<RawP
   const known = pages.get(channelId);
   if (known) return known;
   const at = generation;
-  const page = await readJson(fileIn(pageFileName(channelId)));
+  const page = await readJson(() => fileIn(pageFileName(channelId)));
   if (at !== generation || !isPage(page) || !index?.channels[channelId]) return undefined;
   pages.set(channelId, page);
   return page;
