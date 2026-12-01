@@ -99,12 +99,7 @@ function YouHeader({ user, onEdit }: { user: User; onEdit: () => void }) {
   };
   return (
     <View testID="you-profile" style={{ marginHorizontal: -16, marginTop: -16 }}>
-      {/* a themed profile paints its colours behind the card, as on the web's You sheet */}
-      {ink.themed && ink.top && ink.bottom ? (
-        <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}>
-          <Gradient from={ink.top} to={ink.bottom} />
-        </View>
-      ) : null}
+      {/* a themed profile's colours are painted behind the whole sheet (YouSheet), not this card only */}
       {/* above the body, so the half of the avatar hanging over it still takes the tap */}
       <View style={{ aspectRatio: 3, zIndex: 1 }}>
         <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, overflow: "hidden", backgroundColor: ink.bannerBg }}>
@@ -267,6 +262,11 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const { height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const friends = useSolid(useCallback(() => client.users.filter((u) => u.relationship === "Friend").length, [client]));
+  // a themed profile paints the whole sheet in its colours, top to bottom (owner, 2026-12-01: the
+  // green stopped under the card); the rows keep their own fill on it
+  const theme = useFields(self, (u) => ({ theme: u.style?.theme }));
+  const ink = useProfileInkFor(theme?.theme);
+  const painted = ink.themed && ink.top && ink.bottom;
 
   const label: Record<string, string> = {
     Online: t`Online`,
@@ -290,8 +290,19 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
       testID="you-sheet"
       handleOnly
       maxShare={1}
-      panelStyle={phone ? { height: windowHeight - insets.top - 48, overflow: "hidden" } : undefined}
+      panelStyle={[
+        // a fine light edge so a dark banner does not melt into the dimmed page behind the sheet
+        phone
+          ? { height: windowHeight - insets.top - 48, overflow: "hidden", borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, borderWidth: 1, borderBottomWidth: 0, borderColor: palette.borderSoft }
+          : undefined,
+        painted ? { backgroundColor: ink.surface } : undefined,
+      ]}
     >
+      {painted ? (
+        <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}>
+          <Gradient from={ink.top!} to={ink.bottom!} />
+        </View>
+      ) : null}
       <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 16, paddingBottom: 32, gap: 16 }}>
       {self ? <YouHeader user={self} onEdit={() => go("/settings-profile")} /> : null}
 
