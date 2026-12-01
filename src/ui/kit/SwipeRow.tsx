@@ -31,6 +31,7 @@ import { Icon, type IconName } from "../Icon";
 import { haptics } from "./haptics";
 import { PRESS_SPRING, useReduceMotion } from "./motion";
 import { AText } from "./Text";
+import { radius } from "@/theme/tokens";
 import { ACTION_WIDTH, BACK_EDGE, fullSwipeArmed, logicalOffset, settleSwipe, swipeOffset } from "./swipeMath";
 
 export type SwipeAction = {
@@ -165,7 +166,6 @@ export function SwipeRow({
     },
   });
 
-  const row = useAnimatedStyle(() => ({ transform: [{ translateX: rtl ? -offset.get() : offset.get() }] }));
   const startTray = useAnimatedStyle(() => ({ width: Math.max(0, offset.get()) }));
   const endTray = useAnimatedStyle(() => ({ width: Math.max(0, -offset.get()) }));
 
@@ -197,19 +197,21 @@ export function SwipeRow({
       }}
       style={{ overflow: "hidden" }}
     >
-      {startWidth ? (
-        // drawn from the start edge inward: the edge action is first
-        <Animated.View style={[{ position: "absolute", top: 0, bottom: 0, start: 0, flexDirection: "row", overflow: "hidden" }, startTray]}>{start.map((a, i) => button(a, i, start))}</Animated.View>
-      ) : null}
-      {endWidth ? (
-        <Animated.View style={[{ position: "absolute", top: 0, bottom: 0, end: 0, flexDirection: "row-reverse", overflow: "hidden" }, endTray]}>{end.map((a, i) => button(a, i, end))}</Animated.View>
-      ) : null}
+      {/* the row stays where it is and the buttons come in over its edge: sliding the row
+          away hid its picture and name under the server rail (testers' screenshot) */}
       <GestureDetector gesture={pan}>
-        <Animated.View style={[{ backgroundColor: background ?? palette.frame }, row]}>
+        <Animated.View style={{ backgroundColor: background ?? palette.frame }}>
           {children}
           {open ? <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={close} /> : null}
         </Animated.View>
       </GestureDetector>
+      {startWidth ? (
+        // drawn from the start edge inward: the edge action is first
+        <Animated.View style={[{ position: "absolute", top: 0, bottom: 0, start: 0, flexDirection: "row", overflow: "hidden", borderTopEndRadius: radius.md, borderBottomEndRadius: radius.md }, startTray]}>{start.map((a, i) => button(a, i, start))}</Animated.View>
+      ) : null}
+      {endWidth ? (
+        <Animated.View style={[{ position: "absolute", top: 0, bottom: 0, end: 0, flexDirection: "row-reverse", overflow: "hidden", borderTopStartRadius: radius.md, borderBottomStartRadius: radius.md }, endTray]}>{end.map((a, i) => button(a, i, end))}</Animated.View>
+      ) : null}
     </View>
   );
 }
