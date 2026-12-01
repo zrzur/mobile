@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/build-android.yml",
-      "sha256": "495fd2f22d9dea33863126a4701c0c90cb63160c4a43e94cb3bb538be389cb93",
-      "bytes": 9139,
+      "sha256": "561ba8889aecb6c9c40bf684d40224a910505e0d464263d3e8b4f5382499bbab",
+      "bytes": 9402,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -238,7 +238,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "9a9fbecfdc667127d8c171310982967ddf801f9b3f223ba2d940c6a15b69c9ec",
+      "sha256": "45e81fba3b7adda81d88da7f7e853345e3d0491eb186e1355c792e6c37bc81e2",
       "bytes": 853569,
       "category": "product-source-or-build-manifest"
     },
