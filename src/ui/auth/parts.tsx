@@ -27,7 +27,8 @@ import { radius } from "@/theme/tokens";
 export { AText } from "../kit/Text";
 
 /** h1 22/30 bold, optional subtitle 15/24 */
-export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitle?: ReactNode }) {
+/** `greeting`: the subtitle only greets (log in, sign up); a phone leaves it out */
+export function FlowTitle({ children, subtitle, greeting }: { children: ReactNode; subtitle?: ReactNode; greeting?: boolean }) {
   const { palette } = useTheme();
   // phones: under the centred logo (AuthPage's PhoneAuthPage), the title is centred too
   const centre = useWindowDimensions().width <= 600;
@@ -37,7 +38,8 @@ export function FlowTitle({ children, subtitle }: { children: ReactNode; subtitl
       <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={align}>
         {children}
       </AText>
-      {subtitle ? (
+      {/* a phone shows a greeting's title alone: the form says the rest (owner: no extra text) */}
+      {subtitle && !(greeting && centre) ? (
         <AText variant="bodyLoose" color={palette.fg2} style={[{ marginTop: 4 }, align]}>
           {subtitle}
         </AText>

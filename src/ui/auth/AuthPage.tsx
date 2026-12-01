@@ -201,7 +201,8 @@ function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: 
           scrollEnabled={scrolls}
           bounces={false}
           overScrollMode="never"
-          showsVerticalScrollIndicator={scrolls}
+          // never a scroll bar on the sign-in pages (owner, 2026-12-01)
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
           {...keyboardScrollProps}
         >

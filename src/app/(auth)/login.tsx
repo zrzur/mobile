@@ -138,7 +138,7 @@ export default function Login() {
 
   return (
     <AuthPage>
-      <FlowTitle subtitle={t`Log in to pick up right where you left off.`}>{t`Welcome back`}</FlowTitle>
+      <FlowTitle greeting subtitle={t`Log in to pick up right where you left off.`}>{t`Welcome back`}</FlowTitle>
       <View style={{ gap: 16 }}>
         <TextField
           ref={emailRef}
@@ -178,6 +178,12 @@ export default function Login() {
           onSubmitEditing={submit}
           testID="login-password"
         />
+        {/* the one help link, small and under the field it is about (owner: few buttons) */}
+        <View style={{ alignItems: "flex-end", marginTop: -8 }}>
+          <FlowLink onPress={() => router.push({ pathname: "/reset" })} testID="link-reset">
+            {t`Forgot password?`}
+          </FlowLink>
+        </View>
         {captchaKey ? (
           <Captcha ref={captchaRef} siteKey={captchaKey} onToken={setCaptcha} onError={() => setCaptcha(null)} />
         ) : null}
@@ -188,14 +194,14 @@ export default function Login() {
           </AuthButton>
         </FlowActions>
       </View>
-      <FlowLinks label={t`Account help`}>
-        <FlowLink onPress={() => router.push({ pathname: "/reset" })} testID="link-reset">
-          {t`Forgot password?`}
-        </FlowLink>
-        <FlowLink onPress={() => router.push("/resend")} testID="link-resend">
-          {t`Resend verification`}
-        </FlowLink>
-      </FlowLinks>
+      {/* sending the email again is offered only to an account that is not activated yet */}
+      {error?.code === "UnverifiedAccount" ? (
+        <FlowLinks label={t`Account help`}>
+          <FlowLink onPress={() => router.push("/resend")} testID="link-resend">
+            {t`Resend verification`}
+          </FlowLink>
+        </FlowLinks>
+      ) : null}
     </AuthPage>
   );
 }

@@ -88,7 +88,7 @@ export default function SignUp() {
   const clear = (field: string) => checks[field] && setChecks((c) => ({ ...c, [field]: undefined }));
   return (
     <AuthPage switchTo="login">
-      <FlowTitle subtitle={t`Set up your account and make yourself at home.`}>{t`Create account`}</FlowTitle>
+      <FlowTitle greeting subtitle={t`Set up your account and make yourself at home.`}>{t`Create account`}</FlowTitle>
       <View style={{ gap: 16 }}>
         <TextField
           ref={emailRef}
