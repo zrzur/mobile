@@ -163,7 +163,9 @@ export const TextEmbedCard = memo(function TextEmbedCard({
       testID="embed-card"
       style={{
         direction: dir,
-        maxWidth,
+        // a set width, not only a cap: the words' column is flex 1, and in a card that sizes to
+        // its content Android measured it 0 wide (a link card became a tall empty strip)
+        width: maxWidth,
         alignSelf: "flex-start",
         gap: 8,
         padding: 12,
