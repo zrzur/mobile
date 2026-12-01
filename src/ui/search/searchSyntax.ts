@@ -102,6 +102,11 @@ function isKey(key: string): key is SearchKey {
   return (SEARCH_KEYS as readonly string[]).includes(key);
 }
 
+/** `@name` and `#room` are typed with their sign; the value has none */
+function dropPrefix(value: string, sign: string) {
+  return sign && value.startsWith(sign) ? value.slice(sign.length) : value;
+}
+
 function unquote(value: string) {
   return value
     .replace(/^([@#]?)"/, "$1")
@@ -124,13 +129,9 @@ export function parseSearch(input: string): ParsedSearch {
     last = end;
     tokens.push({
       key,
-      value: unquote(match[3]).replace(
-        key === "from" || key === "mentions"
-          ? /^@/
-          : key === "in"
-            ? /^#/
-            : /^$/,
-        "",
+      value: dropPrefix(
+        unquote(match[3]),
+        key === "from" || key === "mentions" ? "@" : key === "in" ? "#" : "",
       ),
       start,
       end,
