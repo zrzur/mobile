@@ -268,10 +268,8 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const theme = useFields(self, (u) => ({ theme: u.style?.theme }));
   const ink = useProfileInkFor(theme?.theme);
   const painted = ink.themed && ink.top && ink.bottom;
-  // glass over whatever colours a person picked (owner, 2026-12-01): white at low strength
-  // with a lighter rim on a dark colour, stronger on a light one; the words keep the
-  // profile's own readable ink
-  const rowInk = painted ? glassInk(ink.bottom!, ink.ink, ink.ink2) : undefined;
+  // the status bubble's dark glass on any profile colour (owner, 2026-12-01)
+  const rowInk = painted ? glassInk(palette) : undefined;
 
   const label: Record<string, string> = {
     Online: t`Online`,
