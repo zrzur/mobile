@@ -267,6 +267,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const theme = useFields(self, (u) => ({ theme: u.style?.theme }));
   const ink = useProfileInkFor(theme?.theme);
   const painted = ink.themed && ink.top && ink.bottom;
+  const rowInk = painted ? { fill: ink.chip, line: ink.line, pressed: ink.chipPressed } : undefined;
 
   const label: Record<string, string> = {
     Online: t`Online`,
@@ -306,7 +307,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
       <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 16, paddingHorizontal: 16, paddingBottom: 32, gap: 16 }}>
       {self ? <YouHeader user={self} onEdit={() => go("/settings-profile")} /> : null}
 
-      <RowGroup>
+      <RowGroup ink={rowInk}>
         <GroupRow
           first
           leading={<PresenceMark presence={me?.presence ?? "Online"} size={12} ring={palette.field} />}
@@ -351,7 +352,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
         <GroupRow icon="chat-circle" label={t`Edit status`} chevron onPress={() => go("/settings-status")} />
       </RowGroup>
 
-      <RowGroup>
+      <RowGroup ink={rowInk}>
         <GroupRow first icon="users" label={t`Friends`} value={friends ? String(friends) : undefined} chevron onPress={() => go("/friends")} testID="you-friends" />
         {events ? (
           <GroupRow
@@ -390,7 +391,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
         ) : null}
       </RowGroup>
 
-      <RowGroup>
+      <RowGroup ink={rowInk}>
         <GroupRow first icon="gear-six" label={t`Settings`} chevron onPress={() => go("/settings")} testID="you-settings" />
       </RowGroup>
       </ScrollView>
