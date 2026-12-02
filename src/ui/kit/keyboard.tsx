@@ -38,7 +38,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from "react-native";
-import Animated, { type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { type KeyboardState, type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { bottomInset, distanceBelow, eventKeyboardHeight, footerPadding, keyboardLift, mergedKeyboard, revealDelta } from "./keyboardMath";
@@ -100,6 +100,35 @@ export function useKeyboardHeight(): SharedValue<number> {
     },
   );
   return useDerivedValue(() => (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()));
+}
+
+/**
+ * The chat's keyboard reader: reanimated's, with a height left over from the
+ * screen before ignored. On Android a chat opened after the keyboard was put
+ * away on another screen could start with that screen's height: the message
+ * box floated over an empty space until the keyboard was opened and closed
+ * again (seen 2026-12-02). A height the keyboard says is shown counts at once;
+ * one that is there while the keyboard is down counts again from the first
+ * change (or the keyboard coming up).
+ */
+export function useChatKeyboard(): { height: SharedValue<number>; state: SharedValue<KeyboardState> } {
+  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const stale = useSharedValue(-1);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const now = keyboard.height.get();
+    if (now > 0 && !keyboardShown()) stale.set(now);
+    const show = Keyboard.addListener("keyboardDidShow", () => stale.set(-1));
+    return () => show.remove();
+  }, [keyboard, stale]);
+  useAnimatedReaction(
+    () => ({ h: keyboard.height.get(), s: keyboard.state.get() }),
+    (now, before) => {
+      if (before && stale.get() >= 0 && (now.h !== before.h || now.s !== before.s)) stale.set(-1);
+    },
+  );
+  const height = useDerivedValue(() => (stale.get() >= 0 ? 0 : keyboard.height.get()));
+  return { height, state: keyboard.state };
 }
 
 /** iPad: sheet cards (pageSheet / formSheet) may end above the screen bottom */

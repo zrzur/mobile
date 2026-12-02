@@ -43,6 +43,22 @@ export function useSelfId(): string | undefined {
   return useSolid(useCallback(() => (client.ready() ? client.user?.id : undefined), [client]));
 }
 
+/**
+ * The signed-in user, kept while the app reconnects: the SDK keeps the user
+ * after a disconnect, so the avatar and name stay instead of turning into
+ * "?" every time the network drops. Undefined until the first Ready.
+ */
+export function useSelf() {
+  const client = useClient();
+  return useSolid(
+    useCallback(() => {
+      // tracked so the first Ready shows the user
+      client.ready();
+      return client.user;
+    }, [client]),
+  );
+}
+
 /** Server ids in the order they were joined */
 export function useServerIds(): string[] {
   const client = useClient();
@@ -72,7 +88,14 @@ export function useFields<T, R>(target: T | undefined, pick: (target: T) => R, d
   const depsId = depsKey(deps);
   const accessor = useCallback(() => {
     if (!target) return undefined;
-    const value = pickRef.current(target);
+    let value: R;
+    try {
+      value = pickRef.current(target);
+    } catch {
+      // the object went away while its row was still drawn (a message deleted in a bulk
+      // delete has no fields left): keep what was shown until the row goes
+      return last.current?.value;
+    }
     const snapshot = snapshotOf(value);
     if (last.current && last.current.snapshot === snapshot) return last.current.value;
     last.current = { snapshot, value };

@@ -1,6 +1,6 @@
 {
   "name": "zrzur-mobile",
-  "version": "26.3.6",
+  "version": "26.3.7",
   "main": "expo-router/entry",
   "dependencies": {
     "@config-plugins/react-native-webrtc": "^15.0.2",
@@ -20,11 +20,13 @@
     "@livekit/react-native-expo-plugin": "^1.2.0",
     "@livekit/react-native-webrtc": "^150.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
+    "@react-native-masked-view/masked-view": "0.3.2",
     "@shopify/flash-list": "2.3.2",
     "@solid-primitives/map": "^0.7.4",
     "@solid-primitives/set": "^0.7.4",
-    "@zrzur/sdk": "^2.1.0",
+    "@zrzur/sdk": "^2.2.0",
     "expo": "~58.0.26",
+    "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.12",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",

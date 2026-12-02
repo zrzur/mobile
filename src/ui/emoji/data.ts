@@ -99,20 +99,24 @@ export function emojiCategories() {
 
 let index: { def: EmojiDef; text: string }[] | undefined;
 
-/** Emoji whose shorthands contain the query; names starting with it first */
+/** Emoji whose shorthands contain the query: the exact name, then names starting with it (shortest first), then the rest */
 export function searchEmoji(query: string, limit = 120): EmojiDef[] {
   const needle = query.trim().toLowerCase().replace(/^:|:$/g, "");
   if (!needle) return [];
   index ??= EMOJI.map((def) => ({ def, text: def.shorthands.join("\n").toLowerCase() }));
-  const starts: EmojiDef[] = [];
+  const exact: EmojiDef[] = [];
+  const starts: { def: EmojiDef; length: number; at: number }[] = [];
   const contains: EmojiDef[] = [];
   for (const entry of index) {
     if (!entry.text.includes(needle)) continue;
-    if (entry.def.shorthands.some((s) => s.startsWith(needle))) starts.push(entry.def);
+    const begins = entry.def.shorthands.filter((s) => s.startsWith(needle));
+    if (entry.def.shorthands.includes(needle)) exact.push(entry.def);
+    else if (begins.length) starts.push({ def: entry.def, length: Math.min(...begins.map((s) => s.length)), at: starts.length });
     else contains.push(entry.def);
-    if (starts.length >= limit) break;
   }
-  return [...starts, ...contains].slice(0, limit);
+  // :joy finds 😂 :joy: before 😹 :joy-cat: (the name typed, then the closest names, as Discord does)
+  starts.sort((a, b) => a.length - b.length || a.at - b.at);
+  return [...exact, ...starts.map((x) => x.def), ...contains].slice(0, limit);
 }
 
 /* ---------- skin tone ---------- */

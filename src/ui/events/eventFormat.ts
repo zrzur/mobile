@@ -207,8 +207,12 @@ export type EditorDraft = {
   end?: Date;
   place: EventPlace;
   repeat?: EventRepeat;
-  visibility: "Place" | "Roles";
+  visibility: "Place" | "Roles" | "Invited";
   roles: string[];
+  /** the people an invited-only event is for */
+  invited: string[];
+  /** helpers: they can change the event and manage who comes (web co_organisers) */
+  helpers: string[];
   attendeeList: "Organisers" | "Participants" | "Everyone";
   seats?: number;
   waitlist: boolean;
@@ -231,11 +235,18 @@ export function createBody(d: EditorDraft, timeZone: string, draft: boolean): Ev
     draft: draft || undefined,
     visibility: d.visibility,
     visible_roles: d.visibility === "Roles" ? d.roles : undefined,
+    invited: d.visibility === "Invited" ? d.invited : undefined,
+    co_organisers: d.helpers.length ? d.helpers : undefined,
     attendee_list: d.attendeeList,
     reminders: d.reminders,
     capacity: d.seats,
     waitlist: d.seats !== undefined ? d.waitlist : undefined,
   };
+}
+
+/** An invited-only event whose list did not come with it: who sees it stays as it is */
+export function visibilityLocked(existing: Pick<ServerEvent, "visibility" | "invited"> | undefined): boolean {
+  return existing?.visibility === "Invited" && existing.invited == null;
 }
 
 /**
@@ -255,10 +266,12 @@ export function editBody(d: EditorDraft, existing: ServerEvent): EventChanges {
   else if (existing.repeat) remove.push("Repeat");
   if (d.cover) changes.cover = d.cover;
   else if (d.removeCover && existing.cover) remove.push("Cover");
-  if (existing.visibility !== "Invited") {
+  if (!visibilityLocked(existing)) {
     changes.visibility = d.visibility;
     changes.visible_roles = d.visibility === "Roles" ? d.roles : [];
+    changes.invited = d.visibility === "Invited" ? d.invited : [];
   }
+  changes.co_organisers = d.helpers;
   changes.reminders = d.reminders;
   changes.attendee_list = d.attendeeList;
   if (d.seats !== undefined) {

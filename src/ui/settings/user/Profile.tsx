@@ -17,7 +17,8 @@ import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 
 import { InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { DECORATIONS, EFFECTS, NAMEPLATES, isCommunityRef, nameplateArt } from "./profile-catalog";
+import { DesignPickerSheet, useDesignName } from "./lookShelf";
+import { isCommunityRef } from "./profile-catalog";
 import { pickImage, ServerIdentitySheet } from "./profile-identity";
 import { useLookLabels } from "./profile-labels";
 import { BadgesTab } from "./profile-badges";
@@ -42,7 +43,7 @@ import {
 } from "./profile-logic";
 import { ProfilePreview } from "./profile-preview";
 import { userStyleOf } from "@/ui/designs/style";
-import { DecoratedAvatar, LookPickerSheet, NameStyleSheet, ThemeEditor } from "./profile-look";
+import { DecoratedAvatar, NameStyleSheet, ThemeEditor } from "./profile-look";
 import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
@@ -91,7 +92,6 @@ function useSelf(): User | undefined {
 
 function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const client = useClient();
   const self = useSelf();
   const labels = useLookLabels();
@@ -129,6 +129,11 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const [sheet, setSheet] = useState<"decoration" | "name" | "nameplate" | "effect" | null>(null);
   const [identity, setIdentity] = useState<Server | null>(null);
   const [toast, showToast] = useToast();
+  // the names of the creators' designs worn in the look being edited (before the early return: hooks)
+  const named: LookStyle = style ?? (me ? (JSON.parse(me.style) as LookStyle) : {});
+  const decorationName = useDesignName(named.decoration);
+  const nameplateName = useDesignName(named.nameplate);
+  const effectName = useDesignName(named.effect);
 
   if (!me || !self) return null;
 
@@ -198,14 +203,13 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     if (picked) setBanner(picked);
   };
 
-  const groups = [
-    { id: "arab", title: t`Arab countries` },
-    { id: "flag", title: t`Countries` },
-    { id: "theme", title: t`Themes` },
-    { id: "zodiac", title: t`Zodiac` },
-  ];
-  const withCurrent = (ids: readonly string[], current: string | undefined) => (current && !ids.includes(current) ? [...ids, current] : [...ids]);
-  const sortByLabel = <T extends { label: string }>(list: T[]) => [...list].sort((a, b) => a.label.localeCompare(b.label));
+  /** the whole gallery of one kind, on the Designs page (web LookShelf openDesigns) */
+  const seeAll = (kind: "decorations" | "nameplates" | "effects") => {
+    setSheet(null);
+    router.push(`/designs/${kind}` as never);
+  };
+  /** a design's name ("A creator's design" until it is known); an old built-in one counts as none */
+  const designLabel = (ref: string | undefined, name: string | undefined, none: string) => (isCommunityRef(ref) ? (name ?? t`A creator's design`) : none);
 
   return (
     <SettingsPage title={t`Profile`} testID="settings-profile" footer={<><SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={() => void save()} /><Toast text={toast} testID="profile-toast" /></>}>
@@ -235,15 +239,15 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           <RowGroup>
             <NavRow
               first
-              leading={<DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={26} decoration={look.decoration} />}
+              leading={<DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={26} decoration={look.decoration} file={look.decoration_file} />}
               title={t`Avatar decoration`}
-              description={look.decoration ? labels.decoration(look.decoration) : t`None`}
+              description={designLabel(look.decoration, decorationName, t`None`)}
               onPress={() => setSheet("decoration")}
               testID="profile-decoration"
             />
             <NavRow icon="text-aa" title={t`Name style`} description={`${fontLabel} · ${colourLabel}`} onPress={() => setSheet("name")} testID="profile-name-style" />
-            <NavRow icon="identification-card" title={t`Nameplate`} description={look.nameplate ? labels.nameplate(look.nameplate) : t`None`} onPress={() => setSheet("nameplate")} testID="profile-nameplate" />
-            <NavRow icon="sparkle" title={t`Profile effect`} description={look.effect ? labels.effect(look.effect) : t`No effect`} onPress={() => setSheet("effect")} testID="profile-effect" />
+            <NavRow icon="identification-card" title={t`Nameplate`} description={designLabel(look.nameplate, nameplateName, t`None`)} onPress={() => setSheet("nameplate")} testID="profile-nameplate" />
+            <NavRow icon="sparkle" title={t`Profile effect`} description={designLabel(look.effect, effectName, t`No effect`)} onPress={() => setSheet("effect")} testID="profile-effect" />
           </RowGroup>
         </SettingsSection>
       ) : null}
@@ -315,66 +319,63 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
       <ServerProfiles onOpen={setIdentity} />
 
       {sheet === "decoration" ? (
-        <LookPickerSheet
+        <DesignPickerSheet
+          kind="decorations"
           testID="decoration-dialog"
           title={t`Change avatar decoration`}
-          description={t`A frame around your avatar. All of them are free.`}
+          description={t`A frame around your avatar, made by Zrzur's creators. All of them are free.`}
           searchLabel={t`Search decorations`}
           noneLabel={t`None`}
           emptyText={t`No decorations match your search.`}
-          items={withCurrent(DECORATIONS, look.decoration).map((id) => ({ id, label: labels.decoration(id) }))}
           value={look.decoration}
-          tile={(id) => <DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={36} decoration={id} />}
-          onApply={(id) => {
-            setLook({ decoration: id });
+          file={look.decoration_file}
+          avatarUrl={avatarUrl ?? me.fallbackAvatar}
+          name={shownName}
+          onSeeAll={() => seeAll("decorations")}
+          onApply={({ ref, file }) => {
+            setLook({ decoration: ref, decoration_file: file });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}
         />
       ) : null}
       {sheet === "nameplate" ? (
-        <LookPickerSheet
+        <DesignPickerSheet
+          kind="nameplates"
           testID="nameplate-dialog"
           title={t`Change nameplate`}
           description={t`A background behind your name in member lists. All of them are free.`}
           searchLabel={t`Search nameplates`}
           noneLabel={t`None`}
           emptyText={t`No nameplates match your search.`}
-          note={t`Your nameplate shows behind your name in member lists.`}
-          groups={groups}
-          items={sortByLabel([
-            ...NAMEPLATES.map((p) => ({ id: p.id, label: labels.nameplate(p.id), group: p.group as string })),
-            ...(look.nameplate && !NAMEPLATES.some((p) => p.id === look.nameplate) ? [{ id: look.nameplate, label: labels.nameplate(look.nameplate), group: "theme" }] : []),
-          ])}
           value={look.nameplate}
-          tile={(id) =>
-            id && !isCommunityRef(id) ? (
-              <Image source={{ uri: nameplateArt(id) }} style={{ width: "100%", aspectRatio: 448 / 84, borderRadius: radius.sm }} contentFit="contain" />
-            ) : (
-              <Icon name={id ? "identification-card" : "prohibit"} size="xl" color={palette.muted} />
-            )
-          }
-          onApply={(id) => {
-            setLook({ nameplate: id });
+          file={look.nameplate_file}
+          avatarUrl={avatarUrl ?? me.fallbackAvatar}
+          name={shownName}
+          onSeeAll={() => seeAll("nameplates")}
+          onApply={({ ref, file }) => {
+            setLook({ nameplate: ref, nameplate_file: file });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}
         />
       ) : null}
       {sheet === "effect" ? (
-        <LookPickerSheet
+        <DesignPickerSheet
+          kind="effects"
           testID="effect-dialog"
           title={t`Profile effect`}
           searchLabel={t`Search effects`}
           noneLabel={t`No effect`}
           emptyText={t`No effects match your search.`}
           note={t`Plays once when someone opens your profile, for up to 4 seconds.`}
-          items={withCurrent(EFFECTS, look.effect).map((id) => ({ id, label: labels.effect(id) }))}
           value={look.effect}
-          tile={(id) => <Icon name={id ? "sparkle" : "prohibit"} size="xxl" color={id ? palette.accentText : palette.muted} />}
-          onApply={(id) => {
-            // a community effect keeps its file; a built-in one has none
-            setLook({ effect: id, effect_file: id && isCommunityRef(id) ? look.effect_file : undefined });
+          file={look.effect_file}
+          avatarUrl={avatarUrl ?? me.fallbackAvatar}
+          name={shownName}
+          onSeeAll={() => seeAll("effects")}
+          onApply={({ ref, file }) => {
+            setLook({ effect: ref, effect_file: file });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}
@@ -385,8 +386,9 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           name={shownName}
           font={look.name_font}
           colours={look.name_colour}
-          onApply={(font, colours) => {
-            setLook({ name_font: font, name_colour: colours });
+          effect={look.name_effect}
+          onApply={(font, colours, effect) => {
+            setLook({ name_font: font, name_colour: colours, name_effect: effect });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}

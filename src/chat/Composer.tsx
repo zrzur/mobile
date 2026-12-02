@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { KeyboardState, Keyframe, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -23,20 +23,26 @@ import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
 import { AText, Button, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
-import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
 
 import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
+import { registerComposer } from "./composerBus";
+import { type MentionNames, toDisplay, toWire } from "./mentionDisplay";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, useChannelCommands, type ApplicationCommand } from "./interactions";
+import { CommandBar } from "./interactions/CommandBar";
+import { barState, commandStart, frequentCommands, namesCommand, needsForm } from "./interactions/inlineCommand";
+import { appAvatar } from "./interactions/CommandPicker";
 import { type CommandPrefill, prefillCommand } from "./interactions/commandText";
-import { filterCommands, startedCommand, usableCommands } from "./interactions/logic";
+import { recordCommandUse, useCommandUses } from "./interactions/commandUses";
+import { commandsKey, filterCommands, startedCommand, usableCommands } from "./interactions/logic";
 import { applyBuiltin, builtinCommand, builtinMatches } from "./format/builtinCommands";
 import { onCommandRequest } from "./format/commandRequest";
 import { runCommand } from "./interactions/store";
-import { commandName, localized } from "./interactions/types";
+import { type CommandApplication, commandName, localized } from "./interactions/types";
 import { DEFAULT_ATTACHMENTS, DEFAULT_MESSAGE_LENGTH, humanFileSize, lengthState, splitBySize } from "./limits";
 import { writeLongMessageFile } from "./longMessage/file";
 import { canBecomeFile, type LongMessageRules, messageLength, pastedLongText } from "./longMessage/longMessage";
@@ -498,8 +504,9 @@ function AddTile({ id, icon, label, onPress }: { id: string; icon: IconName; lab
 /**
  * The message box (web: Composition + MessageBox on a phone).
  *
- * Above the box: the reply bar, the file cards, the slash-command list or
- * the @ # : suggestions, the "too long" line. The box: "+", the text (grows
+ * Above the box: the reply bar, the file cards, the slash-command list (or,
+ * once a command is picked, its bar with the options typed as `name:value`)
+ * or the @ # : suggestions, the "too long" line. The box: "+", the text (grows
  * to 40 % of the space above the keyboard, 20 % with a reply or files, then
  * scrolls), emoji, the length counter and Send. Under the box sits the
  * keyboard's space: it follows the keyboard frame by frame (also while the
@@ -563,7 +570,25 @@ export function Composer({
   const keyboardHeight = useKeyboardHeight();
   const now = useNow(60_000);
   const editing = mode?.kind === "edit";
-  const [text, setText] = useState(() => (editing ? (mode.message.content ?? "") : getDraft(channel.id)));
+  // mentions show as names in the box and go out as their codes (see mentionDisplay)
+  const mentions = useRef(new Map<string, string>());
+  const mentionNames: MentionNames = {
+    user: (id) => {
+      const member = channel.serverId ? client.serverMembers.getByKey({ server: channel.serverId, user: id }) : undefined;
+      const user = client.users.get(id);
+      return member?.nickname ?? user?.displayName ?? user?.username;
+    },
+    channel: (id) => client.channels.get(id)?.name,
+    role: (id) => channel.server?.roles?.get(id)?.name,
+  };
+  const shown = (raw: string) => toDisplay(raw, mentionNames, mentions.current);
+  const wire = (value: string) => toWire(value, mentions.current);
+  // the drafts load late: they read the names as they are then
+  const mentionNamesRef = useRef(mentionNames);
+  useEffect(() => {
+    mentionNamesRef.current = mentionNames;
+  });
+  const [text, setText] = useState(() => shown(editing ? (mode.message.content ?? "") : getDraft(channel.id)));
   const [files, setFiles] = useState<DraftFile[]>([]);
   const [focused, setFocused] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -574,6 +599,9 @@ export function Composer({
   const [command, setCommand] = useState<ApplicationCommand | null>(null);
   // what was typed after a command's name (`/play game:chess`): its form starts with it
   const [prefill, setPrefill] = useState<CommandPrefill>();
+  // the command being filled in over the box (web CommandBar); Send runs it through `barRun`
+  const [barCommand, setBarCommand] = useState<ApplicationCommand | null>(null);
+  const barRun = useRef<(() => void) | null>(null);
   const [slashNote, setSlashNote] = useState<string | null>(null);
   const [commandSheet, setCommandSheet] = useState(false);
   const [clipboardImage, setClipboardImage] = useState(false);
@@ -602,7 +630,7 @@ export function Composer({
     let alive = true;
     void loadDrafts().then(() => {
       const saved = getDraft(channel.id);
-      if (alive && saved) setText((current) => current || saved);
+      if (alive && saved) setText((current) => current || toDisplay(saved, mentionNamesRef.current, mentions.current));
     });
     return () => {
       alive = false;
@@ -610,7 +638,25 @@ export function Composer({
   }, [channel.id, editing]);
 
   useEffect(() => {
-    if (mode) input.current?.focus();
+    if (!mode) return;
+    if (Platform.OS !== "android") {
+      input.current?.focus();
+      return;
+    }
+    // Reply and Edit come from the message sheet: while it closes, Android keeps the
+    // keyboard for the sheet's window, so the box was focused with no keyboard (Discord
+    // opens it). Focus once the sheet is gone.
+    const first = setTimeout(() => input.current?.focus(), 320);
+    // focused while the sheet's window still had the screen: no keyboard. Focus again.
+    const again = setTimeout(() => {
+      if (Keyboard.isVisible()) return;
+      input.current?.blur();
+      requestAnimationFrame(() => input.current?.focus());
+    }, 700);
+    return () => {
+      clearTimeout(first);
+      clearTimeout(again);
+    };
   }, [mode]);
 
   const limits = client.limits as { message_length?: number; message_attachments?: number; file_upload_size_limits?: Record<string, number> } | undefined;
@@ -618,7 +664,7 @@ export function Composer({
   const maxFiles = limits?.message_attachments ?? DEFAULT_ATTACHMENTS;
   const maxSize = limits?.file_upload_size_limits?.attachments;
   // counted as the server counts (characters, not UTF-16 units: an emoji is one)
-  const textLength = messageLength(text);
+  const textLength = messageLength(wire(text));
   const length = lengthState(textLength, maxLength);
   const over = textLength - maxLength;
   const tooLong = length.show && length.over;
@@ -630,12 +676,13 @@ export function Composer({
     filesInDraft: files.length,
     maxFiles,
   };
-  const canSendAsFile = tooLong && canBecomeFile(text, longRules);
+  const canSendAsFile = tooLong && canBecomeFile(wire(text), longRules);
   const ready = (text.trim().length > 0 || files.length > 0) && !saving && !tooLong && !slow.left && !blocked;
 
   // slash commands: the list while the text is "/" and one word
   const query = !editing ? slashQuery(text) : undefined;
-  const commands = useChannelCommands(client, rules?.shape, query !== undefined || text.startsWith("/") || commandSheet);
+  // loaded once the box has focus, so the list is there when "/" is typed
+  const commands = useChannelCommands(client, rules?.shape, focused || query !== undefined || text.startsWith("/") || commandSheet);
   const mentionTrigger = useMemo(
     () => (focused && query === undefined && selection.start === selection.end ? findTrigger(text, selection.end) : undefined),
     [focused, query, text, selection.start, selection.end],
@@ -652,11 +699,36 @@ export function Composer({
   // one box for every command (web): with the bots' list up, the app's own commands go in it, not in a second box
   const builtinsInPicker = showBotCommands && !!builtinTrigger && commands.status === "ready";
   const builtinList = useMemo(() => (builtinsInPicker && query !== undefined ? builtinMatches(query) : []), [builtinsInPicker, query]);
+  /** An option's or a command's name in the reader's language */
+  const optionLabel = useCallback((o: { name: string; name_localizations?: Record<string, string> }) => localized(o.name, o.name_localizations, i18n.locale), [i18n.locale]);
+  const usable = useMemo(() => (commands.list ? usableCommands(commands.list.commands, !!rules?.nsfw) : []), [commands.list, rules?.nsfw]);
+  // "Frequently used": counted on this device, per server (Discord)
+  const commandKey = rules?.shape ? commandsKey(rules.shape) : undefined;
+  const uses = useCommandUses(commandKey);
+  const frequent = useMemo(() => frequentCommands(uses, usable), [uses, usable]);
+  // the bar: the command picked, or one typed (or pasted) in full with a space after it (web)
+  const typedBar = useMemo(() => {
+    if (editing || barCommand || !/^\/\S+\s/.test(text)) return undefined;
+    const found = startedCommand(text, usable, optionLabel);
+    return found && !needsForm(found) ? found : undefined;
+  }, [editing, barCommand, text, usable, optionLabel]);
+  const activeCommand = editing ? null : (barCommand ?? typedBar ?? null);
+  // the bar lists values for this option itself: the @ # suggestions stay away
+  const barList = useMemo(() => {
+    if (!activeCommand) return false;
+    const bar = barState(text, selection.end, activeCommand, optionLabel);
+    const o = bar.current;
+    return !!bar.level.subs.length || (!!o && (["User", "Role", "Channel", "Mentionable", "Boolean"].includes(o.type) || !!o.choices?.length || !!o.autocomplete));
+  }, [activeCommand, text, selection.end, optionLabel]);
+  const mediaUrl = client.configuration?.features?.autumn?.url;
+  /** A bot's picture: its user's (with the default face), else the one in the command list */
+  const botAvatar = useCallback((app: CommandApplication | undefined) => (app ? (client.users.get(app._id)?.avatarURL ?? appAvatar(app, mediaUrl)) : undefined), [client, mediaUrl]);
+  const activeApp = activeCommand ? commands.list?.applications.find((a) => a._id === activeCommand.application_id) : undefined;
 
   // the keyboard's space under the box, frame by frame; the panel takes it when open.
   // Android is edge-to-edge (SDK 58): the same options as every other keyboard reader,
   // so the height counts from the screen bottom like on iOS and the window is left alone
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const keyboard = useChatKeyboard();
   const ownPanel = useSharedValue(0);
   const panel = pin?.panel ?? ownPanel;
   const bottomInset = insets.bottom;
@@ -769,9 +841,12 @@ export function Composer({
   }, [closePanel]);
 
   function change(value: string) {
-    setText(value);
+    const next = shown(value);
+    setText(next);
     setSlashNote(null);
-    if (!editing) setDraft(channel.id, value);
+    // the command's name was edited away: out of the bar
+    if (barCommand && !namesCommand(next, barCommand, optionLabel)) setBarCommand(null);
+    if (!editing) setDraft(channel.id, wire(next));
   }
 
   function addFiles(picked: PickedFile[]) {
@@ -831,25 +906,56 @@ export function Composer({
   }
 
   /**
-   * A picked command: one that asks for nothing is written as `/name ` and
-   * runs on Send (web pick); else its form opens
+   * Text written into the box by the command bar (or a pick): mention codes
+   * in it show as names, the cursor lands after what shows
    */
-  function chooseCommand(c: ApplicationCommand, typed?: CommandPrefill) {
-    if (!c.options?.length) {
-      const word = `/${commandName(c, i18n.locale)} `;
-      change(word);
-      setSelection({ start: word.length, end: word.length });
-      requestAnimationFrame(() => {
-        input.current?.focus();
-        input.current?.setSelection?.(word.length, word.length);
-      });
+  function writeBox(raw: string, rawCursor: number) {
+    const cursor = shown(raw.slice(0, rawCursor)).length;
+    change(raw);
+    setSelection({ start: cursor, end: cursor });
+    requestAnimationFrame(() => {
+      input.current?.focus();
+      input.current?.setSelection?.(cursor, cursor);
+    });
+  }
+
+  /**
+   * A picked command (web pick): `/name ` and its first required option go
+   * in the box and the command bar opens over it; Send runs it. A command
+   * with a file option opens its form instead (a file can't be typed).
+   * @param path Sub-command names (a command mention tapped in a message)
+   */
+  function chooseCommand(c: ApplicationCommand, typed?: CommandPrefill, path: string[] = []) {
+    if (!needsForm(c)) {
+      const start = commandStart(c, optionLabel, path);
+      writeBox(start, start.length);
+      setBarCommand(c);
       return;
     }
     // the typed "/name" goes; a draft written before opening the sheet stays
     if (text.startsWith("/")) change("");
-    Keyboard.dismiss();
+    // as for the sheets: the form's window takes the keyboard, and on Android the
+    // chat never heard it go (the box stayed up with an empty space under it)
+    holdSpace();
     setPrefill(typed);
     setCommand(c);
+  }
+
+  /** A command went out from the bar: the box empties, the use is counted */
+  function barDone(c: ApplicationCommand) {
+    change("");
+    setSelection({ start: 0, end: 0 });
+    setBarCommand(null);
+    recordCommandUse(commandKey, c);
+    haptics.light();
+    onSent();
+  }
+
+  /** The bar's close button: the command and what was typed for it go */
+  function cancelBar() {
+    change("");
+    setSelection({ start: 0, end: 0 });
+    setBarCommand(null);
   }
 
   /** A command with no options typed in full and sent: it runs */
@@ -857,6 +963,7 @@ export function Composer({
     change("");
     setSelection({ start: 0, end: 0 });
     haptics.light();
+    recordCommandUse(commandKey, c);
     runCommand(client, channel.id, c, []).catch(() => {
       // the failure shows in the chat where the answer would be
     });
@@ -876,7 +983,7 @@ export function Composer({
    * emptied and the file waits to be sent (or removed) like any other (web sendAsFile)
    */
   function sendAsFile(): boolean {
-    if (!textAsFile(text)) return false;
+    if (!textAsFile(wire(text))) return false;
     change("");
     setSelection({ start: 0, end: 0 });
     haptics.light();
@@ -887,6 +994,11 @@ export function Composer({
 
   async function send(extra: PickedFile[] = []) {
     if (blocked || saving || slow.left) return;
+    // a command being filled in runs (its bar checks the options first)
+    if (activeCommand && !extra.length) {
+      barRun.current?.();
+      return;
+    }
     // too long to send as a message: Enter turns it into message.txt first
     if (!extra.length && tooLong && sendAsFile()) return;
     // a slash command named in full (`/name`, or `/name opt:value` typed or pasted) runs or opens
@@ -906,13 +1018,13 @@ export function Composer({
     const withExtra = extra.length > 0 && !editing && !tooLong;
     if (!ready && !withExtra) return;
     // the app's own commands change the text first; one that needs text and has none sends nothing
-    const own = editing ? undefined : applyBuiltin(text.trim());
+    const own = editing ? undefined : applyBuiltin(wire(text).trim());
     if (own === "" && !extra.length) return;
     setError(null);
     if (editing) {
       setSaving(true);
       try {
-        await mode.message.edit({ content: text.trim() });
+        await mode.message.edit({ content: wire(text).trim() });
         setText("");
         onClearMode();
         haptics.light();
@@ -925,7 +1037,7 @@ export function Composer({
       return;
     }
     const all: OutboxFile[] = [...files, ...extra].slice(0, maxFiles).map((f) => ({ uri: f.uri, name: f.name, type: f.type, size: f.size, spoiler: (f as DraftFile).spoiler }));
-    const content = own || text.trim();
+    const content = own || wire(text).trim();
     const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
     // the box empties at once; the message shows in the chat as "Sending…"
     setText("");
@@ -956,8 +1068,13 @@ export function Composer({
     // tell others we are typing, at most every 3 seconds
     const at = Date.now();
     if (value && at - typingSent.current > 3000) {
-      typingSent.current = at;
-      channel.startTyping?.();
+      // offline the socket is gone and the SDK throws: typing is only a hint, so skip it
+      try {
+        channel.startTyping?.();
+        typingSent.current = at;
+      } catch {
+        // retried on the next keystroke
+      }
     }
   }
 
@@ -1000,7 +1117,8 @@ export function Composer({
     const before = text.slice(0, at);
     const space = before && !/\s$/.test(before) && /^[:<]/.test(value) ? " " : "";
     const next = before + space + value + text.slice(end);
-    const cursor = at + space.length + value.length;
+    // a code put in (Mention, a custom emoji) shows as its name: the cursor goes after what shows
+    const cursor = shown(before + space + value).length;
     change(next);
     setSelection({ start: cursor, end: cursor });
     requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
@@ -1009,10 +1127,24 @@ export function Composer({
   function pickSuggestion(s: Suggestion) {
     if (!trigger) return;
     const result = applyCompletion(text, trigger, s.insert);
+    const cursor = shown(result.text.slice(0, result.cursor)).length;
     change(result.text);
-    setSelection({ start: result.cursor, end: result.cursor });
-    requestAnimationFrame(() => input.current?.setSelection?.(result.cursor, result.cursor));
+    setSelection({ start: cursor, end: cursor });
+    requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
   }
+
+  // text from elsewhere (the user menu's Mention) lands at the cursor, and the box takes the focus
+  const insertLatest = useRef(insertText);
+  useEffect(() => {
+    insertLatest.current = insertText;
+  });
+  useEffect(() => {
+    if (editing) return;
+    return registerComposer(channel.id, (value) => {
+      insertLatest.current(value);
+      input.current?.focus();
+    });
+  }, [channel.id, editing]);
 
   const tools: ComposerTools = {
     channel,
@@ -1041,7 +1173,7 @@ export function Composer({
     return onCommandRequest((request) => {
       const { list, chooseCommand: choose, change: write } = latest.current;
       const found = list?.commands.find((c) => c._id === request.id);
-      if (found) return choose(found);
+      if (found) return choose(found, undefined, request.path);
       write(`/${request.name}`);
       input.current?.focus();
     });
@@ -1057,8 +1189,8 @@ export function Composer({
   /** A command picked in the sheet: the sheet leaves first, then it runs or its form opens */
   function pickFromSheet(c: ApplicationCommand) {
     setCommandSheet(false);
-    // its form opens: the keyboard does not come back; one with no options is written in the box
-    releaseSpace(!c.options?.length);
+    // a form opens for a command with a file option: the keyboard does not come back; else it goes in the box
+    releaseSpace(!needsForm(c));
     // one Modal at a time on iOS: the form opens once the sheet's exit ran (MessageSheet afterSheet)
     setTimeout(() => chooseCommand(c), 280);
   }
@@ -1156,17 +1288,38 @@ export function Composer({
             </Pressable>
           </View>
         ) : null}
-        {showBotCommands ? (
+        {showBotCommands && !activeCommand ? (
           <CommandPicker
             load={commands}
             query={query}
-            mediaUrl={client.configuration?.features?.autumn?.url}
-            onPick={chooseCommand}
+            mediaUrl={mediaUrl}
+            avatarOf={botAvatar}
+            onPick={(c) => chooseCommand(c)}
             builtins={builtinList}
             onPickBuiltin={(command) => pickSuggestion({ kind: "builtin", id: command.name, name: `/${command.name}`, command, insert: `/${command.name}` })}
+            frequent={frequent}
+            nsfw={!!rules?.nsfw}
+            maxHeight={Math.max(160, Math.min(visible - 190, Math.floor(visible * 0.62)))}
           />
         ) : null}
-        {trigger && !(builtinsInPicker && trigger === builtinTrigger) ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
+        {activeCommand ? (
+          <CommandBar
+            key={activeCommand._id}
+            channel={channel}
+            command={activeCommand}
+            avatar={botAvatar(activeApp)}
+            botName={activeApp?.display_name ?? activeApp?.username}
+            text={text}
+            cursor={Math.min(selection.end, text.length)}
+            toWire={wire}
+            maxListHeight={Math.max(140, Math.floor(visible * 0.35))}
+            onEdit={(edit) => writeBox(edit.text, edit.cursor)}
+            runRef={barRun}
+            onDone={() => barDone(activeCommand)}
+            onCancel={cancelBar}
+          />
+        ) : null}
+        {trigger && !barList && !(activeCommand && trigger === builtinTrigger) && !(builtinsInPicker && trigger === builtinTrigger) ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
         {accessory}
         {showPasteChip ? (
           <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
@@ -1389,9 +1542,16 @@ export function Composer({
           channel={channel}
           command={command}
           prefill={prefill}
-          onClose={() => setCommand(null)}
-          onDone={() => {
+          onClose={() => {
             setCommand(null);
+            releaseSpace();
+          }}
+          onDone={() => {
+            recordCommandUse(commandKey, command);
+            setCommand(null);
+            // back to the box, as after a sent message: the keyboard's return also resets
+            // the height Android never reported going (the box floated over an empty space)
+            releaseSpace();
             onSent();
           }}
         />

@@ -1,8 +1,8 @@
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { Keyboard, Platform } from "react-native";
-import { measure, type SharedValue, scrollTo, useAnimatedKeyboard, useAnimatedReaction, useAnimatedRef, useSharedValue } from "react-native-reanimated";
+import { measure, type SharedValue, scrollTo, useAnimatedReaction, useAnimatedRef, useSharedValue } from "react-native-reanimated";
 
-import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, pinnedOffset } from "@/ui/kit/keyboardMath";
 
 /** Something with `scrollToEnd` (a FlashList or ScrollView ref) */
@@ -59,7 +59,8 @@ export type ChatPin = {
    * scrolled once (web preview; a slow phone the same). A scroll event
    * moves its window to the true offset. Only while the reader is at the end.
    */
-  settleAtEnd: () => void;
+  /** true when it moved the list to its end */
+  settleAtEnd: () => boolean;
 };
 
 type EndScrollable = {
@@ -79,7 +80,7 @@ type EndScrollable = {
  * handled by the list's onLayout (a frame later).
  */
 export function useChatPin(list: RefObject<unknown>, safe: number): ChatPin {
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const keyboard = useChatKeyboard();
   const panel = useSharedValue(0);
   const pinned = useSharedValue(true);
   const dragging = useSharedValue(false);
@@ -127,12 +128,14 @@ export function useChatPin(list: RefObject<unknown>, safe: number): ChatPin {
       },
       settleAtEnd: () => {
         const l = list.current as EndScrollable | null;
-        if (!l || !pinned.get()) return;
+        if (!l || !pinned.get()) return false;
         const end = Math.max(0, sizes.current.content - sizes.current.list);
-        if (end <= 0 || !sizes.current.list) return;
+        // shorter than the screen: it is at its end already
+        if (end <= 0 || !sizes.current.list) return !!sizes.current.list;
         // one pixel short, then the end: two real offsets, so the list hears a scroll
         l.scrollToOffset({ offset: end - 1, animated: false });
         requestAnimationFrame(() => (list.current as EndScrollable | null)?.scrollToEnd({ animated: false }));
+        return true;
       },
       onScrollBeginDrag: () => dragging.set(true),
       onScrollEndDrag: () => dragging.set(false),

@@ -530,7 +530,8 @@ export default function Discover() {
         </View>
       ) : null}
 
-      {!showResults ? (
+      {/* bot makers list their bots from the Developer Portal, a computer tool: servers only on the phone */}
+      {!showResults && kind === "servers" ? (
         // for owners: how to get listed (web Owners: the accent's tint, one column on a phone)
         <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: mix(palette.frame, palette.accent, 0.4), backgroundColor: mix(palette.frame, palette.accent, 0.12) }}>
           <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.header} />

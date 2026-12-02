@@ -23,6 +23,16 @@ export function mayCloseInBackground(callStatus: string): boolean {
 }
 
 /** What the connection line shows; `null` hides it */
+/**
+ * The phone's network came back (offline before, online now): the moment to
+ * reconnect at once instead of waiting out the gateway's backoff (up to 30 s).
+ * Unknown counts as online, as for the connection line.
+ */
+export function networkCameBack(wasOnline: boolean, net: { isConnected?: boolean; isInternetReachable?: boolean }): boolean {
+  const online = net.isConnected !== false && net.isInternetReachable !== false;
+  return online && !wasOnline;
+}
+
 export type BannerKind = "connecting" | "reconnecting" | "disconnected" | "offline";
 
 /**

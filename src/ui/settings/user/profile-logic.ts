@@ -1,12 +1,17 @@
-import { HEX } from "./profile-catalog";
+import { HEX, NAME_EFFECT_IDS, NAME_MAX_COLOURS } from "./profile-catalog";
 
 /** The look fields of `user.style` the profile form edits */
 export type LookStyle = {
   theme?: string[];
   name_font?: string;
   name_colour?: string[];
+  /** halo, edge, lifted or sheen (web name effects) */
+  name_effect?: string;
   decoration?: string;
+  /** a creator's decoration (`c:<id>`): its image */
+  decoration_file?: string;
   nameplate?: string;
+  nameplate_file?: string;
   effect?: string;
   effect_file?: string;
 };
@@ -15,15 +20,17 @@ export type LookStyle = {
 export function cleanStyle(style: Record<string, unknown> | null | undefined): LookStyle {
   const out: LookStyle = {};
   if (!style) return out;
-  const colours = (v: unknown) => (Array.isArray(v) ? v.filter((c): c is string => typeof c === "string" && HEX.test(c)).slice(0, 2) : []);
-  const theme = colours(style.theme);
+  const colours = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((c): c is string => typeof c === "string" && HEX.test(c)).slice(0, max) : []);
+  const theme = colours(style.theme, 2);
   if (theme.length) out.theme = theme;
-  const name = colours(style.name_colour);
+  // a name has up to five colours (a spectrum), a theme two
+  const name = colours(style.name_colour, NAME_MAX_COLOURS);
   if (name.length) out.name_colour = name;
-  for (const key of ["name_font", "decoration", "nameplate", "effect", "effect_file"] as const) {
+  for (const key of ["name_font", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const) {
     const v = style[key];
     if (typeof v === "string" && v && !(key === "name_font" && v === "default")) out[key] = v;
   }
+  if (typeof style.name_effect === "string" && (NAME_EFFECT_IDS as readonly string[]).includes(style.name_effect)) out.name_effect = style.name_effect;
   return out;
 }
 
@@ -79,8 +86,8 @@ export function buildUserEdit(original: ProfileOriginal, draft: ProfileDraft): R
 }
 
 /** "Gradient" / "Solid colour" / "No colour" */
-export const colourKind = (colours: string[] | undefined): "gradient" | "solid" | "none" =>
-  colours?.length === 2 ? "gradient" : colours?.length === 1 ? "solid" : "none";
+export const colourKind = (colours: string[] | undefined): "spectrum" | "gradient" | "solid" | "none" =>
+  (colours?.length ?? 0) >= 3 ? "spectrum" : colours?.length === 2 ? "gradient" : colours?.length === 1 ? "solid" : "none";
 
 // ---------- links ----------
 
@@ -160,7 +167,8 @@ export const BADGES: BadgeMeta[] = [
   meta("partner", 524288, 1, 30, ["#4A9DB3", "#2A6C83"]),
   meta("super_creator", 8192, 2, 40, ["#CF7BEB", "#7A52E0"]),
   meta("creator", 4096, 1, 45, ["#A783F0", "#6E4FC9"]),
-  meta("verified_server_owner", 16777216, 1, 46, ["#5E86C4", "#3A5F9A"]),
+  // retired like on the web (owner, 2026-11-24): its text has no way to earn it
+  meta("verified_server_owner", 16777216, 1, 46, ["#5E86C4", "#3A5F9A"], true),
   meta("verified_bot_developer", 33554432, 1, 47, ["#6FB0C9", "#3F7890"]),
   meta("saha_champion", 67108864, 1, 48, ["#E3B93F", "#A97F1C"]),
   meta("elite_bug_hunter", 32768, 2, 50, ["#E8B04A", "#B0702A"]),
@@ -250,7 +258,7 @@ export function humanSize(bytes: number): string {
   return `${bytes} B`;
 }
 
-const LOOK_KEYS = ["theme", "name_font", "name_colour", "decoration", "nameplate", "effect", "effect_file"] as const;
+const LOOK_KEYS = ["theme", "name_font", "name_colour", "name_effect", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const;
 
 /**
  * The whole style to send when the Look changed. The server keeps the style
@@ -266,9 +274,9 @@ export function mergeStyle(full: Record<string, unknown>, saved: LookStyle, draf
     if (same) continue;
     if (next[key] === undefined) delete out[key];
     else out[key] = next[key];
-    // a changed decoration or nameplate leaves its old design file behind
-    if (key === "decoration") delete out.decoration_file;
-    if (key === "nameplate") delete out.nameplate_file;
+    // a changed decoration or nameplate leaves its old design file behind (a new one comes with it)
+    if (key === "decoration" && !next.decoration_file) delete out.decoration_file;
+    if (key === "nameplate" && !next.nameplate_file) delete out.nameplate_file;
   }
   return out;
 }

@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { memo, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, type TextStyle, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, monoFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
 import { isolate, paragraphSideStyle, startsAtLayoutStart, type TextDir, textDirection } from "@/ui/kit/bidi";
@@ -19,6 +19,7 @@ import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
 import { radius, type TypeStyle, type as typeScale } from "@/theme/tokens";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { useEmojiStyle } from "@/ui/emoji/emojiStyle";
@@ -27,6 +28,7 @@ import { emojiLine, UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 import { roleInk } from "./nameInk";
 import { CodeBlock } from "./format/CodeBlock";
+import { MathBlock } from "./format/MathBlock";
 import { requestCommand } from "./format/commandRequest";
 import { formatTimestamp, type TimestampFormat, timestampTitle, useRelativeClock } from "./format/timestamps";
 
@@ -167,11 +169,26 @@ const LIST_INDENT = 24;
  * `text`: the size of plain text; a message is 16/24, a bot card's description
  * 14/20 and its field values 13/20 (web TextEmbed Description and Field)
  */
+const MENTION_ID = /<@([0-9A-HJKMNP-TV-Z]{26})>/g;
+const userFetches = new Map<string, Promise<unknown>>();
+/** One request per person, however many messages name them */
+function fetchUserOnce(client: ReturnType<typeof useClient>, id: string) {
+  let pending = userFetches.get(id);
+  if (!pending) {
+    pending = client.users.fetch(id).catch(() => {
+      // a failure may be retried by a later message
+      userFetches.delete(id);
+    });
+    userFetches.set(id, pending);
+  }
+  return pending;
+}
+
 export const MessageContent = memo(function MessageContent({
   content,
   edited,
   serverId,
-  text = { size: 16, line: 24 },
+  text: given,
 }: {
   content: string;
   edited?: string;
@@ -179,11 +196,30 @@ export const MessageContent = memo(function MessageContent({
   text?: { size: number; line: number };
 }) {
   const { t, i18n } = useLingui();
+  // Settings → Appearance: Message text size (web messageSize), line-height 1.5
+  const { messageSize } = useAdvancedPrefs();
+  const text = given ?? { size: messageSize, line: Math.round(messageSize * 1.5) };
   const openProfile = useOpenProfile();
   const { palette } = useTheme();
   const client = useClient();
   const blocks = useMemo(() => parseMessage(content), [content]);
   const [preview, setPreview] = useState<string | null>(null);
+  // people named here who are not loaded yet (a bio, an old message): fetched, then
+  // drawn by their names (web UserMention); their pills said "…" for good
+  const [, setFetched] = useState(0);
+  const mentioned = useMemo(() => [...new Set(Array.from(content.matchAll(MENTION_ID), (m) => m[1]))].join(","), [content]);
+  useEffect(() => {
+    if (!mentioned) return;
+    let live = true;
+    const missing = mentioned.split(",").filter((id) => !client.users.get(id));
+    if (!missing.length) return;
+    void Promise.allSettled(missing.map((id) => fetchUserOnce(client, id))).then(() => {
+      if (live) setFetched((n) => n + 1);
+    });
+    return () => {
+      live = false;
+    };
+  }, [client, mentioned]);
   const emojiStyle = useEmojiStyle();
   const bigCount = useMemo(() => onlyEmojiCount(blocks), [blocks]);
   const big = bigCount > 0;
@@ -252,9 +288,9 @@ export const MessageContent = memo(function MessageContent({
             </Spoiler>
           );
         case "code":
-          // web: #0d1117 / #c9d1d9 in both themes, radius 10, 1 px 4 px padding
+          // web: #0d1117 / #c9d1d9 in both themes, radius 10, 1 px 4 px padding; the chosen code font
           return (
-            <Text key={k} style={{ fontFamily: "monospace", fontSize: 14, backgroundColor: palette.codeBg, color: palette.codeFg }}>
+            <Text key={k} style={{ fontFamily: monoFamily(), fontSize: 14, backgroundColor: palette.codeBg, color: palette.codeFg }}>
               {`\u2009${p.v}\u2009`}
             </Text>
           );
@@ -335,6 +371,7 @@ export const MessageContent = memo(function MessageContent({
 
   const block = (b: Block, i: number) => {
     if (b.t === "codeblock") return <CodeBlock key={i} code={b.v} lang={b.lang} />;
+    if (b.t === "math") return <MathBlock key={i} tex={b.v} fallback={directionText(b.c)} />;
     const last = edited && i === blocks.length - 1 ? <Text style={{ fontSize: 12, color: palette.muted }}>{` ${edited}`}</Text> : null;
     if (b.t === "heading") {
       // web h1 to h6: 600, each block in its own direction

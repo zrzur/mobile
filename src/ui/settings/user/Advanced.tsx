@@ -14,7 +14,7 @@ export function AdvancedPage() {
   const { t } = useLingui();
   const prefs = useAdvancedPrefs();
 
-  const row = (key: keyof AdvancedPrefs, icon: IconName, title: string, description: string, first?: boolean) => (
+  const row = (key: Exclude<keyof AdvancedPrefs, "messageSize">, icon: IconName, title: string, description: string, first?: boolean) => (
     <ControlRow
       first={first}
       icon={icon}

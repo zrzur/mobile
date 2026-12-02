@@ -75,13 +75,43 @@ export type FullProfile = {
 
 /** The person, from the cache or fetched once when unknown */
 export function useTargetUser(userId: string): User | undefined {
+  return useTargetUserLoad(userId).user;
+}
+
+/**
+ * Accounts the server says no longer exist (404): a deleted account can stay
+ * in a server's member list. Kept for the session, so their profile says so
+ * at once instead of loading for ever, and no request is sent again.
+ */
+const goneUsers = new Set<string>();
+const goneListeners = new Set<() => void>();
+
+/** Whether the server said this account no longer exists */
+export function isUserGone(userId: string): boolean {
+  return goneUsers.has(userId);
+}
+
+/** The person, and whether their account is gone (their profile then says so) */
+export function useTargetUserLoad(userId: string): { user?: User; gone: boolean } {
   const client = useClient();
   const user = useSolid(useCallback(() => client.users.get(userId), [client, userId]));
+  const [gone, setGone] = useState(() => goneUsers.has(userId));
   useEffect(() => {
-    if (user) return;
-    client.users.fetch(userId).catch(() => {});
+    const listen = () => setGone(goneUsers.has(userId));
+    goneListeners.add(listen);
+    return () => {
+      goneListeners.delete(listen);
+    };
+  }, [userId]);
+  useEffect(() => {
+    if (user || goneUsers.has(userId)) return;
+    client.users.fetch(userId).catch((err: { body?: { type?: string }; message?: string }) => {
+      if (err?.body?.type !== "NotFound" && !/\b404\b/.test(String(err?.message ?? ""))) return;
+      goneUsers.add(userId);
+      for (const listen of goneListeners) listen();
+    });
   }, [client, user, userId]);
-  return user;
+  return { user, gone: !user && gone };
 }
 
 /** Their membership of a server, fetched once when not in the cache */

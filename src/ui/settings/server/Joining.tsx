@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -19,6 +20,8 @@ import { EmptyCard, LoadError, Loading, PickerSheet } from "./controls";
 import { LobbyDesignPage } from "./LobbyDesign";
 import { useWelcomeQuestions, WelcomeQuestions } from "./WelcomeQuestions";
 import { radius } from "@/theme/tokens";
+import { MessageContent } from "@/chat/MessageContent";
+import { channelLink, deadChannelNames, MEMBER, previewOf, SERVER } from "./onJoinText";
 
 type Access = "Open" | "Approval" | "Locked";
 type Level = "None" | "Low" | "Medium" | "High";
@@ -139,6 +142,7 @@ function OnJoinSection({ server }: { server: Server }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();
   const [picker, setPicker] = useState(false);
+  const [linking, setLinking] = useState(false);
   const [reload, setReload] = useState(0);
 
   useEffect(() => {
@@ -162,7 +166,7 @@ function OnJoinSection({ server }: { server: Server }) {
     ),
   );
   const roles = useMemo(() => JSON.parse(roleJson) as { id: string; name: string; colour?: string; powerful: boolean }[], [roleJson]);
-  const textChannels = useSolid(useCallback(() => JSON.stringify(server.channels.filter((c) => c.type === "TextChannel").map((c) => ({ value: c.id, label: `#${c.name}` }))), [server]));
+  const textChannels = useSolid(useCallback(() => JSON.stringify(server.channels.filter((c) => c.type === "TextChannel" && !c.isVoice).map((c) => ({ value: c.id, label: `#${c.name}` }))), [server]));
   const channels = useMemo(() => JSON.parse(textChannels) as { value: string; label: string }[], [textChannels]);
 
   if (loadError)
@@ -206,6 +210,8 @@ function OnJoinSection({ server }: { server: Server }) {
     }
   };
 
+  // channels typed as plain "#name" text: nobody can tap them (web OnJoinSettings dead)
+  const dead = d.welcomeOn ? deadChannelNames(d.content, channels.map((c) => c.label.replace(/^#/, ""))) : [];
   const insert = (token: string) => {
     const text = d.content;
     const needsSpace = text && !/\s$/.test(text);
@@ -322,15 +328,32 @@ function OnJoinSection({ server }: { server: Server }) {
               editable={canMessage && !pending}
               multiline
               maxLength={MAX_WELCOME}
-              placeholder={t`Welcome {member} to {server}!`}
+              placeholder={t`Welcome ${MEMBER} to ${SERVER}!`}
               helper={`${length}/${MAX_WELCOME}`}
               style={{ minHeight: 88, textAlignVertical: "top" }}
               testID="welcome-text"
             />
             <View accessibilityLabel={t`Add to the message`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              <SmallButton label={t`The member`} disabled={!canMessage || pending} onPress={() => insert("{member}")} />
-              <SmallButton label={t`The server's name`} disabled={!canMessage || pending} onPress={() => insert("{server}")} />
+              <SmallButton label={t`The member`} disabled={!canMessage || pending} onPress={() => insert(MEMBER)} />
+              <SmallButton label={t`The server's name`} disabled={!canMessage || pending} onPress={() => insert(SERVER)} />
+              <SmallButton label={t`Add a channel link`} disabled={!canMessage || pending} onPress={() => setLinking(true)} testID="welcome-channel-link" />
             </View>
+            {dead.length ? (
+              <AText variant="small" color={palette.warningText} accessibilityRole="alert" testID="welcome-dead-link">
+                {t`#${dead[0]} typed like this is plain text, not a link. Use "Add a channel link" so people can tap it.`}
+              </AText>
+            ) : null}
+            {d.content.trim() ? (
+              // web: "As a new member sees it", you standing in for the member
+              <View style={{ gap: 6 }} testID="welcome-preview">
+                <AText variant="caption" weight="semibold" color={palette.muted}>
+                  {t`As a new member sees it`}
+                </AText>
+                <View style={{ padding: 12, borderRadius: radius.md, backgroundColor: palette.frame, borderWidth: 1, borderColor: palette.borderSubtle }}>
+                  <MessageContent content={previewOf(d.content.trim(), client.user?.id ?? "", server.name)} serverId={server.id} />
+                </View>
+              </View>
+            ) : null}
             {problem === "channel" ? (
               <AText variant="small" color={palette.muted}>
                 {t`Choose a channel for the message.`}
@@ -357,6 +380,7 @@ function OnJoinSection({ server }: { server: Server }) {
         </View>
       ) : null}
       <PickerSheet visible={picker} title={t`Channel`} value={d.channel} options={channels} onPick={(v) => set({ channel: v })} onClose={() => setPicker(false)} />
+      <PickerSheet visible={linking} title={t`Add a channel link`} value="" options={channels} onPick={(v) => insert(channelLink(v))} onClose={() => setLinking(false)} />
     </View>
   );
 }
@@ -381,6 +405,7 @@ export function JoiningPage({ server }: { server: Server }) {
   const [requests, setRequests] = useState(false);
   const [lobby, setLobby] = useState(false);
   const questions = useWelcomeQuestions(server);
+  useHardwareBack(requests || lobby, () => (lobby ? setLobby(false) : setRequests(false)));
 
   if (requests) return <JoinRequests server={server} onBack={() => setRequests(false)} />;
   if (lobby) return <LobbyDesignPage server={server} onBack={() => setLobby(false)} />;

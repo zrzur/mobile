@@ -9,7 +9,10 @@
  * Inline: **bold**, *italic* / _italic_, __underline__, ~~strike~~, `code`,
  * ||spoiler||, <@user>, <@&role> / <%role>, @everyone, @here (@online),
  * <#channel>, </command:id>, <t:seconds:format>, :custom emoji id:, links.
+ * Maths (web remark-math): `$$ … $$` is a block, `$ … $` in a line is
+ * written with Unicode symbols, in italics.
  */
+import { inlineMathEnd, texToUnicode } from "./format/math";
 import { type TimestampFormat, timestampFormat, timestampSeconds } from "./format/timestamps";
 
 export type Inline =
@@ -42,7 +45,9 @@ export type Block =
   | { t: "item"; ordered: boolean; n?: number; depth: number; c: Inline[] }
   /** a table: `c` is every cell on one line, for places that draw text only */
   | { t: "table"; head: Inline[][]; rows: Inline[][][]; align: ("start" | "center" | "end" | undefined)[]; c: Inline[] }
-  | { t: "codeblock"; lang?: string; v: string };
+  | { t: "codeblock"; lang?: string; v: string }
+  /** `$$ … $$`: TeX drawn as maths; `c` is it in Unicode, for places that draw text only */
+  | { t: "math"; v: string; c: Inline[] };
 
 const PAIRS: [string, "bold" | "underline" | "strike" | "spoiler" | "italic"][] = [
   ["**", "bold"],
@@ -112,6 +117,16 @@ export function parseInline(text: string, depth = 0): Inline[] {
       if (end > i + 1) {
         flush();
         out.push({ t: "code", v: text.slice(i + 1, end) });
+        i = end + 1;
+        continue;
+      }
+    }
+    // `$x^2$`: maths in the line, as Unicode in italics (a `$` with money after it stays text)
+    if (text[i] === "$") {
+      const end = inlineMathEnd(text, i);
+      if (end > i) {
+        flush();
+        out.push({ t: "italic", c: [{ t: "text", v: texToUnicode(text.slice(i + 1, end)) }] });
         i = end + 1;
         continue;
       }
@@ -313,7 +328,8 @@ function textBlocks(text: string, blocks: Block[], state: { quoting: boolean }) 
 /** Split a message into blocks */
 export function parseMessage(content: string): Block[] {
   const blocks: Block[] = [];
-  const fence = /```([a-zA-Z0-9_+#-]*)\n?([\s\S]*?)```/g;
+  // code blocks, and `$$ … $$` maths blocks (not inside code)
+  const fence = /```([a-zA-Z0-9_+#-]*)\n?([\s\S]*?)```|\$\$([\s\S]+?)\$\$/g;
   const state = { quoting: false };
   let last = 0;
   let m: RegExpExecArray | null;
@@ -322,7 +338,10 @@ export function parseMessage(content: string): Block[] {
   };
   while ((m = fence.exec(content))) {
     pushText(content.slice(last, m.index).replace(/\n$/, ""));
-    blocks.push({ t: "codeblock", lang: m[1] || undefined, v: m[2].replace(/\n$/, "") });
+    if (m[3] !== undefined) {
+      const tex = m[3].trim();
+      blocks.push({ t: "math", v: tex, c: [{ t: "text", v: texToUnicode(tex) }] });
+    } else blocks.push({ t: "codeblock", lang: m[1] || undefined, v: m[2].replace(/\n$/, "") });
     last = m.index + m[0].length;
   }
   pushText(content.slice(last).replace(/^\n/, ""));

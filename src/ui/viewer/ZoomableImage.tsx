@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { memo, useState } from "react";
-import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture, useExclusiveGestures } from "react-native-gesture-handler";
+import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture, useExclusiveGestures, useCompetingGestures } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -54,14 +54,28 @@ export const ZoomableImage = memo(function ZoomableImage({
     scheduleOnRN(zoom, false);
   };
 
+  // where the fingers met (from the centre) and where the picture was then
+  const focalX = useSharedValue(0);
+  const focalY = useSharedValue(0);
+
   const pinch = usePinchGesture({
-    onActivate: () => {
+    onActivate: (e) => {
       "worklet";
       saved.value = scale.value;
+      startX.value = x.value;
+      startY.value = y.value;
+      focalX.value = e.focalX - width / 2;
+      focalY.value = e.focalY - height / 2;
     },
     onUpdate: (e) => {
       "worklet";
-      scale.value = Math.min(MAX_SCALE, Math.max(0.8, saved.value * e.scale));
+      const next = Math.min(MAX_SCALE, Math.max(0.8, saved.value * e.scale));
+      // the point under the fingers stays under them (a pinch zooms there, not at the middle),
+      // and moving both fingers moves the picture with them
+      const ratio = next / saved.value;
+      x.value = focalX.value - (focalX.value - startX.value) * ratio + (e.focalX - width / 2 - focalX.value);
+      y.value = focalY.value - (focalY.value - startY.value) * ratio + (e.focalY - height / 2 - focalY.value);
+      scale.value = next;
     },
     onDeactivate: () => {
       "worklet";
@@ -78,8 +92,9 @@ export const ZoomableImage = memo(function ZoomableImage({
   // only while zoomed: at 1× a sideways swipe belongs to the pager
   const pan = usePanGesture({
     enabled: zoomed,
+    // two fingers belong to the pinch, which moves the picture with them
     minPointers: 1,
-    maxPointers: 2,
+    maxPointers: 1,
     onActivate: () => {
       "worklet";
       startX.value = x.value;
@@ -115,14 +130,17 @@ export const ZoomableImage = memo(function ZoomableImage({
     },
   });
 
-  const gesture = useExclusiveGestures(doubleTap, singleTap, useSimultaneousGestures(pinch, pan));
+  // pinch and drag start at once; a tap only when no pinch began (pinch used to wait for both taps to fail)
+  const gesture = useCompetingGestures(useSimultaneousGestures(pinch, pan), useExclusiveGestures(doubleTap, singleTap));
 
   const style = useAnimatedStyle(() => ({
     transform: [{ translateX: x.value }, { translateY: y.value }, { scale: scale.value }],
   }));
 
   return (
+    // the fingers are read on a frame that never scales, so their points stay in the picture's own space
     <GestureDetector gesture={gesture}>
+      <Animated.View style={{ width, height }}>
       <Animated.View style={[{ width, height, alignItems: "center", justifyContent: "center" }, style]}>
         <Image
           source={{ uri }}
@@ -132,6 +150,7 @@ export const ZoomableImage = memo(function ZoomableImage({
           accessibilityLabel={label}
           accessibilityIgnoresInvertColors
         />
+      </Animated.View>
       </Animated.View>
     </GestureDetector>
   );

@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
@@ -9,9 +10,12 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { BadgeMark as BadgeArt } from "@/ui/profile/parts";
 
 import { InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
+import { ApplicationsSection } from "../programs/ApplicationsSection";
+import { ProgramSheet } from "../programs/ProgramSheet";
+import { type BadgeApplication, type ProgramId, applicationsOpen, programOf, programsApi } from "../programs/programsApi";
 import { BugReportSheet } from "./Feedback";
 import { useBadgeText } from "./profile-badge-text";
 import { type BadgeMeta, type OwnBadge, badgeMeta, collectable, earnable, endReason, heldBadges, pastBadges } from "./profile-logic";
@@ -28,26 +32,14 @@ type MyBadges = {
   privileged: boolean;
 };
 
-/** A badge mark: its two colours round a medal (the web's art lives in SVG) */
+/**
+ * A badge mark: the badge's own art (web BadgeGlyph, the same pins the
+ * profile shows). `quiet` (a hidden or not yet earned badge) dims it.
+ */
 function BadgeMark({ meta, size, quiet }: { meta: BadgeMeta | undefined; size: number; quiet?: boolean }) {
-  const { palette } = useTheme();
-  const [a, b] = meta?.colours ?? [palette.tonal, palette.tonal];
   return (
-    <View
-      // badge-art: the badge's own two colours (artwork, not theme tokens)
-      testID="badge-art"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size * 0.3,
-        backgroundColor: quiet ? palette.tonal : a,
-        borderWidth: Math.max(2, Math.round(size / 14)),
-        borderColor: quiet ? palette.borderStrong : b,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <Icon name="medal" size={Math.round(size * 0.55)} color={quiet ? palette.muted : palette.onOverlay} />
+    <View testID="badge-art" style={{ width: size, height: size, opacity: quiet ? 0.45 : 1 }}>
+      <BadgeArt id={meta?.id ?? ""} size={size} />
     </View>
   );
 }
@@ -97,6 +89,26 @@ export function BadgesTab() {
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [reporting, setReporting] = useState(false);
+  // badge programs people apply for (Partner, Verified Bot Developer,
+  // Content Creator; Verified Server is in server settings): your
+  // applications, and the one being written. Only while the server lets
+  // people apply from the app (`badge_applications`), as on the web.
+  const open = applicationsOpen(client);
+  const [applications, setApplications] = useState<BadgeApplication[]>();
+  const [applying, setApplying] = useState<{ program: ProgramId; application?: BadgeApplication }>();
+  const [applicationsTick, setApplicationsTick] = useState(0);
+  const refetchApplications = useCallback(() => setApplicationsTick((n) => n + 1), []);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    programsApi
+      .mine(client)
+      .catch(() => [] as BadgeApplication[])
+      .then((list) => live && setApplications(list));
+    return () => {
+      live = false;
+    };
+  }, [client, open, applicationsTick]);
 
   const run = async (action: () => Promise<unknown>) => {
     setBusy(true);
@@ -284,8 +296,14 @@ export function BadgesTab() {
         <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {t`Badges you can earn`}
         </AText>
+        <View style={{ flexDirection: "row" }}>
+          {/* the guide is its own page (web MyBadges: settings close first; here it pushes over them) */}
+          <TextButton label={t`How every badge is earned`} onPress={() => router.push("/badges")} testID="badge-guide-link" />
+        </View>
         <View style={{ gap: 8 }}>
-          {earnable(held).map((b) => (
+          {earnable(held).map((b) => {
+            const program = open ? programOf(b.id) : undefined;
+            return (
             <View key={b.id} style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
               <BadgeMark meta={b} size={40} quiet />
               <View style={{ flex: 1, gap: 4 }}>
@@ -298,11 +316,21 @@ export function BadgesTab() {
                 <AText variant="small" color={palette.muted}>
                   {text(b.id).earn}
                 </AText>
+                {program ? (
+                  <View style={{ flexDirection: "row", paddingTop: 4 }}>
+                    <SmallButton label={t`Check and apply`} onPress={() => setApplying({ program })} testID={`apply-${program}`} />
+                  </View>
+                ) : null}
               </View>
             </View>
-          ))}
+            );
+          })}
         </View>
       </View>
+
+      {open && applications?.length ? (
+        <ApplicationsSection applications={applications} onContinue={(application) => setApplying({ program: application.program, application })} onChanged={refetchApplications} />
+      ) : null}
 
       {past.length ? (
         <SettingsSection title={t`Past badges`}>
@@ -327,6 +355,16 @@ export function BadgesTab() {
         </SettingsSection>
       ) : null}
 
+      {applying ? (
+        <ProgramSheet
+          program={applying.program}
+          application={applying.application}
+          onClose={() => {
+            setApplying(undefined);
+            refetchApplications();
+          }}
+        />
+      ) : null}
       {reporting ? <BugReportSheet onClose={() => setReporting(false)} beta={beta?.status === "Active" ? beta.features : []} /> : null}
     </View>
   );

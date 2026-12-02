@@ -46,7 +46,7 @@ function Layer({ target, onReportStep }: { target: ProfileTarget; onReportStep: 
   if (!user || !facts) return null;
   switch (target.layer) {
     case "menu":
-      return <UserMenu user={user} member={member} serverId={target.serverId} fromProfile={target.back === "profile"} />;
+      return <UserMenu user={user} member={member} serverId={target.serverId} channelId={target.channelId} fromProfile={target.back === "profile"} />;
     case "roles":
       return member ? <RolesPanel member={member} /> : null;
     case "timeout":

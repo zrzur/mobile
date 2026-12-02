@@ -18,7 +18,7 @@ import { PressScale } from "@/ui/kit/Press";
 import { useBadgeText } from "@/ui/settings/user/profile-badge-text";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 
-import { useFullProfile, useTargetMember, useTargetUser } from "./data";
+import { useFullProfile, useTargetMember, useTargetUser, useTargetUserLoad } from "./data";
 import { actionsRoom, leadIconOnly, nameRowBadges, profileBadgeIds, statusLine } from "./logic";
 import { BadgeMark, BotLabel, EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, ProfileButton, useInk, useProfileInkFor } from "./parts";
 import { ProfileBody } from "./ProfileSections";
@@ -34,6 +34,7 @@ import { profileNameInk } from "@/chat/nameInk";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
+import { InkName } from "@/ui/designs/parts";
 
 const RING = 92;
 const AVATAR = 84;
@@ -281,14 +282,14 @@ export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0, flexShrink: 1 }}>
           {onOpenFull ? (
             <Pressable testID="profile-name-open" accessibilityRole="button" accessibilityLabel={name} accessibilityHint={t`View full profile`} onPress={onOpenFull} hitSlop={{ top: 10, bottom: 10 }} style={{ flexShrink: 1, minWidth: 0 }}>
-              <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+              <InkName gradient={look.colours} autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
                 {name}
-              </AText>
+              </InkName>
             </Pressable>
           ) : (
-            <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+            <InkName gradient={look.colours} autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
               {name}
-            </AText>
+            </InkName>
           )}
           {f.official ? (
             <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
@@ -557,7 +558,7 @@ export function ProfileView({
   /** the scroller around the content (sheet or page); its background stays clear */
   wrap: (children: React.ReactNode, surface: string) => React.ReactNode;
 }) {
-  const user = useTargetUser(userId);
+  const { user, gone } = useTargetUserLoad(userId);
   const member = useTargetMember(serverId, userId);
   const f = useProfileFacts(user);
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
@@ -601,6 +602,8 @@ export function ProfileView({
       </InkProvider>
     );
   };
+  // a deleted account still listed somewhere: say so, never a skeleton for ever
+  if (gone) return surface(<GoneHead bannerHeight={bannerHeight} />);
   if (!user || !f) return surface(<LoadingHead bannerHeight={bannerHeight} />);
   const name = mf?.name ?? f.name;
   // your own profile: this server's identity, or the Profile settings page
@@ -623,6 +626,30 @@ export function ProfileView({
         <ProfileId id={user.id} />
       </View>
     </>,
+  );
+}
+
+/** A deleted account: the same head with a question mark, "Unknown user" and why */
+function GoneHead({ bannerHeight: height }: { bannerHeight: number }) {
+  const ink = useInk();
+  const { t } = useLingui();
+  return (
+    <View testID="profile-gone">
+      <View style={{ height, backgroundColor: ink.bannerBg, overflow: "hidden" }}>{ink.bannerTo ? <Gradient from={ink.bannerBg} to={ink.bannerTo} diagonal /> : null}</View>
+      <View style={{ position: "absolute", start: INSET, top: height - RING / 2, width: RING, height: RING, borderRadius: RING / 2, backgroundColor: ink.ring, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: AVATAR, height: AVATAR, borderRadius: AVATAR / 2, backgroundColor: ink.chip, alignItems: "center", justifyContent: "center" }}>
+          <Icon name="question" size="hero" color={ink.muted} />
+        </View>
+      </View>
+      <View style={{ padding: 16, paddingTop: RING / 2 + 16, gap: 6 }}>
+        <AText variant="title" weight="bold" color={ink.ink} accessibilityRole="header">
+          {t`Unknown user`}
+        </AText>
+        <AText variant="label" color={ink.muted}>
+          {t`This account no longer exists.`}
+        </AText>
+      </View>
+    </View>
   );
 }
 

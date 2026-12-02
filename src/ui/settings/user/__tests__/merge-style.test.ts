@@ -17,6 +17,15 @@ describe("mergeStyle", () => {
     expect(out.decoration_file).toBeUndefined();
     expect(out.name_effect).toBe("halo");
   });
+
+  it("sends a creator's design with its image, and takes both off together", () => {
+    const worn = { ...saved, decoration_file: "f" };
+    const picked = mergeStyle(full, worn, { ...worn, decoration: "c:42", decoration_file: "g", nameplate: "c:7", nameplate_file: "p" });
+    expect(picked).toMatchObject({ decoration: "c:42", decoration_file: "g", nameplate: "c:7", nameplate_file: "p" });
+    const off = mergeStyle(full, worn, { theme: saved.theme, name_colour: saved.name_colour });
+    expect(off.decoration).toBeUndefined();
+    expect(off.decoration_file).toBeUndefined();
+  });
 });
 
 describe("sessions", () => {

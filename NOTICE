@@ -54,4 +54,12 @@ Loaded on demand, not bundled:
   app.zrzur.com when "Twitter emoji" is chosen; the list of their file
   names (src/ui/emoji/twemojiKeys.json) comes from the web app.
 
+- Interface and code fonts other than the defaults, downloaded from
+  jsDelivr (cdn.jsdelivr.net) only when chosen in Appearance → Fonts
+  (src/theme/fontChoices.ts): Google Fonts faces from the
+  @expo-google-fonts packages, each under its own license (SIL Open Font
+  License 1.1 or Apache License 2.0; Ubuntu and Ubuntu Mono: Ubuntu Font
+  Licence 1.0), and OpenDyslexic from the open-dyslexic package, under the
+  Bitstream Vera Fonts license.
+
 Every npm dependency keeps its own license; `npx license-checker` lists them.

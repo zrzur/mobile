@@ -6,6 +6,7 @@ import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { secureStorage } from "@/lib/secureStorage";
 import { type Emitter, useSdkEvent } from "@/sdk/bridge";
 import { readPrefs, SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "@/ui/settings/user/userPrefs";
+import { clearMark, markEnter, markExit } from "@/ui/kit/useMotion";
 
 import { type RawPage, cachedPage, savePage } from "./messageCache";
 import { createArrivals, type MessageWithPictures, pictureUrlsOf, readyPictures } from "./messagePictures";
@@ -261,13 +262,27 @@ export function useHistory(channel: Channel | undefined, around?: string) {
       winRef.current.atEnd && !saveData.current && message.authorId !== client.user?.id
         ? pictureUrlsOf(message as unknown as MessageWithPictures)
         : [];
+    // Appearance → Animations: someone else's message plays its opening where it is seen (web Messages show)
+    const animate = winRef.current.atEnd && message.authorId !== client.user?.id;
     // another channel opened meanwhile: `arrivals.clear()` drops what still waits
-    arrivals.arrive(message.id, urls.length ? readyPictures(urls) : undefined, () => setWin((w) => addLive(w, message.id, MAX)));
+    arrivals.arrive(message.id, urls.length ? readyPictures(urls) : undefined, () => {
+      if (animate) markEnter("messages", message.id);
+      setWin((w) => addLive(w, message.id, MAX));
+    });
   });
   useSdkEvent(events, "messageDelete", (message) => {
     if (message.channelId !== channel?.id) return;
     arrivals.drop(message.id);
-    setWin((w) => removeId(w, message.id));
+    // Appearance → Animations: the row plays its closing first, then goes (web onMessageDelete)
+    const delay = markExit("messages", message.id);
+    if (!delay) {
+      setWin((w) => removeId(w, message.id));
+      return;
+    }
+    setTimeout(() => {
+      setWin((w) => removeId(w, message.id));
+      clearMark(message.id);
+    }, delay);
   });
 
   /** Try again after an error (from a button) */

@@ -18,6 +18,8 @@ describe("own links open in the app (web ownLink.ts, 11-28)", () => {
     ["https://app.zrzur.com/b/" + BOT + "?start=ref_1", `/bot/${BOT}?start=ref_1`],
     ["https://zrzur.cc/b/" + BOT + "?start", `/bot/${BOT}?start=`],
     ["https://app.zrzur.com/b/" + BOT + "?start=bad%20one", `/bot/${BOT}?start=`],
+    ["https://app.zrzur.com/oauth2/authorize?client_id=" + BOT + "&scope=identify+bot.install", `/oauth2/authorize?client_id=${BOT}&scope=identify+bot.install`],
+    ["https://beta.zrzur.com/oauth2/authorized", "/user-settings/connected-apps"],
   ])("%s opens %s", (href, path) => {
     expect(ownLinkTarget(href)).toEqual({ kind: "app", href: path });
   });
@@ -43,6 +45,8 @@ describe("own links open in the app (web ownLink.ts, 11-28)", () => {
     expect(specialSystemPath("https://app.zrzur.com/settings/subscriptions")).toBe("/user-settings/subscriptions");
     expect(specialSystemPath(`https://zrzur.cc/b/${BOT}?start=ref`)).toBe(`/bot/${BOT}?start=ref`);
     expect(specialSystemPath(`/discover/bots/${BOT}`)).toBe(`/discover/bots/${BOT}`);
+    expect(specialSystemPath("https://app.zrzur.com/oauth2/authorize?client_id=a&state=x%2Fy")).toBe("/oauth2/authorize?client_id=a&state=x%2Fy");
+    expect(specialSystemPath("https://zrzur.cc/oauth2/authorize?client_id=a")).toBeUndefined();
     // everything else is left to the shared reader
     expect(specialSystemPath(`/bot/${BOT}`)).toBeUndefined();
     expect(specialSystemPath("/invite/abc")).toBeUndefined();

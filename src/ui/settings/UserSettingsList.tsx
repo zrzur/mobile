@@ -61,7 +61,12 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   // web richPresenceEnabled: the server has rich presence on
   const activity = !!(config?.features as { rich_presence?: boolean } | undefined)?.rich_presence;
   const groups = useMemo(() => userSectionGroups(userSections(i18n, { billing, video, activity })), [i18n, billing, video, activity]);
-  const legal = config?.features?.legal_links;
+  // the server's own links, else Zrzur's: the stores ask for them inside the app, not only at sign-up
+  const legal = {
+    terms_of_service: config?.features?.legal_links?.terms_of_service || "https://zrzur.com/legal/terms",
+    privacy_policy: config?.features?.legal_links?.privacy_policy || "https://zrzur.com/legal/privacy",
+    guidelines: config?.features?.legal_links?.guidelines || "https://zrzur.com/legal/community-guidelines",
+  };
   const server = serverBuildOf(config);
 
   const link = (url: string) => void openExternal(url);

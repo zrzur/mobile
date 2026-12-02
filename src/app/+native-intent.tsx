@@ -16,7 +16,9 @@ import { rememberLink } from "@/notifications/pending";
  *   servers and profiles (`/friends?profile=<user>`) open their screens;
  * - a settings page by name (`/settings/sessions`) opens that page, a bot's
  *   Discover page (`/discover/bots/<id>`) the bot's own page, and a bot link
- *   with `?start` the conversation with the bot (chat/links specialSystemPath).
+ *   with `?start` the conversation with the bot (chat/links specialSystemPath);
+ * - "Sign in with Zrzur" (`/oauth2/authorize?…`) opens the consent screen,
+ *   and `/oauth2/authorized` Connected apps.
  *
  * A link for a signed-in screen is also kept, so it still opens after the
  * person signs in (the root layout sends a signed-out person to sign in).

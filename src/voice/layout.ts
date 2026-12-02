@@ -20,6 +20,23 @@ export type TileBox = { width: number; height: number };
  * - two people: one above the other, full width, 1 : 0.7;
  * - more: the first across (1 : 0.62), the rest two side by side (1 : 1.05).
  */
+/** From this many people a call is a big room: smaller tiles in a scrolling list that draws only what shows */
+export const BIG_ROOM = 13;
+
+/** A big room's columns: 3 on a phone, more on wider screens, never under 96 px a tile */
+export function bigRoomColumns(width: number): number {
+  const inner = Math.max(0, width - CALL_EDGE * 2);
+  return Math.max(3, Math.min(6, Math.floor((inner + TILE_GAP) / (110 + TILE_GAP))));
+}
+
+/** A big room's tile: square-ish, the same for everyone */
+export function bigRoomTile(width: number): TileBox {
+  const columns = bigRoomColumns(width);
+  const inner = Math.max(0, width - CALL_EDGE * 2);
+  const side = Math.floor((inner - TILE_GAP * (columns - 1)) / columns);
+  return { width: side, height: side };
+}
+
 export function phoneTiles(count: number, width: number): TileBox[] {
   const inner = Math.max(0, width - CALL_EDGE * 2);
   const box = (w: number, ratio: number): TileBox => ({ width: Math.floor(w), height: Math.floor(w * ratio) });

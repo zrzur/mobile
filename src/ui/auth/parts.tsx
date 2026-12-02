@@ -16,7 +16,7 @@ import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 
-import { Icon } from "../Icon";
+import { Icon, type IconName } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
 import { useFormField } from "../kit/keyboard";
@@ -81,7 +81,8 @@ export function AuthButton({
 }
 
 /** ← Back (or another label): transparent, fg-secondary */
-export function BackButton({ label, onPress }: { label?: string; onPress: () => void }) {
+/** A quiet text button; a back arrow unless another icon is given */
+export function BackButton({ label, onPress, icon = "arrow-left", testID }: { label?: string; onPress: () => void; icon?: IconName; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   const text = label ?? t`Back`;
@@ -90,6 +91,7 @@ export function BackButton({ label, onPress }: { label?: string; onPress: () => 
       accessibilityRole="button"
       accessibilityLabel={text}
       onPress={onPress}
+      testID={testID}
       style={({ pressed }) => ({
         minHeight: 44,
         paddingHorizontal: 12,
@@ -100,7 +102,7 @@ export function BackButton({ label, onPress }: { label?: string; onPress: () => 
         backgroundColor: pressed ? palette.navHover : "transparent",
       })}
     >
-      <Icon name="arrow-left" size="menu" color={palette.fg2} />
+      <Icon name={icon} size="menu" color={palette.fg2} />
       <AText variant="body" weight="medium" color={palette.fg2}>
         {text}
       </AText>

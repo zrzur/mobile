@@ -1,6 +1,7 @@
 import { ConnectionState } from "@zrzur/sdk";
 import { Client } from "@zrzur/sdk/solid";
 import { type ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { addNetworkStateListener } from "expo-network";
 import { AppState } from "react-native";
 
 import type { Session } from "@/auth/session";
@@ -10,7 +11,8 @@ import "@/sdk/rawSystem";
 import { callStore } from "@/voice/call";
 
 import { cachedConfig, saveConfig } from "./configCache";
-import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground } from "./connection";
+import { attachStartSnapshot } from "./startSnapshot";
+import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground, networkCameBack } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
@@ -45,6 +47,8 @@ function newClient(session: Session): Client {
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
+  // last start's servers, channels and people, drawn before the live Ready (startSnapshot.ts)
+  attachStartSnapshot(client, session.userId);
   return client;
 }
 
@@ -151,11 +155,27 @@ export function ClientProvider({ session, children }: { session: Session; childr
         if (client.configured()) closeLater();
       }
     });
+    // the network is back (a lift, a tunnel, Wi-Fi to mobile data): connect
+    // now rather than after the gateway's backoff, which reaches 30 s
+    let wasOnline = true;
+    const net = addNetworkStateListener((state) => {
+      if (!alive) return;
+      const back = networkCameBack(wasOnline, state);
+      wasOnline = state.isConnected !== false && state.isInternetReachable !== false;
+      if (!back || AppState.currentState !== "active") return;
+      if (!client.configured()) {
+        attempt.current = 0;
+        retryConfig();
+        return;
+      }
+      if (client.events.state !== ConnectionState.Connected) client.connect();
+    });
     return () => {
       alive = false;
       clearTimeout(retryTimer);
       clearTimeout(graceTimer);
       sub.remove();
+      net.remove();
       client.events.close();
     };
   }, [client]);

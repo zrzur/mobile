@@ -6,14 +6,20 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/auth/AuthProvider";
 import { ChatOverlays } from "@/chat/ChatOverlays";
 import { AppNotices } from "@/ui/notices/AppNotices";
+import { AppDialogHost } from "@/ui/app/AppDialogHost";
+import { pushAvailable } from "@/lib/expoGo";
 import { ClientProvider, useClient } from "@/client/ClientProvider";
 import { NotificationsController } from "@/notifications/NotificationsController";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SideMenu } from "@/ui/app/SideMenu";
+import { ConfirmEmailFrame } from "@/ui/auth/ConfirmEmailStrip";
 import { ConnectionPill } from "@/ui/ConnectionBanner";
-import { SCREEN_KINDS, screenMotion } from "@/ui/app/transitions";
+import { SCREEN_KINDS, screenMotion, withAreaMotion } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
+import { useMotionAreas } from "@/ui/kit/motionPrefs";
+import { ROUTE_AREAS } from "@/ui/kit/motionPresets";
+import { useMotionStatus } from "@/ui/kit/useMotion";
 import { useWide, WidePaneContext } from "@/ui/app/useWide";
 import { radius } from "@/theme/tokens";
 import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
@@ -60,6 +66,14 @@ function Pages() {
   const hasPageMenu = useHasSideMenuSlot();
   const fullPage = useFullPage() && !hasPageMenu;
   const reduce = useReduceMotion();
+  // Appearance → Animations: each part's pages take its transition while the editor is in effect
+  const areas = useMotionAreas();
+  const { inEffect } = useMotionStatus();
+  const motionOf = (name: string) => {
+    const area = ROUTE_AREAS[name];
+    const base = screenMotion(SCREEN_KINDS[name] ?? "push", { reduce, wide });
+    return withAreaMotion(base, inEffect && area ? areas[area] : undefined, { wide });
+  };
   const stack = (
     <Stack
       screenOptions={{
@@ -80,8 +94,8 @@ function Pages() {
         )
       }
     >
-      {Object.entries(SCREEN_KINDS).map(([name, kind]) => (
-        <Stack.Screen key={name} name={name} options={screenMotion(kind, { reduce, wide })} />
+      {[...new Set([...Object.keys(SCREEN_KINDS), ...Object.keys(ROUTE_AREAS)])].map((name) => (
+        <Stack.Screen key={name} name={name} options={motionOf(name)} />
       ))}
     </Stack>
   );
@@ -132,8 +146,12 @@ export default function AppLayout() {
   if (typeof state.account === "object" && state.account.step !== "ready") return null;
   return (
     <ClientProvider session={state.session}>
-      <Pages />
-      <NotificationsController />
+      {/* an account made from an invite link: "confirm your email" across the top (web ConfirmEmailStrip) */}
+      <ConfirmEmailFrame>
+        <Pages />
+      </ConfirmEmailFrame>
+      {/* Expo Go on Android has no push and throws when it is used (local testing only) */}
+      {pushAvailable ? <NotificationsController /> : null}
       <ProfileSheetHost />
       <CallOverlay />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
@@ -142,6 +160,8 @@ export default function AppLayout() {
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}
       <AppNotices />
+      {/* the app's own questions asked from outside a screen (leaving a form) */}
+      <AppDialogHost />
     </ClientProvider>
   );
 }

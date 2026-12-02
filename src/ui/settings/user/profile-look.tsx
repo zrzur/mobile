@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { useState } from "react";
-import { Pressable, type TextStyle, View } from "react-native";
+import { ActivityIndicator, Pressable, type TextStyle, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { SearchField, Sheet } from "@/ui/app/parts";
@@ -12,15 +12,21 @@ import { Button } from "@/ui/kit/Button";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { SmallButton } from "../parts";
-import { HEX, NAME_FONTS, NAME_GRADIENTS, NAME_SOLIDS, THEME_MAIN_DEFAULT, THEME_PRESETS, THEME_SECOND_DEFAULT, decorationArt, isCommunityRef } from "./profile-catalog";
+import { HEX, NAME_EFFECT_IDS, NAME_FONTS, NAME_GRADIENTS, NAME_MAX_COLOURS, NAME_SOLIDS, NAME_SPECTRA, THEME_MAIN_DEFAULT, THEME_PRESETS, THEME_SECOND_DEFAULT, isCommunityRef } from "./profile-catalog";
 import { useLookLabels } from "./profile-labels";
+import { communityStillUrl } from "@/ui/designs/style";
+import { useCdn } from "@/ui/invite/media";
 import { colourKind } from "./profile-logic";
 import { TextButton } from "./profile-parts";
 import { radius } from "@/theme/tokens";
+import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
 /** An avatar with its decoration drawn around it (art 150 % of the avatar) */
-export function DecoratedAvatar({ url, name, size, decoration }: { url?: string; name?: string; size: number; decoration?: string }) {
-  const art = decoration && !isCommunityRef(decoration) ? decorationArt(decoration) : undefined;
+export function DecoratedAvatar({ url, name, size, decoration, file }: { url?: string; name?: string; size: number; decoration?: string; file?: string }) {
+  const cdn = useCdn();
+  // a creator's decoration: one still frame from the media server. Zrzur ships none of its
+  // own any more: an old built-in value leaves the avatar as it is (web AvatarDecoration)
+  const art = isCommunityRef(decoration) ? communityStillUrl(cdn, file) : undefined;
   const outer = Math.round(size * 1.5);
   return (
     <View style={{ width: size, height: size }}>
@@ -52,11 +58,13 @@ export function nameFontStyle(font: string | undefined): TextStyle {
 }
 
 /** A display name in its font and colour; a gradient shows its first colour */
-export function StyledName({ text, font, colours, size = 18, forceWhite }: { text: string; font?: string; colours?: string[]; size?: number; forceWhite?: boolean }) {
+export function StyledName({ text, font, colours, effect, size = 18, forceWhite }: { text: string; font?: string; colours?: string[]; effect?: string; size?: number; forceWhite?: boolean }) {
   const { palette } = useTheme();
   const colour = forceWhite ? "#FFFFFF" : colours?.[0] ?? palette.header;
+  // the effect round the letters (web nameStyle), in the colour they are drawn in
+  const shadow = effectShadow(nameEffectOf({ name_effect: effect } as never), { glow: colour, ring: colours?.[1], light: !palette.dark });
   return (
-    <AText autoDir size={size} line={Math.round(size * 1.35)} weight="bold" color={colour} numberOfLines={1} style={nameFontStyle(font)}>
+    <AText autoDir size={size} line={Math.round(size * 1.35)} weight="bold" color={colour} numberOfLines={1} style={[nameFontStyle(font), shadow]}>
       {text}
     </AText>
   );
@@ -82,6 +90,8 @@ export function LookPickerSheet({
   onApply,
   onClose,
   testID,
+  loading,
+  extra,
 }: {
   title: string;
   description?: string;
@@ -97,6 +107,10 @@ export function LookPickerSheet({
   onApply: (id: string | undefined) => void;
   onClose: () => void;
   testID?: string;
+  /** the list is still coming (placeholders, not "nothing matches") */
+  loading?: boolean;
+  /** under the list, above the buttons (a link to the whole gallery) */
+  extra?: React.ReactNode;
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -169,7 +183,11 @@ export function LookPickerSheet({
         </AText>
       </View>
       {!q ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{tileButton({ id: undefined, label: noneLabel })}</View> : null}
-      {shown.length === 0 ? (
+      {loading && shown.length === 0 ? (
+        <View testID={testID ? `${testID}-loading` : undefined} style={{ paddingVertical: 24, alignItems: "center" }}>
+          <ActivityIndicator color={palette.accent} />
+        </View>
+      ) : shown.length === 0 ? (
         <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 24 }}>
           {emptyText}
         </AText>
@@ -194,6 +212,7 @@ export function LookPickerSheet({
           {note}
         </AText>
       ) : null}
+      {extra}
       <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>
         <TextButton label={t`Cancel`} onPress={onClose} />
         <SmallButton primary label={t`Apply`} disabled={chosen === value} onPress={() => onApply(chosen)} testID={testID ? `${testID}-apply` : undefined} />
@@ -247,13 +266,15 @@ export function NameStyleSheet({
   name,
   font,
   colours,
+  effect,
   onApply,
   onClose,
 }: {
   name: string;
   font: string | undefined;
   colours: string[] | undefined;
-  onApply: (font: string | undefined, colours: string[] | undefined) => void;
+  effect: string | undefined;
+  onApply: (font: string | undefined, colours: string[] | undefined, effect: string | undefined) => void;
   onClose: () => void;
 }) {
   const { t, i18n } = useLingui();
@@ -261,15 +282,26 @@ export function NameStyleSheet({
   const labels = useLookLabels();
   const [f, setF] = useState(font ?? "default");
   const [c, setC] = useState<string[]>(colours ?? []);
+  const [e, setE] = useState<string | undefined>(effect);
   const mode = colourKind(c);
-  const unchanged = f === (font ?? "default") && JSON.stringify(c) === JSON.stringify(colours ?? []);
+  const unchanged = f === (font ?? "default") && JSON.stringify(c) === JSON.stringify(colours ?? []) && e === effect;
+  const effects: { id: string | undefined; label: string }[] = [
+    { id: undefined, label: t`No effect` },
+    { id: "halo", label: t`Halo` },
+    { id: "edge", label: t`Edge` },
+    { id: "lifted", label: t`Lifted` },
+    { id: "sheen", label: t`Sheen` },
+  ];
+  const stopLabel = (i: number) => (i === 0 ? t`Pick a colour` : i === 1 ? t`Second colour` : t`Colour ${i + 1}`);
   const sample = i18n.locale === "ar" ? "زر" : "Gg";
 
   const surprise = () => {
     const nextFont = NAME_FONTS[Math.floor(Math.random() * NAME_FONTS.length)].id;
-    const gradient = Math.random() < 0.5;
+    const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)];
+    const roll = Math.random();
     setF(nextFont);
-    setC(gradient ? [...NAME_GRADIENTS[Math.floor(Math.random() * NAME_GRADIENTS.length)]] : [NAME_SOLIDS[Math.floor(Math.random() * NAME_SOLIDS.length)]]);
+    setC(roll < 0.35 ? [pick(NAME_SOLIDS)] : roll < 0.7 ? [...pick(NAME_GRADIENTS)] : [...pick(NAME_SPECTRA)]);
+    setE(Math.random() < 0.6 ? pick(NAME_EFFECT_IDS) : undefined);
   };
 
   return (
@@ -283,7 +315,7 @@ export function NameStyleSheet({
         </AText>
       </View>
       <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "center" }}>
-        <StyledName text={name} font={f} colours={c} size={20} />
+        <StyledName text={name} font={f} colours={c} effect={e} size={20} />
       </View>
       <AText variant="small" weight="semibold" color={palette.fg2}>
         {t`Choose font`}
@@ -319,6 +351,7 @@ export function NameStyleSheet({
         <Chip label={t`None`} on={mode === "none"} onPress={() => setC([])} testID="colour-none" />
         <Chip label={t`Solid`} on={mode === "solid"} onPress={() => setC([c[0] ?? NAME_SOLIDS[0]])} testID="colour-solid" />
         <Chip label={t`Gradient`} on={mode === "gradient"} onPress={() => setC(c.length === 2 ? c : [...NAME_GRADIENTS[0]])} testID="colour-gradient" />
+        <Chip label={t`Spectrum`} on={mode === "spectrum"} onPress={() => setC(c.length >= 3 ? c : [...NAME_SPECTRA[0]])} testID="colour-spectrum" />
       </View>
       {mode === "solid" ? (
         <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
@@ -334,18 +367,36 @@ export function NameStyleSheet({
           ))}
         </View>
       ) : null}
-      {mode !== "none" ? (
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <View style={{ flex: 1 }}>
-            <HexField label={t`Pick a colour`} value={c[0]} onChange={(v) => setC(mode === "gradient" ? [v, c[1] ?? v] : [v])} />
-          </View>
-          {mode === "gradient" ? (
-            <View style={{ flex: 1 }}>
-              <HexField label={t`Second colour`} value={c[1]} onChange={(v) => setC([c[0] ?? v, v])} />
-            </View>
-          ) : null}
+      {mode === "spectrum" ? (
+        <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
+          {NAME_SPECTRA.map((g) => (
+            <Swatch key={g.join("")} colours={g} label={g.join(" → ")} on={JSON.stringify(c) === JSON.stringify(g)} onPress={() => setC([...g])} />
+          ))}
         </View>
       ) : null}
+      {mode !== "none" ? (
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          {c.map((value, i) => (
+            <View key={i} style={{ flexBasis: "47%", flexGrow: 1 }}>
+              <HexField label={stopLabel(i)} value={value} onChange={(v) => setC(c.map((x, at) => (at === i ? v : x)))} />
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {mode === "spectrum" ? (
+        <View style={{ flexDirection: "row", gap: 8 }}>
+          {c.length > 3 ? <TextButton label={t`Remove the last colour`} icon="minus" onPress={() => setC(c.slice(0, -1))} /> : null}
+          {c.length < NAME_MAX_COLOURS ? <TextButton label={t`Add a colour`} icon="plus" onPress={() => setC([...c, NAME_SOLIDS[(c.length * 5) % NAME_SOLIDS.length]])} /> : null}
+        </View>
+      ) : null}
+      <AText variant="small" weight="semibold" color={palette.fg2}>
+        {t`Choose effect`}
+      </AText>
+      <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {effects.map((x) => (
+          <Chip key={x.id ?? "none"} label={x.label} on={e === x.id} onPress={() => setE(x.id)} testID={`effect-${x.id ?? "none"}`} />
+        ))}
+      </View>
       <View style={{ flexDirection: "row" }}>
         <TextButton label={t`Surprise me`} icon="sparkle" onPress={surprise} />
       </View>
@@ -358,9 +409,10 @@ export function NameStyleSheet({
           onPress={() => {
             setF("default");
             setC([]);
+            setE(undefined);
           }}
         />
-        <SmallButton primary label={t`Apply`} disabled={unchanged} onPress={() => onApply(f === "default" ? undefined : f, c.length ? c : undefined)} testID="name-style-apply" />
+        <SmallButton primary label={t`Apply`} disabled={unchanged} onPress={() => onApply(f === "default" ? undefined : f, c.length ? c : undefined, e)} testID="name-style-apply" />
       </View>
     </Sheet>
   );

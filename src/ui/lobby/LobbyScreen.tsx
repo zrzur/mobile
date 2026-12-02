@@ -1,4 +1,5 @@
 import { plural } from "@lingui/core/macro";
+import { SUBSCRIPTIONS_ON_PHONE } from "@/ui/settings/user/billing";
 import { useLingui } from "@lingui/react/macro";
 import type { LobbySection, Server } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
@@ -698,7 +699,8 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                   </AText>
                 </View>
               ) : null}
-              {snap.wings ? (
+              {/* Wings is a subscription, kept to the website (owner, 2026-12-02) */}
+              {SUBSCRIPTIONS_ON_PHONE && snap.wings ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
                   <Icon name="lightning" size="md" color={palette.warningText} />
                   <AText variant="small" weight="medium" color={palette.warningText}>

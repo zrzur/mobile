@@ -5,6 +5,7 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 
+import { CheckBox } from "@/ui/settings/server/controls";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
@@ -126,6 +127,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
   const selfId = useSelfId();
   const [page, setPage] = useState<Page>("menu");
   const [panel, setPanel] = useState<Panel>(null);
+  const [silent, setSilent] = useState(false);
   const [error, setError] = useState<string>();
   const { store, options, now } = useNotificationOptions();
   const mutedUntil = useMutedUntil();
@@ -348,15 +350,32 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
       {panel === "report" ? <ReportSheet spec={{ kind: "Server", id: serverId, label: name, image: f.icon }} onClose={() => setPanel(null)} /> : null}
       <ConfirmDialog
         visible={panel === "leave"}
-        title={t`Leave server`}
-        text={name}
+        title={t`Leave ${name}?`}
+        text={t`You won't be able to rejoin unless you are re-invited.`}
         confirm={t`Leave`}
-        onClose={() => setPanel(null)}
+        onClose={() => {
+          setPanel(null);
+          setSilent(false);
+        }}
         onConfirm={async () => {
-          await server.delete();
+          await server.delete(silent);
           router.replace("/home");
         }}
-      />
+      >
+        {/* web LeaveServer: leave without the "left the server" line */}
+        <Pressable
+          testID="leave-silent"
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: silent }}
+          onPress={() => setSilent((on) => !on)}
+          style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44 }}
+        >
+          <CheckBox on={silent} />
+          <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
+            {t`Don't notify others that you've left`}
+          </AText>
+        </Pressable>
+      </ConfirmDialog>
     </>
   );
 }

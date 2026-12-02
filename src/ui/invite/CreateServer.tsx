@@ -18,6 +18,7 @@ import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { FlowArt, type FlowArtName } from "./FlowArt";
 import { InviteCard } from "./InviteCard";
 import { parseInviteCode } from "./inviteLogic";
+import { importAvailability } from "./serverImport";
 import {
   NAME_LIMIT,
   type ServerAnswer,
@@ -332,6 +333,12 @@ export function AddServerFlow({ code }: { code?: string }) {
                     />
                   ))}
                 </View>
+                {/* web: "Copy a server setup" sits with the ready-made starts, when the server has it on */}
+                {importAvailability(client).open ? (
+                  <View style={{ marginTop: 8 }}>
+                    <Row art="community" label={t`Copy a server setup`} testID="create-copy" onPress={() => router.push("/copy-server")} />
+                  </View>
+                ) : null}
                 {/* phones: the page ends with the invite block */}
                 <View style={{ marginTop: "auto", paddingTop: 16 }}>
                   <View style={{ marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle, gap: 8 }}>

@@ -18,6 +18,7 @@ import { explainPermission, type PermissionOutcome, permissionOutcome } from "@/
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
+import { followScreenShare } from "@/ui/settings/user/localPrefs";
 
 import { screenScale, videoPixelLimit } from "./videoLimits";
 
@@ -73,6 +74,8 @@ export type CallSnapshot = {
   /** The saved choices, kept between calls (web: state.voice) */
   micOn: boolean;
   deafen: boolean;
+  /** push to talk is on: the microphone opens only while the talk button is held */
+  pushToTalk: boolean;
   camera: boolean;
   screenshare: boolean;
   facing: "user" | "environment";
@@ -104,6 +107,7 @@ const IDLE: CallSnapshot = {
   status: "idle",
   micOn: true,
   deafen: false,
+  pushToTalk: false,
   camera: false,
   screenshare: false,
   facing: "user",
@@ -123,6 +127,15 @@ const IDLE: CallSnapshot = {
 };
 
 export const callStore = createStore<CallSnapshot>(IDLE);
+
+// a share that ends any way (Stop, iOS's own stop, leaving the call) takes streamer mode it turned on with it
+let sharingBefore = false;
+callStore.subscribe(() => {
+  const sharing = callStore.get().screenshare;
+  if (sharing === sharingBefore) return;
+  sharingBefore = sharing;
+  if (!sharing) followScreenShare(false);
+});
 
 function patch(change: Partial<CallSnapshot>) {
   callStore.set((s) => ({ ...s, ...change }));
@@ -274,6 +287,9 @@ class CallController {
       .catch(() => NO_VOLUMES);
     if (attempt !== this.#attempt) return;
     patch({ volumes });
+    // push to talk: join silent, the talk button opens the microphone while held
+    if (this.#prefs.pushToTalk) patch({ pushToTalk: true, micOn: false });
+    else if (callStore.get().pushToTalk) patch({ pushToTalk: false, micOn: true });
 
     const micRefused = !(await this.#askMicrophone());
     if (micRefused) {
@@ -395,7 +411,8 @@ class CallController {
       error: undefined,
       notice: undefined,
       stage: undefined,
-      micOn: keep.micOn,
+      // a push-to-talk call ends closed: the next call starts as the person chose before it
+      micOn: keep.pushToTalk ? true : keep.micOn,
       deafen: keep.deafen,
       facing: keep.facing,
       output: keep.output,
@@ -471,6 +488,14 @@ class CallController {
     await this.#applyMicrophone();
   }
 
+  /** Push to talk: the talk button is held (open) or let go (closed) */
+  async holdToTalk(open: boolean) {
+    const s = callStore.get();
+    if (!s.pushToTalk || !s.canSpeak || s.deafen || s.micOn === open) return;
+    patch({ micOn: open });
+    await this.#applyMicrophone();
+  }
+
   async toggleDeafen() {
     const s = callStore.get();
     if (!s.canListen && !s.deafen) return;
@@ -523,6 +548,8 @@ class CallController {
     if (!on && !callStore.get().canVideo) return;
     // iOS: no picker mounted, nothing could start the broadcast
     if (!on && Platform.OS === "ios" && !openScreenPicker()) return;
+    // streamer mode before the capture starts (web shareWithStreamerMode)
+    if (!on) followScreenShare(true);
     try {
       if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
       else await room.localParticipant.setScreenShareEnabled(!on);
@@ -531,6 +558,9 @@ class CallController {
     } catch (error) {
       // the person said no to the system prompt: nothing to show
       if ((error as Error)?.name !== "NotAllowedError") this.#actionError(error);
+    } finally {
+      // a share that did not start (or stopped): streamer mode goes back
+      if (!room.localParticipant.isScreenShareEnabled) followScreenShare(false);
     }
   }
 
@@ -953,7 +983,8 @@ class CallController {
     const channel = this.#channel;
     const s = callStore.get();
     if (!client || !channel || s.status !== "connected") return;
-    const muted = !s.micOn;
+    // push to talk is not muted: letting go of the button is no mute to show others
+    const muted = !s.micOn && !s.pushToTalk;
     const deafened = s.deafen;
     const before = this.#shown.channel === channel.id ? this.#shown : { channel: channel.id, muted: false, deafened: false };
     if (attempt === 0 && before.muted === muted && before.deafened === deafened && this.#shown.channel === channel.id) return;

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server, ServerMember } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { type ReactNode, useEffect, useState } from "react";
@@ -621,6 +622,13 @@ export function AppsPage({ server }: { server: Server }) {
   const manage = server.havePermission("ManageServer");
   const kick = server.havePermission("KickMembers");
   const webhooks = server.havePermission("ManageWebhooks");
+  useHardwareBack(assistant || !!bot, () => {
+    if (assistant) setAssistant(false);
+    else {
+      setBot(null);
+      setListKey((n) => n + 1);
+    }
+  });
 
   if (assistant) return <AssistantPage server={server} onBack={() => setAssistant(false)} />;
 

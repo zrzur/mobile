@@ -1,4 +1,4 @@
-import { BACKGROUND_GRACE_MS, BANNER_DELAY_MS, bannerDelay, bannerKind, configRetryDelay, mayCloseInBackground, mixHex } from "../connection";
+import { BACKGROUND_GRACE_MS, BANNER_DELAY_MS, bannerDelay, bannerKind, configRetryDelay, mayCloseInBackground, mixHex, networkCameBack } from "../connection";
 
 describe("connection rules", () => {
   it("retries the config fetch with growing waits, capped at 30 s", () => {
@@ -32,5 +32,17 @@ describe("connection rules", () => {
     expect(mixHex("#F3B96B", "#0D0E16", 0)).toBe("#0D0E16");
     expect(mixHex("#F3B96B", "#0D0E16", 100)).toBe("#F3B96B");
     expect(mixHex("rgba(0,0,0,1)", "#0D0E16", 18)).toBe("#0D0E16");
+  });
+});
+
+describe("networkCameBack", () => {
+  it("is true only when an offline phone gets its network back", () => {
+    expect(networkCameBack(false, { isConnected: true, isInternetReachable: true })).toBe(true);
+    expect(networkCameBack(true, { isConnected: true, isInternetReachable: true })).toBe(false);
+    expect(networkCameBack(false, { isConnected: true, isInternetReachable: false })).toBe(false);
+    expect(networkCameBack(false, { isConnected: false })).toBe(false);
+  });
+  it("counts an unknown reachability as online", () => {
+    expect(networkCameBack(false, { isConnected: true })).toBe(true);
   });
 });

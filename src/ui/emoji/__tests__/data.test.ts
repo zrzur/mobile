@@ -30,3 +30,11 @@ describe("emoji data", () => {
     expect(withSkinTone("👍", 0)).toBe("👍");
   });
 });
+
+describe("searchEmoji order", () => {
+  it("puts the name typed first, then the shortest names starting with it", () => {
+    const names = searchEmoji("joy", 5).map((d) => d.shorthands[0]);
+    expect(names[0]).toBe("joy");
+    expect(names.indexOf("joy")).toBeLessThan(names.findIndex((n) => n.startsWith("joy") && n !== "joy"));
+  });
+});

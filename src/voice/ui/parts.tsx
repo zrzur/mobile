@@ -23,6 +23,8 @@ export function ControlButton({
   disabled,
   pressed: isPressed,
   onPress,
+  onPressIn,
+  onPressOut,
   testID,
   size = 52,
   width,
@@ -36,6 +38,9 @@ export function ControlButton({
   /** aria-pressed: the control is in its "on" state */
   pressed?: boolean;
   onPress: () => void;
+  /** held buttons (push to talk) */
+  onPressIn?: () => void;
+  onPressOut?: () => void;
   testID?: string;
   size?: number;
   /** wider than tall (the bar's hang up) */
@@ -56,6 +61,8 @@ export function ControlButton({
       accessibilityState={{ disabled: !!disabled, selected: isPressed }}
       disabled={disabled}
       onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
       // a 44 px tap box for the small pill buttons too
       hitSlop={Math.max(4, Math.ceil((44 - size) / 2))}
       scale={disabled ? 1 : 0.94}

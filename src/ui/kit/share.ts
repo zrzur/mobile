@@ -66,10 +66,43 @@ export async function shareFile(url: string, name?: string): Promise<void> {
   }
 }
 
+/** Hand a text file made here to another app (a calendar file to the calendar); false when it could not */
+export async function shareTextFile(text: string, name: string, mimeType: string, uti?: string): Promise<boolean> {
+  if (Platform.OS === "web" || !(await Sharing.isAvailableAsync())) return false;
+  try {
+    const file = new File(Paths.cache, `${Date.now()}-${cacheName(name, name)}`);
+    file.create();
+    file.write(text);
+    await Sharing.shareAsync(file.uri, { mimeType, UTI: uti, dialogTitle: name });
+    return true;
+  } catch {
+    haptics.error();
+    return false;
+  }
+}
+
 export async function shareText({ message, url }: { message?: string; url?: string }): Promise<void> {
   // iOS shows the url as a link card; Android only reads `message`
   if (Platform.OS === "ios") await Share.share(url ? { url, message: message ?? "" } : { message: message ?? "" }).catch(() => {});
   else await Share.share({ message: [message, url].filter(Boolean).join("\n") }).catch(() => {});
+}
+
+/** Copy a picture itself to the clipboard (web: Copy file), to paste in another app */
+export async function copyImage(url: string, name?: string): Promise<boolean> {
+  try {
+    const file = await download(url, name);
+    await Clipboard.setImageAsync(await file.base64());
+    try {
+      file.delete();
+    } catch {
+      // the cache is cleared anyway
+    }
+    haptics.success();
+    return true;
+  } catch {
+    haptics.error();
+    return false;
+  }
 }
 
 export async function copyToClipboard(text: string): Promise<void> {

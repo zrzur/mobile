@@ -62,8 +62,23 @@ export async function initI18n(): Promise<{ locale: Locale; reload: boolean }> {
     getLocales().map((l) => l.languageTag),
   );
   activateLocale(locale);
-  return { locale, reload: applyDirection(locale) };
+  const reload = applyDirection(locale);
+  if (!reload) {
+    void secureStorage.set(RELOAD_KEY, "").catch(() => {});
+    return { locale, reload: false };
+  }
+  // one reload per language: where the direction does not take (Expo Go), reloading again
+  // and again left the app on its splash; it carries on in the current direction instead
+  const last = await secureStorage.get(RELOAD_KEY).catch(() => null);
+  const [lastLocale, lastAt] = (last ?? "").split("@");
+  if (lastLocale === locale && Date.now() - Number(lastAt) < RELOAD_GUARD_MS) return { locale, reload: false };
+  await secureStorage.set(RELOAD_KEY, `${locale}@${Date.now()}`).catch(() => {});
+  return { locale, reload: true };
 }
+
+/** The language a direction reload was last made for, and when */
+const RELOAD_KEY = "zrzur.dir-reload";
+const RELOAD_GUARD_MS = 60_000;
 
 /**
  * Right-to-left for Arabic. On a phone the layout direction is fixed when the

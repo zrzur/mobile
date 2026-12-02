@@ -124,7 +124,8 @@ function EphemeralEmbeds({ id, embeds }: { id: string; embeds: unknown[] | undef
     () =>
       (embeds ?? []).flatMap((embed) => {
         try {
-          return [MessageEmbed.from(client, embed as API.Embed)];
+          // a bot's private embed often comes without a type: it is a text card (web EphemeralMessages)
+          return [MessageEmbed.from(client, { type: "Text", ...(embed as Record<string, unknown>) } as API.Embed)];
         } catch {
           return [];
         }

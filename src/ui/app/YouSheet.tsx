@@ -24,7 +24,7 @@ import { useLayoutKind } from "./useWide";
 
 import { savedRemindersEnabled } from "@/chat/keep";
 import { useClient } from "@/client/ClientProvider";
-import { useFields } from "@/client/hooks";
+import { useFields, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { openMyEvents } from "@/ui/events/MyEventsScreen";
@@ -143,6 +143,7 @@ function YouHeader({ user, onEdit }: { user: User; onEdit: () => void }) {
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1, minWidth: 0 }}>
               <InkName
                 under={look.under}
+                gradient={look.colours}
                 autoDir
                 testID="you-name"
                 variant="subheadingTight"
@@ -257,7 +258,7 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
   const lists = useSolid(useCallback(() => client.ready() && savedRemindersEnabled(client), [client]));
   const events = eventsEnabled(client);
   const [statusOpen, setStatusOpen] = useState(false);
-  const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  const self = useSelf();
   const me = useFields(self, (u) => ({ presence: u.presence }));
   const phone = useLayoutKind() === "phone";
   const { height: windowHeight } = useWindowDimensions();

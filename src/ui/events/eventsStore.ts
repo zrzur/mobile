@@ -12,7 +12,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 
 import { compareEvents, isUpcoming } from "./eventFormat";
-import type { Attendee, AttendeeFilter, EventAnswerValue, EventChanges, EventList, EventResponse, Rsvp, ServerEvent } from "./types";
+import type { Attendee, AttendeeFilter, EventAnswerValue, EventChanges, EventInvitation, EventList, EventResponse, EventStats, Rsvp, ServerEvent } from "./types";
 
 type Api = {
   get: (path: string, query?: unknown) => Promise<unknown>;
@@ -158,6 +158,72 @@ export async function deleteEvent(client: Client, serverId: string, id: string, 
 
 export async function fetchAttendees(client: Client, serverId: string, id: string, query: { answer: AttendeeFilter; after?: string; limit: number }): Promise<{ attendees: Attendee[]; next?: string | null }> {
   return (await api(client).get(`${base(serverId)}/${id}/attendees`, query)) as { attendees: Attendee[]; next?: string | null };
+}
+
+/** Keep an event an organiser's action answered with (you run it) */
+function keepRun(client: Client, event: ServerEvent) {
+  sdkEvents(client).upsert(event);
+  organisers.set(event._id, true);
+  emit();
+  return event;
+}
+
+/**
+ * Organisers: make the share link, name it, or open it to people outside
+ * the server (web: serverEvents.setLink, PUT …/link)
+ */
+export async function setEventLink(client: Client, serverId: string, id: string, data: { name?: string; public?: boolean } = {}): Promise<ServerEvent> {
+  return keepRun(client, (await api(client).put(`${base(serverId)}/${id}/link`, data)) as ServerEvent);
+}
+
+/** Organisers: take the share link away; it stops working at once */
+export async function removeEventLink(client: Client, serverId: string, id: string): Promise<ServerEvent> {
+  return keepRun(client, (await api(client).delete(`${base(serverId)}/${id}/link`)) as ServerEvent);
+}
+
+/** Organisers: the invitation links of an invited-only event */
+export async function fetchInvitations(client: Client, serverId: string, id: string): Promise<EventInvitation[]> {
+  return ((await api(client).get(`${base(serverId)}/${id}/invitations`)) as { invitations: EventInvitation[] }).invitations;
+}
+
+export async function createInvitation(client: Client, serverId: string, id: string, data: { max_uses?: number; expires_in?: number }): Promise<EventInvitation> {
+  return (await api(client).post(`${base(serverId)}/${id}/invitations`, data)) as EventInvitation;
+}
+
+export async function deleteInvitation(client: Client, serverId: string, id: string, code: string): Promise<void> {
+  await api(client).delete(`${base(serverId)}/${id}/invitations/${code}`);
+}
+
+/**
+ * Organisers: give someone on the waiting list a seat. With every seat
+ * taken this fails with ServerEventOverCapacity unless `overCapacity`.
+ */
+export async function seatAttendee(client: Client, serverId: string, id: string, userId: string, overCapacity = false): Promise<ServerEvent> {
+  const event = (await api(client).post(`${base(serverId)}/${id}/attendees/${userId}/seat`, overCapacity ? { over_capacity: true } : {})) as ServerEvent;
+  sdkEvents(client).upsert(event);
+  emit();
+  return event;
+}
+
+/** Organisers: take a person's answer away (they can answer again) */
+export async function removeAttendee(client: Client, serverId: string, id: string, userId: string): Promise<void> {
+  await api(client).delete(`${base(serverId)}/${id}/attendees/${userId}`);
+}
+
+/** Organisers: the numbers of an event */
+export async function fetchEventStats(client: Client, serverId: string, id: string): Promise<EventStats> {
+  return (await api(client).get(`${base(serverId)}/${id}/stats`)) as EventStats;
+}
+
+/** Events at the same time (and place): a warning for the editor, nothing is blocked */
+export async function fetchClashes(
+  client: Client,
+  serverId: string,
+  query: { starts_at: string; ends_at?: string; channel?: string; location?: string; exclude?: string },
+): Promise<ServerEvent[]> {
+  // no empty keys in the query string
+  const clean = Object.fromEntries(Object.entries(query).filter(([, v]) => v !== undefined));
+  return ((await api(client).get(`${base(serverId)}/clashes`, clean)) as { events: ServerEvent[] }).events;
 }
 
 /**

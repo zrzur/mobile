@@ -52,6 +52,12 @@ export type BillingOverview = {
 };
 
 /** The store is open (web billingAvailable) */
+/**
+ * Subscriptions (Feather, Wings, payments) live on the website only (owner,
+ * 2026-12-02): with this off the phone loads no billing and shows none of it.
+ */
+export const SUBSCRIPTIONS_ON_PHONE = false;
+
 export const storeOpen = (plans?: BillingPlans | null) => !!plans?.available;
 
 /** What you hold works here: the store is open, or given perks are on (web perksAvailable) */
@@ -189,6 +195,7 @@ export function rememberOverview(client: Client, overview: BillingOverview) {
 export function useBillingShown(client: Client): boolean {
   const [shown, setShown] = useState(false);
   useEffect(() => {
+    if (!SUBSCRIPTIONS_ON_PHONE) return;
     let live = true;
     loadBilling(client)
       .then(
@@ -211,7 +218,7 @@ export function useBillingShown(client: Client): boolean {
 export function useUnplacedGrant(client: Client, visible: boolean) {
   const [item, setItem] = useState<FeatherItem>();
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !SUBSCRIPTIONS_ON_PHONE) return;
     let live = true;
     loadBilling(client)
       .then(({ plans, overview }) => live && setItem(firstUnplacedGrant(plans, overview)))

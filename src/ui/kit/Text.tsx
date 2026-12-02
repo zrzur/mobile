@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useFontsVersion } from "@/theme/fontPrefs";
 import type { ReactNode } from "react";
 import { type StyleProp, Text, type TextStyle, View, type ViewStyle } from "react-native";
 
@@ -45,6 +46,8 @@ type ATextProps = {
  */
 export function AText({ variant = "body", size: sizeOverride, line: lineOverride, weight = "regular", color, style, autoDir, autoAlign, children, ...rest }: ATextProps) {
   const { i18n } = useLingui();
+  // a font chosen in Appearance redraws every text once it comes in (fontFamily reads it)
+  useFontsVersion();
   const cap = useFontScaleCap();
   const size = sizeOverride ?? typeScale[variant].size;
   const line = lineOverride ?? typeScale[variant].line;

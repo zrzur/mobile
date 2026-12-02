@@ -15,6 +15,7 @@ import { frameRoom, framedCardWidth } from "@/ui/profile/frame";
 import { along } from "@/ui/profile/theme";
 
 import { nameFontStyle } from "./profile-look";
+import { InkName } from "@/ui/designs/parts";
 
 const AVATAR = 72;
 const RING = AVATAR + 8;
@@ -114,9 +115,9 @@ function Card({ look, name, username, tag, pronouns, bio, avatarUrl, bannerUrl }
         <View style={{ width: RING, height: RING, marginTop: -RING / 2, marginBottom: 8, marginStart: -4, borderRadius: RING / 2, backgroundColor: ink.ring, alignItems: "center", justifyContent: "center" }}>
           <ProfileAvatar url={avatarUrl} name={name} size={AVATAR} decoration={look.decoration} />
         </View>
-        <AText autoDir testID="preview-name" variant="subheading" weight="bold" color={nameInk.color} numberOfLines={2} style={[{ letterSpacing: -0.2 }, nameFontStyle(look.name_font), nameInk.effect]}>
+        <InkName gradient={nameInk.colours} autoDir testID="preview-name" variant="subheading" weight="bold" color={nameInk.color} numberOfLines={2} style={[{ letterSpacing: -0.2 }, nameFontStyle(look.name_font), nameInk.effect]}>
           {name}
-        </AText>
+        </InkName>
         <AText autoDir variant="small" color={ink.ink2} numberOfLines={2}>
           {username}
           {tag ? (

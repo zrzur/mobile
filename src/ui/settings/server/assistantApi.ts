@@ -128,4 +128,8 @@ export const assistantApi = {
   patchModule: (id: string, module: string, patch: Partial<ModuleState>) => request<{ config: AssistantConfig }>("PATCH", `${serverPath(id)}/modules/${module}`, patch),
   wizard: (id: string, preset: string) => request<{ config: AssistantConfig }>("POST", `${serverPath(id)}/wizard`, { preset }),
   purgeModule: (id: string, module: string) => request<unknown>("POST", `${serverPath(id)}/modules/${module}/purge`, {}),
+  // a settings file and a module's data, saved through the share sheet (web: Backup, Export data)
+  exportModule: (id: string, module: string) => request<unknown>("GET", `${serverPath(id)}/modules/${module}/export`),
+  exportConfig: (id: string) => request<unknown>("GET", `${serverPath(id)}/export`),
+  importConfig: (id: string, data: unknown) => request<{ config: AssistantConfig }>("POST", `${serverPath(id)}/import`, data),
 };

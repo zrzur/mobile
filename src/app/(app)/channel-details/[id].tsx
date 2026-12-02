@@ -140,7 +140,7 @@ export default function ChannelDetails() {
         : head.type === "DirectMessage"
           ? t`Direct message`
           : head.type === "SavedMessages"
-            ? t`Saved notes`
+            ? t`Only you can see your notes.`
             : t`Text channel`;
   const kind = head?.server ? [what, head.server] : [what];
   const name = head?.type === "SavedMessages" ? t`Saved notes` : (head?.name ?? "");
@@ -154,7 +154,12 @@ export default function ChannelDetails() {
       {/* web Head: 4 px under the top bar, 18 px in, 14 px above the tabs */}
       <View style={{ paddingTop: 4, paddingHorizontal: 18, paddingBottom: 14, gap: 4 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minWidth: 0 }}>
-          <Icon name={head?.isVoice ? "speaker-high" : "hash"} size="xl" color={palette.muted} />
+          {/* the kind's own mark: notes, a person, a group, a voice room or a text channel */}
+          <Icon
+            name={head?.isVoice ? "speaker-high" : head?.type === "SavedMessages" ? "notebook" : head?.type === "DirectMessage" ? "at" : head?.type === "Group" ? "users" : "hash"}
+            size="xl"
+            color={palette.muted}
+          />
           <AText autoDir variant="title" weight="bold" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }} accessibilityRole="header" testID="details-name">
             {name}
           </AText>

@@ -64,7 +64,7 @@ type Person = {
  * name in role colour, status; their nameplate behind the row, fading in
  * from the start. The row is 44 px, its painted box 36.
  */
-function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean }) {
+function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const box = memberRowBox(boxed);
@@ -84,7 +84,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
   // it takes the place of the plate's halo
   const effect = online ? effectShadow(nameEffectOf({ name_effect: p.effect }), { glow: name, ring: own ? p.ownRing : undefined, light: !palette.dark }) : undefined;
   const nameHalo = effect ?? (own ? undefined : halo);
-  const menu = () => openUserMenu(p.id, p.server);
+  const menu = () => openUserMenu(p.id, p.server, channelId);
   return (
     <View style={{ height: MEMBER_ROW }}>
       {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} /> : null}
@@ -95,7 +95,7 @@ function PersonRow({ p, online, canModerate, boxed }: { p: Person; online: boole
         accessibilityLabel={p.name}
         accessibilityHint={status}
         highlight={palette.navSelected}
-        onPress={(e) => openProfile(p.id, p.server, tapPoint(e))}
+        onPress={(e) => openProfile(p.id, p.server, tapPoint(e), channelId)}
         onLongPress={menu}
         delayLongPress={MENU_DELAY}
         accessibilityActions={[{ name: "longpress" }]}
@@ -167,24 +167,27 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
 const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModerate, boxed }: { member: ServerMember; online: boolean; canModerate: boolean; boxed: boolean }) {
   const cdn = useCdn();
   const { palette } = useTheme();
+  const { t } = useLingui();
+  const unknown = t`Unknown user`;
   const p = useFields(
     member,
     (m): Person => ({
       ...personOf(m.user, cdn, palette.dark),
       id: m.id.user,
       server: m.id.server,
-      name: m.displayName ?? m.user?.displayName ?? "",
+      // a deleted account can stay in the list with no user: named, not a blank row
+      name: m.displayName ?? m.user?.displayName ?? unknown,
       avatar: m.animatedAvatarURL ?? m.user?.animatedAvatarURL,
       colour: m.roleColour ?? undefined,
       timedOut: !!m.timeout && m.timeout.getTime() > Date.now(),
       owner: !!m.server?.ownerId && m.server.ownerId === m.id.user,
     }),
-    [cdn, palette.dark],
+    [cdn, palette.dark, unknown],
   );
   return p ? <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });
 
-const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: string; boxed: boolean }) {
+const GroupUserRow = memo(function GroupUserRow({ userId, boxed, channelId }: { userId: string; boxed: boolean; channelId: string }) {
   const client = useClient();
   const cdn = useCdn();
   const { palette } = useTheme();
@@ -202,7 +205,7 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed }: { userId: str
     }),
     [cdn, palette.dark],
   );
-  return p ? <PersonRow p={p} online={p.online} canModerate={false} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
+  return p ? <PersonRow p={p} online={p.online} canModerate={false} boxed={boxed} channelId={channelId} /> : <View style={{ height: MEMBER_ROW }} />;
 });
 
 /** A group's title: "Online – 3" (web CategoryTitle), with the role's icon */
@@ -393,7 +396,7 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
               </AText>
             </View>
           ) : (
-            <GroupUserRow userId={item.id} boxed={boxed} />
+            <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
           )}
         </BoxPart>
       )}

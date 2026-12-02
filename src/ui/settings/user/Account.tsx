@@ -1152,7 +1152,13 @@ function StreamerSection() {
           first
           icon="eye-slash"
           title={t`Hide private details`}
-          controls={<Toggle label={t`Hide private details`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v })} testID="streamer-mode" />}
+          controls={<Toggle label={t`Hide private details`} value={local.streamerMode} onChange={(v) => setLocalPrefs({ streamerMode: v, streamerByShare: false })} testID="streamer-mode" />}
+        />
+        <AccountRow
+          icon="monitor-arrow-up"
+          title={t`Turn on while sharing your screen`}
+          description={t`Goes off again when the share ends, unless you turned it on yourself.`}
+          controls={<Toggle label={t`Turn on while sharing your screen`} value={local.streamerOnShare} onChange={(v) => setLocalPrefs({ streamerOnShare: v })} testID="streamer-on-share" />}
         />
       </RowGroup>
     </SettingsSection>

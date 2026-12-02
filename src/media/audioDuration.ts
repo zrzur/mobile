@@ -1,5 +1,6 @@
 import { type AudioPlayer, createAudioPlayer } from "expo-audio";
 
+import { fetchContainerSeconds } from "./containerDuration";
 import { createPosterQueue } from "./posterQueue";
 
 /**
@@ -56,7 +57,10 @@ export function readDuration(uri: string, open: (uri: string) => AudioPlayer = (
 
 const queue = createPosterQueue<null>({
   generate: async (uri) => {
-    const seconds = await readDuration(uri);
+    // a browser's recording, served as a fragmented MP4, tells the player ~0 s (and a raw
+    // WebM nothing): under a second, the length is read from the file itself
+    const played = await readDuration(uri);
+    const seconds = played && played >= 1 ? played : Math.max(played ?? 0, (await fetchContainerSeconds(uri)) ?? 0);
     return seconds ? { image: null, width: 0, height: 0, seconds } : null;
   },
   limit: 2,
@@ -84,6 +88,7 @@ export const audioDuration = {
   },
   /** The player learned the length while playing */
   remember(uri: string, seconds: number) {
-    if (Number.isFinite(seconds) && seconds > 0) played.set(uri, seconds);
+    // never shorter than what the file says (the player's ~0 s for a browser recording)
+    if (Number.isFinite(seconds) && seconds > 0) played.set(uri, Math.max(seconds, queue.peek(uri)?.seconds ?? 0));
   },
 };

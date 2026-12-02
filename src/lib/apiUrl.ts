@@ -49,6 +49,8 @@ export type InstanceConfig = {
   captchaKey?: string;
   email: boolean;
   inviteOnly: boolean;
+  /** Signed out, an invite link makes the account and joins in one step (`POST /auth/account/join`) */
+  joinByLink: boolean;
 };
 
 /**
@@ -67,6 +69,7 @@ export async function fetchInstanceConfig(
       captcha?: { enabled?: boolean; key?: string };
       email?: boolean;
       invite_only?: boolean;
+      join_by_link?: boolean;
     };
   };
   const version = body.zrzur ?? body.revolt;
@@ -79,5 +82,6 @@ export async function fetchInstanceConfig(
     captchaKey: captcha?.enabled && captcha.key ? captcha.key : undefined,
     email: body.features.email ?? false,
     inviteOnly: body.features.invite_only ?? false,
+    joinByLink: body.features.join_by_link === true,
   };
 }

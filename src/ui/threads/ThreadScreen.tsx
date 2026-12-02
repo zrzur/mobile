@@ -7,6 +7,7 @@ import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
+import { BlockedRow } from "@/chat/BlockedRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
@@ -107,6 +108,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
         system: !!m.systemMessage,
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
+        blocked: m.author?.relationship === "Blocked",
       });
     }
     const built: ListRow[] = buildRows(metas, atStart);
@@ -228,7 +230,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               testID="thread-message-list"
               data={rows}
               extraData={highlight}
-              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
+              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
               getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
               maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
               onStartReached={loadOlder}
@@ -285,6 +287,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                     </View>
                   );
                 }
+                if (item.kind === "blocked") return <BlockedRow count={item.count} />;
                 if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                 if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId} />;
                 if (item.kind !== "message") return null;

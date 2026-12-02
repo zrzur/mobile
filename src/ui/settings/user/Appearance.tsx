@@ -1,36 +1,39 @@
 import { useLingui } from "@lingui/react/macro";
-import * as Device from "expo-device";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, Platform, Pressable, View } from "react-native";
 
 import { type Animations, type ReduceMotion, useTheme } from "@/theme/ThemeProvider";
 import { ACCENTS, type Preset, PRESETS, type PresetId, type ThemeMode, presetById } from "@/theme/presets";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
-import { Segmented, StackRow } from "./userParts";
+import { Segmented, Slider, StackRow } from "./userParts";
+import { setAdvancedPrefs, useAdvancedPrefs } from "./advancedPrefs";
 import { radius } from "@/theme/tokens";
 import { type EmojiStyle, setEmojiStyle, useEmojiStyle } from "@/ui/emoji/emojiStyle";
 import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
+import { STRONG_DEVICE } from "@/ui/kit/useMotion";
+
+import { AnimationEditor } from "./AnimationEditor";
+import { FontSettings } from "./FontSettings";
 
 /** The emoji the web shows beside its emoji style choice */
 const EMOJI_SAMPLE = ["😀", "❤️", "👋🏽", "🎮", "🎉"];
 
-/** A device with 4 GB or more counts as strong enough for animations */
-const STRONG_DEVICE = (Device.totalMemory ?? 0) >= 4 * 1024 ** 3;
-
 /**
  * Appearance (web: AppearanceMenu), kept on this device. On the phone:
- * theme presets, mode, accent colour, the emoji style and the two
- * animation switches. The web's layout/text sliders, fonts, saved themes
- * and the per-area animation editor are desktop tools and are left out
+ * theme presets, mode, accent colour, fonts (FontSettings), the emoji
+ * style, message text size, the two animation switches and the animation
+ * editor for the parts a phone has (AnimationEditor). The web's other
+ * layout sliders and saved themes are desktop tools and are left out
  * (spec §12).
  */
 export function AppearancePage() {
   const { t } = useLingui();
+  const advanced = useAdvancedPrefs();
   const { palette, appearance, setAppearance } = useTheme();
   const [deviceReduce, setDeviceReduce] = useState(false);
   const [haptic, setHaptic] = useHapticsSetting();
@@ -126,9 +129,13 @@ export function AppearancePage() {
                 );
               })}
             </View>
+            {/* any colour, as on the web (Custom accent colour): applied once it is a full #RRGGBB */}
+            <CustomAccent value={accent} onChange={(c) => setAppearance({ accent: c })} />
           </StackRow>
         </RowGroup>
       </SettingsSection>
+
+      <FontSettings />
 
       <SettingsSection title={t`Emoji`}>
         <RowGroup>
@@ -147,6 +154,23 @@ export function AppearancePage() {
                 { value: "system", label: t`Your device's emoji` },
                 { value: "twemoji", label: t`Twitter emoji` },
               ]}
+            />
+          </StackRow>
+        </RowGroup>
+      </SettingsSection>
+
+      <SettingsSection title={t`Layout and text`}>
+        <RowGroup>
+          <StackRow first icon="text-aa" title={t`Message text size`}>
+            <Slider
+              label={t`Message text size`}
+              value={advanced.messageSize}
+              min={12}
+              max={20}
+              step={1}
+              valueText={`${advanced.messageSize}px`}
+              onChange={(messageSize) => setAdvancedPrefs({ messageSize: Math.round(messageSize) })}
+              testID="message-text-size"
             />
           </StackRow>
         </RowGroup>
@@ -181,6 +205,10 @@ export function AppearancePage() {
             </StackRow>
           ) : null}
         </RowGroup>
+        {/* web AnimationSettings: the editor; its status line says when it is not in effect */}
+        <View style={{ marginTop: 12 }}>
+          <AnimationEditor />
+        </View>
       </SettingsSection>
 
       {Platform.OS !== "web" ? (
@@ -255,5 +283,40 @@ function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset;
         )}
       </View>
     </Pressable>
+  );
+}
+
+/** A typed accent: the hex field and a dot of the colour; a full #RRGGBB is applied at once */
+function CustomAccent({ value, onChange }: { value: string; onChange: (colour: string) => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const [draft, setDraft] = useState(value);
+  // a swatch picked above replaces what was typed (state adjusted while rendering)
+  const [shown, setShown] = useState(value);
+  if (shown !== value) {
+    setShown(value);
+    setDraft(value);
+  }
+  const hex = /^#?[0-9a-fA-F]{6}$/.test(draft.trim()) ? `#${draft.trim().replace(/^#/, "")}`.toUpperCase() : undefined;
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 8 }}>
+      <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: hex ?? palette.field, borderWidth: 1, borderColor: palette.borderSoft }} />
+      <View style={{ flex: 1 }}>
+        <TextField
+          label={t`Custom accent colour`}
+          value={draft}
+          onChangeText={(text) => {
+            setDraft(text);
+            const next = /^#?[0-9a-fA-F]{6}$/.test(text.trim()) ? `#${text.trim().replace(/^#/, "")}`.toUpperCase() : undefined;
+            if (next) onChange(next);
+          }}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          maxLength={7}
+          placeholder="#E0195F"
+          testID="accent-custom"
+        />
+      </View>
+    </View>
   );
 }

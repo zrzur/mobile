@@ -41,6 +41,8 @@ const draft = (over: Partial<EditorDraft> = {}): EditorDraft => ({
   place: { type: "Voice", channel: "C1" },
   visibility: "Place",
   roles: [],
+  invited: [],
+  helpers: [],
   attendeeList: "Organisers",
   waitlist: true,
   reminders: [1440, 15],
@@ -159,5 +161,28 @@ describe("editor", () => {
     expect(moved.starts_at).toBeUndefined();
     const invited = editBody(draft(), event({ visibility: "Invited" }));
     expect(invited.visibility).toBeUndefined();
+  });
+});
+
+describe("invited people and helpers", () => {
+  it("a new invited-only event carries its people and helpers", () => {
+    const body = createBody(draft({ visibility: "Invited", invited: ["U1", "U2"], helpers: ["U3"] }), "Europe/Vienna", false);
+    expect(body.invited).toEqual(["U1", "U2"]);
+    expect(body.co_organisers).toEqual(["U3"]);
+    expect(body.visible_roles).toBeUndefined();
+  });
+  it("an event for its place sends no people", () => {
+    const body = createBody(draft({ invited: ["U1"] }), "Europe/Vienna", false);
+    expect(body.invited).toBeUndefined();
+    expect(body.co_organisers).toBeUndefined();
+  });
+  it("editing keeps a list it never saw, and always sends the helpers", () => {
+    const locked = editBody(draft({ visibility: "Invited", invited: [], helpers: [] }), event({ visibility: "Invited", invited: null }));
+    expect(locked.visibility).toBeUndefined();
+    expect(locked.invited).toBeUndefined();
+    expect(locked.co_organisers).toEqual([]);
+    const open = editBody(draft({ visibility: "Invited", invited: ["U1"], helpers: ["U2"] }), event({ visibility: "Invited", invited: ["U9"] }));
+    expect(open.invited).toEqual(["U1"]);
+    expect(open.co_organisers).toEqual(["U2"]);
   });
 });

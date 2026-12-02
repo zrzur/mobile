@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
-import { useFields } from "@/client/hooks";
+import { useFields, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -46,8 +46,7 @@ const CUSTOM_EMOJI = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 function AccountRow({ onPress, compact }: { onPress: () => void; compact?: boolean }) {
   const { palette } = useTheme();
   const { t } = useLingui();
-  const client = useClient();
-  const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  const self = useSelf();
   if (compact) {
     // web AccountBar compact: no card squeezed into the rail, just the avatar, centred like the server icons
     return (
@@ -129,9 +128,8 @@ function AccountRow({ onPress, compact }: { onPress: () => void; compact?: boole
 function AccountIdentity() {
   const { palette } = useTheme();
   const { t } = useLingui();
-  const client = useClient();
   const cdn = useCdn();
-  const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  const self = useSelf();
   const me = useFields(self, (u) => ({
     name: u.displayName ?? u.username,
     avatar: u.animatedAvatarURL ?? u.avatarURL,

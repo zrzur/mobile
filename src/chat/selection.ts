@@ -49,3 +49,15 @@ export function pickAll(ordered: readonly string[], now: number): SelectionResul
   const newest = splitByAge(ordered, now).deletable.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
   return { ids: new Set(newest.slice(0, BULK_DELETE_MAX)), full: newest.length > BULK_DELETE_MAX };
 }
+
+/** How many recent messages a moderator can pick (web RECENT_COUNTS) */
+export const RECENT_COUNTS = [10, 50, 100] as const;
+
+/** "Delete recent messages": the newest `count`, optionally one member's, that a bulk delete still takes */
+export function pickRecent(messages: readonly { id: string; authorId?: string }[], count: number, authorId: string | undefined, now: number): string[] {
+  const limit = Math.min(count, BULK_DELETE_MAX);
+  const candidates = messages.filter((m) => !authorId || m.authorId === authorId).map((m) => m.id);
+  return splitByAge(candidates, now)
+    .deletable.sort((a, b) => (a < b ? 1 : a > b ? -1 : 0))
+    .slice(0, limit);
+}

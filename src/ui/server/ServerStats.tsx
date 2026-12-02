@@ -42,7 +42,8 @@ export function ServerStats({ serverId }: { serverId: string }) {
   const { palette } = useTheme();
   const server = useServer(serverId);
   const data = useFields(server, (s) => ({
-    stats: [...(s.stats ?? [])] as Stat[],
+    // Wings is a subscription, kept to the website (owner, 2026-12-02)
+    stats: (s.stats ?? []).filter((stat) => stat !== "Wings") as Stat[],
     members: s.approximateMemberCount ?? 0,
     channels: s.channelIds.size,
     roles: s.roles.size,

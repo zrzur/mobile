@@ -28,6 +28,8 @@ export type ProfileTarget = {
   back?: "profile" | "card" | "menu";
   /** where the tap that opened it landed (window points): the card stands beside it */
   at?: TapPoint;
+  /** the chat it was opened from (web: the menu's channel): Mention, Remove from group */
+  channelId?: string;
 };
 
 export type TapPoint = { x: number; y: number };
@@ -62,18 +64,18 @@ export const profileStore = {
  * point of the tap, a tablet shows the small card beside it (web UserCard);
  * a phone always shows the full profile sheet.
  */
-export function openProfile(userId: string, serverId?: string, at?: TapPoint) {
-  set(at ? { userId, serverId, layer: "card", at } : { userId, serverId, layer: "profile" });
+export function openProfile(userId: string, serverId?: string, at?: TapPoint, channelId?: string) {
+  set(at ? { userId, serverId, layer: "card", at, channelId } : { userId, serverId, layer: "profile", channelId });
 }
 
 /** Open a person's profile from anywhere (from a server: with their roles there) */
-export function useOpenProfile(): (userId: string, serverId?: string, at?: TapPoint) => void {
+export function useOpenProfile(): (userId: string, serverId?: string, at?: TapPoint, channelId?: string) => void {
   return openProfile;
 }
 
 /** Open only the user menu (web: right-click on a user) */
-export function openUserMenu(userId: string, serverId?: string) {
-  set({ userId, serverId, layer: "menu" });
+export function openUserMenu(userId: string, serverId?: string, channelId?: string) {
+  set({ userId, serverId, layer: "menu", channelId });
 }
 
 /** Go to another layer of the same person; it returns to where it came from */

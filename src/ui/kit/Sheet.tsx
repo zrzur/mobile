@@ -19,6 +19,11 @@
  *   that lost focus cannot re-render its own state, so a sheet left open
  *   there would stay over the next page;
  * - reduce motion: fades instead of sliding.
+ * - Appearance → Animations (the editor, kit/useMotion): while it is in
+ *   effect, the sheet plays its part's opening and closing (Popouts for
+ *   sheets, Dialogs for dialogs; `motionArea`) and the scrim the Dialog
+ *   background's; "Slide from below" is the sheet's own slide from the
+ *   bottom edge. Dragging works the same.
  * - wide screens (iPad, ui/app/useWide): a centred card, as the web's
  *   dialogs on a tablet or desktop (Dialog.tsx: 440 px, 14 px corners, a
  *   border and the popover shadow, at most 640-ish tall), rising a little
@@ -49,6 +54,8 @@ import { GestureRoot } from "./GestureRoot";
 import { haptics } from "./haptics";
 import { FormScope, keyboardScrollProps, useKeyboardHeight, useRevealInScroll } from "./keyboard";
 import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
+import { type Pose, hiddenPose, poseAt, resolveMotion, SHOWN } from "./motionPresets";
+import { timingOf, useAreaMotion } from "./useMotion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
 import { radius } from "@/theme/tokens";
 
@@ -77,6 +84,8 @@ export type SheetProps = {
   maxShare?: number;
   /** wide screens: the centred card's width (default 440, the web's dialog) */
   tabletWidth?: number;
+  /** the animation editor's part (default: dialogs for alerts and plain dialogs, popouts for sheets) */
+  motionArea?: "popouts" | "modals";
 };
 
 /** Keeps the Modal mounted through the exit animation */
@@ -104,6 +113,7 @@ export function SheetModal({
   panelStyle,
   role,
   tabletWidth,
+  motionArea,
 }: SheetProps & {
   /** draw the grabber and the padded scroll body (Sheet) */
   scroll?: boolean;
@@ -139,6 +149,7 @@ export function SheetModal({
           panelStyle={panelStyle}
           role={role}
           tabletWidth={tabletWidth}
+          motionArea={motionArea ?? (role === "alert" || (!scroll && !grabber && !handleOnly) ? "modals" : "popouts")}
         >
           {children}
         </SheetBody>
@@ -164,6 +175,7 @@ function SheetBody({
   panelStyle,
   role,
   tabletWidth = CARD_WIDTH,
+  motionArea = "popouts",
 }: Omit<SheetProps, "visible"> & { open: boolean; onGone: () => void; scroll?: boolean; grabber?: boolean; handleOnly?: boolean; panelStyle?: StyleProp<ViewStyle>; role?: "alert" }) {
   const { palette } = useTheme();
   const { t } = useLingui();
@@ -175,6 +187,9 @@ function SheetBody({
   const [anchor] = useState(takeAnchor);
   const popover = tablet && !!anchor && !detents?.length;
   const reduce = useReduceMotion();
+  // the animation editor's settings, while it is in effect (else the sheet's own motion below)
+  const edited = useAreaMotion(motionArea);
+  const editedDim = useAreaMotion("backdrop");
   const available = Math.max(200, windowHeight - insets.top - 8);
   // web Dialog: never the whole height of a tall screen
   const cardMax = Math.max(240, Math.min(windowHeight - insets.top - insets.bottom - 64, 680));
@@ -191,6 +206,11 @@ function SheetBody({
   const start = useSharedValue(0);
   const base = useSharedValue(0);
   const scrollY = useSharedValue(0);
+  // editor: the style's pose (0 hidden → 1 shown), the slide from the bottom edge, the scrim's own fade
+  const pose = useSharedValue(1);
+  const hidden = useSharedValue<Pose>(SHOWN);
+  const slide = useSharedValue(0);
+  const dim = useSharedValue(1);
   // Android: also hears the keyboard inside this Modal's own window (see useKeyboardHeight; needs a device check)
   const keyboard = useKeyboardHeight();
   const { scroll: revealScroll, onScroll: revealOnScroll, reveal: revealField } = useRevealInScroll();
@@ -198,6 +218,41 @@ function SheetBody({
   // in and out
   useEffect(() => {
     if (!measured) return;
+    if (edited) {
+      const phase = open ? "enter" : "exit";
+      const motion = resolveMotion(edited, phase);
+      const scrim = editedDim ? resolveMotion(editedDim, phase) : undefined;
+      // a phone sheet's "slide from below" is its own slide from the bottom edge
+      const fromEdge = !tablet && motion?.style === "slide" && motion.direction === "up";
+      const away = (measured || windowHeight) + 24;
+      if (open) {
+        y.set(points[index.get()] ?? 0);
+        if (!motion) pose.set(1);
+        else if (fromEdge) {
+          pose.set(1);
+          slide.set(away);
+          slide.set(withTiming(0, timingOf(motion)));
+        } else {
+          slide.set(0);
+          hidden.set(hiddenPose(motion.style, motion.direction, isRTL()));
+          pose.set(0);
+          pose.set(withTiming(1, timingOf(motion)));
+        }
+        if (scrim) {
+          dim.set(0);
+          dim.set(withTiming(1, timingOf(scrim)));
+        } else dim.set(1);
+        return;
+      }
+      if (motion && fromEdge) slide.set(withTiming(away, timingOf(motion)));
+      else if (motion) {
+        hidden.set(hiddenPose(motion.style, motion.direction, isRTL()));
+        pose.set(withTiming(0, timingOf(motion)));
+      }
+      if (scrim) dim.set(withTiming(0, timingOf(scrim)));
+      const timer = setTimeout(() => onGone(), Math.max(motion?.duration ?? 0, scrim?.duration ?? 0) + 40);
+      return () => clearTimeout(timer);
+    }
     if (open) {
       const target = points[index.get()] ?? 0;
       if (reduce) {
@@ -276,7 +331,7 @@ function SheetBody({
   });
 
   const backdrop = useAnimatedStyle(() => ({
-    opacity: fade.get() * interpolate(y.get(), [top, closed], [1, 0], Extrapolation.CLAMP),
+    opacity: dim.get() * fade.get() * interpolate(y.get(), [top, closed], [1, 0], Extrapolation.CLAMP),
   }));
   const bottomInset = insets.bottom;
   // the card is centred in what the keyboard leaves (a floating iPad keyboard reports none)
@@ -289,9 +344,14 @@ function SheetBody({
     const cap = k > 0 ? Math.max(120, Math.min(tallest, topRoom - k)) : tallest;
     // wide screens: the card rises a little and fades in, slightly grown
     const shown = tablet ? interpolate(y.get(), [0, closed], [1, 0], Extrapolation.CLAMP) : 1;
+    // the editor's pose on top (all 1 / 0 when it is not in effect)
+    const p = poseAt(hidden.get(), pose.get());
+    const moved = y.get() + slide.get() + p.translateY;
     return {
-      opacity: fade.get() * shown,
-      transform: tablet ? [{ translateY: y.get() }, { scale: 0.97 + 0.03 * shown }] : [{ translateY: y.get() }],
+      opacity: fade.get() * shown * p.opacity,
+      transform: tablet
+        ? [{ translateX: p.translateX }, { translateY: moved }, { scale: (0.97 + 0.03 * shown) * p.scale }, { scaleY: p.scaleY }]
+        : [{ translateX: p.translateX }, { translateY: moved }, { scale: p.scale }, { scaleY: p.scaleY }],
       paddingBottom: tablet ? (popover ? 8 : 16) : k > 0 ? 12 : 16 + bottomInset,
       maxHeight: cap,
       ...(panelHeight ? { height: Math.min(panelHeight, cap) } : null),

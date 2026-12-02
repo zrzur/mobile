@@ -49,10 +49,10 @@ export type UserSectionGates = {
 };
 
 /**
- * Feather on the phone is read-only (no in-app purchase yet). Switch this off
- * to hide the category even where the server offers billing.
+ * Subscriptions live on the website only (owner, 2026-12-02): the phone
+ * shows no Feather, Wings or payment pages.
  */
-export const FEATHER_ON_PHONE = true;
+export const FEATHER_ON_PHONE = false;
 
 /**
  * Every user settings page in web order (UserSettings.tsx `list`). Left out
@@ -69,7 +69,6 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
   const profile = i18n._(msg`Profile`);
   const feather = i18n._(msg`Zrzur Feather`);
   const feedback = i18n._(msg`Feedback & reports`);
-  const developers = i18n._(msg`Developers`);
   const out: UserSection[] = [
     { id: "account", title: i18n._(msg`My account`), icon: "user-circle", category: user, hidden: true },
     { id: "profile", title: profile, icon: "user-circle", category: user },
@@ -79,8 +78,8 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     { id: "sessions", title: i18n._(msg`Sessions`), icon: "shield-check", category: user },
     // linked accounts: a link, never a game (Activity is next to it)
     { id: "connections", title: i18n._(msg`Connections`), icon: "link", category: user },
-    // what you are doing right now; hidden while the server has the feature off
-    { id: "activity", title: i18n._(msg`Activity`), icon: "waveform", category: user, hidden: !gates.activity },
+    // Activity (game and app detection) works only in the desktop app: not on the phone (owner, 2026-12-02)
+    { id: "activity", title: i18n._(msg`Activity`), icon: "waveform", category: user, hidden: true },
     { id: "connected-apps", title: i18n._(msg`Connected apps`), icon: "key", category: user },
     { id: "my-data", title: i18n._(msg`My data`), icon: "download-simple", category: user },
   ];
@@ -91,8 +90,7 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     );
   }
   out.push(
-    // bots are managed in one place: the web's Developer Portal
-    { id: "developers", title: i18n._(msg`Developer Portal`), icon: "robot", category: developers, external: true },
+    // the Developer Portal (making bots) is a computer tool: not on the phone (owner, 2026-12-02)
     { id: "support", title: i18n._(msg`Contact support`), icon: "headset", category: help },
     { id: "feedback", title: feedback, icon: "note-pencil", category: help },
     { id: "reports", title: feedback, icon: "note-pencil", category: help, hidden: true },

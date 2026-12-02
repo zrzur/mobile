@@ -9,6 +9,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
+import { BlockedRow } from "@/chat/BlockedRow";
+import { DeleteRecentSheet } from "@/chat/DeleteRecentSheet";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
@@ -39,7 +41,8 @@ import { useLayoutKind } from "@/ui/app/useWide";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
 import { AText } from "@/ui/auth/parts";
-import { presenceColour } from "@/ui/Avatar";
+import { Avatar, presenceColour } from "@/ui/Avatar";
+import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
@@ -139,7 +142,7 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
 }
 
 /** Selection mode bar in place of the message box (web: MessageSelectionBar) */
-function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: number; full: boolean; onAll: () => void; onCancel: () => void; onDelete: () => void }) {
+function SelectionBar({ count, full, onAll, onRecent, onCancel, onDelete }: { count: number; full: boolean; onAll: () => void; onRecent: () => void; onCancel: () => void; onDelete: () => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
@@ -150,6 +153,7 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
       </AText>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
         <Button testID="selection-all" variant="ghost" label={t`Select all`} onPress={onAll} />
+        <Button testID="selection-recent" variant="ghost" label={t`Delete recent…`} onPress={onRecent} />
         <Button testID="selection-cancel" variant="ghost" label={t`Cancel`} onPress={onCancel} />
         <Button testID="selection-delete" variant="danger" label={t`Delete`} onPress={onDelete} disabled={count === 0} />
       </View>
@@ -199,6 +203,8 @@ export default function ChannelScreen() {
     official: c.type === "DirectMessage" && !!c.recipient?.official,
     // web ChannelHeader: the description's first line after the name, off phones
     topic: c.description?.split("\n").shift()?.trim() || undefined,
+    avatar: c.type === "DirectMessage" ? c.recipient?.avatarURL : undefined,
+    serverName: c.server?.name,
   }));
   const history = useHistory(channel, linked);
   const { ids, atStart, atEnd, loading, error, loadOlder, loadNewer, jumpTo, present } = history;
@@ -211,6 +217,7 @@ export default function ChannelScreen() {
   const [highlight, setHighlight] = useState<string>();
   const [selection, setSelection] = useState<{ ids: Set<string>; full: boolean } | null>(null);
   const [confirmBulk, setConfirmBulk] = useState<number | null>(null);
+  const [recentOpen, setRecentOpen] = useState(false);
   const [bell, setBell] = useState(false);
   const list = useRef<FlashListRef<ListRow>>(null);
   // the reader is at the very bottom: the list stays there while the keyboard moves it
@@ -250,6 +257,7 @@ export default function ChannelScreen() {
         system: !!m.systemMessage,
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
+        blocked: m.author?.relationship === "Blocked",
       });
     }
     const built: ListRow[] = buildRows(metas, atStart, lastRead.id && ids.length && ids[ids.length - 1] > lastRead.id ? lastRead.id : undefined);
@@ -359,11 +367,35 @@ export default function ChannelScreen() {
   const onSelect = useCallback((mid: string) => setSelection((s) => (s ? toggleSelected(s.ids, mid) : s)), []);
 
   const title = head?.type === "SavedMessages" ? t`Saved notes` : (head?.name ?? "");
+  // mentions in other channels, shown on the back arrow (this channel's own are read here)
+  const mentionsAll = useMentionsBadge();
+  const mentionsHere = useFields(channel, (c) => c.mentions?.size ?? 0) ?? 0;
+  const mentionsElsewhere = Math.max(0, mentionsAll - mentionsHere);
   const placeholder = head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
   const unseen = away ? countNewer(ids, seen) : 0;
   const selecting = !!selection;
 
   const extraData = useMemo(() => ({ highlight, selection, selecting }), [highlight, selection, selecting]);
+  // the newest row on screen means at the bottom, whatever the last scroll event said: a long
+  // message lays out in steps, and the list reaches the end without another scroll event
+  const rowCount = useRef(0);
+  useEffect(() => {
+    rowCount.current = rows.length;
+  }, [rows.length]);
+  const settleCheck = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const checkAtBottom = useCallback(() => {
+    clearTimeout(settleCheck.current);
+    settleCheck.current = setTimeout(() => {
+      const l = list.current;
+      if (!l || !rowCount.current) return;
+      const { endIndex } = l.computeVisibleIndices();
+      if (endIndex >= rowCount.current - 1) {
+        pinned.current = true;
+        setAway(false);
+      }
+    }, 150);
+  }, []);
+  useEffect(() => () => clearTimeout(settleCheck.current), []);
 
   const bulk = selection && confirmBulk ? splitByAge([...selection.ids], confirmBulk) : { deletable: [] as string[], tooOld: [] as string[] };
 
@@ -373,7 +405,7 @@ export default function ChannelScreen() {
         <PaneWidthProvider width={pane.width}>
         {/* no keyboard-avoiding view: the composer keeps the keyboard's space itself, frame by frame */}
         <View style={{ flex: 1 }}>
-          <ScreenHeader back>
+          <ScreenHeader back backBadge={layoutKind === "phone" ? mentionsElsewhere : undefined}>
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push({ pathname: "/channel-details/[id]", params: { id } })}
@@ -381,9 +413,29 @@ export default function ChannelScreen() {
             >
               {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
               {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
-              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: head?.topic && layoutKind !== "phone" ? 0 : 1, maxWidth: "70%" }} testID="chat-title">
+              {layoutKind === "phone" && head?.type === "DirectMessage" ? (
+                <Avatar url={head.avatar} name={title} size={32} presence={(head.presence ?? "Invisible") as never} ring={palette.frame} />
+              ) : null}
+              {layoutKind === "phone" ? (
+                // a phone (Discord's phone app): the name and a chevron (the details are a tap away), the topic or server under it
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+                    <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
+                      {head?.type === "TextChannel" ? `# ${title}` : title}
+                    </AText>
+                    <Icon name="caret-right" size="sm" color={palette.iconMuted} />
+                  </View>
+                  {head?.topic || head?.serverName ? (
+                    <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} testID="chat-subtitle">
+                      {head.topic ?? head.serverName}
+                    </AText>
+                  ) : null}
+                </View>
+              ) : (
+              <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: head?.topic ? 0 : 1, maxWidth: "70%" }} testID="chat-title">
                 {title}
               </AText>
+              )}
               {head?.topic && layoutKind !== "phone" ? (
                 <>
                   {/* web Divider: a 1 × 24 hairline between the name and the topic */}
@@ -393,7 +445,7 @@ export default function ChannelScreen() {
                   </AText>
                 </>
               ) : null}
-              {head?.type === "DirectMessage" ? (
+              {head?.type === "DirectMessage" && layoutKind !== "phone" ? (
                 // web: the presence mark after the name (a ring while offline)
                 <View
                   aria-hidden
@@ -471,16 +523,38 @@ export default function ChannelScreen() {
                 onViewableItemsChanged={({ viewableItems }) =>
                   visibleRows.set(viewableItems.flatMap((v) => (v.item && v.item.kind === "message" ? [v.item.id] : [])))
                 }
-                keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
+                keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
-                onLoad={pin.settleAtEnd}
+                onLoad={() => {
+                  if (pin.settleAtEnd()) {
+                    // it opened at the newest messages: the first scroll events (from the top, before the
+                    // jump) said "far away", and the jump itself sends none, so Jump to present stayed up
+                    pinned.current = true;
+                    setAway(false);
+                  }
+                  // the jump to the newest rows reports no visible rows: ask again, or
+                  // posters and voice lengths in the rows on screen never start
+                  setTimeout(() => list.current?.recomputeViewableItems(), 250);
+                }}
                 onLayout={(e) => {
                   pin.onListHeight(e.nativeEvent.layout.height);
                   pin.attach();
                   // the list's height changed (the box grew, a bar came): keep the newest in view
                   if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
                 }}
-                onContentSizeChange={pin.onContentSizeChange}
+                onContentSizeChange={(w, h) => {
+                  pin.onContentSizeChange(w, h);
+                  if (atEnd) checkAtBottom();
+                  if (pinned.current && atEnd) {
+                    // the newest row grew (a reaction, a picture, a card): stay at the bottom with it,
+                    // as Discord does; it was left half under the composer
+                    requestAnimationFrame(() => {
+                      // no glide while the channel is still opening
+                      list.current?.scrollToEnd({ animated: Date.now() - openedAt.current > 1500 });
+                      list.current?.recomputeViewableItems();
+                    });
+                  }
+                }}
                 onScrollBeginDrag={() => {
                   dismissComposerPanel();
                   pin.onScrollBeginDrag();
@@ -526,6 +600,7 @@ export default function ChannelScreen() {
                       </View>
                     );
                   }
+                  if (item.kind === "blocked") return <BlockedRow count={item.count} />;
                   if (item.kind === "unread") return <UnreadDivider />;
                   if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                   if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId || undefined} />;
@@ -571,6 +646,7 @@ export default function ChannelScreen() {
               count={selection.ids.size}
               full={selection.full}
               onAll={() => setSelection(pickAll(ids, Date.now()))}
+              onRecent={() => setRecentOpen(true)}
               onCancel={() => setSelection(null)}
               onDelete={() => setConfirmBulk(Date.now())}
             />
@@ -639,6 +715,16 @@ export default function ChannelScreen() {
           }}
         />
         {remind ? <RemindSheet message={remind} onClose={() => setRemind(null)} onToast={showToast} /> : null}
+        {recentOpen && channel ? (
+          <DeleteRecentSheet
+            channel={channel}
+            onClose={() => setRecentOpen(false)}
+            onDone={() => {
+              setRecentOpen(false);
+              setSelection(null);
+            }}
+          />
+        ) : null}
         {confirmBulk && selection && channel ? (
           <ConfirmDialog
             visible

@@ -20,6 +20,8 @@ import { TIMEOUT_SECONDS, canToggleRole, moderationActions, toggledRoles } from 
 import { RadioRow, StepButton, StepError, StepPanel } from "./StepPanel";
 import { contrast } from "./theme";
 import { type ProfileLayer, closeProfile, leaveLayer, showLayer } from "./store";
+import { hasComposer, insertIntoComposer } from "@/chat/composerBus";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { copyToClipboard } from "@/ui/kit/share";
 import { hit, layout, radius } from "@/theme/tokens";
 
@@ -59,15 +61,30 @@ function useMenuFacts(user: User, member: ServerMember | undefined, serverId: st
   return { u, mod: mod ? (JSON.parse(mod) as Record<string, boolean>) : null };
 }
 
+/** The chat the menu was opened from, as plain values */
+function useChatFacts(channelId: string | undefined, userId: string) {
+  const client = useClient();
+  const raw = useSolid(
+    useCallback(() => {
+      const c = channelId ? client.channels.get(channelId) : undefined;
+      if (!c) return "";
+      return JSON.stringify({ type: c.type, name: c.name ?? "", ownerIsUser: c.ownerId === userId, canManage: (!!client.user && c.ownerId === client.user.id) || c.havePermission("ManageChannel") });
+    }, [client, channelId, userId]),
+  );
+  return raw ? (JSON.parse(raw) as { type: string; name: string; ownerIsUser: boolean; canManage: boolean }) : null;
+}
+
 /**
  * The user menu (web UserContextMenu, opened from a profile's "⋯"):
  * message, identity and roles, friend requests, moderation, then safety and
  * the ID. Every step opens in the same sheet.
  */
-export function UserMenu({ user, member, serverId, fromProfile }: { user: User; member?: ServerMember; serverId?: string; fromProfile: boolean }) {
+export function UserMenu({ user, member, serverId, channelId, fromProfile }: { user: User; member?: ServerMember; serverId?: string; channelId?: string; fromProfile: boolean }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const { u, mod } = useMenuFacts(user, member, serverId);
+  const chat = useChatFacts(channelId, user.id);
+  const client = useClient();
   const [error, setError] = useState<string>();
   if (!u) return null;
   const can = moderationActions({
@@ -96,6 +113,17 @@ export function UserMenu({ user, member, serverId, fromProfile }: { user: User; 
   const quick = [];
   if (!fromProfile) quick.push({ key: "profile", icon: "user-circle", label: t`Profile`, onPress: go("profile") });
   if (u.relationship === "Friend" || u.bot || (!u.self && fromProfile)) quick.push({ key: "message", icon: "chat-circle", label: t`Message`, onPress: openDm });
+  // web: Mention in a server's text channel puts @name in its message box
+  if (chat?.type === "TextChannel" && channelId && hasComposer(channelId))
+    quick.push({
+      key: "mention",
+      icon: "at",
+      label: t`Mention`,
+      onPress: () => {
+        closeProfile();
+        insertIntoComposer(channelId, `<@${user.id}> `);
+      },
+    });
   groups.push({ key: "quick", rows: quick });
 
   const identity = [];
@@ -119,6 +147,23 @@ export function UserMenu({ user, member, serverId, fromProfile }: { user: User; 
   if (member && can.kick) moderation.push({ key: "kick", icon: "user-minus", label: t`Kick member`, danger: true, onPress: go("kick") });
   if (member && can.ban) moderation.push({ key: "ban", icon: "prohibit", label: t`Ban member`, danger: true, onPress: go("ban") });
   if (can.banUser) moderation.push({ key: "banUser", icon: "prohibit", label: t`Ban user`, danger: true, onPress: go("banUser") });
+  // a group's owner (or whoever may manage it) can take someone out of it, never its owner
+  if (chat?.type === "Group" && !u.self && !chat.ownerIsUser && chat.canManage && channelId)
+    moderation.push({
+      key: "removeMember",
+      icon: "user-minus",
+      label: t`Remove from group`,
+      danger: true,
+      onPress: () =>
+        showAppDialog({
+          title: t`Remove member`,
+          text: t`Are you sure you want to remove ${u.name ?? u.username} from ${chat.name}?`,
+          confirm: t`Remove`,
+          cancel: t`Cancel`,
+          danger: true,
+          onConfirm: () => run(async () => client.channels.get(channelId)?.removeMember(user.id), true),
+        }),
+    });
   groups.push({ key: "moderation", rows: moderation });
 
   const safety = [];

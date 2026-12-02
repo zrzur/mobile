@@ -8,12 +8,13 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { View, Platform } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/auth/AuthProvider";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 import { i18n, initI18n, reloadApp } from "@/i18n/i18n";
 import { FONT_FILES } from "@/theme/fonts";
+import { fontsAtStart } from "@/theme/fontPrefs";
 import { webDir } from "@/ui/kit/direction";
 import { needsRedirect, redirectReady } from "@/auth/redirect";
 import { SystemAppearance } from "@/ui/SystemAppearance";
@@ -38,17 +39,27 @@ if (Platform.OS === "web" && typeof document !== "undefined" && !document.getEle
   document.head.appendChild(style);
 }
 
+/** The longest the splash waits for a chosen font (never for the network: offline keeps the default) */
+const CHOSEN_FONT_WAIT_MS = 1500;
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
   const [languageReady, setLanguageReady] = useState(false);
+  // a font chosen in Appearance: drawn from the first screen when it is in quickly, else it swaps in later
+  const [chosenFontsReady, setChosenFontsReady] = useState(false);
+
+  useEffect(() => {
+    void fontsAtStart(CHOSEN_FONT_WAIT_MS).then(() => setChosenFontsReady(true));
+  }, []);
 
   useEffect(() => {
     initI18n()
-      .then(({ reload }) => (reload ? reloadApp() : setLanguageReady(true)))
+      // a reload that cannot happen (no updates module) shows the app as it is
+      .then(({ reload }) => (reload ? reloadApp().catch(() => setLanguageReady(true)) : setLanguageReady(true)))
       .catch(() => setLanguageReady(true));
   }, []);
 
-  const ready = (fontsLoaded || !!fontError) && languageReady;
+  const ready = (fontsLoaded || !!fontError) && languageReady && chosenFontsReady;
 
   return (
     // the saved session is read (and the account's step asked for) while the
@@ -58,7 +69,9 @@ export default function RootLayout() {
         // one gesture root for the whole app (swipe rows, sheets, viewers)
         <GestureRoot>
           <I18nProvider i18n={i18n}>
-            <SafeAreaProvider>
+            {/* the insets known from the first frame: without them the first screen drew
+                under the status bar until the native insets came in */}
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
               <ThemeProvider>
                 <Routes />
               </ThemeProvider>

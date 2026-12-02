@@ -124,6 +124,8 @@ export const VOICE_DEFAULTS = {
   autoGain: true,
   soundboardMuted: false,
   soundboardVolume: 1,
+  /** push to talk (web PushToTalkOptions): the microphone sends only while the talk button is held */
+  pushToTalk: false,
 };
 export type VoicePrefs = typeof VOICE_DEFAULTS;
 

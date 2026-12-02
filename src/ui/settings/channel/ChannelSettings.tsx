@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
@@ -40,6 +41,8 @@ export function ChannelSettings({ channel }: { channel: Channel }) {
   // wide: the list sits in the side panel and a page is always open beside it (Overview first)
   const shown: Page | null = wide ? (page ?? "overview") : page;
   const open = (next: Page) => (wide ? next !== shown && guard(() => setPage(next)) : setPage(next));
+  // a phone: the system Back closes the open page, like the arrow at its top (it left the whole settings)
+  useHardwareBack(!wide && !!page, () => setPage(null));
 
   const isGroup = data?.type === "Group";
   const showPermissions = !!data && data.type !== "SavedMessages" && data.managePermissions;

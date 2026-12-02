@@ -137,6 +137,20 @@ export const remindersChanged = () => emit({ changes: snapshot.changes + 1 });
 /** Messages known to be in the saved list (so the sheet can offer "Remove from saved") */
 const saved = new Set<string>();
 export const isKnownSaved = (id: string) => saved.has(id);
+let savedVersion = 0;
+const savedChanged = () => {
+  savedVersion++;
+  listeners.forEach((fn) => fn());
+};
+/**
+ * Whether a message is known to be saved, kept up to date: a plain call was
+ * cached with the message (React Compiler), so the menu said "Save message"
+ * right after saving
+ */
+export function useKnownSaved(id: string): boolean {
+  useSyncExternalStore(subscribe, () => savedVersion);
+  return saved.has(id);
+}
 
 export async function fetchSaved(client: Client, options: { before?: number; query?: string; limit?: number } = {}): Promise<SavedPage> {
   const params: Record<string, string | number> = { limit: options.limit ?? 30 };
@@ -145,17 +159,20 @@ export async function fetchSaved(client: Client, options: { before?: number; que
   const page = (await raw(client).get("/users/@me/saved", params)) as SavedPage;
   carry(client, page);
   for (const entry of page.entries) saved.add(entry.message);
+  savedChanged();
   return page;
 }
 
 export async function saveMessage(client: Client, id: string) {
   await raw(client).put(`/users/@me/saved/${id}`);
   saved.add(id);
+  savedChanged();
 }
 
 export async function unsaveMessage(client: Client, id: string) {
   await raw(client).delete(`/users/@me/saved/${id}`);
   saved.delete(id);
+  savedChanged();
 }
 
 export async function fetchReminders(client: Client): Promise<RemindersAnswer> {
