@@ -25,6 +25,7 @@ import { calloutFor, jumpTarget, type UnreadRow, type Visible, visibleRange } fr
 import { Button } from "@/ui/kit/Button";
 
 import { AText } from "../auth/parts";
+import { Turn } from "@/ui/kit/Turn";
 import { isRTL } from "../kit/direction";
 import { Icon, type IconName } from "../Icon";
 import { ChannelMenu } from "./ChannelMenu";
@@ -577,9 +578,9 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             style={{ minHeight: 44, paddingStart: 16, paddingEnd: 8, flexDirection: "row", alignItems: "center", gap: 2, paddingTop: 4 }}
           >
             {/* the caret is mirrored in RTL (points left), so it turns the other way to point down */}
-            <View style={{ transform: [{ rotate: item.open ? (isRTL() ? "-90deg" : "90deg") : "0deg" }] }}>
+            <Turn key={item.id} deg={item.open ? (isRTL() ? -90 : 90) : 0}>
               <Icon name="caret-right" size="xs" color={palette.muted} />
-            </View>
+            </Turn>
             {item.private ? (
               <View accessible accessibilityRole="image" accessibilityLabel={t`Private category`}>
                 <Icon name="lock-simple" size="xs" color={palette.muted} />

@@ -1,5 +1,5 @@
 import { railEntries, type ServerFolder } from "../syncedLogic";
-import { applyFold, applyMove, edgeScrollStep, indicatorAt, intentAt, isNoop, orderingValue, placeInFolder, type RailBox, railItems, shiftTarget, sidebarOrder } from "../railReorder";
+import { applyFold, applyMove, edgeScrollStep, indicatorAt, intentAt, isNoop, orderingValue, placeInFolder, type RailBox, railItems, sameIntent, shiftTarget, sidebarOrder } from "../railReorder";
 
 // rail: a, F(open: b, c), d — tiles 48 tall, 8 apart
 const folders: ServerFolder[] = [{ id: "F", name: "Games", servers: ["b", "c"] }];
@@ -178,5 +178,16 @@ describe("a folder a server is dropped into opens", () => {
   });
   it("a new folder starts open", () => {
     expect(applyFold(closedEntries, closed, "d", "a", "N", "New folder")?.folders.find((f) => f.id === "N")?.collapsed).toBe(false);
+  });
+});
+
+describe("sameIntent", () => {
+  it("tells a real change of drop target from the same one", () => {
+    expect(sameIntent(undefined, undefined)).toBe(true);
+    expect(sameIntent({ type: "move", before: "a", parent: undefined }, { type: "move", before: "a", parent: undefined })).toBe(true);
+    expect(sameIntent({ type: "move", before: "a", parent: undefined }, { type: "move", before: "b", parent: undefined })).toBe(false);
+    expect(sameIntent({ type: "fold", target: "x" }, { type: "fold", target: "x" })).toBe(true);
+    expect(sameIntent({ type: "fold", target: "x" }, { type: "move", before: "x", parent: undefined })).toBe(false);
+    expect(sameIntent({ type: "fold", target: "x" }, undefined)).toBe(false);
   });
 });
