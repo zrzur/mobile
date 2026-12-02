@@ -632,6 +632,10 @@ msgstr "{uses} من {max} استخدامات"
 msgid "{uses} uses"
 msgstr "{uses} استخدامات"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "{v} ms"
+msgstr "{v} مللي ثانية"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{value} users"
 msgstr "{value} مستخدمين"
@@ -1912,6 +1916,10 @@ msgstr "و{0} أخرى؛ اكتب / في قناة لعرضها كلها"
 msgid "Animals & nature"
 msgstr "الحيوانات والطبيعة"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Animate this part"
+msgstr "تحريك هذا الجزء"
+
 #: src/ui/settings/user/SaveData.tsx
 msgid "Animated decorations, nameplates and profile effects stay still."
 msgstr "الإطارات المتحركة ولوحات الاسم وتأثيرات الملف الشخصي تبقى ثابتة."
@@ -1923,6 +1931,10 @@ msgstr "الحركات"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Animations always play, with the settings below."
 msgstr "تعمل الحركات دائمًا بالإعدادات التالية."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Animations are off on this device, so the preview stays still."
+msgstr "الحركات متوقفة على هذا الجهاز، لذا تبقى المعاينة ثابتة."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -2692,6 +2704,10 @@ msgstr "زهر"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Blur"
+msgstr "ضبابية"
+
 #: src/ui/designs/labels.ts
 #: src/ui/settings/user/profile-labels.ts
 msgid "Bold"
@@ -2753,6 +2769,10 @@ msgstr "تظهر هنا البوتات التي تضيفها."
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Bots, deleted, banned or suspended accounts, accounts under 7 days old or without a confirmed e-mail, and people who joined less than a day ago don't count. Counted a few times a day."
 msgstr "لا تُحسب البوتات ولا الحسابات المحذوفة أو المحظورة أو المعلّقة ولا الحسابات التي يقل عمرها عن 7 أيام أو التي لم يُؤكَّد بريدها، ولا من انضم قبل أقل من يوم. يُحسب العدد بضع مرات يوميًا."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Bouncy"
+msgstr "مرن"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Breadcrumb"
@@ -3353,6 +3373,10 @@ msgstr "قناة"
 msgid "Channel and role changes"
 msgstr "تغييرات القنوات والأدوار"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Channel categories"
+msgstr "فئات القنوات"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Channel description"
 msgstr "وصف القناة"
@@ -3374,6 +3398,10 @@ msgstr "معلومات القناة"
 #: src/ui/settings/server/Channels.tsx
 msgid "Channel name"
 msgstr "اسم القناة"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Channel rows when you open or close a category."
+msgstr "صفوف القنوات عند فتح فئة أو إغلاقها."
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/settings/channel/ChannelSettings.tsx
@@ -3872,6 +3900,10 @@ msgstr "إطار الساحل"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Code"
 msgstr "برمجي"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Code font"
+msgstr "خط الشيفرة"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Code from your authenticator app"
@@ -4890,6 +4922,7 @@ msgstr "أعماق البحر"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/emoji/EmojiPicker.tsx
+#: src/ui/settings/user/FontSettings.tsx
 #: src/ui/settings/user/profile-labels.ts
 msgid "Default"
 msgstr "افتراضي"
@@ -5229,6 +5262,14 @@ msgstr "الجهاز (اختياري)"
 msgid "Device is offline"
 msgstr "الجهاز غير متصل"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Dialog background"
+msgstr "خلفية النافذة الحوارية"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Dialogs"
+msgstr "النوافذ الحوارية"
+
 #: src/ui/designs/packLabels.ts
 msgid "Diamond Plate"
 msgstr "لوحة ماسي"
@@ -5285,6 +5326,10 @@ msgstr "الرسائل الخاصة"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct messages to the bot open a ticket"
 msgstr "تفتح الرسائل الخاصة إلى البوت تذكرة"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Direction"
+msgstr "الاتجاه"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Disable"
@@ -5507,6 +5552,7 @@ msgstr "لا تُحسب البلاغات المكررة أو غير الصحيح
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 msgid "Duration"
 msgstr "المدة"
 
@@ -5526,6 +5572,10 @@ msgstr "مثلًا: هي، هو"
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
 msgstr "يظل بإمكان كل عضو اختيار إعداده الخاص."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Each settings page as it opens."
+msgstr "كل صفحة إعدادات عند فتحها."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
@@ -5923,6 +5973,10 @@ msgstr "ترفيه"
 msgid "Equaliser Ring"
 msgstr "حلقة الإيقاع"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Even"
+msgstr "متوازن"
+
 #: src/ui/settings/user/Voice.tsx
 msgid "Evens out your volume."
 msgstr "يوازن مستوى صوتك."
@@ -6132,6 +6186,10 @@ msgstr "إضافات"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Extreme violence or gore"
 msgstr "عنف شديد أو مشاهد دموية"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Fade"
+msgstr "تلاشٍ"
 
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable notifications. Zrzur does not have notification permission."
@@ -6447,6 +6505,10 @@ msgstr "يتبع {categoryTitle}"
 msgid "Follows the category"
 msgstr "تتبع الفئة"
 
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Fonts"
+msgstr "الخطوط"
+
 #: src/ui/settings/user/Advanced.tsx
 msgid "Fonts, colours and effects people chose for their names. Off shows every name plain."
 msgstr "الخطوط والألوان والمؤثرات التي اختارها الناس لأسمائهم. عند الإيقاف تظهر كل الأسماء بخط عادي."
@@ -6667,9 +6729,17 @@ msgstr "من {supercharges} أجنحة"
 msgid "From a member"
 msgstr "من عضو"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From above"
+msgstr "من الأعلى"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Battle.net"
 msgstr "من Battle.net"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From below"
+msgstr "من الأسفل"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "From GitHub"
@@ -6685,6 +6755,14 @@ msgstr "من Steam"
 #: src/ui/settings/user/Connections.tsx
 msgid "From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners."
 msgstr "من Steam. ‏Steam علامة تجارية لشركة Valve Corporation، وزرزور غير تابع لـ Valve. صور الألعاب وأسماء الإنجازات وأيقوناتها ملك لأصحابها."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From the end"
+msgstr "من جهة النهاية"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From the start"
+msgstr "من جهة البداية"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Twitch"
@@ -6929,6 +7007,10 @@ msgstr "مقدَّم من زرزور. ينتهي في {0}، ولا يتجدد."
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
 msgstr "تُمنح فور أن يصبح الشخص عضوًا، بأي طريقة دخل بها. البوتات لا تحصل على أي دور. حتى {max} أدوار."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Glide"
+msgstr "انسياب"
 
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -7659,6 +7741,10 @@ msgstr "التكاملات"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
 msgstr "الاهتمامات"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Interface font"
+msgstr "خط الواجهة"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -9029,6 +9115,10 @@ msgstr "غادر عضو"
 msgid "Member list"
 msgstr "قائمة الأعضاء"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Member list, search results and pinned messages."
+msgstr "قائمة الأعضاء ونتائج البحث والرسائل المثبتة."
+
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Member overrides"
 msgstr "صلاحيات الأعضاء المخصصة"
@@ -9199,6 +9289,10 @@ msgstr "الإشارات فقط"
 msgid "Mentions, {mentions} unread"
 msgstr "الإشارات، {mentions} غير مقروءة"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Menus and sheets that open from the bottom of the screen."
+msgstr "القوائم واللوحات التي تنفتح من أسفل الشاشة."
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -9286,6 +9380,10 @@ msgstr "رسائل قبل يوم محدد"
 #: src/ui/search/searchLabels.ts
 msgid "Messages from a member"
 msgstr "رسائل من عضو"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Messages from others as they arrive, and messages as they are removed."
+msgstr "رسائل الآخرين عند وصولها، والرسائل عند حذفها."
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages in a channel, across the server"
@@ -9496,6 +9594,10 @@ msgstr "الأكثر لعبًا"
 #: src/ui/settings/user/Connections.tsx
 msgid "Most played games"
 msgstr "الألعاب الأكثر لعبًا"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Motion is reduced, so the preview shows a short fade."
+msgstr "الحركة مقلَّلة، لذا تعرض المعاينة تلاشيًا قصيرًا."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Move"
@@ -9752,6 +9854,10 @@ msgstr "الأحدث"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "New address"
 msgstr "عنوان جديد"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "New and deleted messages"
+msgstr "الرسائل الجديدة والمحذوفة"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "New category"
@@ -10374,6 +10480,7 @@ msgstr "كتم الضوضاء"
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "None"
@@ -10627,6 +10734,7 @@ msgstr "من {0}"
 #: src/chat/Composer.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/Appearance.tsx
 msgid "Off"
 msgstr "متوقف"
@@ -11367,6 +11475,10 @@ msgstr "الورق"
 msgid "Paper planes"
 msgstr "طائرات ورقية"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Part of the app"
+msgstr "جزء التطبيق"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "Partner"
 msgstr "شريك"
@@ -11845,6 +11957,10 @@ msgstr "تشغيل {0}"
 msgid "Play again"
 msgstr "شغّله مرة أخرى"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Play preview"
+msgstr "تشغيل المعاينة"
+
 #: src/ui/settings/permissions.ts
 msgid "Play the server's sounds in a voice call"
 msgstr "تشغيل أصوات السيرفر في مكالمة صوتية"
@@ -11917,6 +12033,14 @@ msgstr "يرجى اختيار طريقة لتأكيد طلبك."
 #: src/ui/kit/Button.tsx
 msgid "Please wait…"
 msgstr "يرجى الانتظار…"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Pop"
+msgstr "قفزة"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Popouts"
+msgstr "البطاقات المنبثقة"
 
 #: src/app/(app)/discover.tsx
 msgid "Popular"
@@ -13045,10 +13169,18 @@ msgstr "إعادة ضبط"
 msgid "Reset {label}"
 msgstr "إعادة ضبط {label}"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Reset all animations"
+msgstr "إعادة ضبط كل الحركات"
+
 #: src/app/(auth)/reset/[token].tsx
 #: src/app/(auth)/reset/index.tsx
 msgid "Reset password"
 msgstr "إعادة تعيين كلمة المرور"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Reset this part"
+msgstr "إعادة ضبط هذا الجزء"
 
 #: src/ui/kit/Sheet.tsx
 msgid "Resize"
@@ -13158,6 +13290,10 @@ msgstr "حلقات"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Ripples"
 msgstr "تموجات"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Rise"
+msgstr "صعود"
 
 #: src/ui/designs/packLabels.ts
 msgid "Rising Balloons"
@@ -13599,6 +13735,10 @@ msgstr "قل مرحبًا في #{name}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Say hi"
 msgstr "قل مرحباً"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Scale"
+msgstr "تكبير"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14273,6 +14413,10 @@ msgstr "الإعدادات"
 msgid "Settings file"
 msgstr "ملف الإعدادات"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Settings pages"
+msgstr "صفحات الإعدادات"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "سبعة أعوام في زرزور"
@@ -14526,6 +14670,10 @@ msgstr "تظهر ما دام لديك اشتراك بلس نشط، ويمكنك 
 msgid "Side conversations in the text channels of this server."
 msgstr "محادثات جانبية في القنوات النصية لهذا السيرفر."
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Side panels"
+msgstr "اللوحات الجانبية"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Sign in with a one-time code from your phone."
 msgstr "سجّل الدخول برمز لمرة واحدة من هاتفك."
@@ -14583,6 +14731,10 @@ msgstr "مربّع"
 msgid "Sleepy Moon"
 msgstr "قمر نعسان"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Slide"
+msgstr "انزلاق"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Slide all the way left for no limit. Lowering the limit does not disconnect anyone."
 msgstr "اسحب إلى أقصى البداية لإلغاء الحد. تخفيض الحد لا يقطع اتصال أحد."
@@ -14628,6 +14780,10 @@ msgstr "الوضع البطيء متوقف"
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Smileys & people"
 msgstr "الوجوه والأشخاص"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Smooth"
+msgstr "سلس"
 
 #: src/ui/designs/packLabels.ts
 msgid "Snack Frame"
@@ -14680,6 +14836,10 @@ msgstr "ناعم"
 #: src/ui/designs/labels.ts
 msgid "Soft colours for long evenings."
 msgstr "ألوان هادئة للأمسيات الطويلة."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Soft landing"
+msgstr "توقف هادئ"
 
 #: src/ui/designs/labels.ts
 msgid "Soft pink with hearts."
@@ -14898,6 +15058,14 @@ msgstr "القنوات الخاصة"
 msgid "Spectrum"
 msgstr "طيف"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Speed curve"
+msgstr "منحنى السرعة"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Speed up"
+msgstr "تسارع"
+
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
 msgstr "عدّاد السرعة"
@@ -15088,6 +15256,10 @@ msgstr "نص الحالة"
 msgid "Stays behind"
 msgstr "يبقى هناك"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Steady"
+msgstr "ثابت"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam account"
 msgstr "حساب Steam"
@@ -15191,6 +15363,10 @@ msgstr "قوي"
 #: src/ui/designs/labels.ts
 msgid "Studio"
 msgstr "استوديو"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Style"
+msgstr "النمط"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -15335,6 +15511,14 @@ msgstr "يستبدل الحركة والتكبير بتلاشٍ قصير."
 #: src/ui/designs/packLabels.ts
 msgid "Sweet Frame"
 msgstr "إطار الحلويات"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Switching channels"
+msgstr "التنقل بين القنوات"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Switching servers"
+msgstr "التنقل بين السيرفرات"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Symbols"
@@ -15706,6 +15890,10 @@ msgstr "القناة وجميع رسائلها"
 msgid "The channel has not been active for long enough."
 msgstr "لم تكن القناة نشطة مدة كافية."
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The channel list and page when you open another server."
+msgstr "قائمة القنوات والصفحة عند فتح سيرفر آخر."
+
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "The channel's own permissions for everyone and for roles are removed and it uses the category's. Member overrides stay."
@@ -15736,6 +15924,10 @@ msgstr "التاريخ الذي أدخلته يعني أن عمرك أقل من 
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
 msgstr "يُحذف التصميم وصورته نهائيًا، فيختفي من صفحة التصاميم ويفقده كل من يستخدمه. لا يمكن التراجع عن ذلك؛ نزّل نسختك أولًا إن أردت الاحتفاظ بها."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The dimmed page behind a dialog."
+msgstr "الصفحة المعتمة خلف النافذة الحوارية."
 
 #: src/auth/errorText.ts
 msgid "The email couldn't be sent. Try again in a few minutes."
@@ -15900,6 +16092,10 @@ msgstr "المالك والأدوار التي تختارها."
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "يظهر المالك دائماً. اختر الأدوار التي يظهر أعضاؤها أيضاً، حتى عشرة أدوار."
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The page when you open another channel or conversation."
+msgstr "الصفحة عند فتح قناة أو محادثة أخرى."
 
 #: src/auth/errorText.ts
 msgid "The password is too short."
@@ -17188,6 +17384,10 @@ msgstr "دون السن الأدنى"
 #: src/ui/designs/Dock.tsx
 msgid "Undo"
 msgstr "تراجع"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Unfold"
+msgstr "انبساط"
 
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/settings/server/Insights.tsx
@@ -18636,6 +18836,10 @@ msgstr "هل ستحضر؟"
 msgid "Win a tournament, or come first in the games bot."
 msgstr "افز ببطولة، أو احتل المركز الأول في بوت الألعاب."
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Windows that open on top of the app."
+msgstr "النوافذ التي تُفتح فوق التطبيق."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Wing frame"
 msgstr "إطار الجناحين"
@@ -19391,6 +19595,10 @@ msgstr "جهازك يطلب استهلاك بيانات أقل. هل تريد ت
 #: src/ui/settings/user/Appearance.tsx
 msgid "Your device's emoji"
 msgstr "إيموجي جهازك"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Your device's font"
+msgstr "خط جهازك"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been denied"

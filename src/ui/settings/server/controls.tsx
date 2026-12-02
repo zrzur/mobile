@@ -29,7 +29,8 @@ export function PickerSheet<T extends string | number>({
 }: {
   visible: boolean;
   title: string;
-  options: { value: T; label: string }[];
+  /** `family`: the label drawn in that font (Appearance → Fonts); `hint`: a muted line under it */
+  options: { value: T; label: string; family?: string; hint?: string }[];
   value: T;
   onPick: (value: T) => void;
   onClose: () => void;
@@ -67,9 +68,16 @@ export function PickerSheet<T extends string | number>({
                   backgroundColor: pressed ? palette.navSelected : "transparent",
                 })}
               >
-                <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={{ flex: 1 }}>
-                  {o.label}
-                </AText>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
+                    {o.label}
+                  </AText>
+                  {o.hint ? (
+                    <AText variant="caption" color={palette.muted}>
+                      {o.hint}
+                    </AText>
+                  ) : null}
+                </View>
                 {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );

@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type GestureResponderEvent, I18nManager, Pressable, Text, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
@@ -23,6 +23,7 @@ import { AudioAttachment } from "@/ui/viewer/MediaPlayers";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { haptics } from "@/ui/kit/haptics";
 import { useReduceMotion } from "@/ui/kit/motion";
+import { keepRow, keptRow, useRowMotion } from "@/ui/kit/useMotion";
 import { PressableRow } from "@/ui/kit/Press";
 import { BACK_EDGE } from "@/ui/kit/swipeMath";
 
@@ -629,8 +630,18 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
       };
     }),
   }));
-  if (!message || !f) return null;
-  if (f.system) return <SystemLine message={message} selfId={selfId} serverId={serverId} onJump={onJump} />;
+  if (!message || !f) {
+    // deleted: its last look fades out (Appearance → Animations), else nothing
+    const last = keptRow(id) as ReactNode;
+    return last ? <MessageMotion id={id}>{last}</MessageMotion> : null;
+  }
+  if (f.system) {
+    return (
+      <MessageMotion id={id}>
+        <SystemLine message={message} selfId={selfId} serverId={serverId} onJump={onJump} />
+      </MessageMotion>
+    );
+  }
 
   const edited = f.edited ? t`(edited)` : undefined;
   const authorId = f.authorId;
@@ -697,6 +708,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
       <MarkIcon name="leaf" label={t`New to the server`} color={palette.accentText} />
     ) : null;
   return (
+    <MessageMotion id={id}>
     <SwipeToReply enabled={!!onReply && !selecting} onReply={() => onReply?.(message)}>
       <PressableRow
         testID={`message-${id}`}
@@ -839,5 +851,19 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         </View>
       </PressableRow>
     </SwipeToReply>
+    </MessageMotion>
   );
 });
+
+/**
+ * Appearance → Animations, "New and deleted messages" (web Messages:
+ * motion.play on arrival and before removal): a message from someone else
+ * plays the opening as it arrives at the bottom, a deleted one the closing
+ * before its row goes (chat/useHistory marks both).
+ */
+function MessageMotion({ id, children }: { id: string; children: ReactNode }) {
+  const style = useRowMotion("messages", id);
+  // its look, in case it is deleted (the store forgets it at once)
+  useEffect(() => keepRow("messages", id, children));
+  return <Animated.View style={style}>{children}</Animated.View>;
+}

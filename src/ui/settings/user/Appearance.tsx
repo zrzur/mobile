@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro";
-import * as Device from "expo-device";
 import { useEffect, useState } from "react";
 import { AccessibilityInfo, Platform, Pressable, View } from "react-native";
 
@@ -16,18 +15,20 @@ import { setAdvancedPrefs, useAdvancedPrefs } from "./advancedPrefs";
 import { radius } from "@/theme/tokens";
 import { type EmojiStyle, setEmojiStyle, useEmojiStyle } from "@/ui/emoji/emojiStyle";
 import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
+import { STRONG_DEVICE } from "@/ui/kit/useMotion";
+
+import { AnimationEditor } from "./AnimationEditor";
+import { FontSettings } from "./FontSettings";
 
 /** The emoji the web shows beside its emoji style choice */
 const EMOJI_SAMPLE = ["😀", "❤️", "👋🏽", "🎮", "🎉"];
 
-/** A device with 4 GB or more counts as strong enough for animations */
-const STRONG_DEVICE = (Device.totalMemory ?? 0) >= 4 * 1024 ** 3;
-
 /**
  * Appearance (web: AppearanceMenu), kept on this device. On the phone:
- * theme presets, mode, accent colour, the emoji style and the two
- * animation switches. The web's layout/text sliders, fonts, saved themes
- * and the per-area animation editor are desktop tools and are left out
+ * theme presets, mode, accent colour, fonts (FontSettings), the emoji
+ * style, message text size, the two animation switches and the animation
+ * editor for the parts a phone has (AnimationEditor). The web's other
+ * layout sliders and saved themes are desktop tools and are left out
  * (spec §12).
  */
 export function AppearancePage() {
@@ -134,6 +135,8 @@ export function AppearancePage() {
         </RowGroup>
       </SettingsSection>
 
+      <FontSettings />
+
       <SettingsSection title={t`Emoji`}>
         <RowGroup>
           <StackRow first icon="smiley" title={t`Emoji style`}>
@@ -202,6 +205,10 @@ export function AppearancePage() {
             </StackRow>
           ) : null}
         </RowGroup>
+        {/* web AnimationSettings: the editor; its status line says when it is not in effect */}
+        <View style={{ marginTop: 12 }}>
+          <AnimationEditor />
+        </View>
       </SettingsSection>
 
       {Platform.OS !== "web" ? (

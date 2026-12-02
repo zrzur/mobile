@@ -3,8 +3,9 @@ import { FlashList, type FlashListRef, type ViewToken } from "@shopify/flash-lis
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { usePathname } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
+import { memo, type ReactNode, useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Pressable, View } from "react-native";
+import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { useChannel, useFields, useSelfId, useServer } from "@/client/hooks";
@@ -31,6 +32,7 @@ import { MENU_DELAY } from "../kit/ContextMenu";
 import { haptics } from "../kit/haptics";
 import { HoverPress, PressableRow } from "../kit/Press";
 import { useReduceMotion } from "../kit/motion";
+import { clearMark, markEnter, markExit, useRowMotion } from "../kit/useMotion";
 import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
@@ -277,6 +279,25 @@ function BannerFade({ colour }: { colour: string }) {
   );
 }
 
+/** A channel row's key for the animation editor's marks */
+const channelRowKey = (id: string) => `channel-row:${id}`;
+
+/** The channels a category row shows (the default category splits into text and voice) */
+function categoryChannels(sections: string, rowId: string): string[] {
+  const parsed = JSON.parse(sections) as { id: string; channels: { id: string; voice: boolean }[] }[];
+  if (rowId === "default-text" || rowId === "default-voice") {
+    const voice = rowId === "default-voice";
+    return (parsed.find((c) => c.id === "default")?.channels ?? []).filter((c) => c.voice === voice).map((c) => c.id);
+  }
+  return (parsed.find((c) => c.id === rowId)?.channels ?? []).map((c) => c.id);
+}
+
+/** A channel row as its category opens or closes (Appearance → Animations, web channelList) */
+function ChannelRowMotion({ id, children }: { id: string; children: ReactNode }) {
+  const style = useRowMotion("channelList", channelRowKey(id));
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
 /** The server's channel list on the menu side (web: ServerSidebar + ServerPhoneTools) */
 export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: string; onServerMenu: () => void; onInvite: () => void }) {
   const { t } = useLingui();
@@ -288,6 +309,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   // the channel or category whose long-press menu is open (one at a time)
   const [menuFor, setMenuFor] = useState<string>();
   const [category, setCategory] = useState<string>();
+  // categories whose rows are playing their closing
+  const closing = useRef(new Set<string>());
   const client = useClient();
   // the open channel's row stays marked (web): from the route, else the one tapped last
   const openedChannel = useSelectedChannel(serverId);
@@ -511,9 +534,27 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             onPress={() => {
               haptics.selection();
               const key = `${serverId}:${item.id}`;
-              if (closedSections.has(key)) closedSections.delete(key);
-              else closedSections.add(key);
-              setVersion((v) => v + 1);
+              if (closing.current.has(key)) return;
+              // Appearance → Animations, "Channel categories": the rows play their opening or closing
+              const ids = query.trim() ? [] : categoryChannels(sections, item.id);
+              if (closedSections.has(key)) {
+                closedSections.delete(key);
+                for (const id of ids) markEnter("channelList", channelRowKey(id));
+                // a row that never came on screen forgets its mark
+                setTimeout(() => ids.forEach((id) => clearMark(channelRowKey(id))), 1000);
+                setVersion((v) => v + 1);
+                return;
+              }
+              const delay = Math.max(0, ...ids.map((id) => markExit("channelList", channelRowKey(id))));
+              const close = () => {
+                closing.current.delete(key);
+                closedSections.add(key);
+                ids.forEach((id) => clearMark(channelRowKey(id)));
+                setVersion((v) => v + 1);
+              };
+              if (!delay) return close();
+              closing.current.add(key);
+              setTimeout(close, delay);
             }}
             onLongPress={() => setCategory(item.id)}
             delayLongPress={MENU_DELAY}
@@ -535,7 +576,9 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </AText>
           </PressableRow>
         ) : (
-          <ChannelItem id={item.id} serverId={serverId} rulesId={head.rules} selected={item.id === openedChannel} onMenu={setMenuFor} />
+          <ChannelRowMotion id={item.id}>
+            <ChannelItem id={item.id} serverId={serverId} rulesId={head.rules} selected={item.id === openedChannel} onMenu={setMenuFor} />
+          </ChannelRowMotion>
         )
       }
     />

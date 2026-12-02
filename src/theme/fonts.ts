@@ -10,6 +10,10 @@ import {
   IBMPlexSansArabic_600SemiBold,
   IBMPlexSansArabic_700Bold,
 } from "@expo-google-fonts/ibm-plex-sans-arabic";
+import { Platform } from "react-native";
+
+import { familyFor } from "./fontChoices";
+import { interfaceFont, monoFont } from "./fontPrefs";
 
 /**
  * IBM Plex Sans (Latin) and IBM Plex Sans Arabic, weights 400/500/600/700
@@ -45,7 +49,23 @@ const ARABIC: Record<Weight, string> = {
   bold: "IBMPlexSansArabic_700Bold",
 };
 
-/** The font for a language: Plex Sans Arabic for Arabic (it has Latin too) */
+/**
+ * The font for a language: Plex Sans Arabic for Arabic (it has Latin too),
+ * else the interface font chosen in Appearance once it is loaded (fontPrefs).
+ * Arabic keeps its own face whatever is chosen (web: ARABIC_FONT), except
+ * Noto Sans Arabic, which is an Arabic face itself.
+ */
 export function fontFamily(locale: string, weight: Weight = "regular"): string {
-  return (locale === "ar" ? ARABIC : LATIN)[weight];
+  const chosen = interfaceFont();
+  if (locale === "ar") return chosen?.id === "Noto Sans Arabic" ? familyFor(chosen, weight) : ARABIC[weight];
+  return chosen ? familyFor(chosen, weight) : LATIN[weight];
+}
+
+/** The device's monospace (iOS has no font named "monospace") */
+const SYSTEM_MONO = Platform.select({ ios: "Menlo", default: "monospace" });
+
+/** The code font (web: theme.monospaceFont): the chosen one once loaded, else the device's */
+export function monoFamily(): string {
+  const chosen = monoFont();
+  return chosen ? familyFor(chosen, "regular") : SYSTEM_MONO;
 }

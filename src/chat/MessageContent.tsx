@@ -5,7 +5,7 @@ import { memo, useEffect, useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, type TextStyle, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, monoFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
 import { isolate, paragraphSideStyle, startsAtLayoutStart, type TextDir, textDirection } from "@/ui/kit/bidi";
@@ -288,9 +288,9 @@ export const MessageContent = memo(function MessageContent({
             </Spoiler>
           );
         case "code":
-          // web: #0d1117 / #c9d1d9 in both themes, radius 10, 1 px 4 px padding
+          // web: #0d1117 / #c9d1d9 in both themes, radius 10, 1 px 4 px padding; the chosen code font
           return (
-            <Text key={k} style={{ fontFamily: "monospace", fontSize: 14, backgroundColor: palette.codeBg, color: palette.codeFg }}>
+            <Text key={k} style={{ fontFamily: monoFamily(), fontSize: 14, backgroundColor: palette.codeBg, color: palette.codeFg }}>
               {`\u2009${p.v}\u2009`}
             </Text>
           );

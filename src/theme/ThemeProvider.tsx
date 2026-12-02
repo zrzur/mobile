@@ -3,6 +3,7 @@ import { Platform, useColorScheme } from "react-native";
 
 import { secureStorage } from "@/lib/secureStorage";
 
+import { useFontsVersion } from "./fontPrefs";
 import { DARK, type Palette } from "./palette";
 import { DEFAULT_PRESET, type ThemeMode, isHex, presetById, resolvePalette } from "./presets";
 
@@ -29,9 +30,11 @@ type ThemeValue = {
   toggle(): void;
   appearance: Appearance;
   setAppearance(patch: Partial<Appearance>): void;
+  /** changes when a chosen font comes in: every screen that reads the theme draws again with it */
+  fontsVersion: number;
 };
 
-const ThemeContext = createContext<ThemeValue>({ palette: DARK, toggle: () => {}, appearance: DEFAULT_APPEARANCE, setAppearance: () => {} });
+const ThemeContext = createContext<ThemeValue>({ palette: DARK, toggle: () => {}, appearance: DEFAULT_APPEARANCE, setAppearance: () => {}, fontsVersion: 0 });
 
 /** Read a saved appearance, keeping only valid fields */
 export function readAppearance(raw: string | null, legacyTheme: string | null): Appearance {
@@ -55,6 +58,7 @@ export function readAppearance(raw: string | null, legacyTheme: string | null): 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [appearance, setState] = useState<Appearance>(DEFAULT_APPEARANCE);
   const system = useColorScheme();
+  const fontsVersion = useFontsVersion();
 
   useEffect(() => {
     Promise.all([secureStorage.get(APPEARANCE_KEY), secureStorage.get(THEME_KEY)])
@@ -84,13 +88,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       palette,
       appearance,
       setAppearance,
+      fontsVersion,
       toggle() {
         const dark = !palette.dark;
         void secureStorage.set(THEME_KEY, dark ? "dark" : "light").catch(() => {});
         setAppearance({ mode: dark ? "dark" : "light" });
       },
     }),
-    [palette, appearance, setAppearance],
+    [palette, appearance, setAppearance, fontsVersion],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

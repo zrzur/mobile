@@ -632,6 +632,10 @@ msgstr "已使用 {uses} / {max} 次"
 msgid "{uses} uses"
 msgstr "已使用 {uses} 次"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "{v} ms"
+msgstr "{v} 毫秒"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{value} users"
 msgstr "{value} 位用户"
@@ -1912,6 +1916,10 @@ msgstr "还有 {0} 个，在频道中输入 / 即可查看全部"
 msgid "Animals & nature"
 msgstr "动物与自然"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Animate this part"
+msgstr "为此部分添加动画"
+
 #: src/ui/settings/user/SaveData.tsx
 msgid "Animated decorations, nameplates and profile effects stay still."
 msgstr "动态装饰、铭牌和资料特效将保持静止。"
@@ -1923,6 +1931,10 @@ msgstr "动画"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Animations always play, with the settings below."
 msgstr "动画始终播放，并遵循下方的设置。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Animations are off on this device, so the preview stays still."
+msgstr "此设备已关闭动画，因此预览保持静止。"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -2692,6 +2704,10 @@ msgstr "繁花"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Blur"
+msgstr "模糊"
+
 #: src/ui/designs/labels.ts
 #: src/ui/settings/user/profile-labels.ts
 msgid "Bold"
@@ -2753,6 +2769,10 @@ msgstr "你添加的机器人会显示在这里。"
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Bots, deleted, banned or suspended accounts, accounts under 7 days old or without a confirmed e-mail, and people who joined less than a day ago don't count. Counted a few times a day."
 msgstr "机器人、已删除、被封禁或被停用的账号、注册不满 7 天或未确认邮箱的账号，以及加入不满一天的人均不计入。每天统计数次。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Bouncy"
+msgstr "弹跳"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Breadcrumb"
@@ -3353,6 +3373,10 @@ msgstr "频道"
 msgid "Channel and role changes"
 msgstr "频道和角色变更"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Channel categories"
+msgstr "频道分类"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Channel description"
 msgstr "频道描述"
@@ -3374,6 +3398,10 @@ msgstr "频道信息"
 #: src/ui/settings/server/Channels.tsx
 msgid "Channel name"
 msgstr "频道名称"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Channel rows when you open or close a category."
+msgstr "打开或关闭分类时的频道行。"
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/settings/channel/ChannelSettings.tsx
@@ -3872,6 +3900,10 @@ msgstr "海岸边框"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Code"
 msgstr "代码"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Code font"
+msgstr "代码字体"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Code from your authenticator app"
@@ -4890,6 +4922,7 @@ msgstr "深海"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/emoji/EmojiPicker.tsx
+#: src/ui/settings/user/FontSettings.tsx
 #: src/ui/settings/user/profile-labels.ts
 msgid "Default"
 msgstr "默认"
@@ -5229,6 +5262,14 @@ msgstr "设备（可选）"
 msgid "Device is offline"
 msgstr "设备已离线"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Dialog background"
+msgstr "对话框背景"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Dialogs"
+msgstr "对话框"
+
 #: src/ui/designs/packLabels.ts
 msgid "Diamond Plate"
 msgstr "钻石名牌"
@@ -5285,6 +5326,10 @@ msgstr "私信"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Direct messages to the bot open a ticket"
 msgstr "向机器人发送私信即可开启工单"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Direction"
+msgstr "方向"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Disable"
@@ -5507,6 +5552,7 @@ msgstr "重复、无效或捏造的报告不计入；安全问题请私下报告
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 msgid "Duration"
 msgstr "时长"
 
@@ -5526,6 +5572,10 @@ msgstr "例如：they/them"
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
 msgstr "每位成员仍可自行选择设置。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Each settings page as it opens."
+msgstr "每个设置页面打开时。"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
@@ -5923,6 +5973,10 @@ msgstr "娱乐"
 msgid "Equaliser Ring"
 msgstr "均衡器环"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Even"
+msgstr "均匀"
+
 #: src/ui/settings/user/Voice.tsx
 msgid "Evens out your volume."
 msgstr "让你的音量保持平稳。"
@@ -6132,6 +6186,10 @@ msgstr "附加内容"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Extreme violence or gore"
 msgstr "极端暴力或血腥内容"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Fade"
+msgstr "淡出"
 
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable notifications. Zrzur does not have notification permission."
@@ -6447,6 +6505,10 @@ msgstr "沿用 {categoryTitle}"
 msgid "Follows the category"
 msgstr "沿用分类"
 
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Fonts"
+msgstr "字体"
+
 #: src/ui/settings/user/Advanced.tsx
 msgid "Fonts, colours and effects people chose for their names. Off shows every name plain."
 msgstr "大家为自己的名称选择的字体、颜色和特效。关闭后所有名称均以普通样式显示。"
@@ -6667,9 +6729,17 @@ msgstr "来自 {supercharges} 个翅膀"
 msgid "From a member"
 msgstr "来自成员"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From above"
+msgstr "从上方"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Battle.net"
 msgstr "来自 Battle.net"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From below"
+msgstr "从下方"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "From GitHub"
@@ -6685,6 +6755,14 @@ msgstr "来自 Steam"
 #: src/ui/settings/user/Connections.tsx
 msgid "From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners."
 msgstr "来自 Steam。Steam 是 Valve Corporation 的商标;Zrzur 与 Valve 无关联。游戏图片、成就名称和图标归其各自所有者所有。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From the end"
+msgstr "从末尾"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "From the start"
+msgstr "从开头"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "From Twitch"
@@ -6929,6 +7007,10 @@ msgstr "由 Zrzur 赠送。{0} 到期，不会续订。"
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
 msgstr "有人成为成员的那一刻就会获得,无论通过何种方式加入。机器人不会获得。最多 {max} 个角色。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Glide"
+msgstr "顺滑"
 
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -7659,6 +7741,10 @@ msgstr "集成"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
 msgstr "兴趣"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Interface font"
+msgstr "界面字体"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -9029,6 +9115,10 @@ msgstr "成员已离开"
 msgid "Member list"
 msgstr "成员列表"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Member list, search results and pinned messages."
+msgstr "成员列表、搜索结果和置顶消息。"
+
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Member overrides"
 msgstr "成员覆盖设置"
@@ -9199,6 +9289,10 @@ msgstr "仅提及"
 msgid "Mentions, {mentions} unread"
 msgstr "提及，{mentions} 条未读"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Menus and sheets that open from the bottom of the screen."
+msgstr "从屏幕底部打开的菜单和面板。"
+
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -9286,6 +9380,10 @@ msgstr "某天之前的消息"
 #: src/ui/search/searchLabels.ts
 msgid "Messages from a member"
 msgstr "某位成员的消息"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Messages from others as they arrive, and messages as they are removed."
+msgstr "他人发来的新消息，以及被移除的消息。"
 
 #: src/ui/search/searchLabels.ts
 msgid "Messages in a channel, across the server"
@@ -9496,6 +9594,10 @@ msgstr "最常玩"
 #: src/ui/settings/user/Connections.tsx
 msgid "Most played games"
 msgstr "玩得最多的游戏"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Motion is reduced, so the preview shows a short fade."
+msgstr "已减少动态效果，因此预览只显示短暂的淡入淡出。"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Move"
@@ -9752,6 +9854,10 @@ msgstr "新"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "New address"
 msgstr "新地址"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "New and deleted messages"
+msgstr "新消息和已删除的消息"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "New category"
@@ -10374,6 +10480,7 @@ msgstr "降噪"
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "None"
@@ -10627,6 +10734,7 @@ msgstr "共 {0}"
 #: src/chat/Composer.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
+#: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/Appearance.tsx
 msgid "Off"
 msgstr "关"
@@ -11367,6 +11475,10 @@ msgstr "纸张"
 msgid "Paper planes"
 msgstr "纸飞机"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Part of the app"
+msgstr "应用的一部分"
+
 #: src/ui/profile/ProfileSections.tsx
 msgid "Partner"
 msgstr "合作伙伴"
@@ -11845,6 +11957,10 @@ msgstr "播放 {0}"
 msgid "Play again"
 msgstr "再玩一次"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Play preview"
+msgstr "播放预览"
+
 #: src/ui/settings/permissions.ts
 msgid "Play the server's sounds in a voice call"
 msgstr "在语音通话中播放服务器的音效"
@@ -11917,6 +12033,14 @@ msgstr "请选择一种方式验证您的请求。"
 #: src/ui/kit/Button.tsx
 msgid "Please wait…"
 msgstr "请稍候…"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Pop"
+msgstr "流行"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Popouts"
+msgstr "弹出卡片"
 
 #: src/app/(app)/discover.tsx
 msgid "Popular"
@@ -13045,10 +13169,18 @@ msgstr "重置"
 msgid "Reset {label}"
 msgstr "重置{label}"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Reset all animations"
+msgstr "重置所有动画"
+
 #: src/app/(auth)/reset/[token].tsx
 #: src/app/(auth)/reset/index.tsx
 msgid "Reset password"
 msgstr "重置密码"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Reset this part"
+msgstr "重置此部分"
 
 #: src/ui/kit/Sheet.tsx
 msgid "Resize"
@@ -13158,6 +13290,10 @@ msgstr "圆环"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Ripples"
 msgstr "涟漪"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Rise"
+msgstr "升起"
 
 #: src/ui/designs/packLabels.ts
 msgid "Rising Balloons"
@@ -13599,6 +13735,10 @@ msgstr "在 #{name} 打个招呼"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Say hi"
 msgstr "打个招呼"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Scale"
+msgstr "缩放"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14273,6 +14413,10 @@ msgstr "设置"
 msgid "Settings file"
 msgstr "设置文件"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Settings pages"
+msgstr "设置页面"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "加入 Zrzur 七周年"
@@ -14526,6 +14670,10 @@ msgstr "在你拥有有效的 Feather 订阅期间显示；你可以隐藏它。
 msgid "Side conversations in the text channels of this server."
 msgstr "在此服务器的文字频道中进行的分支对话。"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Side panels"
+msgstr "侧边面板"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Sign in with a one-time code from your phone."
 msgstr "使用手机上的一次性验证码登录。"
@@ -14583,6 +14731,10 @@ msgstr "粗衬线体"
 msgid "Sleepy Moon"
 msgstr "瞌睡月亮"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Slide"
+msgstr "滑入"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Slide all the way left for no limit. Lowering the limit does not disconnect anyone."
 msgstr "滑到最左侧表示不限制。降低上限不会让任何人断开连接。"
@@ -14628,6 +14780,10 @@ msgstr "慢速模式已关闭"
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Smileys & people"
 msgstr "表情与人物"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Smooth"
+msgstr "平滑"
 
 #: src/ui/designs/packLabels.ts
 msgid "Snack Frame"
@@ -14680,6 +14836,10 @@ msgstr "柔和"
 #: src/ui/designs/labels.ts
 msgid "Soft colours for long evenings."
 msgstr "适合漫长夜晚的柔和色彩。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Soft landing"
+msgstr "轻柔落下"
 
 #: src/ui/designs/labels.ts
 msgid "Soft pink with hearts."
@@ -14898,6 +15058,14 @@ msgstr "特殊频道"
 msgid "Spectrum"
 msgstr "光谱"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Speed curve"
+msgstr "速度曲线"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Speed up"
+msgstr "加速"
+
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
 msgstr "速度表"
@@ -15088,6 +15256,10 @@ msgstr "状态文字"
 msgid "Stays behind"
 msgstr "留在原处"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Steady"
+msgstr "稳定"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam account"
 msgstr "Steam 账号"
@@ -15191,6 +15363,10 @@ msgstr "强"
 #: src/ui/designs/labels.ts
 msgid "Studio"
 msgstr "工作室"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Style"
+msgstr "样式"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -15335,6 +15511,14 @@ msgstr "用短暂的淡入淡出取代移动和缩放。"
 #: src/ui/designs/packLabels.ts
 msgid "Sweet Frame"
 msgstr "甜点边框"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Switching channels"
+msgstr "切换频道"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Switching servers"
+msgstr "切换服务器"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Symbols"
@@ -15706,6 +15890,10 @@ msgstr "该频道及其所有消息"
 msgid "The channel has not been active for long enough."
 msgstr "该频道活跃的时间还不够长。"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The channel list and page when you open another server."
+msgstr "打开其他服务器时的频道列表和页面。"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "The channel's own permissions for everyone and for roles are removed and it uses the category's. Member overrides stay."
@@ -15736,6 +15924,10 @@ msgstr "你输入的日期未满 16 岁"
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
 msgstr "该设计及其图片将被永久删除。它会从“设计”中移除，所有正在使用它的人都会失去它。此操作无法撤销；如需保留，请先下载副本。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The dimmed page behind a dialog."
+msgstr "对话框后面变暗的页面。"
 
 #: src/auth/errorText.ts
 msgid "The email couldn't be sent. Try again in a few minutes."
@@ -15900,6 +16092,10 @@ msgstr "所有者和你选择的身份组。"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "所有者始终会显示。可再选择最多十个身份组，其成员也会显示。"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "The page when you open another channel or conversation."
+msgstr "打开其他频道或对话时的页面。"
 
 #: src/auth/errorText.ts
 msgid "The password is too short."
@@ -17188,6 +17384,10 @@ msgstr "未达最低年龄"
 #: src/ui/designs/Dock.tsx
 msgid "Undo"
 msgstr "撤销"
+
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Unfold"
+msgstr "展开"
 
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/settings/server/Insights.tsx
@@ -18636,6 +18836,10 @@ msgstr "你会来吗?"
 msgid "Win a tournament, or come first in the games bot."
 msgstr "赢得锦标赛，或在游戏机器人中获得第一名。"
 
+#: src/ui/settings/user/AnimationEditor.tsx
+msgid "Windows that open on top of the app."
+msgstr "在应用上方打开的窗口。"
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Wing frame"
 msgstr "翅膀边框"
@@ -19391,6 +19595,10 @@ msgstr "你的设备要求减少数据用量。要开启“节省流量”吗？
 #: src/ui/settings/user/Appearance.tsx
 msgid "Your device's emoji"
 msgstr "设备自带表情"
+
+#: src/ui/settings/user/FontSettings.tsx
+msgid "Your device's font"
+msgstr "设备字体"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been denied"

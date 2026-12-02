@@ -14,6 +14,7 @@ import { AuthProvider, useAuth } from "@/auth/AuthProvider";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
 import { i18n, initI18n, reloadApp } from "@/i18n/i18n";
 import { FONT_FILES } from "@/theme/fonts";
+import { fontsAtStart } from "@/theme/fontPrefs";
 import { webDir } from "@/ui/kit/direction";
 import { needsRedirect, redirectReady } from "@/auth/redirect";
 import { SystemAppearance } from "@/ui/SystemAppearance";
@@ -38,9 +39,18 @@ if (Platform.OS === "web" && typeof document !== "undefined" && !document.getEle
   document.head.appendChild(style);
 }
 
+/** The longest the splash waits for a chosen font (never for the network: offline keeps the default) */
+const CHOSEN_FONT_WAIT_MS = 1500;
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
   const [languageReady, setLanguageReady] = useState(false);
+  // a font chosen in Appearance: drawn from the first screen when it is in quickly, else it swaps in later
+  const [chosenFontsReady, setChosenFontsReady] = useState(false);
+
+  useEffect(() => {
+    void fontsAtStart(CHOSEN_FONT_WAIT_MS).then(() => setChosenFontsReady(true));
+  }, []);
 
   useEffect(() => {
     initI18n()
@@ -49,7 +59,7 @@ export default function RootLayout() {
       .catch(() => setLanguageReady(true));
   }, []);
 
-  const ready = (fontsLoaded || !!fontError) && languageReady;
+  const ready = (fontsLoaded || !!fontError) && languageReady && chosenFontsReady;
 
   return (
     // the saved session is read (and the account's step asked for) while the

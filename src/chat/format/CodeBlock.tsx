@@ -1,6 +1,7 @@
 import { memo, useMemo } from "react";
 import { Text, View } from "react-native";
 
+import { monoFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { paragraphSideStyle } from "@/ui/kit/bidi";
@@ -13,7 +14,8 @@ import { highlight } from "./highlight";
  * A fenced code block (web Codeblock): the same dark block in both themes,
  * radius 10, as wide as its lines, always left to right. A block in a
  * language the highlighter knows is coloured (GitHub Dark), ```ansi takes its
- * colour codes and ```fix is yellow; anything else stays plain.
+ * colour codes and ```fix is yellow; anything else stays plain. Drawn in
+ * the code font chosen in Appearance (web: theme.monospaceFont).
  */
 export const CodeBlock = memo(function CodeBlock({ code, lang }: { code: string; lang?: string }) {
   const { palette } = useTheme();
@@ -57,7 +59,7 @@ export const CodeBlock = memo(function CodeBlock({ code, lang }: { code: string;
       testID="message-codeblock"
       style={{ backgroundColor: palette.codeBg, borderRadius: radius.md, padding: 8, marginVertical: 4, alignSelf: "flex-start", maxWidth: "100%" }}
     >
-      <Text selectable style={[{ fontFamily: "monospace", fontSize: 13, lineHeight: 19, color: language === "fix" ? FIX_COLOUR : palette.codeFg }, paragraphSideStyle("ltr")]}>
+      <Text selectable style={[{ fontFamily: monoFamily(), fontSize: 13, lineHeight: 19, color: language === "fix" ? FIX_COLOUR : palette.codeFg }, paragraphSideStyle("ltr")]}>
         {body}
       </Text>
     </View>

@@ -14,13 +14,19 @@
  * Reduce motion: every kind becomes a short fade. Wide layout (tablet split
  * view): the side menu stays, the right pane cross-fades; modals stay
  * modal (an iPad shows them as a centred card).
+ *
+ * Appearance → Animations (the editor, ui/kit/motionPresets ROUTE_AREAS):
+ * while it is in effect, the pages of a part (channels, settings pages,
+ * side panels, a server) take that part's transition (withAreaMotion).
  */
 import { Platform } from "react-native";
+
+import { type AreaSettings, screenAnimation } from "@/ui/kit/motionPresets";
 
 export type ScreenKind = "tab" | "push" | "modal";
 
 export type ScreenMotion = {
-  animation: "default" | "fade" | "none" | "slide_from_bottom" | "ios_from_right";
+  animation: "default" | "fade" | "fade_from_bottom" | "none" | "slide_from_bottom" | "ios_from_right";
   animationDuration?: number;
   presentation?: "card" | "modal";
   gestureEnabled?: boolean;
@@ -61,3 +67,14 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   reminders: "modal",
   find: "modal",
 };
+
+/**
+ * A page's motion with its part's editor settings on top (undefined: the
+ * editor is not in effect, the page keeps its kind's motion). Swipe-back and
+ * the tablet's cross-fade stay as they are.
+ */
+export function withAreaMotion(base: ScreenMotion, settings: AreaSettings | undefined, { wide, os = Platform.OS }: { wide: boolean; os?: string }): ScreenMotion {
+  if (!settings || wide) return base;
+  const { animation, animationDuration } = screenAnimation(settings, os);
+  return { ...base, animation, animationDuration };
+}
