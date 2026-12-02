@@ -1,3 +1,4 @@
+import { InviteBanner } from "@/ui/auth/InviteBanner";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
@@ -139,6 +140,7 @@ export default function Login() {
   return (
     <AuthPage>
       <FlowTitle greeting subtitle={t`Log in to pick up right where you left off.`}>{t`Welcome back`}</FlowTitle>
+      <InviteBanner />
       <View style={{ gap: 16 }}>
         <TextField
           ref={emailRef}

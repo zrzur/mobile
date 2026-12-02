@@ -28,3 +28,15 @@ export function takeLink(now = Date.now()): string | undefined {
   if (!value || now - value.at > PENDING_MAX_AGE) return undefined;
   return value.href;
 }
+
+/** The kept link without forgetting it (the sign-in page shows the invite it is for) */
+export function peekLink(now = Date.now()): string | undefined {
+  if (!pending || now - pending.at > PENDING_MAX_AGE) return undefined;
+  return pending.href;
+}
+
+/** The invite code a kept link is for, if it is an invite */
+export function pendingInviteCode(href: string | undefined): string | undefined {
+  const match = href?.match(/^\/invite-preview\/([^/?#]+)/);
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
