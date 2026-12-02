@@ -1,7 +1,4 @@
 import { useLingui } from "@lingui/react/macro";
-import { shareTextFile } from "@/ui/kit/share";
-import * as DocumentPicker from "expo-document-picker";
-import { File } from "expo-file-system";
 import type { Server } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -227,10 +224,6 @@ function Connected({ server, onBack, onExpired }: { server: Server; onBack: () =
             <Global server={server} config={state.config} onChange={(patch) => void apply(() => assistantApi.patchGlobal(server.id, patch))} />
           </SettingsSection>
 
-          <SettingsSection title={t`Settings file`} description={t`Save these settings as a file, or load them back.`}>
-            <Backup serverId={server.id} onImport={(data) => void apply(() => assistantApi.importConfig(server.id, data))} />
-          </SettingsSection>
-
           {state.overview.changes.length ? (
             <View style={{ gap: 4 }}>
               {state.overview.changes.map((change, index) => (
@@ -396,15 +389,7 @@ function ModulePage({
           <>
             <Muted>{t`Data of a module that stays off is deleted after 30 days. The server owner gets a copy first. No IP addresses are ever kept.`}</Muted>
             {purge ? <Muted>{t`This module's data will be deleted on ${purge.toLocaleDateString(i18n.locale)}.`}</Muted> : null}
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              <Button
-                variant="tonal"
-                label={t`Export data`}
-                onPress={async () => {
-                  const data = await assistantApi.exportModule(server.id, module.id).catch(() => undefined);
-                  if (data !== undefined) await shareTextFile(JSON.stringify(data, null, 1), `zrzur-assistant-${module.id}.json`, "application/json", "public.json");
-                }}
-              />
+            <View style={{ alignItems: "flex-start" }}>
               <Button variant="danger" label={t`Delete data now`} onPress={() => setAsking(true)} />
             </View>
           </>
@@ -595,44 +580,4 @@ function FieldControl({
     case "text":
       return <CommitField label={label} value={String(value ?? "")} onCommit={onChange} />;
   }
-}
-
-/** Save the settings as a file (share sheet), or load a saved file back (web: Backup) */
-function Backup({ serverId, onImport }: { serverId: string; onImport: (data: unknown) => void }) {
-  const { t } = useLingui();
-  const { palette } = useTheme();
-  const [problem, setProblem] = useState<string>();
-  const save = async () => {
-    setProblem(undefined);
-    try {
-      const data = await assistantApi.exportConfig(serverId);
-      await shareTextFile(JSON.stringify(data, null, 1), "zrzur-assistant-settings.json", "application/json", "public.json");
-    } catch {
-      setProblem(t`Something went wrong.`);
-    }
-  };
-  const load = async () => {
-    setProblem(undefined);
-    const picked = await DocumentPicker.getDocumentAsync({ type: ["application/json", "text/plain", "*/*"], copyToCacheDirectory: true }).catch(() => undefined);
-    const asset = picked && !picked.canceled ? picked.assets[0] : undefined;
-    if (!asset) return;
-    try {
-      onImport(JSON.parse(await new File(asset.uri).text()));
-    } catch {
-      setProblem(t`That file can't be read.`);
-    }
-  };
-  return (
-    <View style={{ gap: 8 }}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <Button variant="tonal" label={t`Save settings file`} onPress={() => void save()} testID="assistant-save-file" />
-        <Button variant="tonal" label={t`Load settings file`} onPress={() => void load()} testID="assistant-load-file" />
-      </View>
-      {problem ? (
-        <AText variant="small" color={palette.danger} accessibilityRole="alert">
-          {problem}
-        </AText>
-      ) : null}
-    </View>
-  );
 }
