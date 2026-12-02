@@ -1231,10 +1231,6 @@ msgstr "Estado de la cuenta"
 msgid "Account suspended"
 msgstr "Cuenta suspendida"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Accounts created before the early adopter cut-off."
-#~ msgstr "Cuentas creadas antes de la fecha límite de los primeros usuarios."
-
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Achievements"
 msgstr "Logros"
@@ -1857,10 +1853,6 @@ msgstr "Una respuesta puede tener como máximo {ANSWER_MAX} caracteres."
 msgid "An app that misrepresents what it does or where its links go"
 msgstr "Una app que engaña sobre lo que hace o adónde llevan sus enlaces"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "An approved Zrzur partner or partner community."
-#~ msgstr "Un socio aprobado de Zrzur o una comunidad socia."
-
 #: src/ui/events/EventEditor.tsx
 msgid "An empty event"
 msgstr "Un evento vacío"
@@ -1893,10 +1885,6 @@ msgstr "Un miembro del equipo de Zrzur nombrado oficialmente, con el nombramient
 #: src/ui/settings/server/Safety.tsx
 msgid "An optional list that blocks common Arabic insults. Switch it on and it becomes a rule you can edit."
 msgstr "Una lista opcional que bloquea insultos comunes en árabe. Actívala y se convierte en una regla que puedes editar."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "An outstanding designer of Zrzur profile designs and decorations, chosen by the team."
-#~ msgstr "Un diseñador sobresaliente de diseños y decoraciones de perfil de Zrzur, elegido por el equipo."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
@@ -2109,10 +2097,6 @@ msgstr "Aplicar"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Apply again from {0}"
 msgstr "Vuelve a solicitarlo desde el {0}"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Apply as a partner; the Zrzur team reviews every application against the partner criteria."
-#~ msgstr "Solicita ser socio; el equipo de Zrzur revisa cada solicitud según los criterios de socio."
 
 #. placeholder {0}: words.program(program)
 #: src/ui/settings/programs/ProgramSheet.tsx
@@ -2577,10 +2561,6 @@ msgstr "Día de playa"
 msgid "Bear Ears"
 msgstr "Orejas de oso"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Become a Zrzur creator and publish your first decoration, nameplate or effect. Making bots doesn't count."
-#~ msgstr "Hazte creador de Zrzur y publica tu primera decoración, placa de nombre o efecto. Crear bots no cuenta."
-
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
 msgid "Before"
@@ -2839,14 +2819,6 @@ msgstr "Creando…"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Builds Zrzur itself."
 msgstr "Construye Zrzur."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Built a server that reached 1,000 members."
-#~ msgstr "Creó un servidor que llegó a 1000 miembros."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Built a server that reached 100 members."
-#~ msgstr "Creó un servidor que llegó a 100 miembros."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Bullying"
@@ -4077,10 +4049,6 @@ msgstr "Completa cada pregunta y respuesta."
 msgid "Complete every role question and choose a role for each answer."
 msgstr "Completa cada pregunta de rol y elige un rol para cada respuesta."
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Complete the beta as an active tester who sent feedback or a bug report. It stays, but gives no beta access."
-#~ msgstr "Completa la beta como tester activo que envió comentarios o un informe de error. Se queda, pero no da acceso beta."
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Completed"
 msgstr "Completado"
@@ -4092,10 +4060,6 @@ msgstr "Haber completado un ciclo beta con al menos 3 comentarios revisados o 1 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Completed a Zrzur beta cycle with real contributions."
 msgstr "Completó un ciclo beta de Zrzur con aportaciones reales."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Completed a Zrzur beta program."
-#~ msgstr "Completó un programa beta de Zrzur."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Confetti"
@@ -4712,11 +4676,6 @@ msgstr "Acceso de creador en pausa"
 msgid "Creator program"
 msgstr "Programa de creadores"
 
-#: src/ui/designs/Header.tsx
-#: src/ui/home/HomeSidebar.tsx
-msgid "Creator Studio"
-msgstr "Creator Studio"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Creators make profile designs and decorations. The Zrzur team invites creators; making bots is separate and never needs this."
 msgstr "Los creadores hacen diseños de perfil y decoraciones. El equipo de Zrzur invita a los creadores; crear bots es algo aparte y nunca lo requiere."
@@ -5242,18 +5201,12 @@ msgid "Details"
 msgstr "Detalles"
 
 #: src/app/(app)/discover.tsx
-#: src/ui/home/HomePage.tsx
-#: src/ui/settings/userSections.ts
 msgid "Developer Portal"
 msgstr "Portal de desarrolladores"
 
 #: src/ui/settings/user/Advanced.tsx
 msgid "Developer tools"
 msgstr "Herramientas para desarrolladores"
-
-#: src/ui/settings/userSections.ts
-msgid "Developers"
-msgstr "Desarrolladores"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Device (optional)"
@@ -6942,14 +6895,6 @@ msgstr "Dar Alas"
 msgid "Given automatically"
 msgstr "Se concede automáticamente"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given automatically when your account turns one year old."
-#~ msgstr "Se concede automáticamente cuando tu cuenta cumple un año."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given automatically when your account turns three years old."
-#~ msgstr "Se concede automáticamente cuando tu cuenta cumple tres años."
-
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Given by the team"
 msgstr "Otorgada por el equipo"
@@ -6957,10 +6902,6 @@ msgstr "Otorgada por el equipo"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Given by the team to people who help others with constructive support; spam, copied or misleading answers earn nothing."
 msgstr "La otorga el equipo a quienes ayudan a otros con apoyo constructivo; el spam y las respuestas copiadas o engañosas no cuentan."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given by the Zrzur team to people who help others with support."
-#~ msgstr "Lo concede el equipo de Zrzur a quienes ayudan a otros con el soporte."
 
 #. placeholder {0}: date(item.current_period_end)
 #. placeholder {0}: date(plus.current_period_end)
@@ -6971,18 +6912,6 @@ msgstr "Regalo de Zrzur. Termina el {0}, nada se renueva."
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
 msgstr "Se dan en cuanto alguien se hace miembro, sin importar cómo entró. Los bots no reciben ninguno. Hasta {max} roles."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to people who supported Zrzur during the early supporter period."
-#~ msgstr "Se concede a quienes apoyaron a Zrzur durante el periodo de apoyo temprano."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to Zrzur's own developers."
-#~ msgstr "Se concede a los propios desarrolladores de Zrzur."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to Zrzur's platform moderation team."
-#~ msgstr "Se concede al equipo de moderación de la plataforma de Zrzur."
 
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -7389,10 +7318,6 @@ msgstr "Histórico"
 #: src/ui/settings/server/ChannelOrder.tsx
 msgid "Hold a channel, then drag it to its place."
 msgstr "Mantén pulsado un canal y arrástralo a su sitio."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Hold Bug Hunter, then have 10 verified reports or a verified serious security report. The team decides; it is never automatic."
-#~ msgstr "Ten la insignia de Cazador de errores y después 10 informes verificados o un informe de seguridad grave verificado. Lo decide el equipo; nunca es automático."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Hold Creator, with at least 25 approved, original, published designs and 180 days in the creator program."
@@ -7917,10 +7842,6 @@ msgstr "Unirse silenciado"
 #: src/ui/settings/server/Joining.tsx
 msgid "Join requests"
 msgstr "Solicitudes de ingreso"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Join the closed beta program by invitation or request. It is shown while you are in the program."
-#~ msgstr "Únete al programa de beta cerrada por invitación o solicitud. Se muestra mientras estés en el programa."
 
 #: src/ui/events/EventLinkScreen.tsx
 msgid "Join the server first"
@@ -8744,10 +8665,6 @@ msgstr "Bajo"
 msgid "Lucky Roll"
 msgstr "Tirada de la suerte"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Made a bot the Zrzur team verified."
-#~ msgstr "Creó un bot verificado por el equipo de Zrzur."
-
 #: src/app/(app)/discover.tsx
 msgid "Made a bot?"
 msgstr "¿Has creado un bot?"
@@ -8846,10 +8763,6 @@ msgstr "Personaliza esta página en Ajustes del servidor, Lobby: un texto de bie
 #: src/ui/invite/CreateServer.tsx
 msgid "Make your server"
 msgstr "Crea tu servidor"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Makes profile designs and decorations for Zrzur's community gallery."
-#~ msgstr "Crea diseños y decoraciones de perfil para la galería de la comunidad de Zrzur."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -10876,10 +10789,6 @@ msgstr "Estado en línea"
 msgid "Only copy a server you run or have permission to copy."
 msgstr "Copia solo un servidor que administres o que tengas permiso para copiar."
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Only for the Zrzur team; it is never requested or bought."
-#~ msgstr "Solo para el equipo de Zrzur; nunca se solicita ni se compra."
-
 #: src/ui/settings/user/Privacy.tsx
 msgid "Only friends see your profile, badges, look, online status and activity. Others see your name and picture only."
 msgstr "Solo tus amigos ven tu perfil, insignias, aspecto, estado en línea y actividad. Los demás solo ven tu nombre y tu foto."
@@ -11356,25 +11265,9 @@ msgstr "En las últimas 8 semanas, una media de al menos 500 miembros activos y 
 msgid "Overview"
 msgstr "General"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a server that reaches 1,000 members. It stays if the server gets smaller."
-#~ msgstr "Sé propietario de un servidor que alcance los 1000 miembros. Se conserva aunque el servidor se reduzca."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a server that reaches 100 members. It stays if the server gets smaller."
-#~ msgstr "Sé propietario de un servidor que alcance los 100 miembros. Se conserva aunque el servidor se reduzca."
-
 #: src/app/(app)/discover.tsx
 msgid "Own a server?"
 msgstr "¿Tienes un servidor?"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a verified bot. It is shown while you do."
-#~ msgstr "Sé propietario de un bot verificado. Se muestra mientras lo seas."
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a verified server. It is shown while you do."
-#~ msgstr "Sé propietario de un servidor verificado. Se muestra mientras lo seas."
 
 #: src/ui/designs/hooks.ts
 msgid "Own colours"
@@ -12248,10 +12141,6 @@ msgstr "Publicar"
 msgid "Publish a design to get the Creator badge."
 msgstr "Publica un diseño para obtener la insignia de Creador."
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Publish designs as a Creator; the Zrzur team picks Super Creators by hand."
-#~ msgstr "Publica diseños como Creador; el equipo de Zrzur elige a mano a los Súper creadores."
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Published designs: {n}"
 msgstr "Diseños publicados: {n}"
@@ -12998,10 +12887,6 @@ msgstr "Reportar"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Report a bug"
 msgstr "Informar de un error"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Report a bug in Feedback. You get it when a reviewer confirms your report, not for sending it."
-#~ msgstr "Informa de un error en Comentarios. Lo obtienes cuando un revisor confirma tu informe, no por enviarlo."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report application"
@@ -14596,10 +14481,6 @@ msgstr "Se muestra por separado"
 msgid "Shown while you have an active Feather subscription; you can hide it."
 msgstr "Se muestra mientras tengas una suscripción activa a Feather; puedes ocultarla."
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Shown while your Feather subscription is active. You can hide it."
-#~ msgstr "Se muestra mientras tu suscripción a Feather está activa. Puedes ocultarla."
-
 #: src/ui/settings/server/Overview.tsx
 msgid "Side conversations in the text channels of this server."
 msgstr "Conversaciones paralelas en los canales de texto de este servidor."
@@ -16113,10 +15994,6 @@ msgstr "El propósito del servidor no queda claro con lo que vio el equipo."
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "El tablero de sonidos está lleno. Quita un sonido para añadir otro."
 
-#: src/ui/settings/server/Soundboard.tsx
-#~ msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-#~ msgstr "El tablero de sonidos está lleno. Quita un sonido o añade Alas al servidor para tener más."
-
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "No se pudieron cargar los sonidos. Ciérralos y ábrelos de nuevo."
@@ -17498,10 +17375,6 @@ msgstr "Subir archivos"
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload one above to get started."
 msgstr "Sube uno arriba para empezar."
-
-#: src/ui/designs/Header.tsx
-msgid "Upload your designs"
-msgstr "Sube tus diseños"
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx

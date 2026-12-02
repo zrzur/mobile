@@ -1231,10 +1231,6 @@ msgstr "账号状态"
 msgid "Account suspended"
 msgstr "账号已被暂停"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Accounts created before the early adopter cut-off."
-#~ msgstr "在早期用户截止日期之前创建的账号。"
-
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Achievements"
 msgstr "成就"
@@ -1857,10 +1853,6 @@ msgstr "每个选项最多 {ANSWER_MAX} 个字符。"
 msgid "An app that misrepresents what it does or where its links go"
 msgstr "误导用户其功能或链接去向的应用"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "An approved Zrzur partner or partner community."
-#~ msgstr "获批的 Zrzur 合作伙伴或合作社区。"
-
 #: src/ui/events/EventEditor.tsx
 msgid "An empty event"
 msgstr "空白活动"
@@ -1893,10 +1885,6 @@ msgstr "经正式任命并有任命记录的 Zrzur 团队成员。"
 #: src/ui/settings/server/Safety.tsx
 msgid "An optional list that blocks common Arabic insults. Switch it on and it becomes a rule you can edit."
 msgstr "可选列表,用于拦截常见的阿拉伯语辱骂词。开启后会变成一条可编辑的规则。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "An outstanding designer of Zrzur profile designs and decorations, chosen by the team."
-#~ msgstr "由团队选出的 Zrzur 个人资料设计与装饰的杰出设计师。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
@@ -2109,10 +2097,6 @@ msgstr "应用"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Apply again from {0}"
 msgstr "可于 {0} 起重新申请"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Apply as a partner; the Zrzur team reviews every application against the partner criteria."
-#~ msgstr "申请成为合作伙伴；Zrzur 团队会根据合作伙伴标准审核每份申请。"
 
 #. placeholder {0}: words.program(program)
 #: src/ui/settings/programs/ProgramSheet.tsx
@@ -2577,10 +2561,6 @@ msgstr "海滩日"
 msgid "Bear Ears"
 msgstr "熊耳朵"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Become a Zrzur creator and publish your first decoration, nameplate or effect. Making bots doesn't count."
-#~ msgstr "成为 Zrzur 创作者，发布你的第一个装饰、名牌或特效。制作机器人不算。"
-
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
 msgid "Before"
@@ -2839,14 +2819,6 @@ msgstr "正在创建…"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Builds Zrzur itself."
 msgstr "构建 Zrzur 本身。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Built a server that reached 1,000 members."
-#~ msgstr "创建了达到 1,000 名成员的服务器。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Built a server that reached 100 members."
-#~ msgstr "创建了达到 100 名成员的服务器。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Bullying"
@@ -4077,10 +4049,6 @@ msgstr "请填写每个问题和答案。"
 msgid "Complete every role question and choose a role for each answer."
 msgstr "请填写每个角色问题，并为每个答案选择角色。"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Complete the beta as an active tester who sent feedback or a bug report. It stays, but gives no beta access."
-#~ msgstr "作为提交过反馈或错误报告的活跃测试者完成测试。徽章会保留，但不再提供测试权限。"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Completed"
 msgstr "已完成"
@@ -4092,10 +4060,6 @@ msgstr "完成一轮测试，且至少提交 3 份经审核的反馈或 1 份确
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Completed a Zrzur beta cycle with real contributions."
 msgstr "完成了一轮 Zrzur 测试，并做出了实际贡献。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Completed a Zrzur beta program."
-#~ msgstr "完成了一次 Zrzur 测试计划。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Confetti"
@@ -4712,11 +4676,6 @@ msgstr "创作者权限已暂停"
 msgid "Creator program"
 msgstr "创作者计划"
 
-#: src/ui/designs/Header.tsx
-#: src/ui/home/HomeSidebar.tsx
-msgid "Creator Studio"
-msgstr "创作者工作室"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Creators make profile designs and decorations. The Zrzur team invites creators; making bots is separate and never needs this."
 msgstr "创作者制作资料设计和装饰。Zrzur 团队邀请创作者；制作机器人是另一回事，无需此资格。"
@@ -5242,18 +5201,12 @@ msgid "Details"
 msgstr "详情"
 
 #: src/app/(app)/discover.tsx
-#: src/ui/home/HomePage.tsx
-#: src/ui/settings/userSections.ts
 msgid "Developer Portal"
 msgstr "开发者门户"
 
 #: src/ui/settings/user/Advanced.tsx
 msgid "Developer tools"
 msgstr "开发者工具"
-
-#: src/ui/settings/userSections.ts
-msgid "Developers"
-msgstr "开发者"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Device (optional)"
@@ -6942,14 +6895,6 @@ msgstr "赠送羽翼"
 msgid "Given automatically"
 msgstr "自动授予"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given automatically when your account turns one year old."
-#~ msgstr "账号满一年时自动授予。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given automatically when your account turns three years old."
-#~ msgstr "账号满三年时自动授予。"
-
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Given by the team"
 msgstr "由团队授予"
@@ -6957,10 +6902,6 @@ msgstr "由团队授予"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Given by the team to people who help others with constructive support; spam, copied or misleading answers earn nothing."
 msgstr "由团队授予以建设性方式帮助他人的人；垃圾信息、抄袭或误导性的回答不计入。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given by the Zrzur team to people who help others with support."
-#~ msgstr "由 Zrzur 团队授予帮助他人解决问题的人。"
 
 #. placeholder {0}: date(item.current_period_end)
 #. placeholder {0}: date(plus.current_period_end)
@@ -6971,18 +6912,6 @@ msgstr "由 Zrzur 赠送。{0} 到期，不会续订。"
 #: src/ui/settings/server/Joining.tsx
 msgid "Given the moment someone becomes a member, whichever way they came in. Bots get none. Up to {max} roles."
 msgstr "有人成为成员的那一刻就会获得,无论通过何种方式加入。机器人不会获得。最多 {max} 个角色。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to people who supported Zrzur during the early supporter period."
-#~ msgstr "授予在早期支持阶段支持过 Zrzur 的人。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to Zrzur's own developers."
-#~ msgstr "授予 Zrzur 的开发者。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Given to Zrzur's platform moderation team."
-#~ msgstr "授予 Zrzur 平台审核团队。"
 
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -7389,10 +7318,6 @@ msgstr "历史"
 #: src/ui/settings/server/ChannelOrder.tsx
 msgid "Hold a channel, then drag it to its place."
 msgstr "按住频道，然后将其拖到目标位置。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Hold Bug Hunter, then have 10 verified reports or a verified serious security report. The team decides; it is never automatic."
-#~ msgstr "先获得漏洞猎手徽章，再提交 10 份已核实的报告或一份已核实的严重安全报告。由团队决定，绝不会自动授予。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Hold Creator, with at least 25 approved, original, published designs and 180 days in the creator program."
@@ -7917,10 +7842,6 @@ msgstr "静音加入"
 #: src/ui/settings/server/Joining.tsx
 msgid "Join requests"
 msgstr "加入请求"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Join the closed beta program by invitation or request. It is shown while you are in the program."
-#~ msgstr "通过邀请或申请加入封闭测试计划。你在计划中时会显示。"
 
 #: src/ui/events/EventLinkScreen.tsx
 msgid "Join the server first"
@@ -8744,10 +8665,6 @@ msgstr "低"
 msgid "Lucky Roll"
 msgstr "幸运一掷"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Made a bot the Zrzur team verified."
-#~ msgstr "制作了一个经 Zrzur 团队验证的机器人。"
-
 #: src/app/(app)/discover.tsx
 msgid "Made a bot?"
 msgstr "做了机器人？"
@@ -8846,10 +8763,6 @@ msgstr "在服务器设置的“大厅”中自定义此页面：欢迎文字、
 #: src/ui/invite/CreateServer.tsx
 msgid "Make your server"
 msgstr "创建你的服务器"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Makes profile designs and decorations for Zrzur's community gallery."
-#~ msgstr "为 Zrzur 社区图库制作个人资料设计和装饰。"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -10876,10 +10789,6 @@ msgstr "在线状态"
 msgid "Only copy a server you run or have permission to copy."
 msgstr "仅复制你管理的或有权复制的服务器。"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Only for the Zrzur team; it is never requested or bought."
-#~ msgstr "仅限 Zrzur 团队；无法申请，也无法购买。"
-
 #: src/ui/settings/user/Privacy.tsx
 msgid "Only friends see your profile, badges, look, online status and activity. Others see your name and picture only."
 msgstr "只有好友能看到你的个人资料、徽章、外观、在线状态和动态。其他人只能看到你的名字和头像。"
@@ -11356,25 +11265,9 @@ msgstr "过去 8 周内，平均每周至少 500 名活跃成员和 200 名发�
 msgid "Overview"
 msgstr "概况"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a server that reaches 1,000 members. It stays if the server gets smaller."
-#~ msgstr "拥有一个达到 1,000 名成员的服务器。即使服务器之后变小也会保留。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a server that reaches 100 members. It stays if the server gets smaller."
-#~ msgstr "拥有一个达到 100 名成员的服务器。即使服务器之后变小也会保留。"
-
 #: src/app/(app)/discover.tsx
 msgid "Own a server?"
 msgstr "你有服务器吗？"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a verified bot. It is shown while you do."
-#~ msgstr "拥有一个已验证的机器人。拥有期间会显示。"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Own a verified server. It is shown while you do."
-#~ msgstr "拥有一个已验证的服务器。拥有期间会显示。"
 
 #: src/ui/designs/hooks.ts
 msgid "Own colours"
@@ -12248,10 +12141,6 @@ msgstr "发布"
 msgid "Publish a design to get the Creator badge."
 msgstr "发布一个设计即可获得创作者徽章。"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Publish designs as a Creator; the Zrzur team picks Super Creators by hand."
-#~ msgstr "以创作者身份发布设计;Zrzur 团队会人工挑选超级创作者。"
-
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Published designs: {n}"
 msgstr "已发布的设计：{n}"
@@ -12998,10 +12887,6 @@ msgstr "举报"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Report a bug"
 msgstr "报告错误"
-
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Report a bug in Feedback. You get it when a reviewer confirms your report, not for sending it."
-#~ msgstr "在“反馈”中报告错误。审核员确认你的报告后才会获得,仅提交不算。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report application"
@@ -14596,10 +14481,6 @@ msgstr "单独显示"
 msgid "Shown while you have an active Feather subscription; you can hide it."
 msgstr "在你拥有有效的 Feather 订阅期间显示；你可以隐藏它。"
 
-#: src/ui/settings/user/profile-badge-text.ts
-#~ msgid "Shown while your Feather subscription is active. You can hide it."
-#~ msgstr "Feather 订阅有效期间显示。你可以将其隐藏。"
-
 #: src/ui/settings/server/Overview.tsx
 msgid "Side conversations in the text channels of this server."
 msgstr "在此服务器的文字频道中进行的分支对话。"
@@ -16113,10 +15994,6 @@ msgstr "根据团队所见，该服务器的用途不明确。"
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "音效板已满。请移除一个声音后再添加。"
 
-#: src/ui/settings/server/Soundboard.tsx
-#~ msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
-#~ msgstr "音效板已满。请移除一个音效，或为服务器添加翅膀以获得更多空间。"
-
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "无法加载音效。请关闭后重新打开。"
@@ -17498,10 +17375,6 @@ msgstr "上传文件"
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload one above to get started."
 msgstr "在上方上传一个即可开始。"
-
-#: src/ui/designs/Header.tsx
-msgid "Upload your designs"
-msgstr "上传你的设计"
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
