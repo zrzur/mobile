@@ -10,6 +10,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
+import { DeleteRecentSheet } from "@/chat/DeleteRecentSheet";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
@@ -140,7 +141,7 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
 }
 
 /** Selection mode bar in place of the message box (web: MessageSelectionBar) */
-function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: number; full: boolean; onAll: () => void; onCancel: () => void; onDelete: () => void }) {
+function SelectionBar({ count, full, onAll, onRecent, onCancel, onDelete }: { count: number; full: boolean; onAll: () => void; onRecent: () => void; onCancel: () => void; onDelete: () => void }) {
   const { palette } = useTheme();
   const { t } = useLingui();
   return (
@@ -151,6 +152,7 @@ function SelectionBar({ count, full, onAll, onCancel, onDelete }: { count: numbe
       </AText>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end", gap: 4 }}>
         <Button testID="selection-all" variant="ghost" label={t`Select all`} onPress={onAll} />
+        <Button testID="selection-recent" variant="ghost" label={t`Delete recent…`} onPress={onRecent} />
         <Button testID="selection-cancel" variant="ghost" label={t`Cancel`} onPress={onCancel} />
         <Button testID="selection-delete" variant="danger" label={t`Delete`} onPress={onDelete} disabled={count === 0} />
       </View>
@@ -212,6 +214,7 @@ export default function ChannelScreen() {
   const [highlight, setHighlight] = useState<string>();
   const [selection, setSelection] = useState<{ ids: Set<string>; full: boolean } | null>(null);
   const [confirmBulk, setConfirmBulk] = useState<number | null>(null);
+  const [recentOpen, setRecentOpen] = useState(false);
   const [bell, setBell] = useState(false);
   const list = useRef<FlashListRef<ListRow>>(null);
   // the reader is at the very bottom: the list stays there while the keyboard moves it
@@ -616,6 +619,7 @@ export default function ChannelScreen() {
               count={selection.ids.size}
               full={selection.full}
               onAll={() => setSelection(pickAll(ids, Date.now()))}
+              onRecent={() => setRecentOpen(true)}
               onCancel={() => setSelection(null)}
               onDelete={() => setConfirmBulk(Date.now())}
             />
@@ -684,6 +688,16 @@ export default function ChannelScreen() {
           }}
         />
         {remind ? <RemindSheet message={remind} onClose={() => setRemind(null)} onToast={showToast} /> : null}
+        {recentOpen && channel ? (
+          <DeleteRecentSheet
+            channel={channel}
+            onClose={() => setRecentOpen(false)}
+            onDone={() => {
+              setRecentOpen(false);
+              setSelection(null);
+            }}
+          />
+        ) : null}
         {confirmBulk && selection && channel ? (
           <ConfirmDialog
             visible
