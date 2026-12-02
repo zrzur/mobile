@@ -28,8 +28,6 @@ const SEE_MEMBERS = ["ManageServer", "KickMembers", "BanMembers", "TimeoutMember
 /** Whether the person may open server settings at all */
 /** Subscriptions (Wings) are managed on the website only */
 const WINGS_ON_PHONE = false;
-/** Server statistics are read on a computer */
-const INSIGHTS_ON_PHONE = false;
 
 export function canOpenServerSettings(server: Server, selfId?: string) {
   return server.ownerId === selfId || server.orPermission(...ANY_ACCESS);
@@ -46,8 +44,7 @@ export function serverSections(i18n: I18n, server: Server, selfId?: string): Sec
   const out: Section[] = [];
   if (any) {
     out.push({ id: "overview", title: i18n._(msg`Overview`), icon: "identification-card", category: general });
-    // Insights (statistics) are a computer page, as on Discord (owner, 2026-12-02)
-    if (manage && INSIGHTS_ON_PHONE) out.push({ id: "insights", title: i18n._(msg({ message: "Insights", context: "server insights" })), icon: "waveform", category: general });
+    if (manage) out.push({ id: "insights", title: i18n._(msg({ message: "Insights", context: "server insights" })), icon: "waveform", category: general });
     out.push({ id: "channels", title: i18n._(msg`Channels`), icon: "hash", category: general });
     out.push({ id: "joining", title: i18n._(msg`Joining`), icon: "sign-in", category: community });
     out.push({ id: "emoji", title: i18n._(msg`Emoji`), icon: "smiley", category: community });
