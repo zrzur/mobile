@@ -6,7 +6,7 @@ import { AccessibilityInfo, Platform, Pressable, View } from "react-native";
 import { type Animations, type ReduceMotion, useTheme } from "@/theme/ThemeProvider";
 import { ACCENTS, type Preset, PRESETS, type PresetId, type ThemeMode, presetById } from "@/theme/presets";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
@@ -128,6 +128,8 @@ export function AppearancePage() {
                 );
               })}
             </View>
+            {/* any colour, as on the web (Custom accent colour): applied once it is a full #RRGGBB */}
+            <CustomAccent value={accent} onChange={(c) => setAppearance({ accent: c })} />
           </StackRow>
         </RowGroup>
       </SettingsSection>
@@ -274,5 +276,40 @@ function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset;
         )}
       </View>
     </Pressable>
+  );
+}
+
+/** A typed accent: the hex field and a dot of the colour; a full #RRGGBB is applied at once */
+function CustomAccent({ value, onChange }: { value: string; onChange: (colour: string) => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const [draft, setDraft] = useState(value);
+  // a swatch picked above replaces what was typed (state adjusted while rendering)
+  const [shown, setShown] = useState(value);
+  if (shown !== value) {
+    setShown(value);
+    setDraft(value);
+  }
+  const hex = /^#?[0-9a-fA-F]{6}$/.test(draft.trim()) ? `#${draft.trim().replace(/^#/, "")}`.toUpperCase() : undefined;
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 8 }}>
+      <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: hex ?? palette.field, borderWidth: 1, borderColor: palette.borderSoft }} />
+      <View style={{ flex: 1 }}>
+        <TextField
+          label={t`Custom accent colour`}
+          value={draft}
+          onChangeText={(text) => {
+            setDraft(text);
+            const next = /^#?[0-9a-fA-F]{6}$/.test(text.trim()) ? `#${text.trim().replace(/^#/, "")}`.toUpperCase() : undefined;
+            if (next) onChange(next);
+          }}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          maxLength={7}
+          placeholder="#E0195F"
+          testID="accent-custom"
+        />
+      </View>
+    </View>
   );
 }
