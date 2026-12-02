@@ -9,8 +9,7 @@ import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
-import { Button, Chip, Icon } from "@/ui/kit";
-import { PressScale } from "@/ui/kit/Press";
+import { Button, Chip, Icon, IconButton } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 
 import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
@@ -155,16 +154,7 @@ export function TicketsSection({ server }: { server: Server }) {
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <TextField label={t`Name`} maxLength={32} editable={manage} value={type.name} placeholder={t`Support`} onChangeText={(name) => setType(type.id, { name })} />
                     </View>
-                    <PressScale
-                      accessibilityRole="button"
-                      accessibilityLabel={t`Remove this kind`}
-                      disabled={!manage}
-                      scale={0.94}
-                      onPress={() => setDraft((now) => ({ ...now, types: now.types.filter((one) => one.id !== type.id) }))}
-                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-                    >
-                      <Icon name="trash" size="menu" color={palette.danger} />
-                    </PressScale>
+                    <IconButton icon="trash" size="menu" danger disabled={!manage} label={t`Remove this kind`} onPress={() => setDraft((now) => ({ ...now, types: now.types.filter((one) => one.id !== type.id) }))} />
                   </View>
                   {info.roles.length ? (
                     <>

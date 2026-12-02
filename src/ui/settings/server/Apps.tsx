@@ -13,7 +13,7 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, IconButton } from "@/ui/kit";
 
 import { type AppCommand, commandDescription, commandTitle, freeTargets, grantedPermissions, removeRule, type Rule, ruleCount, type RuleType, setRule, sortCommands, sortRules } from "../apps";
 import { ConfirmDialog, ControlRow, SettingsPage, SettingsSection } from "../parts";
@@ -290,15 +290,7 @@ function RulesEditor({ server, label, initial, onSave, testID }: { server: Serve
                     disabled={saving}
                     onChange={(v) => void save(setRule(rules, { ...rule, permission: v === "allow" }))}
                   />
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Remove the rule for ${name}`}
-                    disabled={saving}
-                    onPress={() => void save(removeRule(rules, rule.type, rule.id))}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", opacity: saving ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
-                  >
-                    <Icon name="x" size="md" color={palette.iconMuted} />
-                  </Pressable>
+                  <IconButton icon="x" size="md" disabled={saving} label={t`Remove the rule for ${name}`} onPress={() => void save(removeRule(rules, rule.type, rule.id))} />
                 </View>
               </View>
             );

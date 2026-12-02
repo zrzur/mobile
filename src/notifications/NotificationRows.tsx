@@ -11,11 +11,11 @@ import { clock, shortDate } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 import { GroupRow, RowGroup } from "@/ui/app/parts";
 import { Choices, ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { MUTE_MINUTES, type MuteMinutes, type MuteState, type NotificationState } from "./levels";
-import { radius } from "@/theme/tokens";
 
 export type MenuPage = "main" | "mute" | "level";
 
@@ -91,22 +91,7 @@ export function PageHead({ title, onBack }: { title: string; onBack: () => void 
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
-      <Pressable
-        testID="menu-back"
-        accessibilityRole="button"
-        accessibilityLabel={t`Back`}
-        onPress={onBack}
-        style={({ pressed }) => ({
-          width: 44,
-          height: 44,
-          borderRadius: radius.sm,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: pressed ? palette.navHover : "transparent",
-        })}
-      >
-        <Icon name="arrow-left" size="lg" color={palette.iconMuted} />
-      </Pressable>
+      <IconButton testID="menu-back" icon="arrow-left" label={t`Back`} onPress={onBack} />
       <AText variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
         {title}
       </AText>

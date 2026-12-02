@@ -12,6 +12,7 @@ import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore, type Tile } from "../call";
 import { tileOrder } from "../logic";
@@ -177,26 +178,9 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
             </View>
           </View>
           {tile.local && tile.camera ? (
-            <PressScale
-              testID="voice-flip-camera"
-              accessibilityRole="button"
-              accessibilityLabel={t`Flip camera`}
-              onPress={() => void call.flipCamera()}
-              scale={0.94}
-              style={({ pressed }) => ({
-                position: "absolute",
-                end: 6,
-                bottom: 6,
-                width: 44,
-                height: 44,
-                borderRadius: radius.full,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: pressed ? palette.overlayScrimPressed : palette.overlayScrim,
-              })}
-            >
-              <Icon name="arrows-clockwise" size="lg" color={palette.onOverlay} />
-            </PressScale>
+            <View style={{ position: "absolute", end: 6, bottom: 6 }}>
+              <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" shape="round" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
+            </View>
           ) : null}
         </>
       ) : (

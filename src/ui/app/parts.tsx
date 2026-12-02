@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router, useNavigation, useRoute } from "expo-router";
 import { createContext, type ReactNode, useContext, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 
 import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
@@ -128,15 +128,9 @@ export function SearchField({
         }}
       />
       {value ? (
-        <Pressable
-          testID={testID ? `${testID}-clear` : undefined}
-          accessibilityRole="button"
-          accessibilityLabel={t`Clear search`}
-          onPress={() => onChange("")}
-          style={{ flexShrink: 0, width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
-        >
-          <Icon name="x" size="md" color={palette.muted} />
-        </Pressable>
+        <View style={{ flexShrink: 0, marginEnd: -12 }}>
+          <IconButton testID={testID ? `${testID}-clear` : undefined} icon="x" size="md" label={t`Clear search`} onPress={() => onChange("")} />
+        </View>
       ) : null}
     </View>
   );

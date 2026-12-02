@@ -10,6 +10,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Sheet } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { call } from "../call";
 import { Note, PillButton, SheetTitle } from "./parts";
@@ -62,15 +63,7 @@ export function SoundboardSheet({ channel, visible, onClose }: { channel: Channe
     <Sheet visible={visible} onClose={onClose} testID="soundboard-sheet">
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <SheetTitle>{t`Soundboard`}</SheetTitle>
-        <Pressable
-          testID="soundboard-close"
-          accessibilityRole="button"
-          accessibilityLabel={t`Close soundboard`}
-          onPress={onClose}
-          style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-        >
-          <Icon name="x" size="lg" color={palette.iconMuted} />
-        </Pressable>
+        <IconButton testID="soundboard-close" icon="x" label={t`Close soundboard`} onPress={onClose} />
       </View>
       {failed ? (
         <View style={{ gap: 12, paddingBottom: 8 }}>

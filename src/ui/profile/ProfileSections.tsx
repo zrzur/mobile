@@ -30,6 +30,7 @@ import { ProfileActivity, useActivities } from "./ProfileActivity";
 import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
 import { useFormScope } from "@/ui/kit/keyboard";
+import { IconButton } from "@/ui/kit/IconButton";
 import { copyToClipboard } from "@/ui/kit/share";
 import { openLayer, openProfile } from "./store";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
@@ -466,14 +467,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
           nameLabel={connection.display_name}
           facts={t`From Battle.net`}
           end={
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={copied ? t`Copied` : t`Copy BattleTag`}
-              onPress={() => void copy()}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.sm, borderWidth: 1, borderColor: ink.line, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? ink.chipPressed : "transparent" })}
-            >
-              <Icon name={copied ? "check" : "copy"} size="md" color={ink.ink} />
-            </Pressable>
+            <IconButton icon={copied ? "check" : "copy"} size="md" color={ink.ink} label={copied ? t`Copied` : t`Copy BattleTag`} onPress={() => void copy()} />
           }
         />
         {copied ? (

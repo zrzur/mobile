@@ -12,6 +12,7 @@ import { AText } from "@/ui/auth/parts";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { PressScale } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { call, callStore, type Tile } from "../call";
@@ -186,26 +187,9 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
         </View>
       </PressScale>
       {tile.local && tile.camera && !compact ? (
-        <PressScale
-          testID="voice-flip-camera"
-          accessibilityRole="button"
-          accessibilityLabel={t`Flip camera`}
-          onPress={() => void call.flipCamera()}
-          scale={0.94}
-          style={({ pressed }) => ({
-            position: "absolute",
-            end: 6,
-            bottom: 6,
-            width: 44,
-            height: 44,
-            borderRadius: radius.full,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: pressed ? palette.overlayScrimPressed : palette.overlayScrim,
-          })}
-        >
-          <Icon name="arrows-clockwise" size="lg" color={palette.onOverlay} />
-        </PressScale>
+        <View style={{ position: "absolute", end: 6, bottom: 6 }}>
+          <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" shape="round" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
+        </View>
       ) : null}
     </View>
   );

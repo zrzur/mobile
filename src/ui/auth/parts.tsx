@@ -19,6 +19,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon, type IconName } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
+import { IconButton } from "../kit/IconButton";
 import { useFormField } from "../kit/keyboard";
 import { isRTL } from "@/ui/kit/direction";
 import { useReduceMotion } from "../kit/motion";
@@ -341,14 +342,9 @@ export const TextField = forwardRef<
         />
         {end}
         {password ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={shown ? t`Hide password` : t`Show password`}
-            onPress={() => setShown((v) => !v)}
-            style={{ width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
-          >
-            <Icon name={shown ? "eye-slash" : "eye"} size="menu" color={palette.muted} />
-          </Pressable>
+          <View style={{ marginEnd: -12 }}>
+            <IconButton icon={shown ? "eye-slash" : "eye"} size="menu" label={shown ? t`Hide password` : t`Show password`} onPress={() => setShown((v) => !v)} />
+          </View>
         ) : null}
         {/* the border sits over the input so the input keeps the full height */}
         <View

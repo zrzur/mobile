@@ -8,7 +8,7 @@ import { describeError } from "@/auth/errorText";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { TextField } from "@/ui/auth/parts";
-import { AText, Button, inputDirStyle, ParagraphText, ReorderList, Select, Sheet } from "@/ui/kit";
+import { AText, Button, IconButton, inputDirStyle, ParagraphText, ReorderList, Select, Sheet } from "@/ui/kit";
 import { Toggle } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
 import { FormScope, keyboardScrollProps, useRevealInScroll } from "@/ui/kit/keyboard";
@@ -257,22 +257,7 @@ export function PollCreateSheet({
                     ...inputDirStyle(answer.text),
                   }}
                 />
-                <Pressable
-                  testID={`poll-answer-remove-${index}`}
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Remove answer ${index + 1}`}
-                  onPress={() => setAnswers((l) => removeAnswer(l, index))}
-                  style={({ pressed }) => ({
-                    width: 36,
-                    height: 44,
-                    borderRadius: RADIUS_SM,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: pressed ? palette.navSelected : "transparent",
-                  })}
-                >
-                  <Icon name="x" size="lg" color={palette.iconMuted} />
-                </Pressable>
+                <IconButton testID={`poll-answer-remove-${index}`} icon="x" box={36} label={t`Remove answer ${index + 1}`} onPress={() => setAnswers((l) => removeAnswer(l, index))} />
               </View>
             )}
           />

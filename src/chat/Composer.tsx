@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, Button, haptics, Icon, type IconName, MOTION_MS, Turn, useAppear, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, IconButton, type IconName, MOTION_MS, Turn, useAppear, useReduceMotion } from "@/ui/kit";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -374,9 +374,7 @@ function ReplyBar({ message, mention, self, onToggle, onDismiss }: { message: Me
           </AText>
         </Pressable>
       ) : null}
-      <Pressable testID="composer-mode-cancel" accessibilityRole="button" accessibilityLabel={t`Cancel`} onPress={onDismiss} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x-circle" size="menu" color={palette.muted} />
-      </Pressable>
+      <IconButton testID="composer-mode-cancel" icon="x-circle" size="menu" label={t`Cancel`} onPress={onDismiss} />
     </View>
   );
 }
@@ -426,28 +424,23 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     </View>
                   ) : null}
                   {image || video ? (
-                    <Pressable
-                      testID={`composer-file-spoiler-${i}`}
-                      accessibilityRole="switch"
-                      accessibilityState={{ checked: !!f.spoiler }}
-                      accessibilityLabel={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
-                      onPress={() => onSpoiler(f.id)}
-                      hitSlop={9}
-                      style={{ position: "absolute", top: 6, start: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
-                    >
-                      <Icon name={f.spoiler ? "eye" : "eye-slash"} size="sm" color={palette.onOverlay} />
-                    </Pressable>
+                    <View style={{ position: "absolute", top: 0, start: 0 }}>
+                      <IconButton
+                        testID={`composer-file-spoiler-${i}`}
+                        icon={f.spoiler ? "eye" : "eye-slash"}
+                        size="sm"
+                        tone="overlay"
+                        shape="round"
+                        box={28}
+                        active={!!f.spoiler}
+                        label={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
+                        onPress={() => onSpoiler(f.id)}
+                      />
+                    </View>
                   ) : null}
-                  <Pressable
-                    testID={`composer-file-remove-${i}`}
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Remove ${f.name}`}
-                    onPress={() => onRemove(f.id)}
-                    hitSlop={9}
-                    style={{ position: "absolute", top: 6, end: 6, width: 26, height: 26, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}
-                  >
-                    <Icon name="x" size="sm" color={palette.onOverlay} />
-                  </Pressable>
+                  <View style={{ position: "absolute", top: 0, end: 0 }}>
+                    <IconButton testID={`composer-file-remove-${i}`} icon="x" size="sm" tone="overlay" shape="round" box={28} label={t`Remove ${f.name}`} onPress={() => onRemove(f.id)} />
+                  </View>
                 </View>
                 <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
                   {f.name}
@@ -1314,18 +1307,16 @@ export function Composer({
             <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
               {t`Edit message`}
             </AText>
-            <Pressable
+            <IconButton
               testID="composer-mode-cancel"
-              accessibilityRole="button"
-              accessibilityLabel={t`Cancel editing`}
+              icon="x-circle"
+              size="menu"
+              label={t`Cancel editing`}
               onPress={() => {
                 setText("");
                 onClearMode();
               }}
-              style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-            >
-              <Icon name="x-circle" size="menu" color={palette.muted} />
-            </Pressable>
+            />
           </Animated.View>
         ) : null}
         {showBotCommands && !activeCommand ? (
@@ -1374,9 +1365,7 @@ export function Composer({
                 {t`Paste image`}
               </AText>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={() => setPasteHidden(true)} style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="x" size="sm" color={palette.muted} />
-            </Pressable>
+            <IconButton icon="x" size="sm" box={36} label={t`Dismiss`} onPress={() => setPasteHidden(true)} />
           </Animated.View>
         ) : null}
         {tooLong ? (
@@ -1502,32 +1491,28 @@ export function Composer({
                   }}
                 />
                 {rules?.botDm && !editing ? (
-                  <Pressable
+                  <IconButton
                     testID="composer-commands"
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Commands`}
+                    icon="terminal"
+                    size="xl"
+                    label={t`Commands`}
                     onPress={() => {
                       haptics.selection();
                       openCommands();
                     }}
-                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-                  >
-                    <Icon name="terminal" size="xl" color={palette.iconMuted} />
-                  </Pressable>
+                  />
                 ) : null}
-                <Pressable
+                <IconButton
                   testID="composer-emoji"
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Open emoji picker`}
+                  icon="smiley"
+                  size="xl"
+                  label={t`Open emoji picker`}
                   onPress={() => {
                     // the picker opens over the box; the box stays where it is behind it
                     holdSpace();
                     setEmoji(true);
                   }}
-                  style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-                >
-                  <Icon name="smiley" size="xl" color={palette.iconMuted} />
-                </Pressable>
+                />
                 <View style={{ alignItems: "center" }}>
                   {length.show ? (
                     <AText testID="composer-length" variant="microLoose" weight="semibold" color={length.over ? palette.danger : palette.muted} style={{ writingDirection: "ltr", fontVariant: ["tabular-nums"] }}>

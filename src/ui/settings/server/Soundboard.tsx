@@ -14,8 +14,8 @@ import { type Emitter, useSdkEvent } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, SearchField } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Icon } from "@/ui/Icon";
+import { Button, IconButton } from "@/ui/kit";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { DEFAULT_SOUND_BYTES, LIBRARY_PAGE, MAX_SOUND_MS, SOUND_EMOJI_MAX, SOUND_NAME_MAX, type SoundProblem, applySoundEvent, isFull, isSingleEmoji, kilobytes, nameFromFile, seconds, soundProblem, soundsLeft } from "../soundboard";
@@ -53,23 +53,6 @@ function measureDuration(uri: string): Promise<number | null> {
       finish(null);
     }
   });
-}
-
-/** A round 44 px icon button (listen, remove) */
-function RoundButton({ icon, label, onPress, color, testID, disabled }: { icon: IconName; label: string; onPress: () => void; color?: string; testID?: string; disabled?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="lg" color={color ?? palette.iconNeutral} />
-    </Pressable>
-  );
 }
 
 /** A sound row: glyph, name, length, then the controls */
@@ -296,7 +279,7 @@ export function SoundboardPage({ server }: { server: Server }) {
     return (
       <View key={s.id}>
         <SoundRow first={i === 0} glyph={s.emoji} name={label} detail={t`${secs} s`}>
-          <RoundButton icon={playing === key ? "speaker-high" : "play"} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
+          <IconButton icon={playing === key ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
           {added.has(s.id) ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12 }}>
               <Icon name="check-circle" size="md" color={palette.onlineText} />
@@ -448,9 +431,9 @@ export function SoundboardPage({ server }: { server: Server }) {
                     ) : (
                       <>
                         {mediaUrl ? (
-                          <RoundButton icon={playing === s._id ? "speaker-high" : "play"} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
+                          <IconButton icon={playing === s._id ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
                         ) : null}
-                        <RoundButton icon="trash" label={t`Remove ${soundName}`} color={palette.danger} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
+                        <IconButton icon="trash" shape="round" danger label={t`Remove ${soundName}`} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
                       </>
                     )}
                   </SoundRow>

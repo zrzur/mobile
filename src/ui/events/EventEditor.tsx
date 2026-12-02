@@ -8,6 +8,7 @@ import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-nativ
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/ui/kit/Chip";
+import { IconButton } from "@/ui/kit/IconButton";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
@@ -80,9 +81,7 @@ function PeoplePicker({ server, label, value, onChange, max, exclude = [], testI
               <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                 {nameOf(id)}
               </AText>
-              <Pressable accessibilityRole="button" accessibilityLabel={t`Remove ${nameOf(id)}`} hitSlop={8} onPress={() => onChange(value.filter((x) => x !== id))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                <Icon name="x" size="md" color={palette.iconMuted} />
-              </Pressable>
+              <IconButton icon="x" size="md" label={t`Remove ${nameOf(id)}`} onPress={() => onChange(value.filter((x) => x !== id))} />
             </View>
           ))}
         </RowGroup>

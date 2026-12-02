@@ -8,6 +8,7 @@ import { usePlaybackOwner } from "@/media/hooks";
 import { prepareAudio } from "@/media/playback";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { RText, useRoom, withAlpha } from "./parts";
 import { barPlayed, mediaTime, placeholderBars, seekRatio } from "./voice";
@@ -308,14 +309,7 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         {failed ? t`Try again` : shown}
       </RText>
       {download && onOpenLink ? (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t`Download`}
-          onPress={() => onOpenLink(download)}
-          style={{ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }}
-        >
-          <Icon name="download-simple" size="menu" color={palette.muted} />
-        </Pressable>
+        <IconButton icon="download-simple" size="menu" shape="round" label={t`Download`} onPress={() => onOpenLink(download)} />
       ) : null}
     </Pressable>
   );

@@ -10,6 +10,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { MenuRow } from "@/ui/kit/ContextMenu";
+import { IconButton } from "@/ui/kit";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ProfileSheet";
@@ -291,15 +292,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
               </Pressable>
             ))}
             {actions.onReactMore ? (
-              <Pressable
-                testID="message-sheet-react-more"
-                accessibilityRole="button"
-                accessibilityLabel={t`Add reaction`}
-                onPress={close(() => actions.onReactMore?.(message))}
-                style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, backgroundColor: pressed ? palette.navSelected : palette.field, alignItems: "center", justifyContent: "center" })}
-              >
-                <Icon name="smiley" size="xl" color={palette.fg2} />
-              </Pressable>
+              <IconButton testID="message-sheet-react-more" icon="smiley" tone="field" box={44} label={t`Add reaction`} onPress={close(() => actions.onReactMore?.(message))} />
             ) : null}
           </View>
         ) : null}

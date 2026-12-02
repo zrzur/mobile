@@ -8,6 +8,7 @@ import Reanimated, { FadeIn, interpolate, makeMutable, useAnimatedStyle } from "
 import { callActive, playback, prepareAudio } from "@/media/playback";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit";
 
 import { RText, withAlpha } from "./parts";
 import {
@@ -396,22 +397,7 @@ export function VoiceRecorder({
     >
       {holding ? <LockPill /> : null}
       {holding ? null : (
-      <Pressable
-        testID="voice-discard"
-        accessibilityRole="button"
-        accessibilityLabel={t`Discard recording`}
-        onPress={discard}
-        style={({ pressed }) => ({
-          width: 44,
-          height: 44,
-          borderRadius: radius.full,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: pressed ? withAlpha(palette.danger, 0.12) : "transparent",
-        })}
-      >
-        {({ pressed }) => <Icon name="trash" size="menu" color={pressed ? palette.danger : palette.muted} />}
-      </Pressable>
+      <IconButton testID="voice-discard" icon="trash" size="menu" shape="round" label={t`Discard recording`} onPress={discard} />
       )}
 
       {active ? (

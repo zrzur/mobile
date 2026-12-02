@@ -11,6 +11,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { channelChanges, clampUserLimit, formatDuration, formatMegabytes, type RawVoice, roomMakerOf, SLOWMODE, USER_LIMIT_MAX } from "../overrides";
 import { ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
@@ -31,16 +32,7 @@ function UserLimit({ value, onChange, disabled, label }: { value: number; onChan
   const step = (by: number) => onChange(clampUserLimit(value + by));
   const text = value === 0 ? t`No limit` : t`${value} users`;
   const button = (icon: "minus" | "plus", by: number, a11y: string, off: boolean) => (
-    <Pressable
-      testID={`user-limit-${icon}`}
-      accessibilityRole="button"
-      accessibilityLabel={a11y}
-      disabled={disabled || off}
-      onPress={() => step(by)}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.tonalHover : palette.tonal, opacity: disabled || off ? 0.4 : 1 })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg} />
-    </Pressable>
+    <IconButton testID={`user-limit-${icon}`} icon={icon} size="menu" tone="tonal" box={44} disabled={disabled || off} label={a11y} onPress={() => step(by)} />
   );
   return (
     <View style={{ gap: 8 }}>

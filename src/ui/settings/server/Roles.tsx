@@ -12,7 +12,7 @@ import { DARK, LIGHT } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
-import { Button, Chip } from "@/ui/kit";
+import { Button, Chip, IconButton } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { Icon } from "@/ui/Icon";
 
@@ -210,19 +210,19 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                       <Image source={{ uri: shownIcon }} style={{ width: 32, height: 32, borderRadius: radius.row }} />
                     </Pressable>
                   ) : null}
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Role icon`}
+                  <IconButton
+                    icon="image"
+                    size="lg"
+                    tone="tonal"
+                    box={44}
+                    label={t`Role icon`}
                     onPress={async () => {
                       const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1], quality: 0.92 });
                       if (r.canceled) return;
                       const a = r.assets[0];
                       setIcon({ uri: a.uri, name: a.fileName ?? "icon.png", type: a.mimeType ?? "image/png" });
                     }}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, borderColor: palette.tonalBorder, backgroundColor: pressed ? palette.tonalHover : palette.tonal, alignItems: "center", justifyContent: "center" })}
-                  >
-                    <Icon name="image" size="lg" color={palette.fg} />
-                  </Pressable>
+                  />
                 </View>
               }
             />

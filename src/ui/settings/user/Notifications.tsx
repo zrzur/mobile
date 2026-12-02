@@ -8,13 +8,12 @@ import { PushSettingsSection } from "@/notifications/PushSettings";
 import { previewSound, soundPrefsChanged } from "@/sounds";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { Icon, type IconName } from "@/ui/Icon";
-import { PressScale } from "@/ui/kit/Press";
+import { type IconName } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { ControlRow, InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
 import { EVENT_KEYS, type EventKey, type EventNotices, SOUNDS_KEY, SOUND_DEFAULTS, type SoundPrefs, eventNoticesValue, parseEventNotices, syncedValue } from "./userPrefs";
-import { radius } from "@/theme/tokens";
 
 /** Revision stamp for a synced setting (called from event handlers only) */
 function revision() {
@@ -125,17 +124,7 @@ export function NotificationsPage() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
           {/* the message sound has no file of Zrzur's own yet: nothing to preview */}
           {key === "message" ? null : (
-            <PressScale
-              accessibilityRole="button"
-              accessibilityLabel={t`Preview: ${String(title)}`}
-              accessibilityState={{ selected: playing === key }}
-              onPress={() => preview(key)}
-              scale={0.94}
-              testID={`sound-preview-${key}`}
-              style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-            >
-              <Icon name={playing === key ? "speaker-high" : "play"} size="md" color={palette.iconNeutral} />
-            </PressScale>
+            <IconButton testID={`sound-preview-${key}`} icon={playing === key ? "speaker-high" : "play"} size="md" color={palette.iconNeutral} active={playing === key} label={t`Preview: ${String(title)}`} onPress={() => preview(key)} />
           )}
           <Toggle
             label={title}

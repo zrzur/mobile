@@ -15,6 +15,7 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { DesignPickerSheet, useDesignName } from "./lookShelf";
@@ -454,8 +455,8 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
                 <AText variant="label" weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
                   {label}
                 </AText>
-                <MoveButton icon="caret-up" label={t`Move ${label} up`} disabled={i === 0} onPress={() => move(i, -1)} />
-                <MoveButton icon="caret-down" label={t`Move ${label} down`} disabled={i === rows.length - 1} onPress={() => move(i, 1)} />
+                <IconButton icon="caret-up" size="menu" color={palette.fg2} label={t`Move ${label} up`} disabled={i === 0} onPress={() => move(i, -1)} />
+                <IconButton icon="caret-down" size="menu" color={palette.fg2} label={t`Move ${label} down`} disabled={i === rows.length - 1} onPress={() => move(i, 1)} />
               </View>
             );
           })}
@@ -476,26 +477,9 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
   );
 }
 
-function MoveButton({ icon, label, disabled, onPress }: { icon: "caret-up" | "caret-down"; label: string; disabled: boolean; onPress: () => void }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.35 : 1, backgroundColor: pressed ? palette.navHover : "transparent" })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg2} />
-    </Pressable>
-  );
-}
-
 /** Links on the profile, up to five https:// addresses (own save) */
 function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onSaved: (toast: string) => void }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const [list, setList] = useState<string[]>(links);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -546,14 +530,9 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
                   testID={`profile-link-${n}`}
                 />
               </View>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t`Remove link ${n}`}
-                onPress={() => setList(list.filter((_, j) => j !== i))}
-                style={({ pressed }) => ({ marginTop: 28, width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-              >
-                <Icon name="trash" size="menu" color={palette.iconMuted} />
-              </Pressable>
+              <View style={{ marginTop: 28 }}>
+                <IconButton icon="trash" size="menu" label={t`Remove link ${n}`} onPress={() => setList(list.filter((_, j) => j !== i))} />
+              </View>
             </View>
           );
         })}

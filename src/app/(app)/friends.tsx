@@ -15,8 +15,9 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { CountBadge, ScreenHeader, SearchField, Sheet, ToolButton } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { IconButton } from "@/ui/kit/IconButton";
 import { ChromeScale } from "@/ui/kit/fontScale";
 import { type FriendPerson, type FriendTab, errorType, friendGroups, isUserId, statusLine } from "@/ui/profile/logic";
 import { type Mood, MOODS } from "@/ui/profile/moods";
@@ -30,22 +31,6 @@ import { radius } from "@/theme/tokens";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
 type Row = { type: "heading"; key: string; title: string; count: number; first: boolean } | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean };
-
-/** A bare 44 px icon in a row: no ring round it, a round tint when pressed (web Actions, phone) */
-function RowIcon({ icon, label, onPress, testID }: { icon: IconName; label: string; onPress: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="menu" color={palette.iconNeutral} />
-    </Pressable>
-  );
-}
 
 /**
  * One person with the actions of their kind (web Friends Person, phone): a
@@ -124,16 +109,16 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {kind === "friend" ? <RowIcon testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
+        {kind === "friend" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
         {kind === "incoming" ? (
           <>
-            <RowIcon testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
-            <RowIcon testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
+            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
+            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
           </>
         ) : null}
-        {kind === "outgoing" ? <RowIcon testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
+        {kind === "outgoing" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
         {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} onPress={() => run(() => user.unblockUser())} /> : null}
-        <RowIcon testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
+        <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
       </View>
     </View>
   );

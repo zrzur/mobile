@@ -23,6 +23,7 @@ import {
   AText,
   Button,
   Icon,
+  IconButton,
   PressScale,
   SheetModal,
   useReduceMotion,
@@ -261,20 +262,7 @@ export function Dock() {
                   >
                     {part.label}
                   </AText>
-                  <PressScale
-                    testID={`designs-part-off-${part.key}`}
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Take off ${part.label}`}
-                    onPress={() => tryOn.put(part.clear)}
-                    style={{
-                      width: 44,
-                      height: 44,
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <Icon name="x" size="xs" color={palette.muted} />
-                  </PressScale>
+                  <IconButton testID={`designs-part-off-${part.key}`} icon="x" size="xs" label={t`Take off ${part.label}`} onPress={() => tryOn.put(part.clear)} />
                 </View>
               ))
             ) : (

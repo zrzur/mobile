@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useEffect, useRef, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
@@ -11,7 +11,8 @@ import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { type IconName } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 import { ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { ROOM_LIMIT_MAX, type RoomInfo, stepLimit } from "../logic";
@@ -357,28 +358,7 @@ function GroupTitle({ children }: { children: string }) {
 }
 
 function IconAction({ icon, label, onPress, disabled, selected, danger, testID }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean; selected?: boolean; danger?: boolean; testID: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled, selected: !!selected }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        width: 44,
-        height: 44,
-        borderRadius: radius.card,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: pressed ? palette.tonalHover : palette.tonal,
-        opacity: disabled ? 0.4 : 1,
-      })}
-    >
-      <Icon name={icon} size="menu" color={danger || selected ? palette.danger : palette.fg} />
-    </Pressable>
-  );
+  return <IconButton testID={testID} icon={icon} size="menu" tone="tonal" box={44} active={!!selected} danger={danger || selected} disabled={disabled} label={label} onPress={onPress} />;
 }
 
 function Person({ name, tags = [], testID, children }: { name: string; tags?: string[]; testID?: string; children?: React.ReactNode }) {
@@ -401,26 +381,5 @@ function Person({ name, tags = [], testID, children }: { name: string; tags?: st
 }
 
 function Step({ icon, label, onPress, disabled, testID }: { icon: "minus" | "plus"; label: string; onPress: () => void; disabled?: boolean; testID: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        width: 44,
-        height: 44,
-        borderRadius: radius.card,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: pressed ? palette.tonalHover : palette.tonal,
-        opacity: disabled ? 0.4 : 1,
-      })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg} />
-    </Pressable>
-  );
+  return <IconButton testID={testID} icon={icon} size="menu" tone="tonal" box={44} disabled={disabled} label={label} onPress={onPress} />;
 }

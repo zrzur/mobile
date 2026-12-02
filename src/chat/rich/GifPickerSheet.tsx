@@ -6,7 +6,7 @@ import { AccessibilityInfo, type NativeScrollEvent, type NativeSyntheticEvent, P
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SearchField } from "@/ui/app/parts";
-import { Button } from "@/ui/kit";
+import { Button, IconButton } from "@/ui/kit";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import {
@@ -325,14 +325,9 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
       <View accessibilityLabel={t`GIF picker`} style={{ flex: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
           {!browsing ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t`Back to categories`}
-              onPress={reset}
-              style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", marginStart: -8 }}
-            >
-              <Icon name="arrow-left" size="menu" color={palette.fg2} />
-            </Pressable>
+            <View style={{ marginStart: -8 }}>
+              <IconButton icon="arrow-left" size="menu" color={palette.fg2} label={t`Back to categories`} onPress={reset} />
+            </View>
           ) : null}
           <SearchField testID="gif-search" value={filter} onChange={type} placeholder={t`Search KLIPY`} />
         </View>

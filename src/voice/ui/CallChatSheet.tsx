@@ -32,7 +32,7 @@ import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";
 import { FADE_MS, flingDuration, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
-import { PressScale } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 import { radius } from "@/theme/tokens";
 import { isWide } from "@/ui/app/useWide";
 
@@ -182,17 +182,16 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
         <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {name}
         </AText>
-        <PressScale
+        <IconButton
           testID="call-chat-close"
-          accessibilityRole="button"
-          accessibilityLabel={t`Close`}
-          onPress={onClose}
-          haptic="selection"
-          scale={0.94}
-          style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: radius.lg }}
-        >
-          <Icon name="x" size="lg" color={palette.fg} />
-        </PressScale>
+          icon="x"
+          color={palette.fg}
+          label={t`Close`}
+          onPress={() => {
+            haptics.selection();
+            onClose();
+          }}
+        />
       </View>
     </View>
   );

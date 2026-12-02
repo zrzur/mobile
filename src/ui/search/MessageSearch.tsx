@@ -16,6 +16,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 import { channelRoute } from "@/ui/forum/channelRoute";
 
 import { EmptyState, Pill, TextButton } from "./parts";
@@ -280,41 +281,33 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
             style={{ flex: 1, minWidth: 0, minHeight: 44, marginVertical: -1, fontSize: 16, paddingVertical: 0, color: palette.fg, fontFamily: fontFamily(i18n.locale), ...NO_RING, ...inputDirStyle(text) }}
           />
           {text ? (
-            <Pressable
-              testID="search-clear"
-              accessibilityRole="button"
-              accessibilityLabel={t`Clear search`}
-              onPress={() => {
-                commit("");
-                input.current?.focus();
-              }}
-              style={{ width: 44, height: 44, marginVertical: -1, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
-            >
-              <Icon name="x" size="md" color={palette.muted} />
-            </Pressable>
+            <View style={{ marginVertical: -1, marginEnd: -12 }}>
+              <IconButton
+                testID="search-clear"
+                icon="x"
+                size="md"
+                label={t`Clear search`}
+                onPress={() => {
+                  commit("");
+                  input.current?.focus();
+                }}
+              />
+            </View>
           ) : null}
         </View>
-        <Pressable
+        <IconButton
           testID="search-filters-open"
-          accessibilityRole="button"
-          accessibilityLabel={t`Filter results`}
-          accessibilityState={{ selected: chosen }}
+          icon="funnel"
+          size="xl"
+          color={chosen ? palette.accentText : palette.fg2}
+          active={chosen}
+          label={t`Filter results`}
           onPress={() => {
             // what is typed counts once the sheet opens
             setQuery(text);
             setFilters(true);
           }}
-          style={({ pressed }) => ({
-            width: 44,
-            height: 44,
-            borderRadius: RADIUS,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: pressed ? palette.navSelected : chosen ? palette.tonal : "transparent",
-          })}
-        >
-          <Icon name="funnel" size="xl" color={chosen ? palette.accentText : palette.fg2} />
-        </Pressable>
+        />
       </View>
 
       {/* the results and the empty state end above the keyboard */}

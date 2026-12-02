@@ -35,8 +35,8 @@ export type IconButtonProps = {
   tone?: "plain" | "field" | "tonal" | "primary" | "overlay";
   /** round instead of the rounded square */
   shape?: "square" | "round";
-  /** the drawn box: 44 (default) or a smaller 36 / larger 52 inside the same 44 tap box */
-  box?: 36 | 44 | 52;
+  /** the drawn box: 44 (default), a smaller 36 or 28 (on a small picture), a larger 52; the tap box stays 44 */
+  box?: 28 | 36 | 44 | 52;
   /** the icon's size (default lg, xl on filled tones) */
   size?: IconSize;
   /** the icon's colour, when it is not the tone's own */
@@ -56,7 +56,8 @@ export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", 
   const drawn = box ?? (filled && tone !== "overlay" ? 36 : 44);
   const corner = shape === "round" ? radius.full : filled ? radius.card : radius.sm;
   const fill = (pressed: boolean, hovered: boolean) => {
-    if (active) return palette.navSelected;
+    // over a picture the scrim stays (the icon lights up instead)
+    if (active && tone !== "overlay") return palette.navSelected;
     switch (tone) {
       case "field":
         return pressed || hovered ? palette.navSelected : palette.field;
@@ -77,7 +78,9 @@ export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", 
       : tone === "primary"
         ? palette.onAccent
         : tone === "overlay"
-          ? palette.onOverlay
+          ? active
+            ? palette.accentText
+            : palette.onOverlay
           : filled
             ? palette.fg2
             : active || hovered
@@ -98,7 +101,7 @@ export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", 
     >
       {({ pressed, hovered }) => (
         <View style={{ width: drawn, height: drawn, borderRadius: corner, alignItems: "center", justifyContent: "center", backgroundColor: fill(pressed, hovered) }}>
-          <Icon name={icon} size={size ?? (filled && tone !== "overlay" ? "xl" : "lg")} color={ink(hovered)} />
+          <Icon name={icon} size={size ?? (drawn <= 28 ? "sm" : filled && tone !== "overlay" ? "xl" : "lg")} color={ink(hovered)} />
           {dot ? <View pointerEvents="none" style={{ position: "absolute", top: drawn > 36 ? 9 : 4, end: drawn > 36 ? 9 : 4, width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent, borderWidth: 1.5, borderColor: palette.frame }} /> : null}
         </View>
       )}

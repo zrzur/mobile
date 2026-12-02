@@ -9,7 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
-import { AText, haptics } from "@/ui/kit";
+import { AText, haptics, IconButton } from "@/ui/kit";
 
 import { mentionChannel, mentionRole, mentionUser, rank } from "../autocomplete";
 
@@ -384,15 +384,7 @@ export function CommandBar({
             ) : null}
             {optional.map(chip)}
           </ScrollView>
-          <Pressable
-            testID="command-bar-cancel"
-            accessibilityRole="button"
-            accessibilityLabel={t`Cancel`}
-            onPress={onCancel}
-            style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
-          >
-            <Icon name="x" size="md" color={palette.iconMuted} />
-          </Pressable>
+          <IconButton testID="command-bar-cancel" icon="x" size="md" label={t`Cancel`} onPress={onCancel} />
         </View>
         {info ? (
           <AText

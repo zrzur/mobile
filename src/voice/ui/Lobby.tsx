@@ -9,7 +9,7 @@ import { AText } from "@/ui/auth/parts";
 import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { PressScale } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore } from "../call";
 import { occupancy, type RoomInfo } from "../logic";
@@ -18,7 +18,6 @@ import { hasNativeVoice } from "../native";
 import { useStoreFields } from "../store";
 import { BigButton } from "./parts";
 import { useVoiceText } from "./text";
-import { radius } from "@/theme/tokens";
 
 /**
  * Before joining (web: VoiceChannel Unavailable), the phone layout:
@@ -129,29 +128,18 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
             )}
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, alignSelf: "stretch" }}>
               {/* mute before joining: the choice is kept for the call */}
-              <PressScale
+              <IconButton
                 testID="voice-join-mic"
-                accessibilityRole="button"
-                accessibilityState={{ selected: !micOn }}
-                accessibilityLabel={micOn ? t`Join muted` : t`Join with microphone on`}
+                icon={micOn ? "microphone" : "microphone-slash"}
+                size="lg"
+                tone="field"
+                box={52}
+                active={!micOn}
+                danger={!micOn}
+                label={micOn ? t`Join muted` : t`Join with microphone on`}
                 onPress={() => void call.toggleMute()}
-                scale={0.94}
-              >
-                {({ pressed }) => (
-                  <View style={{ width: 52, height: 52, borderRadius: radius.tile, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : palette.field }}>
-                    <Icon name={micOn ? "microphone" : "microphone-slash"} size="lg" color={micOn ? palette.fg : palette.danger} />
-                  </View>
-                )}
-              </PressScale>
-              {fields.dm ? (
-                <PressScale testID="voice-join-video" accessibilityRole="button" accessibilityLabel={t`Start a video call`} disabled={joining || !available} onPress={() => join(true)} scale={0.94}>
-                  {({ pressed }) => (
-                    <View style={{ width: 52, height: 52, borderRadius: radius.tile, alignItems: "center", justifyContent: "center", opacity: available ? 1 : 0.5, backgroundColor: pressed ? palette.navSelected : palette.field }}>
-                      <Icon name="video-camera" size="lg" color={palette.fg} />
-                    </View>
-                  )}
-                </PressScale>
-              ) : null}
+              />
+              {fields.dm ? <IconButton testID="voice-join-video" icon="video-camera" size="lg" tone="field" box={52} disabled={joining || !available} label={t`Start a video call`} onPress={() => join(true)} /> : null}
               <BigButton
                 testID="voice-join"
                 icon="phone"

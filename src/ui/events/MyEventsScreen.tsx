@@ -7,7 +7,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
@@ -17,7 +17,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { GroupRow, RowGroup, ScreenHeader, SearchField, Sheet } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
-import { Button, Chip } from "@/ui/kit";
+import { Button, Chip, IconButton } from "@/ui/kit";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { eventsEnabled } from "@/ui/server/home";
@@ -30,7 +30,6 @@ import { fetchMyEvents, sdkEvents, useTakingPart } from "./eventsStore";
 import type { ServerEvent } from "./types";
 import { useNow } from "./useNow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
-import { radius } from "@/theme/tokens";
 
 export function MyEventsScreen() {
   const { t } = useLingui();
@@ -179,18 +178,7 @@ export function MyEventsScreen() {
           {t`My events`}
         </AText>
         {on ? (
-          <Pressable
-            testID="events-find"
-            accessibilityRole="button"
-            accessibilityLabel={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`}
-            onPress={() => setFinder(true)}
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-          >
-            <View>
-              <Icon name="magnifying-glass" size="menu" color={palette.fg2} />
-              {finding ? <View style={{ position: "absolute", top: -2, end: -4, width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
-            </View>
-          </Pressable>
+          <IconButton testID="events-find" icon="magnifying-glass" size="menu" color={palette.fg2} dot={finding} label={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`} onPress={() => setFinder(true)} />
         ) : null}
       </ScreenHeader>
       {on ? (

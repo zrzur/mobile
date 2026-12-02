@@ -46,7 +46,7 @@ import { Avatar, presenceColour } from "@/ui/Avatar";
 import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, IconButton } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
 import { ConfirmDialog } from "@/ui/settings/parts";
@@ -140,9 +140,7 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
           <Icon name="caret-up" size="md" color={palette.onAccent} />
         </View>
       </Pressable>
-      <Pressable testID="new-messages-dismiss" accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={onDismiss} style={{ minWidth: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x" size="md" color={palette.onAccent} />
-      </Pressable>
+      <IconButton testID="new-messages-dismiss" icon="x" size="md" color={palette.onAccent} label={t`Dismiss`} onPress={onDismiss} />
     </Animated.View>
   );
 }

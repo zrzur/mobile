@@ -13,7 +13,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
-import { PressScale } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore } from "../call";
 import { mayActOn, stageRoles } from "../logic";
@@ -154,28 +154,19 @@ export function StagePanel({ channel }: { channel: Channel }) {
           </View>
         )}
         {moderator && !editing ? (
-          <PressScale
-            testID="stage-edit-topic"
-            accessibilityRole="button"
-            accessibilityLabel={t`Edit topic`}
-            onPress={() => {
-              setTopic(stage.topic ?? "");
-              setEditing(true);
-            }}
-            scale={0.94}
-            style={({ pressed }) => ({
-              width: 44,
-              height: 44,
-              marginTop: -2,
-              marginEnd: -6,
-              borderRadius: radius.full,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: pressed ? palette.navHover : "transparent",
-            })}
-          >
-            <Icon name="pencil-simple" size="menu" color={palette.iconMuted} />
-          </PressScale>
+          <View style={{ marginTop: -2, marginEnd: -6 }}>
+            <IconButton
+              testID="stage-edit-topic"
+              icon="pencil-simple"
+              size="menu"
+              shape="round"
+              label={t`Edit topic`}
+              onPress={() => {
+                setTopic(stage.topic ?? "");
+                setEditing(true);
+              }}
+            />
+          </View>
         ) : null}
       </View>
       {editing ? (
