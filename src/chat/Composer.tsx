@@ -794,6 +794,17 @@ export function Composer({
     [panel, handOver, reduceMotion],
   );
 
+  // the keyboard went down while no sheet or panel holds its place: the space under the box
+  // goes too (a held space could stay behind when Android hid the keyboard behind our back)
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const sub = Keyboard.addListener("keyboardDidHide", () => {
+      if (adding || emoji || heldFrom.current || handOver.get()) return;
+      if (panel.get() > 0) closePanel();
+    });
+    return () => sub.remove();
+  }, [adding, emoji, panel, handOver, closePanel]);
+
   // a sheet over the box (emoji, GIFs, commands, a poll): the space under the box keeps its height
   // while it is up, and the keyboard comes back afterwards if it was up
   const heldFrom = useRef<"keyboard" | "panel" | null>(null);
