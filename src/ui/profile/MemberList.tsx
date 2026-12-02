@@ -167,19 +167,22 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
 const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModerate, boxed }: { member: ServerMember; online: boolean; canModerate: boolean; boxed: boolean }) {
   const cdn = useCdn();
   const { palette } = useTheme();
+  const { t } = useLingui();
+  const unknown = t`Unknown user`;
   const p = useFields(
     member,
     (m): Person => ({
       ...personOf(m.user, cdn, palette.dark),
       id: m.id.user,
       server: m.id.server,
-      name: m.displayName ?? m.user?.displayName ?? "",
+      // a deleted account can stay in the list with no user: named, not a blank row
+      name: m.displayName ?? m.user?.displayName ?? unknown,
       avatar: m.animatedAvatarURL ?? m.user?.animatedAvatarURL,
       colour: m.roleColour ?? undefined,
       timedOut: !!m.timeout && m.timeout.getTime() > Date.now(),
       owner: !!m.server?.ownerId && m.server.ownerId === m.id.user,
     }),
-    [cdn, palette.dark],
+    [cdn, palette.dark, unknown],
   );
   return p ? <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
 });
