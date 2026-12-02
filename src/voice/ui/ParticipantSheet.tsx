@@ -7,8 +7,9 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
 import { Slider } from "@/ui/settings/user/userParts";
 

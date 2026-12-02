@@ -9,7 +9,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { inputDirStyle } from "../kit/bidi";
 import { PickerSheet } from "../kit/Select";
 import { Icon } from "../Icon";
-import { AText, FieldError } from "./parts";
+import { FieldError } from "./parts";
+import { AText } from "@/ui/kit/Text";
 
 import { yearDigits } from "./yearDigits";
 

@@ -9,7 +9,8 @@ import { describeError, errorDetails } from "@/auth/errorText";
 import { toAuthError } from "@/auth/flow";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, ErrorBox } from "@/ui/auth/parts";
+import { ErrorBox } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 

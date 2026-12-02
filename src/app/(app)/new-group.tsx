@@ -4,7 +4,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Path } from "react-native-svg";
 
 import { errorText } from "@/auth/errorText";
 import { type AuthError, toAuthError } from "@/auth/flow";
@@ -13,7 +12,9 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { CenterNote, ScreenHeader, SearchField } from "@/ui/app/parts";
-import { AText, ErrorBox, TextField } from "@/ui/auth/parts";
+import { ErrorBox, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
+import { CheckBox } from "@/ui/kit/Checkbox";
 import { Avatar } from "@/ui/Avatar";
 import { Button } from "@/ui/kit/Button";
 import { KeyboardFooter, keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -131,24 +132,7 @@ export default function NewGroup() {
               <AText autoDir variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                 {item.displayName ?? item.username}
               </AText>
-              <View
-                style={{
-                  width: 20,
-                  height: 20,
-                  borderRadius: radius.sm,
-                  borderWidth: 1,
-                  borderColor: on ? "transparent" : palette.borderStrong,
-                  backgroundColor: on ? palette.accent : palette.field,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {on ? (
-                  <Svg width={12} height={12} viewBox="0 0 12 12">
-                    <Path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke={palette.onAccent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-                  </Svg>
-                ) : null}
-              </View>
+              <CheckBox on={on} />
             </Pressable>
           );
         }}

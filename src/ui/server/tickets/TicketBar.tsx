@@ -16,7 +16,7 @@ import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { haptics } from "@/ui/kit/haptics";

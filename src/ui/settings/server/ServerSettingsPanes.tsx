@@ -9,7 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { SearchField } from "@/ui/app/parts";
 import { useSideMenuSlot } from "@/ui/app/sideMenuSlot";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 
 import { type Section, type SectionId, serverSections } from "../serverSections";

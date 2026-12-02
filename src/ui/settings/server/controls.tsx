@@ -19,10 +19,6 @@ import { radius } from "@/theme/tokens";
  */
 
 // the selects moved to the kit (one way for every choice in the app: a field that opens a
-// bottom sheet); kept here under their old names for the settings that import them from here
-export { PickerSheet, SelectField, SelectPill } from "@/ui/kit/Select";
-// a list on its way / that could not be loaded: the kit's one look
-export { Loading, LoadError } from "@/ui/kit/States";
 
 /**
  * An empty list (web: a plain SettingsRow in the section's box): the icon in
@@ -127,8 +123,6 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
   );
 }
 
-// the one tick box and radio dot
-export { CheckBox, RadioDot } from "@/ui/kit/Checkbox";
 
 /** A 44 px icon tool at a row's end (gear, trash, copy) */
 export function RowTool({ icon, label, onPress, danger, disabled, testID }: { icon: IconName; label: string; onPress: () => void; danger?: boolean; disabled?: boolean; testID?: string }) {

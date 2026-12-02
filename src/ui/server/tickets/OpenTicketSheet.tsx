@@ -12,8 +12,9 @@ import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
 import { haptics } from "@/ui/kit/haptics";
 

@@ -15,12 +15,13 @@ import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
 import { channelRoute } from "@/ui/forum/channelRoute";
 
-import { EmptyState, Pill, TextButton } from "./parts";
+import { Pill, TextButton } from "./parts";
+import { EmptyState } from "@/ui/kit/States";
 import { searchResolver } from "./people";
 import { removeFilter, type ResultRow, resultRows, type SearchScope, type SearchSort } from "./searchChoices";
 import { SearchFilters } from "./SearchFilters";

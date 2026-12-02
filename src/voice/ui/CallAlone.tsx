@@ -7,7 +7,7 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
 import { useReduceMotion } from "@/ui/kit/motion";
 

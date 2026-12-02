@@ -7,16 +7,20 @@ import { Pressable, View } from "react-native";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
 import { Button } from "@/ui/kit";
 import { channelIcon } from "@/ui/app/ServerPanel";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog, ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { ChannelOrderList } from "./ChannelOrder";
-import { EmptyCard, PickerSheet, RadioDot, RowTool as Tool, SelectPill } from "./controls";
+import { EmptyCard, RowTool as Tool } from "./controls";
+import { PickerSheet, SelectPill } from "@/ui/kit/Select";
+import { RadioDot } from "@/ui/kit/Checkbox";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
 

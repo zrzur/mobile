@@ -19,7 +19,6 @@ import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
 import { NoteBox } from "../kit/States";
 
-export { AText } from "../kit/Text";
 
 /** h1 22/30 bold, optional subtitle 15/24 */
 /** `greeting`: the subtitle only greets (log in, sign up); a phone leaves it out */

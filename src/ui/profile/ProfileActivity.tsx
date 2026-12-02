@@ -16,7 +16,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { type Activity, type ActivitySource, activityStore, attachActivities, ownPicture, pageLink, relativeTime, safeButtonUrl, shownActivities, tileLetter } from "./activity";

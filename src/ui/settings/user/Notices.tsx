@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 import { Card } from "@/ui/kit/Layout";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 
 import { SettingsPage, SettingsSection } from "../parts";
 import { PACKAGE_LICENSES, noticeParagraphs } from "./thirdPartyNotices";

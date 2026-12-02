@@ -9,7 +9,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { InkProvider, useProfileInkFor } from "@/ui/profile/parts";
 import { ProfileActivity, useActivities } from "@/ui/profile/ProfileActivity";
 

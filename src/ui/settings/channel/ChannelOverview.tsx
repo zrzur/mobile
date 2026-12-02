@@ -9,13 +9,14 @@ import { useClient } from "@/client/ClientProvider";
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
 
 import { channelChanges, clampUserLimit, formatDuration, formatMegabytes, type RawVoice, roomMakerOf, SLOWMODE, USER_LIMIT_MAX } from "../overrides";
 import { ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { PickerSheet, SelectField } from "../server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import type { ChannelData } from "./data";
 import { radius } from "@/theme/tokens";
 

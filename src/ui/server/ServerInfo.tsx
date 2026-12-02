@@ -11,7 +11,7 @@ import { MessageContent } from "@/chat/MessageContent";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet } from "@/ui/profile/ReportFlow";

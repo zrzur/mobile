@@ -5,7 +5,8 @@ import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
-import { GroupRow, HeaderButton, RowGroup, Sheet } from "@/ui/app/parts";
+import { GroupRow, HeaderButton, RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
 import { showAppDialog } from "@/ui/kit/appDialog";
 import { HoverPress } from "@/ui/kit/Press";
 import { openMemberList } from "@/ui/profile/ProfileSheet";

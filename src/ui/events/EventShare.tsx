@@ -9,12 +9,14 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
 import { NoteBox } from "@/ui/kit/States";
 import { copyToClipboard } from "@/ui/kit/share";
 import { ControlRow, Toggle } from "@/ui/settings/parts";
-import { PickerSheet, RowTool, SelectField } from "@/ui/settings/server/controls";
+import { RowTool } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 
 import { shareLink } from "./eventFormat";
 import { INVITATION_EXPIRES, INVITATION_USES, invitationBody, invitationLink, MAX_INVITATIONS, typedLinkName } from "./eventOrganiser";

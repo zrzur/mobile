@@ -4,12 +4,12 @@ import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { Checkbox } from "@/ui/kit/Checkbox";
 
-import { Tabs } from "./userParts";
+import { Tabs } from "@/ui/kit/Tabs";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
 import { Pill as KitPill } from "@/ui/kit/Pill";

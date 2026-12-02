@@ -9,8 +9,10 @@ import { clock } from "@/chat/time";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button, Chip } from "@/ui/kit";
 
@@ -37,7 +39,9 @@ import {
 } from "../automod";
 
 import { ConfirmDialog, ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { ChipChoice, LoadError, Loading, PickerSheet, SelectPill } from "./controls";
+import { ChipChoice } from "./controls";
+import { LoadError, Loading } from "@/ui/kit/States";
+import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { radius } from "@/theme/tokens";
 
 type Hours = 0 | 1 | 6 | 12 | 24;

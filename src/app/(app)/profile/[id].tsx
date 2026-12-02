@@ -7,7 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
 import { useWide } from "@/ui/app/useWide";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { ProfileView } from "@/ui/profile/ProfileView";
 
 /** A person's full profile as a page (links from notifications, deep links) */

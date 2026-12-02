@@ -8,8 +8,8 @@ import { Loading, SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
 

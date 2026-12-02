@@ -8,7 +8,7 @@ import { useFields } from "@/client/hooks";
 import { DARK } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { PressScale } from "@/ui/kit/Press";

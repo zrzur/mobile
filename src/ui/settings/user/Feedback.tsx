@@ -11,12 +11,15 @@ import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Chip } from "@/ui/kit/Chip";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
-import { NavRow, Pill, Tabs } from "./userParts";
+import { NavRow, Pill } from "./userParts";
+import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";

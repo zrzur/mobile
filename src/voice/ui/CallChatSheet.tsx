@@ -28,7 +28,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { createVisibleRows, RowIdProvider, useAppActive, VisibleRowsProvider } from "@/media/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";

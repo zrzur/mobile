@@ -25,7 +25,7 @@ import { UnreadCalloutPill } from "@/ui/server/UnreadCallout";
 import { calloutFor, jumpTarget, type UnreadRow, type Visible, visibleRange } from "@/ui/server/calloutLogic";
 import { Button } from "@/ui/kit/Button";
 
-import { AText } from "../auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Turn } from "@/ui/kit/Turn";
 import { isRTL } from "../kit/direction";
 import { Icon, type IconName } from "../Icon";

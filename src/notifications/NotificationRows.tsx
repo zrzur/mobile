@@ -9,7 +9,7 @@ import { Pressable, View } from "react-native";
 
 import { clock, shortDate } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
 import { GroupRow, RowGroup } from "@/ui/app/parts";

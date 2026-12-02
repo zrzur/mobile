@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { ViewerItem } from "@/chat/overlays";
 import { DARK } from "@/theme/palette";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { AudioAttachment, VideoPlayer } from "./MediaPlayers";

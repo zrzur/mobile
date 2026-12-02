@@ -265,7 +265,6 @@ export function ScreenHeader({
 }
 
 /** The bottom sheet: Sheet v2 lives in the kit (drag, detents, keyboard); same props as before */
-export { Sheet, type SheetProps } from "../kit/Sheet";
 
 /** A grouped card of rows (radius 14, sheet-group background, hairlines) */
 /** A RowGroup's own colours, when it sits on a profile's colours (the You sheet) */

@@ -8,6 +8,7 @@ import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-nativ
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/ui/kit/Chip";
+import { CheckBox } from "@/ui/kit/Checkbox";
 import { IconButton } from "@/ui/kit/IconButton";
 import { NoteBox } from "@/ui/kit/States";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
@@ -20,7 +21,8 @@ import { useClient } from "@/client/ClientProvider";
 import { useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton, RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Avatar } from "@/ui/Avatar";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
@@ -580,9 +582,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                             <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                               {r.name}
                             </AText>
-                            <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 1, borderColor: on ? "transparent" : palette.borderStrong, backgroundColor: on ? palette.accent : palette.field, alignItems: "center", justifyContent: "center" }}>
-                              {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
-                            </View>
+                            <CheckBox on={on} />
                           </Pressable>
                         );
                       })}

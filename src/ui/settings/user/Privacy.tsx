@@ -10,7 +10,7 @@ import { RowGroup } from "@/ui/app/parts";
 
 import { directMessagesFriendsOnly } from "../accountLogic";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
-import { PickerSheet, SelectField } from "../server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { AccountRow, RowButton } from "./Account";
 import {type DmPrivacy, type FriendRequestPrivacy, type GroupPrivacy, PRIVACY_DEFAULTS, type Privacy, type PrivacyAudience, hasNewerPrivacy, optimisticPrivacy} from "./privacyModel";
 

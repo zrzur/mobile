@@ -8,8 +8,10 @@ import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, AuthButton, TextField } from "@/ui/auth/parts";
+import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AuthButton, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { type IconName } from "@/ui/Icon";
 import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 

@@ -10,12 +10,12 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { type BillingPlans, kbps, megabytes, streamQuality, wingsProgress } from "../wings";
-import { Loading } from "./controls";
+import { Loading } from "@/ui/kit/States";
 import { radius } from "@/theme/tokens";
 
 type ApiClient = ReturnType<typeof useClient>;

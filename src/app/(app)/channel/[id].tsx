@@ -41,7 +41,7 @@ import { hasMemberList, MemberColumn, memberColumn, useMemberColumn } from "@/ui
 import { useLayoutKind } from "@/ui/app/useWide";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar, presenceColour } from "@/ui/Avatar";
 import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";

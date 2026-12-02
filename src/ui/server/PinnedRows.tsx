@@ -6,7 +6,7 @@ import { Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { JoinButton } from "@/ui/events/EventCard";
 import { placeChannel } from "@/ui/events/eventFormat";
 import { fetchServerEvents, useEventsLoaded, useLiveEventId, useServerEvent, useServerEventIds } from "@/ui/events/eventsStore";

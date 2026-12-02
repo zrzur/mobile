@@ -9,12 +9,12 @@ import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { isRTL } from "@/ui/kit";
 
 import { channelLabel } from "../discovery";
 import { SettingsPage, SmallButton } from "../parts";
-import { Loading } from "./controls";
+import { Loading } from "@/ui/kit/States";
 import { type Count, INSIGHT_RANGES, type InsightRange, barAt, barHeights, dayDate, hoursMinutes, isEmptyRange, perDay, shares, signed } from "../insights";
 import { radius } from "@/theme/tokens";
 

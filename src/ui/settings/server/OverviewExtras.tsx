@@ -14,7 +14,8 @@ import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 
@@ -47,7 +48,9 @@ import {
 import { Button } from "@/ui/kit";
 
 import { ControlRow, InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
-import { FieldLabel as Label, Loading, Note, Notice as Banner, SelectField as SelectButton } from "./controls";
+import { FieldLabel as Label, Note, Notice as Banner } from "./controls";
+import { Loading } from "@/ui/kit/States";
+import { SelectField as SelectButton } from "@/ui/kit/Select";
 import { vanityLevel } from "../wings";
 import { PickerSheet } from "./Channels";
 import { useBillingPlans } from "./Wings";

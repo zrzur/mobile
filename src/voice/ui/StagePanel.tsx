@@ -11,7 +11,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";

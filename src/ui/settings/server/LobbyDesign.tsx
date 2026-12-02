@@ -8,13 +8,16 @@ import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import {clampStep, draftOf, isLobbyColour, type LobbyDraft, type LobbyProblem, lobbyBody, lobbyProblem, MAX_BUTTONS, MAX_FAQ, MAX_MAIN_CHANNELS, MAX_STAFF_ROLES, move, sameDraft, toggleIn, withEnabled} from "../lobby";
 import { ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { ChipChoice, PickerSheet, RowTool as IconBtn, SelectField, SelectPill } from "./controls";
+import { ChipChoice, RowTool as IconBtn } from "./controls";
+import { PickerSheet, SelectField, SelectPill } from "@/ui/kit/Select";
 import { AddButton } from "./WelcomeQuestions";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";

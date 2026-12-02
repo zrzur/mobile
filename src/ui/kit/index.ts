@@ -25,7 +25,7 @@ export {
 } from "./bidi";
 export { DismissKeyboard, KeyboardFooter, KeyboardSafeScreen, KEYBOARD_OPTIONS, dismissKeyboardResponder, keyboardScrollProps, keyboardShown } from "./keyboard";
 export { ErrorBox, FIELD_HEIGHT, FieldError, TextField } from "../auth/parts";
-export { CenterNote, CountBadge, GroupRow, HeaderButton, RowGroup, ScreenHeader, SearchField, Sheet, ToolButton } from "../app/parts";
+export { CenterNote, CountBadge, GroupRow, HeaderButton, RowGroup, ScreenHeader, SearchField, ToolButton } from "../app/parts";
 export { Choices, ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../settings/parts";
 export { Icon, type IconName, MIRRORED } from "../Icon";
 
@@ -44,7 +44,7 @@ export { Pill, type PillTone, tintOf } from "./Pill";
 export { backEdgeSlop, crossed, flingOrHalf, resist } from "./swipeMath";
 export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";
-export { SheetModal, type SheetProps } from "./Sheet";
+export { Sheet, SheetModal, type SheetProps } from "./Sheet";
 export { SwipeRow, type SwipeAction, closeSwipeRows, swipeA11y } from "./SwipeRow";
 export { ContextMenu, MENU_DELAY, MenuRow } from "./ContextMenu";
 export { Skeleton, SkeletonRows } from "./Skeleton";

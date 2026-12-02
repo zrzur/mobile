@@ -6,12 +6,13 @@ import { View } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { RowGroup, SearchField } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Button } from "@/ui/kit";
 
 import { ConfirmDialog, SettingsPage, SettingsSection } from "../parts";
-import { EmptyCard, LoadError, Loading } from "./controls";
+import { EmptyCard } from "./controls";
+import { LoadError, Loading } from "@/ui/kit/States";
 
 /** Bans (web: settings › Bans) */
 export function BansPage({ server }: { server: Server }) {

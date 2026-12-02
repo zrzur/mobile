@@ -11,7 +11,7 @@ import { useFields, useServer } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { CenterNote } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
 import { Icon } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";

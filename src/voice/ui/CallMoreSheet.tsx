@@ -2,7 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 
 import { SheetHeader } from "@/ui/kit";
-import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
+import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
 
 import { call, callStore } from "../call";
 import { deafenLabel } from "../logic";

@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { NoteBox } from "@/ui/kit/States";
+import { NoteBox , LoadError, Loading } from "@/ui/kit/States";
 import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -12,12 +12,14 @@ import { intlLocale } from "@/chat/time";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 
 import { Choices, ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { EmptyCard, LoadError, Loading, PickerSheet } from "./controls";
+import { EmptyCard } from "./controls";
+import { PickerSheet } from "@/ui/kit/Select";
 import { LobbyDesignPage } from "./LobbyDesign";
 import { useWelcomeQuestions, WelcomeQuestions } from "./WelcomeQuestions";
 import { radius } from "@/theme/tokens";

@@ -18,7 +18,7 @@ import { ulidTime } from "@/ui/discover/logic";
 import { AText, Card, Divider, Icon, type IconName, KeyboardFooter, ScreenHeader, Skeleton } from "@/ui/kit";
 import { BotLabel } from "@/ui/profile/parts";
 import { authorizeBody, type LinkParams, linkValue, permissionList, previewQuery, redirectHost } from "@/ui/settings/oauth";
-import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { usePermissionNames, useScopeText } from "@/ui/settings/user/oauthScopes";
 
 type Preview = API.AuthorizationPreview;

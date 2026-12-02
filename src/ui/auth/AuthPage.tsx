@@ -9,7 +9,8 @@ import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { Logo } from "../Logo";
-import { AText, FlowEnter } from "./parts";
+import { FlowEnter } from "./parts";
+import { AText } from "@/ui/kit/Text";
 import { Sky } from "./Sky";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { openExternal } from "@/ui/kit/openLink";

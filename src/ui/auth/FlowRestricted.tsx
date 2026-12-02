@@ -6,7 +6,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 
 import { openExternal } from "../kit/openLink";
-import { AText, AuthButton, FlowActions, FlowTitle } from "./parts";
+import { AuthButton, FlowActions, FlowTitle } from "./parts";
+import { AText } from "@/ui/kit/Text";
 
 const SUPPORT = "support@zrzur.com";
 const GUIDELINES = "https://zrzur.com/legal/community-guidelines";

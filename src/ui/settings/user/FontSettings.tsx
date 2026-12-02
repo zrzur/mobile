@@ -8,7 +8,7 @@ import { loadPreviews, previewFamily, setFontPrefs, useFontPrefs } from "@/theme
 import { RowGroup } from "@/ui/app/parts";
 
 import { SettingsSection } from "../parts";
-import { PickerSheet, SelectField } from "../server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { StackRow } from "./userParts";
 import { readPrefs, SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "./userPrefs";
 

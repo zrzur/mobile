@@ -11,7 +11,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SheetModal } from "@/ui/kit/Sheet";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button, NoteBox } from "@/ui/kit";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";

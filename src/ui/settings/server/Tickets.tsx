@@ -13,7 +13,8 @@ import { Button, Chip, Icon, IconButton } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 
 import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
-import { FieldLabel, PickerSheet, SelectField } from "./controls";
+import { FieldLabel } from "./controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { draftOf, MAX_TYPES, newTypeId, sameDraft, type TicketsDraft, type TicketsSettings, ticketsBody, toggleRole, typesReady } from "./ticketsLogic";
 import { radius } from "@/theme/tokens";
 import { openChannel } from "@/ui/server/tickets/OpenTicketSheet";

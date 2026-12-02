@@ -12,7 +12,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { botDmsOn } from "@/ui/botdm/botLinks";
 import { decorationUrl } from "@/ui/designs/style";
 import { Icon, type IconName } from "@/ui/Icon";

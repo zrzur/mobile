@@ -16,7 +16,7 @@ import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button, Chip, IconButton, NoteBox } from "@/ui/kit";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";

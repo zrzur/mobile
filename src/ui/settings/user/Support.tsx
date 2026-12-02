@@ -9,8 +9,10 @@ import { dateLocale, shortDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Chip } from "@/ui/kit/Chip";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";

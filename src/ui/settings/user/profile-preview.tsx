@@ -6,7 +6,7 @@ import { View } from "react-native";
 import { profileNameInk } from "@/chat/nameInk";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import type { UserStyle } from "@/ui/designs/style";
 import { Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, useInk, useProfileInkFor } from "@/ui/profile/parts";
 import { BioText } from "@/ui/profile/ProfileSections";

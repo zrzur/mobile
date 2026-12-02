@@ -13,7 +13,7 @@ import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { CenterNote, HeaderButton } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { isolate } from "@/ui/kit/bidi";
 import { Button } from "@/ui/kit/Button";
 import { Chip } from "@/ui/kit/Chip";

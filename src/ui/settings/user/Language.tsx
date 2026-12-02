@@ -6,12 +6,13 @@ import { changeLocale } from "@/i18n/i18n";
 import { LOCALES, LOCALE_NAMES, type Locale, isLocale } from "@/i18n/locale";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
-import { RowGroup, SearchField, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { RowGroup, SearchField } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection } from "../parts";
-import { PickerSheet } from "../server/controls";
+import { PickerSheet } from "@/ui/kit/Select";
 import { useDevicePrefs } from "./devicePrefs";
 import { NavRow } from "./userParts";
 import { DATETIME_DEFAULTS, DATETIME_KEY, DATE_FORMATS, TIME_FORMATS, formatPattern } from "./userPrefs";

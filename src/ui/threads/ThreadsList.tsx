@@ -9,11 +9,13 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button, Loading, NoteBox } from "@/ui/kit";
 import { channelRoute } from "@/ui/forum/channelRoute";
-import { EmptyState, Segmented, TextButton } from "@/ui/search/parts";
+import { TextButton } from "@/ui/search/parts";
+import { EmptyState } from "@/ui/kit/States";
+import { Segmented } from "@/ui/kit/Tabs";
 
 import { startThread } from "./startThread";
 import { StartThreadHost } from "./StartThreadSheet";

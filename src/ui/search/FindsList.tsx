@@ -9,13 +9,14 @@ import { Pressable, View } from "react-native";
 import { Loading } from "@/ui/kit";
 import { useChannel } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { findFiles, findLinks, type FindsKind, findsHas, host, mergeNewest } from "./finds";
-import { EmptyState, TextButton } from "./parts";
+import { TextButton } from "./parts";
+import { EmptyState } from "@/ui/kit/States";
 import { radius } from "@/theme/tokens";
 
 type Item =

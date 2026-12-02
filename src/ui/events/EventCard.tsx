@@ -9,7 +9,7 @@ import { useFields, useServer } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 

@@ -3,7 +3,7 @@ import { type ReactNode, useState } from "react";
 import { type GestureResponderEvent, type LayoutChangeEvent, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { snap } from "./userPrefs";
@@ -19,8 +19,6 @@ import { Loading, LoadError } from "@/ui/kit/States";
  * data, Voice). They follow the phone look of src/ui/settings/parts.tsx.
  */
 
-// the one look of tabs and segmented choices lives in the kit
-export { Segmented, Tabs } from "@/ui/kit/Tabs";
 
 /** A row with icon, title, description and a caret (or an external-link mark) */
 export function NavRow({

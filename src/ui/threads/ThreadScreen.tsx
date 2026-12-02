@@ -28,7 +28,7 @@ import { useHistory } from "@/chat/useHistory";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { TextButton } from "@/ui/search/parts";
 import { Icon } from "@/ui/Icon";

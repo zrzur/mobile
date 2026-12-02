@@ -11,7 +11,8 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit";
 import { Segmented as KitSegmented } from "@/ui/kit/Tabs";
 import { Dialog } from "@/ui/kit/Dialog";
@@ -22,7 +23,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog } from "../parts";
 import {channelLabel, codePoints, filterWebhooks, groupByChannel, newestFirst, WEBHOOK_NAME_MAX, type WebhookMaker, webhookChanges, webhookFacts, webhookNameProblem} from "../webhooks";
-import { PickerSheet, SelectField as SelectBox } from "./controls";
+import { PickerSheet, SelectField as SelectBox } from "@/ui/kit/Select";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";

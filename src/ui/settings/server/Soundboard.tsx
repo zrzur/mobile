@@ -13,13 +13,16 @@ import { claimPlayback, prepareAudio } from "@/media/playback";
 import { type Emitter, useSdkEvent } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, SearchField } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button, IconButton } from "@/ui/kit";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { DEFAULT_SOUND_BYTES, LIBRARY_PAGE, MAX_SOUND_MS, SOUND_EMOJI_MAX, SOUND_NAME_MAX, type SoundProblem, applySoundEvent, isFull, isSingleEmoji, kilobytes, nameFromFile, seconds, soundProblem, soundsLeft } from "../soundboard";
-import { EmptyCard, LoadError, Loading, PickerSheet, SelectField } from "./controls";
+import { EmptyCard } from "./controls";
+import { LoadError, Loading } from "@/ui/kit/States";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { radius } from "@/theme/tokens";
 
 type Picked = { uri: string; name: string; type: string; size?: number };

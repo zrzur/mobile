@@ -11,7 +11,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { BadgeMark as BadgeArt } from "@/ui/profile/parts";
 
 import { InlineError, SettingsSection, SmallButton, Toggle } from "../parts";

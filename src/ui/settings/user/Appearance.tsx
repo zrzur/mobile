@@ -5,12 +5,14 @@ import { AccessibilityInfo, Platform, Pressable, View } from "react-native";
 import { type Animations, type ReduceMotion, useTheme } from "@/theme/ThemeProvider";
 import { ACCENTS, type Preset, PRESETS, type PresetId, type ThemeMode, presetById } from "@/theme/presets";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
-import { Segmented, Slider, StackRow } from "./userParts";
+import { Slider, StackRow } from "./userParts";
+import { Segmented } from "@/ui/kit/Tabs";
 import { setAdvancedPrefs, useAdvancedPrefs } from "./advancedPrefs";
 import { radius } from "@/theme/tokens";
 import { type EmojiStyle, setEmojiStyle, useEmojiStyle } from "@/ui/emoji/emojiStyle";

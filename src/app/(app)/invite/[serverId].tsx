@@ -15,7 +15,7 @@ import { ErrorBox } from "@/ui/auth/parts";
 import { UserAvatar } from "@/ui/Avatar";
 import { DEFAULT_EXPIRY, EXPIRY_CHOICES, USES_CHOICES, inviteLink, inviteRequest, shownFriends } from "@/ui/invite/inviteLogic";
 import { AText, Button, copyToClipboard, Loading, RowGroup, ScreenHeader, SearchField, shareText } from "@/ui/kit";
-import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 

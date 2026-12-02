@@ -15,7 +15,8 @@ import { haptics } from "@/ui/kit/haptics";
 import { shareText } from "@/ui/kit/share";
 import type { ReportStep } from "@/ui/profile/logic";
 
-import { GroupRow, RowGroup, Sheet } from "./parts";
+import { GroupRow, RowGroup } from "./parts";
+import { Sheet } from "@/ui/kit/Sheet";
 import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
 
 /**

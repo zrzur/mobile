@@ -11,10 +11,12 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText, AuthButton, BackButton, ErrorBox, FIELD_HEIGHT, TextField } from "@/ui/auth/parts";
+import { AuthButton, BackButton, ErrorBox, FIELD_HEIGHT, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { EmojiPicker } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
-import { FieldLabel, PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { FieldLabel } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { customStatusPatch, STATUS_EXPIRIES, type StatusExpiry, statusEmojiOf } from "@/ui/settings/statusPatch";
 import { TagEmoji } from "@/ui/threads/StartThreadSheet";
 

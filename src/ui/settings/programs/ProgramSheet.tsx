@@ -16,7 +16,8 @@ import { copyToClipboard } from "@/ui/kit/share";
 import { BadgeMark } from "@/ui/profile/parts";
 
 import { InlineError } from "../parts";
-import { ChipChoice, Loading } from "../server/controls";
+import { ChipChoice } from "../server/controls";
+import { Loading } from "@/ui/kit/States";
 import { ProgramChecklist } from "./ProgramChecklist";
 import {type BadgeApplication, CREATOR_CATEGORIES, CREATOR_PLATFORMS, type CreatorCategory, type CreatorPlatform, PROGRAM_BADGE, type ProgramEligibility, type ProgramId, type ProgramTarget, channelFrom, channelReady, editableStatus, failureCode, programsApi, splitLines} from "./programsApi";
 import { useProgramText } from "./useProgramText";

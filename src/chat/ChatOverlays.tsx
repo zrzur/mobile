@@ -4,7 +4,7 @@ import { View } from "react-native";
 
 import { Card, NoteBox } from "@/ui/kit";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { Toast } from "@/ui/settings/user/profile-parts";

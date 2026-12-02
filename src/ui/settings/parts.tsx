@@ -6,7 +6,7 @@ import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, w
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
@@ -246,8 +246,6 @@ const KNOB_TRAVEL = TRACK_WIDTH - 2 - KNOB - KNOB_INSET * 2;
 /** quick and firm, no bounce: it lands as the finger lifts */
 const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
 
-// the row divider and the row itself are the kit's ListRow (one look for every list row)
-export { RowDivider } from "@/ui/kit/ListRow";
 
 /**
  * A row with a title, a description and a control at the end (web

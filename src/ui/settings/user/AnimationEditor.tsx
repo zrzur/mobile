@@ -6,7 +6,7 @@ import Animated from "react-native-reanimated";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
 import { Chip } from "@/ui/kit/Chip";
 import { resetMotion, setAreaEnabled, setAreaPhase, useMotionAreas } from "@/ui/kit/motionPrefs";
@@ -27,7 +27,7 @@ import {
 import { useMotionStatus, usePreviewMotion } from "@/ui/kit/useMotion";
 
 import { ControlRow, Toggle } from "../parts";
-import { PickerSheet, SelectField } from "../server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { Slider, StackRow } from "./userParts";
 
 /** Pause between the preview's opening and closing, in ms (web AnimationSettings) */

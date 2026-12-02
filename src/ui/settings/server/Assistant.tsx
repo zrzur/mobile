@@ -33,7 +33,9 @@ import {
 } from "./assistantApi";
 import { linesOf, type ModuleTab, purgeDate, tabsOf } from "./assistantLogic";
 import { useAssistantWords } from "./assistantWords";
-import { FieldLabel, Loading, PickerSheet, SelectField } from "./controls";
+import { FieldLabel } from "./controls";
+import { Loading } from "@/ui/kit/States";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { Segmented } from "./Webhooks";
 
 const LANGUAGES = [

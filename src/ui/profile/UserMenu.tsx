@@ -5,13 +5,15 @@ import { useCallback, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { SheetHeader } from "@/ui/kit/Layout";
+import { CheckBox } from "@/ui/kit/Checkbox";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { PressableRow } from "@/ui/kit/Press";
@@ -312,9 +314,7 @@ export function RolesPanel({ member }: { member: ServerMember }) {
               onPress={() => void toggle(r.id)}
               style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, opacity: lock ? 0.5 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
             >
-              <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-                {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
-              </View>
+              <CheckBox on={on} />
               <AText variant="bodyLarge" weight="medium" color={r.colour && /^#[0-9a-f]{6}$/i.test(r.colour) && contrast(r.colour, palette.field) >= 4.5 ? r.colour : palette.fg} style={{ flex: 1 }} numberOfLines={1}>
                 {r.name}
               </AText>

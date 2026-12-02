@@ -6,7 +6,7 @@ import { inputDirStyle } from "@/ui/kit/bidi";
 import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { keyboardScrollProps, useFormField } from "@/ui/kit/keyboard";
@@ -17,8 +17,6 @@ import { radius } from "@/theme/tokens";
  * screen (web: Segmented, the phone filter chips, the empty states).
  */
 
-// equal choices in one 44 px row: the kit's one segmented control
-export { Segmented } from "@/ui/kit/Tabs";
 
 /**
  * A tag or filter that can be switched on and off (web: ForumTag Tag, filter
@@ -102,8 +100,6 @@ export function PillRow({ children, label, wrap }: { children: ReactNode; label:
 }
 
 /** The one empty state of a page: 44 px icon, 18/600 title, 14/22 text (web: Empty data-middle) */
-// the kit's one empty-area look
-export { EmptyState } from "@/ui/kit/States";
 
 /** A quiet action under a message ("Try again"): the kit's tonal button */
 export function TextButton({ label, onPress, testID }: { label: string; onPress: () => void; testID?: string }) {

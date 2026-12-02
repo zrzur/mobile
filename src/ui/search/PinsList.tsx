@@ -9,7 +9,8 @@ import { MessageRow } from "@/chat/MessageRow";
 import { useChannel, useSelfId } from "@/client/hooks";
 import { channelRoute } from "@/ui/forum/channelRoute";
 
-import { EmptyState, TextButton } from "./parts";
+import { TextButton } from "./parts";
+import { EmptyState } from "@/ui/kit/States";
 
 const noop = () => {};
 

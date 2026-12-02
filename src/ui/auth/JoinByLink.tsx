@@ -19,7 +19,8 @@ import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthPage } from "@/ui/auth/AuthPage";
 import { BirthMonthField } from "@/ui/auth/BirthMonthField";
-import { AText, AuthButton, ErrorBox, FlowActions, FlowLink, FlowLinks, FlowTitle, TextField } from "@/ui/auth/parts";
+import { AuthButton, ErrorBox, FlowActions, FlowLink, FlowLinks, FlowTitle, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { useInvite } from "@/ui/invite/InviteCard";
 import { openExternal } from "@/ui/kit/openLink";
 
