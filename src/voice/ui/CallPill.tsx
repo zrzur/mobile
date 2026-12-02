@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { useEffect } from "react";
-import { useWindowDimensions, View } from "react-native";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { type PanGesture, GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,7 +13,8 @@ import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
-import { SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { useAppear } from "@/ui/kit/appear";
+import { FADE_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
 
 import { call, callStore } from "../call";
@@ -83,35 +84,50 @@ export function CallPill() {
   const startY = useSharedValue(0);
   const rtl = isRTL();
 
-  const settle = (pos: { x: number; y: number; vx: number; vy: number }) => {
-    const to = pillSnap(pos, bounds);
+  // a commit each time it settles records where it is: Android draws Reanimated's
+  // transform outside React's tree, while taps are placed by React's tree
+  const [rest, setRest] = useState(0);
+  const settleTo = (pos: { x: number; y: number; vx: number; vy: number }) => {
+    const to = pillSnap(pos, latest.current.bounds);
     haptics.selection();
-    if (reduce) {
-      x.set(to.x);
-      y.set(to.y);
-    } else {
-      x.set(withSpring(to.x, SHEET_SPRING));
-      y.set(withSpring(to.y, SHEET_SPRING));
-    }
+    const done = (finished?: boolean) => {
+      "worklet";
+      if (finished) scheduleOnRN(setRest, (n: number) => n + 1);
+    };
+    // into place with the finger's speed (reduce motion: a short ease)
+    x.set(latest.current.reduce ? withTiming(to.x, { duration: FADE_MS }) : withSpring(to.x, { ...SHEET_SPRING, velocity: pos.vx }));
+    y.set(latest.current.reduce ? withTiming(to.y, { duration: FADE_MS }, done) : withSpring(to.y, { ...SHEET_SPRING, velocity: pos.vy }, done));
   };
-  const pan: PanGesture = usePanGesture({
-    minDistance: 6,
-    onActivate: () => {
-      "worklet";
-      startX.set(x.get());
-      startY.set(y.get());
-    },
-    onUpdate: (e) => {
-      "worklet";
-      x.set(startX.get() + (rtl ? -e.translationX : e.translationX));
-      y.set(startY.get() + e.translationY);
-    },
-    onDeactivate: (e) => {
-      "worklet";
-      scheduleOnRN(settle, { x: x.get(), y: y.get(), vx: rtl ? -e.velocityX : e.velocityX, vy: e.velocityY });
-    },
+  const latest = useRef({ bounds, reduce, settleTo });
+  useEffect(() => {
+    latest.current = { bounds, reduce, settleTo };
   });
-  const place = useAnimatedStyle(() => ({ top: y.get(), left: rtl ? width - pillWidth - x.get() : x.get() }));
+  const settle = useCallback((pos: { x: number; y: number; vx: number; vy: number }) => latest.current.settleTo(pos), []);
+  const panConfig = useMemo(
+    () => ({
+      minDistance: 6,
+      onActivate: () => {
+        "worklet";
+        startX.set(x.get());
+        startY.set(y.get());
+      },
+      onUpdate: (e: { translationX: number; translationY: number }) => {
+        "worklet";
+        x.set(startX.get() + (rtl ? -e.translationX : e.translationX));
+        y.set(startY.get() + e.translationY);
+      },
+      onDeactivate: (e: { velocityX: number; velocityY: number }) => {
+        "worklet";
+        scheduleOnRN(settle, { x: x.get(), y: y.get(), vx: rtl ? -e.velocityX : e.velocityX, vy: e.velocityY });
+      },
+    }),
+    [x, y, startX, startY, rtl, settle],
+  );
+  const pan: PanGesture = usePanGesture(panConfig);
+  // moved by transform only (no top/left re-layout on every frame of the drag)
+  const place = useAnimatedStyle(() => ({ transform: [{ translateX: rtl ? width - pillWidth - x.get() : x.get() }, { translateY: y.get() }] }));
+  // it comes and goes with a fade and a small rise (not popping in and out)
+  const appear = useAppear();
 
   if (!visible || !channelId) return null;
   const line =
@@ -132,12 +148,16 @@ export function CallPill() {
   const value = [line, unmuted ? undefined : t`Muted`].filter(Boolean).join(", ");
 
   return (
+    <Animated.View entering={appear.entering} exiting={appear.exiting} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
     <GestureDetector gesture={pan}>
       <Animated.View
         testID="call-pill"
+        nativeID={`call-pill-${rest}`}
         style={[
           {
             position: "absolute",
+            top: 0,
+            left: 0,
             width: pillWidth,
             height: HEIGHT,
             flexDirection: "row",
@@ -208,6 +228,7 @@ export function CallPill() {
         />
       </Animated.View>
     </GestureDetector>
+    </Animated.View>
   );
 }
 

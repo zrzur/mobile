@@ -3,6 +3,8 @@ import { memo, useState } from "react";
 import { FlashList } from "@shopify/flash-list";
 import { Pressable, ScrollView, View } from "react-native";
 
+import { useAtTopOnScroll } from "./callPull";
+
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -37,6 +39,8 @@ function tileBoxes(count: number, width: number): TileBox[] {
  * speaking flag, so audio levels never re-render the grid.
  */
 export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined; onOpen?: (id: string) => void }) {
+  // the drag down to minimise waits while this list is scrolled (callPull.ts)
+  const atTop = useAtTopOnScroll();
   const { t } = useLingui();
   const { palette } = useTheme();
   const { width, onLayout } = usePaneWidth();
@@ -77,6 +81,8 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
       <View testID="voice-grid" onLayout={onLayout} style={{ flex: 1 }}>
         {othersToggle}
         <FlashList
+          onScroll={atTop}
+          scrollEventThrottle={16}
           data={order}
           numColumns={columns}
           keyExtractor={(id) => id}
@@ -98,6 +104,8 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
     <ScrollView
       testID="voice-grid"
       onLayout={onLayout}
+      onScroll={atTop}
+      scrollEventThrottle={16}
       contentContainerStyle={{ flexGrow: 1, paddingHorizontal: CALL_EDGE, paddingVertical: 4, flexDirection: "row", flexWrap: "wrap", gap: TILE_GAP, justifyContent: "center", alignContent: "center" }}
     >
       {order.map((id, index) => {

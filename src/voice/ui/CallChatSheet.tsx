@@ -31,7 +31,7 @@ import { AText } from "@/ui/auth/parts";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";
-import { FADE_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { FADE_MS, flingDuration, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
 import { radius } from "@/theme/tokens";
 import { isWide } from "@/ui/app/useWide";
@@ -62,8 +62,11 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
   const [mounted, setMounted] = useState(visible);
   if (visible && !mounted) setMounted(true);
   const panelHeight = Math.round(tablet ? Math.min(height * 0.8, 820) : (height - insets.top) * PHONE_SHARE);
-  const closed = panelHeight + 40;
+  // a tablet's panel is not at the bottom edge: it goes the whole way down
+  const closed = tablet ? height + 40 : panelHeight + 40;
   const y = useSharedValue(closed);
+  // a commit once it has arrived records where it is (see CallOverlay)
+  const [landed, setLanded] = useState(0);
   const fade = useSharedValue(0);
 
   useEffect(() => {
@@ -74,7 +77,12 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
         fade.set(withTiming(1, { duration: FADE_MS }));
       } else {
         fade.set(1);
-        y.set(withSpring(0, SHEET_SPRING));
+        y.set(
+          withSpring(0, SHEET_SPRING, (finished) => {
+            "worklet";
+            if (finished) scheduleOnRN(setLanded, (n: number) => n + 1);
+          }),
+        );
       }
       return;
     }
@@ -109,7 +117,8 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
     onDeactivate: (e) => {
       "worklet";
       if (e.translationY > panelHeight * 0.3 || e.velocityY > 800) {
-        y.set(withTiming(closed, { duration: 200, easing: Easing.out(Easing.cubic) }));
+        // as fast as it was thrown
+        y.set(withTiming(closed, { duration: flingDuration(closed - y.get(), e.velocityY), easing: Easing.out(Easing.cubic) }));
         scheduleOnRN(dismiss);
         return;
       }
@@ -127,6 +136,7 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
         <Pressable testID="call-chat-scrim" style={{ flex: 1 }} onPress={onClose} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
       </Animated.View>
       <Animated.View
+        nativeID={`call-chat-${landed}`}
         testID="call-chat-sheet"
         accessibilityViewIsModal
         onAccessibilityEscape={onClose}

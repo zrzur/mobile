@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 import { type PanGesture, GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useFields, useSelfId } from "@/client/hooks";
@@ -12,7 +12,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Button } from "@/ui/kit/Button";
 import { haptics } from "@/ui/kit/haptics";
-import { SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { settle, useReduceMotion } from "@/ui/kit/motion";
 import { PressScale } from "@/ui/kit/Press";
 import { Icon } from "@/ui/Icon";
 
@@ -24,6 +24,7 @@ import { callView, closeCallView, minimiseCallView, setCallChat } from "../view"
 import { rings } from "../ringing";
 import { CALL_PULL_START, phaseInCall, pullMinimises, pullOffset, waitingFor } from "../viewLogic";
 import { CallAlone } from "./CallAlone";
+import { CallPullable } from "./callPull";
 import { CallChatSheet } from "./CallChatSheet";
 import { CallControls } from "./CallControls";
 import { CallHero } from "./CallHero";
@@ -109,27 +110,39 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
   // the chat sheet belongs to this screen: gone with it
   useEffect(() => () => setCallChat(false), []);
 
-  // drag down to minimise (web: callPull.ts): the screen follows the finger
+  // drag down to minimise (web: callPull.ts): the screen follows the finger, and only
+  // while its content is at the top (a scrolled grid scrolls back up first)
   const drag = useSharedValue(0);
-  const minimise = () => {
-    haptics.soft();
-    if (mode === "overlay") minimiseCallView();
-    else leaveScreen();
-  };
-  const pull: PanGesture = usePanGesture({
-    activeOffsetY: CALL_PULL_START,
-    failOffsetY: -CALL_PULL_START,
-    failOffsetX: [-12, 12],
-    onUpdate: (e) => {
-      "worklet";
-      drag.set(pullOffset(e.translationY));
-    },
-    onDeactivate: (e) => {
-      "worklet";
-      if (pullMinimises(e.translationY, e.velocityY)) scheduleOnRN(minimise);
-      drag.set(withSpring(0, SHEET_SPRING));
-    },
+  const pullable = useSharedValue(true);
+  const latest = useRef({ mode });
+  useEffect(() => {
+    latest.current = { mode };
   });
+  const minimise = useCallback(() => {
+    haptics.soft();
+    if (latest.current.mode === "overlay") minimiseCallView();
+    else leaveScreen();
+  }, []);
+  const pullConfig = useMemo(
+    () => ({
+      enabled: pullable,
+      activeOffsetY: CALL_PULL_START,
+      failOffsetY: -CALL_PULL_START,
+      failOffsetX: [-12, 12] as [number, number],
+      onUpdate: (e: { translationY: number }) => {
+        "worklet";
+        drag.set(pullOffset(e.translationY));
+      },
+      onDeactivate: (e: { translationY: number; velocityY: number }) => {
+        "worklet";
+        if (pullMinimises(e.translationY, e.velocityY)) scheduleOnRN(minimise);
+        // back up with the finger's speed (the call view slides away itself when it minimises)
+        drag.set(settle(0, e.velocityY, reduce));
+      },
+    }),
+    [pullable, drag, minimise, reduce],
+  );
+  const pull: PanGesture = usePanGesture(pullConfig);
   const follow = useAnimatedStyle(() => ({ transform: [{ translateY: reduce ? 0 : drag.get() }] }));
 
   if (!fields) return null;
@@ -177,6 +190,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
   return (
     <View testID="voice-in-call" style={{ flex: 1, backgroundColor: palette.frame }}>
       <GestureDetector gesture={pull}>
+        <CallPullable.Provider value={pullable}>
         <Animated.View style={[{ flex: 1 }, follow]}>
           {dm ? (
             // the DM call's top row (web DmCallRoom PhoneCall, dmCall.css): plain buttons, the name and the time; the name opens the chat
@@ -266,6 +280,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
             </>
           )}
         </Animated.View>
+        </CallPullable.Provider>
       </GestureDetector>
 
       {phase === "ended" ? (
