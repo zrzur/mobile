@@ -10,12 +10,13 @@ import { AText } from "@/ui/auth/parts";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { Dialog } from "@/ui/kit/Dialog";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { ListRow } from "@/ui/kit/ListRow";
-import { SheetModal } from "@/ui/kit/Sheet";
+
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
 import { border, hit, layout, radius } from "@/theme/tokens";
 import { useLayoutKind } from "@/ui/app/useWide";
@@ -453,8 +454,8 @@ export function ConfirmDialog({
   danger = true,
   cancel,
 }: {
-  /** the cancel button's words (web: "Keep as is" and the like) */
-  cancel?: string;
+  /** the cancel button's words (web: "Keep as is" and the like); false: a note with one button */
+  cancel?: string | false;
   visible: boolean;
   title: string;
   text?: string;
@@ -465,7 +466,6 @@ export function ConfirmDialog({
   disabled?: boolean;
   danger?: boolean;
 }) {
-  const { palette } = useTheme();
   const { t } = useLingui();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -488,33 +488,22 @@ export function ConfirmDialog({
     }
   };
   return (
-    // the shared sheet frame: springs in, drags down to dismiss, rides the keyboard (typed confirmation)
-    <SheetModal visible={visible} onClose={onClose} testID="confirm-dialog" role="alert" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 28, gap: 20 }}>
-          <View style={{ gap: 4 }}>
-            <AText variant="subheading" weight="bold" color={palette.header}>
-              {title}
-            </AText>
-            {text ? (
-              <AText variant="body" color={palette.fg2}>
-                {text}
-              </AText>
-            ) : null}
-          </View>
-          {children}
-          {error ? (
-            <View style={{ flexDirection: "row", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-              <View style={{ marginTop: 2 }}>
-                <Icon name="warning-circle" size="md" color={palette.danger} />
-              </View>
-              <AText variant="smallLoose" color={palette.fg} style={{ flex: 1 }}>
-                {error}
-              </AText>
-            </View>
-          ) : null}
-          <View style={{ gap: 8 }}>
-            <Button testID="confirm-ok" label={confirm} onPress={run} status={busy ? "submitting" : "ready"} disabled={disabled} variant={danger ? "danger" : "primary"} fill />
-            <Button label={cancel ?? t`Cancel`} onPress={onClose} variant="tonal" fill />
-          </View>
-    </SheetModal>
+    // the kit Dialog: springs in, drags down to dismiss, rides the keyboard (typed confirmation)
+    <Dialog
+      visible={visible}
+      onClose={onClose}
+      testID="confirm-dialog"
+      role="alert"
+      dismissible={!busy}
+      title={title}
+      text={text}
+      error={error}
+      actions={[
+        { label: confirm, onPress: () => void run(), busy, disabled, kind: danger ? "danger" : "primary", testID: "confirm-ok" },
+        ...(cancel === false ? [] : [{ label: cancel ?? t`Cancel`, onPress: onClose }]),
+      ]}
+    >
+      {children}
+    </Dialog>
   );
 }

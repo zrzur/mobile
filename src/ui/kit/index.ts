@@ -56,3 +56,5 @@ export { useLeaveGuard, confirmDiscard } from "./leaveGuard";
 export { copyToClipboard, saveToPhotos, shareFile, shareText } from "./share";
 export { screenMotion, type ScreenKind } from "../app/transitions";
 export { Segmented, type SegmentedOption, Tabs } from "./Tabs";
+export { CheckBox, Checkbox, RadioDot } from "./Checkbox";
+export { Dialog, type DialogAction } from "./Dialog";

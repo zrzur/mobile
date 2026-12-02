@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useState } from "react";
-import { Alert, View } from "react-native";
+import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { GroupRow, HeaderButton, RowGroup, Sheet } from "@/ui/app/parts";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { HoverPress } from "@/ui/kit/Press";
 import { openMemberList } from "@/ui/profile/ProfileSheet";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -89,7 +90,7 @@ export function ChannelHeaderActions({
   };
   const edit = (data: { archived?: boolean; locked?: boolean }) => {
     setMore(false);
-    channel?.editThread(data).catch((err) => Alert.alert(t`It didn't work`, describeError(err)));
+    channel?.editThread(data).catch((err) => showAppDialog({ title: t`It didn't work`, text: describeError(err), confirm: t`OK`, cancel: false, danger: false, onConfirm: () => {} }));
   };
 
   const dm = f.type === "DirectMessage";

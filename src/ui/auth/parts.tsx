@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
-import {Pressable, TextInput, type TextInputInstance, type TextInputProps, useWindowDimensions, View} from "react-native";
+import { Pressable, type StyleProp, TextInput, type TextInputInstance, type TextInputProps, useWindowDimensions, View, type ViewStyle } from "react-native";
 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
@@ -180,8 +180,14 @@ export const TextField = forwardRef<
     /** always Latin text: left to right once typed */
     latin?: boolean;
     /** content at the end of the box (unit, button) */ end?: ReactNode;
+    /** the label is only read out (a field in a row that names itself: an answer, a hex colour) */
+    hideLabel?: boolean;
+    /** a danger edge without a message under it (the row says what is wrong) */
+    invalid?: boolean;
+    /** the outer box (flex: 1 in a row) */
+    containerStyle?: StyleProp<ViewStyle>;
   }
->(function TextField({ label, error, helper, password, latin, end, onFocus, onBlur, onChangeText, style, multiline, ...rest }, ref) {
+>(function TextField({ label, error, helper, password, latin, end, hideLabel, invalid, containerStyle, onFocus, onBlur, onChangeText, style, multiline, ...rest }, ref) {
   const { palette } = useTheme();
   const { t, i18n } = useLingui();
   const [focused, setFocused] = useState(false);
@@ -202,12 +208,14 @@ export const TextField = forwardRef<
   // an uncontrolled field (no value) still follows what is typed
   const [typed, setTyped] = useState<string | undefined>(undefined);
   const dirStyle = inputDirStyle(rest.value ?? typed ?? rest.defaultValue, { latin: latin || password || isLatinInput(rest) });
-  const border = error ? palette.danger : focused ? palette.accent : palette.fieldBorder;
+  const border = error || invalid ? palette.danger : focused ? palette.accent : palette.fieldBorder;
   return (
-    <View style={{ gap: 8 }}>
-      <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
-        {label}
-      </AText>
+    <View style={[{ gap: 8 }, containerStyle]}>
+      {hideLabel ? null : (
+        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
+          {label}
+        </AText>
+      )}
       <View
         style={{
           minHeight: FIELD_HEIGHT,
@@ -222,7 +230,7 @@ export const TextField = forwardRef<
         <TextInput
           ref={setRef}
           accessibilityLabel={label}
-          aria-invalid={!!error}
+          aria-invalid={!!error || !!invalid}
           placeholderTextColor={palette.muted}
           selectionColor={palette.accent}
           cursorColor={palette.accent}

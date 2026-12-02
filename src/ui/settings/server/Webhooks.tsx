@@ -4,35 +4,24 @@ import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { SheetHeader } from "@/ui/kit/Layout";
 import { LoadError, Loading } from "@/ui/kit/States";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SheetModal } from "@/ui/kit/Sheet";
+
 import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Button } from "@/ui/kit";
 import { Segmented as KitSegmented } from "@/ui/kit/Tabs";
-import { KeyboardScrollView } from "@/ui/kit/keyboard";
+import { Dialog } from "@/ui/kit/Dialog";
+
 import { Avatar } from "@/ui/Avatar";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog } from "../parts";
-import {
-  channelLabel,
-  codePoints,
-  filterWebhooks,
-  groupByChannel,
-  newestFirst,
-  WEBHOOK_NAME_MAX,
-  type WebhookMaker,
-  webhookChanges,
-  webhookFacts,
-  webhookNameProblem,
-} from "../webhooks";
+import {channelLabel, codePoints, filterWebhooks, groupByChannel, newestFirst, WEBHOOK_NAME_MAX, type WebhookMaker, webhookChanges, webhookFacts, webhookNameProblem} from "../webhooks";
 import { PickerSheet, SelectField as SelectBox } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
@@ -109,43 +98,6 @@ function GroupTitle({ title, description }: { title: string; description?: strin
         </AText>
       ) : null}
     </View>
-  );
-}
-
-/**
- * A dialog with its own buttons (web Dialog): the same bottom card as
- * ConfirmDialog, the primary action first.
- */
-function Dialog({
-  visible,
-  title,
-  onClose,
-  children,
-  actions,
-  testID,
-}: {
-  visible: boolean;
-  title: string;
-  onClose: () => void;
-  children?: ReactNode;
-  actions: { label: string; onPress: () => void; primary?: boolean; disabled?: boolean; busy?: boolean; testID?: string }[];
-  testID?: string;
-}) {
-  return (
-    <SheetModal visible={visible} onClose={onClose} testID={testID} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <SheetHeader title={title} />
-          {/* the fields scroll on a small phone (the focused one into view above the keyboard); the buttons stay under them */}
-          {children ? (
-            <KeyboardScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: 16 }} bounces={false}>
-              {children}
-            </KeyboardScrollView>
-          ) : null}
-          <View style={{ gap: 8 }}>
-            {actions.map((a) => (
-              <Button key={a.label} testID={a.testID} label={a.label} onPress={a.onPress} disabled={a.disabled} status={a.busy ? "submitting" : "ready"} variant={a.primary ? "primary" : "tonal"} fill />
-            ))}
-          </View>
-    </SheetModal>
   );
 }
 
@@ -531,7 +483,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         title={t`Address of ${freshName}`}
         onClose={() => setFresh(null)}
         actions={[
-          { label: copied ? t`Copied` : t`Copy`, primary: true, onPress: () => fresh && void copyAddress(fresh.url), testID: "webhook-address-copy" },
+          { label: copied ? t`Copied` : t`Copy`, kind: "primary", onPress: () => fresh && void copyAddress(fresh.url), testID: "webhook-address-copy" },
           { label: t`Done`, onPress: () => setFresh(null), testID: "webhook-address-done" },
         ]}
       >
@@ -548,7 +500,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         title={t`Edit webhook`}
         onClose={() => setEditing(null)}
         actions={[
-          { label: t`Save`, primary: true, busy: saving, disabled: !!editProblem, onPress: () => void saveEdit(), testID: "webhook-edit-save" },
+          { label: t`Save`, kind: "primary", busy: saving, disabled: !!editProblem, onPress: () => void saveEdit(), testID: "webhook-edit-save" },
           { label: t`Cancel`, onPress: () => setEditing(null) },
         ]}
       >

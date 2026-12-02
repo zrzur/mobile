@@ -7,9 +7,9 @@
 import { msg } from "@lingui/core/macro";
 import { router } from "expo-router";
 import { useEffect, useSyncExternalStore } from "react";
-import { Alert } from "react-native";
 
 import { i18n } from "@/i18n/i18n";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { openExternal } from "@/ui/kit/openLink";
 
 import { cleanOrigins, isOpenable, isOwnHost, ownLinkTarget, parseOwnPath, parseUrl } from "./links";
@@ -127,11 +127,15 @@ export function openLink(href: string, display?: string) {
     showOverlay({ kind: "link", url: url.toString(), display });
     return;
   }
-  // a screen without the chat's layer: the phone's own dialog still asks first
-  Alert.alert(i18n._(msg`External links can be dangerous!`), url.toString(), [
-    { text: i18n._(msg`Close`), style: "cancel" },
-    { text: i18n._(msg`Continue`), onPress: () => void openExternal(url.toString()) },
-  ]);
+  // a screen without the chat's layer: the app's own dialog still asks first
+  showAppDialog({
+    title: i18n._(msg`External links can be dangerous!`),
+    text: url.toString(),
+    confirm: i18n._(msg`Continue`),
+    cancel: i18n._(msg`Close`),
+    danger: false,
+    onConfirm: () => void openExternal(url.toString()),
+  });
 }
 
 /** Open an attachment in the full-screen viewer */

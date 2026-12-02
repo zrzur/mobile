@@ -1,34 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
 import type { LobbyAppearance, LobbySection, Server, ServerLobby } from "@zrzur/sdk/solid";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 
-import {
-  clampStep,
-  draftOf,
-  isLobbyColour,
-  type LobbyDraft,
-  type LobbyProblem,
-  lobbyBody,
-  lobbyProblem,
-  MAX_BUTTONS,
-  MAX_FAQ,
-  MAX_MAIN_CHANNELS,
-  MAX_STAFF_ROLES,
-  move,
-  sameDraft,
-  toggleIn,
-  withEnabled,
-} from "../lobby";
+import {clampStep, draftOf, isLobbyColour, type LobbyDraft, type LobbyProblem, lobbyBody, lobbyProblem, MAX_BUTTONS, MAX_FAQ, MAX_MAIN_CHANNELS, MAX_STAFF_ROLES, move, sameDraft, toggleIn, withEnabled} from "../lobby";
 import { ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { ChipChoice, PickerSheet, RowTool as IconBtn, SelectField, SelectPill } from "./controls";
 import { AddButton } from "./WelcomeQuestions";
@@ -76,10 +60,9 @@ function Counter({ value, max }: { value: string; max: number }) {
 
 /** Lobby design (web: LobbySettings + LobbyAppearanceEditor) */
 export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: () => void }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const { palette } = useTheme();
   const manage = server.havePermission("ManageServer");
-  const font = fontFamily(i18n.locale);
   const storedJson = useSolid(useCallback(() => JSON.stringify(server.lobby ?? null), [server]));
   const stored = useMemo(() => (JSON.parse(storedJson) ?? undefined) as ServerLobby | undefined, [storedJson]);
   const base = useMemo(() => draftOf(stored), [stored]);
@@ -308,20 +291,21 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     onPress={() => setSheet({ kind: "colour", key: f.key })}
                     style={{ width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: isLobbyColour(value) ? value : SWATCH_DEFAULT[f.key] }}
                   />
-                  <TextInput
+                  <TextField
                     testID={`lobby-hex-${f.key}`}
-                    accessibilityLabel={t`${label} hex`}
+                    label={t`${label} hex`}
+                    hideLabel
+                    latin
+                    invalid={!!value && !isLobbyColour(value)}
+                    containerStyle={{ flex: 1, minWidth: 0 }}
                     value={value}
                     onChangeText={(v) => setColour(f.key, v)}
                     maxLength={7}
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                returnKeyType="done"
+                    returnKeyType="done"
                     placeholder={t`Automatic`}
-                    placeholderTextColor={palette.muted}
                     autoCapitalize="none"
                     autoCorrect={false}
                     spellCheck={false}
-                    style={{ flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.frame, borderWidth: 1, borderColor: value && !isLobbyColour(value) ? palette.danger : palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
                   />
                   <IconBtn icon="arrow-counter-clockwise" label={t`Reset ${label}`} disabled={!value} onPress={() => setColour(f.key, "")} />
                 </View>
@@ -623,18 +607,17 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 );
               })}
             </View>
-            <TextInput
-              accessibilityLabel={t`${colourSheet.label} hex`}
+            <TextField
+              label={t`${colourSheet.label} hex`}
+              hideLabel
+              latin
               value={colourOf(colourSheet.key)}
               onChangeText={(v) => setColour(colourSheet.key, v)}
               maxLength={7}
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                returnKeyType="done"
+              returnKeyType="done"
               placeholder={t`Automatic`}
-              placeholderTextColor={palette.muted}
               autoCapitalize="none"
               autoCorrect={false}
-              style={{ minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
             />
             <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
               <SmallButton label={t`Done`} primary testID="lobby-colour-done" onPress={() => setSheet(null)} />

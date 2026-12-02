@@ -1,19 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import type { MFA, MFATicket } from "@zrzur/sdk/solid";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { Platform, View } from "react-native";
+import { type ComponentProps, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Platform } from "react-native";
 
-import { SheetHeader } from "@/ui/kit/Layout";
-import { Loading, NoteBox } from "@/ui/kit/States";
+import { Dialog, type DialogAction } from "@/ui/kit/Dialog";
+
+import { Loading } from "@/ui/kit/States";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
-import { useTheme } from "@/theme/ThemeProvider";
-import { SheetModal } from "@/ui/kit/Sheet";
+
 import { GroupRow, RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
 import { type IconName } from "@/ui/Icon";
-import { Button } from "@/ui/kit/Button";
-import { KeyboardScrollView } from "@/ui/kit/keyboard";
 
 import { type MfaMethod, firstMethod, mfaBody } from "./accountLogic";
 
@@ -26,80 +24,11 @@ export const SHEET_SWAP_MS = Platform.OS === "ios" ? 420 : 80;
 
 export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export type DialogAction = {
-  label: string;
-  onPress: () => void;
-  /** primary = pink-red fill, danger = the danger fill, tonal = quiet */
-  kind?: "primary" | "danger" | "tonal";
-  disabled?: boolean;
-  busy?: boolean;
-  testID?: string;
-};
+export type { DialogAction };
 
-/**
- * The web Dialog on a phone: a bottom sheet with an icon, title, text, the
- * body, an error line, then its buttons (main one first). Every dismissal
- * (scrim, Back) calls `onClose`.
- */
-export function DialogSheet({
-  visible,
-  onClose,
-  icon,
-  title,
-  text,
-  error,
-  actions,
-  children,
-  testID,
-}: {
-  visible: boolean;
-  onClose: () => void;
-  icon?: IconName;
-  title: string;
-  text?: string;
-  error?: string | null;
-  actions: DialogAction[];
-  children?: ReactNode;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <SheetModal visible={visible} onClose={onClose} testID={testID} handleOnly maxShare={0.88} panelStyle={{ paddingTop: 24 }}>
-            {/* the text and fields scroll (keyboard props, the focused field into view); the buttons stay pinned under them */}
-            <KeyboardScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 4, gap: 16 }} bounces={false}>
-              <SheetHeader title={title} icon={icon} />
-              {error ? (
-                <NoteBox>{error}</NoteBox>
-              ) : null}
-              {text ? (
-                <AText variant="body" color={palette.fg2}>
-                  {text}
-                </AText>
-              ) : null}
-              {children}
-            </KeyboardScrollView>
-            <View style={{ gap: 8, paddingHorizontal: 16, paddingTop: 12 }}>
-              {actions.map((a) => (
-                <DialogButton key={a.label} action={a} />
-              ))}
-            </View>
-    </SheetModal>
-  );
-}
-
-/** One dialog button: the kit Button (44 px, radius 10, 15/600), full width */
-function DialogButton({ action }: { action: DialogAction }) {
-  return (
-    <Button
-      testID={action.testID}
-      label={action.label}
-      onPress={action.onPress}
-      variant={action.kind ?? "tonal"}
-      disabled={action.disabled}
-      status={action.busy ? "submitting" : "ready"}
-      fill
-    />
-  );
+/** The account dialogs: the kit Dialog under its old name */
+export function DialogSheet(props: ComponentProps<typeof Dialog>) {
+  return <Dialog {...props} />;
 }
 
 type Request = {

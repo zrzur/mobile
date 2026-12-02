@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { SheetHeader } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
@@ -9,31 +9,16 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { TextField } from "@/ui/auth/parts";
 import { Button } from "@/ui/kit/Button";
+import { Checkbox } from "@/ui/kit/Checkbox";
 import { Sheet } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/kit/Text";
 import { copyToClipboard } from "@/ui/kit/share";
 import { BadgeMark } from "@/ui/profile/parts";
 
 import { InlineError } from "../parts";
-import { CheckBox, ChipChoice, Loading } from "../server/controls";
+import { ChipChoice, Loading } from "../server/controls";
 import { ProgramChecklist } from "./ProgramChecklist";
-import {
-  type BadgeApplication,
-  CREATOR_CATEGORIES,
-  CREATOR_PLATFORMS,
-  type CreatorCategory,
-  type CreatorPlatform,
-  PROGRAM_BADGE,
-  type ProgramEligibility,
-  type ProgramId,
-  type ProgramTarget,
-  channelFrom,
-  channelReady,
-  editableStatus,
-  failureCode,
-  programsApi,
-  splitLines,
-} from "./programsApi";
+import {type BadgeApplication, CREATOR_CATEGORIES, CREATOR_PLATFORMS, type CreatorCategory, type CreatorPlatform, PROGRAM_BADGE, type ProgramEligibility, type ProgramId, type ProgramTarget, channelFrom, channelReady, editableStatus, failureCode, programsApi, splitLines} from "./programsApi";
 import { useProgramText } from "./useProgramText";
 
 const AREA = { minHeight: 96, textAlignVertical: "top" as const };
@@ -434,26 +419,15 @@ function Locked({ locked, children }: { locked: boolean; children: ReactNode }) 
   );
 }
 
-/** A checkbox with its sentence, the whole row a 44 px tap target (web Checkbox) */
+/** A checkbox with its sentence (web Checkbox): the kit Checkbox, compact */
 function CheckRow({ on, onChange, label, testID }: { on: boolean; onChange: (on: boolean) => void; label: string; testID?: string }) {
   const { palette } = useTheme();
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: on }}
-      aria-checked={on}
-      accessibilityLabel={label}
-      onPress={() => onChange(!on)}
-      style={({ pressed }) => ({ minHeight: 44, flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 8, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}
-    >
-      <View style={{ paddingTop: 1 }}>
-        <CheckBox on={on} />
-      </View>
-      <AText variant="smallLoose" color={palette.fg} style={{ flex: 1 }}>
+    <Checkbox compact checked={on} onChange={onChange} label={label} testID={testID}>
+      <AText variant="smallLoose" color={palette.fg}>
         {label}
       </AText>
-    </Pressable>
+    </Checkbox>
   );
 }
 

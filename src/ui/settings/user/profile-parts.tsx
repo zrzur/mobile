@@ -1,13 +1,13 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { Pressable, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { Checkbox } from "@/ui/kit/Checkbox";
 
 import { Tabs } from "./userParts";
 import { radius } from "@/theme/tokens";
@@ -99,72 +99,9 @@ export function TabsBar<T extends string>(props: { label: string; tabs: { id: T;
   return <Tabs {...props} />;
 }
 
-/** A tick box row: the whole row is the 44 px target */
-export function CheckRow({
-  checked,
-  onChange,
-  label,
-  children,
-  disabled,
-  first,
-  compact,
-  testID,
-}: {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  label: string;
-  children: ReactNode;
-  disabled?: boolean;
-  first?: boolean;
-  /** a box and its text inside a padded panel: no row padding or line (web Checkbox) */
-  compact?: boolean;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="checkbox"
-      accessibilityLabel={label}
-      accessibilityState={{ checked, disabled: !!disabled }}
-      aria-checked={checked}
-      disabled={disabled}
-      onPress={() => onChange(!checked)}
-      style={({ pressed }) => ({
-        minHeight: compact ? 44 : 52,
-        paddingVertical: compact ? 4 : 12,
-        paddingHorizontal: compact ? 0 : 16,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: compact ? 10 : 12,
-        opacity: disabled ? 0.5 : 1,
-        borderTopWidth: first || compact ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-        borderRadius: compact ? radius.xs : 0,
-        backgroundColor: pressed && !compact ? palette.navSelected : "transparent",
-      })}
-    >
-      <View
-        style={{
-          width: 20,
-          height: 20,
-          borderRadius: radius.xs,
-          borderWidth: 2,
-          borderColor: checked ? palette.accent : palette.borderStrong,
-          backgroundColor: checked ? palette.accent : "transparent",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {checked ? (
-          <Svg width={12} height={12} viewBox="0 0 12 12">
-            <Path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke={palette.onAccent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-          </Svg>
-        ) : null}
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>{children}</View>
-    </Pressable>
-  );
+/** A tick box row: the kit Checkbox (the whole row is the target) */
+export function CheckRow(props: { checked: boolean; onChange: (checked: boolean) => void; label: string; children: ReactNode; disabled?: boolean; first?: boolean; compact?: boolean; testID?: string }) {
+  return <Checkbox {...props} />;
 }
 
 /** A tappable row with a title, a line under it and a caret (web navigational SettingsRow) */

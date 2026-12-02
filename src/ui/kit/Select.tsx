@@ -9,7 +9,7 @@
  * `PickerSheet`, `SelectField` and `SelectPill` are the parts, for screens
  * that open the sheet themselves.
  */
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { RADIUS } from "@/theme/palette";
@@ -153,33 +153,47 @@ export function SelectPill({
   );
 }
 
-/** A form select: the kit text-field box (44 px, radius 10, 12 px padding) with a caret */
+/**
+ * A form select: the kit text-field box (44 px, radius 10, 12 px padding)
+ * with the value and a caret. With no value it shows `placeholder` muted;
+ * `invalid` draws the danger edge; `leading` sits before the words (an emoji).
+ */
 export function SelectField({
   label,
   value,
   onPress,
+  placeholder,
+  leading,
+  invalid,
+  autoDir,
   disabled,
   testID,
 }: {
   label: string;
   value: string;
   onPress: () => void;
+  placeholder?: string;
+  leading?: ReactNode;
+  invalid?: boolean;
+  /** the value is people's words (names): read in their own direction */
+  autoDir?: boolean;
   disabled?: boolean;
   testID?: string;
 }) {
   const { palette } = useTheme();
+  const empty = !value;
   return (
     <Pressable
       testID={testID}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityValue={{ text: value }}
+      accessibilityValue={{ text: value || placeholder || "" }}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 44,
-        borderRadius: radius.row,
+        borderRadius: radius.md,
         paddingStart: 12,
         paddingEnd: 10,
         flexDirection: "row",
@@ -188,11 +202,12 @@ export function SelectField({
         opacity: disabled ? 0.5 : 1,
         backgroundColor: palette.field,
         borderWidth: 1,
-        borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder,
+        borderColor: invalid ? palette.danger : pressed ? palette.fieldBorderHover : palette.fieldBorder,
       })}
     >
-      <AText variant="bodyLargeTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
-        {value}
+      {leading}
+      <AText autoDir={autoDir} variant="bodyLargeTight" color={empty ? palette.muted : palette.fg} style={{ flex: 1 }} numberOfLines={1}>
+        {empty ? (placeholder ?? "—") : value}
       </AText>
       <Icon name="caret-down" size="md" color={palette.iconMuted} />
     </Pressable>

@@ -127,25 +127,8 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
   );
 }
 
-/** A radio dot (20 px ring, 10 px accent dot when on), for rows that pick one */
-export function RadioDot({ on }: { on: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-      {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
-    </View>
-  );
-}
-
-/** A checkbox square (20 px, radius 6, accent fill with a check when on) */
-export function CheckBox({ on }: { on: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-      {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
-    </View>
-  );
-}
+// the one tick box and radio dot
+export { CheckBox, RadioDot } from "@/ui/kit/Checkbox";
 
 /** A 44 px icon tool at a row's end (gear, trash, copy) */
 export function RowTool({ icon, label, onPress, danger, disabled, testID }: { icon: IconName; label: string; onPress: () => void; danger?: boolean; disabled?: boolean; testID?: string }) {

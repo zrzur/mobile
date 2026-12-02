@@ -1,15 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useMemo, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { ulid } from "ulid";
 
 import { Card, SheetHeader } from "@/ui/kit/Layout";
 import { NoteBox } from "@/ui/kit/States";
-import { inputDirStyle } from "@/ui/kit/bidi";
+
 import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
@@ -100,7 +100,7 @@ function Dot({ colour }: { colour?: string }) {
 
 /** Welcome questions (web: RoleQuestions + LobbyRoleQuestionsEditor) */
 export function WelcomeQuestions({ server, state }: { server: Server; state: WelcomeQuestionsState }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const { palette } = useTheme();
   const canEdit = server.havePermission("AssignRoles");
   const { list, set, errors, eligible, roles } = state;
@@ -179,18 +179,17 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
                 return (
                   <View key={o.id} style={{ gap: 4 }}>
                     <View style={{ flexDirection: "row", gap: 8 }}>
-                      <TextInput
-                        accessibilityLabel={t`Answer ${a}`}
-                        aria-invalid={!!labelError}
+                      <TextField
+                        label={t`Answer ${a}`}
+                        hideLabel
+                        invalid={!!labelError}
+                        containerStyle={{ flex: 1, minWidth: 0 }}
                         value={o.label}
                         maxLength={80}
-                      keyboardAppearance={palette.dark ? "dark" : "light"}
-                      returnKeyType="done"
+                        returnKeyType="done"
                         placeholder={t`Gaming`}
-                        placeholderTextColor={palette.muted}
                         editable={!disabled}
                         onChangeText={(v) => editOption(q.id, o.id, { label: v })}
-                        style={{ flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.frame, borderWidth: 1, borderColor: labelError ? palette.danger : palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: fontFamily(i18n.locale), ...inputDirStyle(o.label) }}
                       />
                       <Pressable
                         accessibilityRole="button"

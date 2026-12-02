@@ -10771,6 +10771,7 @@ msgstr "离线"
 #: src/app/(setup)/age.tsx
 #: src/lib/permissions.ts
 #: src/ui/onboarding/AgeGate.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 msgid "OK"
 msgstr "确定"
 

@@ -4,7 +4,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Svg, { Path } from "react-native-svg";
 
 import { type AuthError, toAuthError } from "@/auth/flow";
 import { errorDetails, errorText } from "@/auth/errorText";
@@ -16,7 +15,7 @@ import { AuthButton, BackButton, ErrorBox } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { usePermissionTitles } from "@/ui/discover/labels";
 import { SENSITIVE, askedGroups, askedPermissions, hasBit, inviteQuery, toggleBit, ulidTime } from "@/ui/discover/logic";
-import { AText, Card, Divider, Icon, KeyboardFooter, keyboardScrollProps, ScreenHeader, SearchField, Skeleton } from "@/ui/kit";
+import { AText, Card, CheckBox, Divider, Icon, KeyboardFooter, keyboardScrollProps, ScreenHeader, SearchField, Skeleton } from "@/ui/kit";
 import { botDmsOn } from "@/ui/botdm/botLinks";
 import { BotStartLink } from "@/ui/botdm/BotStartLink";
 import { BotLabel } from "@/ui/profile/parts";
@@ -24,31 +23,6 @@ import { DateText } from "@/ui/discover/DateText";
 import { radius } from "@/theme/tokens";
 
 type Place = { id: string; name: string; icon?: string; server: boolean };
-
-/** A tick box (20 px, radius 6), the same as sign-up's consent box */
-function Tick({ checked }: { checked: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View
-      style={{
-        width: 20,
-        height: 20,
-        borderRadius: radius.sm,
-        borderWidth: 1,
-        borderColor: checked ? "transparent" : palette.borderStrong,
-        backgroundColor: checked ? palette.accent : palette.field,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {checked ? (
-        <Svg width={12} height={12} viewBox="0 0 12 12">
-          <Path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke={palette.onAccent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-        </Svg>
-      ) : null}
-    </View>
-  );
-}
 
 /**
  * Add a bot (web: AddBot dialog and /bot/{id}, zrzur.cc/b/{id}), in two
@@ -296,7 +270,7 @@ function AddBot() {
                         onPress={() => setGranted((value) => toggleBit(value, bit))}
                         style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 10 }}
                       >
-                        <Tick checked={hasBit(granted, bit)} />
+                        <CheckBox on={hasBit(granted, bit)} />
                         <AText variant="labelLoose" color={palette.fg} style={{ flexShrink: 1 }}>
                           {titles.name(bit)}
                         </AText>

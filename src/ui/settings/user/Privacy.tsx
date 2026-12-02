@@ -1,65 +1,24 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { forgetMediaPlayers, setAlwaysLoadMediaPlayers, usePlayerConsent } from "@/chat/rich/playerConsent";
 import { useClient } from "@/client/ClientProvider";
-import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
+
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
 
 import { directMessagesFriendsOnly } from "../accountLogic";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
-import { PickerSheet } from "../server/controls";
+import { PickerSheet, SelectField } from "../server/controls";
 import { AccountRow, RowButton } from "./Account";
-import {
-  type DmPrivacy,
-  type FriendRequestPrivacy,
-  type GroupPrivacy,
-  PRIVACY_DEFAULTS,
-  type Privacy,
-  type PrivacyAudience,
-  hasNewerPrivacy,
-  optimisticPrivacy,
-} from "./privacyModel";
+import {type DmPrivacy, type FriendRequestPrivacy, type GroupPrivacy, PRIVACY_DEFAULTS, type Privacy, type PrivacyAudience, hasNewerPrivacy, optimisticPrivacy} from "./privacyModel";
 
 type Picking = "dm" | "friends" | "groups" | "profile" | "mutuals" | null;
 
-/** A select under a row's text (web FloatingSelect on a phone) */
-function SelectBox({ label, value, onPress, disabled, testID }: { label: string; value: string; onPress: () => void; disabled?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="combobox"
-      accessibilityLabel={`${label}: ${value}`}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={{
-        minHeight: 44,
-        borderRadius: radius.md,
-        backgroundColor: palette.frame,
-        borderWidth: 1,
-        borderColor: palette.fieldBorder,
-        paddingStart: 12,
-        paddingEnd: 12,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        opacity: disabled ? 0.5 : 1,
-      }}
-    >
-      <AText variant="bodyTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
-        {value}
-      </AText>
-      <Icon name="caret-down" size="md" color={palette.muted} />
-    </Pressable>
-  );
+/** A select under a row's text (web FloatingSelect on a phone): the kit SelectField */
+function SelectBox(props: { label: string; value: string; onPress: () => void; disabled?: boolean; testID?: string }) {
+  return <SelectField {...props} />;
 }
 
 /**
