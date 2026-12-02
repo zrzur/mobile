@@ -7295,6 +7295,10 @@ msgstr "Masquer"
 msgid "Hide details"
 msgstr "Masquer les détails"
 
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Hide others"
+msgstr "Masquer les autres"
+
 #: src/ui/auth/parts.tsx
 msgid "Hide password"
 msgstr "Masquer le mot de passe"
@@ -14431,6 +14435,10 @@ msgstr "Afficher les notifications quand l'app est ouverte ou en arrière-plan."
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "Afficher sur mon profil"
+
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Show others"
+msgstr "Afficher les autres"
 
 #: src/ui/auth/parts.tsx
 msgid "Show password"

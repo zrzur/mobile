@@ -7295,6 +7295,10 @@ msgstr "隐藏"
 msgid "Hide details"
 msgstr "隐藏详情"
 
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Hide others"
+msgstr "隐藏其他人"
+
 #: src/ui/auth/parts.tsx
 msgid "Hide password"
 msgstr "隐藏密码"
@@ -14431,6 +14435,10 @@ msgstr "应用打开或在后台运行时显示通知。"
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "显示在我的资料中"
+
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Show others"
+msgstr "显示其他人"
 
 #: src/ui/auth/parts.tsx
 msgid "Show password"

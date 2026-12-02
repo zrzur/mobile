@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { FlashList } from "@shopify/flash-list";
-import { ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -37,16 +37,37 @@ function tileBoxes(count: number, width: number): TileBox[] {
  * speaking flag, so audio levels never re-render the grid.
  */
 export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined; onOpen?: (id: string) => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
   const { width, onLayout } = usePaneWidth();
   const tiles = useStore(callStore, (s) => s.tiles);
   const status = useStore(callStore, (s) => s.status);
   // before the room is joined: you alone, so the screen is never empty
-  const list: Tile[] = tiles.length ? tiles : selfId ? [{ id: selfId, local: true, camera: false, screen: false, micMuted: false }] : [];
+  const all: Tile[] = tiles.length ? tiles : selfId ? [{ id: selfId, local: true, camera: false, screen: false, micMuted: false }] : [];
+  // "Hide others" (web CallFocus): only people with a camera or a shared screen, when there are both kinds
+  const [hideOthers, setHideOthers] = useState(false);
+  const withVideo = all.filter((tile) => tile.camera || tile.screen);
+  const mixed = withVideo.length > 0 && withVideo.length < all.length;
+  const list = hideOthers && mixed ? withVideo : all;
   const byId = new Map(list.map((tile) => [tile.id, tile]));
   const order = tileOrder(
     list.map((tile) => tile.id),
     selfId,
   );
+  const othersToggle = mixed ? (
+    <Pressable
+      testID="voice-hide-others"
+      accessibilityRole="button"
+      accessibilityState={{ selected: hideOthers }}
+      onPress={() => setHideOthers((on) => !on)}
+      style={({ pressed }) => ({ alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: 14, marginBottom: 6, borderRadius: radius.full, backgroundColor: pressed ? palette.navHover : palette.overlayScrim })}
+    >
+      <Icon name={hideOthers ? "users" : "video-camera"} size="md" color={palette.onOverlay} />
+      <AText variant="small" weight="semibold" color={palette.onOverlay}>
+        {hideOthers ? t`Show others` : t`Hide others`}
+      </AText>
+    </Pressable>
+  ) : null;
   // a big room (up to ~99 people): one size for all, in a list that draws only the tiles on
   // screen, so the phone never holds every camera and avatar at once
   if (order.length >= BIG_ROOM && width > 0) {
@@ -54,6 +75,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
     const box = bigRoomTile(width);
     return (
       <View testID="voice-grid" onLayout={onLayout} style={{ flex: 1 }}>
+        {othersToggle}
         <FlashList
           data={order}
           numColumns={columns}
@@ -71,6 +93,8 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
   const boxes = tileBoxes(order.length, width);
 
   return (
+    <View style={{ flex: 1 }}>
+    {othersToggle}
     <ScrollView
       testID="voice-grid"
       onLayout={onLayout}
@@ -81,6 +105,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
         return <ParticipantTile key={id} tile={tile} box={boxes[index]} connecting={status !== "connected"} onOpen={onOpen} />;
       })}
     </ScrollView>
+    </View>
   );
 }
 

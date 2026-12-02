@@ -7295,6 +7295,10 @@ msgstr "إخفاء"
 msgid "Hide details"
 msgstr "أخفِ التفاصيل"
 
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Hide others"
+msgstr "إخفاء الآخرين"
+
 #: src/ui/auth/parts.tsx
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
@@ -14431,6 +14435,10 @@ msgstr "إظهار الإشعارات والتطبيق مفتوح أو في ال
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "اعرضه في ملفي الشخصي"
+
+#: src/voice/ui/ParticipantGrid.tsx
+msgid "Show others"
+msgstr "إظهار الآخرين"
 
 #: src/ui/auth/parts.tsx
 msgid "Show password"
