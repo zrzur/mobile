@@ -154,6 +154,13 @@ msgstr "{0} becomes the owner and can remove you. Type the server name to confir
 msgid "{0} can join now."
 msgstr "{0} can join now."
 
+#. placeholder {0}: report.categories
+#. placeholder {1}: report.channels
+#. placeholder {2}: report.roles
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "{0} categories, {1} channels and {2} roles are in place."
+msgstr "{0} categories, {1} channels and {2} roles are in place."
+
 #. placeholder {0}: vibeText(mood)
 #: src/ui/designs/Wall.tsx
 msgid "{0} collection"
@@ -858,6 +865,14 @@ msgstr "A copy of your data"
 msgid "A creator's design"
 msgstr "A creator's design"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "A DNS TXT record"
+msgstr "A DNS TXT record"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "A file on the website"
+msgstr "A file on the website"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "a former member"
 msgstr "a former member"
@@ -903,6 +918,10 @@ msgstr "A member who left"
 msgid "A message from the Zrzur team"
 msgstr "A message from the Zrzur team"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "A new check found the conditions are no longer met."
+msgstr "A new check found the conditions are no longer met."
+
 #: src/ui/app/PhoneTabs.tsx
 msgid "A new version of Zrzur is ready"
 msgstr "A new version of Zrzur is ready"
@@ -914,6 +933,14 @@ msgstr "A notice of illegal content."
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A one-off badge."
 msgstr "A one-off badge."
+
+#: src/ui/settings/programs/ProgramChecklist.tsx
+msgid "a person checks it"
+msgstr "a person checks it"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "A person on the team looks for the code on your channel after you send the application."
+msgstr "A person on the team looks for the code on your channel after you send the application."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
@@ -938,6 +965,10 @@ msgstr "A report from another person."
 #: src/ui/settings/user/Feedback.tsx
 msgid "A reviewer asked:"
 msgstr "A reviewer asked:"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "A reviewer found your code on the channel"
+msgstr "A reviewer found your code on the channel"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "A role"
@@ -1295,6 +1326,11 @@ msgstr "Add a sound"
 msgid "Add a tag"
 msgstr "Add a tag"
 
+#. placeholder {0}: ownership.record_name
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Add a TXT record named {0} with this value:"
+msgstr "Add a TXT record named {0} with this value:"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Add an answer"
 msgstr "Add an answer"
@@ -1314,6 +1350,14 @@ msgstr "Add at least one word or phrase."
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Add at least two answers."
 msgstr "Add at least two answers."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Add at most five links."
+msgstr "Add at most five links."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Add at most ten links to works."
+msgstr "Add at most ten links to works."
 
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/profile/ProfileCard.tsx
@@ -1407,6 +1451,10 @@ msgstr "Add sound"
 msgid "Add tag"
 msgstr "Add tag"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Add the address of your channel first."
+msgstr "Add the address of your channel first."
+
 #: src/ui/designs/DesignSheet.tsx
 msgid "Add to favourites"
 msgstr "Add to favourites"
@@ -1485,6 +1533,14 @@ msgstr "added the sound {name}"
 msgid "Address of {freshName}"
 msgstr "Address of {freshName}"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Address of the channel or profile"
+msgstr "Address of the channel or profile"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Address of the template text"
+msgstr "Address of the template text"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Address or documents"
 msgstr "Address or documents"
@@ -1530,6 +1586,10 @@ msgctxt "search filter"
 msgid "After"
 msgstr "After"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "After a refusal, a new application has to wait."
+msgstr "After a refusal, a new application has to wait."
+
 #: src/ui/events/EventEditor.tsx
 msgid "After it, people join a waiting list in order."
 msgstr "After it, people join a waiting list in order."
@@ -1542,6 +1602,11 @@ msgstr "After the Rain"
 #: src/ui/settings/server/Channels.tsx
 msgid "Age-restricted"
 msgstr "Age-restricted"
+
+#. placeholder {0}: report.mature_channels
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Age-restricted channels stay age-restricted and follow Zrzur's age rules: {0}"
+msgstr "Age-restricted channels stay age-restricted and follow Zrzur's age rules: {0}"
 
 #: src/ui/server/ServerInfo.tsx
 msgid "Age-restricted server"
@@ -1778,6 +1843,14 @@ msgstr "Announcement channel"
 msgid "announcements"
 msgstr "announcements"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Another platform"
+msgstr "Another platform"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Another reason, written below."
+msgstr "Another reason, written below."
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answer"
 msgstr "Answer"
@@ -1828,6 +1901,10 @@ msgstr "Answers"
 msgid "Answers to what new members ask most."
 msgstr "Answers to what new members ask most."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Anti-spam, anti-raid or account-security measures are missing."
+msgstr "Anti-spam, anti-raid or account-security measures are missing."
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "Anyone"
 msgstr "Anyone"
@@ -1868,10 +1945,12 @@ msgstr "App"
 msgid "App theme"
 msgstr "App theme"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appeal"
 msgstr "Appeal"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appeal accepted"
 msgstr "Appeal accepted"
@@ -1880,9 +1959,21 @@ msgstr "Appeal accepted"
 msgid "Appeal declined"
 msgstr "Appeal declined"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Appeal not accepted"
+msgstr "Appeal not accepted"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appeal pending"
 msgstr "Appeal pending"
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Appeal sent"
+msgstr "Appeal sent"
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Appeal the decision"
+msgstr "Appeal the decision"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appealing doesn't lift anything by itself. A person looks at the decision again; where we can, it is someone other than the person who made it."
@@ -1903,9 +1994,19 @@ msgstr "Application"
 msgid "Apply"
 msgstr "Apply"
 
+#. placeholder {0}: words.date(a.reapply_after)
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Apply again from {0}"
+msgstr "Apply again from {0}"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Apply as a partner; the Zrzur team reviews every application against the partner criteria."
 msgstr "Apply as a partner; the Zrzur team reviews every application against the partner criteria."
+
+#. placeholder {0}: words.program(program)
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Apply for {0}"
+msgstr "Apply for {0}"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Applying…"
@@ -1918,6 +2019,10 @@ msgstr "Approve"
 #: src/ui/settings/permissions.ts
 msgid "Approve or reject people who ask to join a private server"
 msgstr "Approve or reject people who ask to join a private server"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Approved"
+msgstr "Approved"
 
 #: src/chat/interactions/MessageApps.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -2013,6 +2118,10 @@ msgstr "Aries"
 msgid "Arrangement"
 msgstr "Arrangement"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Art"
+msgstr "Art"
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Art & Creativity"
@@ -2072,6 +2181,19 @@ msgstr "Assign lower-ranked roles to lower-ranking members"
 msgid "Assign roles"
 msgstr "Assign roles"
 
+#. placeholder {0}: count(needed)
+#: src/ui/settings/programs/useProgramText.ts
+msgid "At least {0} real followers on that one platform"
+msgstr "At least {0} real followers on that one platform"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "At least {needed} days of active publishing"
+msgstr "At least {needed} days of active publishing"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "At least {needed} substantial original works in the last 90 days, or a regular livestream schedule"
+msgstr "At least {needed} substantial original works in the last 90 days, or a regular livestream schedule"
+
 #: src/ui/settings/server/Roles.tsx
 msgid "At or above your highest role: only someone higher can change it."
 msgstr "At or above your highest role: only someone higher can change it."
@@ -2102,6 +2224,10 @@ msgstr "Aurora"
 #: src/ui/settings/user/Account.tsx
 msgid "Authenticator app"
 msgstr "Authenticator app"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Authenticity: the review found signs of bought followers or coordinated fake engagement."
+msgstr "Authenticity: the review found signs of bought followers or coordinated fake engagement."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Automated tools"
@@ -2352,6 +2478,12 @@ msgstr "Beta version: some things may still change."
 msgid "Beta Veteran"
 msgstr "Beta Veteran"
 
+#. placeholder {0}: report.over_limit_channels
+#. placeholder {1}: report.over_limit_roles
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Beyond what one server holds here and left out: {0} channels, {1} roles"
+msgstr "Beyond what one server holds here and left out: {0} channels, {1} roles"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Big Community"
 msgstr "Big Community"
@@ -2534,6 +2666,14 @@ msgstr "Bug reports"
 msgid "Bug tracker"
 msgstr "Bug tracker"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Build the server"
+msgstr "Build the server"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Building…"
+msgstr "Building…"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Builds Zrzur itself."
 msgstr "Builds Zrzur itself."
@@ -2577,6 +2717,10 @@ msgstr "Buttons"
 #: src/ui/designs/Wall.tsx
 msgid "by <0>{0}</0>"
 msgstr "by <0>{0}</0>"
+
+#: src/ui/settings/programs/VerifiedServerSection.tsx
+msgid "By application, reviewed by the Zrzur team: at least 10,000 genuine human members, 180 days, and proven ownership of the official website (DNS or website check)."
+msgstr "By application, reviewed by the Zrzur team: at least 10,000 genuine human members, 180 days, and proven ownership of the official website (DNS or website check)."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -2698,6 +2842,7 @@ msgstr "Can't see this channel"
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 #: src/ui/settings/MfaFlow.tsx
 #: src/ui/settings/parts.tsx
+#: src/ui/settings/programs/ApplicationsSection.tsx
 #: src/ui/settings/server/Overview.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/server/Soundboard.tsx
@@ -2825,10 +2970,15 @@ msgid "Cat Parade"
 msgstr "Cat Parade"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Categories"
 msgstr "Categories"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
+msgstr "Categories, text and voice channels, topics, order, roles and colours. Permissions as closely as Zrzur can match them."
 
 #: src/app/(app)/discover/[id].tsx
 #: src/ui/discover/BotDetail.tsx
@@ -3059,6 +3209,7 @@ msgstr "Channel slowmode"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -3080,6 +3231,11 @@ msgstr "Channels here that are hidden from you: {hidden}"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Channels in this category"
 msgstr "Channels in this category"
+
+#. placeholder {0}: listed(report.skipped_channels)
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Channels of a kind Zrzur can't build: {0}"
+msgstr "Channels of a kind Zrzur can't build: {0}"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Channels of posts with a title and tags in this server."
@@ -3126,6 +3282,15 @@ msgstr "Chat"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
 msgstr "Check again"
+
+#: src/ui/settings/programs/VerifiedServerSection.tsx
+#: src/ui/settings/user/profile-badges.tsx
+msgid "Check and apply"
+msgstr "Check and apply"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Check now"
+msgstr "Check now"
 
 #: src/auth/age.ts
 msgid "Check the month and year of birth."
@@ -3304,6 +3469,14 @@ msgstr "Choose one or more answers"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Choose text and background colours with at least 4.5:1 contrast."
 msgstr "Choose text and background colours with at least 4.5:1 contrast."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Choose the kind of content you make."
+msgstr "Choose the kind of content you make."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Choose the platform of your channel."
+msgstr "Choose the platform of your channel."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Choose the role this answer gives."
@@ -3570,6 +3743,14 @@ msgstr "Colours, layout, welcome text, buttons and questions of the lobby."
 msgid "Columns at Dusk"
 msgstr "Columns at Dusk"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Comedy and entertainment"
+msgstr "Comedy and entertainment"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Comes over"
+msgstr "Comes over"
+
 #: src/ui/settings/user/Feather.tsx
 msgid "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
 msgstr "Comes with your Zrzur Staff badge. Free, nothing to pay and nothing renews."
@@ -3598,6 +3779,10 @@ msgstr "Commands"
 #: src/ui/settings/server/Apps.tsx
 msgid "Commands and who can use them"
 msgstr "Commands and who can use them"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Commentary"
+msgstr "Commentary"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Commonly flagged words"
@@ -3736,6 +3921,10 @@ msgstr "Confirm new password"
 msgid "Confirm on Battle.net"
 msgstr "Confirm on Battle.net"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Confirm that you may represent it before you send."
+msgstr "Confirm that you may represent it before you send."
+
 #. placeholder {0}: number(days)
 #: src/ui/settings/user/Connections.tsx
 msgid "Confirm within {0} days"
@@ -3804,6 +3993,10 @@ msgstr "Connection lost. Reconnecting…"
 msgid "Connections"
 msgstr "Connections"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Consistency: the channel rests on one viral upload rather than regular work."
+msgstr "Consistency: the channel rests on one viral upload rather than regular work."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
 msgid "Contact support"
@@ -3812,6 +4005,10 @@ msgstr "Contact support"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Contact support for more information."
 msgstr "Contact support for more information."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Content Creator"
+msgstr "Content Creator"
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Content marked as mature needs an age check that Zrzur doesn't offer yet, so it is closed for everyone."
@@ -3831,6 +4028,7 @@ msgstr "Content shared without the owner's permission"
 #: src/chat/overlays.ts
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/onboarding/AgeGate.tsx
+#: src/ui/settings/programs/ApplicationsSection.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Continue"
 msgstr "Continue"
@@ -3851,6 +4049,28 @@ msgstr "Continue to Steam"
 msgid "Contribute a language"
 msgstr "Contribute a language"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Control held back"
+msgstr "Control held back"
+
+#. placeholder {0}: ownership.domain
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Control of {0} is proven."
+msgstr "Control of {0} is proven."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Control of the named website, domain or account was not proven."
+msgstr "Control of the named website, domain or account was not proven."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Control of the official website or domain is proven"
+msgstr "Control of the official website or domain is proven"
+
+#. placeholder {0}: listed(report.held_back)
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
+msgstr "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
+
 #: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
@@ -3868,6 +4088,7 @@ msgstr "Cool graphite panels for long sessions. Same raspberry actions and pink 
 #: src/chat/outbox/OutboxRow.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/discover/BotDetail.tsx
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/server/ServerInfo.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -3884,11 +4105,18 @@ msgstr "Copied!"
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/chat/MessageSheet.tsx
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/server/ServerInfo.tsx
+#: src/ui/settings/programs/ProgramSheet.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Copy"
 msgstr "Copy"
+
+#: src/ui/invite/CreateServer.tsx
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Copy a server setup"
+msgstr "Copy a server setup"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Copy address"
@@ -3959,6 +4187,10 @@ msgstr "Copy text"
 msgid "Copy the ID of a user, message, channel or server."
 msgstr "Copy the ID of a user, message, channel or server."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Copy the link and paste it here."
+msgstr "Copy the link and paste it here."
+
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/ProfileView.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -3970,6 +4202,10 @@ msgstr "Copy user ID"
 #: src/ui/profile/ProfileView.tsx
 msgid "Copy username"
 msgstr "Copy username"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Copy your server's channels and roles from Discord"
+msgstr "Copy your server's channels and roles from Discord"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Copyright"
@@ -4208,6 +4444,10 @@ msgstr "created role {role}"
 msgid "created webhook {name} in {channel}"
 msgstr "created webhook {name} in {channel}"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Creative production"
+msgstr "Creative production"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Creator"
 msgstr "Creator"
@@ -4330,9 +4570,21 @@ msgstr "Date format"
 msgid "Daylight"
 msgstr "Daylight"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Days active: {value} of {needed}"
+msgstr "Days active: {value} of {needed}"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Days in your time ({time_zone}). Updated every hour."
 msgstr "Days in your time ({time_zone}). Updated every hour."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Days since the bot was made: {value} of {needed}"
+msgstr "Days since the bot was made: {value} of {needed}"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Days since the server was made: {value} of {needed}"
+msgstr "Days since the server was made: {value} of {needed}"
 
 #. js-lingui-explicit-id
 #: src/chat/time.ts
@@ -4362,6 +4614,11 @@ msgstr "Deafened"
 #: src/ui/invite/CreateServer.tsx
 msgid "Decide later"
 msgstr "Decide later"
+
+#. placeholder {0}: words.date(a.decided_at)
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Decided {0}"
+msgstr "Decided {0}"
 
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
@@ -4651,6 +4908,10 @@ msgstr "Deny"
 msgid "Describe what happened. Don't paste private information you don't need to share."
 msgstr "Describe what happened. Don't paste private information you don't need to share."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Describe your livestream schedule in at most 500 characters."
+msgstr "Describe your livestream schedule in at most 500 characters."
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Overview.tsx
@@ -4911,6 +5172,10 @@ msgstr "Does not follow {categoryTitle}"
 msgid "Does not repeat"
 msgstr "Does not repeat"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Domain"
+msgstr "Domain"
+
 #: src/chat/ChatOverlays.tsx
 msgid "Don't ask me again for "
 msgstr "Don't ask me again for "
@@ -4931,6 +5196,7 @@ msgstr "Don't notify others that you've left"
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
+#: src/ui/settings/programs/ProgramSheet.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/Webhooks.tsx
@@ -4954,6 +5220,10 @@ msgstr "Download"
 #: src/chat/rich/TextPreview.tsx
 msgid "Download the file to read all of it."
 msgstr "Download the file to read all of it."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Draft"
+msgstr "Draft"
 
 #: src/ui/events/EventCard.tsx
 msgctxt "scheduled events"
@@ -5167,6 +5437,7 @@ msgid "edited webhook {name}"
 msgstr "edited webhook {name}"
 
 #: src/ui/discover/labels.ts
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Education"
 msgstr "Education"
@@ -5182,6 +5453,10 @@ msgstr "Effective <0/> (<1/>)"
 #: src/ui/designs/labels.ts
 msgid "Effects"
 msgstr "Effects"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Effort: the works show little real effort, for example repetitive content made to collect views."
+msgstr "Effort: the works show little real effort, for example repetitive content made to collect views."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Elegant"
@@ -5301,6 +5576,10 @@ msgstr "End poll"
 msgid "End poll now?"
 msgstr "End poll now?"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Ended"
+msgstr "Ended"
+
 #: src/ui/settings/auditText.ts
 msgid "ended {user}'s timeout"
 msgstr "ended {user}'s timeout"
@@ -5330,6 +5609,10 @@ msgstr "Ends {ends}"
 #: src/ui/settings/user/profile-labels.ts
 msgid "England"
 msgstr "England"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Enter a domain name such as example.com, without https:// or a path."
+msgstr "Enter a domain name such as example.com, without https:// or a path."
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "Enter a new name for this session"
@@ -5711,6 +5994,10 @@ msgstr "Fill in \"{0}\"."
 msgid "Fill in \"{label}\"."
 msgstr "Fill in \"{label}\"."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Film"
+msgstr "Film"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Filter by action"
 msgstr "Filter by action"
@@ -5885,6 +6172,12 @@ msgstr "Follow device"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Follow the category?"
 msgstr "Follow the category?"
+
+#. placeholder {0}: count(value)
+#. placeholder {1}: count(needed)
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Followers the reviewer saw: {0} of {1}"
+msgstr "Followers the reviewer saw: {0} of {1}"
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Follows {categoryTitle}"
@@ -6168,6 +6461,7 @@ msgid "Games from Steam"
 msgstr "Games from Steam"
 
 #: src/ui/discover/labels.ts
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
@@ -6219,6 +6513,10 @@ msgstr "Generate"
 msgid "Generating invite…"
 msgstr "Generating invite…"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Genuine human members: {value} of {needed}"
+msgstr "Genuine human members: {value} of {needed}"
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Geometric"
 msgstr "Geometric"
@@ -6226,6 +6524,14 @@ msgstr "Geometric"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Geometric bloom"
 msgstr "Geometric bloom"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Get a code"
+msgstr "Get a code"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Get a new code"
+msgstr "Get a new code"
 
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
@@ -6305,6 +6611,10 @@ msgstr "Give the server to a member. You stay a member."
 msgid "Give the server to someone else, or delete it."
 msgstr "Give the server to someone else, or delete it."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Give the template a name and press <0>Generate Template</0>."
+msgstr "Give the template a name and press <0>Generate Template</0>."
+
 #: src/ui/settings/user/Feather.tsx
 msgid "Give wing"
 msgstr "Give wing"
@@ -6376,6 +6686,10 @@ msgstr "Go to server"
 #: src/ui/designs/packLabels.ts
 msgid "Goal Bounce"
 msgstr "Goal Bounce"
+
+#: src/ui/settings/user/Account.tsx
+msgid "Goes off again when the share ends, unless you turned it on yourself."
+msgstr "Goes off again when the share ends, unless you turned it on yourself."
 
 #: src/ui/events/EventAnswer.tsx
 #: src/ui/events/EventScreen.tsx
@@ -6739,6 +7053,14 @@ msgstr "Home"
 msgid "Home address or phone number"
 msgstr "Home address or phone number"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Honesty: systematic misleading clickbait, impersonation or false claims."
+msgstr "Honesty: systematic misleading clickbait, impersonation or false claims."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "How"
+msgstr "How"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "How do I get a role?"
 msgstr "How do I get a role?"
@@ -6786,6 +7108,10 @@ msgstr "I agree that Zrzur copies this and shows it on my profile, including any
 #: src/ui/invite/CreateServer.tsx
 msgid "I agree to <0>Zrzur's rules for server owners</0>"
 msgstr "I agree to <0>Zrzur's rules for server owners</0>"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "I may represent this and everything I write is true."
+msgstr "I may represent this and everything I write is true."
 
 #: src/chat/ChatOverlays.tsx
 msgid "I understand the consequences"
@@ -6912,7 +7238,12 @@ msgstr "In calls your voice is sent at a lower bitrate, and other people's camer
 msgid "In common"
 msgstr "In common"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "In Discord, open <0>Server Settings</0>, then <1>Server Templates</1>."
+msgstr "In Discord, open <0>Server Settings</0>, then <1>Server Templates</1>."
+
 #: src/ui/profile/ReportFlow.tsx
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/user/Feedback.tsx
 msgid "In review"
 msgstr "In review"
@@ -7099,6 +7430,11 @@ msgstr "It is at or above your highest role. Only someone higher can change it."
 #: src/ui/onboarding/AgeGate.tsx
 msgid "It is open to you because you stated that you are 18 or over. Zrzur does not verify ages."
 msgstr "It is open to you because you stated that you are 18 or over. Zrzur does not verify ages."
+
+#. placeholder {0}: words.date(ownership.expires_at)
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "It is shown only now and works until {0}."
+msgstr "It is shown only now and works until {0}."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "It learns your username, so it knows you may change these settings. You can remove it under Connected apps."
@@ -7350,10 +7686,19 @@ msgstr "Kick member"
 msgid "Kick members"
 msgstr "Kick members"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Kind of content"
+msgstr "Kind of content"
+
 #: src/ui/designs/GalleryScreen.tsx
 #: src/ui/designs/Screen.tsx
 msgid "Kinds of designs"
 msgstr "Kinds of designs"
+
+#. placeholder {0}: report.unmatched_permissions.length
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Kinds of permission Zrzur has no match for: {0}"
+msgstr "Kinds of permission Zrzur has no match for: {0}"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Kinds of ticket"
@@ -7685,6 +8030,10 @@ msgstr "Links from new members"
 msgid "Links must start with https://"
 msgstr "Links must start with https://"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Links must start with https:// and point to a public website."
+msgstr "Links must start with https:// and point to a public website."
+
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "Links sent in this channel show here."
@@ -7696,6 +8045,10 @@ msgstr "Links that lead to phishing or harmful sites"
 #: src/ui/settings/server/Apps.tsx
 msgid "Links that let other services post."
 msgstr "Links that let other services post."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Links to at least 5 original works from the last 90 days, one per line"
+msgstr "Links to at least 5 original works from the last 90 days, one per line"
 
 #: src/app/(app)/discover.tsx
 msgid "List it from Server settings → Discover."
@@ -7750,6 +8103,10 @@ msgstr "Live now"
 #: src/ui/settings/user/Connections.tsx
 msgid "Live status updates by itself. Disconnecting deletes everything Zrzur copied from Twitch at once."
 msgstr "Live status updates by itself. Disconnecting deletes everything Zrzur copied from Twitch at once."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Livestreaming"
+msgstr "Livestreaming"
 
 #: src/chat/rich/SpecialEmbed.tsx
 msgid "Load"
@@ -8259,6 +8616,10 @@ msgstr "Media hidden by Zrzur Shield"
 msgid "Medium"
 msgstr "Medium"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Meeting the numbers only lets you apply. A person on the Zrzur team reviews every application. Zrzur is run by volunteers, so we can't promise when."
+msgstr "Meeting the numbers only lets you apply. A person on the Zrzur team reviews every application. Zrzur is run by volunteers, so we can't promise when."
+
 #: src/ui/designs/packLabels.ts
 msgid "Melody"
 msgstr "Melody"
@@ -8581,6 +8942,10 @@ msgstr "Messages you asked to be reminded of."
 msgid "Messages, images, GIFs and links"
 msgstr "Messages, images, GIFs and links"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+msgstr "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
+
 #: src/ui/settings/permissions.ts
 msgid "Messaging"
 msgstr "Messaging"
@@ -8737,6 +9102,10 @@ msgstr "Moonlit Roofs"
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "More"
 msgstr "More"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "More information needed"
+msgstr "More information needed"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "More like this"
@@ -8934,6 +9303,10 @@ msgstr "Name A–Z"
 msgid "Name of the entry"
 msgstr "Name of the entry"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Name of the platform"
+msgstr "Name of the platform"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Name of the rooms"
 msgstr "Name of the rooms"
@@ -8956,6 +9329,11 @@ msgstr "Nameplate"
 #: src/ui/designs/labels.ts
 msgid "Nameplates"
 msgstr "Nameplates"
+
+#. placeholder {0}: report.shortened.length
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Names longer than {NAME_LIMIT} characters were shortened: {0}"
+msgstr "Names longer than {NAME_LIMIT} characters were shortened: {0}"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
@@ -8986,6 +9364,10 @@ msgstr "Never"
 #: src/ui/settings/server/Members.tsx
 msgid "Never expires"
 msgstr "Never expires"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Never send identity documents. Only you and the reviewers see what you write here; it is never published, and it is deleted 90 days after the final decision."
+msgstr "Never send identity documents. Only you and the reviewers see what you write here; it is never published, and it is deleted 90 days after the final decision."
 
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/discover.tsx
@@ -9059,6 +9441,14 @@ msgstr "New members land in"
 msgid "New members shown"
 msgstr "New members shown"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "New members still here after their first week: {value}% of {needed}%"
+msgstr "New members still here after their first week: {value}% of {needed}%"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "New members still here after their first week: not enough joins yet, a person checks it"
+msgstr "New members still here after their first week: not enough joins yet, a person checks it"
+
 #: src/notifications/content.ts
 #: src/notifications/NotificationsController.tsx
 msgid "New message"
@@ -9131,6 +9521,11 @@ msgstr "News channel"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Next"
 msgstr "Next"
+
+#. placeholder {0}: words.date(a.next_review_at)
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Next check around {0}"
+msgstr "Next check around {0}"
 
 #: src/ui/designs/Mirror.tsx
 msgid "Nice new look, by the way."
@@ -9335,6 +9730,10 @@ msgstr "No level yet"
 msgid "No limit"
 msgstr "No limit"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "No link? Paste the template text instead"
+msgstr "No link? Paste the template text instead"
+
 #: src/ui/search/FindsList.tsx
 msgid "No links yet"
 msgstr "No links yet"
@@ -9495,6 +9894,10 @@ msgstr "No sounds yet."
 msgid "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
 msgstr "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "No sudden burst of joins or new accounts"
+msgstr "No sudden burst of joins or new accounts"
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "No suggestions match. You can still type a value."
 msgstr "No suggestions match. You can still type a value."
@@ -9603,6 +10006,10 @@ msgstr "Not a bug"
 msgid "Not added"
 msgstr "Not added"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Not approved"
+msgstr "Not approved"
+
 #: src/ui/settings/user/Privacy.tsx
 msgid "Not available on this server yet."
 msgstr "Not available on this server yet."
@@ -9610,6 +10017,10 @@ msgstr "Not available on this server yet."
 #: src/ui/settings/server/Safety.tsx
 msgid "Not checked"
 msgstr "Not checked"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Not every line of the checklist is met yet."
+msgstr "Not every line of the checklist is met yet."
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Not in the program"
@@ -9684,6 +10095,10 @@ msgstr "Nothing changes unless you confirm. If you didn't ask Zrzur for this, de
 #: src/ui/settings/server/Insights.tsx
 msgid "Nothing counted yet. Joins show at once, messages within an hour."
 msgstr "Nothing counted yet. Joins show at once, messages within an hour."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Nothing exists yet. Check it, then build."
+msgstr "Nothing exists yet. Check it, then build."
 
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/settings/server/ServerSettingsPanes.tsx
@@ -9931,6 +10346,10 @@ msgstr "On. When many people join at once, the first ten of each minute are welc
 msgid "Once it's deleted, there's no going back."
 msgstr "Once it's deleted, there's no going back."
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "One channel or profile on one platform: followers on different platforms are not added together. Any kind of legitimate content counts; a genre is never a reason to refuse."
+msgstr "One channel or profile on one platform: followers on different platforms are not added together. Any kind of legitimate content counts; a genre is never a reason to refuse."
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "One line under the server name. Empty: the server description."
 msgstr "One line under the server name. Empty: the server description."
@@ -9980,6 +10399,10 @@ msgstr "Online now"
 #: src/ui/settings/user/Privacy.tsx
 msgid "Online status"
 msgstr "Online status"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Only copy a server you run or have permission to copy."
+msgstr "Only copy a server you run or have permission to copy."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Only for the Zrzur team; it is never requested or bought."
@@ -10068,6 +10491,14 @@ msgstr "Only the invited people see this event."
 #: src/ui/events/EventScreen.tsx
 msgid "Only the organisers see the names."
 msgstr "Only the organisers see the names."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Only the owner of a bot can apply. You don't own a bot yet."
+msgstr "Only the owner of a bot can apply. You don't own a bot yet."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Only the owner of a server can apply. You don't own a server yet."
+msgstr "Only the owner of a server can apply. You don't own a server yet."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Only the owner of the server can change how it appears in Discover."
@@ -10261,6 +10692,18 @@ msgstr "Open the chat"
 msgid "Open the official page: {0}"
 msgstr "Open the official page: {0}"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Open the server"
+msgstr "Open the server"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Open the template's address in your browser, copy all the text on that page and paste it here."
+msgstr "Open the template's address in your browser, copy all the text on that page and paste it here."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Open this address in your browser, copy all the text on that page and paste it here."
+msgstr "Open this address in your browser, copy all the text on that page and paste it here."
+
 #: src/ui/threads/ThreadChip.tsx
 msgid "Open thread"
 msgstr "Open thread"
@@ -10307,6 +10750,10 @@ msgstr "Or send an invite link to a friend"
 msgid "Or start ready-made"
 msgstr "Or start ready-made"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Or, if you stream: your regular livestream schedule"
+msgstr "Or, if you stream: your regular livestream schedule"
+
 #: src/ui/designs/packLabels.ts
 msgid "Orange Slice"
 msgstr "Orange Slice"
@@ -10331,6 +10778,14 @@ msgstr "Organisers only"
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "Original"
 msgstr "Original"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Original works in the last 90 days: {value} of {needed}"
+msgstr "Original works in the last 90 days: {value} of {needed}"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Originality: most of the work is reposted or copied without an original contribution."
+msgstr "Originality: most of the work is reposted or copied without an original contribution."
 
 #: src/ui/designs/packLabels.ts
 msgid "Orontes Ring"
@@ -10514,6 +10969,10 @@ msgstr "Past badges"
 msgid "Paste image"
 msgstr "Paste image"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Paste your template link first."
+msgstr "Paste your template link first."
+
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/viewer/MediaPlayers.tsx
@@ -10641,6 +11100,11 @@ msgstr "Permissions available when no role overrides apply"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Permissions come from the category. Changing one here stops following it."
 msgstr "Permissions come from the category. Changing one here stops following it."
+
+#. placeholder {0}: report.member_overrides
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Permissions set for single members: {0}"
+msgstr "Permissions set for single members: {0}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Personal greeting"
@@ -10888,6 +11352,10 @@ msgstr "Plan game nights and meetups; an Events row shows for everyone."
 msgid "Planet Rings"
 msgstr "Planet Rings"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Platform"
+msgstr "Platform"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Platform Moderator"
 msgstr "Platform Moderator"
@@ -11099,6 +11567,7 @@ msgstr "Privacy Policy: linked accounts"
 msgid "Privacy violation"
 msgstr "Privacy violation"
 
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Private"
@@ -11196,6 +11665,10 @@ msgstr "Promoted"
 msgid "Pronouns"
 msgstr "Pronouns"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Prove you control the official domain"
+msgstr "Prove you control the official domain"
+
 #: src/auth/errorText.ts
 msgid "Provided email or password is wrong."
 msgstr "Provided email or password is wrong."
@@ -11207,6 +11680,10 @@ msgstr "Public"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Public community"
 msgstr "Public community"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Public links, one per line (website, rules page)"
+msgstr "Public links, one per line (website, rules page)"
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -11249,6 +11726,19 @@ msgstr "Push notifications"
 #: src/voice/ui/StagePanel.tsx
 msgid "Put hand down"
 msgstr "Put hand down"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Put the code in your channel's description or a pinned post and leave it there until the team has decided. A person on the team looks for it; Zrzur never connects to the platform or reads your followers itself."
+msgstr "Put the code in your channel's description or a pinned post and leave it there until the team has decided. A person on the team looks for it; Zrzur never connects to the platform or reads your followers itself."
+
+#. placeholder {0}: ownership.file_url
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Put this value in a file at {0}:"
+msgstr "Put this value in a file at {0}:"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Quality criteria met: {value} of {needed}"
+msgstr "Quality criteria met: {value} of {needed}"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Quarantine"
@@ -11394,6 +11884,18 @@ msgstr "Read the Community Guidelines"
 #: src/ui/onboarding/RulesGate.tsx
 msgid "Read the rules"
 msgstr "Read the rules"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Read the template"
+msgstr "Read the template"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Read-only"
+msgstr "Read-only"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Reading…"
+msgstr "Reading…"
 
 #: src/ui/settings/user/MyData.tsx
 msgid "Ready"
@@ -12109,6 +12611,10 @@ msgstr "Review who asked to join."
 msgid "Reviewer's answer:"
 msgstr "Reviewer's answer:"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Reviews happen when a volunteer is free; there is no promised date. Only you and the reviewers see what you sent."
+msgstr "Reviews happen when a volunteer is free; there is no promised date. Only you and the reviewers see what you sent."
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Revoke access"
 msgstr "Revoke access"
@@ -12128,6 +12634,10 @@ msgstr "Rewind"
 #: src/ui/designs/packLabels.ts
 msgid "Ribbon and Bow"
 msgstr "Ribbon and Bow"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Rights: repeated infringement, stolen content or unauthorised reuploads."
+msgstr "Rights: repeated infringement, stolen content or unauthorised reuploads."
 
 #: src/ui/designs/packLabels.ts
 msgid "Ring Road"
@@ -12212,6 +12722,7 @@ msgstr "Role unavailable"
 msgid "Role: {roleName}"
 msgstr "Role: {roleName}"
 
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/server/ServerInfo.tsx
 #: src/ui/settings/server/assistantWords.ts
@@ -12266,6 +12777,10 @@ msgstr "Roles the rules skip"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Roles with No Overrides"
 msgstr "Roles with No Overrides"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Roles, highest first"
+msgstr "Roles, highest first"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Roles, mutual servers and the message box keep their place."
@@ -12386,6 +12901,10 @@ msgctxt "server-settings"
 msgid "Safety"
 msgstr "Safety"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Safety and legality: the content breaks the law or Zrzur's rules."
+msgstr "Safety and legality: the content breaks the law or Zrzur's rules."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Safety and reports"
@@ -12465,6 +12984,10 @@ msgstr "Save data"
 #: src/ui/notices/SaveDataOffer.tsx
 msgid "Save data is on. You can change it in Settings."
 msgstr "Save data is on. You can change it in Settings."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Save draft"
+msgstr "Save draft"
 
 #: src/ui/events/EventEditor.tsx
 msgctxt "event editor"
@@ -12861,9 +13384,14 @@ msgstr "Send an alert to"
 msgid "Send and react with custom emojis from other servers"
 msgstr "Send and react with custom emojis from other servers"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Send appeal"
 msgstr "Send appeal"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Send application"
+msgstr "Send application"
 
 #: src/chat/Composer.tsx
 msgid "Send as a file"
@@ -12963,11 +13491,14 @@ msgid "Sends your message in italics, as something you do."
 msgstr "Sends your message in italics, as something you do."
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/ui/settings/programs/useProgramText.ts
 msgid "Sent"
 msgstr "Sent"
 
 #. placeholder {0}: isolated(when)
+#. placeholder {0}: words.date(a.submitted_at)
 #: src/chat/forwarded/ForwardedFrame.tsx
+#: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Sent {0}"
 msgstr "Sent {0}"
 
@@ -12994,6 +13525,10 @@ msgstr "Sent in the next message"
 #: src/chat/MessageRow.tsx
 msgid "Sent multiple attachments"
 msgstr "Sent multiple attachments"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Sent. A volunteer on the team reviews it when they can; you will get a message with the decision and its reasons."
+msgstr "Sent. A volunteer on the team reviews it when they can; you will get a message with the decision and its reasons."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Serif"
@@ -13071,6 +13606,7 @@ msgid "Server muted"
 msgstr "Server muted"
 
 #: src/ui/invite/CreateServer.tsx
+#: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/server/Overview.tsx
 msgid "Server name"
 msgstr "Server name"
@@ -13119,6 +13655,10 @@ msgstr "Servers"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Servers and friends in common"
 msgstr "Servers and friends in common"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Servers that count: {value} of {needed}"
+msgstr "Servers that count: {value} of {needed}"
 
 #. placeholder {0}: s.length
 #: src/ui/profile/ProfileSections.tsx
@@ -13350,6 +13890,10 @@ msgstr "Show reminders"
 msgid "Show results"
 msgstr "Show results"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Show that the channel is yours"
+msgstr "Show that the channel is yours"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Show the Hijri date"
 msgstr "Show the Hijri date"
@@ -13571,6 +14115,10 @@ msgstr "Solid colour"
 msgid "Some channels here can be seen by people outside this category"
 msgstr "Some channels here can be seen by people outside this category"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Some information is missing to decide."
+msgstr "Some information is missing to decide."
+
 #: src/chat/interactions/errorText.ts
 msgid "Some of the values are not valid."
 msgstr "Some of the values are not valid."
@@ -13608,11 +14156,16 @@ msgstr "Someone who runs it will look at your request."
 msgid "Someone's address, documents or private images without consent"
 msgstr "Someone's address, documents or private images without consent"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Something changed meanwhile. Reload and try again."
+msgstr "Something changed meanwhile. Reload and try again."
+
 #: src/ui/settings/user/Profile.tsx
 msgid "Something cool about me..."
 msgstr "Something cool about me..."
 
 #: src/ui/profile/ReportFlow.tsx
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -13639,6 +14192,10 @@ msgstr "Something went wrong. Please contact support."
 #: src/auth/errorText.ts
 msgid "Something went wrong. Try again in a moment."
 msgstr "Something went wrong. Try again in a moment."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Something went wrong. Try again."
+msgstr "Something went wrong. Try again."
 
 #: src/auth/errorText.ts
 msgid "Something you entered isn't valid. Check it and try again."
@@ -13941,6 +14498,10 @@ msgstr "Status"
 #: src/ui/settings/user/Account.tsx
 msgid "Status text"
 msgstr "Status text"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Stays behind"
+msgstr "Stays behind"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam account"
@@ -14289,6 +14850,10 @@ msgstr "Taurus"
 msgid "Technology"
 msgstr "Technology"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Technology and programming"
+msgstr "Technology and programming"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Tell members by direct message"
 msgstr "Tell members by direct message"
@@ -14300,6 +14865,14 @@ msgstr "Tell us what you need and we will answer here."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Tell us what's wrong in your own words"
 msgstr "Tell us what's wrong in your own words"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Template link"
+msgstr "Template link"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Template text"
+msgstr "Template text"
 
 #: src/ui/settings/permissions.ts
 msgid "Temporarily prevent lower-ranking members from interacting"
@@ -14422,6 +14995,10 @@ msgstr "That was a lot at once. {seconds, plural, one {Try again in # second.} o
 msgid "That's everything for now."
 msgstr "That's everything for now."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The 30 days to appeal have passed."
+msgstr "The 30 days to appeal have passed."
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "The audit log couldn't be loaded"
 msgstr "The audit log couldn't be loaded"
@@ -14434,6 +15011,10 @@ msgstr "The beta is closed: ask to join and the team may invite you."
 msgid "The bot"
 msgstr "The bot"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot asks for permissions it does not need for what it does."
+msgstr "The bot asks for permissions it does not need for what it does."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "The bot did not answer. Type a value yourself."
 msgstr "The bot did not answer. Type a value yourself."
@@ -14441,6 +15022,14 @@ msgstr "The bot did not answer. Type a value yourself."
 #: src/chat/interactions/errorText.ts
 msgid "The bot did not respond in time."
 msgstr "The bot did not respond in time."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot has harmful commands, collects data it may not, or deceives people."
+msgstr "The bot has harmful commands, collects data it may not, or deceives people."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot is not suspended"
+msgstr "The bot is not suspended"
 
 #: src/chat/interactions/errorText.ts
 msgid "The bot is offline right now."
@@ -14450,10 +15039,30 @@ msgstr "The bot is offline right now."
 msgid "The bot leaves the server. Its role, its commands here and their rules go too. You can add it again later."
 msgstr "The bot leaves the server. Its role, its commands here and their rules go too. You can add it again later."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot processes user data but its privacy policy is missing or unclear."
+msgstr "The bot processes user data but its privacy policy is missing or unclear."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot was deleted."
+msgstr "The bot was deleted."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot was suspended."
+msgstr "The bot was suspended."
+
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/discover/BotDetail.tsx
 msgid "The bot will not be granted any permissions."
 msgstr "The bot will not be granted any permissions."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot's description is not clear or not accurate."
+msgstr "The bot's description is not clear or not accurate."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The bot's servers were inflated with servers that do not count."
+msgstr "The bot's servers were inflated with servers that do not count."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The bots in this server."
@@ -14471,6 +15080,10 @@ msgstr "The camera test can't run during a call."
 msgid "The channel and all of its messages"
 msgstr "The channel and all of its messages"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The channel has not been active for long enough."
+msgstr "The channel has not been active for long enough."
+
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "The channel's own permissions for everyone and for roles are removed and it uses the category's. Member overrides stay."
@@ -14479,6 +15092,10 @@ msgstr "The channel's own permissions for everyone and for roles are removed and
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "The channels and their categories."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The code was not found yet. DNS changes can take a while; try again later."
+msgstr "The code was not found yet. DNS changes can take a while; try again later."
 
 #: src/chat/interactions/CommandForm.tsx
 msgid "The command could not be used."
@@ -14544,6 +15161,10 @@ msgstr "The first page of your server: what it is about, what to do first and wh
 msgid "The flock"
 msgstr "The flock"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The follower number the team saw on that one platform is below the published minimum."
+msgstr "The follower number the team saw on that one platform is below the published minimum."
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "The form could not be sent."
 msgstr "The form could not be sent."
@@ -14592,6 +15213,10 @@ msgstr "The microphone test can't run during a call."
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
 msgstr "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The name or branding is not the entity's own."
+msgstr "The name or branding is not the entity's own."
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "The name, icon, banner and description come from your server's Overview settings."
 msgstr "The name, icon, banner and description come from your server's Overview settings."
@@ -14611,6 +15236,10 @@ msgstr "The newest message of your announcements."
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
 msgstr "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The numbers on the badge page are not met any more."
+msgstr "The numbers on the badge page are not met any more."
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -14676,6 +15305,10 @@ msgstr "The poll “{0}” ended: “{1}” won with {2} of {3}."
 msgid "The previews under this message will be removed for everyone. The link stays in the message."
 msgstr "The previews under this message will be removed for everyone. The link stays in the message."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The published criteria are met."
+msgstr "The published criteria are met."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "The reasons couldn't be loaded."
 msgstr "The reasons couldn't be loaded."
@@ -14712,9 +15345,21 @@ msgstr "The security check didn't work. Please try again."
 msgid "The server could not apply this voice change. Check the participant state before retrying."
 msgstr "The server could not apply this voice change. Check the participant state before retrying."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The server has no published rules, or they are too thin."
+msgstr "The server has no published rules, or they are too thin."
+
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "The server has not confirmed the voice change. Check the participant state before retrying."
 msgstr "The server has not confirmed the voice change. Check the participant state before retrying."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The server or bot exists"
+msgstr "The server or bot exists"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The server or bot has a new owner."
+msgstr "The server or bot has a new owner."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "The server owner and whoever manages channels or permissions see every category."
@@ -14723,6 +15368,10 @@ msgstr "The server owner and whoever manages channels or permissions see every c
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "The server owner sees every channel."
 msgstr "The server owner sees every channel."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The server was deleted."
+msgstr "The server was deleted."
 
 #: src/ui/settings/server/Wings.tsx
 msgid "The server's level and its perks."
@@ -14735,6 +15384,10 @@ msgstr "The server's name"
 #: src/ui/settings/server/Emoji.tsx
 msgid "The server's own emoji."
 msgstr "The server's own emoji."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The server's purpose is not clear from what the team saw."
+msgstr "The server's purpose is not clear from what the team saw."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
@@ -14752,9 +15405,41 @@ msgstr "The start time has passed. Choose a later time."
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "The strongest swear words; mild cursing is fine."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team could not confirm that the server officially represents the entity."
+msgstr "The team could not confirm that the server officially represents the entity."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team could not use a working feature of the bot."
+msgstr "The team could not use a working feature of the bot."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team did not find enough substantial original works in the last 90 days, or an equivalent regular livestream schedule."
+msgstr "The team did not find enough substantial original works in the last 90 days, or an equivalent regular livestream schedule."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team did not see active, accountable moderation."
+msgstr "The team did not see active, accountable moderation."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team found signs of bought members or fake activity."
+msgstr "The team found signs of bought members or fake activity."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team took the badge away."
+msgstr "The team took the badge away."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team took the mark away."
+msgstr "The team took the mark away."
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "The team will let you know when you are in."
 msgstr "The team will let you know when you are in."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
+msgstr "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The user appears to be too young for Zrzur"
@@ -14779,6 +15464,10 @@ msgstr "The Zrzur team confirmed who runs this server."
 msgid "The Zrzur team reviewed this bot."
 msgstr "The Zrzur team reviewed this bot."
 
+#: src/ui/settings/programs/VerifiedServerSection.tsx
+msgid "The Zrzur team's check that this is the official server of a real game, company, creator or project."
+msgstr "The Zrzur team's check that this is the official server of a real game, company, creator or project."
+
 #: src/ui/profile/ProfileTiles.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Their creations"
@@ -14787,6 +15476,14 @@ msgstr "Their creations"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "Theme"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "There are unresolved serious safety violations."
+msgstr "There are unresolved serious safety violations."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "There is already an open application for this."
+msgstr "There is already an open application for this."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "There is no channel where you can manage webhooks."
@@ -14854,9 +15551,17 @@ msgstr "This action can't be appealed, or you already appealed it."
 msgid "This address uses special characters that can imitate another site's name. Check it carefully before you continue."
 msgstr "This address uses special characters that can imitate another site's name. Check it carefully before you continue."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "This already has the badge or mark."
+msgstr "This already has the badge or mark."
+
 #: src/ui/settings/server/Apps.tsx
 msgid "This app has no commands here."
 msgstr "This app has no commands here."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "This application can't be changed now."
+msgstr "This application can't be changed now."
 
 #: src/chat/interactions/errorText.ts
 msgid "This bot is not available in this channel."
@@ -14906,9 +15611,17 @@ msgstr "This channel is marked as mature. Add your month and year of birth to op
 msgid "This channel is marked as mature. It may show content that is not suitable for everyone."
 msgstr "This channel is marked as mature. It may show content that is not suitable for everyone."
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "This channel is mine and everything I write is true."
+msgstr "This channel is mine and everything I write is true."
+
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This channel uses its own permissions."
 msgstr "This channel uses its own permissions."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "This code has expired. Ask for a new one."
+msgstr "This code has expired. Ask for a new one."
 
 #: src/chat/interactions/errorText.ts
 msgid "This command no longer exists."
@@ -15003,6 +15716,10 @@ msgstr "This is a test message."
 msgid "This is an announcement channel. Only people who can manage messages post here."
 msgstr "This is an announcement channel. Only people who can manage messages post here."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This is an invite link, not a template link. Follow the three steps above to make a template link."
+msgstr "This is an invite link, not a template link. Follow the three steps above to make a template link."
+
 #: src/app/(app)/friends.tsx
 msgid "This is an official Zrzur account. It can't be added."
 msgstr "This is an official Zrzur account. It can't be added."
@@ -15010,6 +15727,10 @@ msgstr "This is an official Zrzur account. It can't be added."
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This is how it will look on Discover."
 msgstr "This is how it will look on Discover."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This is not a server template link."
+msgstr "This is not a server template link."
 
 #: src/ui/invite/CreateServer.tsx
 msgid "This is not a valid invite link or code."
@@ -15023,6 +15744,10 @@ msgstr "This is the start of your conversation."
 #: src/app/(app)/channel/[id].tsx
 msgid "This is the start of your notes."
 msgstr "This is the start of your notes."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This is what will be built"
+msgstr "This is what will be built"
 
 #: src/app/(app)/bot/[id].tsx
 msgid "This lets the bot:"
@@ -15119,6 +15844,10 @@ msgstr "This room is locked. Its owner can let you in."
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "This room is yours while you are in it. It is removed when everyone has left."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This server already has channels or roles. Copy the setup into a new server."
+msgstr "This server already has channels or roles. Copy the setup into a new server."
 
 #: src/ui/invite/InviteCard.tsx
 msgid "This server asks before letting people in"
@@ -15220,6 +15949,18 @@ msgstr "This Steam account or its game details are private. Make them public on 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "this tag"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This template has no channels or roles to copy."
+msgstr "This template has no channels or roles to copy."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This template is too large to read."
+msgstr "This template is too large to read."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "This template link does not work any more. Generate a new one in Discord and paste it again."
+msgstr "This template link does not work any more. Generate a new one in Discord and paste it again."
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This thread follows who can see #{parentName}."
@@ -15485,6 +16226,10 @@ msgstr "Too many actions. Wait a moment and try again."
 msgid "Too many searches. Wait a moment, then try again."
 msgstr "Too many searches. Wait a moment, then try again."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Too many tries. Wait a little and try again."
+msgstr "Too many tries. Wait a little and try again."
+
 #: src/app/(app)/discover.tsx
 #: src/ui/discover/labels.ts
 msgid "Top row"
@@ -15631,6 +16376,10 @@ msgstr "Turn off two-factor authentication?"
 msgid "Turn on"
 msgstr "Turn on"
 
+#: src/ui/settings/user/Account.tsx
+msgid "Turn on while sharing your screen"
+msgstr "Turn on while sharing your screen"
+
 #: src/ui/settings/server/Overview.tsx
 msgid "Turn them on or off for this server."
 msgstr "Turn them on or off for this server."
@@ -15638,6 +16387,10 @@ msgstr "Turn them on or off for this server."
 #: src/ui/settings/server/Overview.tsx
 msgid "Turning one off hides its row and keeps what you made: planned events and the lobby design stay saved."
 msgstr "Turning one off hides its row and keeps what you made: planned events and the lobby design stay saved."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Tutorials"
+msgstr "Tutorials"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Twitch, GitHub and Battle.net are trademarks of their owners. Zrzur is not affiliated with them or endorsed by them."
@@ -16192,6 +16945,7 @@ msgstr "Verified"
 msgid "Verified bot"
 msgstr "Verified bot"
 
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Verified Bot Developer"
 msgstr "Verified Bot Developer"
@@ -16203,6 +16957,11 @@ msgstr "Verified creator"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Verified server"
 msgstr "Verified server"
+
+#: src/ui/settings/programs/useProgramText.ts
+#: src/ui/settings/programs/VerifiedServerSection.tsx
+msgid "Verified Server"
+msgstr "Verified Server"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Verified Server Owner"
@@ -16508,6 +17267,10 @@ msgstr "Wave lines"
 msgid "Waves"
 msgstr "Waves"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "We are an official organisation below the member numbers. A senior team member and a second person decide, with documented proof; being well known is not proof."
+msgstr "We are an official organisation below the member numbers. A senior team member and a second person decide, with documented proof; being well known is not proof."
+
 #: src/app/(setup)/age.tsx
 msgid "We ask everyone once, to keep younger people safe."
 msgstr "We ask everyone once, to keep younger people safe."
@@ -16664,6 +17427,18 @@ msgstr "Week after"
 msgid "Week before"
 msgstr "Week before"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Weekly active members on average: {value} of {needed}"
+msgstr "Weekly active members on average: {value} of {needed}"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Weekly contributors on average: {value} of {needed}"
+msgstr "Weekly contributors on average: {value} of {needed}"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Weeks of activity measured: {value} of {needed}"
+msgstr "Weeks of activity measured: {value} of {needed}"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "Welcome"
@@ -16733,6 +17508,10 @@ msgstr "What brings you here?"
 msgid "What changes while it is on"
 msgstr "What changes while it is on"
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "What do you make, and for whom?"
+msgstr "What do you make, and for whom?"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "What do you want to ask?"
 msgstr "What do you want to ask?"
@@ -16764,6 +17543,10 @@ msgstr "What happens in the server, in one staff channel."
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 msgid "What is it about?"
 msgstr "What is it about?"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "What is it, and why does it fit this program?"
+msgstr "What is it, and why does it fit this program?"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "What it can do"
@@ -16801,6 +17584,11 @@ msgstr "What others see now"
 #: src/ui/settings/server/Assistant.tsx
 msgid "What the Assistant needs, and what happened lately."
 msgstr "What the Assistant needs, and what happened lately."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+#: src/ui/settings/programs/VerifiedServerSection.tsx
+msgid "What the server measured"
+msgstr "What the server measured"
 
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -17061,6 +17849,10 @@ msgstr "Why should we look at this again?"
 msgid "Wide"
 msgstr "Wide"
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Will not come over"
+msgstr "Will not come over"
+
 #: src/ui/events/EventAnswer.tsx
 msgid "Will you come?"
 msgstr "Will you come?"
@@ -17109,6 +17901,18 @@ msgstr "Winter Pines"
 #: src/ui/settings/server/Tickets.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
 msgstr "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Withdraw"
+msgstr "Withdraw"
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Withdraw the application"
+msgstr "Withdraw the application"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Withdrawn"
+msgstr "Withdrawn"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Within seconds"
@@ -17175,6 +17979,10 @@ msgstr "Write in the threads and posts of this channel"
 msgid "Write the answer."
 msgstr "Write the answer."
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Write the name of the platform (at most 40 characters)."
+msgstr "Write the name of the platform (at most 40 characters)."
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Write the question."
 msgstr "Write the question."
@@ -17229,6 +18037,10 @@ msgstr "Yesterday"
 msgid "You"
 msgstr "You"
 
+#: src/ui/settings/programs/useProgramText.ts
+msgid "You already appealed this decision."
+msgstr "You already appealed this decision."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You already reported this. Your earlier report is still being handled."
 msgstr "You already reported this. Your earlier report is still being handled."
@@ -17236,6 +18048,10 @@ msgstr "You already reported this. Your earlier report is still being handled."
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "You and {name} aren't friends. Accept to move this conversation to your direct messages."
 msgstr "You and {name} aren't friends. Accept to move this conversation to your direct messages."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "You are 16 or older"
+msgstr "You are 16 or older"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -17255,6 +18071,10 @@ msgstr "You are banned from this server."
 #: src/ui/events/EventCard.tsx
 msgid "You are going"
 msgstr "You are going"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "You are its owner"
+msgstr "You are its owner"
 
 #. placeholder {0}: nameOf(owner ?? "")
 #: src/voice/ui/RoomControlsSheet.tsx
@@ -17285,6 +18105,20 @@ msgstr "You are timed out and can't send messages right now."
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "You can appeal once. Say what the team missed or what changed; a person reads it."
+msgstr "You can appeal once. Say what the team missed or what changed; a person reads it."
+
+#. placeholder {0}: words.date(a.appeal_until)
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "You can appeal until {0}"
+msgstr "You can appeal until {0}"
+
+#. placeholder {0}: words.date(eligibility.blocked_until)
+#: src/ui/settings/programs/ProgramChecklist.tsx
+msgid "You can apply again from {0}."
+msgstr "You can apply again from {0}."
 
 #: src/ui/settings/user/MyData.tsx
 msgid "You can ask again in {h} h {m} min."
@@ -17420,6 +18254,10 @@ msgstr "You don't have permission."
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
 msgstr "You have {limit} friends, the most one person can have. Remove a friend first."
 
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "You have a code. If you lost it, ask for a new one and replace it on the channel."
+msgstr "You have a code. If you lost it, ask for a new one and replace it on the channel."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have a recent violation. Keep to the guidelines and it will expire."
 msgstr "You have a recent violation. Keep to the guidelines and it will expire."
@@ -17451,6 +18289,10 @@ msgstr "You have several recent violations."
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
 msgstr "You have this role. Choose again to remove it."
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "You have three open applications. Finish or withdraw one first."
+msgstr "You have three open applications. Finish or withdraw one first."
 
 #: src/app/(app)/friends.tsx
 msgid "You haven't blocked anyone"
@@ -17655,6 +18497,14 @@ msgstr "Your age can't be changed this way. If it is wrong, write to privacy@zrz
 msgid "Your answer"
 msgstr "Your answer"
 
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Your appeal"
+msgstr "Your appeal"
+
+#: src/ui/settings/programs/ApplicationsSection.tsx
+msgid "Your applications"
+msgstr "Your applications"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Your badges"
 msgstr "Your badges"
@@ -17666,6 +18516,27 @@ msgstr "your BattleTag, and nothing else, and keep it in the EU."
 #: src/ui/settings/user/Connections.tsx
 msgid "Your BattleTag, so friends can add you."
 msgstr "Your BattleTag, so friends can add you."
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Your bot"
+msgstr "Your bot"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Your channel"
+msgstr "Your channel"
+
+#. placeholder {0}: needed || 5
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Your channel, its kind of content and {0} recent works or a livestream schedule are filled in"
+msgstr "Your channel, its kind of content and {0} recent works or a livestream schedule are filled in"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Your code is in the channel's description or a pinned post"
+msgstr "Your code is in the channel's description or a pinned post"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Your code:"
+msgstr "Your code:"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Your collection"
@@ -17715,6 +18586,10 @@ msgstr "Your discover request has been denied"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been removed"
 msgstr "Your discover request has been removed"
+
+#: src/ui/settings/programs/useProgramText.ts
+msgid "Your e-mail address is confirmed"
+msgstr "Your e-mail address is confirmed"
 
 #: src/app/(auth)/verify/[token].tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
@@ -17793,6 +18668,14 @@ msgstr "Your room"
 #: src/ui/designs/Favourites.tsx
 msgid "Your saved designs"
 msgstr "Your saved designs"
+
+#: src/ui/settings/programs/ProgramSheet.tsx
+msgid "Your server"
+msgstr "Your server"
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Your server is ready"
+msgstr "Your server is ready"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server is under review"
@@ -17888,6 +18771,14 @@ msgstr "Zrzur Assistant"
 msgid "Zrzur Assistant can't be reached right now. Try again soon."
 msgstr "Zrzur Assistant can't be reached right now. Try again soon."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+msgstr "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
+
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Zrzur can't read the link from Discord right now. Paste the template text instead."
+msgstr "Zrzur can't read the link from Discord right now. Paste the template text instead."
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Zrzur closed this account for breaking the Community Guidelines."
 msgstr "Zrzur closed this account for breaking the Community Guidelines."
@@ -17937,10 +18828,15 @@ msgstr "Zrzur is only for people aged 16 and older. If you continue, a new accou
 msgid "Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up."
 msgstr "Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up."
 
+#: src/ui/invite/ServerImportFlow.tsx
+msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+msgstr "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
+
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed."
 msgstr "Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed."
 
+#: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Zrzur Partner"
 msgstr "Zrzur Partner"
