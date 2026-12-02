@@ -342,7 +342,7 @@ function Discoverable({ server }: { server: Server }) {
           <View style={{ gap: 8 }}>
             <Label hint={t`This is how it will look on Discover.`}>{t`Preview`}</Label>
             <View testID="discover-preview" style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}>
-              <View style={{ height: 88, backgroundColor: palette.tonal }}>{card.banner ? <Image source={{ uri: card.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : null}</View>
+              <View style={{ height: 88, backgroundColor: palette.tonal }}>{card.banner ? <Image source={{ uri: card.banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" /> : null}</View>
               <View style={{ padding: 16, paddingTop: 0, gap: 8 }}>
                 <View style={{ marginTop: -24, alignSelf: "flex-start", borderRadius: radius.lg, borderWidth: 3, borderColor: palette.field }}>
                   <Avatar url={card.icon} name={card.name} size={48} square />

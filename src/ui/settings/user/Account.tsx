@@ -290,12 +290,6 @@ export function AccountPage() {
     async remove() {
       if (await security.withTicket((ticket) => ticket.disableAuthenticator())) void loadMfa();
     },
-    async view() {
-      await security.withTicket(async (ticket) => {
-        setCodes(await ticket.fetchRecoveryCodes());
-        setOpen("recovery");
-      });
-    },
     async generate() {
       const ok = await security.withTicket(async (ticket) => {
         setCodes(await ticket.generateRecoveryCodes());
@@ -348,16 +342,21 @@ export function AccountPage() {
             icon="key"
             title={t`Recovery codes`}
             pill={<StatusPill state={!mfa ? "loading" : mfa.recovery ? "on" : "off"} />}
-            description={t`One-time backup codes for when you can't use your authenticator.`}
+            description={
+              mfa?.recovery
+                ? t`One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once.`
+                : t`One-time backup codes for when you can't use your authenticator.`
+            }
             controls={
-              mfa?.recovery ? (
-                <>
-                  <RowButton label={t`View`} onPress={security.view} testID="mfa-recovery-view" />
-                  <RowButton kind="text" label={t`Reset`} accessibilityLabel={t`Replaces your current codes`} onPress={security.generate} testID="mfa-recovery-reset" />
-                </>
-              ) : (
-                <RowButton label={t`Generate`} onPress={security.generate} disabled={!mfa} testID="mfa-recovery-generate" />
-              )
+              // codes are kept only as hashes: they are shown once, when made, and can't be
+              // fetched again (web #102); making new ones replaces the old ones
+              <RowButton
+                label={t`Generate`}
+                accessibilityLabel={mfa?.recovery ? t`Replaces your current codes` : undefined}
+                onPress={security.generate}
+                disabled={!mfa}
+                testID="mfa-recovery-generate"
+              />
             }
           />
           <AccountRow icon="desktop" title={t`Sessions`} description={t`See where you're signed in and sign out devices.`} onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "sessions" } })} testID="account-sessions" />
@@ -424,9 +423,9 @@ function UserSummary({ user }: { user: User }) {
     <View testID="account-summary" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
       <View style={{ height: 96, backgroundColor: palette.tonal }}>
         {banner ? (
-          <Image source={{ uri: banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
+          <Image source={{ uri: banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
         ) : (
-          <View style={{ position: "absolute", inset: 0, backgroundColor: palette.accent, opacity: 0.28 }} />
+          <View style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: palette.accent, opacity: 0.28 }} />
         )}
       </View>
       {/* web: the avatar overlaps the banner, name, tag and "Member since" beside it, Edit profile under */}
@@ -1120,7 +1119,7 @@ function RecoveryDialog({ visible, codes, onClose, onReset }: { visible: boolean
       onClose={onClose}
       icon="key"
       title={t`Your recovery codes`}
-      text={t`Please save these to a safe location.`}
+      text={t`Save these somewhere safe. They're shown only this once.`}
       testID="dialog-recovery"
       actions={[
         { label: t`Done`, kind: "primary", onPress: onClose, testID: "recovery-done" },

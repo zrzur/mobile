@@ -8600,6 +8600,10 @@ msgstr "Loading invites…"
 msgid "Loading members…"
 msgstr "Loading members…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "Loading older messages"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "Loading requests…"
@@ -10900,6 +10904,10 @@ msgstr "One Year on Zrzur"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "One-time backup codes for when you can't use your authenticator."
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12015,10 +12023,6 @@ msgstr "Please fill in this field."
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "Please log in again."
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "Please save these to a safe location."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13658,6 +13662,10 @@ msgstr "Save the conversation"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "Save these settings as a file, or load them back."
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "Save these somewhere safe. They're shown only this once."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17924,7 +17932,6 @@ msgid "Video"
 msgstr "Video"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "View"
 
@@ -18389,10 +18396,6 @@ msgstr "Weeks of activity measured: {value} of {needed}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "Welcome"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "Welcome {member} to {server}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

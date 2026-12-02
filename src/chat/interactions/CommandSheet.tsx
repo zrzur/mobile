@@ -99,6 +99,7 @@ export function CommandSheet({
           contentContainerStyle={{ gap: 8 }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
+          showsVerticalScrollIndicator={false}
         >
           {loading ? (
             <View accessible accessibilityLabel={t`Loading the commands…`} style={{ gap: 8 }}>

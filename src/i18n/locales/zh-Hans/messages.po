@@ -8600,6 +8600,10 @@ msgstr "正在加载邀请…"
 msgid "Loading members…"
 msgstr "正在加载成员…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "正在加载更早的消息"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "正在加载请求…"
@@ -10900,6 +10904,10 @@ msgstr "在 Zrzur 满一年"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "一次性备用代码，在你无法使用验证器时使用。"
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "无法使用身份验证器时可用的一次性备用码。新的备用码会替换当前的备用码，并且只显示一次。"
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12015,10 +12023,6 @@ msgstr "请填写此字段。"
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "请重新登录。"
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "请将它们保存在安全的位置。"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13658,6 +13662,10 @@ msgstr "保存对话"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "将这些设置保存为文件，或重新加载。"
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "请将它们保存在安全的地方。它们只会显示这一次。"
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17924,7 +17932,6 @@ msgid "Video"
 msgstr "视频"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "查看"
 
@@ -18389,10 +18396,6 @@ msgstr "已统计的活跃周数：{value} / {needed}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "欢迎"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "欢迎 {member} 加入 {server}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

@@ -128,7 +128,7 @@ export const Suggestions = memo(function Suggestions({ channel, trigger, onPick 
       accessibilityLabel={title}
       style={{ maxHeight: 264, borderRadius: radius.lg, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.popoverBorder, overflow: "hidden" }}
     >
-      <ScrollView keyboardShouldPersistTaps="always" bounces={false}>
+      <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false}>
         {list.map((s, i) => (
           <Pressable
             key={s.kind === "emoji" ? s.key : `${s.kind}-${s.id}`}

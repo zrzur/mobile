@@ -23,6 +23,7 @@ import { loadHapticsPref } from "@/ui/kit/haptics";
 import { FADE_DURATION } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useBrowserTheme } from "@/ui/kit/openLink";
+import { installNavGuard } from "@/ui/kit/navGuard";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 void loadHapticsPref();
@@ -41,6 +42,9 @@ if (Platform.OS === "web" && typeof document !== "undefined" && !document.getEle
 
 /** The longest the splash waits for a chosen font (never for the network: offline keeps the default) */
 const CHOSEN_FONT_WAIT_MS = 1500;
+
+// a page tapped several times quickly opens once (every router.push in the app)
+installNavGuard();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);

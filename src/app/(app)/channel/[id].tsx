@@ -60,7 +60,6 @@ import { JumpToPresent } from "@/chat/JumpToPresent";
 import { FlockDots } from "@/chat/FlockDots";
 import { withAlpha } from "@/chat/rich/parts";
 import { useNow } from "@/ui/events/useNow";
-import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { relativeTime } from "@/ui/settings/user/sessions-logic";
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
@@ -207,7 +206,7 @@ export default function ChannelScreen() {
     serverName: c.server?.name,
   }));
   const history = useHistory(channel, linked);
-  const { ids, atStart, atEnd, loading, error, loadOlder, loadNewer, jumpTo, present } = history;
+  const { ids, atStart, atEnd, loading, loadingOlder, error, loadOlder, prepareOlder, loadNewer, jumpTo, present } = history;
   const [mode, setMode] = useState<ComposerMode>(null);
   const [sheet, setSheet] = useState<Message | null>(null);
   const [reactTo, setReactTo] = useState<Message | null>(null);
@@ -354,7 +353,8 @@ export default function ChannelScreen() {
   const mustAcceptRules = useMustAcceptRules(head?.serverId || undefined);
   const callable = head?.type === "DirectMessage" || head?.type === "Group";
   // web ChannelHeader: under 360 px the video call moves into the More sheet, so the name keeps its room
-  const narrow = useWindowDimensions().width < 360;
+  const screen = useWindowDimensions();
+  const narrow = screen.width < 360;
   // web TextChannel: the member list is a column beside the chat on a desktop-wide window (its
   // header button turns it off and on, kept), and lies over the chat on demand on a tablet
   const layoutKind = useLayoutKind();
@@ -558,17 +558,18 @@ export default function ChannelScreen() {
                 onScrollBeginDrag={() => {
                   dismissComposerPanel();
                   pin.onScrollBeginDrag();
+                  prepareOlder();
                 }}
                 onScrollEndDrag={pin.onScrollEndDrag}
                 maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
-                // older and newer pages are asked for two screens before the edge, so a
+                // older pages are asked for three screens before the edge (and read ahead), so a
                 // scroll up meets messages, not an empty end that fills all at once (Discord)
                 onStartReached={loadOlder}
-                onStartReachedThreshold={2}
+                onStartReachedThreshold={3}
+                // rows drawn a screen ahead: a quick fling shows messages, not blank space
+                drawDistance={Math.round(screen.height)}
                 onEndReached={atEnd ? undefined : loadNewer}
                 onEndReachedThreshold={2}
-                // more history above: message-shaped placeholders while it comes
-                ListHeaderComponent={!atStart && ids.length ? <SkeletonRows count={3} avatar={40} lines={2} label={false} testID="history-older" /> : null}
                 contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 8 }}
                 onScroll={(e) => {
                   const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
@@ -636,6 +637,18 @@ export default function ChannelScreen() {
                 }}
               />
             )}
+            {loadingOlder ? (
+              // older messages on their way: a small spinner over the top of the list (Discord),
+              // not a placeholder inside it that would move the rows when the page lands
+              <View
+                testID="history-older"
+                pointerEvents="none"
+                accessibilityLabel={t`Loading older messages`}
+                style={{ position: "absolute", top: 10, alignSelf: "center", width: 36, height: 36, borderRadius: radius.full, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.popoverBorder, alignItems: "center", justifyContent: "center" }}
+              >
+                <ActivityIndicator size="small" color={palette.accent} />
+              </View>
+            ) : null}
             {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} /> : null}
             <ChatToast />
           </View>

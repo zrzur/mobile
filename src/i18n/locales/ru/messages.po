@@ -8600,6 +8600,10 @@ msgstr "Загрузка приглашений…"
 msgid "Loading members…"
 msgstr "Загрузка участников…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "Загрузка более ранних сообщений"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "Загрузка заявок…"
@@ -10900,6 +10904,10 @@ msgstr "Один год на Zrzur"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "Одноразовые резервные коды на случай, если вы не можете использовать приложение-аутентификатор."
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "Одноразовые резервные коды на случай, если приложение-аутентификатор недоступно. Новые коды заменяют текущие и показываются только один раз."
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12015,10 +12023,6 @@ msgstr "Заполните это поле."
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "Пожалуйста, водите снова."
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "Пожалуйста, сохраните их в безопасном месте."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13658,6 +13662,10 @@ msgstr "Сохранить переписку"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "Сохраните эти настройки в файл или загрузите их обратно."
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "Сохраните их в надёжном месте. Они показываются только сейчас."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17924,7 +17932,6 @@ msgid "Video"
 msgstr "Видео"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "Просмотр"
 
@@ -18389,10 +18396,6 @@ msgstr "Измерено недель активности: {value} из {needed
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "Приветствие"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "Добро пожаловать на {server}, {member}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

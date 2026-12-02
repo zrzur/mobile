@@ -8600,6 +8600,10 @@ msgstr "Einladungen werden geladen…"
 msgid "Loading members…"
 msgstr "Mitglieder werden geladen…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "Ältere Nachrichten werden geladen"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "Anfragen werden geladen …"
@@ -10900,6 +10904,10 @@ msgstr "Ein Jahr auf Zrzur"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "Einmalige Backup-Codes für den Fall, dass du deinen Authenticator nicht nutzen kannst."
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "Einmalige Ersatzcodes, falls du deine Authentifizierungs-App nicht nutzen kannst. Neue Codes ersetzen deine aktuellen und werden nur einmal angezeigt."
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12015,10 +12023,6 @@ msgstr "Bitte fülle dieses Feld aus."
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "Melde dich bitte erneut an."
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "Bitte speichere diese an einem sicheren Ort."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13658,6 +13662,10 @@ msgstr "Unterhaltung speichern"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "Speichere diese Einstellungen als Datei oder lade sie zurück."
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "Bewahre sie an einem sicheren Ort auf. Sie werden nur dieses eine Mal angezeigt."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17924,7 +17932,6 @@ msgid "Video"
 msgstr "Video"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "Anzeigen"
 
@@ -18389,10 +18396,6 @@ msgstr "Gemessene Aktivitätswochen: {value} von {needed}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "Willkommen"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "Willkommen auf {server}, {member}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

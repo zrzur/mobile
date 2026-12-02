@@ -26,6 +26,19 @@ import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
+import { prefetchLatest } from "@/chat/useHistory";
+import { onChatOpening } from "@/ui/kit/navGuard";
+
+/** A chat page asked for: its newest messages start loading while it slides in */
+function useChatHeadStart() {
+  const client = useClient();
+  useEffect(() => {
+    onChatOpening((channelId) => {
+      if (client.user) prefetchLatest(client, channelId);
+    });
+    return () => onChatOpening(undefined);
+  }, [client]);
+}
 
 /** The server the open page belongs to (for the side menu on tablets) */
 function useCurrentServer(): string | undefined {
@@ -62,6 +75,7 @@ function Pages() {
   const { palette } = useTheme();
   const wide = useWide();
   const serverId = useCurrentServer();
+  useChatHeadStart();
   // a full page whose own menu fills the list slot is laid out like any other page
   const hasPageMenu = useHasSideMenuSlot();
   const fullPage = useFullPage() && !hasPageMenu;

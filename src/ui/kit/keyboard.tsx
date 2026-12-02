@@ -119,7 +119,16 @@ export function useChatKeyboard(): { height: SharedValue<number>; state: SharedV
     const now = keyboard.height.get();
     if (now > 0 && !keyboardShown()) stale.set(now);
     const show = Keyboard.addListener("keyboardDidShow", () => stale.set(-1));
-    return () => show.remove();
+    // Android says the keyboard went down, but reanimated may keep its last height (the box
+    // stayed up over an empty space, owner 2026-12-02): that height counts as 0 until it changes
+    const hide = Keyboard.addListener("keyboardDidHide", () => {
+      const h = keyboard.height.get();
+      if (h > 0) stale.set(h);
+    });
+    return () => {
+      show.remove();
+      hide.remove();
+    };
   }, [keyboard, stale]);
   useAnimatedReaction(
     () => ({ h: keyboard.height.get(), s: keyboard.state.get() }),

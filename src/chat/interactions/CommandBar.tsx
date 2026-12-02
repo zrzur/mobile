@@ -302,7 +302,7 @@ export function CommandBar({
     <View style={{ gap: 8 }}>
       {level.subs.length ? (
         <View testID="command-subs" accessibilityRole="list" accessibilityLabel={t`Choose a sub-command`} style={[card, { maxHeight: maxListHeight }]}>
-          <ScrollView keyboardShouldPersistTaps="always" bounces={false} contentContainerStyle={{ paddingVertical: 4 }}>
+          <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
             <ListTitle>{t`Choose a sub-command`}</ListTitle>
             {level.subs.map((sub) => (
               <Pressable
@@ -328,7 +328,7 @@ export function CommandBar({
         </View>
       ) : suggestions.length && current ? (
         <View testID="command-choices" accessibilityRole="list" accessibilityLabel={label(current)} style={[card, { maxHeight: maxListHeight }]}>
-          <ScrollView keyboardShouldPersistTaps="always" bounces={false} contentContainerStyle={{ paddingVertical: 4 }}>
+          <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
             <ListTitle>{label(current)}</ListTitle>
             {suggestions.map((s, i) => (
               <Pressable
