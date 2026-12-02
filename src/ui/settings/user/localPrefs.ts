@@ -10,6 +10,10 @@ import { secureStorage } from "@/lib/secureStorage";
 type Prefs = {
   /** web `privacy:streamer_mode` */
   streamerMode: boolean;
+  /** web `privacy:streamer_on_share`: on while sharing the screen */
+  streamerOnShare: boolean;
+  /** streamer mode was turned on by a share (it goes off with it) */
+  streamerByShare: boolean;
   /** web: always load media players from other sites */
   alwaysLoadPlayers: boolean;
   /** providers the user allowed one by one (e.g. "YouTube") */
@@ -17,7 +21,7 @@ type Prefs = {
 };
 
 const KEY = "zrzur.local_prefs";
-const DEFAULTS: Prefs = { streamerMode: false, alwaysLoadPlayers: false, allowedPlayers: [] };
+const DEFAULTS: Prefs = { streamerMode: false, streamerOnShare: false, streamerByShare: false, alwaysLoadPlayers: false, allowedPlayers: [] };
 
 let prefs: Prefs = DEFAULTS;
 let loaded = false;
@@ -37,6 +41,8 @@ function load() {
       const parsed = JSON.parse(saved) as Partial<Prefs>;
       prefs = {
         streamerMode: parsed.streamerMode === true,
+        streamerOnShare: parsed.streamerOnShare === true,
+        streamerByShare: parsed.streamerByShare === true,
         alwaysLoadPlayers: parsed.alwaysLoadPlayers === true,
         allowedPlayers: Array.isArray(parsed.allowedPlayers) ? parsed.allowedPlayers.filter((p) => typeof p === "string") : [],
       };
@@ -67,6 +73,18 @@ export function useLocalPrefs(): Prefs {
     () => prefs,
     () => prefs,
   );
+}
+
+/**
+ * A screen share starts or ends (web rtc/streamerShare followScreenShare):
+ * with "Turn on while sharing your screen", streamer mode comes on with the
+ * share and goes off with it, unless the person had turned it on themselves.
+ */
+export function followScreenShare(sharing: boolean) {
+  load();
+  if (sharing) {
+    if (prefs.streamerOnShare && !prefs.streamerMode) setLocalPrefs({ streamerMode: true, streamerByShare: true });
+  } else if (prefs.streamerByShare) setLocalPrefs({ streamerMode: false, streamerByShare: false });
 }
 
 /** Whether streamer mode is on (hides email, tag, invite codes) */

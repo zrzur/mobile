@@ -18,6 +18,7 @@ import { explainPermission, type PermissionOutcome, permissionOutcome } from "@/
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
+import { followScreenShare } from "@/ui/settings/user/localPrefs";
 
 import { screenScale, videoPixelLimit } from "./videoLimits";
 
@@ -123,6 +124,15 @@ const IDLE: CallSnapshot = {
 };
 
 export const callStore = createStore<CallSnapshot>(IDLE);
+
+// a share that ends any way (Stop, iOS's own stop, leaving the call) takes streamer mode it turned on with it
+let sharingBefore = false;
+callStore.subscribe(() => {
+  const sharing = callStore.get().screenshare;
+  if (sharing === sharingBefore) return;
+  sharingBefore = sharing;
+  if (!sharing) followScreenShare(false);
+});
 
 function patch(change: Partial<CallSnapshot>) {
   callStore.set((s) => ({ ...s, ...change }));
@@ -523,6 +533,8 @@ class CallController {
     if (!on && !callStore.get().canVideo) return;
     // iOS: no picker mounted, nothing could start the broadcast
     if (!on && Platform.OS === "ios" && !openScreenPicker()) return;
+    // streamer mode before the capture starts (web shareWithStreamerMode)
+    if (!on) followScreenShare(true);
     try {
       if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
       else await room.localParticipant.setScreenShareEnabled(!on);
@@ -531,6 +543,9 @@ class CallController {
     } catch (error) {
       // the person said no to the system prompt: nothing to show
       if ((error as Error)?.name !== "NotAllowedError") this.#actionError(error);
+    } finally {
+      // a share that did not start (or stopped): streamer mode goes back
+      if (!room.localParticipant.isScreenShareEnabled) followScreenShare(false);
     }
   }
 
