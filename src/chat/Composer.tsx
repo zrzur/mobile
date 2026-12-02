@@ -30,6 +30,7 @@ import { startAccess } from "@/ui/threads/threadAccess";
 
 import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
 import { registerComposer } from "./composerBus";
+import { type MentionNames, toDisplay, toWire } from "./mentionDisplay";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, useChannelCommands, type ApplicationCommand } from "./interactions";
 import { type CommandPrefill, prefillCommand } from "./interactions/commandText";
@@ -564,7 +565,25 @@ export function Composer({
   const keyboardHeight = useKeyboardHeight();
   const now = useNow(60_000);
   const editing = mode?.kind === "edit";
-  const [text, setText] = useState(() => (editing ? (mode.message.content ?? "") : getDraft(channel.id)));
+  // mentions show as names in the box and go out as their codes (see mentionDisplay)
+  const mentions = useRef(new Map<string, string>());
+  const mentionNames: MentionNames = {
+    user: (id) => {
+      const member = channel.serverId ? client.serverMembers.getByKey({ server: channel.serverId, user: id }) : undefined;
+      const user = client.users.get(id);
+      return member?.nickname ?? user?.displayName ?? user?.username;
+    },
+    channel: (id) => client.channels.get(id)?.name,
+    role: (id) => channel.server?.roles?.get(id)?.name,
+  };
+  const shown = (raw: string) => toDisplay(raw, mentionNames, mentions.current);
+  const wire = (value: string) => toWire(value, mentions.current);
+  // the drafts load late: they read the names as they are then
+  const mentionNamesRef = useRef(mentionNames);
+  useEffect(() => {
+    mentionNamesRef.current = mentionNames;
+  });
+  const [text, setText] = useState(() => shown(editing ? (mode.message.content ?? "") : getDraft(channel.id)));
   const [files, setFiles] = useState<DraftFile[]>([]);
   const [focused, setFocused] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -603,7 +622,7 @@ export function Composer({
     let alive = true;
     void loadDrafts().then(() => {
       const saved = getDraft(channel.id);
-      if (alive && saved) setText((current) => current || saved);
+      if (alive && saved) setText((current) => current || toDisplay(saved, mentionNamesRef.current, mentions.current));
     });
     return () => {
       alive = false;
@@ -637,7 +656,7 @@ export function Composer({
   const maxFiles = limits?.message_attachments ?? DEFAULT_ATTACHMENTS;
   const maxSize = limits?.file_upload_size_limits?.attachments;
   // counted as the server counts (characters, not UTF-16 units: an emoji is one)
-  const textLength = messageLength(text);
+  const textLength = messageLength(wire(text));
   const length = lengthState(textLength, maxLength);
   const over = textLength - maxLength;
   const tooLong = length.show && length.over;
@@ -649,7 +668,7 @@ export function Composer({
     filesInDraft: files.length,
     maxFiles,
   };
-  const canSendAsFile = tooLong && canBecomeFile(text, longRules);
+  const canSendAsFile = tooLong && canBecomeFile(wire(text), longRules);
   const ready = (text.trim().length > 0 || files.length > 0) && !saving && !tooLong && !slow.left && !blocked;
 
   // slash commands: the list while the text is "/" and one word
@@ -788,9 +807,10 @@ export function Composer({
   }, [closePanel]);
 
   function change(value: string) {
-    setText(value);
+    const next = shown(value);
+    setText(next);
     setSlashNote(null);
-    if (!editing) setDraft(channel.id, value);
+    if (!editing) setDraft(channel.id, wire(next));
   }
 
   function addFiles(picked: PickedFile[]) {
@@ -895,7 +915,7 @@ export function Composer({
    * emptied and the file waits to be sent (or removed) like any other (web sendAsFile)
    */
   function sendAsFile(): boolean {
-    if (!textAsFile(text)) return false;
+    if (!textAsFile(wire(text))) return false;
     change("");
     setSelection({ start: 0, end: 0 });
     haptics.light();
@@ -925,13 +945,13 @@ export function Composer({
     const withExtra = extra.length > 0 && !editing && !tooLong;
     if (!ready && !withExtra) return;
     // the app's own commands change the text first; one that needs text and has none sends nothing
-    const own = editing ? undefined : applyBuiltin(text.trim());
+    const own = editing ? undefined : applyBuiltin(wire(text).trim());
     if (own === "" && !extra.length) return;
     setError(null);
     if (editing) {
       setSaving(true);
       try {
-        await mode.message.edit({ content: text.trim() });
+        await mode.message.edit({ content: wire(text).trim() });
         setText("");
         onClearMode();
         haptics.light();
@@ -944,7 +964,7 @@ export function Composer({
       return;
     }
     const all: OutboxFile[] = [...files, ...extra].slice(0, maxFiles).map((f) => ({ uri: f.uri, name: f.name, type: f.type, size: f.size, spoiler: (f as DraftFile).spoiler }));
-    const content = own || text.trim();
+    const content = own || wire(text).trim();
     const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
     // the box empties at once; the message shows in the chat as "Sending…"
     setText("");
@@ -1019,7 +1039,8 @@ export function Composer({
     const before = text.slice(0, at);
     const space = before && !/\s$/.test(before) && /^[:<]/.test(value) ? " " : "";
     const next = before + space + value + text.slice(end);
-    const cursor = at + space.length + value.length;
+    // a code put in (Mention, a custom emoji) shows as its name: the cursor goes after what shows
+    const cursor = shown(before + space + value).length;
     change(next);
     setSelection({ start: cursor, end: cursor });
     requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
@@ -1028,9 +1049,10 @@ export function Composer({
   function pickSuggestion(s: Suggestion) {
     if (!trigger) return;
     const result = applyCompletion(text, trigger, s.insert);
+    const cursor = shown(result.text.slice(0, result.cursor)).length;
     change(result.text);
-    setSelection({ start: result.cursor, end: result.cursor });
-    requestAnimationFrame(() => input.current?.setSelection?.(result.cursor, result.cursor));
+    setSelection({ start: cursor, end: cursor });
+    requestAnimationFrame(() => input.current?.setSelection?.(cursor, cursor));
   }
 
   // text from elsewhere (the user menu's Mention) lands at the cursor, and the box takes the focus
