@@ -1,4 +1,4 @@
-import { bottomInset, composerSpace, distanceBelow, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, mergedKeyboard, pinnedOffset } from "../keyboardMath";
+import { bottomInset, composerSpace, distanceBelow, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, laidOutSpace, mergedKeyboard, pinnedOffset } from "../keyboardMath";
 
 describe("footerPadding (a bottom bar riding on the keyboard)", () => {
   it("keyboard down: the bar clears the home indicator", () => {
@@ -117,4 +117,35 @@ describe("iPad sheet cards (the card ends above the screen bottom)", () => {
     expect(footerPadding(400, 20, bottomInset(0, 124), 12)).toBe(288);
     expect(footerPadding(0, 20, bottomInset(0, 124), 12)).toBe(12);
   });
+});
+
+describe("chat keyboard space by transform (Android)", () => {
+  it("follows the space frame by frame while it grows (the keyboard or the panel coming)", () => {
+    expect(laidOutSpace(0, 0, 120, 120, false, false)).toBe(120);
+    expect(laidOutSpace(120, 120, 300, 300, false, false)).toBe(300);
+  });
+
+  it("drops to where it is going at once when it starts to shrink, and stays there while the rest comes down", () => {
+    // closing starts: live not moved yet, target 0
+    expect(laidOutSpace(300, 300, 300, 0, false, false)).toBe(0);
+    // the keyboard comes down: the layout stays at 0, the lift takes the rest
+    expect(laidOutSpace(0, 300, 290, 0, false, false)).toBe(0);
+    expect(laidOutSpace(0, 290, 150, 0, false, false)).toBe(0);
+  });
+
+  it("never lays out more than is live (the lift is never negative: no gap under the header)", () => {
+    expect(laidOutSpace(300, 300, 200, 250, false, false)).toBe(200);
+  });
+
+  it("grows by the frame's step if the move turns round, and catches up at rest", () => {
+    // closing had dropped it to 0 with live at 150; the keyboard comes back: +10
+    expect(laidOutSpace(0, 150, 160, 160, false, false)).toBe(10);
+    // settled open: the whole space
+    expect(laidOutSpace(10, 300, 300, 300, true, false)).toBe(300);
+  });
+
+  it("follows the live space frame by frame when asked (iOS, a dragging finger)", () => {
+    expect(laidOutSpace(300, 300, 137, 0, false, true)).toBe(137);
+  });
+
 });
