@@ -22,10 +22,10 @@ import type { MessageViewerItem } from "@/ui/viewer/AttachmentViewer";
 import { AudioAttachment } from "@/ui/viewer/MediaPlayers";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { haptics } from "@/ui/kit/haptics";
-import { PRESS_SPRING, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { PRESS_SPRING, settle, useReduceMotion } from "@/ui/kit/motion";
 import { keepRow, keptRow, useRowMotion } from "@/ui/kit/useMotion";
 import { PressableRow } from "@/ui/kit/Press";
-import { BACK_EDGE } from "@/ui/kit/swipeMath";
+import { backEdgeSlop, crossed } from "@/ui/kit/swipeMath";
 
 import { MessageContent } from "./MessageContent";
 import { isPictureReady, markPictureReady, messagePictureUrl, type PictureFile } from "./messagePictures";
@@ -503,7 +503,7 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
       // the first 24 px from the back-swipe edge (left in English, right in
       // Arabic) belong to the stack's swipe-back; in Arabic the reply pull
       // goes toward that same edge, so the two would fight there
-      hitSlop: rtl ? { right: -BACK_EDGE } : { left: -BACK_EDGE },
+      hitSlop: backEdgeSlop(rtl),
       onActivate: (e: { translationX: number }) => {
         "worklet";
         // from here the row follows the finger 1:1 (no jump by the slop)
@@ -514,7 +514,7 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
         const next = rowOffset(pullSince(e.translationX, startX.get(), rtl));
         offset.set(next);
         const now = pullArmed(next) ? 1 : 0;
-        if (now && !armed.get()) {
+        if (crossed(!!armed.get(), !!now)) {
           // the decision point: one buzz and a small pop of the arrow
           scheduleOnRN(buzz);
           if (!reduce) pop.set(withSequence(withTiming(1.18, { duration: 90 }), withSpring(1, PRESS_SPRING)));
@@ -527,7 +527,7 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
         if (armed.get() && !e.canceled) scheduleOnRN(reply);
         armed.set(0);
         // home with the finger's speed; reduce motion: a short ease
-        offset.set(reduce ? withTiming(0, { duration: 120 }) : withSpring(0, { ...SHEET_SPRING, velocity: pullVelocity(e.velocityX, rtl) }));
+        offset.set(settle(0, pullVelocity(e.velocityX, rtl), reduce));
       },
       onFinalize: () => {
         "worklet";

@@ -14,6 +14,48 @@ export const SWIPE_FLING = 600;
 /** Edge band (px) left to the system back-swipe */
 export const BACK_EDGE = 24;
 
+// ----- shared drag rules (rows, cards, pills, sheets) -----
+
+/**
+ * Rubber band past a limit: free up to `limit`, then each extra pixel moves
+ * `factor` of a pixel, and never beyond `max` when given. Works on either
+ * side of 0 (the limit is a distance).
+ */
+export function resist(value: number, limit: number, factor = 0.35, max?: number) {
+  "worklet";
+  const distance = Math.abs(value);
+  let out = distance <= limit ? distance : limit + (distance - limit) * factor;
+  if (max !== undefined) out = Math.min(max, out);
+  return value < 0 ? -out : out;
+}
+
+/**
+ * Whether a released drag ends open: a quick fling decides on its own
+ * (toward open opens, away closes); otherwise past half of `openAt`.
+ * `offset` and `velocity` are measured toward open (positive = more open).
+ */
+export function flingOrHalf(offset: number, velocity: number, openAt: number, fling = SWIPE_FLING) {
+  "worklet";
+  if (velocity > fling) return true;
+  if (velocity < -fling) return false;
+  return offset > openAt / 2;
+}
+
+/** True only on the frame a drag crosses a decision point (the one haptic), not while it stays past it */
+export function crossed(wasPast: boolean, isPast: boolean) {
+  "worklet";
+  return isPast && !wasPast;
+}
+
+/**
+ * The hitSlop that keeps a horizontal drag off the back-swipe edge: the
+ * first BACK_EDGE px on the left in English, on the right in Arabic.
+ */
+export function backEdgeSlop(rtl: boolean): { left: number } | { right: number } {
+  "worklet";
+  return rtl ? { right: -BACK_EDGE } : { left: -BACK_EDGE };
+}
+
 /** Logical offset from a screen translation */
 export function logicalOffset(translationX: number, rtl: boolean) {
   "worklet";
@@ -25,12 +67,10 @@ export function swipeOffset(raw: number, startWidth: number, endWidth: number, r
   "worklet";
   if (raw > 0) {
     if (!startWidth) return 0;
-    const limit = fullStart ? rowWidth : startWidth;
-    return raw <= limit ? raw : limit + (raw - limit) * 0.2;
+    return resist(raw, fullStart ? rowWidth : startWidth, 0.2);
   }
   if (!endWidth) return 0;
-  const limit = fullEnd ? rowWidth : endWidth;
-  return -raw <= limit ? raw : -(limit + (-raw - limit) * 0.2);
+  return resist(raw, fullEnd ? rowWidth : endWidth, 0.2);
 }
 
 /** True while letting go would run the edge action */
@@ -54,3 +94,4 @@ export function settleSwipe(offset: number, velocity: number, startWidth: number
   }
   return 0;
 }
+
