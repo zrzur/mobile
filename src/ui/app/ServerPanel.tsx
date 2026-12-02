@@ -424,15 +424,26 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </View>
           </View>
         ) : (
-          <View style={{ height: wide ? 56 : 64, paddingTop: wide ? 0 : 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <ServerBadges flags={head.flags} />
-            <AText autoDir variant="bodyTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
-              {head.name}
-            </AText>
-            <View style={{ width: 44, height: 44, marginEnd: -8, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="caret-down" size="menu" color={palette.iconNeutral} />
+          wide ? (
+            <View style={{ height: 56, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <ServerBadges flags={head.flags} />
+              <AText autoDir variant="bodyTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
+                {head.name}
+              </AText>
+              <View style={{ width: 44, height: 44, marginEnd: -8, alignItems: "center", justifyContent: "center" }}>
+                <Icon name="caret-down" size="menu" color={palette.iconNeutral} />
+              </View>
             </View>
-          </View>
+          ) : (
+            // a phone (Discord's phone app): the name large, a chevron right after it (the server menu)
+            <View style={{ height: 64, paddingTop: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 6 }}>
+              <ServerBadges flags={head.flags} />
+              <AText autoDir variant="title" weight="bold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
+                {head.name}
+              </AText>
+              <Icon name={isRTL() ? "caret-left" : "caret-right"} size="md" color={palette.iconNeutral} />
+            </View>
+          )
         )}
       </Pressable>
       <View
