@@ -441,7 +441,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
               <AText autoDir variant="title" weight="bold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }}>
                 {head.name}
               </AText>
-              <Icon name={isRTL() ? "caret-left" : "caret-right"} size="md" color={palette.iconNeutral} />
+              <Icon name="caret-right" size="md" color={palette.iconNeutral} />
             </View>
           )
         )}

@@ -148,13 +148,13 @@ msgstr "{0, plural, one {# vote} other {# votes}}"
 #. placeholder {0}: invitation.uses
 #: src/ui/events/EventShare.tsx
 msgid "{0, plural, one {Used # time} other {Used # times}}"
-msgstr ""
+msgstr "{0, plural, one {Utilisé # fois} other {Utilisé # fois}}"
 
 #. placeholder {0}: day.total
 #. placeholder {1}: day.going
 #: src/ui/events/EventStats.tsx
 msgid "{0} answers, {1} going"
-msgstr ""
+msgstr "{0} réponses, {1} participent"
 
 #. placeholder {0}: picked.name
 #: src/ui/settings/server/Overview.tsx
@@ -789,7 +789,7 @@ msgstr "24 heures"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "25 is only a minimum: the team chooses. Duplicates, simple recolours and copied assets do not count."
-msgstr ""
+msgstr "25 n'est qu'un minimum : l'équipe décide. Les doublons, les simples changements de couleur et les éléments copiés ne comptent pas."
 
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -846,11 +846,11 @@ msgstr "Un arrière-plan derrière ton nom dans les listes de membres. Ils sont 
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A badge can be removed if it was obtained by fraud, fake members or engagement, impersonation, stolen work, or a serious rule violation."
-msgstr ""
+msgstr "Un badge peut être retiré s'il a été obtenu par fraude, faux membres ou fausse activité, usurpation d'identité, travail volé ou violation grave des règles."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A badge means only what this page says. It is not an endorsement and not a guarantee of quality or safety."
-msgstr ""
+msgstr "Un badge signifie uniquement ce qu'indique cette page. Ce n'est ni une recommandation ni une garantie de qualité ou de sécurité."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "A bot sends spam, abuses commands or asks for too much"
@@ -882,15 +882,15 @@ msgstr "Un salon suit les permissions de la catégorie tant que tu ne modifies p
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
-msgstr ""
+msgstr "Une description claire et exacte, au moins une fonctionnalité qui marche, une politique de confidentialité s'il traite des données d'utilisateurs, et des permissions adaptées à ce qu'il fait."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear purpose, published rules, active moderation and protection against spam and raids; no bought members or fake engagement."
-msgstr ""
+msgstr "Un objectif clair, des règles publiées, une modération active et une protection contre le spam et les raids ; pas de membres achetés ni de fausse activité."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clearly official entity may qualify below these numbers with a senior approval and a second person."
-msgstr ""
+msgstr "Une entité clairement officielle peut être admise en dessous de ces chiffres avec l'accord d'un responsable senior et d'une deuxième personne."
 
 #: src/app/(app)/forward/[messageId].tsx
 msgid "A copy goes to the place you choose. Nobody it mentions is notified."
@@ -943,7 +943,7 @@ msgstr "Un GIF ou un WebP animé est lu."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A meaningful, verified technical contribution to Zrzur itself, or an approved official development role."
-msgstr ""
+msgstr "Une contribution technique significative et vérifiée à Zrzur lui-même, ou un rôle officiel de développement approuvé."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "A member"
@@ -955,7 +955,7 @@ msgstr "Membre de l'équipe officielle de Zrzur. Les modérateurs de serveur n'o
 
 #: src/ui/events/EventShare.tsx
 msgid "A member of the server who opens one joins the invited people."
-msgstr ""
+msgstr "Un membre du serveur qui en ouvre un rejoint les personnes invitées."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "A member who left"
@@ -1027,7 +1027,7 @@ msgstr "Une place s'est libérée pour toi"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A server run by the Zrzur team itself. Set only by Zrzur, never by application."
-msgstr ""
+msgstr "Un serveur géré par l'équipe Zrzur elle-même. Attribué uniquement par Zrzur, jamais sur candidature."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "A short link people remember."
@@ -1035,7 +1035,7 @@ msgstr "Un lien court dont les gens se souviennent."
 
 #: src/ui/events/EventShare.tsx
 msgid "A short link that opens this event. Only people who can already see the event can open it."
-msgstr ""
+msgstr "Un lien court qui ouvre cet événement. Seules les personnes qui voient déjà l'événement peuvent l'ouvrir."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "A short sum"
@@ -1193,11 +1193,11 @@ msgstr "Accepter avec la vidéo"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Accepted into the closed beta and following its rules and confidentiality."
-msgstr ""
+msgstr "Admis dans la bêta fermée et respectant ses règles et sa confidentialité."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Accepted into the Zrzur Designs creator program, with a first original, approved, published design."
-msgstr ""
+msgstr "Admis dans le programme créateurs de Zrzur Designs, avec un premier design original, approuvé et publié."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Access"
@@ -1237,7 +1237,7 @@ msgstr "Compte suspendu"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Achievements"
-msgstr ""
+msgstr "Accomplissements"
 
 #: src/ui/notices/PolicySheet.tsx
 msgid "Acknowledge"
@@ -1660,7 +1660,7 @@ msgstr "Après un refus, une nouvelle candidature doit attendre."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "After approval the bot shows a check in its Bot label. It ends if the bot changes hands, is suspended or is deleted."
-msgstr ""
+msgstr "Après approbation, le bot affiche une coche dans son étiquette Bot. Elle disparaît si le bot change de propriétaire, est suspendu ou supprimé."
 
 #: src/ui/events/EventEditor.tsx
 msgid "After it, people join a waiting list in order."
@@ -1715,7 +1715,7 @@ msgstr "Tous"
 #. placeholder {0}: event.capacity
 #: src/ui/events/EventScreen.tsx
 msgid "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
-msgstr ""
+msgstr "Les {0} places sont prises. L'événement apparaîtra alors au-delà de sa limite, et le journal d'audit le notera à ton nom."
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
@@ -1831,7 +1831,7 @@ msgstr "Lac alpin"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
-msgstr ""
+msgstr "Être déjà Bug Hunter, avec au moins 10 rapports confirmés ou une faille de sécurité grave vérifiée ; le relecteur fixe la gravité."
 
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
@@ -1867,7 +1867,7 @@ msgstr "Un événement vide"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An established community with long-term activity, quality and responsible moderation."
-msgstr ""
+msgstr "Une communauté établie, avec une activité durable, de la qualité et une modération responsable."
 
 #: src/ui/events/EventEditor.tsx
 msgid "An event can last up to 31 days."
@@ -1875,7 +1875,7 @@ msgstr "Un événement peut durer jusqu’à 31 jours."
 
 #: src/ui/events/EventShare.tsx
 msgid "An event has at most 10 invitation links."
-msgstr ""
+msgstr "Un événement a au maximum 10 liens d'invitation."
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -1888,7 +1888,7 @@ msgstr "Un fichier MP3, OGG ou WAV de {kb} Ko maximum, puis un nom. Les WAV sont
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An officially appointed member of the Zrzur team, with a recorded appointment."
-msgstr ""
+msgstr "Un membre de l'équipe Zrzur officiellement nommé, avec une nomination enregistrée."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "An optional list that blocks common Arabic insults. Switch it on and it becomes a rule you can edit."
@@ -1900,7 +1900,7 @@ msgstr "Une liste facultative qui bloque les insultes arabes courantes. Active-l
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
-msgstr ""
+msgstr "Un créateur remarquable de Zrzur Designs, choisi par l'équipe."
 
 #: src/ui/designs/packLabels.ts
 msgid "Anchor"
@@ -2002,7 +2002,7 @@ msgstr "Réponses"
 
 #: src/ui/events/EventStats.tsx
 msgid "Answers by day"
-msgstr ""
+msgstr "Réponses par jour"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answers to what new members ask most."
@@ -2084,7 +2084,7 @@ msgstr "Contester la décision"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Appeal within 30 days; apply again after 90 days, or at once if only information was missing."
-msgstr ""
+msgstr "Fais appel sous 30 jours ; candidate à nouveau après 90 jours, ou tout de suite s'il manquait seulement des informations."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Appealing doesn't lift anything by itself. A person looks at the decision again; where we can, it is someone other than the person who made it."
@@ -2310,11 +2310,11 @@ msgstr "Au moins {needed} œuvres originales substantielles ces 90 derniers jour
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "At least 100,000 real followers or subscribers on ONE platform; platforms are not added together."
-msgstr ""
+msgstr "Au moins 100 000 abonnés réels sur UNE plateforme ; les plateformes ne s'additionnent pas."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "At least 90 days of active publishing, and at least 5 substantial original works in the last 90 days or an equivalent regular livestream schedule."
-msgstr ""
+msgstr "Au moins 90 jours de publication active, et au moins 5 œuvres originales substantielles au cours des 90 derniers jours ou un programme de lives régulier équivalent."
 
 #: src/ui/settings/server/Roles.tsx
 msgid "At or above your highest role: only someone higher can change it."
@@ -2327,7 +2327,7 @@ msgstr "À risque"
 #. placeholder {0}: clashNames(clashes)
 #: src/ui/events/EventEditor.tsx
 msgid "At this time there is another event: {0}."
-msgstr ""
+msgstr "À cette heure, il y a un autre événement : {0}."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -2373,7 +2373,7 @@ msgstr "Automatique"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Automatic and permanent. Hidden while you hide \"Member since\" on your profile."
-msgstr ""
+msgstr "Automatique et permanent. Masqué tant que tu masques « Membre depuis » sur ton profil."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Automatic roles and panels members pick from."
@@ -2385,11 +2385,11 @@ msgstr "Volume automatique"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Automatic when a server you own reaches 1,000 genuine human members, counted as for Community Builder; it stays if the server gets smaller."
-msgstr ""
+msgstr "Automatique quand un serveur dont tu es propriétaire atteint 1 000 vrais membres humains, comptés comme pour Community Builder ; il reste si le serveur rétrécit."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Automatic when a server you own reaches 100 genuine human members; it stays if the server gets smaller."
-msgstr ""
+msgstr "Automatique quand un serveur dont tu es propriétaire atteint 100 vrais membres humains ; il reste si le serveur rétrécit."
 
 #. placeholder {0}: fields.rule
 #: src/chat/SystemLine.tsx
@@ -2429,7 +2429,7 @@ msgstr "Les avatars, icônes de serveur et bannières se chargent en aperçu, ja
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Awarded to established creators of original, high-quality content who meet Zrzur's verification and quality standards."
-msgstr ""
+msgstr "Attribué aux créateurs reconnus de contenu original et de qualité qui respectent les critères de vérification et de qualité de Zrzur."
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2751,7 +2751,7 @@ msgstr "Bots et webhooks."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Bots never count as members, and bot accounts cannot hold profile badges."
-msgstr ""
+msgstr "Les bots ne comptent jamais comme membres, et les comptes de bot ne peuvent pas avoir de badges de profil."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Bots you add show up here."
@@ -2759,7 +2759,7 @@ msgstr "Les bots que tu ajoutes apparaissent ici."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Bots, deleted, banned or suspended accounts, accounts under 7 days old or without a confirmed e-mail, and people who joined less than a day ago don't count. Counted a few times a day."
-msgstr ""
+msgstr "Ne comptent pas : les bots, les comptes supprimés, bannis ou suspendus, les comptes de moins de 7 jours ou sans e-mail confirmé, et les personnes arrivées il y a moins d'un jour. Compté plusieurs fois par jour."
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Breadcrumb"
@@ -2830,7 +2830,7 @@ msgstr "Créer le serveur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Building your own bot does not qualify."
-msgstr ""
+msgstr "Créer ton propre bot ne compte pas."
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Building…"
@@ -2882,11 +2882,11 @@ msgstr "par <0>{0}</0>"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "By application"
-msgstr ""
+msgstr "Sur candidature"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "By application, reviewed by the Zrzur team: a check in the Bot label of a bot that passed the Verified Bot review."
-msgstr ""
+msgstr "Sur candidature, examinée par l'équipe Zrzur : une coche dans l'étiquette Bot d'un bot qui a passé l'examen Bot vérifié."
 
 #: src/ui/settings/programs/VerifiedServerSection.tsx
 #: src/ui/settings/user/profile-badge-text.ts
@@ -2895,19 +2895,19 @@ msgstr "Sur candidature, examinée par l'équipe Zrzur : au moins 10 000 vrais m
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "By application, reviewed by the Zrzur team: at least 100,000 real followers on one platform, 90 days of activity and regular original work."
-msgstr ""
+msgstr "Sur candidature, examinée par l'équipe Zrzur : au moins 100 000 abonnés réels sur une plateforme, 90 jours d'activité et des créations originales régulières."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "By application, reviewed by the Zrzur team: at least 5,000 genuine human members, a server at least 180 days old and steady weekly activity."
-msgstr ""
+msgstr "Sur candidature, examinée par l'équipe Zrzur : au moins 5 000 vrais membres humains, un serveur d'au moins 180 jours et une activité hebdomadaire régulière."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "By application, reviewed by the Zrzur team: open to every bot, whatever its size; the team looks at its servers, its age and what it does."
-msgstr ""
+msgstr "Sur candidature, examinée par l'équipe Zrzur : ouvert à tous les bots, quelle que soit leur taille ; l'équipe regarde ses serveurs, son ancienneté et ce qu'il fait."
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "By continuing you accept the <0>Terms</0> and the <1>Community Guidelines</1>, and have read the <2>Privacy Policy</2>. Zrzur is for people aged 16 and over."
-msgstr ""
+msgstr "En continuant, tu acceptes les <0>Conditions d'utilisation</0> et les <1>Règles de la communauté</1>, et tu as lu la <2>Politique de confidentialité</2>. Zrzur est réservé aux personnes de 16 ans et plus."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -4087,11 +4087,11 @@ msgstr "Terminé"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Completed a beta cycle with at least 3 reviewed feedback reports or 1 confirmed bug report; the team approves it after the cycle."
-msgstr ""
+msgstr "Avoir terminé un cycle bêta avec au moins 3 retours examinés ou 1 rapport de bug confirmé ; l'équipe valide après le cycle."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Completed a Zrzur beta cycle with real contributions."
-msgstr ""
+msgstr "A terminé un cycle bêta de Zrzur avec de vraies contributions."
 
 #: src/ui/settings/user/profile-badge-text.ts
 #~ msgid "Completed a Zrzur beta program."
@@ -4151,12 +4151,12 @@ msgstr "Confirmez dans les {0} jours"
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
 msgid "Confirm your email within {0} days to keep this account."
-msgstr ""
+msgstr "Confirme ton adresse e-mail sous {0} jours pour garder ce compte."
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
 msgid "Confirm your email within {0} hours to keep this account."
-msgstr ""
+msgstr "Confirme ton adresse e-mail sous {0} heures pour garder ce compte."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Confirmed"
@@ -4297,7 +4297,7 @@ msgstr "Le contrôle du site web, du domaine ou du compte indiqué n'a pas été
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Control of the official domain, proven with a DNS TXT record or a file on the website. Claiming to be famous is not proof."
-msgstr ""
+msgstr "Contrôle du domaine officiel, prouvé par un enregistrement DNS TXT ou un fichier sur le site. Se dire célèbre n'est pas une preuve."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Control of the official website or domain is proven"
@@ -4432,7 +4432,7 @@ msgstr "Copie l’ID d’un utilisateur, d’un message, d’un salon ou d’un 
 
 #: src/ui/events/EventShare.tsx
 msgid "Copy the invitation link"
-msgstr ""
+msgstr "Copier le lien d'invitation"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Copy the link and paste it here."
@@ -4581,7 +4581,7 @@ msgstr "Créer un compte"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Create account and join"
-msgstr ""
+msgstr "Créer un compte et rejoindre"
 
 #: src/ui/settings/permissions.ts
 msgid "Create and edit server roles"
@@ -4728,7 +4728,7 @@ msgstr "Assise en croissant"
 #. placeholder {0}: criteriaChanged(i18n.locale)
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Criteria last changed on {0}."
-msgstr ""
+msgstr "Critères modifiés pour la dernière fois le {0}."
 
 #: src/ui/designs/packLabels.ts
 msgid "Crossed Blades"
@@ -5212,7 +5212,7 @@ msgstr "Designs"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Designs and publishes profile designs in Zrzur Designs."
-msgstr ""
+msgstr "Crée et publie des designs de profil dans Zrzur Designs."
 
 #: src/ui/designs/parts.tsx
 msgid "Designs couldn't be loaded"
@@ -5224,7 +5224,7 @@ msgstr "Impossible de charger les designs. Vérifie ta connexion et réessaie."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Designs creators"
-msgstr ""
+msgstr "Créateurs Designs"
 
 #: src/ui/designs/Wall.tsx
 msgid "Designs made by the community appear here as soon as a creator publishes one."
@@ -5537,7 +5537,7 @@ msgstr "Dupliquer"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Duplicates, invalid or made-up reports do not count; report security issues privately."
-msgstr ""
+msgstr "Les rapports en double, invalides ou inventés ne comptent pas ; signale les failles de sécurité en privé."
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -5733,7 +5733,7 @@ msgstr "Effort : les œuvres montrent peu d'effort réel, par exemple du contenu
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Eight Years on Zrzur"
-msgstr ""
+msgstr "Huit ans sur Zrzur"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Elegant"
@@ -6122,7 +6122,7 @@ msgstr "Contributions exceptionnelles sur les bugs et la sécurité, reconnues p
 
 #: src/ui/server/ViewAsBanner.tsx
 msgid "Exit"
-msgstr ""
+msgstr "Quitter"
 
 #: src/voice/ui/ScreenStage.tsx
 msgid "Exit full screen"
@@ -6278,7 +6278,7 @@ msgstr "Renseigne « {label} »."
 
 #: src/chat/interactions/CommandBar.tsx
 msgid "Fill in \"{name}\"."
-msgstr ""
+msgstr "Remplis « {name} »."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Film"
@@ -6394,7 +6394,7 @@ msgstr "Affiche plus de messages à l’écran grâce à un espacement resserré
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Five Years on Zrzur"
-msgstr ""
+msgstr "Cinq ans sur Zrzur"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Fixed"
@@ -6507,7 +6507,7 @@ msgstr "Pendant 8 heures"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "For creators of educational, technology, gaming and livestream, tutorial, creative, comedy, art, film, commentary and other legitimate content, on any platform."
-msgstr ""
+msgstr "Pour les créateurs de contenus éducatifs, tech, gaming et live, tutoriels, créatifs, humoristiques, artistiques, cinéma, commentaire et autres contenus légitimes, sur toute plateforme."
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "For events you are going to, or maybe going to."
@@ -6547,11 +6547,11 @@ msgstr "Mot de passe oublié ?"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Formally appointed to platform-level moderation, after accepting the moderation rules and the team's conduct requirements."
-msgstr ""
+msgstr "Nommé officiellement à la modération de la plateforme, après avoir accepté les règles de modération et les exigences de conduite de l'équipe."
 
 #: src/chat/format/MathBlock.tsx
 msgid "Formula: {fallback}"
-msgstr ""
+msgstr "Formule : {fallback}"
 
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -6598,7 +6598,7 @@ msgstr "A fondé Zrzur."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Four Years on Zrzur"
-msgstr ""
+msgstr "Quatre ans sur Zrzur"
 
 #: src/ui/designs/packLabels.ts
 msgid "Fox Ears"
@@ -6619,7 +6619,7 @@ msgstr "Gratuit"
 
 #: src/chat/interactions/CommandPicker.tsx
 msgid "Frequently used"
-msgstr ""
+msgstr "Utilisés fréquemment"
 
 #: src/ui/designs/labels.ts
 msgid "Fresh mint"
@@ -6892,7 +6892,7 @@ msgstr "Donner"
 #. placeholder {0}: name(a)
 #: src/ui/events/EventScreen.tsx
 msgid "Give {0} a seat"
-msgstr ""
+msgstr "Donner une place à {0}"
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
@@ -6952,11 +6952,11 @@ msgstr "Attribué automatiquement"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Given by the team"
-msgstr ""
+msgstr "Attribué par l'équipe"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Given by the team to people who help others with constructive support; spam, copied or misleading answers earn nothing."
-msgstr ""
+msgstr "Attribué par l'équipe aux personnes qui aident les autres de façon constructive ; le spam et les réponses copiées ou trompeuses ne rapportent rien."
 
 #: src/ui/settings/user/profile-badge-text.ts
 #~ msgid "Given by the Zrzur team to people who help others with support."
@@ -7193,31 +7193,31 @@ msgstr "Est sur Zrzur depuis un an."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for eight years."
-msgstr ""
+msgstr "Est sur Zrzur depuis huit ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for five years."
-msgstr ""
+msgstr "Est sur Zrzur depuis cinq ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for four years."
-msgstr ""
+msgstr "Est sur Zrzur depuis quatre ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for nine years."
-msgstr ""
+msgstr "Est sur Zrzur depuis neuf ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for seven years."
-msgstr ""
+msgstr "Est sur Zrzur depuis sept ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for six years."
-msgstr ""
+msgstr "Est sur Zrzur depuis six ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for ten years."
-msgstr ""
+msgstr "Est sur Zrzur depuis dix ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for three years."
@@ -7225,7 +7225,7 @@ msgstr "Est sur Zrzur depuis trois ans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Has been on Zrzur for two years."
-msgstr ""
+msgstr "Est sur Zrzur depuis deux ans."
 
 #: src/ui/search/searchLabels.ts
 msgid "has: takes link, file, image, video, embed or sound."
@@ -7396,7 +7396,7 @@ msgstr "Maintiens un salon appuyé, puis fais-le glisser à sa place."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Hold Creator, with at least 25 approved, original, published designs and 180 days in the creator program."
-msgstr ""
+msgstr "Avoir le badge Créateur, avec au moins 25 designs originaux approuvés et publiés et 180 jours dans le programme créateurs."
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Hold for options"
@@ -7404,7 +7404,7 @@ msgstr "Maintiens appuyé pour les options"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
-msgstr ""
+msgstr "Maintiens pour parler"
 
 #: src/ui/app/Rail.tsx
 #: src/ui/designs/Header.tsx
@@ -7431,7 +7431,7 @@ msgstr "Comment obtenir un rôle ?"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "How every badge is earned"
-msgstr ""
+msgstr "Comment obtenir chaque badge"
 
 #: src/chat/DeleteRecentSheet.tsx
 msgid "How many"
@@ -7439,7 +7439,7 @@ msgstr "Combien"
 
 #: src/ui/events/EventShare.tsx
 msgid "How many people"
-msgstr ""
+msgstr "Combien de personnes"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "How many people are in the server."
@@ -7592,7 +7592,7 @@ msgstr "Dans 20 minutes"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "In a call, hold the microphone button while you talk."
-msgstr ""
+msgstr "Pendant un appel, maintiens le bouton du micro pendant que tu parles."
 
 #: src/ui/search/SearchFilters.tsx
 msgid "In a channel"
@@ -7630,7 +7630,7 @@ msgstr "Dans la salle"
 
 #: src/ui/events/EventStats.tsx
 msgid "In voice at the start"
-msgstr ""
+msgstr "En vocal au début"
 
 #: src/ui/discover/BotDetail.tsx
 msgid "In your chat"
@@ -7721,7 +7721,7 @@ msgstr "Invisible"
 
 #: src/ui/events/EventShare.tsx
 msgid "Invitation links"
-msgstr ""
+msgstr "Liens d'invitation"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Invitations to events"
@@ -7813,7 +7813,7 @@ msgstr "Ça n'a pas marché"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "It ends when the subscription ends or after a full refund."
-msgstr ""
+msgstr "Il prend fin à la fin de l'abonnement ou après un remboursement complet."
 
 #: src/ui/settings/server/Roles.tsx
 msgid "It is at or above your highest role. Only someone higher can change it."
@@ -7821,7 +7821,7 @@ msgstr "Il est au niveau de ton rôle le plus élevé ou au-dessus. Seule une pe
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "It is not a partnership or a verification."
-msgstr ""
+msgstr "Ce n'est ni un partenariat ni une vérification."
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "It is open to you because you stated that you are 18 or over. Zrzur does not verify ages."
@@ -7962,7 +7962,7 @@ msgstr "Adhésion"
 #. placeholder {0}: data.server_name
 #: src/ui/auth/JoinByLink.tsx
 msgid "Joining {0}"
-msgstr ""
+msgstr "Rejoindre {0}"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Joining is closed"
@@ -8062,7 +8062,7 @@ msgstr "Garde Zrzur sûr pour tout le monde."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Kept as recognition unless obtained by fraud."
-msgstr ""
+msgstr "Conservé en reconnaissance, sauf s'il a été obtenu par fraude."
 
 #: src/ui/designs/packLabels.ts
 msgid "Key Rain"
@@ -8587,7 +8587,7 @@ msgstr "Chargement des commandes…"
 
 #: src/ui/events/EventStats.tsx
 msgid "Loading the numbers…"
-msgstr ""
+msgstr "Chargement des chiffres…"
 
 #. placeholder {0}: String(company)
 #: src/chat/rich/SpecialEmbed.tsx
@@ -8821,7 +8821,7 @@ msgstr "Fais une sélection"
 
 #: src/ui/events/EventShare.tsx
 msgid "Make a share link"
-msgstr ""
+msgstr "Créer un lien de partage"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Make all follow"
@@ -8882,7 +8882,7 @@ msgstr "Gérer la personnalisation"
 
 #: src/ui/settings/permissions.ts
 msgid "Manage events"
-msgstr ""
+msgstr "Gérer les événements"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -9733,7 +9733,7 @@ msgstr "Nom A–Z"
 
 #: src/ui/events/EventShare.tsx
 msgid "Name in the link"
-msgstr ""
+msgstr "Nom dans le lien"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Name of the entry"
@@ -9847,7 +9847,7 @@ msgstr "nouvelle image"
 
 #: src/ui/events/EventShare.tsx
 msgid "New invitation link"
-msgstr ""
+msgstr "Nouveau lien d'invitation"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "New members accept the rules"
@@ -9991,7 +9991,7 @@ msgstr "Visite nocturne"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Nine Years on Zrzur"
-msgstr ""
+msgstr "Neuf ans sur Zrzur"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "no"
@@ -10194,7 +10194,7 @@ msgstr "N'est plus éligible"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "No malicious commands, token theft, deception or inflated installs. Any bot can apply, whatever its size; a review decides."
-msgstr ""
+msgstr "Pas de commandes malveillantes, de vol de jetons, de tromperie ni d'installations gonflées. Tout bot peut candidater, quelle que soit sa taille ; un examen décide."
 
 #: src/voice/ui/text.ts
 msgid "No media device was found. Check your device settings."
@@ -10471,7 +10471,7 @@ msgstr "Non vérifié"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Not eligible: mass reposts without an original contribution, repetitive low-effort view farming, stolen or impersonated identities, bought followers or coordinated fake engagement, systematically misleading or fraudulent content, serious repeated rule violations. A genre (comedy, gaming, memes) is never a reason to refuse."
-msgstr ""
+msgstr "Non admissibles : republications en masse sans apport original, contenu répétitif à faible effort pour gonfler les vues, identités volées ou usurpées, abonnés achetés ou fausse activité coordonnée, contenu systématiquement trompeur ou frauduleux, violations graves et répétées des règles. Un genre (humour, gaming, mèmes) n'est jamais un motif de refus."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Not every line of the checklist is met yet."
@@ -10479,7 +10479,7 @@ msgstr "Toutes les lignes de la liste ne sont pas encore remplies."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Not for video creators, streamers or bot developers."
-msgstr ""
+msgstr "Pas pour les créateurs vidéo, les streamers ni les développeurs de bots."
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Not in the program"
@@ -10504,7 +10504,7 @@ msgstr "Pas maintenant"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Not obtainable"
-msgstr ""
+msgstr "Non obtenable"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Not on a server yet"
@@ -10824,7 +10824,7 @@ msgstr "Une ligne sous le nom du serveur. Vide : la description du serveur."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One original, reproducible bug report with enough detail, confirmed by a reviewer."
-msgstr ""
+msgstr "Un rapport de bug original et reproductible, suffisamment détaillé et confirmé par un relecteur."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "One per line, for example zrzur.com"
@@ -10962,7 +10962,7 @@ msgstr "Seules les personnes invitées voient cet événement."
 
 #: src/ui/events/EventStats.tsx
 msgid "Only the number is kept, never who it was."
-msgstr ""
+msgstr "Seul le nombre est conservé, jamais qui c'était."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the organisers see the names."
@@ -11127,7 +11127,7 @@ msgstr "Ouvrir le lien"
 
 #: src/ui/auth/ConfirmEmailStrip.tsx
 msgid "Open mail"
-msgstr ""
+msgstr "Ouvrir les mails"
 
 #: src/ui/inbox/ReminderNotices.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -11227,7 +11227,7 @@ msgstr "Options de la réponse {0}"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
-msgstr ""
+msgstr "Ou une couverture toute prête"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Or reach Wings level {requiredLevel} ({supercharges} Wings)"
@@ -11345,7 +11345,7 @@ msgstr "Limite dépassée : un organisateur a placé plus de personnes qu'il n'y
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Over the last 8 weeks, on average at least 500 weekly active members and 200 weekly contributors, and at least 20% of new members still there after their first week."
-msgstr ""
+msgstr "Sur les 8 dernières semaines, en moyenne au moins 500 membres actifs et 200 contributeurs par semaine, et au moins 20 % des nouveaux membres encore là après leur première semaine."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
@@ -11392,11 +11392,11 @@ msgstr "Propriétaire"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Owns a server that reached 1,000 genuine human members."
-msgstr ""
+msgstr "Possède un serveur qui a atteint 1 000 vrais membres humains."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Owns a server that reached 100 genuine human members."
-msgstr ""
+msgstr "Possède un serveur qui a atteint 100 vrais membres humains."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Owns a server the Zrzur team verified."
@@ -11404,7 +11404,7 @@ msgstr "Possède un serveur vérifié par l'équipe Zrzur."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Owns or develops a bot that passed Zrzur's verification review."
-msgstr ""
+msgstr "Possède ou développe un bot qui a passé l'examen de vérification de Zrzur."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Owns this server."
@@ -11455,7 +11455,7 @@ msgstr "Partenaire"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Partnership is not verification. It ends if the server changes hands."
-msgstr ""
+msgstr "Un partenariat n'est pas une vérification. Il prend fin si le serveur change de propriétaire."
 
 #: src/app/(auth)/login.tsx
 #: src/ui/auth/FlowMfaStep.tsx
@@ -11563,7 +11563,7 @@ msgstr "On peut choisir plusieurs réponses."
 
 #: src/ui/events/EventShare.tsx
 msgid "People outside the server can open it"
-msgstr ""
+msgstr "Des personnes hors du serveur peuvent l'ouvrir"
 
 #: src/ui/events/EventEditor.tsx
 msgid "People taking part"
@@ -11599,27 +11599,27 @@ msgstr "Personnes que tu acceptes"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent unless obtained by fraud or serious misconduct."
-msgstr ""
+msgstr "Permanent, sauf s'il a été obtenu par fraude ou en cas de faute grave."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent unless obtained by fraud."
-msgstr ""
+msgstr "Permanent, sauf s'il a été obtenu par fraude."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent unless the work was fraudulent or infringing."
-msgstr ""
+msgstr "Permanent, sauf si le travail était frauduleux ou contrefaisant."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent; it cannot be transferred."
-msgstr ""
+msgstr "Permanent ; il ne peut pas être transféré."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent; it gives no access to future betas."
-msgstr ""
+msgstr "Permanent ; il ne donne pas accès aux futures bêtas."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Permanent."
-msgstr ""
+msgstr "Permanent."
 
 #: src/ui/discover/labels.ts
 msgid "Permission number {n}"
@@ -11889,7 +11889,7 @@ msgstr "Organise une soirée jeux, un tournoi ou une rencontre. Les membres rép
 
 #: src/ui/settings/permissions.ts
 msgid "Plan events and edit or cancel any event of the server"
-msgstr ""
+msgstr "Planifier des événements et modifier ou annuler n'importe quel événement du serveur"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Plan game nights and meetups; an Events row shows for everyone."
@@ -12201,7 +12201,7 @@ msgstr "Programmes"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Programs by application"
-msgstr ""
+msgstr "Programmes sur candidature"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "Progress"
@@ -12463,7 +12463,7 @@ msgstr "Prêt"
 #. placeholder {0}: index + 1
 #: src/ui/events/EventEditor.tsx
 msgid "Ready cover {0}"
-msgstr ""
+msgstr "Couverture toute prête {0}"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like."
@@ -12853,7 +12853,7 @@ msgstr "Retirer l’émoji"
 
 #: src/ui/events/EventShare.tsx
 msgid "Remove the invitation link"
-msgstr ""
+msgstr "Supprimer le lien d'invitation"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Remove the last colour"
@@ -12861,7 +12861,7 @@ msgstr "Retirer la dernière couleur"
 
 #: src/ui/events/EventShare.tsx
 msgid "Remove the link"
-msgstr ""
+msgstr "Supprimer le lien"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove the rule for {name}"
@@ -12915,7 +12915,7 @@ msgstr "a retiré le son {name}"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Removed when the appointment ends."
-msgstr ""
+msgstr "Retiré à la fin de la nomination."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Removes every channel and message. It can't be undone."
@@ -13105,7 +13105,7 @@ msgstr "Demandes de Zrzur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Requirements are published here and applied the same way to everyone. Nobody on the team can approve their own application."
-msgstr ""
+msgstr "Les critères sont publiés ici et appliqués de la même façon à tout le monde. Personne dans l'équipe ne peut approuver sa propre candidature."
 
 #: src/app/(auth)/resend.tsx
 #: src/ui/auth/ConfirmEmailStrip.tsx
@@ -13163,7 +13163,7 @@ msgstr "Résultats pour « {0} »"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Retired badges are not listed here; people who have one keep it."
-msgstr ""
+msgstr "Les badges retirés ne sont pas listés ici ; les personnes qui en ont un le gardent."
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Retry sending"
@@ -13451,7 +13451,7 @@ msgstr "Règles pour toutes les commandes"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Rules for every badge"
-msgstr ""
+msgstr "Règles de chaque badge"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Rules for one command come before the rules for the whole app. A rule for a member beats their roles, a Deny on any of their roles beats an Allow on another, and Everyone counts last."
@@ -13861,7 +13861,7 @@ msgstr "Recherche…"
 #. placeholder {0}: name(overLimit)
 #: src/ui/events/EventScreen.tsx
 msgid "Seat {0} past the limit?"
-msgstr ""
+msgstr "Placer {0} au-delà de la limite ?"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Seat limit"
@@ -13869,7 +13869,7 @@ msgstr "Limite de places"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Seat past the limit"
-msgstr ""
+msgstr "Placer au-delà de la limite"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Seats"
@@ -13882,7 +13882,7 @@ msgstr "Places"
 
 #: src/ui/events/EventStats.tsx
 msgid "Seats taken"
-msgstr ""
+msgstr "Places prises"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Second colour"
@@ -13920,7 +13920,7 @@ msgstr "Voir les niveaux"
 
 #: src/ui/server/ViewAsBanner.tsx
 msgid "See the channels and actions members with this role have. Only your view changes."
-msgstr ""
+msgstr "Vois les salons et les actions dont disposent les membres avec ce rôle. Seul ton affichage change."
 
 #: src/ui/settings/user/oauthScopes.ts
 msgid "See the names and icons of your servers"
@@ -13994,7 +13994,7 @@ msgstr "Envoie une demande avec un nom d’utilisateur."
 
 #: src/ui/auth/ConfirmEmailStrip.tsx
 msgid "Send again"
-msgstr ""
+msgstr "Renvoyer"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Send an alert to"
@@ -14090,7 +14090,7 @@ msgstr "Envoyer un test"
 
 #: src/ui/auth/ConfirmEmailStrip.tsx
 msgid "Send the email again"
-msgstr ""
+msgstr "Renvoyer l'e-mail"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Send voice message"
@@ -14172,7 +14172,7 @@ msgstr "Serveur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Server and bot marks"
-msgstr ""
+msgstr "Marques des serveurs et des bots"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Server and group members"
@@ -14229,7 +14229,7 @@ msgstr "Menu du serveur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Server moderators and server staff do not qualify."
-msgstr ""
+msgstr "Les modérateurs et l'équipe des serveurs ne sont pas admissibles."
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Server mute"
@@ -14353,7 +14353,7 @@ msgstr "Paramètres"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
-msgstr ""
+msgstr "Sept ans sur Zrzur"
 
 #: src/chat/Composer.tsx
 msgid "Several people are typing…"
@@ -14427,7 +14427,7 @@ msgstr "Partage"
 #: src/ui/events/EventShare.tsx
 msgctxt "scheduled events"
 msgid "Sharing"
-msgstr ""
+msgstr "Partage l'écran"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14578,7 +14578,7 @@ msgstr "Affiché à côté du nom des membres."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Shown next to the person who owns the server now; it follows ownership."
-msgstr ""
+msgstr "Affiché à côté de la personne qui possède actuellement le serveur ; il suit la propriété."
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Shown on your own profile."
@@ -14586,7 +14586,7 @@ msgstr "Affiché sur ton propre profil."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Shown only while you take part."
-msgstr ""
+msgstr "Affiché seulement tant que tu participes."
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Shown separately"
@@ -14594,7 +14594,7 @@ msgstr "Affiché séparément"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Shown while you have an active Feather subscription; you can hide it."
-msgstr ""
+msgstr "Affiché tant que tu as un abonnement Feather actif ; tu peux le masquer."
 
 #: src/ui/settings/user/profile-badge-text.ts
 #~ msgid "Shown while your Feather subscription is active. You can hide it."
@@ -14638,7 +14638,7 @@ msgstr "Sites que tu as autorisés"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Six Years on Zrzur"
-msgstr ""
+msgstr "Six ans sur Zrzur"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Sizes"
@@ -15366,7 +15366,7 @@ msgstr "Le support commence à l’heure"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Supported Zrzur during its early-support period."
-msgstr ""
+msgstr "A soutenu Zrzur pendant sa période de soutien précoce."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Supported Zrzur in its early days."
@@ -15479,7 +15479,7 @@ msgstr "Pris"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Taken by {name}"
-msgstr ""
+msgstr "Pris en charge par {name}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Takes people straight to the conversation."
@@ -15497,7 +15497,7 @@ msgstr "Parler, vidéo et partage d'écran"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "Talking"
-msgstr ""
+msgstr "Parler"
 
 #: src/ui/designs/Dock.tsx
 msgid "Tap any design to try it on"
@@ -15562,7 +15562,7 @@ msgstr "Bannissement temporaire"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Ten Years on Zrzur"
-msgstr ""
+msgstr "Dix ans sur Zrzur"
 
 #: src/ui/auth/AuthPage.tsx
 #: src/ui/settings/UserSettingsList.tsx
@@ -15749,7 +15749,7 @@ msgstr "La description du bot n'est pas claire ou pas exacte."
 
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "The bot's permissions there, at most (only the ones you hold, with Manage Roles):"
-msgstr ""
+msgstr "Les permissions du bot là-bas, au maximum (seulement celles que tu as, avec Gérer les rôles) :"
 
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "The bot's permissions there:"
@@ -15847,7 +15847,7 @@ msgstr "Le fichier contient les 50 000 messages les plus récents que tu as envo
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "The first approval always includes a quality review against these criteria: originality, meaningful effort, consistency, authenticity, safety and legality, honesty, rights. Two people approve."
-msgstr ""
+msgstr "La première approbation comprend toujours un examen de qualité selon ces critères : originalité, effort réel, régularité, authenticité, sécurité et légalité, honnêteté, droits. Deux personnes approuvent."
 
 #: src/ui/designs/Wall.tsx
 msgid "The first design here could be yours"
@@ -15879,7 +15879,7 @@ msgstr "Impossible de coller l'image."
 
 #: src/ui/events/EventShare.tsx
 msgid "The link could not be copied. Select it and copy it."
-msgstr ""
+msgstr "Impossible de copier le lien. Sélectionne-le et copie-le."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "The link is paused. The name stays yours until {date}. Reach level {requiredLevel} again to turn it back on."
@@ -15891,7 +15891,7 @@ msgstr "Le lien cesse aussitôt de fonctionner pour tous ceux qui l'ont."
 
 #: src/ui/events/EventShare.tsx
 msgid "The link stops working at once."
-msgstr ""
+msgstr "Le lien cesse de fonctionner immédiatement."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"
@@ -15951,7 +15951,7 @@ msgstr "Les chiffres de la page du badge ne sont plus atteints."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "The numbers only let you apply; two people on the team approve. Checked again every 180 days."
-msgstr ""
+msgstr "Les chiffres te permettent seulement de candidater ; deux personnes de l'équipe approuvent. Revérifié tous les 180 jours."
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -15960,7 +15960,7 @@ msgstr "Le bot officiel : sécurité, communauté et support au même endroit."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "The one person who started Zrzur. No application, activity or command can give it."
-msgstr ""
+msgstr "La seule personne qui a lancé Zrzur. Aucune candidature, activité ou commande ne peut le donner."
 
 #: src/ui/events/EventScreen.tsx
 msgid "The organisers choose when they come."
@@ -15992,7 +15992,7 @@ msgstr "Les personnes que tu laisses entrer peuvent voir et rejoindre le salon m
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "The period, the kinds of support that count and the evidence needed will be published here once decided."
-msgstr ""
+msgstr "La période, les types de soutien pris en compte et les preuves nécessaires seront publiés ici une fois décidés."
 
 #: src/ui/settings/server/Apps.tsx
 msgid "The permissions it was given when it was added, through its own role."
@@ -16111,7 +16111,7 @@ msgstr "Le but du serveur n'est pas clair d'après ce que l'équipe a vu."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
-msgstr ""
+msgstr "La table de sons est pleine. Supprime un son pour en ajouter un autre."
 
 #: src/ui/settings/server/Soundboard.tsx
 #~ msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
@@ -16151,7 +16151,7 @@ msgstr "L'équipe a trouvé des signes de membres achetés ou d'activité factic
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "The team looks at the servers that count: your own never do, and one owner's count at most twice."
-msgstr ""
+msgstr "L'équipe examine les serveurs pris en compte : les tiens ne comptent jamais, et ceux d'un même propriétaire comptent au plus deux fois."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team took the badge away."
@@ -16247,7 +16247,7 @@ msgstr "Ils ont leurs propres permissions : {leakNames}. Fais-leur suivre la cat
 
 #: src/ui/events/EventShare.tsx
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
-msgstr ""
+msgstr "Elles voient le titre, l'heure, la couverture et le nom du serveur. Jamais qui vient."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
@@ -16277,7 +16277,7 @@ msgstr "Ce compte est privé"
 
 #: src/ui/profile/ProfileView.tsx
 msgid "This account no longer exists."
-msgstr ""
+msgstr "Ce compte n'existe plus."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
@@ -16803,7 +16803,7 @@ msgstr "Menace de violence"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Three things and you're in."
-msgstr ""
+msgstr "Trois choses et tu es dedans."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Three Years on Zrzur"
@@ -16857,7 +16857,7 @@ msgstr "Heure"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Time and support"
-msgstr ""
+msgstr "Ancienneté et soutien"
 
 #: src/ui/settings/user/Language.tsx
 msgid "Time format"
@@ -17164,11 +17164,11 @@ msgstr "Émojis Twitter"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Two people on the team approve. Permanent."
-msgstr ""
+msgstr "Deux personnes de l'équipe approuvent. Permanent."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Two Years on Zrzur"
-msgstr ""
+msgstr "Deux ans sur Zrzur"
 
 #: src/app/confirm-change/[token].tsx
 msgid "Two-factor authentication is off. Sign in with your email and password."
@@ -17356,7 +17356,7 @@ msgstr "Décoche tout ce que tu ne veux pas lui donner."
 #. placeholder {0}: until(invitation)
 #: src/ui/events/EventShare.tsx
 msgid "until {0}"
-msgstr ""
+msgstr "jusqu'au {0}"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Until {date}"
@@ -17368,7 +17368,7 @@ msgstr "Jusqu'à ce que je le change"
 
 #: src/ui/events/EventShare.tsx
 msgid "Until the event"
-msgstr ""
+msgstr "Jusqu'à l'événement"
 
 #: src/ui/settings/user/Language.tsx
 msgid "Untranslated text falls back to English."
@@ -17552,7 +17552,7 @@ msgstr "Utiliser les animations"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Use another address"
-msgstr ""
+msgstr "Utiliser une autre adresse"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Use Appeal below. You can appeal for at least 6 months after the decision. If you cannot sign in, write to {contact} and give the reference {reference}. A person reviews it."
@@ -17612,7 +17612,7 @@ msgstr "Utiliser ton application d'authentification"
 #. placeholder {1}: invitation.max_uses
 #: src/ui/events/EventShare.tsx
 msgid "Used {0} of {1}"
-msgstr ""
+msgstr "Utilisé {0} sur {1}"
 
 #. placeholder {0}: isolate(command)
 #. placeholder {0}: used.command
@@ -17811,7 +17811,7 @@ msgstr "Voir"
 
 #: src/ui/server/ViewAsBanner.tsx
 msgid "View as role"
-msgstr ""
+msgstr "Voir en tant que rôle"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -17855,11 +17855,11 @@ msgstr "Voir le profil"
 
 #: src/ui/server/ViewAsBanner.tsx
 msgid "View server as this role"
-msgstr ""
+msgstr "Voir le serveur avec ce rôle"
 
 #: src/ui/server/ViewAsBanner.tsx
 msgid "Viewing as"
-msgstr ""
+msgstr "Affichage en tant que"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Violent extremism"
@@ -18191,7 +18191,7 @@ msgstr "Nous préparons votre copie."
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "We've sent a message to that address. Open it to continue."
-msgstr ""
+msgstr "Nous avons envoyé un message à cette adresse. Ouvre-le pour continuer."
 
 #: src/app/(auth)/check.tsx
 msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
@@ -18346,7 +18346,7 @@ msgstr "Que veux-tu demander ?"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "What each badge means and how it is earned."
-msgstr ""
+msgstr "Ce que signifie chaque badge et comment l'obtenir."
 
 #: src/ui/settings/server/Roles.tsx
 msgid "What every member can do before any role is added."
@@ -18391,7 +18391,7 @@ msgstr "Ce qu’il peut faire sur <0>{0}</0>"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "What it takes"
-msgstr ""
+msgstr "Conditions"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "What members are notified about until they choose for themselves."
@@ -18419,7 +18419,7 @@ msgstr "Ce que les autres voient maintenant"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "What should people call you?"
-msgstr ""
+msgstr "Comment veux-tu qu'on t'appelle ?"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "What the Assistant needs, and what happened lately."
@@ -18477,11 +18477,11 @@ msgstr "Quand"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When a server is both official and verified, Official is shown."
-msgstr ""
+msgstr "Quand un serveur est à la fois officiel et vérifié, c'est Officiel qui s'affiche."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When an application is refused, you are told why and can appeal once within 30 days from your Badges settings. When a badge is suspended or removed for a rule breach, you get a statement of reasons and can appeal as for any other moderation decision."
-msgstr ""
+msgstr "Si une candidature est refusée, on t'explique pourquoi et tu peux faire appel une fois sous 30 jours depuis tes paramètres Badges. Si un badge est suspendu ou retiré pour une violation des règles, tu reçois un exposé des motifs et tu peux faire appel comme pour toute autre décision de modération."
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "When an organiser invites you to an event."
@@ -18528,7 +18528,7 @@ msgstr "Où"
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Where a badge is by application, you apply in Settings → Badges when applications are open."
-msgstr ""
+msgstr "Pour un badge sur candidature, tu candidates dans Paramètres → Badges quand les candidatures sont ouvertes."
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Where a new ticket appears in the channel list."
@@ -18809,7 +18809,7 @@ msgstr "Mots autorisés, un par ligne"
 
 #: src/ui/events/EventShare.tsx
 msgid "Works for"
-msgstr ""
+msgstr "Valable"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Worldwide"
@@ -18866,7 +18866,7 @@ msgstr "Année de naissance"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Years on Zrzur"
-msgstr ""
+msgstr "Années sur Zrzur"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "yes"
@@ -19214,7 +19214,7 @@ msgstr "Tu possèdes {max} serveurs, le maximum pour une personne. Supprimes-en 
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
-msgstr ""
+msgstr "Tu prouves que la chaîne est à toi en plaçant un code dans sa description ou une publication épinglée. Une personne de l'équipe le vérifie à la main, ainsi que le nombre d'abonnés ; Zrzur ne se connecte pas à la plateforme."
 
 #: src/ui/settings/user/Account.tsx
 msgid "You sign in with this address and we use it for account security notices. Enter your current password to confirm."
@@ -19268,7 +19268,7 @@ msgstr "Tu seras déconnecté sur tous les appareils. Tu pourras réactiver la d
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "You'll choose a password from the email we send you. Confirm it within 3 days to keep the account."
-msgstr ""
+msgstr "Tu choisiras un mot de passe depuis l'e-mail qu'on t'enverra. Confirme-le sous 3 jours pour garder le compte."
 
 #: src/app/(app)/discover/[id].tsx
 msgid "You'll join as soon as a moderator approves it."
@@ -19340,7 +19340,7 @@ msgstr "Votre compte a bien été vérifié !"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Your account has existed for full calendar years, counted in UTC from its creation; your profile shows the highest year, up to ten."
-msgstr ""
+msgstr "Ton compte existe depuis des années complètes, comptées en UTC depuis sa création ; ton profil affiche l'année la plus élevée, jusqu'à dix."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Your account is banned"
@@ -19356,7 +19356,7 @@ msgstr "Votre compte est limité"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Your account is ready, but you couldn't join"
-msgstr ""
+msgstr "Ton compte est prêt, mais tu n'as pas pu rejoindre"
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Your account is suspended"
@@ -19372,7 +19372,7 @@ msgstr "L'état de votre compte n'a pas pu être chargé."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Your account was created before 1 March 2027, 00:00 UTC."
-msgstr ""
+msgstr "Ton compte a été créé avant le 1er mars 2027, 00:00 UTC."
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your activity is shown to the people who can see that you are online: your friends and people in your Servers, and bots with access to presence in those Servers. Nobody sees it while you are invisible or offline, and people you blocked never see it. On accounts of people aged 16 or 17, and accounts with no stated age, only friends see it."
@@ -19524,7 +19524,7 @@ msgstr "Ton micro émet dès que tu parles."
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Your name"
-msgstr ""
+msgstr "Ton nom"
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -19577,7 +19577,7 @@ msgstr "Ton serveur est prêt"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Your server is the authentic official home of a real game, developer, company, creator, organisation, brand or established project: authenticity, not popularity."
-msgstr ""
+msgstr "Ton serveur est le foyer officiel authentique d'un vrai jeu, développeur, entreprise, créateur, organisation, marque ou projet établi : l'authenticité, pas la popularité."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server is under review"
@@ -19675,7 +19675,7 @@ msgstr "L’Assistant Zrzur est injoignable pour le moment. Réessaie bientôt."
 
 #: src/ui/badgeGuide/BadgeGuideScreen.tsx
 msgid "Zrzur badges"
-msgstr ""
+msgstr "Badges Zrzur"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Zrzur builds them from a server template that you make in Discord. Zrzur never asks for your Discord password."
@@ -19726,7 +19726,7 @@ msgstr "Fondateur de Zrzur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."
-msgstr ""
+msgstr "Zrzur est construit par des bénévoles. Les examens ont lieu quand un bénévole est disponible ; nous ne promettons pas de délai."
 
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
@@ -19802,7 +19802,7 @@ msgstr "Support Zrzur"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur team"
-msgstr ""
+msgstr "Équipe Zrzur"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx

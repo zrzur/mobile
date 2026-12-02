@@ -6278,7 +6278,7 @@ msgstr "املأ «{label}»."
 
 #: src/chat/interactions/CommandBar.tsx
 msgid "Fill in \"{name}\"."
-msgstr ""
+msgstr "املأ «{name}»."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Film"
@@ -6551,7 +6551,7 @@ msgstr "معيَّن رسميًا للإشراف على مستوى المنصة 
 
 #: src/chat/format/MathBlock.tsx
 msgid "Formula: {fallback}"
-msgstr ""
+msgstr "الصيغة: {fallback}"
 
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -6619,7 +6619,7 @@ msgstr "مجاني"
 
 #: src/chat/interactions/CommandPicker.tsx
 msgid "Frequently used"
-msgstr ""
+msgstr "الأكثر استخدامًا"
 
 #: src/ui/designs/labels.ts
 msgid "Fresh mint"
@@ -7404,7 +7404,7 @@ msgstr "اضغط مطولًا للخيارات"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
-msgstr ""
+msgstr "اضغط مطولًا للتحدث"
 
 #: src/ui/app/Rail.tsx
 #: src/ui/designs/Header.tsx
@@ -7592,7 +7592,7 @@ msgstr "بعد 20 دقيقة"
 
 #: src/ui/settings/user/Voice.tsx
 msgid "In a call, hold the microphone button while you talk."
-msgstr ""
+msgstr "أثناء المكالمة، اضغط مطولًا على زر الميكروفون أثناء التحدث."
 
 #: src/ui/search/SearchFilters.tsx
 msgid "In a channel"
@@ -8882,7 +8882,7 @@ msgstr "إدارة التخصيص"
 
 #: src/ui/settings/permissions.ts
 msgid "Manage events"
-msgstr ""
+msgstr "إدارة الفعاليات"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -11889,7 +11889,7 @@ msgstr "نظّم سهرة ألعاب أو بطولة أو لقاء. يجيب ا�
 
 #: src/ui/settings/permissions.ts
 msgid "Plan events and edit or cancel any event of the server"
-msgstr ""
+msgstr "تخطيط الفعاليات وتعديل أو إلغاء أي فعالية في السيرفر"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Plan game nights and meetups; an Events row shows for everyone."
@@ -15479,7 +15479,7 @@ msgstr "مستلَمة"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Taken by {name}"
-msgstr ""
+msgstr "استلمها {name}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Takes people straight to the conversation."
@@ -16111,7 +16111,7 @@ msgstr "هدف السيرفر غير واضح مما اطّلع عليه الف�
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
-msgstr ""
+msgstr "لوحة الأصوات ممتلئة. احذف صوتًا لإضافة آخر."
 
 #: src/ui/settings/server/Soundboard.tsx
 #~ msgid "The soundboard is full. Remove a sound, or add Wings to the server for more."
@@ -16277,7 +16277,7 @@ msgstr "هذا الحساب خاص"
 
 #: src/ui/profile/ProfileView.tsx
 msgid "This account no longer exists."
-msgstr ""
+msgstr "هذا الحساب لم يعد موجودًا."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."

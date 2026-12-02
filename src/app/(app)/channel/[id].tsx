@@ -45,7 +45,6 @@ import { Avatar, presenceColour } from "@/ui/Avatar";
 import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
-import { isRTL } from "@/ui/kit/direction";
 import { Button } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
@@ -372,7 +371,6 @@ export default function ChannelScreen() {
   const mentionsAll = useMentionsBadge();
   const mentionsHere = useFields(channel, (c) => c.mentions?.size ?? 0) ?? 0;
   const mentionsElsewhere = Math.max(0, mentionsAll - mentionsHere);
-  const rtl = isRTL();
   const placeholder = head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
   const unseen = away ? countNewer(ids, seen) : 0;
   const selecting = !!selection;
@@ -425,7 +423,7 @@ export default function ChannelScreen() {
                     <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
                       {head?.type === "TextChannel" ? `# ${title}` : title}
                     </AText>
-                    <Icon name={rtl ? "caret-left" : "caret-right"} size="sm" color={palette.iconMuted} />
+                    <Icon name="caret-right" size="sm" color={palette.iconMuted} />
                   </View>
                   {head?.topic || head?.serverName ? (
                     <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} testID="chat-subtitle">
