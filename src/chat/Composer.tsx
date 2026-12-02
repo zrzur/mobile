@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, Button, haptics, Icon, type IconName, MOTION_MS, useAppear, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, type IconName, MOTION_MS, Turn, useAppear, useReduceMotion } from "@/ui/kit";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -62,21 +62,6 @@ const riseIn = new Keyframe({
   0: { transform: [{ translateY: 4 }], opacity: 0 },
   100: { transform: [{ translateY: 0 }], opacity: 1 },
 }).duration(160);
-
-/** The "+" of the add panel: it turns 45° into a "×" while the panel is open (180 ms; reduce motion: at once) */
-function PlusTurn({ open, color }: { open: boolean; color: string }) {
-  const reduce = useReduceMotion();
-  const turn = useSharedValue(open ? 45 : 0);
-  useEffect(() => {
-    turn.set(reduce ? (open ? 45 : 0) : withTiming(open ? 45 : 0, { duration: MOTION_MS.enter }));
-  }, [open, reduce, turn]);
-  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }] }));
-  return (
-    <Animated.View style={style}>
-      <Icon name="plus" size="xl" color={color} />
-    </Animated.View>
-  );
-}
 
 /**
  * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
@@ -1450,7 +1435,10 @@ export function Composer({
                     }}
                     style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                   >
-                    <PlusTurn open={adding} color={palette.iconMuted} />
+                    {/* "+" turns into "×" while the panel is open */}
+                    <Turn deg={adding ? 45 : 0}>
+                      <Icon name="plus" size="xl" color={palette.iconMuted} />
+                    </Turn>
                   </Pressable>
                 ) : (
                   <View style={{ width: 8 }} />

@@ -249,3 +249,11 @@ export function orderingValue(raw: unknown, serverSidebar: string[]): { servers:
   const servers = raw && typeof raw === "object" && Array.isArray((raw as { servers?: unknown }).servers) ? (raw as { servers: unknown[] }).servers : [];
   return { servers, serverSidebar };
 }
+
+/** Whether two drop targets are the same (the drag only redraws its marks when it moves to another) */
+export function sameIntent(a: RailIntent | undefined, b: RailIntent | undefined) {
+  "worklet";
+  if (!a || !b) return a === b;
+  if (a.type === "fold" || b.type === "fold") return a.type === b.type && (a as { target: string }).target === (b as { target: string }).target;
+  return a.before === b.before && a.parent === b.parent;
+}

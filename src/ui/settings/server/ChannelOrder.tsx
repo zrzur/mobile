@@ -3,7 +3,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { useState } from "react";
 import { View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { type SharedValue, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { describeError } from "@/auth/errorText";
@@ -14,7 +14,7 @@ import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { haptics } from "@/ui/kit/haptics";
-import { useReduceMotion } from "@/ui/kit/motion";
+import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { editServer } from "@/ui/server/serverEdit";
 
 import {
@@ -161,15 +161,36 @@ function OrderRow({
   children: React.ReactNode;
 }) {
   const { palette } = useTheme();
+  // how far this row makes way, eased once each time the drop place changes
+  // (not restarted on every frame of the drag), and the lift of the dragged row
+  const shift = useSharedValue(0);
+  const lifted = useSharedValue(1);
+  useAnimatedReaction(
+    () => {
+      const start = from.get();
+      const end = to.get();
+      if (start < 0 || index === start) return 0;
+      if (start < end && index > start && index <= end) return -ROW;
+      if (end < start && index >= end && index < start) return ROW;
+      return 0;
+    },
+    (next, before) => {
+      if (next === before) return;
+      shift.set(reduce ? next : withTiming(next, { duration: 150 }));
+    },
+  );
+  useAnimatedReaction(
+    () => from.get() === index,
+    (now, before) => {
+      if (now === before) return;
+      lifted.set(reduce ? 1 : withSpring(now ? 1.02 : 1, PRESS_SPRING));
+    },
+  );
   const style = useAnimatedStyle(() => {
     const start = from.get();
-    const end = to.get();
-    if (start < 0) return { transform: [{ translateY: 0 }], zIndex: 0, elevation: 0, shadowOpacity: 0 };
-    if (index === start) return { transform: [{ translateY: dy.get() }, { scale: reduce ? 1 : 1.02 }], zIndex: 10, elevation: 6, shadowOpacity: 0.25 };
-    let shift = 0;
-    if (start < end && index > start && index <= end) shift = -ROW;
-    else if (end < start && index >= end && index < start) shift = ROW;
-    return { transform: [{ translateY: reduce ? shift : withTiming(shift, { duration: 150 }) }], zIndex: 0, elevation: 0, shadowOpacity: 0 };
+    if (start >= 0 && index === start) return { transform: [{ translateY: dy.get() }, { scale: lifted.get() }], zIndex: 10, elevation: 6, shadowOpacity: 0.25 };
+    // after a drop the rows are drawn in their new places with no offset at all
+    return { transform: [{ translateY: start < 0 ? 0 : shift.get() }, { scale: 1 }], zIndex: 0, elevation: 0, shadowOpacity: 0 };
   });
   return <Animated.View style={[{ backgroundColor: palette.field, borderRadius: radius.md, shadowColor: palette.shadow, shadowRadius: 12, shadowOffset: { width: 0, height: 6 } }, style]}>{children}</Animated.View>;
 }
@@ -227,7 +248,18 @@ function ChannelOrderRow({
         dy.set(0);
         return;
       }
-      scheduleOnRN(onDrop, index, to.get());
+      // the row slides into its exact slot first (the finger may have stopped up to half a row off)
+      const target = to.get();
+      const slot = (target - index) * ROW;
+      dy.set(
+        reduce
+          ? slot
+          : withTiming(slot, { duration: 120 }, (finished) => {
+              "worklet";
+              if (finished) scheduleOnRN(onDrop, index, target);
+            }),
+      );
+      if (reduce) scheduleOnRN(onDrop, index, target);
     },
   });
   const name = channel?.name ?? "";

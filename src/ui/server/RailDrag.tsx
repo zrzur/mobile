@@ -19,15 +19,15 @@ import { useLingui } from "@lingui/react/macro";
 import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AccessibilityInfo, type AccessibilityActionEvent, type HostInstance, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { type AnimatedRef, scrollTo, type SharedValue, useAnimatedStyle, useFrameCallback, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { type AnimatedRef, scrollTo, type SharedValue, useAnimatedReaction, useAnimatedStyle, useFrameCallback, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { buzz } from "@/ui/kit/haptics";
-import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { MOTION_MS, PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { alpha } from "@/ui/lobby/lobbyLogic";
 
-import { CANCEL_MARGIN_PX, DRAG_PX, edgeScrollStep, HOLD_MS, indicatorAt, intentAt, isNoop, MENU_MS, type RailBox, type RailIntent, type RailItem } from "./railReorder";
+import { CANCEL_MARGIN_PX, DRAG_PX, edgeScrollStep, HOLD_MS, indicatorAt, intentAt, isNoop, MENU_MS, type RailBox, type RailIntent, type RailItem, sameIntent } from "./railReorder";
 import { radius } from "@/theme/tokens";
 
 /** idle, lifted (finger resting), dragging, menu opened */
@@ -122,8 +122,9 @@ export function useRailDragController({
     const x = pointerX.get();
     const outside = x < f.left - CANCEL_MARGIN_PX || x > f.left + f.width + CANCEL_MARGIN_PX;
     const list = boxes.get();
-    const next = intentAt(y + scrollY.get(), held.get(), list, outside);
-    intent.set(next && !isNoop(held.get(), next, list) ? next : undefined);
+    const found = intentAt(y + scrollY.get(), held.get(), list, outside);
+    const next = found && !isNoop(held.get(), found, list) ? found : undefined;
+    if (!sameIntent(next, intent.get())) intent.set(next);
   }, false);
 
   const reset = () => {
@@ -134,7 +135,8 @@ export function useRailDragController({
     held.set("");
     intent.set(undefined);
     setLocked(false);
-    setGhost(undefined);
+    // the copy fades out (RailGhost) before it goes
+    setTimeout(() => setGhost(undefined), MOTION_MS.exit);
     lastEnd.current = Date.now();
   };
 
@@ -174,7 +176,13 @@ export function useRailDragController({
     if (!list.length) done();
   };
 
-  const controller: RailDrag = {
+  // everything below reads refs and shared values, so one object serves until locked or ghost changes;
+  // a new object each render re-rendered every tile and re-registered it
+  const tRef = useRef(t);
+  useLayoutEffect(() => {
+    tRef.current = t;
+  });
+  return useMemo((): RailDrag => ({
     phase,
     held,
     pointerX,
@@ -231,6 +239,7 @@ export function useRailDragController({
     },
     tapAllowed: () => phase.get() === IDLE && Date.now() - lastEnd.current > 250,
     shift: (id, direction) => {
+      const t = tRef.current;
       const entry = registry.current.get(id);
       const name = entry?.label() ?? t`Server`;
       const list = latest.current.items;
@@ -246,8 +255,9 @@ export function useRailDragController({
       latest.current.onDrop(id, { type: "move", before, parent });
       AccessibilityInfo.announceForAccessibility(t`${String(name)} moved to position ${String(to + 1)} of ${String(siblings.length)}`);
     },
-  };
-  return controller;
+    // the functions above read refs, setters and shared values, which never change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [locked, ghost]);
 }
 
 /**
@@ -280,15 +290,15 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
   const lifted = useSharedValue(0);
   const enabled = !!drag;
 
+  const config = useMemo(() => {
   const startDrag = (x: number, y: number) => drag?.lift(id, x, y);
   const beginDrag = () => drag?.begin();
   const endDrag = (canceled: boolean) => drag?.end(id, canceled);
-
-  const pan = usePanGesture({
+  return {
     enabled,
     activateAfterLongPress: HOLD_MS,
     shouldCancelWhenOutside: false,
-    onActivate: (e) => {
+    onActivate: (e: { absoluteX: number; absoluteY: number }) => {
       "worklet";
       if (phase.get() !== IDLE) return;
       phase.set(LIFTED);
@@ -300,7 +310,7 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
       if (!reduce) lift.set(withSpring(1.06, PRESS_SPRING));
       scheduleOnRN(startDrag, e.absoluteX, e.absoluteY);
     },
-    onUpdate: (e) => {
+    onUpdate: (e: { absoluteX: number; absoluteY: number; translationX: number; translationY: number }) => {
       "worklet";
       if (held.get() !== id) return;
       pointerX.set(e.absoluteX);
@@ -310,21 +320,26 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
         scheduleOnRN(beginDrag);
       }
     },
-    onFinalize: (e) => {
+    onFinalize: (e: { canceled: boolean }) => {
       "worklet";
       lift.set(withSpring(1, PRESS_SPRING));
       lifted.set(withTiming(0, { duration: 160 }));
       if (held.get() === id) scheduleOnRN(endDrag, e.canceled);
     },
-  });
+  };
+  }, [drag, enabled, id, reduce, phase, held, pointerX, pointerY, startX, lift, lifted]);
+  const pan = usePanGesture(config);
 
   const style = useAnimatedStyle(() => {
-    const dragging = phase.get() === DRAGGING && held.get() === id;
+    const mine = held.get() === id;
+    const dragging = phase.get() === DRAGGING && mine;
     return {
-      transform: [{ scale: phase.get() === LIFTED && held.get() === id ? lift.get() : 1 }],
-      // its place stays open as an empty slot while the copy follows the finger (web: railHeld)
-      opacity: dragging ? 0 : 1,
-      shadowOpacity: phase.get() === LIFTED && held.get() === id ? 0.3 * lifted.get() : 0,
+      // lifted until the finger lets go (also while its menu opens): onFinalize springs it back
+      transform: [{ scale: lift.get() }],
+      // its place stays open as an empty slot while the copy follows the finger (web: railHeld),
+      // and fades back in as the copy lands
+      opacity: dragging ? 0 : reduce ? 1 : withTiming(1, { duration: MOTION_MS.exit }),
+      shadowOpacity: mine ? 0.3 * lifted.get() : 0,
     };
   });
 
@@ -363,13 +378,20 @@ export function RailDropIndicator() {
   const fallbackBoxes = useSharedValue<RailBox[]>([]);
   const intent = drag?.intent ?? fallbackIntent;
   const boxes = drag?.boxes ?? fallbackBoxes;
+  const reduce = useReduceMotion();
+  // the line and the ring glide to a new place and fade in and out (100 ms); the drop
+  // target only changes when it really does, so these run once per change, not per frame
+  const ease = (v: number) => {
+    "worklet";
+    return reduce ? v : withTiming(v, { duration: 100 });
+  };
   const line = useAnimatedStyle(() => {
     const at = indicatorAt(intent.get(), boxes.get());
-    return at?.type === "line" ? { opacity: 1, transform: [{ translateY: at.y }] } : { opacity: 0, transform: [{ translateY: 0 }] };
+    return at?.type === "line" ? { opacity: ease(1), transform: [{ translateY: ease(at.y) }] } : { opacity: ease(0) };
   });
   const ring = useAnimatedStyle(() => {
     const at = indicatorAt(intent.get(), boxes.get());
-    return at?.type === "ring" ? { opacity: 1, transform: [{ translateY: at.y + (at.height - 52) / 2 }] } : { opacity: 0, transform: [{ translateY: 0 }] };
+    return at?.type === "ring" ? { opacity: ease(1), transform: [{ translateY: ease(at.y + (at.height - 52) / 2) }] } : { opacity: ease(0) };
   });
   if (!drag) return null;
   return (
@@ -399,19 +421,25 @@ export function RailGhost({ children }: { children: ReactNode }) {
   const frame = drag?.frame ?? box;
   const noIntent = useSharedValue<RailIntent | undefined>(undefined);
   const intent = drag?.intent ?? noIntent;
-  const style = useAnimatedStyle(() => {
-    // over a folding target it shrinks as if going inside, and lets the ring read through (web: railGhost)
-    const folding = intent.get()?.type === "fold";
-    const scale = reduce ? 1 : folding ? 0.6 : 1.04;
-    return {
-      opacity: phase.get() === DRAGGING ? (folding ? 0.5 : 0.95) : 0,
-      transform: [
-        { translateX: pointerX.get() - startX.get() },
-        { translateY: pointerY.get() - frame.get().top - grab.get() },
-        { scale: reduce ? scale : withTiming(scale, { duration: 120 }) },
-      ],
-    };
-  });
+  // over a folding target it shrinks as if going inside, and lets the ring read through (web: railGhost);
+  // eased once per change (not restarted every frame the finger moves)
+  const scale = useSharedValue(1.04);
+  const fade = useSharedValue(0);
+  useAnimatedReaction(
+    () => ({ folding: intent.get()?.type === "fold", dragging: phase.get() === DRAGGING }),
+    (now, before) => {
+      if (before && now.folding === before.folding && now.dragging === before.dragging) return;
+      const s = reduce ? 1 : now.folding ? 0.6 : 1.04;
+      const o = now.dragging ? (now.folding ? 0.5 : 0.95) : 0;
+      scale.set(reduce ? s : withTiming(s, { duration: 120 }));
+      // it shows at once when the drag starts and fades out where it was let go
+      fade.set(now.dragging || reduce ? o : withTiming(o, { duration: MOTION_MS.exit }));
+    },
+  );
+  const style = useAnimatedStyle(() => ({
+    opacity: fade.get(),
+    transform: [{ translateX: pointerX.get() - startX.get() }, { translateY: pointerY.get() - frame.get().top - grab.get() }, { scale: scale.get() }],
+  }));
   if (!drag?.ghost) return null;
   return (
     <Animated.View

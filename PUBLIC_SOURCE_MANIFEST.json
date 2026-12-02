@@ -592,8 +592,8 @@
     },
     {
       "path": "src/app/(app)/channel/[id].tsx",
-      "sha256": "7c54aaa8370f9a8df4305cc4b25f23bd18d5b5b0b8c8e73ed9d87e8d1250f99e",
-      "bytes": 40533,
+      "sha256": "e028e096ea0b233c1ba6435467a016baa00c57c8621b881004c8316e6a37e4d2",
+      "bytes": 41539,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1084,8 +1084,8 @@
     },
     {
       "path": "src/chat/Composer.tsx",
-      "sha256": "2fb0dbf985dc28c4d825ed9ca88ec605f0e3cb4e82e76617da129413c87d8368",
-      "bytes": 72055,
+      "sha256": "e5d19e5e8bc93d42dd116a6b1147e40535b621506758f5bf48e2267a7d814caf",
+      "bytes": 72910,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1114,8 +1114,8 @@
     },
     {
       "path": "src/chat/MessageRow.tsx",
-      "sha256": "c82d6b4380cc061a892f66a86ae223320c8b6d44e53aae8ba893fe714cb6b97f",
-      "bytes": 41826,
+      "sha256": "f846cf792f5e636786ab1c255f3b77e2b922ca443d040747a08f7032d8139325",
+      "bytes": 44301,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1272,6 +1272,12 @@
       "path": "src/chat/__tests__/slowmode.test.ts",
       "sha256": "98e2831186620ba29897911357c532e6326a1c23a06fc3ed0c0fc78bc9941f2f",
       "bytes": 1470,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "src/chat/__tests__/swipe.test.ts",
+      "sha256": "75e2c4194f19b7f42817e2d6577c8b8732f1b048aa624636dcae4f56d6cff688",
+      "bytes": 1904,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -1642,8 +1648,8 @@
     },
     {
       "path": "src/chat/outbox/OutboxRow.tsx",
-      "sha256": "d481301c61646a9dee501a66065d596efa4851ada40d56826d52bde5b0436e06",
-      "bytes": 10681,
+      "sha256": "0af990e408e2be242f735f6d9b1dc10885b46cce18214856b03f71fbb9a51274",
+      "bytes": 10573,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1696,14 +1702,14 @@
     },
     {
       "path": "src/chat/reactions/RollingCount.tsx",
-      "sha256": "dd061095b37a1a2d94e1d59a9b04c713db86c6b08b83104c5754ac33698c1026",
-      "bytes": 3193,
+      "sha256": "b7748362f1c1c2b4217590be5c000fa7c460c89060d735375f9200bffd75f364",
+      "bytes": 4030,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/chat/reactions/WhoReactedSheet.tsx",
-      "sha256": "94160038c55728c75e393163e3fd3e957d9fddb08444df5e0b648b0c3de3ce7f",
-      "bytes": 8152,
+      "sha256": "3a5e56e8b4094e21df627da333cd293e37a5fca14021284dbbe15652a40fccc6",
+      "bytes": 8197,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1792,8 +1798,8 @@
     },
     {
       "path": "src/chat/rich/VoiceRecorder.tsx",
-      "sha256": "389dd53b246f0ed9e3acaf736f6b6ab50ea87d4ec4e8c9b22cbaabf246af72c6",
-      "bytes": 19773,
+      "sha256": "dbc8a077a6defc8261711eeef079f704f96dd6f4a4054ff4eea1e854a9ea3f04",
+      "bytes": 19680,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1930,8 +1936,8 @@
     },
     {
       "path": "src/chat/swipe.ts",
-      "sha256": "5e2b98289cd265330e2a80d654d603560c729c2a7932dc8be53c42aeeb0825e7",
-      "bytes": 975,
+      "sha256": "59b6c38a147709d5310f905c262dbf3fb05392e2506b2d196d9ca908a99f1e2d",
+      "bytes": 2075,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2656,8 +2662,8 @@
     },
     {
       "path": "src/ui/app/ServerPanel.tsx",
-      "sha256": "9ab1030881b6b2b07b14a99cd0f25438bc267612523b180c1b7a73f6176b2eae",
-      "bytes": 29494,
+      "sha256": "257cee7ba5a877e3e40981bd1745fca8d474760376b61e267b0de808cd6f5206",
+      "bytes": 29500,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2734,8 +2740,8 @@
     },
     {
       "path": "src/ui/app/railMarks.tsx",
-      "sha256": "05d89587de5b7ea2346ce13d2f6d5b55f82bb5701ca8f5ce5b644e52880ce3f4",
-      "bytes": 4971,
+      "sha256": "c68a38589bed1ba1860855bb5a17a00bf072ab3a3f88339556901031d2385a9f",
+      "bytes": 5687,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3610,8 +3616,8 @@
     },
     {
       "path": "src/ui/kit/ContextMenu.tsx",
-      "sha256": "e2fd09d4caaf0ce36281c2e1d60f749a773e98d5efbafa48dbed4cd985b8e48c",
-      "bytes": 4083,
+      "sha256": "0e838ee3e2aa0c1c04c8986ff19973ee393cd23e445d934a6a6da53b01e6d67a",
+      "bytes": 4806,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3657,6 +3663,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "src/ui/kit/Turn.tsx",
+      "sha256": "fda6caa6a7683bce022045fe07c126392d98e7873664a6089a2d8759998adb3f",
+      "bytes": 927,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "src/ui/kit/__tests__/anchor.test.ts",
       "sha256": "81b7b9b7c62ca55129e6ef9196def5dd3350a2af67d0b508758423359efbe5d8",
       "bytes": 1750,
@@ -3687,6 +3699,12 @@
       "category": "synthetic-test-source-or-fixture"
     },
     {
+      "path": "src/ui/kit/__tests__/motion-rules.test.ts",
+      "sha256": "0dc03de18fd56a513eb5e0b0facd1b1f14ec1c8ff51390b6ea207afcd00068c0",
+      "bytes": 3506,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "src/ui/kit/__tests__/motionPresets.test.ts",
       "sha256": "751aad4dc20cdd2247e69c922b388222a34c207a89e0daae80dbb2a05336154d",
       "bytes": 7124,
@@ -3714,6 +3732,12 @@
       "path": "src/ui/kit/appDialog.ts",
       "sha256": "4f07c226f52b781d68c50b0361c612225b32465a3c1f69cca950f660947970dc",
       "bytes": 915,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/ui/kit/appear.ts",
+      "sha256": "2110d3a23a1d8810104f31b7d9970ac0cd0e9dcf2e2721b8572b886484bd3027",
+      "bytes": 4921,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3754,8 +3778,8 @@
     },
     {
       "path": "src/ui/kit/index.ts",
-      "sha256": "243bece710f57dba4ac257a81f3d0d90cc61721c212236ddc6105eb6e6063f06",
-      "bytes": 2386,
+      "sha256": "f877f515ec187eb87c857d8590840271bbd531832328790ae1a458af47b1eee1",
+      "bytes": 2594,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3778,8 +3802,8 @@
     },
     {
       "path": "src/ui/kit/motion.ts",
-      "sha256": "5ab1280a64e213d2197663841ba5b1b1a6e7a675b9c04fe8b9bedd9fc5ec15ee",
-      "bytes": 1053,
+      "sha256": "9edf18c066dad46e8444c132d827e9c4d7c3741e5ae358a3a5578c9a8600c5b9",
+      "bytes": 3841,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3832,8 +3856,8 @@
     },
     {
       "path": "src/ui/kit/swipeMath.ts",
-      "sha256": "93936a75eae460df92598bbb960929a9e6df5d31d4a406c4e1755371e0a58a1a",
-      "bytes": 2127,
+      "sha256": "d63e5712131c9cc996764e8853ef5b93b11d1872aaae040903df9fe881442ec1",
+      "bytes": 3560,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4270,8 +4294,8 @@
     },
     {
       "path": "src/ui/server/RailDrag.tsx",
-      "sha256": "d34508574e05c93f8bd9390acb733172463ec40279fac4c3bee1aa2c85ecff0c",
-      "bytes": 16772,
+      "sha256": "562f976f58cc32c358f6d4dedf0e3bc5bfb6898290cc4696a109581bdbc8fabd",
+      "bytes": 18615,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4324,8 +4348,8 @@
     },
     {
       "path": "src/ui/server/__tests__/railReorder.test.ts",
-      "sha256": "2a8e7255e8f7a5456fd1af73d51ddcb99c70dcd2e780cae9a10376913089024d",
-      "bytes": 10925,
+      "sha256": "fa75bd3905b0cebac9f7c40dd035fe9cb0cf7c0d8fcf6cd1cf4b5fc04ee714c6",
+      "bytes": 11668,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -4366,8 +4390,8 @@
     },
     {
       "path": "src/ui/server/railReorder.ts",
-      "sha256": "40b300ce928396e3ee00c84f7452195f61064192674641fe4b1fe50f1b929395",
-      "bytes": 12014,
+      "sha256": "a6271b21501cf0035fb56e79a1ed7050eeaca99048333eb9227241aad637a0c8",
+      "bytes": 12451,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4762,8 +4786,8 @@
     },
     {
       "path": "src/ui/settings/server/ChannelOrder.tsx",
-      "sha256": "287c32aeb3c5797dcfa3302220979907b494b268709d1b8ea88433646742f5d0",
-      "bytes": 9268,
+      "sha256": "77dc154eb17bf2909da8fb209d56b68743834bc0018bdb8c33e6b702d7df7f51",
+      "bytes": 10385,
       "category": "product-source-or-build-manifest"
     },
     {
