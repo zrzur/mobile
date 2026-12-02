@@ -54,10 +54,22 @@ export function installNavGuard() {
   guard("push", (real) => (href, options) => {
     const key = typeof href === "string" ? href : JSON.stringify(href);
     const now = Date.now();
-    if (isRepeatPush(key, now, last)) return;
+    if (isRepeatPush(key, now, last)) {
+      // each extra tap restarts the window: mashing a row never opens it twice
+      last = { key, at: now };
+      return;
+    }
     last = { key, at: now };
     announce(href);
-    return real(href, options);
+    const result = real(href, options);
+    // taps made while the new page was being drawn arrive only after it, late on a
+    // slow phone: the window counts from when the page is drawn, not from the tap
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (last?.key === key) last = { key, at: Date.now() };
+      }),
+    );
+    return result;
   });
   guard("replace", (real) => (href, options) => {
     announce(href);
