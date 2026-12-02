@@ -3818,7 +3818,6 @@ msgstr "短片"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5806,6 +5805,10 @@ msgstr "表情(可选)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "选项 {0} 的表情符号"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "答案的表情"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -9606,6 +9609,11 @@ msgstr "下移{label}"
 msgid "Move {label} up"
 msgstr "上移{label}"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "移动答案 {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "下移答案 {a}"
@@ -9614,7 +9622,7 @@ msgstr "下移答案 {a}"
 msgid "Move answer {a} up"
 msgstr "上移答案 {a}"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9636,7 +9644,7 @@ msgstr "在语音频道之间移动成员"
 msgid "Move to voice channel"
 msgstr "移至语音频道"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -11261,11 +11269,6 @@ msgstr "可选"
 msgid "Optional: one line under the question."
 msgstr "可选：问题下方的一行文字。"
 
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "答案 {0} 的选项"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
 msgstr "或使用现成封面"
@@ -12682,7 +12685,6 @@ msgid "Reminders for this event"
 msgstr "此活动的提醒"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12746,6 +12748,11 @@ msgstr "移除所有反应"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "移除回答"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "移除答案 {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"

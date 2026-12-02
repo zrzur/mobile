@@ -1,0 +1,26 @@
+{
+  "Emoji for the answer": {
+    "ar": "رمز تعبيري للإجابة",
+    "de": "Emoji für die Antwort",
+    "es": "Emoji para la respuesta",
+    "fr": "Emoji pour la réponse",
+    "ru": "Эмодзи для ответа",
+    "zh-Hans": "答案的表情"
+  },
+  "Move answer {0}": {
+    "ar": "نقل الإجابة {0}",
+    "de": "Antwort {0} verschieben",
+    "es": "Mover la respuesta {0}",
+    "fr": "Déplacer la réponse {0}",
+    "ru": "Переместить ответ {0}",
+    "zh-Hans": "移动答案 {0}"
+  },
+  "Remove answer {0}": {
+    "ar": "إزالة الإجابة {0}",
+    "de": "Antwort {0} entfernen",
+    "es": "Quitar la respuesta {0}",
+    "fr": "Retirer la réponse {0}",
+    "ru": "Удалить ответ {0}",
+    "zh-Hans": "移除答案 {0}"
+  }
+}

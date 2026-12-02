@@ -3818,7 +3818,6 @@ msgstr "клипы"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5806,6 +5805,10 @@ msgstr "Эмодзи (необязательно)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "Эмодзи для ответа {0}"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "Эмодзи для ответа"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -9606,6 +9609,11 @@ msgstr "Переместить {label} вниз"
 msgid "Move {label} up"
 msgstr "Переместить {label} вверх"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "Переместить ответ {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "Переместить ответ {a} вниз"
@@ -9614,7 +9622,7 @@ msgstr "Переместить ответ {a} вниз"
 msgid "Move answer {a} up"
 msgstr "Переместить ответ {a} вверх"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9636,7 +9644,7 @@ msgstr "Передвигать участников между голосовы�
 msgid "Move to voice channel"
 msgstr "Переместить в голосовой канал"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -11261,11 +11269,6 @@ msgstr "необязательно"
 msgid "Optional: one line under the question."
 msgstr "Необязательно: одна строка под вопросом."
 
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "Параметры ответа {0}"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
 msgstr "Или готовая обложка"
@@ -12682,7 +12685,6 @@ msgid "Reminders for this event"
 msgstr "Напоминания об этом событии"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12746,6 +12748,11 @@ msgstr "Убрать все реакции"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "Убрать ответ"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "Удалить ответ {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"

@@ -34,6 +34,8 @@ export { haptics, buzz, type HapticKind, useHapticsSetting, loadHapticsPref } fr
 export { useReduceMotion, PRESS_SPRING, SHEET_SPRING, FADE_MS, MOTION_MS, ruleDuration, settle } from "./motion";
 export { appearPlan, useAppear, type AppearOptions } from "./appear";
 export { Turn } from "./Turn";
+export { PickerSheet, Select, type SelectOption, SelectField, SelectPill } from "./Select";
+export { ReorderList } from "./ReorderList";
 export { backEdgeSlop, crossed, flingOrHalf, resist } from "./swipeMath";
 export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";

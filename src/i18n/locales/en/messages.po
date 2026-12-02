@@ -3818,7 +3818,6 @@ msgstr "clips"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5806,6 +5805,10 @@ msgstr "Emoji (optional)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "Emoji for answer {0}"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "Emoji for the answer"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -9606,6 +9609,11 @@ msgstr "Move {label} down"
 msgid "Move {label} up"
 msgstr "Move {label} up"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "Move answer {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "Move answer {a} down"
@@ -9614,7 +9622,7 @@ msgstr "Move answer {a} down"
 msgid "Move answer {a} up"
 msgstr "Move answer {a} up"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9636,7 +9644,7 @@ msgstr "Move members between voice channels"
 msgid "Move to voice channel"
 msgstr "Move to voice channel"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -11261,11 +11269,6 @@ msgstr "optional"
 msgid "Optional: one line under the question."
 msgstr "Optional: one line under the question."
 
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "Options for answer {0}"
-
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
 msgstr "Or a ready cover"
@@ -12682,7 +12685,6 @@ msgid "Reminders for this event"
 msgstr "Reminders for this event"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12746,6 +12748,11 @@ msgstr "Remove all reactions"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "Remove answer"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "Remove answer {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"
