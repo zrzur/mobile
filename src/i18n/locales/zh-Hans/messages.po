@@ -103,7 +103,9 @@ msgid "{0, plural, one {# message is older than 7 days and stays; delete it on i
 msgstr "{0, plural, other {有 # 条消息超过 7 天，不会被删除；请逐条单独删除。}}"
 
 #. placeholder {0}: bulk.deletable.length
+#. placeholder {0}: ids.length
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 msgid "{0, plural, one {# message will be deleted for everyone. This cannot be undone.} other {# messages will be deleted for everyone. This cannot be undone.}}"
 msgstr "{0, plural, other {将为所有人删除 # 条消息。此操作无法撤销。}}"
 
@@ -337,6 +339,10 @@ msgstr "平均每天 {average}"
 msgid "{change} in this range"
 msgstr "此范围内 {change}"
 
+#: src/chat/BlockedRow.tsx
+msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
+msgstr "{count, plural, other {# 条已屏蔽的消息}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, other {# 行}}"
@@ -444,6 +450,10 @@ msgstr "剩余 {min} 分钟"
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, other {# 天}}"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "{n, plural, one {Last # message} other {Last # messages}}"
+msgstr "{n, plural, other {最近 # 条消息}}"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "{n} people"
@@ -706,6 +716,7 @@ msgid "1 day"
 msgstr "1 天"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -761,10 +772,12 @@ msgid "3 days"
 msgstr "3 天"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "30 minutes"
 msgstr "30 分钟"
 
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "4 hours"
 msgstr "4 小时"
@@ -1219,6 +1232,10 @@ msgstr "添加按钮"
 msgid "Add a channel here"
 msgstr "在此添加频道"
 
+#: src/ui/settings/user/profile-look.tsx
+msgid "Add a colour"
+msgstr ""
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "Add a file to \"{label}\"."
 msgstr "向“{label}”添加文件。"
@@ -1392,6 +1409,10 @@ msgstr "添加到收藏"
 #: src/ui/server/ServerSheet.tsx
 msgid "Add to folder"
 msgstr "添加到文件夹"
+
+#: src/ui/events/EventScreen.tsx
+msgid "Add to my calendar"
+msgstr ""
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -1802,6 +1823,10 @@ msgstr "回答"
 msgid "Answers to what new members ask most."
 msgstr "对新成员最常问问题的回答。"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Anyone"
+msgstr "任何人"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends. You see a preview first and can hide any game; a hidden game and its achievements show nowhere."
 msgstr "任何能打开你 Zrzur 个人资料的人。如果你未满 18 岁,或我们不知道你的年龄,则仅限好友。你会先看到预览,并可隐藏任何游戏;被隐藏的游戏及其成就不会在任何地方显示。"
@@ -1960,6 +1985,12 @@ msgstr "已归档"
 #: src/ui/threads/ThreadsList.tsx
 msgid "Archived"
 msgstr "已归档"
+
+#. placeholder {0}: u.name ?? u.username
+#. placeholder {1}: chat.name
+#: src/ui/profile/UserMenu.tsx
+msgid "Are you sure you want to remove {0} from {1}?"
+msgstr "确定要将 {0} 从 {1} 中移除吗？"
 
 #: src/ui/designs/packLabels.ts
 msgid "Arena Lights"
@@ -2656,6 +2687,7 @@ msgstr "无法查看此频道"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/server/RailFolders.tsx
 #: src/ui/server/tickets/OpenTicketSheet.tsx
@@ -2910,6 +2942,10 @@ msgstr "更改 {0} 的表情"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "更改你登录时使用的密码。"
+
+#: src/app/(app)/settings-status.tsx
+msgid "Change the status emoji"
+msgstr "更改状态表情"
 
 #: src/chat/RemindSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -3193,6 +3229,7 @@ msgstr "请先选择子命令。"
 msgid "Choose a username"
 msgstr "选择用户名"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Choose an emoji"
 msgstr "选择表情"
@@ -3216,6 +3253,10 @@ msgstr "请至少选择一个可看到此活动的角色。"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "选择颜色"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Choose effect"
+msgstr ""
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Choose emoji image"
@@ -3327,6 +3368,10 @@ msgstr "干净的浅色表面、深墨色文字和覆盆子色操作按钮。"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clear"
 msgstr "清除"
+
+#: src/app/(app)/settings-status.tsx
+msgid "Clear after"
+msgstr "清除时间"
 
 #: src/app/(app)/discover.tsx
 msgid "Clear filters"
@@ -3479,6 +3524,11 @@ msgstr "柱廊环"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Colour"
 msgstr "颜色"
+
+#. placeholder {0}: i + 1
+#: src/ui/settings/user/profile-look.tsx
+msgid "Colour {0}"
+msgstr ""
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Colour gradient"
@@ -3851,6 +3901,10 @@ msgstr "复制分类 ID"
 msgid "Copy channel ID"
 msgstr "复制频道 ID"
 
+#: src/chat/MessageSheet.tsx
+msgid "Copy image"
+msgstr "复制图片"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Copy invite link"
 msgstr "复制邀请链接"
@@ -3933,6 +3987,10 @@ msgstr "找不到你请求的内容。"
 msgid "Could not load the file."
 msgstr "无法加载文件。"
 
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't copy. Try again."
+msgstr "无法复制，请重试。"
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
 msgstr "无法获取建议。请自行输入一个值。"
@@ -3956,6 +4014,10 @@ msgstr "无法加载机器人。"
 msgid "Couldn't load the commands."
 msgstr "无法加载命令。"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Couldn't load the messages. Try again."
+msgstr "无法加载消息，请重试。"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load this app."
 msgstr "无法加载此应用。"
@@ -3963,6 +4025,10 @@ msgstr "无法加载此应用。"
 #: src/ui/profile/ProfileSections.tsx
 msgid "Couldn't load this profile."
 msgstr "无法加载此个人资料。"
+
+#: src/ui/events/EventScreen.tsx
+msgid "Couldn't open the calendar file."
+msgstr "无法打开日历文件。"
 
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
@@ -4349,6 +4415,7 @@ msgid "Default permissions"
 msgstr "默认权限"
 
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 #: src/chat/MessageSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/designs/DesignPage.tsx
@@ -4444,6 +4511,14 @@ msgstr "删除消息"
 #: src/ui/settings/server/Members.tsx
 msgid "Delete message history"
 msgstr "删除消息记录"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Delete recent messages"
+msgstr "删除最近的消息"
+
+#: src/app/(app)/channel/[id].tsx
+msgid "Delete recent…"
+msgstr "删除最近的…"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Delete role"
@@ -4840,6 +4915,10 @@ msgstr "不删除消息"
 msgid "Don't have an account?"
 msgstr "还没有账号？"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Don't notify others that you've left"
+msgstr "不通知他人你已离开"
+
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -4961,6 +5040,10 @@ msgstr "雪绒花与雪"
 #: src/ui/designs/packLabels.ts
 msgid "Edelweiss Ring"
 msgstr "雪绒花环"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Edge"
+msgstr ""
 
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5979,6 +6062,10 @@ msgstr "好友服务器"
 msgid "Friends: {0}"
 msgstr "好友：{0}"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "From"
+msgstr "来自"
+
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
 msgid "From"
@@ -6408,6 +6495,7 @@ msgid "Hadi"
 msgstr "哈迪"
 
 #: src/ui/designs/packLabels.ts
+#: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "光环"
 
@@ -6638,6 +6726,10 @@ msgstr "家庭住址或电话号码"
 msgid "How do I get a role?"
 msgstr "如何获得身份组？"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "How many"
+msgstr "数量"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "How many people are in the server."
 msgstr "服务器中的人数。"
@@ -6748,6 +6840,10 @@ msgstr "图片"
 msgctxt "search filter"
 msgid "Image"
 msgstr "图片"
+
+#: src/chat/MessageSheet.tsx
+msgid "Image copied."
+msgstr "图片已复制。"
 
 #: src/chat/interactions/MessageComponents.tsx
 msgid "Image not available"
@@ -7198,6 +7294,11 @@ msgstr "消息文本保留的天数（最多 90 天）"
 msgid "Keep the text of messages"
 msgstr "保留消息文本"
 
+#. placeholder {0}: keptTime()
+#: src/app/(app)/settings-status.tsx
+msgid "Keep: until {0}"
+msgstr "保留：直到 {0}"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "守护 Zrzur，让每个人都安全。"
@@ -7344,6 +7445,10 @@ msgstr "薰衣草花环"
 msgid "Layout"
 msgstr "布局"
 
+#: src/ui/settings/user/Appearance.tsx
+msgid "Layout and text"
+msgstr "布局与文字"
+
 #: src/ui/notices/NoticeCenter.tsx
 msgid "Learn more"
 msgstr "了解更多"
@@ -7355,6 +7460,7 @@ msgid "Leave"
 msgstr "离开"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "Leave {name}?"
 msgstr "离开 {name}？"
 
@@ -7475,6 +7581,10 @@ msgstr "资源库"
 #: src/ui/settings/server/Bans.tsx
 msgid "Lift this ban?"
 msgstr "解除此封禁？"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Lifted"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Liftoff"
@@ -7799,6 +7909,10 @@ msgstr "日志"
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
 msgstr "外观"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Looking for messages…"
+msgstr "正在查找消息…"
 
 #: src/ui/designs/labels.ts
 msgid "Looks"
@@ -8277,6 +8391,7 @@ msgid "Members: {have} of {need}"
 msgstr ""
 
 #: src/chat/Composer.tsx
+#: src/ui/profile/UserMenu.tsx
 msgid "Mention"
 msgstr "提及"
 
@@ -8377,6 +8492,14 @@ msgstr "消息请求"
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "消息提示音"
+
+#: src/ui/settings/user/Appearance.tsx
+msgid "Message text size"
+msgstr "消息文字大小"
+
+#: src/chat/MessageRow.tsx
+msgid "Message was sent on another platform"
+msgstr "消息来自其他平台"
 
 #: src/notifications/push.ts
 #: src/ui/app/ConversationList.tsx
@@ -8830,6 +8953,7 @@ msgid "Neon Flicker"
 msgstr "霓虹闪烁"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "Never"
 msgstr "从不"
@@ -8949,6 +9073,14 @@ msgstr "本周新增"
 #: src/ui/threads/ThreadsList.tsx
 msgid "New thread"
 msgstr "新主题串"
+
+#: src/chat/MessageRow.tsx
+msgid "New to the server"
+msgstr "服务器新人"
+
+#: src/chat/MessageRow.tsx
+msgid "New to Zrzur"
+msgstr "Zrzur 新手"
 
 #: src/ui/server/UnreadCallout.tsx
 msgid "New unreads"
@@ -9112,6 +9244,7 @@ msgstr "暂无描述。"
 msgid "No drafts"
 msgstr "没有草稿"
 
+#: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "No effect"
 msgstr "无效果"
@@ -9670,6 +9803,10 @@ msgstr "官方"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Official bot"
 msgstr "官方机器人"
+
+#: src/chat/MessageRow.tsx
+msgid "Official Communication"
+msgstr "官方通讯"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Official Zrzur server"
@@ -11419,6 +11556,7 @@ msgstr "此活动的提醒"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/channel/ForumTags.tsx
@@ -11532,6 +11670,10 @@ msgstr "从收藏中移除"
 msgid "Remove from folder"
 msgstr "从文件夹移除"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove from group"
+msgstr "从群组中移除"
+
 #: src/chat/MessageSheet.tsx
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Remove from saved"
@@ -11549,6 +11691,10 @@ msgstr "移除链接预览"
 #: src/chat/rich/MessageEmbeds.tsx
 msgid "Remove link previews?"
 msgstr "要移除链接预览吗？"
+
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove member"
+msgstr "移除成员"
 
 #: src/ui/settings/permissions.ts
 msgid "Remove other members' avatars"
@@ -11601,9 +11747,14 @@ msgstr "移除标签 {0}"
 msgid "Remove tag {tag}"
 msgstr "移除标签 {tag}"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Remove the emoji"
 msgstr "移除该表情"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Remove the last colour"
+msgstr ""
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove the rule for {name}"
@@ -11794,6 +11945,7 @@ msgstr "举报此效果"
 msgid "Report user"
 msgstr "举报用户"
 
+#: src/chat/MessageSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report webhook"
 msgstr "举报 Webhook"
@@ -12800,6 +12952,11 @@ msgstr "发送了 {0} 个附件"
 msgid "Sent an attachment"
 msgstr "发送附件"
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "Sent by {0}"
+msgstr "发送者：{0}"
+
 #: src/chat/Composer.tsx
 msgid "Sent in the next message"
 msgstr "将在下一条消息中发送"
@@ -12968,6 +13125,10 @@ msgstr "设置"
 msgid "Set up your account and make yourself at home."
 msgstr "设置你的账号，把这里变成你的家。"
 
+#: src/app/(app)/settings-status.tsx
+msgid "Set your status"
+msgstr "设置你的状态"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Setting up your server…"
 msgstr "正在设置你的服务器…"
@@ -13058,6 +13219,10 @@ msgstr ""
 #: src/ui/settings/user/Feedback.tsx
 msgid "Sharing personal information"
 msgstr "泄露个人信息"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Sheen"
+msgstr ""
 
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/user/profile-labels.ts
@@ -13216,6 +13381,10 @@ msgstr "使用手机上的一次性验证码登录。"
 #: src/ui/events/EventEditor.tsx
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "点“参加”即可占位。规则和对阵表会在开始前公布。"
+
+#: src/chat/MessageRow.tsx
+msgid "Silent"
+msgstr "静默"
 
 #: src/ui/designs/packLabels.ts
 msgid "Silver Rank"
@@ -13552,6 +13721,10 @@ msgstr "特别徽章"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Special channels"
 msgstr "特殊频道"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Spectrum"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
@@ -14589,6 +14762,10 @@ msgstr "主题"
 msgid "There is no channel where you can manage webhooks."
 msgstr "没有你可以管理 Webhook 的频道。"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
+msgstr "没有可删除的内容：只有最近 7 天内的消息才能一起删除。"
+
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
 msgstr "无论角色权限如何，这些人都无法看到。"
@@ -15188,6 +15365,11 @@ msgstr "已被禁言"
 msgid "timed out {user}"
 msgstr "禁言了 {user}"
 
+#. placeholder {0}: new Date(f.timedOutUntil).toLocaleString(i18n.locale)
+#: src/chat/MessageRow.tsx
+msgid "Timed Out until {0}"
+msgstr "已被禁言至 {0}"
+
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -15239,6 +15421,7 @@ msgid "To look offline, set your status to Invisible."
 msgstr "想显示为离线，请把状态设为隐身。"
 
 #: src/app/(app)/notifications.tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/search/SearchFilters.tsx
 msgid "Today"
 msgstr "今天"
@@ -16015,6 +16198,11 @@ msgstr "非常有限"
 msgid "Very weak connection. Video is paused, sound stays on."
 msgstr "连接非常弱。视频已暂停，声音保持开启。"
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "via {0}"
+msgstr "来自 {0}"
+
 #: src/ui/designs/labels.ts
 #: src/ui/designs/packLabels.ts
 msgid "Victory"
@@ -16402,6 +16590,7 @@ msgstr "连接较弱。已降低视频质量以保持通话。"
 msgid "Wearing"
 msgstr "佩戴中"
 
+#: src/chat/MessageRow.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Webhook"
@@ -17320,6 +17509,7 @@ msgid "You won't be able to access your account unless you contact support - how
 msgstr "除非您联系技术支持人员，否则就无法访问您的账户——但您的数据不会被删除。"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "You won't be able to rejoin unless you are re-invited."
 msgstr "除非重新接受邀请，否则您将无法重新加入。"
 

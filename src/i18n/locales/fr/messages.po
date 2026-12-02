@@ -103,7 +103,9 @@ msgid "{0, plural, one {# message is older than 7 days and stays; delete it on i
 msgstr "{0, plural, one {# message date de plus de 7 jours et reste ; supprime-le séparément.} other {# messages datent de plus de 7 jours et restent ; supprime-les un par un.}}"
 
 #. placeholder {0}: bulk.deletable.length
+#. placeholder {0}: ids.length
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 msgid "{0, plural, one {# message will be deleted for everyone. This cannot be undone.} other {# messages will be deleted for everyone. This cannot be undone.}}"
 msgstr "{0, plural, one {# message sera supprimé pour tout le monde. Cette action est irréversible.} other {# messages seront supprimés pour tout le monde. Cette action est irréversible.}}"
 
@@ -337,6 +339,10 @@ msgstr "{average} par jour en moyenne"
 msgid "{change} in this range"
 msgstr "{change} sur cette période"
 
+#: src/chat/BlockedRow.tsx
+msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
+msgstr "{count, plural, one {# message bloqué} other {# messages bloqués}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# ligne} other {# lignes}}"
@@ -444,6 +450,10 @@ msgstr "{min} min restantes"
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, one {# jour} other {# jours}}"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "{n, plural, one {Last # message} other {Last # messages}}"
+msgstr "{n, plural, one {Dernier # message} other {# derniers messages}}"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "{n} people"
@@ -706,6 +716,7 @@ msgid "1 day"
 msgstr "1 jour"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -761,10 +772,12 @@ msgid "3 days"
 msgstr "3 jours"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "30 minutes"
 msgstr "30 minutes"
 
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "4 hours"
 msgstr "4 heures"
@@ -1219,6 +1232,10 @@ msgstr "Ajouter un bouton"
 msgid "Add a channel here"
 msgstr "Ajouter un salon ici"
 
+#: src/ui/settings/user/profile-look.tsx
+msgid "Add a colour"
+msgstr ""
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "Add a file to \"{label}\"."
 msgstr "Ajoute un fichier à « {label} »."
@@ -1392,6 +1409,10 @@ msgstr "Ajouter aux favoris"
 #: src/ui/server/ServerSheet.tsx
 msgid "Add to folder"
 msgstr "Ajouter au dossier"
+
+#: src/ui/events/EventScreen.tsx
+msgid "Add to my calendar"
+msgstr ""
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -1802,6 +1823,10 @@ msgstr "Réponses"
 msgid "Answers to what new members ask most."
 msgstr "Réponses à ce que les nouveaux membres demandent le plus."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Anyone"
+msgstr "N’importe qui"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends. You see a preview first and can hide any game; a hidden game and its achievements show nowhere."
 msgstr "toute personne pouvant ouvrir ton profil Zrzur. Si tu as moins de 18 ans, ou si nous ne connaissons pas ton âge, uniquement tes amis. Tu vois d'abord un aperçu et tu peux masquer n'importe quel jeu ; un jeu masqué et ses succès ne s'affichent nulle part."
@@ -1960,6 +1985,12 @@ msgstr "archivé"
 #: src/ui/threads/ThreadsList.tsx
 msgid "Archived"
 msgstr "Archivé"
+
+#. placeholder {0}: u.name ?? u.username
+#. placeholder {1}: chat.name
+#: src/ui/profile/UserMenu.tsx
+msgid "Are you sure you want to remove {0} from {1}?"
+msgstr "Êtes-vous sûr de vouloir retirer {0} de {1} ?"
 
 #: src/ui/designs/packLabels.ts
 msgid "Arena Lights"
@@ -2656,6 +2687,7 @@ msgstr "Ne peut pas voir ce salon"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/server/RailFolders.tsx
 #: src/ui/server/tickets/OpenTicketSheet.tsx
@@ -2910,6 +2942,10 @@ msgstr "Changer l’émoji de {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "Modifie le mot de passe avec lequel tu te connectes."
+
+#: src/app/(app)/settings-status.tsx
+msgid "Change the status emoji"
+msgstr "Changer l’émoji du statut"
 
 #: src/chat/RemindSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -3193,6 +3229,7 @@ msgstr "Choisis d’abord une sous-commande."
 msgid "Choose a username"
 msgstr "Choisir un nom d'utilisateur"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Choose an emoji"
 msgstr "Choisir un émoji"
@@ -3216,6 +3253,10 @@ msgstr "Choisis au moins un rôle qui voit cet événement."
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "Choisir la couleur"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Choose effect"
+msgstr ""
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Choose emoji image"
@@ -3327,6 +3368,10 @@ msgstr "Surfaces claires et nettes, texte encre profond et actions framboise."
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clear"
 msgstr "Effacer"
+
+#: src/app/(app)/settings-status.tsx
+msgid "Clear after"
+msgstr "Effacer après"
 
 #: src/app/(app)/discover.tsx
 msgid "Clear filters"
@@ -3479,6 +3524,11 @@ msgstr "Anneau à colonnade"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Colour"
 msgstr "Couleur"
+
+#. placeholder {0}: i + 1
+#: src/ui/settings/user/profile-look.tsx
+msgid "Colour {0}"
+msgstr ""
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Colour gradient"
@@ -3851,6 +3901,10 @@ msgstr "Copier l'ID de la catégorie"
 msgid "Copy channel ID"
 msgstr "Copier l'ID du salon"
 
+#: src/chat/MessageSheet.tsx
+msgid "Copy image"
+msgstr "Copier l’image"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Copy invite link"
 msgstr "Copier le lien d'invitation"
@@ -3933,6 +3987,10 @@ msgstr "Impossible de trouver ce que vous avez demandé."
 msgid "Could not load the file."
 msgstr "Impossible de charger le fichier."
 
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't copy. Try again."
+msgstr "Impossible de copier. Réessaie."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
 msgstr "Impossible d’obtenir des suggestions. Saisis une valeur toi-même."
@@ -3956,6 +4014,10 @@ msgstr "Impossible de charger les bots."
 msgid "Couldn't load the commands."
 msgstr "Impossible de charger les commandes."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Couldn't load the messages. Try again."
+msgstr "Impossible de charger les messages. Réessaie."
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load this app."
 msgstr "Impossible de charger cette app."
@@ -3963,6 +4025,10 @@ msgstr "Impossible de charger cette app."
 #: src/ui/profile/ProfileSections.tsx
 msgid "Couldn't load this profile."
 msgstr "Impossible de charger ce profil."
+
+#: src/ui/events/EventScreen.tsx
+msgid "Couldn't open the calendar file."
+msgstr "Impossible d’ouvrir le fichier de calendrier."
 
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
@@ -4349,6 +4415,7 @@ msgid "Default permissions"
 msgstr "Permissions par défaut"
 
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 #: src/chat/MessageSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/designs/DesignPage.tsx
@@ -4444,6 +4511,14 @@ msgstr "Supprimer le message"
 #: src/ui/settings/server/Members.tsx
 msgid "Delete message history"
 msgstr "Supprimer l'historique des messages"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Delete recent messages"
+msgstr "Supprimer les messages récents"
+
+#: src/app/(app)/channel/[id].tsx
+msgid "Delete recent…"
+msgstr "Supprimer les récents…"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Delete role"
@@ -4840,6 +4915,10 @@ msgstr "Ne pas supprimer les messages"
 msgid "Don't have an account?"
 msgstr "Pas encore de compte ?"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Don't notify others that you've left"
+msgstr "Quitter sans prévenir les autres"
+
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -4961,6 +5040,10 @@ msgstr "Edelweiss et neige"
 #: src/ui/designs/packLabels.ts
 msgid "Edelweiss Ring"
 msgstr "Anneau d'edelweiss"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Edge"
+msgstr ""
 
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5979,6 +6062,10 @@ msgstr "Serveur d’amis"
 msgid "Friends: {0}"
 msgstr "Amis : {0}"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "From"
+msgstr "De"
+
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
 msgid "From"
@@ -6408,6 +6495,7 @@ msgid "Hadi"
 msgstr "Hadi"
 
 #: src/ui/designs/packLabels.ts
+#: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "Auréole"
 
@@ -6638,6 +6726,10 @@ msgstr "Adresse personnelle ou numéro de téléphone"
 msgid "How do I get a role?"
 msgstr "Comment obtenir un rôle ?"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "How many"
+msgstr "Combien"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "How many people are in the server."
 msgstr "Combien de personnes sont sur le serveur."
@@ -6748,6 +6840,10 @@ msgstr "Image"
 msgctxt "search filter"
 msgid "Image"
 msgstr "Image"
+
+#: src/chat/MessageSheet.tsx
+msgid "Image copied."
+msgstr "Image copiée."
 
 #: src/chat/interactions/MessageComponents.tsx
 msgid "Image not available"
@@ -7198,6 +7294,11 @@ msgstr "Conserver le texte des messages pendant ce nombre de jours (90 au maximu
 msgid "Keep the text of messages"
 msgstr "Conserver le texte des messages"
 
+#. placeholder {0}: keptTime()
+#: src/app/(app)/settings-status.tsx
+msgid "Keep: until {0}"
+msgstr "Garder : jusqu’à {0}"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "Garde Zrzur sûr pour tout le monde."
@@ -7344,6 +7445,10 @@ msgstr "Couronne de lavande"
 msgid "Layout"
 msgstr "Disposition"
 
+#: src/ui/settings/user/Appearance.tsx
+msgid "Layout and text"
+msgstr "Mise en page et texte"
+
 #: src/ui/notices/NoticeCenter.tsx
 msgid "Learn more"
 msgstr "En savoir plus"
@@ -7355,6 +7460,7 @@ msgid "Leave"
 msgstr "Quitter"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "Leave {name}?"
 msgstr "Quitter {name} ?"
 
@@ -7475,6 +7581,10 @@ msgstr "Bibliothèque"
 #: src/ui/settings/server/Bans.tsx
 msgid "Lift this ban?"
 msgstr "Lever ce bannissement ?"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Lifted"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Liftoff"
@@ -7799,6 +7909,10 @@ msgstr "Journaux"
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
 msgstr "Apparence"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Looking for messages…"
+msgstr "Recherche des messages…"
 
 #: src/ui/designs/labels.ts
 msgid "Looks"
@@ -8277,6 +8391,7 @@ msgid "Members: {have} of {need}"
 msgstr ""
 
 #: src/chat/Composer.tsx
+#: src/ui/profile/UserMenu.tsx
 msgid "Mention"
 msgstr "Mentionner"
 
@@ -8377,6 +8492,14 @@ msgstr "Demandes de message"
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "Sons des messages"
+
+#: src/ui/settings/user/Appearance.tsx
+msgid "Message text size"
+msgstr "Taille du texte des messages"
+
+#: src/chat/MessageRow.tsx
+msgid "Message was sent on another platform"
+msgstr "Message envoyé depuis une autre plateforme"
 
 #: src/notifications/push.ts
 #: src/ui/app/ConversationList.tsx
@@ -8830,6 +8953,7 @@ msgid "Neon Flicker"
 msgstr "Néon vacillant"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "Never"
 msgstr "Jamais"
@@ -8949,6 +9073,14 @@ msgstr "Nouveau cette semaine"
 #: src/ui/threads/ThreadsList.tsx
 msgid "New thread"
 msgstr "Nouveau fil"
+
+#: src/chat/MessageRow.tsx
+msgid "New to the server"
+msgstr "Nouveau sur le serveur"
+
+#: src/chat/MessageRow.tsx
+msgid "New to Zrzur"
+msgstr "Nouveau sur Zrzur"
 
 #: src/ui/server/UnreadCallout.tsx
 msgid "New unreads"
@@ -9112,6 +9244,7 @@ msgstr "Pas encore de description."
 msgid "No drafts"
 msgstr "Aucun brouillon"
 
+#: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "No effect"
 msgstr "Aucun effet"
@@ -9670,6 +9803,10 @@ msgstr "Officiel"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Official bot"
 msgstr "Bot officiel"
+
+#: src/chat/MessageRow.tsx
+msgid "Official Communication"
+msgstr "Communiqué officiel"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Official Zrzur server"
@@ -11419,6 +11556,7 @@ msgstr "Rappels pour cet événement"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/channel/ForumTags.tsx
@@ -11532,6 +11670,10 @@ msgstr "Retirer des favoris"
 msgid "Remove from folder"
 msgstr "Supprimer du dossier"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove from group"
+msgstr "Retirer du groupe"
+
 #: src/chat/MessageSheet.tsx
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Remove from saved"
@@ -11549,6 +11691,10 @@ msgstr "Retirer les aperçus de liens"
 #: src/chat/rich/MessageEmbeds.tsx
 msgid "Remove link previews?"
 msgstr "Retirer les aperçus de liens ?"
+
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove member"
+msgstr "Retirer le membre"
 
 #: src/ui/settings/permissions.ts
 msgid "Remove other members' avatars"
@@ -11601,9 +11747,14 @@ msgstr "Retirer le tag {0}"
 msgid "Remove tag {tag}"
 msgstr "Retirer le tag {tag}"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Remove the emoji"
 msgstr "Retirer l’émoji"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Remove the last colour"
+msgstr ""
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove the rule for {name}"
@@ -11794,6 +11945,7 @@ msgstr "Signaler cet effet"
 msgid "Report user"
 msgstr "Signaler cet utilisateur"
 
+#: src/chat/MessageSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report webhook"
 msgstr "Signaler le webhook"
@@ -12800,6 +12952,11 @@ msgstr "Envoi de {0} pièces jointes"
 msgid "Sent an attachment"
 msgstr "A envoyé une pièce jointe"
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "Sent by {0}"
+msgstr "Envoyé par {0}"
+
 #: src/chat/Composer.tsx
 msgid "Sent in the next message"
 msgstr "Envoyé dans le message suivant"
@@ -12968,6 +13125,10 @@ msgstr "Configurer"
 msgid "Set up your account and make yourself at home."
 msgstr "Configurez votre compte et installez-vous confortablement."
 
+#: src/app/(app)/settings-status.tsx
+msgid "Set your status"
+msgstr "Définis ton statut"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Setting up your server…"
 msgstr "Configuration de ton serveur…"
@@ -13058,6 +13219,10 @@ msgstr ""
 #: src/ui/settings/user/Feedback.tsx
 msgid "Sharing personal information"
 msgstr "Partage d'informations personnelles"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Sheen"
+msgstr ""
 
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/user/profile-labels.ts
@@ -13216,6 +13381,10 @@ msgstr "Connecte-toi avec un code à usage unique depuis ton téléphone."
 #: src/ui/events/EventEditor.tsx
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "Inscris-toi avec « Je viens » pour avoir une place. Les règles et les tableaux arrivent avant le début."
+
+#: src/chat/MessageRow.tsx
+msgid "Silent"
+msgstr "Silencieux"
 
 #: src/ui/designs/packLabels.ts
 msgid "Silver Rank"
@@ -13552,6 +13721,10 @@ msgstr "Badge spécial"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Special channels"
 msgstr "Salons spéciaux"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Spectrum"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
@@ -14589,6 +14762,10 @@ msgstr "Thème"
 msgid "There is no channel where you can manage webhooks."
 msgstr "Il n'y a aucun salon où tu peux gérer les webhooks."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
+msgstr "Rien à supprimer : seuls les messages des 7 derniers jours peuvent être supprimés ensemble."
+
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
 msgstr "Ces personnes ne peuvent pas le voir, quoi que leurs rôles autorisent."
@@ -15188,6 +15365,11 @@ msgstr "En sourdine"
 msgid "timed out {user}"
 msgstr "a exclu temporairement {user}"
 
+#. placeholder {0}: new Date(f.timedOutUntil).toLocaleString(i18n.locale)
+#: src/chat/MessageRow.tsx
+msgid "Timed Out until {0}"
+msgstr "En restriction temporaire jusqu’au {0}"
+
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -15239,6 +15421,7 @@ msgid "To look offline, set your status to Invisible."
 msgstr "Pour paraître hors ligne, mets ton statut sur Invisible."
 
 #: src/app/(app)/notifications.tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/search/SearchFilters.tsx
 msgid "Today"
 msgstr "Aujourd’hui"
@@ -16015,6 +16198,11 @@ msgstr "Très limité"
 msgid "Very weak connection. Video is paused, sound stays on."
 msgstr "Connexion très faible. La vidéo est en pause, le son reste actif."
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "via {0}"
+msgstr "via {0}"
+
 #: src/ui/designs/labels.ts
 #: src/ui/designs/packLabels.ts
 msgid "Victory"
@@ -16402,6 +16590,7 @@ msgstr "Connexion faible. La vidéo est réduite pour garder l'appel."
 msgid "Wearing"
 msgstr "Équipé"
 
+#: src/chat/MessageRow.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Webhook"
@@ -17320,6 +17509,7 @@ msgid "You won't be able to access your account unless you contact support - how
 msgstr "Vous ne pourrez plus accéder à votre compte sans contacter le support. Toutefois, vos données ne seront pas supprimées."
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "You won't be able to rejoin unless you are re-invited."
 msgstr "Vous ne pourrez pas revenir à moins d'être réinvité."
 

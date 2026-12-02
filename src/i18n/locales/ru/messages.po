@@ -103,7 +103,9 @@ msgid "{0, plural, one {# message is older than 7 days and stays; delete it on i
 msgstr "{0, plural, one {# сообщение старше 7 дней и останется; удали его отдельно.} few {# сообщения старше 7 дней и останутся; удаляй их по одному.} many {# сообщений старше 7 дней и останутся; удаляй их по одному.} other {# сообщения старше 7 дней и останутся; удаляй их по одному.}}"
 
 #. placeholder {0}: bulk.deletable.length
+#. placeholder {0}: ids.length
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 msgid "{0, plural, one {# message will be deleted for everyone. This cannot be undone.} other {# messages will be deleted for everyone. This cannot be undone.}}"
 msgstr "{0, plural, one {# сообщение будет удалено для всех. Это нельзя отменить.} few {# сообщения будут удалены для всех. Это нельзя отменить.} many {# сообщений будут удалены для всех. Это нельзя отменить.} other {# сообщения будут удалены для всех. Это нельзя отменить.}}"
 
@@ -337,6 +339,10 @@ msgstr "В среднем {average} в день"
 msgid "{change} in this range"
 msgstr "{change} за этот период"
 
+#: src/chat/BlockedRow.tsx
+msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
+msgstr "{count, plural, one {# заблокированное сообщение} few {# заблокированных сообщения} many {# заблокированных сообщений} other {# заблокированного сообщения}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}"
@@ -444,6 +450,10 @@ msgstr "Осталось {min} мин"
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "{n, plural, one {Last # message} other {Last # messages}}"
+msgstr "{n, plural, one {Последнее # сообщение} few {Последние # сообщения} many {Последние # сообщений} other {Последние # сообщения}}"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "{n} people"
@@ -706,6 +716,7 @@ msgid "1 day"
 msgstr "1 день"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -761,10 +772,12 @@ msgid "3 days"
 msgstr "3 дня"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "30 minutes"
 msgstr "30 минут"
 
+#: src/app/(app)/settings-status.tsx
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "4 hours"
 msgstr "4 часа"
@@ -1219,6 +1232,10 @@ msgstr "Добавить кнопку"
 msgid "Add a channel here"
 msgstr "Добавить канал сюда"
 
+#: src/ui/settings/user/profile-look.tsx
+msgid "Add a colour"
+msgstr ""
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "Add a file to \"{label}\"."
 msgstr "Добавить файл в «{label}»."
@@ -1392,6 +1409,10 @@ msgstr "Добавить в избранное"
 #: src/ui/server/ServerSheet.tsx
 msgid "Add to folder"
 msgstr "Добавить в папку"
+
+#: src/ui/events/EventScreen.tsx
+msgid "Add to my calendar"
+msgstr ""
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -1802,6 +1823,10 @@ msgstr "Ответы"
 msgid "Answers to what new members ask most."
 msgstr "Ответы на то, что новые участники спрашивают чаще всего."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Anyone"
+msgstr "Кто угодно"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends. You see a preview first and can hide any game; a hidden game and its achievements show nowhere."
 msgstr "все, кто может открыть ваш профиль в Zrzur. Если вам нет 18 лет или мы не знаем ваш возраст, то только ваши друзья. Сначала вы видите предпросмотр и можете скрыть любую игру; скрытая игра и её достижения нигде не отображаются."
@@ -1960,6 +1985,12 @@ msgstr "в архиве"
 #: src/ui/threads/ThreadsList.tsx
 msgid "Archived"
 msgstr "В архиве"
+
+#. placeholder {0}: u.name ?? u.username
+#. placeholder {1}: chat.name
+#: src/ui/profile/UserMenu.tsx
+msgid "Are you sure you want to remove {0} from {1}?"
+msgstr "Вы уверены, что хотите удалить {0} из {1}?"
 
 #: src/ui/designs/packLabels.ts
 msgid "Arena Lights"
@@ -2656,6 +2687,7 @@ msgstr "Не видит этот канал"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/StepPanel.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/server/RailFolders.tsx
 #: src/ui/server/tickets/OpenTicketSheet.tsx
@@ -2910,6 +2942,10 @@ msgstr "Изменить эмодзи: {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "Измените пароль, которым вы входите."
+
+#: src/app/(app)/settings-status.tsx
+msgid "Change the status emoji"
+msgstr "Изменить эмодзи статуса"
 
 #: src/chat/RemindSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -3193,6 +3229,7 @@ msgstr "Сначала выберите подкоманду."
 msgid "Choose a username"
 msgstr "Введие своё имя пользователя"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Choose an emoji"
 msgstr "Выберите эмодзи"
@@ -3216,6 +3253,10 @@ msgstr "Выбери хотя бы одну роль, которая видит 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "Выбрать цвет"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Choose effect"
+msgstr ""
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Choose emoji image"
@@ -3327,6 +3368,10 @@ msgstr "Чистые светлые поверхности, глубокий ч�
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clear"
 msgstr "Очистить"
+
+#: src/app/(app)/settings-status.tsx
+msgid "Clear after"
+msgstr "Очистить через"
 
 #: src/app/(app)/discover.tsx
 msgid "Clear filters"
@@ -3479,6 +3524,11 @@ msgstr "Кольцо-колоннада"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Colour"
 msgstr "Цвет"
+
+#. placeholder {0}: i + 1
+#: src/ui/settings/user/profile-look.tsx
+msgid "Colour {0}"
+msgstr ""
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Colour gradient"
@@ -3851,6 +3901,10 @@ msgstr "Скопировать ID категории"
 msgid "Copy channel ID"
 msgstr "Скопировать ID канала"
 
+#: src/chat/MessageSheet.tsx
+msgid "Copy image"
+msgstr "Копировать изображение"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Copy invite link"
 msgstr "Скопировать ссылку-приглашение"
@@ -3933,6 +3987,10 @@ msgstr "Не удалось найти то, что вы искали."
 msgid "Could not load the file."
 msgstr "Не удалось загрузить файл."
 
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't copy. Try again."
+msgstr "Не удалось скопировать. Попробуйте ещё раз."
+
 #: src/chat/interactions/CommandForm.tsx
 msgid "Couldn't get suggestions. Type a value yourself."
 msgstr "Не удалось получить подсказки. Введите значение сами."
@@ -3956,6 +4014,10 @@ msgstr "Не удалось загрузить ботов."
 msgid "Couldn't load the commands."
 msgstr "Не удалось загрузить команды."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Couldn't load the messages. Try again."
+msgstr "Не удалось загрузить сообщения. Попробуйте ещё раз."
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load this app."
 msgstr "Не удалось загрузить это приложение."
@@ -3963,6 +4025,10 @@ msgstr "Не удалось загрузить это приложение."
 #: src/ui/profile/ProfileSections.tsx
 msgid "Couldn't load this profile."
 msgstr "Не удалось загрузить этот профиль."
+
+#: src/ui/events/EventScreen.tsx
+msgid "Couldn't open the calendar file."
+msgstr "Не удалось открыть файл календаря."
 
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
@@ -4349,6 +4415,7 @@ msgid "Default permissions"
 msgstr "Права по умолчанию"
 
 #: src/app/(app)/channel/[id].tsx
+#: src/chat/DeleteRecentSheet.tsx
 #: src/chat/MessageSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/designs/DesignPage.tsx
@@ -4444,6 +4511,14 @@ msgstr "Удалить сообщение"
 #: src/ui/settings/server/Members.tsx
 msgid "Delete message history"
 msgstr "Удалить историю сообщений"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Delete recent messages"
+msgstr "Удалить последние сообщения"
+
+#: src/app/(app)/channel/[id].tsx
+msgid "Delete recent…"
+msgstr "Удалить последние…"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Delete role"
@@ -4840,6 +4915,10 @@ msgstr "Не удалять сообщения"
 msgid "Don't have an account?"
 msgstr "Нет аккаунта?"
 
+#: src/ui/server/ServerSheet.tsx
+msgid "Don't notify others that you've left"
+msgstr "Не уведомлять других о вашем выходе"
+
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -4961,6 +5040,10 @@ msgstr "Эдельвейс и снег"
 #: src/ui/designs/packLabels.ts
 msgid "Edelweiss Ring"
 msgstr "Кольцо эдельвейсов"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Edge"
+msgstr ""
 
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5979,6 +6062,10 @@ msgstr "Сервер друзей"
 msgid "Friends: {0}"
 msgstr "Друзья: {0}"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "From"
+msgstr "От"
+
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
 msgid "From"
@@ -6408,6 +6495,7 @@ msgid "Hadi"
 msgstr "Хади"
 
 #: src/ui/designs/packLabels.ts
+#: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "Нимб"
 
@@ -6638,6 +6726,10 @@ msgstr "Домашний адрес или номер телефона"
 msgid "How do I get a role?"
 msgstr "Как получить роль?"
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "How many"
+msgstr "Сколько"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "How many people are in the server."
 msgstr "Сколько человек на сервере."
@@ -6748,6 +6840,10 @@ msgstr "Изображение"
 msgctxt "search filter"
 msgid "Image"
 msgstr "Изображение"
+
+#: src/chat/MessageSheet.tsx
+msgid "Image copied."
+msgstr "Изображение скопировано."
 
 #: src/chat/interactions/MessageComponents.tsx
 msgid "Image not available"
@@ -7198,6 +7294,11 @@ msgstr "Хранить текст сообщений столько дней (н
 msgid "Keep the text of messages"
 msgstr "Хранить текст сообщений"
 
+#. placeholder {0}: keptTime()
+#: src/app/(app)/settings-status.tsx
+msgid "Keep: until {0}"
+msgstr "Оставить: до {0}"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "Обеспечивает безопасность Zrzur для всех."
@@ -7344,6 +7445,10 @@ msgstr "Лавандовый венок"
 msgid "Layout"
 msgstr "Макет"
 
+#: src/ui/settings/user/Appearance.tsx
+msgid "Layout and text"
+msgstr "Макет и текст"
+
 #: src/ui/notices/NoticeCenter.tsx
 msgid "Learn more"
 msgstr "Подробнее"
@@ -7355,6 +7460,7 @@ msgid "Leave"
 msgstr "Покинуть"
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "Leave {name}?"
 msgstr "Покинуть {name}?"
 
@@ -7475,6 +7581,10 @@ msgstr "Библиотека"
 #: src/ui/settings/server/Bans.tsx
 msgid "Lift this ban?"
 msgstr "Снять этот бан?"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Lifted"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Liftoff"
@@ -7799,6 +7909,10 @@ msgstr "Журналы"
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
 msgstr "Вид"
+
+#: src/chat/DeleteRecentSheet.tsx
+msgid "Looking for messages…"
+msgstr "Ищем сообщения…"
 
 #: src/ui/designs/labels.ts
 msgid "Looks"
@@ -8277,6 +8391,7 @@ msgid "Members: {have} of {need}"
 msgstr ""
 
 #: src/chat/Composer.tsx
+#: src/ui/profile/UserMenu.tsx
 msgid "Mention"
 msgstr "Упомянуть"
 
@@ -8377,6 +8492,14 @@ msgstr "Запросы на переписку"
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "Звуки сообщений"
+
+#: src/ui/settings/user/Appearance.tsx
+msgid "Message text size"
+msgstr "Размер текста сообщений"
+
+#: src/chat/MessageRow.tsx
+msgid "Message was sent on another platform"
+msgstr "Сообщение было отправлено на другой платформе"
 
 #: src/notifications/push.ts
 #: src/ui/app/ConversationList.tsx
@@ -8830,6 +8953,7 @@ msgid "Neon Flicker"
 msgstr "Мерцающий неон"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "Never"
 msgstr "Никогда"
@@ -8949,6 +9073,14 @@ msgstr "Новое на этой неделе"
 #: src/ui/threads/ThreadsList.tsx
 msgid "New thread"
 msgstr "Новая ветка"
+
+#: src/chat/MessageRow.tsx
+msgid "New to the server"
+msgstr "Новый на сервере"
+
+#: src/chat/MessageRow.tsx
+msgid "New to Zrzur"
+msgstr "Новый в Zrzur"
 
 #: src/ui/server/UnreadCallout.tsx
 msgid "New unreads"
@@ -9112,6 +9244,7 @@ msgstr "Описания пока нет."
 msgid "No drafts"
 msgstr "Нет черновиков"
 
+#: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "No effect"
 msgstr "Без эффекта"
@@ -9670,6 +9803,10 @@ msgstr "Официальный"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Official bot"
 msgstr "Официальный бот"
+
+#: src/chat/MessageRow.tsx
+msgid "Official Communication"
+msgstr "Официальное сообщение"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Official Zrzur server"
@@ -11419,6 +11556,7 @@ msgstr "Напоминания об этом событии"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/channel/ForumTags.tsx
@@ -11532,6 +11670,10 @@ msgstr "Убрать из избранного"
 msgid "Remove from folder"
 msgstr "Удалить из папки"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove from group"
+msgstr "Удалить из группы"
+
 #: src/chat/MessageSheet.tsx
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Remove from saved"
@@ -11549,6 +11691,10 @@ msgstr "Убрать превью ссылок"
 #: src/chat/rich/MessageEmbeds.tsx
 msgid "Remove link previews?"
 msgstr "Убрать превью ссылок?"
+
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove member"
+msgstr "Удалить участника"
 
 #: src/ui/settings/permissions.ts
 msgid "Remove other members' avatars"
@@ -11601,9 +11747,14 @@ msgstr "Убрать тег {0}"
 msgid "Remove tag {tag}"
 msgstr "Убрать тег {tag}"
 
+#: src/app/(app)/settings-status.tsx
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Remove the emoji"
 msgstr "Убрать эмодзи"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Remove the last colour"
+msgstr ""
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove the rule for {name}"
@@ -11794,6 +11945,7 @@ msgstr "Пожаловаться на этот эффект"
 msgid "Report user"
 msgstr "Пожаловаться на пользователя"
 
+#: src/chat/MessageSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
 msgid "Report webhook"
 msgstr "Пожаловаться на вебхук"
@@ -12800,6 +12952,11 @@ msgstr "Отправлено {0} вложений"
 msgid "Sent an attachment"
 msgstr "Отправил вложение"
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "Sent by {0}"
+msgstr "Отправлено: {0}"
+
 #: src/chat/Composer.tsx
 msgid "Sent in the next message"
 msgstr "Отправляется в следующем сообщении"
@@ -12968,6 +13125,10 @@ msgstr "Настроить"
 msgid "Set up your account and make yourself at home."
 msgstr "Настройте аккаунт и чувствуйте себя как дома."
 
+#: src/app/(app)/settings-status.tsx
+msgid "Set your status"
+msgstr "Указать свой статус"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Setting up your server…"
 msgstr "Настройка сервера…"
@@ -13058,6 +13219,10 @@ msgstr ""
 #: src/ui/settings/user/Feedback.tsx
 msgid "Sharing personal information"
 msgstr "Разглашение личной информации"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Sheen"
+msgstr ""
 
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/user/profile-labels.ts
@@ -13216,6 +13381,10 @@ msgstr "Войди с одноразовым кодом с твоего теле
 #: src/ui/events/EventEditor.tsx
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "Нажмите «Пойду», чтобы занять место. Правила и сетки появятся до начала."
+
+#: src/chat/MessageRow.tsx
+msgid "Silent"
+msgstr "Тихий"
 
 #: src/ui/designs/packLabels.ts
 msgid "Silver Rank"
@@ -13552,6 +13721,10 @@ msgstr "Особый значок"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Special channels"
 msgstr "Особые каналы"
+
+#: src/ui/settings/user/profile-look.tsx
+msgid "Spectrum"
+msgstr ""
 
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
@@ -14589,6 +14762,10 @@ msgstr "Тема"
 msgid "There is no channel where you can manage webhooks."
 msgstr "Нет канала, в котором вы можете управлять вебхуками."
 
+#: src/chat/DeleteRecentSheet.tsx
+msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
+msgstr "Удалять нечего: вместе можно удалить только сообщения за последние 7 дней."
+
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
 msgstr "Эти люди не могут это видеть, что бы ни разрешали их роли."
@@ -15188,6 +15365,11 @@ msgstr "В тайм-ауте"
 msgid "timed out {user}"
 msgstr "отправил(а) {user} в тайм-аут"
 
+#. placeholder {0}: new Date(f.timedOutUntil).toLocaleString(i18n.locale)
+#: src/chat/MessageRow.tsx
+msgid "Timed Out until {0}"
+msgstr "Тайм-аут до {0}"
+
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -15239,6 +15421,7 @@ msgid "To look offline, set your status to Invisible."
 msgstr "Чтобы казаться не в сети, выберите статус «Невидимка»."
 
 #: src/app/(app)/notifications.tsx
+#: src/app/(app)/settings-status.tsx
 #: src/ui/search/SearchFilters.tsx
 msgid "Today"
 msgstr "Сегодня"
@@ -16015,6 +16198,11 @@ msgstr "Очень ограничено"
 msgid "Very weak connection. Video is paused, sound stays on."
 msgstr "Очень слабое соединение. Видео приостановлено, звук остаётся."
 
+#. placeholder {0}: f.via
+#: src/chat/MessageRow.tsx
+msgid "via {0}"
+msgstr "через {0}"
+
 #: src/ui/designs/labels.ts
 #: src/ui/designs/packLabels.ts
 msgid "Victory"
@@ -16402,6 +16590,7 @@ msgstr "Слабое соединение. Качество видео сниж�
 msgid "Wearing"
 msgstr "Надето"
 
+#: src/chat/MessageRow.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Webhook"
@@ -17320,6 +17509,7 @@ msgid "You won't be able to access your account unless you contact support - how
 msgstr "Вы не сможете получить доступ к своему аккаунту, пока не обратитесь в службу поддержки, однако ваши данные не будут удалены."
 
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/server/ServerSheet.tsx
 msgid "You won't be able to rejoin unless you are re-invited."
 msgstr "Вы не сможете присоединиться снова, пока вас не пригласят повторно."
 
