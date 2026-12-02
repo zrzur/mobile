@@ -24,3 +24,21 @@ describe("chatPageOf", () => {
     expect(chatPageOf("/server/abc")).toBeUndefined();
   });
 });
+
+describe("installNavGuard", () => {
+  it("survives expo-router copying its methods over and drops a repeat", () => {
+    jest.isolateModules(() => {
+      const router: Record<string, unknown> = { push: () => {}, replace: () => {} };
+      jest.doMock("expo-router", () => ({ router }));
+      const { installNavGuard } = require("../navGuard") as typeof import("../navGuard");
+      installNavGuard();
+      const calls: unknown[] = [];
+      // what expo-router does after the first render
+      Object.assign(router, { push: (href: unknown) => calls.push(href), replace: () => {} });
+      (router.push as (h: unknown) => void)("/channel/A");
+      (router.push as (h: unknown) => void)("/channel/A");
+      (router.push as (h: unknown) => void)("/channel/B");
+      expect(calls).toEqual(["/channel/A", "/channel/B"]);
+    });
+  });
+});

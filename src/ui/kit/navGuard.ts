@@ -25,26 +25,42 @@ function announce(href: unknown) {
   }
 }
 
+type Method = (href: unknown, options?: unknown) => unknown;
+
 /**
  * One guard for every `router.push` in the app (about 140 places): the same
- * page pushed again within a second is the same tap, not a new page.
- * Installed once at start, before any screen can push.
+ * page pushed again within a second is the same tap, not a new page; a chat
+ * page also gets its head start. expo-router copies its real methods onto
+ * `router` after the first render (and back to stubs when it unmounts) with
+ * Object.assign, which would replace a plain wrapper: `push` and `replace`
+ * become accessors that keep whatever it sets and hand out the guarded one.
  */
 export function installNavGuard() {
   if (installed) return;
   installed = true;
-  const push = router.push.bind(router);
-  (router as { push: typeof router.push }).push = ((href: Parameters<typeof router.push>[0], options?: Parameters<typeof router.push>[1]) => {
+  const target = router as unknown as Record<string, Method>;
+  const guard = (name: "push" | "replace", wrap: (real: Method) => Method) => {
+    let real: Method = target[name];
+    const guarded: Method = (href, options) => wrap(real)(href, options);
+    Object.defineProperty(target, name, {
+      configurable: true,
+      enumerable: true,
+      get: () => guarded,
+      set: (next: Method) => {
+        real = next;
+      },
+    });
+  };
+  guard("push", (real) => (href, options) => {
     const key = typeof href === "string" ? href : JSON.stringify(href);
     const now = Date.now();
     if (isRepeatPush(key, now, last)) return;
     last = { key, at: now };
     announce(href);
-    return push(href, options);
-  }) as typeof router.push;
-  const replace = router.replace.bind(router);
-  (router as { replace: typeof router.replace }).replace = ((href: Parameters<typeof router.replace>[0], options?: Parameters<typeof router.replace>[1]) => {
+    return real(href, options);
+  });
+  guard("replace", (real) => (href, options) => {
     announce(href);
-    return replace(href, options);
-  }) as typeof router.replace;
+    return real(href, options);
+  });
 }
