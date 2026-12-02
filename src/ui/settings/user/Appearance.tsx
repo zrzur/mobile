@@ -11,7 +11,8 @@ import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
-import { Segmented, StackRow } from "./userParts";
+import { Segmented, Slider, StackRow } from "./userParts";
+import { setAdvancedPrefs, useAdvancedPrefs } from "./advancedPrefs";
 import { radius } from "@/theme/tokens";
 import { type EmojiStyle, setEmojiStyle, useEmojiStyle } from "@/ui/emoji/emojiStyle";
 import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
@@ -31,6 +32,7 @@ const STRONG_DEVICE = (Device.totalMemory ?? 0) >= 4 * 1024 ** 3;
  */
 export function AppearancePage() {
   const { t } = useLingui();
+  const advanced = useAdvancedPrefs();
   const { palette, appearance, setAppearance } = useTheme();
   const [deviceReduce, setDeviceReduce] = useState(false);
   const [haptic, setHaptic] = useHapticsSetting();
@@ -147,6 +149,23 @@ export function AppearancePage() {
                 { value: "system", label: t`Your device's emoji` },
                 { value: "twemoji", label: t`Twitter emoji` },
               ]}
+            />
+          </StackRow>
+        </RowGroup>
+      </SettingsSection>
+
+      <SettingsSection title={t`Layout and text`}>
+        <RowGroup>
+          <StackRow first icon="text-aa" title={t`Message text size`}>
+            <Slider
+              label={t`Message text size`}
+              value={advanced.messageSize}
+              min={12}
+              max={20}
+              step={1}
+              valueText={`${advanced.messageSize}px`}
+              onChange={(messageSize) => setAdvancedPrefs({ messageSize: Math.round(messageSize) })}
+              testID="message-text-size"
             />
           </StackRow>
         </RowGroup>

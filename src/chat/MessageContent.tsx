@@ -19,6 +19,7 @@ import { openLink } from "./overlays";
 import { directionText, paragraphRuns } from "./paragraphs";
 import { emojiUrl } from "./emojiUrl";
 import { radius, type TypeStyle, type as typeScale } from "@/theme/tokens";
+import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { useEmojiStyle } from "@/ui/emoji/emojiStyle";
@@ -186,7 +187,7 @@ export const MessageContent = memo(function MessageContent({
   content,
   edited,
   serverId,
-  text = { size: 16, line: 24 },
+  text: given,
 }: {
   content: string;
   edited?: string;
@@ -194,6 +195,9 @@ export const MessageContent = memo(function MessageContent({
   text?: { size: number; line: number };
 }) {
   const { t, i18n } = useLingui();
+  // Settings → Appearance: Message text size (web messageSize), line-height 1.5
+  const { messageSize } = useAdvancedPrefs();
+  const text = given ?? { size: messageSize, line: Math.round(messageSize * 1.5) };
   const openProfile = useOpenProfile();
   const { palette } = useTheme();
   const client = useClient();

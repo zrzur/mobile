@@ -18,6 +18,8 @@ export const ADVANCED_DEFAULTS = {
   nameStyles: true,
   /** web `advanced:copy_id`: "Copy ID" in menus */
   copyId: false,
+  /** web `theme.messageSize`: the size of message text, 12–20 px */
+  messageSize: 16,
 };
 
 export type AdvancedPrefs = typeof ADVANCED_DEFAULTS;
