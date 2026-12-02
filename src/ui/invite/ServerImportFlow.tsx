@@ -213,10 +213,10 @@ export function ServerImportFlow() {
             <View style={{ gap: 8 }}>
               {[
                 <Trans key="1">
-                  In Discord, open <AText weight="bold">Server Settings</AText>, then <AText weight="bold">Server Templates</AText>.
+                  In Discord, open <AText weight="bold" color={palette.fg}>Server Settings</AText>, then <AText weight="bold" color={palette.fg}>Server Templates</AText>.
                 </Trans>,
                 <Trans key="2">
-                  Give the template a name and press <AText weight="bold">Generate Template</AText>.
+                  Give the template a name and press <AText weight="bold" color={palette.fg}>Generate Template</AText>.
                 </Trans>,
                 <Trans key="3">Copy the link and paste it here.</Trans>,
               ].map((line, i) => (
