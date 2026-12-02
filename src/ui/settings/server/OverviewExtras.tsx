@@ -619,7 +619,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
             </RowGroup>
           ) : null}
         </View>
-      ) : noRule && !legacyUnlocked && !s.exists && required ? (
+      ) : SUBSCRIPTIONS_ON_PHONE && noRule && !legacyUnlocked && !s.exists && required ? (
         <RowGroup>
           <ControlRow
             first
