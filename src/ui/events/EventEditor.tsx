@@ -488,9 +488,9 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 style={{ aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center", gap: 8 }}
               >
                 {readyCover ? (
-                  <Image source={COVER_PICTURES[readyCover]} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
+                  <Image source={COVER_PICTURES[readyCover]} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" />
                 ) : coverUri ? (
-                  <Image testID="server-event-cover-own" source={{ uri: coverUri }} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
+                  <Image testID="server-event-cover-own" source={{ uri: coverUri }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" />
                 ) : (
                   <>
                     <Icon name="image" size="hero" color={palette.muted} />

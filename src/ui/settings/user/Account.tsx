@@ -424,9 +424,9 @@ function UserSummary({ user }: { user: User }) {
     <View testID="account-summary" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
       <View style={{ height: 96, backgroundColor: palette.tonal }}>
         {banner ? (
-          <Image source={{ uri: banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
+          <Image source={{ uri: banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
         ) : (
-          <View style={{ position: "absolute", inset: 0, backgroundColor: palette.accent, opacity: 0.28 }} />
+          <View style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: palette.accent, opacity: 0.28 }} />
         )}
       </View>
       {/* web: the avatar overlaps the banner, name, tag and "Member since" beside it, Edit profile under */}

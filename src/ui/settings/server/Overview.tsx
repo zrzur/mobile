@@ -158,7 +158,7 @@ export function OverviewPage({ server }: { server: Server }) {
               onPress={async () => setBanner(await pick([16, 9]))}
               style={{ aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}
             >
-              {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", inset: 0 }} contentFit="cover" /> : <Icon name="image" size="hero" color={palette.muted} />}
+              {bannerUrl ? <Image source={{ uri: bannerUrl }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" /> : <Icon name="image" size="hero" color={palette.muted} />}
             </Pressable>
             <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24 }}>
               <Pressable accessibilityRole="button" testID="overview-banner-change" onPress={async () => setBanner(await pick([16, 9]))} style={({ pressed }) => ({ minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, backgroundColor: pressed ? palette.navHover : "transparent" })}>

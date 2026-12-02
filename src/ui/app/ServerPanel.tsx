@@ -264,18 +264,32 @@ const closedSections = new Set<string>();
  * 15% down to 45%, 70% at 78%, solid at the bottom.
  */
 function BannerFade({ colour }: { colour: string }) {
+  // drawn at the box's measured size: a percentage size left the right and
+  // bottom edges of the picture unfaded on Android, a second banner behind the first
+  const [size, setSize] = useState<{ w: number; h: number }>();
   return (
-    <Svg style={{ position: "absolute", top: 0, start: 0, end: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none" pointerEvents="none">
-      <Defs>
-        <LinearGradient id="server-banner-fade" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={colour} stopOpacity={0.15} />
-          <Stop offset="0.45" stopColor={colour} stopOpacity={0.15} />
-          <Stop offset="0.78" stopColor={colour} stopOpacity={0.7} />
-          <Stop offset="1" stopColor={colour} stopOpacity={1} />
-        </LinearGradient>
-      </Defs>
-      <Rect x="0" y="0" width="100%" height="100%" fill="url(#server-banner-fade)" />
-    </Svg>
+    <View
+      pointerEvents="none"
+      style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }}
+      onLayout={(e) => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        setSize((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+      }}
+    >
+      {size ? (
+        <Svg width={size.w} height={size.h}>
+          <Defs>
+            <LinearGradient id="server-banner-fade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={colour} stopOpacity={0.15} />
+              <Stop offset="0.45" stopColor={colour} stopOpacity={0.15} />
+              <Stop offset="0.78" stopColor={colour} stopOpacity={0.7} />
+              <Stop offset="1" stopColor={colour} stopOpacity={1} />
+            </LinearGradient>
+          </Defs>
+          <Rect x="0" y="0" width={size.w} height={size.h} fill="url(#server-banner-fade)" />
+        </Svg>
+      ) : null}
+    </View>
   );
 }
 
@@ -435,8 +449,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         style={head.banner ? undefined : { borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}
       >
         {head.banner ? (
-          <View style={{ aspectRatio: 16 / 9, justifyContent: "flex-end", paddingHorizontal: 8, paddingBottom: 8, backgroundColor: palette.frame }}>
-            <Image source={{ uri: head.banner }} style={{ position: "absolute", inset: 0 }} contentFit="cover" cachePolicy="memory-disk" />
+          <View style={{ aspectRatio: 16 / 9, overflow: "hidden", justifyContent: "flex-end", paddingHorizontal: 8, paddingBottom: 8, backgroundColor: palette.frame }}>
+            <Image source={{ uri: head.banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" cachePolicy="memory-disk" />
             <BannerFade colour={palette.frame} />
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 8 }}>
               <ServerBadges flags={head.flags} />

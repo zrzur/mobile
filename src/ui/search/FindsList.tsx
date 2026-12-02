@@ -67,7 +67,7 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
       >
         <Image source={{ uri: item.preview }} style={{ flex: 1, borderRadius: radius.xs, backgroundColor: palette.field }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
         {item.video ? (
-          <View pointerEvents="none" style={{ position: "absolute", inset: 0, alignItems: "center", justifyContent: "center" }}>
+          <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: 40, height: 40, borderRadius: radius.full, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
               <Icon name="play" size="xl" color="#FFFFFF" />
             </View>
