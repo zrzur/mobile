@@ -87,6 +87,24 @@ export async function shareText({ message, url }: { message?: string; url?: stri
   else await Share.share({ message: [message, url].filter(Boolean).join("\n") }).catch(() => {});
 }
 
+/** Copy a picture itself to the clipboard (web: Copy file), to paste in another app */
+export async function copyImage(url: string, name?: string): Promise<boolean> {
+  try {
+    const file = await download(url, name);
+    await Clipboard.setImageAsync(await file.base64());
+    try {
+      file.delete();
+    } catch {
+      // the cache is cleared anyway
+    }
+    haptics.success();
+    return true;
+  } catch {
+    haptics.error();
+    return false;
+  }
+}
+
 export async function copyToClipboard(text: string): Promise<void> {
   await Clipboard.setStringAsync(text);
   haptics.success();

@@ -20,7 +20,7 @@ import { canForwardMessage, forwardingEnabled } from "./forward";
 import { saveMessage, savedRemindersEnabled, unsaveMessage, useKnownSaved } from "./keep";
 import { canEndThisPoll, canRemoveLinkPreviews, EndPollDialog, RemovePreviewsDialog } from "./rich";
 import { haptics } from "@/ui/kit/haptics";
-import { saveToPhotos, shareFile, shareText } from "@/ui/kit/share";
+import { copyImage, saveToPhotos, shareFile, shareText } from "@/ui/kit/share";
 import { openExternal } from "@/ui/kit/openLink";
 import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFile";
 
@@ -172,6 +172,13 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
     };
     fileRows.push({ id: "open-file", icon: "arrow-square-out", label: t`Open file`, onPress: close(() => void openExternal(file.previewUrl ?? file.url)) });
     fileRows.push({ id: "copy-file-link", icon: "link", label: t`Copy link to file`, onPress: close(copied(file.previewUrl ?? file.url)) });
+    if (file.kind === "image")
+      fileRows.push({
+        id: "copy-file",
+        icon: "copy",
+        label: t`Copy image`,
+        onPress: close(() => void copyImage(file.url, file.name).then((ok) => toast(ok ? t`Image copied.` : t`Couldn't copy. Try again.`))),
+      });
     fileRows.push({ id: "save-file", icon: "download-simple", label: t`Save file`, onPress: close(() => afterSheet(() => void saveFile(file))) });
     fileRows.push({ id: "share-file", icon: "upload-simple", label: t`Share file`, onPress: close(() => afterSheet(() => void shareFile(file.url, file.name))) });
   }
@@ -201,7 +208,8 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   linkRows.push({ id: "copy-link", icon: "link", label: t`Copy message link`, onPress: close(copied(link)) });
   linkRows.push({ id: "share", icon: "share-network", label: t`Share`, onPress: close(() => afterSheet(() => void shareText({ message: text || undefined, url: link }))) });
   if (copyId) linkRows.push({ id: "copy-id", icon: "identification-badge", label: t`Copy message ID`, onPress: close(copied(message.id)) });
-  if (own && text) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
+  // web editableByMe: your own, but not a forwarded copy or a poll (a picture alone can get words)
+  if (own && !message.forwarded && !message.poll) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
   if (canManage)
     manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
   if (canManage && actions.onSelect) manageRows.push({ id: "select", icon: "check-square", label: t`Select messages`, onPress: close(() => actions.onSelect?.(message)) });
@@ -226,6 +234,14 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
           }),
         ),
       ),
+      danger: true,
+    });
+  if (!own && message.webhook && message.authorId)
+    reportRows.push({
+      id: "report-webhook",
+      icon: "flag",
+      label: t`Report webhook`,
+      onPress: close(() => afterSheet(() => setReport({ kind: "Webhook", id: message.authorId!, messageId: message.id, serverId: channel?.serverId || undefined, label: message.webhook?.name }))),
       danger: true,
     });
   if (!own && file && !message.systemMessage)
