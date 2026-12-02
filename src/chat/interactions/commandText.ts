@@ -4,8 +4,9 @@
  * `/play game:Tic Tac Toe difficulty:hard`
  *
  * Each option starts with its name and a colon at the start of the text or
- * after white space, and its value runs to the next option. On the phone a
- * typed or pasted `/name …` opens the command's form with these filled in.
+ * after white space, and its value runs to the next option. On the phone the
+ * command bar above the box reads them (CommandBar.tsx); a command with a
+ * file option opens its form with these filled in.
  */
 import type { FieldValue } from "./logic";
 import type { ApplicationCommand, CommandOption } from "./types";
@@ -120,19 +121,26 @@ export function fieldFromText(option: CommandOption, raw: string, label: (item: 
   }
 }
 
+/** Where a draft is in its command: the sub-commands typed, the options of that level, where they may start */
+export type CommandLevel = {
+  path: CommandOption[];
+  /** The options to fill (none while a sub-command is still to be chosen) */
+  options: CommandOption[];
+  /** The sub-commands to choose from at this level */
+  subs: CommandOption[];
+  /** Where options may start: the end of `/command sub ` */
+  prefix: number;
+};
+
 /**
- * The sub-command words after `/name` and the `option:value` pairs after
- * them (web CommandBar `level` + `parseCommandOptions`), for the form.
- * @param text The whole draft, starting with `/name`
- * @param command The command it names
- * @param label A name in the reader's language
+ * The sub-command words after `/name` (web CommandBar `level`): each word
+ * that names a sub-command of the level before goes into the path.
  */
-export function prefillCommand(
+export function commandLevel(
   text: string,
   command: ApplicationCommand,
   label: (item: { name: string; name_localizations?: Record<string, string> }) => string,
-  words: { yes: string; no: string },
-): CommandPrefill {
+): CommandLevel {
   const typed = /^\/(\S+)/.exec(text)?.[1] ?? "";
   let options = command.options ?? [];
   const path: CommandOption[] = [];
@@ -148,13 +156,31 @@ export function prefillCommand(
     options = sub.options ?? [];
     end = pattern.lastIndex;
   }
-  if (options.some((o) => SUBCOMMAND_TYPES.includes(o.type))) return { path, fields: {} };
+  const subs = options.filter((o) => SUBCOMMAND_TYPES.includes(o.type));
+  return { path, options: subs.length ? [] : options, subs, prefix: end + 1 };
+}
+
+/**
+ * The sub-command words after `/name` and the `option:value` pairs after
+ * them (web CommandBar `level` + `parseCommandOptions`), for the form.
+ * @param text The whole draft, starting with `/name`
+ * @param command The command it names
+ * @param label A name in the reader's language
+ */
+export function prefillCommand(
+  text: string,
+  command: ApplicationCommand,
+  label: (item: { name: string; name_localizations?: Record<string, string> }) => string,
+  words: { yes: string; no: string },
+): CommandPrefill {
+  const { path, options, subs, prefix } = commandLevel(text, command, label);
+  if (subs.length) return { path, fields: {} };
   const byName = new Map<string, CommandOption>();
   for (const o of options) byName.set(o.name, o);
   // the reader's own name wins over the bot's when both are typed
   for (const o of options) byName.set(label(o), o);
   const fields: Record<string, FieldValue> = {};
-  for (const span of parseCommandOptions(text, end + 1, [...byName.keys()])) {
+  for (const span of parseCommandOptions(text, prefix, [...byName.keys()])) {
     const option = byName.get(span.name);
     if (!option || !span.value || fields[option.name]) continue;
     if (option.type === "Attachment") continue;
