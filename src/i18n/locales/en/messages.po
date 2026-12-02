@@ -210,6 +210,7 @@ msgid "{0} in voice"
 msgstr "{0} in voice"
 
 #. placeholder {0}: data.user_name
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 msgid "{0} invited you"
 msgstr "{0} invited you"
@@ -1245,6 +1246,10 @@ msgstr "Add a file to \"{label}\"."
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "Add a friend"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Add a helper"
+msgstr "Add a helper"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Add a kind"
@@ -3245,6 +3250,10 @@ msgstr "Choose at least {min} for \"{label}\"."
 #: src/ui/settings/server/Safety.tsx
 msgid "Choose at least one action."
 msgstr "Choose at least one action."
+
+#: src/ui/events/EventEditor.tsx
+msgid "Choose at least one person to invite."
+msgstr "Choose at least one person to invite."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
@@ -6637,6 +6646,14 @@ msgstr "Helped people with support."
 msgid "Helped translate Zrzur."
 msgstr "Helped translate Zrzur."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers"
+msgstr "Helpers"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers can change this event and manage who comes, without managing the server's other events."
+msgstr "Helpers can change this event and manage who comes, without managing the server's other events."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Hexagon"
 msgstr "Hexagon"
@@ -7020,6 +7037,7 @@ msgstr "Invite members"
 msgid "Invite others"
 msgstr "Invite others"
 
+#: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Invite people"
 msgstr "Invite people"
@@ -7033,6 +7051,7 @@ msgid "Invited"
 msgstr "Invited"
 
 #: src/ui/events/EventCard.tsx
+#: src/ui/events/EventEditor.tsx
 msgid "Invited only"
 msgstr "Invited only"
 
@@ -7876,6 +7895,10 @@ msgstr "Log in"
 msgid "Log in again"
 msgstr "Log in again"
 
+#: src/ui/auth/InviteBanner.tsx
+msgid "Log in or create an account, and the invite opens."
+msgstr "Log in or create an account, and the invite opens."
+
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
 msgstr "Log in to pick up right where you left off."
@@ -8381,6 +8404,8 @@ msgstr "Members with any role, bots and the owner are exempt."
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #. placeholder {0}: memberCount(data.member_count ?? 0, i18n.locale)
+#. placeholder {0}: memberCount(data.member_count, i18n.locale)
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 #: src/ui/server/ServerStats.tsx
 msgid "Members: {0}"
@@ -10068,6 +10093,10 @@ msgstr "Only the roles you let in below can see it."
 msgid "Only their friends see more."
 msgstr "Only their friends see more."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Only they and the organisers see this event. Nobody else learns that it exists."
+msgstr "Only they and the organisers see this event. Nobody else learns that it exists."
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
@@ -11581,6 +11610,7 @@ msgstr "Remove “{0}”?"
 #. placeholder {0}: nameOf(id)
 #: src/chat/Composer.tsx
 #: src/chat/interactions/InteractionModal.tsx
+#: src/ui/events/EventEditor.tsx
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "Remove {0}"
@@ -17540,6 +17570,10 @@ msgstr "You're not in any servers yet"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "You're wearing this. Everyone sees it on your profile."
+
+#: src/ui/auth/InviteBanner.tsx
+msgid "You've been invited to join"
+msgstr "You've been invited to join"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"

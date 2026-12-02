@@ -210,6 +210,7 @@ msgid "{0} in voice"
 msgstr "{0} en vocal"
 
 #. placeholder {0}: data.user_name
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 msgid "{0} invited you"
 msgstr "{0} t'a invité"
@@ -1245,6 +1246,10 @@ msgstr "Ajoute un fichier à « {label} »."
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "Ajouter un ami"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Add a helper"
+msgstr "Ajouter un assistant"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Add a kind"
@@ -3245,6 +3250,10 @@ msgstr "Choisis au moins {min} pour « {label} »."
 #: src/ui/settings/server/Safety.tsx
 msgid "Choose at least one action."
 msgstr "Choisis au moins une action."
+
+#: src/ui/events/EventEditor.tsx
+msgid "Choose at least one person to invite."
+msgstr "Choisis au moins une personne à inviter."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
@@ -6637,6 +6646,14 @@ msgstr "A aidé des gens au support."
 msgid "Helped translate Zrzur."
 msgstr "A aidé à traduire Zrzur."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers"
+msgstr "Assistants"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers can change this event and manage who comes, without managing the server's other events."
+msgstr "Les assistants peuvent modifier cet événement et gérer qui vient, sans gérer les autres événements du serveur."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Hexagon"
 msgstr "Hexagone"
@@ -7020,6 +7037,7 @@ msgstr "Inviter des membres"
 msgid "Invite others"
 msgstr "Inviter d'autres personnes"
 
+#: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Invite people"
 msgstr "Inviter des personnes"
@@ -7033,6 +7051,7 @@ msgid "Invited"
 msgstr "Invité"
 
 #: src/ui/events/EventCard.tsx
+#: src/ui/events/EventEditor.tsx
 msgid "Invited only"
 msgstr "Sur invitation uniquement"
 
@@ -7876,6 +7895,10 @@ msgstr "Se connecter"
 msgid "Log in again"
 msgstr "Se reconnecter"
 
+#: src/ui/auth/InviteBanner.tsx
+msgid "Log in or create an account, and the invite opens."
+msgstr "Connecte-toi ou crée un compte, et l’invitation s’ouvrira."
+
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
 msgstr "Connectez-vous pour reprendre là où vous vous êtes arrêté."
@@ -8381,6 +8404,8 @@ msgstr "Les membres ayant un rôle, les bots et le propriétaire sont exemptés.
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #. placeholder {0}: memberCount(data.member_count ?? 0, i18n.locale)
+#. placeholder {0}: memberCount(data.member_count, i18n.locale)
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 #: src/ui/server/ServerStats.tsx
 msgid "Members: {0}"
@@ -10068,6 +10093,10 @@ msgstr "Seuls les rôles que tu autorises ci-dessous peuvent la voir."
 msgid "Only their friends see more."
 msgstr "Seuls ses amis en voient plus."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Only they and the organisers see this event. Nobody else learns that it exists."
+msgstr "Seuls eux et les organisateurs voient cet événement. Personne d’autre ne sait qu’il existe."
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "Seulement des totaux, jamais qui. Tout nombre de 1 à 4, sauf le total des membres, s'affiche « moins de 5 », les bots ne comptent pas comme membres actifs ni dans le temps vocal, et les messages ne comptent que dans les salons que tu peux voir. Les chiffres sont conservés 90 jours."
@@ -11581,6 +11610,7 @@ msgstr "Retirer « {0} » ?"
 #. placeholder {0}: nameOf(id)
 #: src/chat/Composer.tsx
 #: src/chat/interactions/InteractionModal.tsx
+#: src/ui/events/EventEditor.tsx
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "Retirer {0}"
@@ -17540,6 +17570,10 @@ msgstr "Vous n'êtes encore dans aucun serveur"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "Tu portes ceci. Tout le monde le voit sur ton profil."
+
+#: src/ui/auth/InviteBanner.tsx
+msgid "You've been invited to join"
+msgstr "Tu as été invité à rejoindre"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"

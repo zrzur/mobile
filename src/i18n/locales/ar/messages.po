@@ -210,6 +210,7 @@ msgid "{0} in voice"
 msgstr "{0} في الصوت"
 
 #. placeholder {0}: data.user_name
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 msgid "{0} invited you"
 msgstr "دعاك {0}"
@@ -1245,6 +1246,10 @@ msgstr "أضف ملفاً إلى «{label}»."
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "إضافة صديق"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Add a helper"
+msgstr "أضف مساعدًا"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Add a kind"
@@ -3245,6 +3250,10 @@ msgstr "اختر {min} على الأقل في «{label}»."
 #: src/ui/settings/server/Safety.tsx
 msgid "Choose at least one action."
 msgstr "اختر إجراءً واحدًا على الأقل."
+
+#: src/ui/events/EventEditor.tsx
+msgid "Choose at least one person to invite."
+msgstr "اختر شخصًا واحدًا على الأقل لدعوته."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
@@ -6637,6 +6646,14 @@ msgstr "ساعد الناس في الدعم."
 msgid "Helped translate Zrzur."
 msgstr "ساعد في ترجمة زرزور."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers"
+msgstr "المساعدون"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers can change this event and manage who comes, without managing the server's other events."
+msgstr "يستطيع المساعدون تعديل هذه الفعالية وإدارة الحضور، من دون إدارة فعاليات السيرفر الأخرى."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Hexagon"
 msgstr "سداسي"
@@ -7020,6 +7037,7 @@ msgstr "دعوة أعضاء"
 msgid "Invite others"
 msgstr "دعوة الآخرين"
 
+#: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Invite people"
 msgstr "دعوة أشخاص"
@@ -7033,6 +7051,7 @@ msgid "Invited"
 msgstr "مدعو"
 
 #: src/ui/events/EventCard.tsx
+#: src/ui/events/EventEditor.tsx
 msgid "Invited only"
 msgstr "للمدعوين فقط"
 
@@ -7876,6 +7895,10 @@ msgstr "تسجيل الدخول"
 msgid "Log in again"
 msgstr "سجّل الدخول مرة أخرى"
 
+#: src/ui/auth/InviteBanner.tsx
+msgid "Log in or create an account, and the invite opens."
+msgstr "سجّل الدخول أو أنشئ حسابًا، وستُفتح الدعوة."
+
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
 msgstr "سجّل الدخول لتكمل من حيث توقفت."
@@ -8381,6 +8404,8 @@ msgstr "يُستثنى من ذلك أصحاب أي دور والبوتات وا�
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #. placeholder {0}: memberCount(data.member_count ?? 0, i18n.locale)
+#. placeholder {0}: memberCount(data.member_count, i18n.locale)
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 #: src/ui/server/ServerStats.tsx
 msgid "Members: {0}"
@@ -10068,6 +10093,10 @@ msgstr "لا يراها إلا الأدوار التي تسمح لها أدنا�
 msgid "Only their friends see more."
 msgstr "لا يرى المزيد إلا أصدقاؤه."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Only they and the organisers see this event. Nobody else learns that it exists."
+msgstr "يراها المدعوون والمنظِّمون فقط. لا يعلم أحد غيرهم بوجودها."
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "مجاميع فقط، لا أسماء أبدًا. كل عدد من 1 إلى 4 ما عدا مجموع الأعضاء يظهر «أقل من 5»، ولا تُحسب البوتات ضمن الأعضاء النشطين ولا في وقت الصوت، وتُحسب الرسائل في القنوات التي تراها فقط. تُحفظ الأعداد 90 يومًا."
@@ -11581,6 +11610,7 @@ msgstr "إزالة «{0}»؟"
 #. placeholder {0}: nameOf(id)
 #: src/chat/Composer.tsx
 #: src/chat/interactions/InteractionModal.tsx
+#: src/ui/events/EventEditor.tsx
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "إزالة {0}"
@@ -17540,6 +17570,10 @@ msgstr "لست في أي سيرفر بعد"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "أنت تستخدم هذا التصميم. يراه الجميع في ملفك الشخصي."
+
+#: src/ui/auth/InviteBanner.tsx
+msgid "You've been invited to join"
+msgstr "لقد تمت دعوتك للانضمام إلى"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"

@@ -210,6 +210,7 @@ msgid "{0} in voice"
 msgstr "{0} в голосовом"
 
 #. placeholder {0}: data.user_name
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 msgid "{0} invited you"
 msgstr "{0} приглашает вас"
@@ -1245,6 +1246,10 @@ msgstr "Добавить файл в «{label}»."
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "Добавить друга"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Add a helper"
+msgstr "Добавить помощника"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Add a kind"
@@ -3245,6 +3250,10 @@ msgstr "Выберите не менее {min} для «{label}»."
 #: src/ui/settings/server/Safety.tsx
 msgid "Choose at least one action."
 msgstr "Выберите хотя бы одно действие."
+
+#: src/ui/events/EventEditor.tsx
+msgid "Choose at least one person to invite."
+msgstr "Выберите хотя бы одного человека для приглашения."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
@@ -6637,6 +6646,14 @@ msgstr "Помогал людям в поддержке."
 msgid "Helped translate Zrzur."
 msgstr "Помогал переводить Zrzur."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers"
+msgstr "Помощники"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers can change this event and manage who comes, without managing the server's other events."
+msgstr "Помощники могут менять это событие и решать, кто придёт, не управляя другими событиями сервера."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Hexagon"
 msgstr "Шестиугольник"
@@ -7020,6 +7037,7 @@ msgstr "Пригласить участников"
 msgid "Invite others"
 msgstr "Приглашать других"
 
+#: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Invite people"
 msgstr "Пригласить людей"
@@ -7033,6 +7051,7 @@ msgid "Invited"
 msgstr "Приглашён"
 
 #: src/ui/events/EventCard.tsx
+#: src/ui/events/EventEditor.tsx
 msgid "Invited only"
 msgstr "Только по приглашению"
 
@@ -7876,6 +7895,10 @@ msgstr "Войти"
 msgid "Log in again"
 msgstr "Войти снова"
 
+#: src/ui/auth/InviteBanner.tsx
+msgid "Log in or create an account, and the invite opens."
+msgstr "Войдите или создайте аккаунт — и приглашение откроется."
+
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
 msgstr "Войдите, чтобы продолжить с того места, где остановились."
@@ -8381,6 +8404,8 @@ msgstr "Участники с любой ролью, боты и владеле�
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #. placeholder {0}: memberCount(data.member_count ?? 0, i18n.locale)
+#. placeholder {0}: memberCount(data.member_count, i18n.locale)
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 #: src/ui/server/ServerStats.tsx
 msgid "Members: {0}"
@@ -10068,6 +10093,10 @@ msgstr "Её видят только роли, которым ты разреш�
 msgid "Only their friends see more."
 msgstr "Больше видят только друзья."
 
+#: src/ui/events/EventEditor.tsx
+msgid "Only they and the organisers see this event. Nobody else learns that it exists."
+msgstr "Это событие видят только они и организаторы. Больше никто не узнает о нём."
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "Только итоги, без имён. Любое число от 1 до 4, кроме общего числа участников, показывается как «менее 5», боты не считаются активными участниками и не входят во время в голосе, а сообщения считаются только в каналах, которые ты видишь. Данные хранятся 90 дней."
@@ -11581,6 +11610,7 @@ msgstr "Убрать «{0}»?"
 #. placeholder {0}: nameOf(id)
 #: src/chat/Composer.tsx
 #: src/chat/interactions/InteractionModal.tsx
+#: src/ui/events/EventEditor.tsx
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "Убрать {0}"
@@ -17540,6 +17570,10 @@ msgstr "Вы пока не состоите ни на одном сервере"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "Вы это носите. Все видят это в вашем профиле."
+
+#: src/ui/auth/InviteBanner.tsx
+msgid "You've been invited to join"
+msgstr "Вас пригласили в"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"

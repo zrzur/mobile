@@ -210,6 +210,7 @@ msgid "{0} in voice"
 msgstr "{0} 人在语音中"
 
 #. placeholder {0}: data.user_name
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 msgid "{0} invited you"
 msgstr "{0} 邀请了你"
@@ -1245,6 +1246,10 @@ msgstr "向“{label}”添加文件。"
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "添加好友"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Add a helper"
+msgstr "添加协助者"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Add a kind"
@@ -3245,6 +3250,10 @@ msgstr "请为“{label}”至少选择 {min} 项。"
 #: src/ui/settings/server/Safety.tsx
 msgid "Choose at least one action."
 msgstr "请至少选择一项操作。"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Choose at least one person to invite."
+msgstr "请至少选择一位要邀请的人。"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
@@ -6637,6 +6646,14 @@ msgstr "曾在支持中帮助他人。"
 msgid "Helped translate Zrzur."
 msgstr "曾协助翻译 Zrzur。"
 
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers"
+msgstr "协助者"
+
+#: src/ui/events/EventEditor.tsx
+msgid "Helpers can change this event and manage who comes, without managing the server's other events."
+msgstr "协助者可以修改此活动并管理参加者，但不能管理服务器的其他活动。"
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Hexagon"
 msgstr "六边形"
@@ -7020,6 +7037,7 @@ msgstr "邀请成员"
 msgid "Invite others"
 msgstr "邀请他人"
 
+#: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Invite people"
 msgstr "邀请他人"
@@ -7033,6 +7051,7 @@ msgid "Invited"
 msgstr "已邀请"
 
 #: src/ui/events/EventCard.tsx
+#: src/ui/events/EventEditor.tsx
 msgid "Invited only"
 msgstr "仅限受邀"
 
@@ -7876,6 +7895,10 @@ msgstr "登录"
 msgid "Log in again"
 msgstr "重新登录"
 
+#: src/ui/auth/InviteBanner.tsx
+msgid "Log in or create an account, and the invite opens."
+msgstr "登录或创建账号后，邀请会自动打开。"
+
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
 msgstr "登录后，从上次离开的地方继续。"
@@ -8381,6 +8404,8 @@ msgstr "拥有任意角色的成员、机器人和所有者不受影响。"
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #. placeholder {0}: memberCount(data.member_count ?? 0, i18n.locale)
+#. placeholder {0}: memberCount(data.member_count, i18n.locale)
+#: src/ui/auth/InviteBanner.tsx
 #: src/ui/invite/InviteCard.tsx
 #: src/ui/server/ServerStats.tsx
 msgid "Members: {0}"
@@ -10068,6 +10093,10 @@ msgstr "只有你在下方放行的角色才能看到。"
 msgid "Only their friends see more."
 msgstr "只有其好友能看到更多。"
 
+#: src/ui/events/EventEditor.tsx
+msgid "Only they and the organisers see this event. Nobody else learns that it exists."
+msgstr "只有他们和组织者能看到此活动，其他人不会知道它的存在。"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "Only totals, never who. Every count from 1 to 4 except the member total shows as “fewer than 5”, bots are not counted as active members or in voice time, and messages count only in channels you can see. Counts are kept for 90 days."
 msgstr "仅显示总数，不显示具体是谁。除成员总数外，1 到 4 之间的数字都显示为“少于 5”；机器人不计入活跃成员和语音时长；消息仅统计你可见的频道。数据保留 90 天。"
@@ -11581,6 +11610,7 @@ msgstr "要移除“{0}”吗？"
 #. placeholder {0}: nameOf(id)
 #: src/chat/Composer.tsx
 #: src/chat/interactions/InteractionModal.tsx
+#: src/ui/events/EventEditor.tsx
 #: src/ui/settings/server/Assistant.tsx
 msgid "Remove {0}"
 msgstr "移除 {0}"
@@ -17540,6 +17570,10 @@ msgstr "你还没有加入任何服务器"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "你正穿戴着这个。所有人都会在你的资料上看到它。"
+
+#: src/ui/auth/InviteBanner.tsx
+msgid "You've been invited to join"
+msgstr "你被邀请加入"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"
