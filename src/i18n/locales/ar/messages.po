@@ -8600,6 +8600,10 @@ msgstr "جارٍ تحميل الدعوات…"
 msgid "Loading members…"
 msgstr "جارٍ تحميل الأعضاء…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "جارٍ تحميل الرسائل الأقدم"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "جارٍ تحميل الطلبات…"
@@ -18389,10 +18393,6 @@ msgstr "أسابيع النشاط المقيسة: {value} من {needed}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "الترحيب"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "مرحبًا بـ {member} في {server}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

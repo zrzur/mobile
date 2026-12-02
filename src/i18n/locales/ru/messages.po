@@ -8600,6 +8600,10 @@ msgstr "Загрузка приглашений…"
 msgid "Loading members…"
 msgstr "Загрузка участников…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "Загрузка более ранних сообщений"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "Загрузка заявок…"
@@ -18389,10 +18393,6 @@ msgstr "Измерено недель активности: {value} из {needed
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "Приветствие"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "Добро пожаловать на {server}, {member}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"

@@ -8600,6 +8600,10 @@ msgstr "正在加载邀请…"
 msgid "Loading members…"
 msgstr "正在加载成员…"
 
+#: src/app/(app)/channel/[id].tsx
+msgid "Loading older messages"
+msgstr "正在加载更早的消息"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Loading requests…"
 msgstr "正在加载请求…"
@@ -18389,10 +18393,6 @@ msgstr "已统计的活跃周数：{value} / {needed}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Welcome"
 msgstr "欢迎"
-
-#: src/ui/settings/server/Joining.tsx
-#~ msgid "Welcome {member} to {server}!"
-#~ msgstr "欢迎 {member} 加入 {server}!"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Welcome {MEMBER} to {SERVER}!"
