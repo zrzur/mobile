@@ -734,8 +734,14 @@ export function Composer({
   const keyboard = useChatKeyboard();
   const ownPanel = useSharedValue(0);
   const panel = pin?.panel ?? ownPanel;
+  // where the panel is going (the chat's pin lays the space out at the ends of a move)
+  const ownTarget = useSharedValue(0);
+  const panelTarget = pin?.panelTarget ?? ownTarget;
   const bottomInset = insets.bottom;
-  const space = useAnimatedStyle(() => ({ height: composerSpace(keyboard.height.get(), panel.get(), bottomInset) }));
+  // with the chat's pin the spacer takes the laid-out space (on Android a shrinking space is laid
+  // out once and the pin lifts the chat while it comes down); elsewhere it follows frame by frame
+  const laidOut = pin?.layout;
+  const space = useAnimatedStyle(() => ({ height: laidOut ? laidOut.get() : composerSpace(keyboard.height.get(), panel.get(), bottomInset) }));
   // the keyboard's last settled height over the safe area (the panel takes exactly that)
   const keyboardSpace = useSharedValue(0);
   // the keyboard is coming up in the panel's place: the panel's space goes once it is covered
@@ -751,6 +757,7 @@ export function Composer({
       if (keyboardCoversPanel(h, bottomInset, panel.get(), open)) {
         handOver.set(false);
         // covered: drop it at once; a smaller keyboard (a hardware keyboard's bar): ease down to it
+        panelTarget.set(0);
         panel.set(h - bottomInset >= panel.get() - 0.5 || reduceMotion ? 0 : withTiming(0, { duration: 250 }));
         scheduleOnRN(setLingering, false);
       }
@@ -767,9 +774,13 @@ export function Composer({
     setPanelH(h);
     if (Keyboard.isVisible()) {
       // the panel takes the keyboard's place without a jump
+      panelTarget.set(h);
       panel.set(h);
       Keyboard.dismiss();
-    } else panel.set(reduceMotion ? h : withTiming(h, { duration: 250 }));
+    } else {
+      panelTarget.set(h);
+      panel.set(reduceMotion ? h : withTiming(h, { duration: 250 }));
+    }
     setAdding(true);
   };
   const closePanel = useCallback(
@@ -783,6 +794,7 @@ export function Composer({
         return;
       }
       handOver.set(false);
+      panelTarget.set(0);
       if (reduceMotion) {
         panel.set(0);
         setLingering(false);
@@ -794,7 +806,7 @@ export function Composer({
         );
       }
     },
-    [panel, handOver, reduceMotion],
+    [panel, panelTarget, handOver, reduceMotion],
   );
 
   // the keyboard went down while no sheet or panel holds its place: the space under the box
@@ -822,9 +834,10 @@ export function Composer({
     }
     heldFrom.current = keyboardUp ? "keyboard" : "panel";
     setLingering(!keyboardUp);
+    panelTarget.set(now);
     panel.set(now);
     if (keyboardUp) Keyboard.dismiss();
-  }, [keyboard, panel, handOver, bottomInset]);
+  }, [keyboard, panel, panelTarget, handOver, bottomInset]);
   const releaseSpace = useCallback(
     (refocus = true) => {
       const from = heldFrom.current;
@@ -1268,8 +1281,11 @@ export function Composer({
     };
   }, [focused, editing]);
 
+  // while the reader is further up the list, only the box rides on the lift (keyboardPin boxLift)
+  const boxLift = pin?.boxLift;
+  const ride = useAnimatedStyle(() => ({ transform: [{ translateY: boxLift ? -boxLift.get() : 0 }] }));
   return (
-    <View>
+    <Animated.View style={ride}>
       <View style={{ paddingHorizontal: 12, paddingBottom: 8, gap: 8 }}>
         {files.length ? (
           <Animated.View entering={bar.entering} exiting={bar.exiting}>
@@ -1531,11 +1547,13 @@ export function Composer({
         </View>
       </View>
       {/* the keyboard's place: follows it frame by frame; the "+" panel lives here */}
-      <Animated.View style={[{ overflow: "hidden" }, space]}>
+      {/* with the chat's pin the tiles hang below the box, outside the laid-out space, so they show
+          while the chat is lifted into place; elsewhere the space clips them as it opens */}
+      <Animated.View style={[{ overflow: laidOut ? "visible" : "hidden" }, space]}>
         {adding || lingering ? (
           <ScrollView
             testID="composer-add-panel"
-            style={{ height: panelH }}
+            style={laidOut ? { position: "absolute", top: 0, start: 0, end: 0, height: panelH } : { height: panelH }}
             contentContainerStyle={{ flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 16, justifyContent: "flex-start" }}
             keyboardShouldPersistTaps="always"
           >
@@ -1583,6 +1601,6 @@ export function Composer({
           }}
         />
       ) : null}
-    </View>
+    </Animated.View>
   );
 }

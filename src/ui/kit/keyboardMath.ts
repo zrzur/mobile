@@ -118,3 +118,29 @@ export function bottomInset(inset: number, below: number): number {
   "worklet";
   return Math.max(inset, below);
 }
+
+/**
+ * The space under the chat's message box as laid out (Android). Shrinking
+ * (the keyboard or the panel going) it drops to where it is going at once,
+ * one re-layout, and a transform lifts the chat by the rest (`live - layout`,
+ * never below 0, so no gap opens under the header) while it comes down.
+ * Growing it follows the live space frame by frame: the list gets shorter
+ * then, and Android caps a scroll at the list's current end, so one big step
+ * could not keep the newest message in place (small steps catch up).
+ * With `perFrame` (iOS; a finger dragging the list) it always follows.
+ */
+export function laidOutSpace(previous: number, previousLive: number, live: number, target: number, settled: boolean, perFrame: boolean): number {
+  "worklet";
+  if (perFrame) return live;
+  let next: number;
+  if (live > previousLive) {
+    // growing: by as much as the live space grew this frame (frame by frame)
+    next = previous + (live - previousLive);
+  } else {
+    // shrinking or still: straight to where it is going
+    next = Math.min(previous, Math.max(0, target));
+  }
+  // at rest the layout is the whole space (catches up after a move that turned round)
+  if (settled) next = live;
+  return Math.max(0, Math.min(next, live));
+}

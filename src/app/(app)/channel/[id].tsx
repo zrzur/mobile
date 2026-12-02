@@ -16,6 +16,7 @@ import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
 import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { JUMP_FLASH_MS, MessageRow } from "@/chat/MessageRow";
+import { LiftedColumn } from "@/chat/LiftedColumn";
 import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
@@ -496,9 +497,11 @@ export default function ChannelScreen() {
             />
           </ScreenHeader>
           {/* the chat and, on a wide screen, the member list beside it (web Content: main + sidebar) */}
-          <View style={{ flex: 1, flexDirection: "row" }}>
+          {/* clipped at the header: the chat column is lifted by a transform while the keyboard or the
+              "+" panel moves (chat/keyboardPin: the layout changes only at the ends of the move) */}
+          <View style={{ flex: 1, flexDirection: "row", overflow: "hidden" }}>
           {/* media and cards size from the chat column, not the window (usePaneWidth) */}
-          <View style={{ flex: 1, minWidth: 0 }} onLayout={pane.onLayout}>
+          <LiftedColumn lift={pin.columnLift} rest={pin.lift} onLayout={pane.onLayout}>
           <TicketBar channelId={id} />
           <AgeGate channelId={id}>
 
@@ -713,7 +716,7 @@ export default function ChannelScreen() {
             </>
           )}
           </AgeGate>
-          </View>
+          </LiftedColumn>
           {membersShown ? <MemberColumn channelId={id} serverId={head?.serverId || undefined} overlay={layoutKind !== "desktop"} /> : null}
           </View>
         </View>

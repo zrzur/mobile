@@ -592,8 +592,8 @@
     },
     {
       "path": "src/app/(app)/channel/[id].tsx",
-      "sha256": "e028e096ea0b233c1ba6435467a016baa00c57c8621b881004c8316e6a37e4d2",
-      "bytes": 41539,
+      "sha256": "b664601411bebd6ed96962281a96e5e49744ec3cfb07f167ca53aeac9b6c6278",
+      "bytes": 41838,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1084,8 +1084,8 @@
     },
     {
       "path": "src/chat/Composer.tsx",
-      "sha256": "e5d19e5e8bc93d42dd116a6b1147e40535b621506758f5bf48e2267a7d814caf",
-      "bytes": 72910,
+      "sha256": "cee564277c42150e28459928f25d096e6175a876ad3dd6991989dd652e3858da",
+      "bytes": 74079,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1104,6 +1104,12 @@
       "path": "src/chat/JumpToPresent.tsx",
       "sha256": "1a6bd49440d850e3f8794df9d7ecefb995637dd26e6fcb898d871dcb94e053ca",
       "bytes": 1898,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/chat/LiftedColumn.tsx",
+      "sha256": "ca17a095025f053a2bef9b8aed2aeb26ec0e5393fda0b1517f095c846e64f8a1",
+      "bytes": 1534,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1576,8 +1582,8 @@
     },
     {
       "path": "src/chat/keyboardPin.ts",
-      "sha256": "cec5ae83466771ccc299b1de1b3812bbcf607915a4820e7f55545b2b154b25dd",
-      "bytes": 6398,
+      "sha256": "2ad2464a6d8d09fc38ac1dcad33b2fd5058455635f6a636f30534cf06e4e1e3f",
+      "bytes": 9185,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3694,8 +3700,8 @@
     },
     {
       "path": "src/ui/kit/__tests__/keyboard-math.test.ts",
-      "sha256": "ba2be360db8f590d71380e2eaf9a244703a1337eb90f5b285810d8ce09488590",
-      "bytes": 5021,
+      "sha256": "5776ba576d582428224a0891e443bc3f4540d5905e1c9e773c20ab956ca70deb",
+      "bytes": 6491,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -3790,8 +3796,8 @@
     },
     {
       "path": "src/ui/kit/keyboardMath.ts",
-      "sha256": "3ad36851bc0a830d1c87421a8ec9c79af24d30c5d410b2e02e67241a75537ee0",
-      "bytes": 4978,
+      "sha256": "246adea430c7e836f0b38abdfde90cc9b679c4c366cbc988a3915fb9f50762c1",
+      "bytes": 6230,
       "category": "product-source-or-build-manifest"
     },
     {
