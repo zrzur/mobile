@@ -1,8 +1,8 @@
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { Keyboard, Platform } from "react-native";
-import { measure, type SharedValue, scrollTo, useAnimatedKeyboard, useAnimatedReaction, useAnimatedRef, useSharedValue } from "react-native-reanimated";
+import { measure, type SharedValue, scrollTo, useAnimatedReaction, useAnimatedRef, useSharedValue } from "react-native-reanimated";
 
-import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, pinnedOffset } from "@/ui/kit/keyboardMath";
 
 /** Something with `scrollToEnd` (a FlashList or ScrollView ref) */
@@ -80,7 +80,7 @@ type EndScrollable = {
  * handled by the list's onLayout (a frame later).
  */
 export function useChatPin(list: RefObject<unknown>, safe: number): ChatPin {
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const keyboard = useChatKeyboard();
   const panel = useSharedValue(0);
   const pinned = useSharedValue(true);
   const dragging = useSharedValue(false);

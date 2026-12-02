@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { KeyboardState, Keyframe, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -23,7 +23,7 @@ import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
 import { AText, Button, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
-import { KEYBOARD_OPTIONS } from "@/ui/kit/keyboard";
+import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
@@ -728,7 +728,7 @@ export function Composer({
   // the keyboard's space under the box, frame by frame; the panel takes it when open.
   // Android is edge-to-edge (SDK 58): the same options as every other keyboard reader,
   // so the height counts from the screen bottom like on iOS and the window is left alone
-  const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const keyboard = useChatKeyboard();
   const ownPanel = useSharedValue(0);
   const panel = pin?.panel ?? ownPanel;
   const bottomInset = insets.bottom;
