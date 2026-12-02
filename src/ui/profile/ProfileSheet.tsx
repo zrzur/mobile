@@ -9,6 +9,7 @@ import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
+import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { useWide } from "@/ui/app/useWide";
 import { ServerIdentitySheet } from "@/ui/settings/user/profile-identity";
@@ -132,6 +133,8 @@ export function ProfileSheetHost() {
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
   const wide = useWide();
+  // reduce motion: it fades in instead of sliding up
+  const reduceMotion = useReduceMotion();
   const target = useProfileTarget();
   // rich presence arrives on the gateway (Ready, UserUpdate): listen from the start
   useEffect(() => attachActivities(client), [client]);
@@ -162,7 +165,7 @@ export function ProfileSheetHost() {
         visible={visible}
         transparent
         // wide screens: the card fades in over the page (web dialog), a phone's sheet slides up
-        animationType={wide ? "fade" : "slide"}
+        animationType={wide || reduceMotion ? "fade" : "slide"}
         statusBarTranslucent
         supportedOrientations={["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"]}
         onRequestClose={close}

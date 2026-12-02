@@ -53,7 +53,7 @@ import { isRTL } from "./direction";
 import { GestureRoot } from "./GestureRoot";
 import { haptics } from "./haptics";
 import { FormScope, keyboardScrollProps, useKeyboardHeight, useRevealInScroll } from "./keyboard";
-import { FADE_MS, SHEET_SPRING, useReduceMotion } from "./motion";
+import { FADE_MS, flingDuration, SHEET_SPRING, useReduceMotion } from "./motion";
 import { type Pose, hiddenPose, poseAt, resolveMotion, SHOWN } from "./motionPresets";
 import { timingOf, useAreaMotion } from "./useMotion";
 import { detentOffsets, dragPosition, pickSnap } from "./sheetMath";
@@ -214,6 +214,11 @@ function SheetBody({
   // Android: also hears the keyboard inside this Modal's own window (see useKeyboardHeight; needs a device check)
   const keyboard = useKeyboardHeight();
   const { scroll: revealScroll, onScroll: revealOnScroll, reveal: revealField } = useRevealInScroll();
+  // Android with Reanimated's synchronous UI props draws the slide outside React's tree, while
+  // touches are placed by React's tree: once the opening spring lands, one small commit
+  // (nativeID below) records where the panel really is, so its first taps land
+  const [landed, setLanded] = useState(false);
+  const arrived = () => setLanded(true);
 
   // in and out
   useEffect(() => {
@@ -259,7 +264,12 @@ function SheetBody({
         y.set(target);
         fade.set(withTiming(1, { duration: FADE_MS }));
       } else {
-        y.set(withSpring(target, SHEET_SPRING));
+        y.set(
+          withSpring(target, SHEET_SPRING, (finished) => {
+            "worklet";
+            if (finished) scheduleOnRN(arrived);
+          }),
+        );
       }
       return;
     }
@@ -318,7 +328,8 @@ function SheetBody({
       let i = pickSnap(y.get(), e.velocityY, points, closed);
       if (i < 0 && dismissible === false) i = points.length - 1;
       if (i < 0) {
-        y.set(withTiming(closed, { duration: 220, easing: Easing.out(Easing.cubic) }));
+        // as fast as it was thrown (a fling leaves at once, a slow let-go glides out)
+        y.set(withTiming(closed, { duration: flingDuration(closed - y.get(), e.velocityY), easing: Easing.out(Easing.cubic) }));
         scheduleOnRN(dismiss);
         return;
       }
@@ -338,10 +349,19 @@ function SheetBody({
   const frame = useAnimatedStyle(() => ({ paddingBottom: tablet ? Math.max(keyboard.get(), bottomInset) + 16 : keyboard.get() }));
   const tallest = panelHeight ?? (tablet ? Math.min(cardMax, popover ? Math.round(windowHeight * maxShare) : cardMax) : Math.round(windowHeight * maxShare));
   const topRoom = tablet ? windowHeight - insets.top - 32 : windowHeight - insets.top - 8;
-  const panel = useAnimatedStyle(() => {
+  // the panel's size follows only the keyboard (layout props, so they change only while it moves)
+  const panelSize = useAnimatedStyle(() => {
     const k = keyboard.get();
     // with the keyboard up the sheet gets shorter, so its top stays under the status bar
     const cap = k > 0 ? Math.max(120, Math.min(tallest, topRoom - k)) : tallest;
+    return {
+      paddingBottom: tablet ? (popover ? 8 : 16) : k > 0 ? 12 : 16 + bottomInset,
+      maxHeight: cap,
+      ...(panelHeight ? { height: Math.min(panelHeight, cap) } : null),
+    };
+  });
+  // its movement is transform and opacity only: sliding and dragging never re-lay it out
+  const panel = useAnimatedStyle(() => {
     // wide screens: the card rises a little and fades in, slightly grown
     const shown = tablet ? interpolate(y.get(), [0, closed], [1, 0], Extrapolation.CLAMP) : 1;
     // the editor's pose on top (all 1 / 0 when it is not in effect)
@@ -352,9 +372,6 @@ function SheetBody({
       transform: tablet
         ? [{ translateX: p.translateX }, { translateY: moved }, { scale: (0.97 + 0.03 * shown) * p.scale }, { scaleY: p.scaleY }]
         : [{ translateX: p.translateX }, { translateY: moved }, { scale: p.scale }, { scaleY: p.scaleY }],
-      paddingBottom: tablet ? (popover ? 8 : 16) : k > 0 ? 12 : 16 + bottomInset,
-      maxHeight: cap,
-      ...(panelHeight ? { height: Math.min(panelHeight, cap) } : null),
     };
   });
   // the menu at the finger: placed once its height is known (physical left/top, see below)
@@ -368,6 +385,7 @@ function SheetBody({
   const sheet = (
     <Animated.View
       testID={testID}
+      nativeID={landed ? "sheet-landed" : undefined}
       accessibilityViewIsModal
       accessibilityRole={role}
       onAccessibilityEscape={onClose}
@@ -406,6 +424,7 @@ function SheetBody({
           : null,
         panelStyle,
         place ? { position: "absolute", left: place.left, top: place.top } : null,
+        panelSize,
         panel,
       ]}
     >

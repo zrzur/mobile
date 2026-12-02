@@ -3208,8 +3208,8 @@
     },
     {
       "path": "src/ui/events/EventEditor.tsx",
-      "sha256": "6fc04fc21529d3905b24f903cd28ed4fafd29745452f533b396867bf8e4199b3",
-      "bytes": 34773,
+      "sha256": "e610811e88a166809363aecc34cd2db329b78e3031a4922d77e59d427c0a790b",
+      "bytes": 34950,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3640,8 +3640,8 @@
     },
     {
       "path": "src/ui/kit/Sheet.tsx",
-      "sha256": "d299331c0cd0a56bfe54f7489dd3dadc3164ed301f8ff851987e6f13aafacb3b",
-      "bytes": 20816,
+      "sha256": "cfc949d5b92cf84847c21e65d3fbc1073fdc30d5bc80f4874022247d2cf4c08e",
+      "bytes": 21766,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3700,8 +3700,8 @@
     },
     {
       "path": "src/ui/kit/__tests__/motion-rules.test.ts",
-      "sha256": "766ee8dd142ba8021f07a8b9f680e63ce2732519c7ad1c84fcc7273c7b6b01c6",
-      "bytes": 4305,
+      "sha256": "f28d0b133d4fcc0fe50bf5520c9de2168da7284a87e0f42658cd4d0345bd2eb4",
+      "bytes": 4675,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -3802,8 +3802,8 @@
     },
     {
       "path": "src/ui/kit/motion.ts",
-      "sha256": "9edf18c066dad46e8444c132d827e9c4d7c3741e5ae358a3a5578c9a8600c5b9",
-      "bytes": 3841,
+      "sha256": "0c4f2e21185e18ca1f1d2d7985d7973380c1b1b4bbe81e430658705f13a777c3",
+      "bytes": 4311,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4012,8 +4012,8 @@
     },
     {
       "path": "src/ui/profile/ProfileCard.tsx",
-      "sha256": "229c415849ee874be25d83b7dd4816df832061f66d88be7480a9fafccffd8e7c",
-      "bytes": 14069,
+      "sha256": "0395fe290e938a96ae77f456d7e89775df9bb824ae03379e6dcad133e6616d7f",
+      "bytes": 14236,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4030,8 +4030,8 @@
     },
     {
       "path": "src/ui/profile/ProfileSheet.tsx",
-      "sha256": "d42d43f6a473849e0371374cea871efea41f51fe032a661040e658b131899a6b",
-      "bytes": 10039,
+      "sha256": "385641241c697103d4f46900ad1d2fc9fae0f0f79b8906443224d84ca01e43f1",
+      "bytes": 10202,
       "category": "product-source-or-build-manifest"
     },
     {

@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { FadeOut, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
@@ -20,7 +20,7 @@ import { useCdn } from "@/ui/invite/media";
 import { placeMenu } from "@/ui/kit/anchor";
 import { Button } from "@/ui/kit/Button";
 import { isRTL } from "@/ui/kit/direction";
-import { FADE_MS, useReduceMotion } from "@/ui/kit/motion";
+import { FADE_MS, MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
 
 import { usePublicBot } from "./BotSections";
 import { useFullProfile, useTargetMember, useTargetUser } from "./data";
@@ -72,6 +72,8 @@ export function ProfileCardPopover({ target }: { target: ProfileTarget }) {
     // the placement is in physical left/top: the wrapper is LTR, the card keeps the app's direction
     <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, { direction: "ltr" }]}>
       <Animated.View
+        // it goes the way it came: a short fade (it used to vanish at once)
+        exiting={FadeOut.duration(reduce ? FADE_MS : MOTION_MS.exit)}
         testID="profile-card"
         accessibilityViewIsModal
         onAccessibilityEscape={closeProfile}

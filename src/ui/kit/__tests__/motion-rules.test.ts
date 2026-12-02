@@ -1,5 +1,5 @@
 import { appearPlan, poseFrame } from "../appear";
-import { MOTION_MS, ruleDuration } from "../motion";
+import { flingDuration, MOTION_MS, ruleDuration } from "../motion";
 import { defaultAreas, SHOWN } from "../motionPresets";
 import { backEdgeSlop, BACK_EDGE, crossed, flingOrHalf, resist, SWIPE_FLING, swipeOffset, trayShift } from "../swipeMath";
 
@@ -96,5 +96,15 @@ describe("swipe row trays", () => {
   it("mirrors in Arabic", () => {
     expect(trayShift(152, 390, "start", true)).toBe(238);
     expect(trayShift(-152, 390, "end", true)).toBe(-238);
+  });
+});
+
+describe("fling duration", () => {
+  it("leaves as fast as it was thrown, within 120–250 ms", () => {
+    expect(flingDuration(500, 0)).toBe(250);
+    expect(flingDuration(500, 4000)).toBe(125);
+    expect(flingDuration(500, 20000)).toBe(120);
+    expect(flingDuration(500, 1000)).toBe(250);
+    expect(flingDuration(-300, -3000)).toBe(120);
   });
 });
