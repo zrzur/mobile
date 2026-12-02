@@ -5386,8 +5386,8 @@
     },
     {
       "path": "src/ui/viewer/AttachmentViewer.tsx",
-      "sha256": "59daa5909b968dbd8102994f28f5d9eef6f8f6b0d2ceb52de871b66607da4a5f",
-      "bytes": 9297,
+      "sha256": "41e6c0950a9706c94e5d5753a2971bca5e791d80077b8589019f5cae7f8e4769",
+      "bytes": 10108,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5398,8 +5398,20 @@
     },
     {
       "path": "src/ui/viewer/ZoomableImage.tsx",
-      "sha256": "1ac377701617fd82d69ced0fb6c3c3928cb65cbeb6b77caef049e2358f12c262",
-      "bytes": 4972,
+      "sha256": "2f4850d094edff26ba657f3341c6cf764db9d3e7b10e504d1819444a67417f95",
+      "bytes": 10123,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/ui/viewer/__tests__/zoomMath.test.ts",
+      "sha256": "fe6d90d75951cecb3997db59c7012a6c892e59ba2b1cb5fe7f217648c3498e5d",
+      "bytes": 1762,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "src/ui/viewer/zoomMath.ts",
+      "sha256": "c0c2264a9bdbb4c3316611670291693c8da397096247cff0fb8cd9757a88b5b9",
+      "bytes": 2312,
       "category": "product-source-or-build-manifest"
     },
     {

@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useRef, useState } from "react";
-import { AccessibilityInfo, FlatList, Modal, Pressable, StatusBar, useWindowDimensions, View } from "react-native";
+import { AccessibilityInfo, FlatList, Modal, Pressable, StatusBar, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { ViewerItem } from "@/chat/overlays";
@@ -10,6 +11,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 
 import { AudioAttachment, VideoPlayer } from "./MediaPlayers";
 import { ZoomableImage } from "./ZoomableImage";
+import { useAppear } from "@/ui/kit/appear";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { openExternal } from "@/ui/kit/openLink";
 import { copyToClipboard, saveToPhotos, shareFile } from "@/ui/kit/share";
@@ -69,6 +71,11 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
   const [page, setPage] = useState(index);
   const [zoomed, setZoomed] = useState(false);
   const [bars, setBars] = useState(true);
+  // the backdrop fades as a picture is swiped down to close (ZoomableImage)
+  const dim = useSharedValue(1);
+  const backdrop = useAnimatedStyle(() => ({ opacity: dim.get() }));
+  // the bars and the menu come and go with a fade (no movement: they sit at the edge)
+  const appear = useAppear({ rise: 0 });
   const list = useRef<FlatList<ViewerItem>>(null);
   const item = (items[page] ?? items[0]) as MessageViewerItem | undefined;
   const client = useClient();
@@ -94,7 +101,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
   const renderItem = useCallback(
     ({ item: it, index: i }: { item: ViewerItem; index: number }) => {
       let body: React.ReactNode;
-      if (it.kind === "image") body = <ZoomableImage uri={it.url} width={width} height={height} label={it.name} onZoom={setZoomed} onTap={onTap} />;
+      if (it.kind === "image") body = <ZoomableImage uri={it.url} width={width} height={height} label={it.name} onZoom={setZoomed} onTap={onTap} onDismiss={onClose} dim={dim} />;
       // only the page on screen plays
       else if (it.kind === "video") body = i === page ? <VideoPlayer uri={it.url} width={width} height={height - insets.top - insets.bottom - 112} /> : null;
       else
@@ -114,13 +121,14 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
         );
       return <View style={{ width, height, alignItems: "center", justifyContent: "center" }}>{body}</View>;
     },
-    [width, height, page, insets.top, insets.bottom, onTap],
+    [width, height, page, insets.top, insets.bottom, onTap, onClose, dim],
   );
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent supportedOrientations={["portrait", "portrait-upside-down", "landscape", "landscape-left", "landscape-right"]}>
       <StatusBar barStyle="light-content" />
-      <GestureRoot style={{ backgroundColor: SCRIM }}>
+      <GestureRoot style={{ backgroundColor: "transparent" }}>
+        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: SCRIM }, backdrop]} />
         <FlatList
           ref={list}
           testID="viewer-pager"
@@ -139,8 +147,10 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
           renderItem={renderItem}
         />
         {bars ? (
-          <View
-            style={{ position: "absolute", top: 0, start: 0, end: 0, paddingTop: insets.top + 4, paddingStart: 8 + insets.left, paddingEnd: 8 + insets.right, paddingBottom: 4, backgroundColor: BAR, flexDirection: "row", alignItems: "center", gap: 4 }}
+          <Animated.View
+            entering={appear.entering}
+            exiting={appear.exiting}
+            style={[{ position: "absolute", top: 0, start: 0, end: 0, paddingTop: insets.top + 4, paddingStart: 8 + insets.left, paddingEnd: 8 + insets.right, paddingBottom: 4, backgroundColor: BAR, flexDirection: "row", alignItems: "center", gap: 4 }]}
           >
             <BarButton icon="x" label={t`Close`} onPress={onClose} testID="viewer-close" />
             <View style={{ flex: 1, minWidth: 0 }}>
@@ -162,10 +172,12 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
             ) : null}
             {item ? <BarButton icon="share-network" label={t`Share`} onPress={() => void shareFile(item.url, item.name)} testID="viewer-share" /> : null}
             {item ? <BarButton icon="dots-three" label={t`More`} onPress={() => setMore((m) => !m)} testID="viewer-more" /> : null}
-          </View>
+          </Animated.View>
         ) : null}
         {bars && more && item ? (
-          <View
+          <Animated.View
+            entering={appear.entering}
+            exiting={appear.exiting}
             testID="viewer-menu"
             style={{ position: "absolute", top: insets.top + 56, end: 8 + insets.right, minWidth: 220, paddingVertical: 4, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.floating, borderWidth: 1, borderColor: DARK.popoverBorder }}
           >
@@ -200,7 +212,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
                 }}
               />
             ) : null}
-          </View>
+          </Animated.View>
         ) : null}
         <ReportSheet spec={report} onClose={() => setReport(null)} />
       </GestureRoot>
