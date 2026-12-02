@@ -640,6 +640,11 @@ msgstr "{value} 位用户"
 msgid "{voice} kbps voice"
 msgstr "语音 {voice} kbps"
 
+#. placeholder {0}: dead[0]
+#: src/ui/settings/server/Joining.tsx
+msgid "#{0} typed like this is plain text, not a link. Use \"Add a channel link\" so people can tap it."
+msgstr "这样输入的 #{0} 只是普通文字，不是链接。请用“添加频道链接”，大家才能点开。"
+
 #: src/chat/SystemLine.tsx
 msgid "<0/> added the bot <1/>"
 msgstr "<0/> 添加了机器人 <1/>"
@@ -1326,6 +1331,10 @@ msgstr "添加按钮"
 #: src/ui/settings/server/Channels.tsx
 msgid "Add a channel here"
 msgstr "在此添加频道"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "Add a channel link"
+msgstr "添加频道链接"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Add a colour"
@@ -2221,6 +2230,10 @@ msgstr "艺术"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Art & Creativity"
 msgstr "艺术与创意"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "As a new member sees it"
+msgstr "新成员看到的样子"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Ask a question and let people vote. Results update live."
@@ -18170,8 +18183,12 @@ msgid "Welcome"
 msgstr "欢迎"
 
 #: src/ui/settings/server/Joining.tsx
-msgid "Welcome {member} to {server}!"
-msgstr "欢迎 {member} 加入 {server}!"
+#~ msgid "Welcome {member} to {server}!"
+#~ msgstr "欢迎 {member} 加入 {server}!"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "Welcome {MEMBER} to {SERVER}!"
+msgstr "欢迎 {MEMBER} 来到 {SERVER}！"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Welcome & Goodbye"

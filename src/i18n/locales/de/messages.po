@@ -640,6 +640,11 @@ msgstr "{value} Nutzer"
 msgid "{voice} kbps voice"
 msgstr "{voice} kbit/s Sprache"
 
+#. placeholder {0}: dead[0]
+#: src/ui/settings/server/Joining.tsx
+msgid "#{0} typed like this is plain text, not a link. Use \"Add a channel link\" so people can tap it."
+msgstr "#{0} so geschrieben ist nur Text, kein Link. Nutze „Kanallink hinzufügen“, damit man darauf tippen kann."
+
 #: src/chat/SystemLine.tsx
 msgid "<0/> added the bot <1/>"
 msgstr "<0/> hat den Bot <1/> hinzugefügt"
@@ -1326,6 +1331,10 @@ msgstr "Schaltfläche hinzufügen"
 #: src/ui/settings/server/Channels.tsx
 msgid "Add a channel here"
 msgstr "Hier einen Kanal hinzufügen"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "Add a channel link"
+msgstr "Kanallink hinzufügen"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Add a colour"
@@ -2221,6 +2230,10 @@ msgstr "Kunst"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Art & Creativity"
 msgstr "Kunst & Kreativität"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "As a new member sees it"
+msgstr "So sieht es ein neues Mitglied"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Ask a question and let people vote. Results update live."
@@ -18170,8 +18183,12 @@ msgid "Welcome"
 msgstr "Willkommen"
 
 #: src/ui/settings/server/Joining.tsx
-msgid "Welcome {member} to {server}!"
-msgstr "Willkommen auf {server}, {member}!"
+#~ msgid "Welcome {member} to {server}!"
+#~ msgstr "Willkommen auf {server}, {member}!"
+
+#: src/ui/settings/server/Joining.tsx
+msgid "Welcome {MEMBER} to {SERVER}!"
+msgstr "Willkommen {MEMBER} bei {SERVER}!"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Welcome & Goodbye"
