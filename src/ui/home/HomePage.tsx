@@ -22,13 +22,11 @@ import { channelRoute } from "@/ui/forum/channelRoute";
 import { useCdn } from "@/ui/invite/media";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { openExternal } from "@/ui/kit/openLink";
 import { PressScale } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { Gradient, useProfileInkFor } from "@/ui/profile/parts";
 import { serverHomeRoute } from "@/ui/server/home";
 import { useRailEntries } from "@/ui/server/RailFolders";
-import { developerPortalUrl } from "@/ui/settings/user/buildInfo";
 
 import { useFirstRun, useGreeting } from "./FirstScreen";
 import { autoFill } from "./grid";
@@ -529,7 +527,6 @@ export function HomePage() {
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, paddingTop: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
             <FooterLink testID="home-feedback" icon="chat-centered-text" label={t`Give feedback`} onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "feedback" } })} />
             <FooterLink testID="home-settings" icon="gear-six" label={t`Open settings`} onPress={() => router.push("/settings")} />
-            <FooterLink testID="home-developers" icon="code" label={t`Developer Portal`} onPress={() => void openExternal(developerPortalUrl(app))} />
           </View>
 
           <DesignsStrip width={inner} />

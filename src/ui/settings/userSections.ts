@@ -69,7 +69,6 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
   const profile = i18n._(msg`Profile`);
   const feather = i18n._(msg`Zrzur Feather`);
   const feedback = i18n._(msg`Feedback & reports`);
-  const developers = i18n._(msg`Developers`);
   const out: UserSection[] = [
     { id: "account", title: i18n._(msg`My account`), icon: "user-circle", category: user, hidden: true },
     { id: "profile", title: profile, icon: "user-circle", category: user },
@@ -91,8 +90,7 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     );
   }
   out.push(
-    // bots are managed in one place: the web's Developer Portal
-    { id: "developers", title: i18n._(msg`Developer Portal`), icon: "robot", category: developers, external: true },
+    // the Developer Portal (making bots) is a computer tool: not on the phone (owner, 2026-12-02)
     { id: "support", title: i18n._(msg`Contact support`), icon: "headset", category: help },
     { id: "feedback", title: feedback, icon: "note-pencil", category: help },
     { id: "reports", title: feedback, icon: "note-pencil", category: help, hidden: true },

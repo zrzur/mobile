@@ -31,8 +31,8 @@ beforeAll(() => {
 describe("user settings list", () => {
   it("lists the phone pages in web order and hides tab-only pages", () => {
     const groups = userSectionGroups(userSections(i18n, { billing: false, video: true }));
-    expect(groups.map(([c]) => c)).toEqual(["User settings", "Developers", "Help & safety", "Client settings"]);
-    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "developers", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
+    expect(groups.map(([c]) => c)).toEqual(["User settings", "Help & safety", "Client settings"]);
+    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
   });
 
   it("leaves Activity out: game detection is the desktop app's", () => {
@@ -42,7 +42,8 @@ describe("user settings list", () => {
     const all = userSections(i18n, { billing: false, video: true });
     for (const id of ["notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);
     expect(all.find((s) => s.id === "connections")?.icon).toBe("link");
-    expect(all.find((s) => s.id === "developers")?.external).toBe(true);
+    // the Developer Portal is a computer tool: not on the phone
+    expect(all.some((s) => s.id === "developers")).toBe(false);
   });
 
   it("shows no subscriptions on the phone, even where billing is on", () => {
