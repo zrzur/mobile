@@ -12,6 +12,7 @@ import { ChromeScale } from "@/ui/kit/fontScale";
 
 import { Tabs } from "./userParts";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 /**
  * Small pieces shared by the Profile, Sessions, Connections, Connected apps
@@ -299,60 +300,26 @@ export function NavRow({
   expanded?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
+    <ListRow
+      first={first}
+      icon={icon}
+      leading={leading}
+      title={title}
+      titleLines={1}
+      description={description}
+      danger={danger}
+      chevron={expanded === undefined ? true : expanded ? "up" : "down"}
       accessibilityState={expanded === undefined ? undefined : { expanded }}
       onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
-      })}
-    >
-      {leading ?? (icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
-        </View>
-      ) : null)}
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="label" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size="md" color={palette.iconMuted} />
-    </Pressable>
+      testID={testID}
+    />
   );
 }
 
 /** The empty line inside a row group ("No other device is signed in.") */
 export function EmptyRow({ children, icon }: { children: string; icon?: IconName }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      {icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={palette.iconNeutral} />
-        </View>
-      ) : null}
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {children}
-      </AText>
-    </View>
-  );
+  return <ListRow first icon={icon} title={children} quiet />;
 }
 
 /**

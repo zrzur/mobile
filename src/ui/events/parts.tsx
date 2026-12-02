@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import type { IconName } from "@/ui/Icon";
+import { ListRow } from "@/ui/kit/ListRow";
 
 /** A titled block of the event page (web: SettingsSection) */
 export function Section({ title, description, children, testID }: { title?: string; description?: string; children: ReactNode; testID?: string }) {
@@ -67,42 +68,7 @@ export function InfoRow({
   disabled?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
-  const body = (pressed: boolean) => (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        minHeight: 56,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
-        opacity: disabled ? 0.5 : 1,
-      }}
-    >
-      {leading ?? (icon ? <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} /> : null)}
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText autoDir variant="bodyLarge" weight="medium" color={danger ? palette.danger : palette.fg}>
-          {title}
-        </AText>
-        {text ? (
-          <AText variant="small" color={palette.muted}>
-            {text}
-          </AText>
-        ) : null}
-      </View>
-      {end}
-    </View>
-  );
-  if (!onPress) return <View testID={testID}>{body(false)}</View>;
-  return (
-    <Pressable testID={testID} accessibilityRole="button" accessibilityHint={text} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}>
-      {({ pressed }) => body(pressed)}
-    </Pressable>
-  );
+  return <ListRow size="lg" first={first} icon={icon} leading={leading} title={title} autoDir description={text} end={end} onPress={onPress} danger={danger} disabled={disabled} testID={testID} />;
 }
 
 /** A problem in plain words, under the tools that caused it */

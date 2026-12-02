@@ -8,9 +8,9 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 
 import { snap } from "./userPrefs";
-import { PressableRow } from "@/ui/kit/Press";
 import { haptics } from "@/ui/kit/haptics";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 /**
  * Small building blocks shared by the user settings pages written here
@@ -77,58 +77,12 @@ export function NavRow({
   testID?: string;
   aside?: ReactNode;
 }) {
-  const { palette } = useTheme();
-  return (
-    <PressableRow
-      testID={testID}
-      accessibilityRole={external ? "link" : "button"}
-      highlight={palette.navSelected}
-      onPress={onPress}
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-      }}
-    >
-      {icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
-        </View>
-      ) : null}
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="label" weight="medium" color={danger ? palette.danger : palette.fg}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      {aside}
-      <Icon name={external ? "arrow-square-out" : "caret-right"} size="md" color={palette.iconMuted} />
-    </PressableRow>
-  );
+  return <ListRow first={first} icon={icon} title={title} description={description} end={aside} chevron={external ? "external" : true} danger={danger} onPress={onPress} testID={testID} />;
 }
 
 /** A plain info row: icon + text, no control */
 export function InfoRow({ icon, text, first }: { icon: IconName; text: string; first?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
-      <View style={{ width: 24, height: 20, alignItems: "center", justifyContent: "center" }}>
-        <Icon name={icon} size="lg" color={palette.iconNeutral} />
-      </View>
-      <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
-        {text}
-      </AText>
-    </View>
-  );
+  return <ListRow first={first} icon={icon} title={text} quiet alignTop />;
 }
 
 /** A small status pill */

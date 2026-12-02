@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import QRCode from "react-native-qrcode-svg";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Linking, Text, View } from "react-native";
 
 import { checkBirth } from "@/auth/age";
 import { useAuth } from "@/auth/AuthProvider";
@@ -38,6 +38,7 @@ import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
 import { OutlinedButton } from "./profile-parts";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 type AgeBand = "unknown" | "under_minimum" | "teen" | "adult_declared";
 type AgeInfo = { birth_month?: string | null; band: AgeBand; can_raise?: boolean } | null;
@@ -115,48 +116,21 @@ export function AccountRow({
   below?: ReactNode;
   testID?: string;
 }) {
-  const { palette } = useTheme();
-  const body = (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center", flexGrow: 1, flexShrink: 1, flexBasis: 180 }}>
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 }}>
-            <AText variant="label" weight="semibold" color={danger ? palette.danger : palette.fg}>
-              {title}
-            </AText>
-            {pill}
-          </View>
-          {description ? (
-            typeof description === "string" ? (
-              <AText variant="small" color={palette.muted}>
-                {description}
-              </AText>
-            ) : (
-              description
-            )
-          ) : null}
-        </View>
-        {onPress ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : null}
-      </View>
-      {controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : null}
-    </View>
-  );
-  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, minHeight: 52, justifyContent: "center" as const, gap: 12 };
-  if (onPress) {
-    return (
-      <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [style, { backgroundColor: pressed ? palette.navSelected : "transparent" }]}>
-        {body}
-      </Pressable>
-    );
-  }
   return (
-    <View testID={testID} style={style}>
-      {body}
-      {below}
-    </View>
+    <ListRow
+      first={first}
+      icon={icon}
+      title={title}
+      titleEnd={pill}
+      description={description}
+      danger={danger}
+      wrap
+      end={controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : undefined}
+      chevron={!!onPress}
+      onPress={onPress}
+      below={onPress ? undefined : below}
+      testID={testID}
+    />
   );
 }
 

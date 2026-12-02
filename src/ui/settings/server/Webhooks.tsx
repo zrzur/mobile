@@ -33,6 +33,7 @@ import {
 import { PickerSheet, SelectField as SelectBox } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces (also used by Apps)                                    */
@@ -128,23 +129,9 @@ export function SelectField({ label, hideLabel, value, onPress, disabled, testID
 
 /** A row in a group that only says something (loading, empty, error), with an optional button */
 export function NoteRow({ icon, title, description, danger, action }: { icon?: IconName; title: string; description?: string; danger?: boolean; action?: ReactNode }) {
-  const { palette } = useTheme();
   return (
     <RowGroup>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16 }}>
-        {icon ? <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} /> : null}
-        <View style={{ flex: 1, gap: 2 }}>
-          <AText variant="bodyLarge" weight="medium" color={danger ? palette.danger : palette.fg}>
-            {title}
-          </AText>
-          {description ? (
-            <AText variant="small" color={palette.muted}>
-              {description}
-            </AText>
-          ) : null}
-        </View>
-        {action}
-      </View>
+      <ListRow first size="lg" icon={icon} title={title} description={description} danger={danger} end={action} />
     </RowGroup>
   );
 }

@@ -22,6 +22,7 @@ import { PickerSheet } from "./Channels";
 import { AssistantPage, assistantAvailable } from "./Assistant";
 import { BotTag, NoteRow, RowButton, Segmented, SelectField, WebhooksPanel } from "./Webhooks";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 type Install = { application: { _id: string }; installed_at: string; installed_by: string; permissions: number; scopes: string[] };
 type RulesScope = { command_id?: string | null; permissions: Rule[] };
@@ -64,40 +65,7 @@ function InfoRow({
   onPress?: () => void;
   testID?: string;
 }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      disabled={!onPress}
-      accessibilityRole={onPress ? "button" : undefined}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        minHeight: 56,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-        backgroundColor: pressed && onPress ? palette.navSelected : "transparent",
-      })}
-    >
-      {icon ? <Icon name={icon} size="lg" color={palette.iconNeutral} /> : null}
-      <View style={{ flex: 1, gap: 4 }}>
-        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-        {children}
-      </View>
-      {onPress ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : null}
-    </Pressable>
-  );
+  return <ListRow size="lg" first={first} icon={icon} title={title} description={description} below={children} chevron={!!onPress} onPress={onPress} testID={testID} />;
 }
 
 function BotRow({ server, userId, installedAt, first, manage, onOpen, onKick }: { server: Server; userId: string; installedAt?: string; first: boolean; manage: boolean; onOpen: () => void; onKick: (m: ServerMember) => void }) {

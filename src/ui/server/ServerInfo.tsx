@@ -20,21 +20,10 @@ import { canOpenServerSettings } from "@/ui/settings/serverSections";
 import { IdentitySheet } from "./IdentitySheet";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 function Row({ icon, title, first, children }: { icon: IconName; title: string; first?: boolean; children?: ReactNode }) {
-  const { palette } = useTheme();
-  return (
-    // the kit GroupRow's metrics: 52 px, 12/16, a 20 px icon in a 24 px slot
-    <View style={{ minHeight: 52, paddingVertical: 4, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name={icon} size="lg" color={palette.iconNeutral} />
-      </View>
-      <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1, paddingVertical: 8 }}>
-        {title}
-      </AText>
-      {children}
-    </View>
-  );
+  return <ListRow first={first} icon={icon} title={title} end={children} />;
 }
 
 function Value({ children }: { children: string }) {

@@ -25,6 +25,7 @@ import {
   TEMPLATE_ADDRESS,
 } from "./serverImport";
 import { NAME_LIMIT } from "./serverTemplates";
+import { ListRow } from "@/ui/kit/ListRow";
 
 type Stage = "link" | "preview" | "done";
 type ChannelRow = Extract<ReturnType<typeof previewRows>[number], { kind: "channel" }>;
@@ -32,22 +33,7 @@ type ChannelRow = Extract<ReturnType<typeof previewRows>[number], { kind: "chann
 /** A line of the page: an icon, words, and something at the end */
 function Line({ icon, iconColor, title, text, end, first }: { icon: IconName; iconColor?: string; title: string; text?: string; end?: React.ReactNode; first?: boolean }) {
   const { palette } = useTheme();
-  return (
-    <View style={{ minHeight: 48, paddingVertical: 10, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSoft }}>
-      <Icon name={icon} size="lg" color={iconColor ?? palette.iconMuted} />
-      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <AText autoDir variant="body" weight="medium" color={palette.fg}>
-          {title}
-        </AText>
-        {text ? (
-          <AText variant="small" color={palette.muted}>
-            {text}
-          </AText>
-        ) : null}
-      </View>
-      {end}
-    </View>
-  );
+  return <ListRow first={first} leading={<Icon name={icon} size="lg" color={iconColor ?? palette.iconMuted} />} title={title} autoDir description={text} end={end} />;
 }
 
 function Box({ title, children }: { title?: string; children: React.ReactNode }) {

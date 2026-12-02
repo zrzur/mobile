@@ -14,6 +14,7 @@ import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
+import { ListRow } from "@/ui/kit/ListRow";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
 import { border, hit, layout, radius } from "@/theme/tokens";
@@ -243,11 +244,8 @@ const KNOB_TRAVEL = TRACK_WIDTH - 2 - KNOB - KNOB_INSET * 2;
 /** quick and firm, no bounce: it lands as the finger lifts */
 const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
 
-/** The inset hairline between rows inside a box (web SettingsRow: 16 px in from each side, border-subtle) */
-export function RowDivider() {
-  const { palette } = useTheme();
-  return <View pointerEvents="none" style={{ position: "absolute", top: 0, start: layout.gutter, end: layout.gutter, height: border.hairline, backgroundColor: palette.borderSubtle }} />;
-}
+// the row divider and the row itself are the kit's ListRow (one look for every list row)
+export { RowDivider } from "@/ui/kit/ListRow";
 
 /**
  * A row with a title, a description and a control at the end (web
@@ -255,57 +253,32 @@ export function RowDivider() {
  * a row whose control is a Toggle toggles from a tap anywhere on it.
  */
 export function ControlRow({ title, description, control, icon, first }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean }) {
-  const { palette } = useTheme();
   const toggle = isValidElement<ComponentProps<typeof Toggle>>(control) && control.type === Toggle ? control.props : null;
-  const body = (pressed: boolean) => (
-    <View
-      style={{
-        flexDirection: "row",
-        flexWrap: "wrap",
-        alignItems: "center",
-        columnGap: 12,
-        rowGap: 8,
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
-      }}
-    >
-      {first ? null : <RowDivider />}
-      {icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={palette.iconNeutral} />
-        </View>
-      ) : null}
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
-        <AText variant="label" weight="medium" color={palette.fg}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      {toggle ? <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>{control}</View> : control}
-    </View>
-  );
-  if (!toggle) return body(false);
+  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap />;
+  // a switch row: the whole row flips it (the switch itself is hidden from screen readers)
   return (
-    <Pressable
+    <ListRow
+      first={first}
+      icon={icon}
+      title={title}
+      description={description}
+      wrap
+      end={
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          {control}
+        </View>
+      }
       testID={toggle.testID ? `${toggle.testID}-row` : undefined}
       accessibilityRole="switch"
       accessibilityLabel={toggle.label}
       accessibilityHint={description}
-      accessibilityState={{ checked: toggle.value, disabled: toggle.disabled }}
+      accessibilityState={{ checked: toggle.value }}
       disabled={toggle.disabled}
       onPress={() => {
         haptics.selection();
         toggle.onChange(!toggle.value);
       }}
-    >
-      {({ pressed }) => body(pressed)}
-    </Pressable>
+    />
   );
 }
 

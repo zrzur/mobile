@@ -24,9 +24,9 @@ export {
   type TextDir,
 } from "./bidi";
 export { DismissKeyboard, KeyboardFooter, KeyboardSafeScreen, KEYBOARD_OPTIONS, dismissKeyboardResponder, keyboardScrollProps, keyboardShown } from "./keyboard";
-export { FIELD_HEIGHT, TextField } from "../auth/parts";
+export { ErrorBox, FIELD_HEIGHT, FieldError, TextField } from "../auth/parts";
 export { CenterNote, CountBadge, GroupRow, HeaderButton, RowGroup, ScreenHeader, SearchField, Sheet, ToolButton } from "../app/parts";
-export { Choices, ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../settings/parts";
+export { Choices, ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../settings/parts";
 export { Icon, type IconName, MIRRORED } from "../Icon";
 
 // interaction foundation (iPhone feel): each file's header documents its use
@@ -36,6 +36,7 @@ export { appearPlan, useAppear, type AppearOptions } from "./appear";
 export { Turn } from "./Turn";
 export { PickerSheet, Select, type SelectOption, SelectField, SelectPill } from "./Select";
 export { ReorderList } from "./ReorderList";
+export { ListRow, type ListRowProps, RowDivider } from "./ListRow";
 export { backEdgeSlop, crossed, flingOrHalf, resist } from "./swipeMath";
 export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";
