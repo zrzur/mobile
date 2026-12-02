@@ -27,6 +27,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "@livekit/react-native-expo-plugin", license: "Apache-2.0" },
   { name: "@livekit/react-native-webrtc", license: "MIT" },
   { name: "@react-native-community/datetimepicker", license: "MIT" },
+  { name: "@react-native-masked-view/masked-view", license: "MIT" },
   { name: "@shopify/flash-list", license: "MIT" },
   { name: "@solid-primitives/map", license: "MIT" },
   { name: "@solid-primitives/set", license: "MIT" },
