@@ -122,7 +122,7 @@ msgstr "{0}条新的提及消息"
 #. placeholder {0}: item.popularity
 #: src/ui/designs/DesignPage.tsx
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
-msgstr ""
+msgstr "{0, plural, other {已有 # 人使用过这个设计。}}"
 
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
@@ -441,7 +441,7 @@ msgstr "还剩 {left}/{limit} 个声音,每个最长 {max} 秒。"
 
 #: src/ui/forum/ForumScreen.tsx
 msgid "{mentions, plural, one {# mention} other {# mentions}}"
-msgstr ""
+msgstr "{mentions, plural, other {# 条提及}}"
 
 #: src/ui/settings/server/Members.tsx
 msgid "{min} min left"
@@ -497,7 +497,7 @@ msgstr "{name} 向你发送了好友请求"
 
 #: src/ui/designs/hooks.ts
 msgid "{name} set"
-msgstr ""
+msgstr "{name} 套装"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "{name} was added to the list"
@@ -789,7 +789,7 @@ msgstr "5 分钟"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "512 × 512 px · up to {avatarSize}"
-msgstr ""
+msgstr "512 × 512 像素 · 最大 {avatarSize}"
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/ui/profile/UserMenu.tsx
@@ -800,7 +800,7 @@ msgstr "6 小时"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "680 × 240 px · up to {bannerSize}"
-msgstr ""
+msgstr "680 × 240 像素 · 最大 {bannerSize}"
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/ui/profile/UserMenu.tsx
@@ -851,7 +851,7 @@ msgstr "副本会发送到你选择的位置。被提及的人不会收到通知
 
 #: src/ui/settings/user/MyData.tsx
 msgid "A copy of your data"
-msgstr ""
+msgstr "你的数据副本"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "A creator's design"
@@ -884,7 +884,7 @@ msgstr "环绕在你周围的银河。"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "A GIF or animated WebP plays."
-msgstr ""
+msgstr "播放 GIF 或动态 WebP。"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "A member"
@@ -916,7 +916,7 @@ msgstr "一次性徽章。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
-msgstr ""
+msgstr "这是预览：在你开启之前，资料中不会显示任何内容。取消勾选你不想公开的游戏。"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "A private channel"
@@ -1004,7 +1004,7 @@ msgstr "更广阔的社区"
 
 #: src/ui/settings/user/MyData.tsx
 msgid "A ZIP file, sent by e-mail. Once every 24 hours."
-msgstr ""
+msgstr "一个 ZIP 文件，通过电子邮件发送。每 24 小时一次。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Ablaq Arch"
@@ -1197,11 +1197,11 @@ msgstr "动态"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Activity: {messages} of {minMessages} messages from {authors} of {minAuthors} members in the last {days} days"
-msgstr ""
+msgstr "活跃度：过去 {days} 天内 {authors}/{minAuthors} 名成员发送了 {messages}/{minMessages} 条消息"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Activity: kept only in memory while you are online, and never longer than 24 hours. We keep no history of what you did."
-msgstr ""
+msgstr "动态：仅在你在线时保存在内存中，且不超过 24 小时。我们不保留你的任何活动记录。"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Actual"
@@ -1234,7 +1234,7 @@ msgstr "在此添加频道"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Add a colour"
-msgstr ""
+msgstr "添加颜色"
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "Add a file to \"{label}\"."
@@ -1383,7 +1383,7 @@ msgstr "添加表情回应"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Add role"
-msgstr ""
+msgstr "添加身份组"
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -1412,7 +1412,7 @@ msgstr "添加到文件夹"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Add to my calendar"
-msgstr ""
+msgstr "添加到我的日历"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -1651,7 +1651,7 @@ msgstr "允许成员为每条消息更改名称和头像"
 
 #: src/voice/ui/text.ts
 msgid "Allow microphone or camera access in your phone's settings."
-msgstr ""
+msgstr "请在手机设置中允许访问麦克风或摄像头。"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Allow more than one answer"
@@ -2286,7 +2286,7 @@ msgstr "来自 Battle.net 的 BattleTag。断开连接会立即将其删除。"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Be careful with links and never share personal information or photos."
-msgstr ""
+msgstr "小心链接，切勿分享个人信息或照片。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Beach Day"
@@ -2366,7 +2366,7 @@ msgstr "暴风雪"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Block"
-msgstr ""
+msgstr "屏蔽"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
@@ -2590,7 +2590,7 @@ msgstr "日历"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Call controls"
-msgstr ""
+msgstr "通话控制"
 
 #: src/voice/ui/CallHero.tsx
 msgid "Call ended"
@@ -3162,7 +3162,7 @@ msgstr "方格环"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Checking this server…"
-msgstr ""
+msgstr "正在检查此服务器…"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Checking…"
@@ -3256,7 +3256,7 @@ msgstr "选择颜色"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose effect"
-msgstr ""
+msgstr "选择特效"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Choose emoji image"
@@ -3502,7 +3502,7 @@ msgstr "代码"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Code from your authenticator app"
-msgstr ""
+msgstr "身份验证器应用中的验证码"
 
 #: src/ui/designs/packLabels.ts
 msgid "Coin Rush"
@@ -3528,7 +3528,7 @@ msgstr "颜色"
 #. placeholder {0}: i + 1
 #: src/ui/settings/user/profile-look.tsx
 msgid "Colour {0}"
-msgstr ""
+msgstr "颜色 {0}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Colour gradient"
@@ -3600,7 +3600,7 @@ msgstr "常见违规词语（Zrzur Shield）"
 
 #: src/app/(app)/discover.tsx
 msgid "Communities reviewed by the Zrzur team."
-msgstr ""
+msgstr "经 Zrzur 团队审核的社区。"
 
 #: src/ui/designs/labels.ts
 #: src/ui/discover/labels.ts
@@ -3659,7 +3659,7 @@ msgstr "指南针"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
-msgstr ""
+msgstr "正在竞技"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Complete every button label and channel."
@@ -3717,7 +3717,7 @@ msgstr "确认操作"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Confirm it's you"
-msgstr ""
+msgstr "确认是你本人"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Confirm new password"
@@ -5043,7 +5043,7 @@ msgstr "雪绒花环"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Edge"
-msgstr ""
+msgstr "描边"
 
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
@@ -5316,7 +5316,7 @@ msgstr "结束于 {0}"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Ends {ends}"
-msgstr ""
+msgstr "{ends}结束"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "England"
@@ -5347,11 +5347,11 @@ msgstr "输入验证码"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Enter one of the recovery codes you saved."
-msgstr ""
+msgstr "输入你保存的一个恢复码。"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Enter the 6-digit code from your authenticator app."
-msgstr ""
+msgstr "输入身份验证器应用中的 6 位验证码。"
 
 #: src/auth/age.ts
 msgid "Enter the year with 4 digits, for example 1994."
@@ -5508,7 +5508,7 @@ msgstr "服务器内所有人及其邀请。"
 
 #: src/chat/Suggestions.tsx
 msgid "Everyone in this channel"
-msgstr ""
+msgstr "此频道中的所有人"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Everyone leaves the stage."
@@ -5516,7 +5516,7 @@ msgstr "所有人都将离开舞台。"
 
 #: src/chat/Suggestions.tsx
 msgid "Everyone online in this channel"
-msgstr ""
+msgstr "此频道中所有在线的人"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Everyone who joins would be able to manage or moderate"
@@ -5887,7 +5887,7 @@ msgstr "沿用分类"
 
 #: src/ui/settings/user/Advanced.tsx
 msgid "Fonts, colours and effects people chose for their names. Off shows every name plain."
-msgstr ""
+msgstr "大家为自己的名称选择的字体、颜色和特效。关闭后所有名称均以普通样式显示。"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Food & drink"
@@ -5931,7 +5931,7 @@ msgstr "适用于扬声器而非耳机。"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "For weak or metered internet."
-msgstr ""
+msgstr "适用于网络较差或按流量计费的情况。"
 
 #: src/ui/events/EventScreen.tsx
 msgid "For you"
@@ -6660,7 +6660,7 @@ msgstr "隐藏"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Hide details"
-msgstr ""
+msgstr "隐藏详情"
 
 #: src/ui/auth/parts.tsx
 msgid "Hide password"
@@ -6668,7 +6668,7 @@ msgstr "隐藏密码"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Hide private details"
-msgstr ""
+msgstr "隐藏隐私信息"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Hide this category from {role}"
@@ -6680,11 +6680,11 @@ msgstr "对 {role} 隐藏此频道"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Hides your email, tag, invites and DM previews."
-msgstr ""
+msgstr "隐藏你的邮箱、标签、邀请和私信预览。"
 
 #: src/chat/Suggestions.tsx
 msgid "Hides your message until someone clicks it."
-msgstr ""
+msgstr "隐藏你的消息，直到有人点击。"
 
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -6701,7 +6701,7 @@ msgstr "历史"
 
 #: src/ui/settings/server/ChannelOrder.tsx
 msgid "Hold a channel, then drag it to its place."
-msgstr ""
+msgstr "按住频道，然后将其拖到目标位置。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Hold Bug Hunter, then have 10 verified reports or a verified serious security report. The team decides; it is never automatic."
@@ -7584,7 +7584,7 @@ msgstr "解除此封禁？"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Lifted"
-msgstr ""
+msgstr "浮起"
 
 #: src/ui/designs/packLabels.ts
 msgid "Liftoff"
@@ -7680,11 +7680,11 @@ msgstr "允许其他服务发帖的链接。"
 
 #: src/app/(app)/discover.tsx
 msgid "List it from Server settings → Discover."
-msgstr ""
+msgstr "请在 服务器设置 → 发现 中上架。"
 
 #: src/app/(app)/discover.tsx
 msgid "List it from the bot's settings."
-msgstr ""
+msgstr "请在机器人设置中上架。"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "List members with this role in their own group in the member list."
@@ -7710,7 +7710,7 @@ msgstr "试听 {soundName}"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
-msgstr ""
+msgstr "正在听"
 
 #. placeholder {0}: String(roles.audience.length)
 #: src/voice/ui/StagePanel.tsx
@@ -8229,7 +8229,7 @@ msgstr "来自其他网站的媒体"
 
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Media hidden by Zrzur Shield"
-msgstr ""
+msgstr "媒体已被 Zrzur Shield 隐藏"
 
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/Safety.tsx
@@ -8388,7 +8388,7 @@ msgstr "成员：{0}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Members: {have} of {need}"
-msgstr ""
+msgstr "成员：{have}/{need}"
 
 #: src/chat/Composer.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -8441,7 +8441,7 @@ msgstr "仅提及"
 
 #: src/ui/app/SideMenu.tsx
 msgid "Mentions, {mentions} unread"
-msgstr ""
+msgstr "提及，{mentions} 条未读"
 
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
@@ -8482,7 +8482,7 @@ msgstr "消息已删除"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Message request"
-msgstr ""
+msgstr "消息请求"
 
 #: src/ui/settings/user/Privacy.tsx
 #: src/ui/shield/MessageRequestsGroup.tsx
@@ -8595,7 +8595,7 @@ msgstr "午夜脉动"
 
 #: src/voice/ui/InCall.tsx
 msgid "Minimise the call"
-msgstr ""
+msgstr "最小化通话"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Mint"
@@ -9292,7 +9292,7 @@ msgstr "未找到 GIF"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "No history is kept"
-msgstr ""
+msgstr "不保留任何记录"
 
 #: src/ui/settings/user/Language.tsx
 msgid "No language matches “{query}”."
@@ -9592,7 +9592,7 @@ msgstr "未加入该计划"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Not linked"
-msgstr ""
+msgstr "未关联"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Not listed."
@@ -9720,7 +9720,7 @@ msgstr "还没有穿戴任何东西。挑一件来试试吧。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Nothing right now."
-msgstr ""
+msgstr "目前没有。"
 
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Nothing saved yet. Choose \"Save message\" in a message's menu to keep it here."
@@ -9732,11 +9732,11 @@ msgstr "没有待处理的内容。新的提及和好友请求会显示在这里
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Nothing: sharing is off."
-msgstr ""
+msgstr "无：分享已关闭。"
 
 #: src/ui/settings/user/Notices.tsx
 msgid "Notices"
-msgstr ""
+msgstr "声明"
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/notifications.tsx
@@ -9877,11 +9877,11 @@ msgstr "在候补名单中"
 #: src/ui/settings/user/Activity.tsx
 #: src/ui/settings/user/SaveData.tsx
 msgid "On this device"
-msgstr ""
+msgstr "在此设备上"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "On your computer: when sharing and \"Detect games and apps\" are on, the Zrzur desktop app reads the names of running programs every 15 seconds and compares them with its list and the programs you added. This happens only on your computer: only the name of a matched program is sent to Zrzur, the list of running programs never leaves your computer, and window titles, files and tabs are never read. Your choices (programs turned off, renamed or added, blocked apps, the paired browser extension) are stored only on your computer. Games, apps and the Zrzur extensions for browsers and VS Code report to the desktop app on your computer; they learn nothing about your account from Zrzur. With sharing off, the desktop app reads nothing and listens for nothing."
-msgstr ""
+msgstr "在你的电脑上：当分享和“检测游戏和应用”都开启时，Zrzur 桌面应用每 15 秒读取一次正在运行的程序名称，并与其列表及你添加的程序进行比对。这一过程只在你的电脑上进行：只有匹配到的程序名称会发送给 Zrzur，正在运行的程序列表绝不会离开你的电脑，也绝不会读取窗口标题、文件或标签页。你的选择（已关闭、已重命名或已添加的程序、已屏蔽的应用、已配对的浏览器扩展）只保存在你的电脑上。游戏、应用以及 Zrzur 的浏览器和 VS Code 扩展只向你电脑上的桌面应用报告；它们不会从 Zrzur 获取你账号的任何信息。分享关闭时，桌面应用不读取也不监听任何内容。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "On your profile"
@@ -9966,11 +9966,11 @@ msgstr "只有好友能看到你的个人资料、徽章、外观、在线状态
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only in memory while you are online, at most 24 hours."
-msgstr ""
+msgstr "仅在你在线时保存在内存中，最多 24 小时。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only in the Zrzur desktop app."
-msgstr ""
+msgstr "仅限 Zrzur 桌面应用。"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Only invites from people allowed to invite. No requests."
@@ -10113,7 +10113,7 @@ msgstr "只有你能看到此列表。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only your friends see this, because you are under 18 or have not given your age."
-msgstr ""
+msgstr "只有你的好友能看到，因为你未满 18 岁或未填写年龄。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only your friends see this, because your account is private."
@@ -10196,7 +10196,7 @@ msgstr "打开消息"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Open on {name}"
-msgstr ""
+msgstr "在 {name} 上打开"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Open preview"
@@ -10225,12 +10225,12 @@ msgstr "打开 Steam 个人资料"
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
-msgstr ""
+msgstr "打开聊天"
 
 #. placeholder {0}: page.host
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Open the official page: {0}"
-msgstr ""
+msgstr "打开官方页面：{0}"
 
 #: src/ui/threads/ThreadChip.tsx
 msgid "Open thread"
@@ -10268,7 +10268,7 @@ msgstr "答案 {0} 的选项"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Or reach Wings level {requiredLevel} ({supercharges} Wings)"
-msgstr ""
+msgstr "或达到翅膀 {requiredLevel} 级（{supercharges} 个翅膀）"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Or send an invite link to a friend"
@@ -10318,7 +10318,7 @@ msgstr "其他访问"
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "Other devices"
-msgstr ""
+msgstr "其他设备"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Other ways"
@@ -10326,7 +10326,7 @@ msgstr "其他方式"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Other ways to confirm"
-msgstr ""
+msgstr "其他确认方式"
 
 #: src/ui/designs/packLabels.ts
 msgid "Oud Night"
@@ -10417,7 +10417,7 @@ msgstr "拥有此服务器。"
 
 #: src/ui/settings/user/Notices.tsx
 msgid "Packages"
-msgstr ""
+msgstr "软件包"
 
 #: src/ui/designs/packLabels.ts
 msgid "Pad Ring"
@@ -10902,7 +10902,7 @@ msgstr "播放器会立即加载，其网站能看到你的 IP 地址。"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
-msgstr ""
+msgstr "正在玩"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Plays once when someone opens your profile, for up to 4 seconds."
@@ -11443,7 +11443,7 @@ msgstr "录音已停止"
 
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "Records {MIC_TEST_SECONDS} seconds, then plays it back. It stays on this device."
-msgstr ""
+msgstr "录制 {MIC_TEST_SECONDS} 秒后回放。录音只保留在此设备上。"
 
 #: src/ui/auth/FlowMfaStep.tsx
 #: src/ui/settings/MfaFlow.tsx
@@ -11706,7 +11706,7 @@ msgstr "移除预览"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Remove profile theme"
-msgstr ""
+msgstr "移除资料主题"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
@@ -11754,7 +11754,7 @@ msgstr "移除该表情"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Remove the last colour"
-msgstr ""
+msgstr "移除最后一个颜色"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove the rule for {name}"
@@ -11842,7 +11842,7 @@ msgstr "重新打开工单"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "Reorder"
-msgstr ""
+msgstr "重新排序"
 
 #: src/ui/settings/auditText.ts
 msgid "reordered the roles"
@@ -11956,7 +11956,7 @@ msgstr "以负责任的方式报告了安全问题。"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Reported by the app"
-msgstr ""
+msgstr "由应用报告"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Reporting doesn't remove anything by itself. A reviewer checks the report against the Zrzur guidelines."
@@ -12032,7 +12032,7 @@ msgstr "负责任披露"
 
 #: src/ui/botdm/BotStart.tsx
 msgid "Restart bot"
-msgstr ""
+msgstr "重启机器人"
 
 #: src/ui/find/FindScreen.tsx
 msgid "Results"
@@ -12089,7 +12089,7 @@ msgstr "已撤销"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Revoking an app ends its access at once. Bots it added stay in their servers."
-msgstr ""
+msgstr "撤销应用会立即终止其访问权限。它添加的机器人会留在各自的服务器中。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Rewind"
@@ -12109,7 +12109,7 @@ msgstr "环形公路"
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Ringing…"
-msgstr ""
+msgstr "正在响铃…"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rings"
@@ -12363,7 +12363,7 @@ msgstr "安全与举报"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Safety tips"
-msgstr ""
+msgstr "安全提示"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Sagittarius"
@@ -12759,7 +12759,7 @@ msgstr "查看你的服务器的名称和图标"
 
 #: src/app/(app)/discover.tsx
 msgid "See what each bot does and which permissions it asks for."
-msgstr ""
+msgstr "查看每个机器人的功能及其请求的权限。"
 
 #: src/ui/settings/user/Account.tsx
 msgid "See where you're signed in and sign out devices."
@@ -12779,7 +12779,7 @@ msgstr "看看你在通话中在别人眼里的样子。"
 
 #: src/ui/profile/ProfileActivity.tsx
 msgid "Seen by the Zrzur desktop app"
-msgstr ""
+msgstr "由 Zrzur 桌面应用检测"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Select all"
@@ -12930,7 +12930,7 @@ msgstr "发送垃圾私信"
 
 #: src/chat/Suggestions.tsx
 msgid "Sends your message in italics, as something you do."
-msgstr ""
+msgstr "以斜体发送你的消息，表示你正在做的动作。"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Sent"
@@ -13189,11 +13189,11 @@ msgstr "共享屏幕"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share what you are doing"
-msgstr ""
+msgstr "分享你正在做什么"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share your activity"
-msgstr ""
+msgstr "分享你的动态"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Shared friends, servers and groups."
@@ -13213,7 +13213,7 @@ msgstr "未经同意分享"
 
 #: src/voice/ui/ScreenStage.tsx
 msgid "Sharing"
-msgstr ""
+msgstr "分享"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -13222,7 +13222,7 @@ msgstr "泄露个人信息"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Sheen"
-msgstr ""
+msgstr "光泽"
 
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/user/profile-labels.ts
@@ -13290,7 +13290,7 @@ msgstr "显示更多"
 
 #: src/ui/settings/user/Advanced.tsx
 msgid "Show name styles"
-msgstr ""
+msgstr "显示名称样式"
 
 #: src/notifications/PushSettings.tsx
 msgid "Show notifications while the app is open or in the background."
@@ -13334,7 +13334,7 @@ msgstr "显示创建者为"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Show what you play on Steam"
-msgstr ""
+msgstr "显示你在 Steam 上玩的游戏"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -13433,7 +13433,7 @@ msgstr "滑到最左侧表示不限制。降低上限不会让任何人断开连
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Slide to cancel"
-msgstr ""
+msgstr "滑动以取消"
 
 #: src/chat/interactions/errorText.ts
 msgid "Slow down a little and try again."
@@ -13698,7 +13698,7 @@ msgstr "扬声器"
 
 #: src/voice/ui/InCall.tsx
 msgid "Speaker and microphone"
-msgstr ""
+msgstr "扬声器和麦克风"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Speakers"
@@ -13724,7 +13724,7 @@ msgstr "特殊频道"
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Spectrum"
-msgstr ""
+msgstr "光谱"
 
 #: src/ui/designs/packLabels.ts
 msgid "Speedometer"
@@ -13889,7 +13889,7 @@ msgstr "开始于 {0}"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Started {started}"
-msgstr ""
+msgstr "开始于 {started}"
 
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Starting the microphone…"
@@ -13926,7 +13926,7 @@ msgstr "无法打开 Steam。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Steam is on too: a game you play on Steam shows even without the desktop app."
-msgstr ""
+msgstr "Steam 也已开启：即使没有桌面应用，你在 Steam 上玩的游戏也会显示。"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Steps for new members that tick themselves off."
@@ -13956,7 +13956,7 @@ msgstr "停止 {0}"
 
 #: src/ui/botdm/BotStart.tsx
 msgid "Stop bot"
-msgstr ""
+msgstr "停止机器人"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
@@ -14002,7 +14002,7 @@ msgstr "主播模式"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
-msgstr ""
+msgstr "正在直播"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Strikes count for this many days"
@@ -14465,7 +14465,7 @@ msgstr "你输入的日期未满 16 岁"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
-msgstr ""
+msgstr "该设计及其图片将被永久删除。它会从“设计”中移除，所有正在使用它的人都会失去它。此操作无法撤销；如需保留，请先下载副本。"
 
 #: src/auth/errorText.ts
 msgid "The email couldn't be sent. Try again in a few minutes."
@@ -14556,7 +14556,7 @@ msgstr "无法启动麦克风。"
 
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "The microphone test can't run during a call."
-msgstr ""
+msgstr "通话期间无法进行麦克风测试。"
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
@@ -14580,7 +14580,7 @@ msgstr "公告中最新的一条消息。"
 
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
-msgstr ""
+msgstr "无法显示通知。请检查手机设置中是否已为 Zrzur 开启通知。"
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -14784,7 +14784,7 @@ msgstr "这些设置暂不可用。"
 
 #: src/auth/errorText.ts
 msgid "They have {limit} friends already, the most one person can have."
-msgstr ""
+msgstr "对方已有 {limit} 位好友，已达到单人上限。"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
@@ -14838,7 +14838,7 @@ msgstr "此机器人未经 Zrzur 验证。"
 
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
-msgstr ""
+msgstr "此机器人未上架“发现”。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
@@ -14850,7 +14850,7 @@ msgstr "此操作无法撤销。"
 
 #: src/auth/errorText.ts
 msgid "This category has {limit} channels already. Put the channel in another category."
-msgstr ""
+msgstr "此分类已有 {limit} 个频道。请将频道放到其他分类中。"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "This category is no longer here."
@@ -14927,7 +14927,7 @@ msgstr "此文件无法作为音效播放。"
 
 #: src/chat/rich/VoiceMessage.tsx
 msgid "This file could not be played. Check your connection and try again."
-msgstr ""
+msgstr "无法播放此文件。请检查网络连接后重试。"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "This file is too big. Sounds can be up to {kb} KB."
@@ -15096,15 +15096,15 @@ msgstr "此服务器需要审核才能加入"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server can't have a custom link yet"
-msgstr ""
+msgstr "此服务器暂时无法使用自定义链接"
 
 #: src/auth/errorText.ts
 msgid "This server has {limit} categories already, the most it can have."
-msgstr ""
+msgstr "此服务器已有 {limit} 个分类，已达上限。"
 
 #: src/auth/errorText.ts
 msgid "This server has {limit} invite links already. Delete an old one first."
-msgstr ""
+msgstr "此服务器已有 {limit} 个邀请链接。请先删除一个旧链接。"
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -15157,7 +15157,7 @@ msgstr "此服务器目前不接受新成员"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server no longer meets the rule for a custom link. The link works until {date}, then the name is released. Reach {minMembers} members and stay active to keep it."
-msgstr ""
+msgstr "此服务器已不再满足自定义链接的条件。链接在 {date} 前有效，之后该名称将被释放。达到 {minMembers} 名成员并保持活跃即可保留。"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "This server only"
@@ -15615,7 +15615,7 @@ msgstr "Twitch、GitHub 和 Battle.net 是其各自所有者的商标。Zrzur �
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
-msgstr ""
+msgstr "Twitter 表情"
 
 #: src/app/confirm-change/[token].tsx
 msgid "Two-factor authentication is off. Sign in with your email and password."
@@ -15967,7 +15967,7 @@ msgstr "请使用真实网址，例如 https://example.com"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Use a recovery code instead"
-msgstr ""
+msgstr "改用恢复码"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Use a single emoji."
@@ -16032,7 +16032,7 @@ msgstr "使用此设计"
 
 #: src/ui/auth/FlowMfaStep.tsx
 msgid "Use your authenticator app"
-msgstr ""
+msgstr "使用身份验证器应用"
 
 #. placeholder {0}: isolate(command)
 #. placeholder {0}: used.command
@@ -16127,7 +16127,7 @@ msgstr "更省移动流量。点按即可加载任何内容。"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
-msgstr ""
+msgstr "正在使用"
 
 #: src/ui/server/IdentitySheet.tsx
 #: src/ui/settings/user/profile-identity.tsx
@@ -16244,7 +16244,7 @@ msgstr "查看完整资料"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "View on {name}"
-msgstr ""
+msgstr "在 {name} 上查看"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "View on Discover"
@@ -16369,7 +16369,7 @@ msgstr "有人在其中的语音房间。"
 
 #: src/voice/ui/CallMoreSheet.tsx
 msgid "Voice settings"
-msgstr ""
+msgstr "语音设置"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Voice state updated."
@@ -16460,7 +16460,7 @@ msgstr "观影派对"
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"
-msgstr ""
+msgstr "正在观看"
 
 #: src/ui/designs/packLabels.ts
 msgid "Water Wheel"
@@ -16766,7 +16766,7 @@ msgstr "其他人在通话中看到的：{size}。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "What others see now"
-msgstr ""
+msgstr "其他人现在看到的内容"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "What the Assistant needs, and what happened lately."
@@ -16935,7 +16935,7 @@ msgstr "哪一个"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "While you are online, Zrzur asks Steam (Valve, USA) about once a minute which game your linked account is playing, and shows it as your activity. Only games your Steam profile shows publicly. Turn it off and it stops at once. Works on the web and on phones too. Link Steam in Connections first."
-msgstr ""
+msgstr "你在线时，Zrzur 大约每分钟向 Steam（Valve，美国）查询一次你关联的账号正在玩的游戏，并将其显示为你的动态。仅限你的 Steam 资料公开显示的游戏。关闭后会立即停止。在网页和手机上同样有效。请先在“连接”中关联 Steam。"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Who answers"
@@ -17099,7 +17099,7 @@ msgstr "无分类"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Without the desktop app, Steam can still show what you play: turn on “Show what you play on Steam”."
-msgstr ""
+msgstr "没有桌面应用时，Steam 仍可显示你在玩的游戏：开启“显示你在 Steam 上玩的游戏”。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Won a tournament or came first in the games bot."
@@ -17205,7 +17205,7 @@ msgstr "你已举报过此内容。之前的举报仍在处理中。"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "You and {name} aren't friends. Accept to move this conversation to your direct messages."
-msgstr ""
+msgstr "你和 {name} 还不是好友。接受后此对话将移至你的私信。"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -17388,7 +17388,7 @@ msgstr "你没有权限。"
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
-msgstr ""
+msgstr "你已有 {limit} 位好友，已达到单人上限。请先删除一位好友。"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have a recent violation. Keep to the guidelines and it will expire."
@@ -17465,7 +17465,7 @@ msgstr "你需要在该服务器上拥有“管理服务器”权限。"
 #. placeholder {0}: bot.name
 #: src/ui/botdm/BotStart.tsx
 msgid "You opened a link to {0}."
-msgstr ""
+msgstr "你打开了指向 {0} 的链接。"
 
 #: src/auth/errorText.ts
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
@@ -17478,7 +17478,7 @@ msgstr "你用此地址登录，我们也用它发送账号安全通知。请输
 #. placeholder {0}: bot.name
 #: src/ui/botdm/BotStart.tsx
 msgid "You stopped {0}. It can't send you messages."
-msgstr ""
+msgstr "你已停止 {0}。它无法向你发送消息。"
 
 #: src/ui/designs/Wall.tsx
 msgid "You wear this"
@@ -17610,7 +17610,7 @@ msgstr "无法加载你的账号状态。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your activity is shown to the people who can see that you are online: your friends and people in your Servers, and bots with access to presence in those Servers. Nobody sees it while you are invisible or offline, and people you blocked never see it. On accounts of people aged 16 or 17, and accounts with no stated age, only friends see it."
-msgstr ""
+msgstr "能看到你在线的人都能看到你的动态：你的好友、你所在服务器中的成员，以及在这些服务器中拥有在线状态访问权限的机器人。你隐身或离线时没有人能看到，你屏蔽的人永远看不到。对于 16 或 17 岁用户的账号以及未填写年龄的账号，只有好友能看到。"
 
 #: src/auth/errorText.ts
 msgid "Your age can't be changed this way. If it is wrong, write to privacy@zrzur.com."
@@ -17631,7 +17631,7 @@ msgstr "你的 BattleTag，仅此而已，并保存在欧盟境内。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your BattleTag, so friends can add you."
-msgstr ""
+msgstr "你的 BattleTag，方便好友添加你。"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Your collection"
@@ -17672,7 +17672,7 @@ msgstr "你的设备要求减少数据用量。要开启“节省流量”吗？
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Your device's emoji"
-msgstr ""
+msgstr "设备自带表情"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been denied"
@@ -17692,7 +17692,7 @@ msgstr "你的好友列表是空的"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your GitHub account and your best public repositories."
-msgstr ""
+msgstr "你的 GitHub 账号和最佳公开仓库。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your GitHub username, name, picture, bio and link, your follower and repository counts, and up to 12 of your most starred own public repositories with their description, language and stars, and keep them in the EU."
@@ -17726,11 +17726,11 @@ msgstr "你的朋友近在咫尺。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
-msgstr ""
+msgstr "你的隐私"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
-msgstr ""
+msgstr "你在 Steam 上公开的游戏，无需桌面应用。请先在“连接”中关联 Steam。"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Your question"
@@ -17786,7 +17786,7 @@ msgstr "你的 Steam 名称和链接、游戏数量、游戏时长、你游玩�
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
-msgstr ""
+msgstr "你的 Steam 名称、游戏和成就。"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."
@@ -17794,7 +17794,7 @@ msgstr "你的工单已发送。回复会出现在设置中的“支持”里。
 
 #: src/ui/settings/user/Support.tsx
 msgid "Your tickets"
-msgstr ""
+msgstr "你的工单"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Your tickets couldn't be loaded. Try again later."
@@ -17802,7 +17802,7 @@ msgstr "无法加载你的工单。请稍后再试。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Twitch channel, and when you are live."
-msgstr ""
+msgstr "你的 Twitch 频道，以及你何时在直播。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Twitch name, picture, bio and channel link, whether you are a partner or affiliate, the category of your last stream, and whether you are live now with the stream title, and keep them in the EU."
@@ -17934,19 +17934,19 @@ msgstr "Zrzur 太棒了！"
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Zrzur Shield blurred this because it's from someone who isn't your friend."
-msgstr ""
+msgstr "Zrzur Shield 已将其模糊处理，因为发送者不是你的好友。"
 
 #: src/ui/shield/MessageRequestsGroup.tsx
 msgid "Zrzur Shield keeps first messages from people who aren't your friends here until you accept them."
-msgstr ""
+msgstr "Zrzur Shield 会将非好友发来的首条消息保留在这里，直到你接受。"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Zrzur Shield: message request"
-msgstr ""
+msgstr "Zrzur Shield：消息请求"
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Zrzur Shield: you haven't talked with this person before"
-msgstr ""
+msgstr "Zrzur Shield：你之前没有和此人聊过"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Zrzur since {since}"
