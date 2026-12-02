@@ -23,6 +23,7 @@ export function permissionGroups(i18n: I18n): PermissionGroup[] {
         item("ManagePermissions", _(msg`Manage permissions`), _(msg`Edit any permissions on the server`)),
         item("ManageRole", _(msg`Manage roles`), _(msg`Create and edit server roles`)),
         item("ManageCustomisation", _(msg`Manage customisation`), _(msg`Create server emoji`)),
+        item("ManageEvents", _(msg`Manage events`), _(msg`Plan events and edit or cancel any event of the server`)),
       ],
     },
     {

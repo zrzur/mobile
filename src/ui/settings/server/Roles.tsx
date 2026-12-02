@@ -20,6 +20,7 @@ import { ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSection, Togg
 import { EmptyCard, RowTool } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ViewAsRoleRow } from "@/ui/server/ViewAsBanner";
 
 /** Colours offered for a role; any hex can be typed too */
 const SWATCHES = ["#E0195F", "#FF7AA8", "#C2337A", "#F27488", "#F5B84B", "#55DCC8", "#3FB37F", "#64A9FF", "#8E8CF8", "#B5B6BD"];
@@ -252,6 +253,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                 <Button label={t`Copy`} variant="tonal" size="sm" onPress={() => void copyToClipboard(role.id)} />
               }
             />
+            <ViewAsRoleRow server={server} roleIds={[role.id]} />
             <ControlRow
               icon="trash"
               title={t`Delete role`}
@@ -313,6 +315,11 @@ function EveryoneEditor({ server, onBack }: { server: Server; onBack: () => void
       }
     >
       <PermissionList allow={allow} deny={0n} tri={false} onChange={(a) => setAllow(a)} />
+      <SettingsSection title={t`Manage`}>
+        <RowGroup>
+          <ViewAsRoleRow server={server} roleIds={[]} first />
+        </RowGroup>
+      </SettingsSection>
     </SettingsPage>
   );
 }

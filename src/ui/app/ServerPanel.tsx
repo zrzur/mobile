@@ -18,6 +18,7 @@ import { PinnedRows } from "@/ui/server/PinnedRows";
 import { ServerBadges } from "@/ui/server/ServerBadges";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { ServerStats } from "@/ui/server/ServerStats";
+import { ViewAsBanner } from "@/ui/server/ViewAsBanner";
 import { UnreadCalloutPill } from "@/ui/server/UnreadCallout";
 import { calloutFor, jumpTarget, type UnreadRow, type Visible, visibleRange } from "@/ui/server/calloutLogic";
 import { Button } from "@/ui/kit/Button";
@@ -451,6 +452,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         <SearchField compact value={query} onChange={setQuery} placeholder={t`Search channels`} testID="search-channels" />
         {head.canInvite ? <ToolButton icon="user-plus" label={t`Create invite`} onPress={onInvite} /> : null}
       </View>
+      <ViewAsBanner serverId={serverId} />
       <ServerStats serverId={serverId} />
       <PinnedRows serverId={serverId} />
     </View>
