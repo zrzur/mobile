@@ -10,3 +10,17 @@ describe("pushing the same page twice", () => {
     expect(isRepeatPush("/channel/A", 1, undefined)).toBe(false);
   });
 });
+
+describe("chatPageOf", () => {
+  const { chatPageOf } = jest.requireActual("../navRepeat") as typeof import("../navRepeat");
+  const id = "01KQ6XZ2G0A5B8C3D4E5F6G7H8";
+  it("reads a chat page at its newest messages", () => {
+    expect(chatPageOf({ pathname: "/channel/[id]", params: { id } })).toBe(id);
+    expect(chatPageOf(`/channel/${id}`)).toBe(id);
+  });
+  it("leaves jumps and other pages alone", () => {
+    expect(chatPageOf({ pathname: "/channel/[id]", params: { id, message: id } })).toBeUndefined();
+    expect(chatPageOf({ pathname: "/voice/[id]", params: { id } })).toBeUndefined();
+    expect(chatPageOf("/server/abc")).toBeUndefined();
+  });
+});

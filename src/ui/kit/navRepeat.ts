@@ -9,3 +9,19 @@ export const REPEAT_MS = 1000;
 export function isRepeatPush(key: string, now: number, last: { key: string; at: number } | undefined): boolean {
   return !!last && last.key === key && now - last.at < REPEAT_MS;
 }
+
+/**
+ * The chat page an href opens, when it opens one at its newest messages
+ * (not a jump to a message): `/channel/[id]` as an object or a string.
+ */
+export function chatPageOf(href: unknown): string | undefined {
+  if (typeof href === "string") {
+    const m = /^\/channel\/([0-9A-Z]{26})\/?$/.exec(href);
+    return m?.[1];
+  }
+  if (!href || typeof href !== "object") return undefined;
+  const { pathname, params } = href as { pathname?: unknown; params?: Record<string, unknown> };
+  if (pathname !== "/channel/[id]" || !params || typeof params.id !== "string") return undefined;
+  if (params.message || params.jump) return undefined;
+  return params.id;
+}
