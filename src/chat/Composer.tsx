@@ -673,7 +673,8 @@ export function Composer({
 
   // slash commands: the list while the text is "/" and one word
   const query = !editing ? slashQuery(text) : undefined;
-  const commands = useChannelCommands(client, rules?.shape, query !== undefined || text.startsWith("/") || commandSheet);
+  // loaded once the box has focus, so the list is there when "/" is typed
+  const commands = useChannelCommands(client, rules?.shape, focused || query !== undefined || text.startsWith("/") || commandSheet);
   const mentionTrigger = useMemo(
     () => (focused && query === undefined && selection.start === selection.end ? findTrigger(text, selection.end) : undefined),
     [focused, query, text, selection.start, selection.end],
@@ -886,7 +887,9 @@ export function Composer({
     }
     // the typed "/name" goes; a draft written before opening the sheet stays
     if (text.startsWith("/")) change("");
-    Keyboard.dismiss();
+    // as for the sheets: the form's window takes the keyboard, and on Android the
+    // chat never heard it go (the box stayed up with an empty space under it)
+    holdSpace();
     setPrefill(typed);
     setCommand(c);
   }
@@ -1448,9 +1451,15 @@ export function Composer({
           channel={channel}
           command={command}
           prefill={prefill}
-          onClose={() => setCommand(null)}
+          onClose={() => {
+            setCommand(null);
+            releaseSpace();
+          }}
           onDone={() => {
             setCommand(null);
+            // back to the box, as after a sent message: the keyboard's return also resets
+            // the height Android never reported going (the box floated over an empty space)
+            releaseSpace();
             onSent();
           }}
         />
