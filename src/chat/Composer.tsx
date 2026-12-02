@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { Easing, FadeIn, FadeOut, KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -62,6 +62,18 @@ const riseIn = new Keyframe({
   0: { transform: [{ translateY: 4 }], opacity: 0 },
   100: { transform: [{ translateY: 0 }], opacity: 1 },
 }).duration(160);
+
+/**
+ * The reply and edit bars above the box: they fade in rising 6 px (180 ms)
+ * and fade out (150 ms); reduce motion: a short fade both ways.
+ */
+const barIn = new Keyframe({
+  0: { transform: [{ translateY: 6 }], opacity: 0 },
+  100: { transform: [{ translateY: 0 }], opacity: 1, easing: Easing.out(Easing.cubic) },
+}).duration(180);
+const barOut = FadeOut.duration(150);
+const barFadeIn = FadeIn.duration(120);
+const barFadeOut = FadeOut.duration(120);
 
 /**
  * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
@@ -1278,9 +1290,17 @@ export function Composer({
           />
         ) : null}
         {mode?.kind === "reply" ? (
-          <ReplyBar message={mode.message} mention={mode.mention} self={replySelf} onToggle={onToggleMention} onDismiss={onClearMode} />
+          // keyed by the message: replying to another one swaps the bar with the same fade
+          <Animated.View key={`reply-${mode.message.id}`} entering={reduceMotion ? barFadeIn : barIn} exiting={reduceMotion ? barFadeOut : barOut}>
+            <ReplyBar message={mode.message} mention={mode.mention} self={replySelf} onToggle={onToggleMention} onDismiss={onClearMode} />
+          </Animated.View>
         ) : mode?.kind === "edit" ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}>
+          <Animated.View
+            key="edit"
+            entering={reduceMotion ? barFadeIn : barIn}
+            exiting={reduceMotion ? barFadeOut : barOut}
+            style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
+          >
             <Icon name="pencil-simple" size="md" color={palette.muted} />
             <AText variant="smallLoose" color={palette.fg2} numberOfLines={1} style={{ flex: 1 }}>
               {t`Edit message`}
@@ -1297,7 +1317,7 @@ export function Composer({
             >
               <Icon name="x-circle" size="menu" color={palette.muted} />
             </Pressable>
-          </View>
+          </Animated.View>
         ) : null}
         {showBotCommands && !activeCommand ? (
           <CommandPicker

@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type GestureResponderEvent, I18nManager, Pressable, Text, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useClient } from "@/client/ClientProvider";
@@ -22,7 +22,7 @@ import type { MessageViewerItem } from "@/ui/viewer/AttachmentViewer";
 import { AudioAttachment } from "@/ui/viewer/MediaPlayers";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { haptics } from "@/ui/kit/haptics";
-import { useReduceMotion } from "@/ui/kit/motion";
+import { PRESS_SPRING, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { keepRow, keptRow, useRowMotion } from "@/ui/kit/useMotion";
 import { PressableRow } from "@/ui/kit/Press";
 import { BACK_EDGE } from "@/ui/kit/swipeMath";
@@ -35,7 +35,7 @@ import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./r
 import { TextPreview } from "./rich/TextPreview";
 import { isTextAttachment, textFileUrl } from "./longMessage/textPreview";
 import { MessageBlocks } from "./slots";
-import { PULL_ARMED, PULL_START, pullDistance, rowOffset, SCROLL_SLOP } from "./swipe";
+import { arrowProgress, PULL_MAX, PULL_START, pullArmed, pullSince, pullVelocity, rowOffset, SCROLL_SLOP } from "./swipe";
 import { ReactionEmoji } from "@/chat/reactions/ReactionEmoji";
 import { WhoReactedSheet } from "./reactions/WhoReactedSheet";
 import { SystemLine } from "./SystemLine";
@@ -478,8 +478,12 @@ function SwipeToReply({ enabled, onReply, children }: { enabled: boolean; onRepl
 function ReplyPull({ onReply, children }: { onReply: () => void; children: React.ReactNode }) {
   const { palette } = useTheme();
   const rtl = I18nManager.isRTL;
+  // the drawn pull (px toward the start side), the translation where the
+  // gesture became active, whether letting go replies, and the arrow's pop
   const offset = useSharedValue(0);
+  const startX = useSharedValue(0);
   const armed = useSharedValue(0);
+  const pop = useSharedValue(1);
   const accent = palette.accent;
   const field = palette.field;
   const reduce = useReduceMotion();
@@ -500,30 +504,51 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
       // Arabic) belong to the stack's swipe-back; in Arabic the reply pull
       // goes toward that same edge, so the two would fight there
       hitSlop: rtl ? { right: -BACK_EDGE } : { left: -BACK_EDGE },
+      onActivate: (e: { translationX: number }) => {
+        "worklet";
+        // from here the row follows the finger 1:1 (no jump by the slop)
+        startX.set(e.translationX);
+      },
       onUpdate: (e: { translationX: number }) => {
         "worklet";
-        const pull = pullDistance(e.translationX, rtl);
-        offset.set(rowOffset(pull));
-        const now = pull >= PULL_ARMED ? 1 : 0;
-        if (now && !armed.get()) scheduleOnRN(buzz);
+        const next = rowOffset(pullSince(e.translationX, startX.get(), rtl));
+        offset.set(next);
+        const now = pullArmed(next) ? 1 : 0;
+        if (now && !armed.get()) {
+          // the decision point: one buzz and a small pop of the arrow
+          scheduleOnRN(buzz);
+          if (!reduce) pop.set(withSequence(withTiming(1.18, { duration: 90 }), withSpring(1, PRESS_SPRING)));
+        }
         armed.set(now);
+      },
+      onDeactivate: (e: { velocityX: number; canceled: boolean }) => {
+        "worklet";
+        // a pull another gesture took over (a scroll, the system) never replies
+        if (armed.get() && !e.canceled) scheduleOnRN(reply);
+        armed.set(0);
+        // home with the finger's speed; reduce motion: a short ease
+        offset.set(reduce ? withTiming(0, { duration: 120 }) : withSpring(0, { ...SHEET_SPRING, velocity: pullVelocity(e.velocityX, rtl) }));
       },
       onFinalize: () => {
         "worklet";
-        if (armed.get()) scheduleOnRN(reply);
+        // after onDeactivate (which already sent the row home), or a touch that never became a pull
         armed.set(0);
-        offset.set(withTiming(0, { duration: reduce ? 100 : 160 }));
       },
     };
-  }, [rtl, offset, armed, reply, reduce]);
+  }, [rtl, offset, startX, armed, pop, reply, reduce]);
   const pan = usePanGesture(config);
-  const row = useAnimatedStyle(() => ({ transform: [{ translateX: rtl ? offset.value : -offset.value }] }));
+  // the spring may overshoot home a little: the row never crosses to the other side
+  const row = useAnimatedStyle(() => {
+    const x = Math.min(PULL_MAX, Math.max(0, offset.get()));
+    return { transform: [{ translateX: rtl ? x : -x }] };
+  });
   const mark = useAnimatedStyle(() => {
-    const grow = Math.min(1, offset.value / PULL_ARMED);
+    const grow = arrowProgress(offset.get());
     return {
       opacity: grow,
-      transform: [{ scale: 0.6 + 0.4 * grow }],
-      backgroundColor: armed.value ? accent : field,
+      // reduce motion: the arrow only fades
+      transform: [{ scale: reduce ? 1 : (0.6 + 0.4 * grow) * pop.get() }],
+      backgroundColor: armed.get() ? accent : field,
     };
   });
   return (
