@@ -14,6 +14,7 @@ import { SheetModal } from "@/ui/kit/Sheet";
 import { RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Button } from "@/ui/kit";
+import { Segmented as KitSegmented } from "@/ui/kit/Tabs";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { Avatar } from "@/ui/Avatar";
 import { describeError } from "@/auth/errorText";
@@ -41,58 +42,9 @@ import { ListRow } from "@/ui/kit/ListRow";
 /* Shared pieces (also used by Apps)                                    */
 /* ------------------------------------------------------------------ */
 
-/** The web Segmented: options in one pill row, the chosen one raised */
-export function Segmented<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  disabled,
-  testID,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-  disabled?: boolean;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <View
-      testID={testID}
-      accessibilityRole="radiogroup"
-      accessibilityLabel={label}
-      style={{ flexDirection: "row", alignSelf: "flex-start", padding: 2, gap: 2, borderRadius: radius.card, backgroundColor: palette.field, opacity: disabled ? 0.5 : 1 }}
-    >
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={testID ? `${testID}-${o.value}` : undefined}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: on, disabled }}
-            aria-checked={on}
-            disabled={disabled}
-            onPress={() => onChange(o.value)}
-            style={({ pressed }) => ({
-              minHeight: 44,
-              paddingHorizontal: 16,
-              borderRadius: radius.md,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: on ? palette.tonal : pressed ? palette.navSelected : "transparent",
-            })}
-          >
-            <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2}>
-              {o.label}
-            </AText>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+/** The kit's Segmented, as wide as its words (a choice at the start of a form) */
+export function Segmented<T extends string>(props: { label: string; value: T; options: { value: T; label: string }[]; onChange: (value: T) => void; disabled?: boolean; testID?: string }) {
+  return <KitSegmented {...props} fit />;
 }
 
 /** The web BotLabel: "Bot", "Bot" with a check (verified) or "Official bot" */
@@ -140,29 +92,7 @@ export function NoteRow({ icon, title, description, danger, action }: { icon?: I
 
 /** A row button: the kit's small tonal button, or a text-only danger one (Delete) in the same 44 px box */
 export function RowButton({ label, onPress, disabled, danger, testID }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  if (!danger) return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant="tonal" size="sm" />;
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        paddingHorizontal: 12,
-        borderRadius: radius.md,
-        justifyContent: "center",
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      <AText variant="label" weight="semibold" color={palette.danger}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant={danger ? "ghost" : "tonal"} danger={danger} size="sm" />;
 }
 
 /** A sub-heading inside a section (web: SettingsSection title) */

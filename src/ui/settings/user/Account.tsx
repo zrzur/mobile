@@ -37,7 +37,6 @@ import {
 import { DialogSheet, useMfaTicket } from "../MfaFlow";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
-import { OutlinedButton } from "./profile-parts";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
@@ -66,8 +65,8 @@ type LooseApi = {
 type ButtonKind = "tonal" | "primary" | "outlined" | "danger" | "text";
 
 /**
- * The web's small row buttons: the kit Button (sm: a 36 px face in a 44 px
- * tap box); outlined has no kit variant and uses the shared OutlinedButton.
+ * The web's small row buttons: the kit Button (sm: a 32 px face in a 44 px
+ * tap box).
  */
 export function RowButton({
   label,
@@ -86,8 +85,7 @@ export function RowButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  if (kind === "outlined") return <OutlinedButton label={label} onPress={onPress} icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
-  return <Button label={label} onPress={onPress} variant={kind === "text" ? "ghost" : kind} size="sm" icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
+  return <Button label={label} onPress={onPress} variant={kind === "outlined" ? "outline" : kind} size="sm" icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /**

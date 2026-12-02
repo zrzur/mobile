@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useState } from "react";
-import { type GestureResponderEvent, type LayoutChangeEvent, Pressable, View } from "react-native";
+import { type GestureResponderEvent, type LayoutChangeEvent, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { snap } from "./userPrefs";
-import { haptics } from "@/ui/kit/haptics";
+
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
 import { Pill as KitPill } from "@/ui/kit/Pill";
@@ -19,42 +19,8 @@ import { Loading, LoadError } from "@/ui/kit/States";
  * data, Voice). They follow the phone look of src/ui/settings/parts.tsx.
  */
 
-/**
- * SettingsTabs (web): words in a row 24 apart over a hairline; the open tab
- * is primary text with a 2 px accent line under it. Each tab is a 44 px tap box.
- */
-export function Tabs<T extends string>({ label, value, tabs, onChange }: { label: string; value: T; tabs: { id: T; title: string }[]; onChange: (id: T) => void }) {
-  const { palette } = useTheme();
-  return (
-    <View accessibilityRole="tablist" accessibilityLabel={label} style={{ flexDirection: "row", gap: 24, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>
-      {tabs.map((tab) => {
-        const on = tab.id === value;
-        return (
-          <Pressable
-            key={tab.id}
-            testID={`tab-${tab.id}`}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
-            aria-selected={on}
-            onPress={() => {
-              if (!on) haptics.selection();
-              onChange(tab.id);
-            }}
-            style={{ minHeight: 44, minWidth: 44, justifyContent: "flex-end", marginBottom: -1 }}
-          >
-            {({ pressed }) => (
-              <View style={{ paddingBottom: 8, borderBottomWidth: 2, borderBottomColor: on ? palette.accent : "transparent" }}>
-                <AText variant="body" weight={on ? "semibold" : "medium"} color={on || pressed ? palette.fg : palette.muted} numberOfLines={1}>
-                  {tab.title}
-                </AText>
-              </View>
-            )}
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
+// the one look of tabs and segmented choices lives in the kit
+export { Segmented, Tabs } from "@/ui/kit/Tabs";
 
 /** A row with icon, title, description and a caret (or an external-link mark) */
 export function NavRow({
@@ -89,55 +55,6 @@ export function InfoRow({ icon, text, first }: { icon: IconName; text: string; f
 /** A small status pill */
 export function Pill({ children, tone }: { children: string; tone?: "accent" | "ok" | "warn" | "danger" }) {
   return <KitPill label={children} tone={tone === "ok" ? "success" : tone === "warn" ? "warning" : (tone ?? "neutral")} />;
-}
-
-/** A segmented radio group (Dark | Light | System) */
-export function Segmented<T extends string>({ label, value, options, onChange, disabled }: { label: string; value: T; options: { value: T; label: string; icon?: IconName }[]; onChange: (v: T) => void; disabled?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    // web Segmented: a soft field track with a hairline; the choice is raised out of it
-    // (tonal, primary text). Each option keeps a 44 px tap box with a 36 px face inside.
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: "row", borderRadius: radius.card, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field, opacity: disabled ? 0.5 : 1 }}>
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={`segment-${o.value}`}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: on, disabled }}
-            aria-checked={on}
-            disabled={disabled}
-            onPress={() => onChange(o.value)}
-            style={{ flex: 1, minHeight: 44, minWidth: 44, padding: 4 }}
-          >
-            {({ pressed }) => (
-              <View
-                style={{
-                  flex: 1,
-                  minHeight: 36,
-                  borderRadius: radius.row,
-                  paddingHorizontal: 8,
-                  flexDirection: "row",
-                  gap: 8,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderWidth: 1,
-                  borderColor: on ? palette.tonalBorder : "transparent",
-                  backgroundColor: on ? palette.tonal : pressed ? palette.navHover : "transparent",
-                }}
-              >
-                {o.icon ? <Icon name={o.icon} size="md" color={on ? palette.fg : palette.iconMuted} /> : null}
-                <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2} numberOfLines={1} style={{ flexShrink: 1 }}>
-                  {o.label}
-                </AText>
-              </View>
-            )}
-          </Pressable>
-        );
-      })}
-    </View>
-  );
 }
 
 /** A row whose control sits under the text (segmented groups, sliders) */

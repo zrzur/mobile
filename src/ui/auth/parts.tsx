@@ -78,31 +78,8 @@ export function AuthButton({
 /** ← Back (or another label): transparent, fg-secondary */
 /** A quiet text button; a back arrow unless another icon is given */
 export function BackButton({ label, onPress, icon = "arrow-left", testID }: { label?: string; onPress: () => void; icon?: IconName; testID?: string }) {
-  const { palette } = useTheme();
   const { t } = useLingui();
-  const text = label ?? t`Back`;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={text}
-      onPress={onPress}
-      testID={testID}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        paddingHorizontal: 12,
-        borderRadius: RADIUS,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg2} />
-      <AText variant="body" weight="medium" color={palette.fg2}>
-        {text}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label ?? t`Back`} onPress={onPress} variant="ghost" icon={icon} testID={testID} />;
 }
 
 /** [Back] + the primary button filling the rest */

@@ -1,14 +1,13 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { ChromeScale } from "@/ui/kit/fontScale";
 
 import { Tabs } from "./userParts";
 import { radius } from "@/theme/tokens";
@@ -51,45 +50,7 @@ export function OutlinedButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  const { palette } = useTheme();
-  const colour = danger ? palette.danger : palette.fg;
-  // the kit Button has no outlined variant: same metrics here (a 36 px face in a 44 px tap box)
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
-      disabled={disabled || busy}
-      onPress={onPress}
-      style={{ minHeight: 44, minWidth: 44, justifyContent: "center", opacity: disabled ? 0.5 : 1 }}
-    >
-      {({ pressed }) => (
-        <ChromeScale>
-          <View
-            style={{
-              minHeight: 36,
-              paddingHorizontal: 12,
-              borderRadius: radius.md,
-              borderWidth: 1,
-              borderColor: palette.outlineBorder,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              backgroundColor: pressed && !disabled && !busy ? palette.navHover : "transparent",
-              transform: [{ scale: pressed && !disabled && !busy ? 0.98 : 1 }],
-            }}
-          >
-            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size="md" color={colour} /> : null}
-            <AText variant="label" weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {label}
-            </AText>
-          </View>
-        </ChromeScale>
-      )}
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} variant="outline" size="sm" danger={danger} icon={icon} disabled={disabled} status={busy ? "submitting" : "ready"} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /** Text sm button (web variant "text") */
@@ -110,35 +71,7 @@ export function TextButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  const { palette } = useTheme();
-  const colour = danger ? palette.danger : palette.accentText;
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        minWidth: 44,
-        paddingHorizontal: 8,
-        borderRadius: radius.md,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      {icon ? <Icon name={icon} size="md" color={colour} /> : null}
-      <AText variant="label" weight="semibold" color={colour}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} variant="text" size="sm" danger={danger} icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /** Danger-filled sm button (web variant "error") */

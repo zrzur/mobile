@@ -17,9 +17,10 @@ import { CountBadge, ScreenHeader, SearchField, Sheet, ToolButton } from "@/ui/a
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { Chip } from "@/ui/kit/Chip";
 import { IconButton } from "@/ui/kit/IconButton";
 import { EmptyState, NoteBox } from "@/ui/kit/States";
-import { ChromeScale } from "@/ui/kit/fontScale";
+
 import { type FriendPerson, type FriendTab, errorType, friendGroups, isUserId, statusLine } from "@/ui/profile/logic";
 import { type Mood, MOODS } from "@/ui/profile/moods";
 import { ProfileAvatar } from "@/ui/profile/parts";
@@ -207,39 +208,6 @@ function Empty({ mood, title, description, action, onAction }: { mood: Mood; tit
   );
 }
 
-/** A filter chip with an optional count (kit Chip metrics; the kit Chip has no count slot) */
-function TabChip({ label, selected, count, onPress, testID }: { label: string; selected: boolean; count?: number; onPress: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="tab"
-      accessibilityLabel={label}
-      accessibilityState={{ selected }}
-      aria-selected={selected}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        minWidth: 44,
-        paddingHorizontal: 16,
-        borderRadius: radius.full,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        backgroundColor: selected ? palette.navSelected : pressed ? palette.navHover : palette.field,
-      })}
-    >
-      <ChromeScale>
-        <AText variant="label" weight={selected ? "semibold" : "medium"} color={selected ? palette.fg : palette.fg2} numberOfLines={1}>
-          {label}
-        </AText>
-        {count ? <CountBadge count={count} /> : null}
-      </ChromeScale>
-    </Pressable>
-  );
-}
-
 /** Friends: online, all, pending (incoming, outgoing), blocked; search; add by username */
 export default function Friends() {
   const { add, profile } = useLocalSearchParams<{ add?: string; profile?: string }>();
@@ -332,7 +300,7 @@ export default function Friends() {
           contentContainerStyle={{ gap: 4, paddingHorizontal: 16 }}
         >
           {tabs.map(([value, label]) => (
-            <TabChip key={value} testID={`friends-tab-${value}`} label={label} selected={tab === value} count={value === "pending" ? pending : undefined} onPress={() => setTab(value)} />
+            <Chip key={value} tab testID={`friends-tab-${value}`} label={label} selected={tab === value} end={value === "pending" && pending ? <CountBadge count={pending} /> : null} onPress={() => setTab(value)} />
           ))}
         </ScrollView>
         <View style={{ flexDirection: "row", marginHorizontal: 16 }}>

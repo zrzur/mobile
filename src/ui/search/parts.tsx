@@ -17,60 +17,8 @@ import { radius } from "@/theme/tokens";
  * screen (web: Segmented, the phone filter chips, the empty states).
  */
 
-/** Equal choices in one 44 px row (web: Segmented on a phone) */
-export function Segmented<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  testID,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; label: string; icon?: IconName }[];
-  onChange: (value: T) => void;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <View
-      testID={testID}
-      accessibilityRole="radiogroup"
-      accessibilityLabel={label}
-      style={{ flexDirection: "row", padding: 4, gap: 4, borderRadius: radius.card, backgroundColor: palette.field }}
-    >
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={testID ? `${testID}-${o.value}` : undefined}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: on }}
-            aria-checked={on}
-            onPress={() => onChange(o.value)}
-            style={({ pressed }) => ({
-              flex: 1,
-              minHeight: 44,
-              borderRadius: radius.row,
-              paddingHorizontal: 8,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              backgroundColor: on ? palette.navSelected : pressed ? palette.navHover : "transparent",
-            })}
-          >
-            {o.icon ? <Icon name={o.icon} size="md" color={on ? palette.fg : palette.fg2} /> : null}
-            <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2} numberOfLines={1}>
-              {o.label}
-            </AText>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
+// equal choices in one 44 px row: the kit's one segmented control
+export { Segmented } from "@/ui/kit/Tabs";
 
 /**
  * A tag or filter that can be switched on and off (web: ForumTag Tag, filter

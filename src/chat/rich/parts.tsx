@@ -1,18 +1,14 @@
-import { useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
-import {
-  Pressable,
-  type StyleProp,
-  Text,
-  type TextProps,
-  type TextStyle,
-} from "react-native";
 
-import { type Weight, fontFamily } from "@/theme/fonts";
-import { useTheme } from "@/theme/ThemeProvider";
+import type { ReactNode } from "react";
+import {type StyleProp, type TextProps, type TextStyle} from "react-native";
+
+import { type Weight } from "@/theme/fonts";
+
+import { Button } from "@/ui/kit/Button";
+import { AText } from "@/ui/kit/Text";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
-import { type TypeToken, radius, type as typeScale } from "@/theme/tokens";
+import { type TypeToken, radius } from "@/theme/tokens";
 
 /** `#RRGGBB` with an alpha, for the web's color-mix() tints */
 export function withAlpha(hex: string, alpha: number): string {
@@ -38,21 +34,14 @@ export function useRoom(max = 420) {
 }
 
 /**
- * Text in the web's sizes with the app font. `dir` sets the writing
+ * The kit's AText with a writing direction of its own: `dir` sets the
  * direction of a card's own words; without it the app language decides.
  */
 export function RText({
-  variant = "body",
-  size: sizeOverride,
-  line: lineOverride,
-  weight = "regular",
-  color,
   dir,
   style,
-  children,
   ...rest
 }: {
-  /** a step of the type scale (src/theme/tokens.ts) */
   variant?: TypeToken;
   size?: number;
   line?: number;
@@ -62,28 +51,7 @@ export function RText({
   style?: StyleProp<TextStyle>;
   children: ReactNode;
 } & Omit<TextProps, "style">) {
-  const { i18n } = useLingui();
-  const size = sizeOverride ?? typeScale[variant].size;
-  const line = lineOverride ?? typeScale[variant].line;
-  const rtl = dir ? dir === "rtl" : i18n.locale === "ar";
-  return (
-    <Text
-      {...rest}
-      style={[
-        {
-          fontFamily: fontFamily(i18n.locale, weight),
-          fontSize: size,
-          lineHeight: line + (i18n.locale === "ar" ? 2 : 0),
-          color,
-          writingDirection: rtl ? "rtl" : "ltr",
-          textAlign: dir ? (rtl ? "right" : "left") : "auto",
-        },
-        style,
-      ]}
-    >
-      {children}
-    </Text>
-  );
+  return <AText {...rest} style={[dir ? { writingDirection: dir, textAlign: dir === "rtl" ? "right" : "left" } : null, style]} />;
 }
 
 /**
@@ -130,28 +98,5 @@ export function SheetButton({
   disabled?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flex: 1,
-        minHeight: 44,
-        borderRadius: radius.md,
-        alignItems: "center",
-        justifyContent: "center",
-        paddingHorizontal: 16,
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: primary ? (pressed ? palette.accentPressed : palette.accent) : pressed ? palette.tonalHover : palette.tonal,
-      })}
-    >
-      <RText variant="bodyTight" weight="semibold" color={primary ? palette.onAccent : palette.fg}>
-        {label}
-      </RText>
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} variant={primary ? "primary" : "tonal"} disabled={disabled} grow testID={testID} />;
 }

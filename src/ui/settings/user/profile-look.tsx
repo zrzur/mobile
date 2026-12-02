@@ -20,6 +20,7 @@ import { communityStillUrl } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { colourKind } from "./profile-logic";
 import { TextButton } from "./profile-parts";
+import { Chip as KitChip } from "@/ui/kit/Chip";
 import { radius } from "@/theme/tokens";
 import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
@@ -233,23 +234,9 @@ function Swatch({ colours, on, onPress, label }: { colours: string[]; on: boolea
   );
 }
 
+/** A choice in a row of chips: the kit Chip as a radio */
 function Chip({ label, on, onPress, icon, testID }: { label: string; on: boolean; onPress: () => void; icon?: IconName; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="radio"
-      accessibilityState={{ checked: on }}
-      aria-checked={on}
-      onPress={onPress}
-      style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.full, flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 1, borderColor: on ? palette.accent : "transparent" }}
-    >
-      {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
-      <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <KitChip radio label={label} selected={on} onPress={onPress} icon={icon} testID={testID} />;
 }
 
 /** Dialog "Display name style": font grid, colour mode, swatches */
