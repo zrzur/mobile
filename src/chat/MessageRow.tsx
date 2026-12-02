@@ -646,6 +646,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const name = (
     <InkName
       under={ink.under}
+      gradient={ink.colours}
       autoDir
       variant="label"
       weight="medium"

@@ -7,7 +7,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useId, useMemo, useState } from "react";
 import {
   I18nManager,
   type LayoutChangeEvent,
@@ -17,9 +17,11 @@ import {
   View,
   type ViewStyle,
 } from "react-native";
+import MaskedViewBase from "@react-native-masked-view/masked-view";
 import Svg, {
   Defs,
   G,
+  LinearGradient,
   Path,
   RadialGradient,
   Rect,
@@ -312,14 +314,18 @@ export const nameColour = (style: UserStyle | undefined, fallback: string) =>
  */
 export function InkName({
   under,
+  gradient,
   style,
   containerStyle,
   ...props
 }: React.ComponentProps<typeof AText> & {
   under?: TextStyle;
+  /** two or more colours painted across the letters (a gradient or spectrum name) */
+  gradient?: string[];
   containerStyle?: StyleProp<ViewStyle>;
 }) {
-  if (!under) return <AText {...props} style={style} />;
+  const front = gradient && gradient.length >= 2 ? <GradientText colours={gradient} {...props} style={style} /> : <AText {...props} style={style} />;
+  if (!under) return front;
   return (
     <View style={containerStyle ?? { flexShrink: 1, minWidth: 0 }}>
       <AText
@@ -333,8 +339,45 @@ export function InkName({
         pointerEvents="none"
         style={[style, under, UNDER_LAYER]}
       />
-      <AText {...props} style={style} />
+      {front}
     </View>
+  );
+}
+
+/** The masked view's class typings predate React 19's; it takes these props */
+const MaskedView = MaskedViewBase as unknown as React.ComponentType<{ style?: StyleProp<ViewStyle>; maskElement: React.ReactElement; children?: React.ReactNode }>;
+
+/**
+ * Text painted with a left-to-right gradient (web: a name's colours with
+ * background-clip: text). The letters are a mask over the colours; a clear
+ * copy under the mask gives the size and takes the touches.
+ */
+export function GradientText({ colours, style, children, ...props }: React.ComponentProps<typeof AText> & { colours: string[] }) {
+  const id = `ink${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const rtl = I18nManager.isRTL;
+  return (
+    <MaskedView
+      style={{ flexShrink: 1, minWidth: 0 }}
+      maskElement={
+        <AText {...props} onPress={undefined} onLongPress={undefined} testID={undefined} style={[style, { textShadowRadius: 0, textShadowColor: "transparent" }]}>
+          {children}
+        </AText>
+      }
+    >
+      <AText {...props} style={[style, { opacity: 0 }]}>
+        {children}
+      </AText>
+      <Svg style={StyleSheet.absoluteFill} pointerEvents="none" width="100%" height="100%" preserveAspectRatio="none">
+        <Defs>
+          <LinearGradient id={id} x1={rtl ? "1" : "0"} y1="0" x2={rtl ? "0" : "1"} y2="0">
+            {colours.map((c, i) => (
+              <Stop key={i} offset={colours.length === 1 ? 0 : i / (colours.length - 1)} stopColor={c} />
+            ))}
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+      </Svg>
+    </MaskedView>
   );
 }
 

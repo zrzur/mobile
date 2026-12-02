@@ -20,6 +20,7 @@
     "@livekit/react-native-expo-plugin": "^1.2.0",
     "@livekit/react-native-webrtc": "^150.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
+    "@react-native-masked-view/masked-view": "0.3.2",
     "@shopify/flash-list": "2.3.2",
     "@solid-primitives/map": "^0.7.4",
     "@solid-primitives/set": "^0.7.4",

@@ -143,6 +143,7 @@ function YouHeader({ user, onEdit }: { user: User; onEdit: () => void }) {
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexShrink: 1, minWidth: 0 }}>
               <InkName
                 under={look.under}
+                gradient={look.colours}
                 autoDir
                 testID="you-name"
                 variant="subheadingTight"

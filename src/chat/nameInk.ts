@@ -62,7 +62,7 @@ function darken(colour: string, share: number) {
  * stacks behind it (a halo's far glow, a lift's soft drop, an edge's
  * outline), drawn by a copy of the name laid behind (see `InkName`).
  */
-export type AuthorInk = { color: string; effect?: TextStyle; under?: TextStyle };
+export type AuthorInk = { color: string; effect?: TextStyle; under?: TextStyle; colours?: string[] };
 
 export type NameEffect = (typeof NAME_EFFECTS)[number];
 
@@ -126,7 +126,9 @@ export function authorInk(role: string | null | undefined, style: UserStyle | un
   const chosen = (style?.name_colour ?? []).filter((c) => HEX.test(c));
   const list = ink ? [] : dark ? chosen : chosen.map(nameColourForLight);
   const color = ink ?? list[0] ?? fallback;
-  return withEffect(color, nameEffectOf(style), { glow: color, shine: ink ?? chosen[0] ?? fallback, ring: list[1], light: !dark });
+  const out = withEffect(color, nameEffectOf(style), { glow: color, shine: ink ?? chosen[0] ?? fallback, ring: list[1], light: !dark });
+  // a gradient or spectrum is painted across the letters (web: background-clip text); a role colour wins
+  return list.length >= 2 ? { ...out, colours: list } : out;
 }
 
 /**
@@ -143,7 +145,8 @@ export function profileNameInk(style: UserStyle | undefined, surface: { themed?:
   const shades = chosen.map((c) => readableNameColour(c, surface.themed!));
   const reads = shades.every((s): s is string => !!s);
   const color = reads ? (shades[0] ?? surface.ink) : surface.ink;
-  return withEffect(color, nameEffectOf(style), { glow: color, shine: color, ring: reads ? shades[1] : undefined, light: false });
+  const out = withEffect(color, nameEffectOf(style), { glow: color, shine: color, ring: reads ? shades[1] : undefined, light: false });
+  return reads && shades.length >= 2 ? { ...out, colours: shades as string[] } : out;
 }
 
 /**
