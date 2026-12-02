@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { FadeOut, KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, Button, haptics, Icon, type IconName, useAppear, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, type IconName, MOTION_MS, useAppear, useReduceMotion } from "@/ui/kit";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -63,11 +63,26 @@ const riseIn = new Keyframe({
   100: { transform: [{ translateY: 0 }], opacity: 1 },
 }).duration(160);
 
+/** The "+" of the add panel: it turns 45° into a "×" while the panel is open (180 ms; reduce motion: at once) */
+function PlusTurn({ open, color }: { open: boolean; color: string }) {
+  const reduce = useReduceMotion();
+  const turn = useSharedValue(open ? 45 : 0);
+  useEffect(() => {
+    turn.set(reduce ? (open ? 45 : 0) : withTiming(open ? 45 : 0, { duration: MOTION_MS.enter }));
+  }, [open, reduce, turn]);
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }] }));
+  return (
+    <Animated.View style={style}>
+      <Icon name="plus" size="xl" color={color} />
+    </Animated.View>
+  );
+}
+
 /**
  * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
  * with the accent only when there is something to send; it presses to 0.9
  * (100 ms) and on send the plane flies off up and forward, then comes back
- * from the other side (280 ms; mirrored in Arabic). Reduce motion: still.
+ * from the other side (250 ms; mirrored in Arabic). Reduce motion: still.
  */
 function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: boolean; saving: boolean; sendOn: boolean; disabled: boolean; onSend: () => void }) {
   const { t } = useLingui();
@@ -82,9 +97,9 @@ function SendButton({ editing, saving, sendOn, disabled, onSend }: { editing: bo
   const fly = () => {
     if (reduce || editing) return;
     const ahead = isRTL() ? -5 : 5;
-    x.set(withSequence(withTiming(ahead, { duration: 112 }), withTiming(-ahead, { duration: 0 }), withTiming(0, { duration: 168 })));
-    y.set(withSequence(withTiming(-5, { duration: 112 }), withTiming(5, { duration: 0 }), withTiming(0, { duration: 168 })));
-    fade.set(withSequence(withTiming(0, { duration: 112 }), withTiming(1, { duration: 168 })));
+    x.set(withSequence(withTiming(ahead, { duration: 100 }), withTiming(-ahead, { duration: 0 }), withTiming(0, { duration: 150 })));
+    y.set(withSequence(withTiming(-5, { duration: 100 }), withTiming(5, { duration: 0 }), withTiming(0, { duration: 150 })));
+    fade.set(withSequence(withTiming(0, { duration: 100 }), withTiming(1, { duration: 150 })));
   };
   return (
     <Pressable
@@ -266,6 +281,7 @@ export function ComposerInfo({ channel, onToast }: { channel: Channel | undefine
       {people.length ? (
         <Animated.View
           entering={reduce ? undefined : riseIn}
+          exiting={reduce ? undefined : FadeOut.duration(MOTION_MS.exit)}
           style={{ flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 8 }}
           accessibilityLiveRegion="polite"
           testID="typing-line"
@@ -1271,13 +1287,15 @@ export function Composer({
     <View>
       <View style={{ paddingHorizontal: 12, paddingBottom: 8, gap: 8 }}>
         {files.length ? (
-          <FileStrip
-            files={files}
-            max={maxFiles}
-            onRemove={(id) => setFiles((list) => list.filter((f) => f.id !== id))}
-            onSpoiler={(id) => setFiles((list) => list.map((f) => (f.id === id ? { ...f, spoiler: !f.spoiler } : f)))}
-            onAdd={rules?.upload ? () => void pickFiles() : undefined}
-          />
+          <Animated.View entering={bar.entering} exiting={bar.exiting}>
+            <FileStrip
+              files={files}
+              max={maxFiles}
+              onRemove={(id) => setFiles((list) => list.filter((f) => f.id !== id))}
+              onSpoiler={(id) => setFiles((list) => list.map((f) => (f.id === id ? { ...f, spoiler: !f.spoiler } : f)))}
+              onAdd={rules?.upload ? () => void pickFiles() : undefined}
+            />
+          </Animated.View>
         ) : null}
         {mode?.kind === "reply" ? (
           // keyed by the message: replying to another one swaps the bar with the same fade
@@ -1343,7 +1361,7 @@ export function Composer({
         {trigger && !barList && !(activeCommand && trigger === builtinTrigger) && !(builtinsInPicker && trigger === builtinTrigger) ? <Suggestions channel={channel} trigger={trigger} onPick={pickSuggestion} /> : null}
         {accessory}
         {showPasteChip ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+          <Animated.View entering={bar.entering} exiting={bar.exiting} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
             <Pressable
               testID="composer-paste-image"
               accessibilityRole="button"
@@ -1358,7 +1376,7 @@ export function Composer({
             <Pressable accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={() => setPasteHidden(true)} style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
               <Icon name="x" size="sm" color={palette.muted} />
             </Pressable>
-          </View>
+          </Animated.View>
         ) : null}
         {tooLong ? (
           <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
@@ -1430,9 +1448,9 @@ export function Composer({
                         input.current?.focus();
                       } else openPanel();
                     }}
-                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", transform: [{ rotate: adding ? "45deg" : "0deg" }] }}
+                    style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                   >
-                    <Icon name="plus" size="xl" color={palette.iconMuted} />
+                    <PlusTurn open={adding} color={palette.iconMuted} />
                   </Pressable>
                 ) : (
                   <View style={{ width: 8 }} />

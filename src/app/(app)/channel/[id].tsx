@@ -3,8 +3,8 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, I18nManager, Pressable, useWindowDimensions, View } from "react-native";
-import Animated, { Easing, FadeIn, Keyframe } from "react-native-reanimated";
+import { ActivityIndicator, I18nManager, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import Animated, { Easing, FadeIn, FadeOut, Keyframe } from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -60,14 +60,15 @@ import { JumpToPresent } from "@/chat/JumpToPresent";
 import { FlockDots } from "@/chat/FlockDots";
 import { withAlpha } from "@/chat/rich/parts";
 import { useNow } from "@/ui/events/useNow";
-import { useReduceMotion } from "@/ui/kit/motion";
+import { FADE_MS, MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
+import { useAppear } from "@/ui/kit/appear";
 import { relativeTime } from "@/ui/settings/user/sessions-logic";
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 /**
  * "New" divider where the reader left off (web: MessageDivider unread): the
- * accent line draws itself out from the word (360 ms) and the word fades in
- * after 120 ms. Reduce motion: drawn at once.
+ * accent line draws itself out from the word (250 ms; the web takes 360) and
+ * the word fades in after 80 ms. Reduce motion: drawn at once.
  */
 function UnreadDivider() {
   const { palette } = useTheme();
@@ -79,7 +80,7 @@ function UnreadDivider() {
         entering={reduce ? undefined : lineGrow}
         style={{ flex: 1, height: 1, backgroundColor: palette.accent, transformOrigin: I18nManager.isRTL ? "left" : "right" }}
       />
-      <Animated.View entering={reduce ? undefined : FadeIn.delay(120).duration(300)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+      <Animated.View entering={reduce ? undefined : FadeIn.delay(80).duration(200)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
         <FlockDots color={palette.accentText} />
         <AText variant="caption" weight="semibold" color={palette.accentText}>
           <Trans>New</Trans>
@@ -89,11 +90,11 @@ function UnreadDivider() {
   );
 }
 
-/** web zLineGrow: scaleX 0 → 1 in 360 ms, cubic-bezier(.2,0,0,1) */
+/** web zLineGrow: scaleX 0 → 1, cubic-bezier(.2,0,0,1) (250 ms here, 360 on the web) */
 const lineGrow = new Keyframe({
   0: { transform: [{ scaleX: 0 }] },
   100: { transform: [{ scaleX: 1 }], easing: Easing.bezier(0.2, 0, 0, 1) },
-}).duration(360);
+}).duration(250);
 
 /** web zDropIn: down from above its own height, 220 ms */
 const dropIn = new Keyframe({
@@ -116,7 +117,12 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
   const ago = Number.isFinite(at) ? relativeTime(at, now, intlLocale(i18n.locale)) : undefined;
   const line = withAlpha(palette.onAccent, 0.35);
   return (
-    <Animated.View entering={reduce ? undefined : dropIn} testID="new-messages-bar" style={{ flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent, zIndex: 2, elevation: 2 }}>
+    <Animated.View
+      entering={reduce ? FadeIn.duration(FADE_MS) : dropIn}
+      exiting={FadeOut.duration(reduce ? FADE_MS : MOTION_MS.exit)}
+      testID="new-messages-bar"
+      style={{ position: "absolute", top: 0, start: 0, end: 0, flexDirection: "row", alignItems: "stretch", backgroundColor: palette.accent, zIndex: 2, elevation: 2 }}
+    >
       <Pressable
         testID="new-messages-jump"
         accessibilityRole="button"
@@ -374,6 +380,10 @@ export default function ChannelScreen() {
   const placeholder = head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
   const unseen = away ? countNewer(ids, seen) : 0;
   const selecting = !!selection;
+  // the "New messages" strip over the top of the list (not while jump-to-present shows)
+  const showNewBar = !!lastRead.id && !selecting && !(away || !atEnd);
+  // bars and buttons over the list come and go by the kit's rules
+  const appear = useAppear();
 
   const extraData = useMemo(() => ({ highlight, selection, selecting }), [highlight, selection, selecting]);
   // the newest row on screen means at the bottom, whatever the last scroll event said: a long
@@ -491,10 +501,6 @@ export default function ChannelScreen() {
           <View style={{ flex: 1, minWidth: 0 }} onLayout={pane.onLayout}>
           <TicketBar channelId={id} />
           <AgeGate channelId={id}>
-          {/* hidden while the jump-to-present button shows (web: main:has([data-jump-to-present])) */}
-          {lastRead.id && !selecting && !(away || !atEnd) ? (
-            <NewMessagesBar lastId={lastRead.id} onJump={() => void jump(lastRead.id!)} onDismiss={() => setLastRead({ known: true })} />
-          ) : null}
 
           <VisibleRowsProvider rows={visibleRows}>
           {/* clipped at its top edge: a card scrolled up went over the New messages bar */}
@@ -637,24 +643,34 @@ export default function ChannelScreen() {
                 }}
               />
             )}
+            {/* over the top of the list, not above it: coming and going it never moves the rows
+                (hidden while the jump-to-present button shows, web: main:has([data-jump-to-present])) */}
+            {showNewBar ? <NewMessagesBar lastId={lastRead.id!} onJump={() => void jump(lastRead.id!)} onDismiss={() => setLastRead({ known: true })} /> : null}
             {loadingOlder ? (
               // older messages on their way: a small spinner over the top of the list (Discord),
               // not a placeholder inside it that would move the rows when the page lands
-              <View
+              <Animated.View
+                entering={appear.entering}
+                exiting={appear.exiting}
                 testID="history-older"
                 pointerEvents="none"
                 accessibilityLabel={t`Loading older messages`}
-                style={{ position: "absolute", top: 10, alignSelf: "center", width: 36, height: 36, borderRadius: radius.full, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.popoverBorder, alignItems: "center", justifyContent: "center" }}
+                style={{ position: "absolute", top: showNewBar ? 54 : 10, alignSelf: "center", width: 36, height: 36, borderRadius: radius.full, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.popoverBorder, alignItems: "center", justifyContent: "center" }}
               >
                 <ActivityIndicator size="small" color={palette.accent} />
-              </View>
+              </Animated.View>
             ) : null}
-            {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} /> : null}
+            {away || !atEnd ? (
+              <Animated.View entering={appear.entering} exiting={appear.exiting} pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+                <JumpToPresent unseen={unseen} onPress={() => void toPresent()} />
+              </Animated.View>
+            ) : null}
             <ChatToast />
           </View>
           </VisibleRowsProvider>
 
           {selection ? (
+            <Animated.View entering={appear.entering} exiting={appear.exiting}>
             <SelectionBar
               count={selection.ids.size}
               full={selection.full}
@@ -663,6 +679,7 @@ export default function ChannelScreen() {
               onCancel={() => setSelection(null)}
               onDelete={() => setConfirmBulk(Date.now())}
             />
+            </Animated.View>
           ) : (
             <>
               {channel && messageRequest && !head?.official ? <MessageRequestBar channel={channel} /> : null}

@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { RecordingPresets, requestRecordingPermissionsAsync, useAudioRecorder } from "expo-audio";
 import { File } from "expo-file-system";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AccessibilityInfo, Animated, AppState, Linking, Pressable, View } from "react-native";
+import { Animated, AppState, Linking, Pressable, View } from "react-native";
 import Reanimated, { FadeIn, interpolate, makeMutable, useAnimatedStyle } from "react-native-reanimated";
 
 import { callActive, playback, prepareAudio } from "@/media/playback";
@@ -153,30 +153,27 @@ function withVoiceName(uri: string): string {
 
 function Dot({ paused }: { paused: boolean }) {
   const { palette } = useTheme();
+  // the app's own setting (Reduce, Full, or the device's), as everywhere else
+  const reduce = useReduceMotion();
   const [opacity] = useState(() => new Animated.Value(1));
   useEffect(() => {
     if (paused) {
       opacity.setValue(0.5);
       return;
     }
-    let loop: Animated.CompositeAnimation | undefined;
-    let alive = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
-      if (!alive || reduce) return;
-      loop = Animated.loop(
-        Animated.sequence([
-          Animated.timing(opacity, { toValue: 0.35, duration: 600, useNativeDriver: true }),
-          Animated.timing(opacity, { toValue: 1, duration: 600, useNativeDriver: true }),
-        ]),
-      );
-      loop.start();
-    });
+    if (reduce) return;
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 0.35, duration: 600, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 1, duration: 600, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
     return () => {
-      alive = false;
-      loop?.stop();
+      loop.stop();
       opacity.setValue(1);
     };
-  }, [paused, opacity]);
+  }, [paused, reduce, opacity]);
   return <Animated.View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.danger, opacity }} />;
 }
 
