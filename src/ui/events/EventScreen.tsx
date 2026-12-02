@@ -29,7 +29,9 @@ import { useNow } from "./useNow";
 import { cancelEvent, deleteEvent, eventAction, fetchAttendees, fetchEvent, setEventMuted, useOrganiser, useRsvp, useServerEvent } from "./eventsStore";
 import type { Attendee, AttendeeFilter, ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
-import { copyToClipboard } from "@/ui/kit/share";
+import { copyToClipboard, shareTextFile } from "@/ui/kit/share";
+import { showToast } from "@/chat/overlays";
+import { eventIcs, icsFileName } from "./eventIcs";
 import { radius } from "@/theme/tokens";
 
 function Section({ title, children, testID }: { title?: string; children: ReactNode; testID?: string }) {
@@ -305,6 +307,19 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
                 });
               }}
             />
+            {upcoming ? (
+              <GroupRow
+                testID="event-calendar"
+                icon="calendar"
+                label={t`Add to my calendar`}
+                onPress={() => {
+                  // web addToCalendar: the event as a calendar file, opened by the phone's calendar
+                  void shareTextFile(eventIcs(event, place.name, link()), icsFileName(event.title), "text/calendar", "public.calendar-event").then((ok) => {
+                    if (!ok) showToast(t`Couldn't open the calendar file.`);
+                  });
+                }}
+              />
+            ) : null}
             {upcoming && takesPart(mine) ? (
               <ControlRow
                 icon={mine?.muted ? "bell-slash" : "bell"}
