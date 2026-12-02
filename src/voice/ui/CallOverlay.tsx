@@ -2,8 +2,9 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { BackHandler, Modal, Pressable, StyleSheet, Vibration, View } from "react-native";
+import { BackHandler, Modal, Pressable, StyleSheet, useWindowDimensions, Vibration, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
@@ -13,7 +14,7 @@ import { loopSound } from "@/sounds";
 import { useTheme } from "@/theme/ThemeProvider";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { haptics } from "@/ui/kit/haptics";
-import { FADE_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { FADE_MS, MOTION_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { AText } from "@/ui/auth/parts";
 import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
@@ -167,6 +168,11 @@ function CallScreenHost() {
   if (open && shown !== view.channelId) setShown(view.channelId);
   const shownChannel = useChannel(shown);
   const y = useSharedValue(open ? 0 : 1);
+  // the screen's own height: a fixed 900 px left part of a tall iPad screen showing
+  const { height: windowHeight } = useWindowDimensions();
+  // a commit once it has arrived records where it is (Android draws Reanimated's
+  // transform outside React's tree; taps are placed by React's tree)
+  const [landed, setLanded] = useState(0);
   const fade = useSharedValue(open ? 1 : 0);
 
   useEffect(() => {
@@ -176,13 +182,19 @@ function CallScreenHost() {
         fade.set(withTiming(1, { duration: FADE_MS }));
       } else {
         fade.set(1);
-        y.set(withSpring(0, SHEET_SPRING));
+        y.set(
+          withSpring(0, SHEET_SPRING, (finished) => {
+            "worklet";
+            if (finished) scheduleOnRN(setLanded, (n: number) => n + 1);
+          }),
+        );
       }
       return;
     }
     if (reduce) fade.set(withTiming(0, { duration: FADE_MS }));
-    else y.set(withTiming(1, { duration: 260, easing: Easing.out(Easing.cubic) }));
-    const timer = setTimeout(() => setShown(undefined), (reduce ? FADE_MS : 260) + 40);
+    // away a little quicker than it came, easing in and out (MOTION_MS.smallMax)
+    else y.set(withTiming(1, { duration: MOTION_MS.smallMax, easing: Easing.inOut(Easing.cubic) }));
+    const timer = setTimeout(() => setShown(undefined), (reduce ? FADE_MS : MOTION_MS.smallMax) + 40);
     return () => clearTimeout(timer);
   }, [open, reduce, y, fade]);
 
@@ -195,11 +207,12 @@ function CallScreenHost() {
     return () => sub.remove();
   }, [open]);
 
-  const slide = useAnimatedStyle(() => ({ opacity: fade.get(), transform: [{ translateY: y.get() * 900 }] }));
+  const slide = useAnimatedStyle(() => ({ opacity: fade.get(), transform: [{ translateY: y.get() * (windowHeight + 40) }] }));
   if (!shown || !shownChannel) return null;
   return (
     <Animated.View
       testID="call-screen"
+      nativeID={`call-screen-${landed}`}
       pointerEvents={open ? "auto" : "none"}
       accessibilityViewIsModal={open}
       style={[StyleSheet.absoluteFill, { backgroundColor: palette.frame, paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }, slide]}

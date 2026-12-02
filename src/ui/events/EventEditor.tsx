@@ -9,6 +9,7 @@ import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-nati
 
 import { Chip } from "@/ui/kit/Chip";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
+import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { confirmDiscard } from "@/ui/kit/leaveGuard";
 
@@ -151,6 +152,7 @@ function Framed({ insets: given, children }: { insets?: EdgeInsets; children: (i
  * reminders. Mistakes show here, in plain words, without losing anything.
  */
 export function EventEditor({ serverId, event: existing, onClose }: { serverId: string; event?: ServerEvent; onClose: () => void }) {
+  const reduceMotion = useReduceMotion();
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -366,7 +368,8 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     // Modal measured zero and the header sat under the status bar)
     <Modal
       visible
-      animationType="slide"
+      // reduce motion: it fades in instead of sliding up
+      animationType={reduceMotion ? "fade" : "slide"}
       supportedOrientations={["portrait", "portrait-upside-down", "landscape-left", "landscape-right"]}
       presentationStyle={ios ? "pageSheet" : "fullScreen"}
       allowSwipeDismissal={!dirty}

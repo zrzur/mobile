@@ -83,3 +83,15 @@ export function settle(to: number, velocity: number, reduce: boolean) {
   "worklet";
   return reduce ? withTiming(to, { duration: FADE_MS }) : withSpring(to, { ...SHEET_SPRING, velocity });
 }
+
+/**
+ * How long something thrown away should take to cover `distance` px: as fast
+ * as the finger was going (`velocity`, px/s), within 120–250 ms, so a fling
+ * leaves quickly and a slow let-go still glides.
+ */
+export function flingDuration(distance: number, velocity: number) {
+  "worklet";
+  const speed = Math.abs(velocity);
+  if (speed < 1) return MOTION_MS.smallMax;
+  return Math.min(MOTION_MS.smallMax, Math.max(120, (Math.abs(distance) / speed) * 1000));
+}

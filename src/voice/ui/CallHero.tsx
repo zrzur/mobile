@@ -2,6 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useEffect } from "react";
 import { ScrollView, View } from "react-native";
+
+import { useAtTopOnScroll } from "./callPull";
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 
 import { useClient } from "@/client/ClientProvider";
@@ -31,6 +33,8 @@ const AVATAR = 120;
  * ended.
  */
 export function CallHero({ channel, phase, error }: { channel: Channel; phase: CallPhase; error?: VoiceErrorKind }) {
+  // the drag down to minimise waits while this card is scrolled (callPull.ts)
+  const atTop = useAtTopOnScroll();
   const { t } = useLingui();
   const { palette } = useTheme();
   const text = useVoiceText();
@@ -75,7 +79,7 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
   const alert = phase === "failed" || phase === "ended";
 
   return (
-    <ScrollView testID="call-hero" contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", gap: 14, paddingHorizontal: 24, paddingVertical: 24 }}>
+    <ScrollView testID="call-hero" onScroll={atTop} scrollEventThrottle={16} contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", gap: 14, paddingHorizontal: 24, paddingVertical: 24 }}>
       <View style={{ width: AVATAR + 40, height: AVATAR + 40, alignItems: "center", justifyContent: "center" }}>
         {ringing ? (
           <Animated.View

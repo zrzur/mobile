@@ -195,6 +195,7 @@ export type CallPull = "idle" | "pull" | "other";
  * or upwards first belongs to something else for that touch.
  */
 export function nextCallPull(phase: CallPull, dx: number, dy: number): CallPull {
+  "worklet";
   if (phase !== "idle") return phase;
   if (Math.abs(dx) > 12 && Math.abs(dx) > dy) return "other";
   if (dy < -CALL_PULL_START) return "other";
@@ -204,11 +205,13 @@ export function nextCallPull(phase: CallPull, dx: number, dy: number): CallPull 
 
 /** Let go: far enough, or a quick flick down, minimises */
 export function pullMinimises(dy: number, velocityY: number): boolean {
+  "worklet";
   return dy >= CALL_PULL_DOWN || (dy > CALL_PULL_START * 2 && velocityY > 800);
 }
 
 /** How far the screen follows the finger (it resists, as a sheet does) */
 export function pullOffset(dy: number): number {
+  "worklet";
   if (dy <= 0) return 0;
   return Math.round(dy < 120 ? dy * 0.6 : 72 + (dy - 120) * 0.25);
 }
