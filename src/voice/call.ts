@@ -25,7 +25,7 @@ import { screenScale, videoPixelLimit } from "./videoLimits";
 import {
   allowedVoiceUrl,
   canRetryRejoin,
-  canSpeak,
+  canSendVideo, canSpeak,
   captureOptions,
   defaultRoute,
   livekitHealthUrl,
@@ -913,19 +913,25 @@ class CallController {
           serverMuted,
           serverDeafened,
           canListen: channel.havePermission("Listen") && !serverDeafened,
-          canVideo: channel.havePermission("Video") && client.limits?.video !== false,
           speakPermission: channel.havePermission("Speak"),
         };
         const s = callStore.get();
+        const canVideo = canSendVideo({
+          videoPermission: channel.havePermission("Video"),
+          videoOn: client.limits?.video !== false,
+          serverMuted,
+          stage: channel.isStage,
+          stageSpeaker: !!self && !!s.stage?.speakers.includes(self),
+        });
         const speak = canSpeak({ speakPermission: next.speakPermission, serverMuted, stage: channel.isStage, stageSpeaker: !!self && !!s.stage?.speakers.includes(self) });
         if (
           s.serverMuted !== serverMuted ||
           s.serverDeafened !== serverDeafened ||
           s.canListen !== next.canListen ||
-          s.canVideo !== next.canVideo ||
+          s.canVideo !== canVideo ||
           s.canSpeak !== speak
         ) {
-          patch({ serverMuted, serverDeafened, canListen: next.canListen, canVideo: next.canVideo, canSpeak: speak });
+          patch({ serverMuted, serverDeafened, canListen: next.canListen, canVideo, canSpeak: speak });
           void this.#applyMicrophone();
           this.#applyVolume();
         }
@@ -954,6 +960,15 @@ class CallController {
       stageSpeaker: !!self && !!s.stage?.speakers.includes(self),
     });
     if (speak !== s.canSpeak) patch({ canSpeak: speak });
+    // a stage speaker may share, a listener may not (stage changes come through here)
+    const video = canSendVideo({
+      videoPermission: channel.havePermission("Video"),
+      videoOn: client.limits?.video !== false,
+      serverMuted: s.serverMuted,
+      stage: channel.isStage,
+      stageSpeaker: !!self && !!s.stage?.speakers.includes(self),
+    });
+    if (video !== s.canVideo) patch({ canVideo: video });
   }
 
   async #applyMicrophone() {

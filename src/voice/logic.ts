@@ -25,7 +25,10 @@ export function voiceErrorType(error: unknown): string {
     type?: string;
     response?: { data?: { type?: string } };
     name?: string;
+    message?: string;
   };
+  // the voice server refused a camera or a shared screen (a listener on a stage): a permission, not the network
+  if (typeof data.message === "string" && /insufficient permissions? to publish/i.test(data.message)) return "MissingPermission";
   if (data.code === 429 || (data.retry_after !== undefined && !data.type)) return "RateLimited";
   return data.type ?? data.response?.data?.type ?? data.name ?? "NetworkError";
 }
@@ -259,6 +262,15 @@ export function microphoneOpen(s: { micOn: boolean; deafen: boolean; canSpeak: b
  */
 export function canSpeak(s: { speakPermission: boolean; serverMuted: boolean; stage: boolean; stageSpeaker: boolean }): boolean {
   return s.speakPermission && !s.serverMuted && (!s.stage || s.stageSpeaker);
+}
+
+/**
+ * Whether a camera or a shared screen may be sent: the Video permission, video
+ * on this instance, not server muted, and on a stage only as a speaker (the
+ * voice server refuses a listener's tracks: "insufficient permissions to publish")
+ */
+export function canSendVideo(s: { videoPermission: boolean; videoOn: boolean; serverMuted: boolean; stage: boolean; stageSpeaker: boolean }): boolean {
+  return s.videoPermission && s.videoOn && !s.serverMuted && (!s.stage || s.stageSpeaker);
 }
 
 // --- audio ------------------------------------------------------------------
