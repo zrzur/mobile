@@ -10904,6 +10904,10 @@ msgstr "Un an sur Zrzur"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "Codes de secours à usage unique pour quand vous ne pouvez pas utiliser votre application d'authentification."
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "Codes de secours à usage unique, pour quand tu ne peux pas utiliser ton authentificateur. Les nouveaux codes remplacent les actuels et ne sont affichés qu'une seule fois."
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12019,10 +12023,6 @@ msgstr "Remplis ce champ."
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "Veuillez vous reconnecter."
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "Gardez-les dans un endroit sûr."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13662,6 +13662,10 @@ msgstr "Enregistrer la conversation"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "Enregistre ces paramètres dans un fichier, ou recharge-les."
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "Garde-les en lieu sûr. Ils ne sont affichés que cette fois-ci."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17928,7 +17932,6 @@ msgid "Video"
 msgstr "Vidéo"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "Voir"
 

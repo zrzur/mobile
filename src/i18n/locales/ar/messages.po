@@ -10904,6 +10904,10 @@ msgstr "عام في زرزور"
 msgid "One-time backup codes for when you can't use your authenticator."
 msgstr "رموز احتياطية لمرة واحدة عندما لا تستطيع استخدام تطبيق المصادقة."
 
+#: src/ui/settings/user/Account.tsx
+msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
+msgstr "رموز احتياطية تُستخدم مرة واحدة عندما لا تستطيع استخدام تطبيق المصادقة. الرموز الجديدة تحل محل رموزك الحالية وتظهر مرة واحدة فقط."
+
 #: src/app/(app)/friends.tsx
 #: src/ui/app/SideMenu.tsx
 #: src/ui/app/YouSheet.tsx
@@ -12019,10 +12023,6 @@ msgstr "يرجى ملء هذا الحقل."
 #: src/auth/errorText.ts
 msgid "Please log in again."
 msgstr "يرجى تسجيل الدخول مرة أخرى."
-
-#: src/ui/settings/user/Account.tsx
-msgid "Please save these to a safe location."
-msgstr "الرجاء حفظ هذه الرموز في مكان آمن."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
@@ -13662,6 +13662,10 @@ msgstr "حفظ المحادثة"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save these settings as a file, or load them back."
 msgstr "احفظ هذه الإعدادات في ملف، أو حمّلها منه."
+
+#: src/ui/settings/user/Account.tsx
+msgid "Save these somewhere safe. They're shown only this once."
+msgstr "احفظها في مكان آمن. لن تظهر إلا هذه المرة فقط."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -17928,7 +17932,6 @@ msgid "Video"
 msgstr "فيديو"
 
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/settings/user/Account.tsx
 msgid "View"
 msgstr "عرض"
 
