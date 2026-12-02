@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { File as SdkFile } from "@zrzur/sdk/solid";
+import { File as SdkFile, type Server } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
@@ -19,6 +19,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton, RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
+import { Avatar } from "@/ui/Avatar";
+import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 import { Choices, ControlRow, Toggle } from "@/ui/settings/parts";
 
 import {
@@ -35,6 +37,7 @@ import {
   roundUp,
   seatCount,
   toggleReminder,
+  visibilityLocked,
 } from "./eventFormat";
 import { DateTimeField } from "./DateTimeField";
 import { createEvent, editEvent } from "./eventsStore";
@@ -44,6 +47,70 @@ import { radius } from "@/theme/tokens";
 type PlaceKind = EventPlace["type"];
 type Repeat = EventRepeat | "None";
 
+
+/** Invited people and helpers an event can have at most (the server's limits) */
+const MAX_INVITED = 200;
+const MAX_HELPERS = 10;
+
+/**
+ * People chosen from the server (web events/MemberPicker): each with a
+ * remove button, then a button that opens the member search.
+ */
+function PeoplePicker({ server, label, value, onChange, max, exclude = [], testID }: { server: Server; label: string; value: string[]; onChange: (ids: string[]) => void; max: number; exclude?: string[]; testID: string }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const client = useClient();
+  const [open, setOpen] = useState(false);
+  const nameOf = (id: string) => {
+    const member = client.serverMembers.getByKey({ server: server.id, user: id });
+    const user = client.users.get(id);
+    return member?.nickname ?? user?.displayName ?? user?.username ?? id;
+  };
+  return (
+    <View testID={testID} style={{ gap: 8 }}>
+      {value.length ? (
+        <RowGroup>
+          {value.map((id, i) => (
+            <View key={id} style={{ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 10, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}>
+              <Avatar url={client.users.get(id)?.avatarURL} name={nameOf(id)} size={28} />
+              <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                {nameOf(id)}
+              </AText>
+              <Pressable accessibilityRole="button" accessibilityLabel={t`Remove ${nameOf(id)}`} hitSlop={8} onPress={() => onChange(value.filter((x) => x !== id))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
+                <Icon name="x" size="md" color={palette.iconMuted} />
+              </Pressable>
+            </View>
+          ))}
+        </RowGroup>
+      ) : null}
+      {value.length < max ? (
+        <Pressable
+          testID={`${testID}-add`}
+          accessibilityRole="button"
+          onPress={() => setOpen(true)}
+          style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 14, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start", backgroundColor: pressed ? palette.tonalHover : palette.tonal })}
+        >
+          <Icon name="user-plus" size="md" color={palette.fg} />
+          <AText variant="bodyTight" weight="semibold" color={palette.fg}>
+            {label}
+          </AText>
+        </Pressable>
+      ) : null}
+      <MemberPickerSheet
+        server={server}
+        visible={open}
+        title={label}
+        exclude={[...value, ...exclude]}
+        onPick={(member) => {
+          onChange([...value, member.id.user]);
+          setOpen(false);
+        }}
+        onClose={() => setOpen(false)}
+        testID={`${testID}-picker`}
+      />
+    </View>
+  );
+}
 
 function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   const { palette } = useTheme();
@@ -93,8 +160,11 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
   const [channel, setChannel] = useState(existing && existing.place.type !== "External" ? existing.place.channel : "");
   const [location, setLocation] = useState(existing?.place.type === "External" ? existing.place.location : "");
   const [repeat, setRepeat] = useState<Repeat>(existing?.repeat ?? "None");
-  const invitedOnly = existing?.visibility === "Invited";
-  const [visibility, setVisibility] = useState<"Place" | "Roles">(existing?.visibility === "Roles" ? "Roles" : "Place");
+  // an invited-only event whose list we were not given keeps who sees it (web invitedOnly)
+  const invitedOnly = visibilityLocked(existing);
+  const [visibility, setVisibility] = useState<"Place" | "Roles" | "Invited">(existing?.visibility === "Roles" || existing?.visibility === "Invited" ? existing.visibility : "Place");
+  const [invited, setInvited] = useState<string[]>(existing?.invited ?? []);
+  const [helpers, setHelpers] = useState<string[]>(existing?.co_organisers ?? []);
   const [roles, setRoles] = useState<string[]>(existing?.visible_roles ?? []);
   const [limited, setLimited] = useState(existing?.capacity != null);
   const [seats, setSeats] = useState(String(existing?.capacity ?? 20));
@@ -168,6 +238,8 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
         return t`Choose where it takes place.`;
       case "roles":
         return t`Choose at least one role that sees this event.`;
+      case "invited":
+        return t`Choose at least one person to invite.`;
       case "seats":
         return t`The seat limit is a number from 1 to ${MAX_SEATS}.`;
       case "title":
@@ -192,7 +264,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     const found = !title.trim()
       ? "title"
       : (eventTimeProblem(start, endsAt, new Date(), startChanged) ??
-        (!where ? "place" : !invitedOnly && visibility === "Roles" && !roles.length ? "roles" : limited && seatCount(seats) === undefined ? "seats" : undefined));
+        (!where ? "place" : !invitedOnly && visibility === "Roles" && !roles.length ? "roles" : !invitedOnly && visibility === "Invited" && !invited.length ? "invited" : limited && seatCount(seats) === undefined ? "seats" : undefined));
     setProblem(found);
     if (found || !where) return;
     setSaving(true);
@@ -207,6 +279,8 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
         repeat: repeat === "None" ? undefined : repeat,
         visibility,
         roles,
+        invited,
+        helpers,
         attendeeList,
         seats: limited ? seatCount(seats) : undefined,
         waitlist,
@@ -414,8 +488,12 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                     options={[
                       { value: "Place", title: t`Everyone who sees its place`, text: t`Members who can open the channel.` },
                       { value: "Roles", title: t`Some roles`, text: t`The roles you choose, and the organisers.` },
+                      { value: "Invited", title: t`Invited only`, text: t`Only they and the organisers see this event. Nobody else learns that it exists.` },
                     ]}
                   />
+                  {visibility === "Invited" && server ? (
+                    <PeoplePicker server={server} label={t`Invite people`} value={invited} onChange={setInvited} max={MAX_INVITED} testID="server-event-invited" />
+                  ) : null}
                   {visibility === "Roles" ? (
                     <RowGroup>
                       {roleList.map((r, i) => {
@@ -453,6 +531,20 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 ]}
               />
             </Section>
+
+            {server ? (
+              <Section title={t`Helpers`} description={t`Helpers can change this event and manage who comes, without managing the server's other events.`}>
+                <PeoplePicker
+                  server={server}
+                  label={t`Add a helper`}
+                  value={helpers}
+                  onChange={setHelpers}
+                  max={MAX_HELPERS}
+                  exclude={[existing?.creator ?? client.user?.id ?? ""]}
+                  testID="server-event-helpers"
+                />
+              </Section>
+            ) : null}
 
             <Section title={t`Seats`}>
               <RowGroup>

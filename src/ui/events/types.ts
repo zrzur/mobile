@@ -70,6 +70,8 @@ export type EventChanges = {
   draft?: boolean;
   visibility?: EventVisibility;
   visible_roles?: string[];
+  invited?: string[];
+  co_organisers?: string[];
   attendee_list?: AttendeeList;
   capacity?: number;
   waitlist?: boolean;
