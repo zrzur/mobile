@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useClient } from "@/client/ClientProvider";
 import { RowGroup } from "@/ui/app/parts";
 
-import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
+import { Choices, ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useDevicePrefs } from "./devicePrefs";
 import { Slider, StackRow } from "./userParts";
 import { VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "./userPrefs";
@@ -39,6 +39,18 @@ export function VoicePage() {
         </RowGroup>
       </SettingsSection>
 
+      <SettingsSection title={t`Talking`}>
+        <Choices
+          label={t`Input mode`}
+          value={voice.pushToTalk ? "ptt" : "vad"}
+          disabled={!ready}
+          options={[
+            { value: "vad", title: t`Voice activity`, text: t`Your microphone sends whenever you speak.` },
+            { value: "ptt", title: t`Push to talk`, text: t`In a call, hold the microphone button while you talk.` },
+          ]}
+          onChange={(mode) => setVoice({ pushToTalk: mode === "ptt" })}
+        />
+      </SettingsSection>
       <SettingsSection title={t`Input sensitivity`} description={t`Below the threshold, others hear silence.`}>
         <RowGroup>
           <ControlRow

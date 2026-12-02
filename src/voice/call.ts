@@ -74,6 +74,8 @@ export type CallSnapshot = {
   /** The saved choices, kept between calls (web: state.voice) */
   micOn: boolean;
   deafen: boolean;
+  /** push to talk is on: the microphone opens only while the talk button is held */
+  pushToTalk: boolean;
   camera: boolean;
   screenshare: boolean;
   facing: "user" | "environment";
@@ -105,6 +107,7 @@ const IDLE: CallSnapshot = {
   status: "idle",
   micOn: true,
   deafen: false,
+  pushToTalk: false,
   camera: false,
   screenshare: false,
   facing: "user",
@@ -284,6 +287,9 @@ class CallController {
       .catch(() => NO_VOLUMES);
     if (attempt !== this.#attempt) return;
     patch({ volumes });
+    // push to talk: join silent, the talk button opens the microphone while held
+    if (this.#prefs.pushToTalk) patch({ pushToTalk: true, micOn: false });
+    else if (callStore.get().pushToTalk) patch({ pushToTalk: false, micOn: true });
 
     const micRefused = !(await this.#askMicrophone());
     if (micRefused) {
@@ -405,7 +411,8 @@ class CallController {
       error: undefined,
       notice: undefined,
       stage: undefined,
-      micOn: keep.micOn,
+      // a push-to-talk call ends closed: the next call starts as the person chose before it
+      micOn: keep.pushToTalk ? true : keep.micOn,
       deafen: keep.deafen,
       facing: keep.facing,
       output: keep.output,
@@ -478,6 +485,14 @@ class CallController {
     if (!s.canSpeak) return;
     patch({ micOn: !s.micOn });
     this.#cue(s.micOn ? "mute" : "unmute");
+    await this.#applyMicrophone();
+  }
+
+  /** Push to talk: the talk button is held (open) or let go (closed) */
+  async holdToTalk(open: boolean) {
+    const s = callStore.get();
+    if (!s.pushToTalk || !s.canSpeak || s.deafen || s.micOn === open) return;
+    patch({ micOn: open });
     await this.#applyMicrophone();
   }
 
@@ -968,7 +983,8 @@ class CallController {
     const channel = this.#channel;
     const s = callStore.get();
     if (!client || !channel || s.status !== "connected") return;
-    const muted = !s.micOn;
+    // push to talk is not muted: letting go of the button is no mute to show others
+    const muted = !s.micOn && !s.pushToTalk;
     const deafened = s.deafen;
     const before = this.#shown.channel === channel.id ? this.#shown : { channel: channel.id, muted: false, deafened: false };
     if (attempt === 0 && before.muted === muted && before.deafened === deafened && this.#shown.channel === channel.id) return;

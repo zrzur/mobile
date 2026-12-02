@@ -13,7 +13,7 @@ import { useStoreFields } from "../store";
 import { ControlButton } from "./parts";
 import { radius as radii } from "@/theme/tokens";
 
-const FIELDS = ["status", "micOn", "deafen", "canSpeak", "canVideo", "camera", "screenshare", "serverMuted"] as const;
+const FIELDS = ["status", "micOn", "deafen", "canSpeak", "canVideo", "camera", "screenshare", "serverMuted", "pushToTalk"] as const;
 
 /**
  * The call's floating bar, as the web draws it on a phone.
@@ -115,6 +115,24 @@ export function CallControls({
             void call.toggleCamera();
           }}
         />
+        {s.pushToTalk && s.canSpeak && !s.deafen ? (
+          // push to talk: the microphone sends while this is held (lit while talking)
+          <ControlButton
+            size={size}
+            radius={radius}
+            testID="voice-control-push-to-talk"
+            icon="microphone"
+            tone={s.micOn ? "on" : "neutral"}
+            pressed={s.micOn}
+            label={t`Hold to talk`}
+            onPress={() => undefined}
+            onPressIn={() => {
+              haptics.light();
+              void call.holdToTalk(true);
+            }}
+            onPressOut={() => void call.holdToTalk(false)}
+          />
+        ) : (
         <ControlButton
           size={size}
           radius={radius}
@@ -129,6 +147,7 @@ export function CallControls({
             void call.toggleMute();
           }}
         />
+        )}
         {share ? (
           <ControlButton
             size={size}
