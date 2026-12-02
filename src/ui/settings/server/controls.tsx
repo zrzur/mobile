@@ -6,6 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Button, Chip, GroupRow, Icon, type IconName } from "@/ui/kit";
+import { IconButton } from "@/ui/kit/IconButton";
 import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -175,20 +176,7 @@ export function CheckBox({ on }: { on: boolean }) {
 
 /** A 44 px icon tool at a row's end (gear, trash, copy) */
 export function RowTool({ icon, label, onPress, danger, disabled, testID }: { icon: IconName; label: string; onPress: () => void; danger?: boolean; disabled?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconMuted} />
-    </Pressable>
-  );
+  return <IconButton icon={icon} label={label} onPress={onPress} danger={danger} disabled={disabled} testID={testID} />;
 }
 
 /*

@@ -11,7 +11,8 @@ import { inputDirStyle } from "../kit/bidi";
 import { AText } from "../kit/Text";
 import { CHROME_MAX_FONT_SCALE, ChromeScale } from "../kit/fontScale";
 import { Icon, type IconName } from "../Icon";
-import { PressableRow, PressScale } from "../kit/Press";
+import { IconButton } from "../kit/IconButton";
+import { PressableRow } from "../kit/Press";
 import { radius as radii } from "@/theme/tokens";
 
 import { SCREEN_KINDS } from "./transitions";
@@ -159,40 +160,11 @@ export function ToolButton({
   primary?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
+  // a filled 36 px square in the 44 tap box; the box is pulled in 4 px each side so a row of them stays tight
   return (
-    <PressScale
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      scale={0.92}
-      style={{ width: 44, height: 44, marginHorizontal: -4, alignItems: "center", justifyContent: "center" }}
-    >
-      {({ pressed, hovered }) => (
-        <View
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: radii.card,
-            alignItems: "center",
-            justifyContent: "center",
-            // a pointer over it (iPad trackpad): the web's hover fills
-            backgroundColor: primary
-              ? pressed
-                ? palette.accentPressed
-                : hovered
-                  ? palette.accentHover
-                  : palette.accent
-              : pressed || hovered
-                ? palette.navSelected
-                : palette.field,
-          }}
-        >
-          <Icon name={icon} size="xl" color={primary ? palette.onAccent : palette.fg2} />
-        </View>
-      )}
-    </PressScale>
+    <View style={{ marginHorizontal: -4 }}>
+      <IconButton icon={icon} label={label} onPress={onPress} tone={primary ? "primary" : "field"} testID={testID} />
+    </View>
   );
 }
 
@@ -204,6 +176,7 @@ export function HeaderButton({
   size = 20,
   testID,
   active,
+  dot,
 }: {
   icon: IconName;
   label: string;
@@ -212,28 +185,10 @@ export function HeaderButton({
   testID?: string;
   /** a toggle that is on (web toolbar IconButton aria-pressed): the selected fill, a bright icon */
   active?: boolean;
+  /** a small accent dot (a filter that is set) */
+  dot?: boolean;
 }) {
-  const { palette } = useTheme();
-  return (
-    <PressScale
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={active === undefined ? undefined : { selected: active }}
-      onPress={onPress}
-      scale={0.92}
-      style={({ pressed, hovered }) => ({
-        minWidth: 44,
-        minHeight: 44,
-        borderRadius: radii.sm,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: active ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
-      })}
-    >
-      {({ hovered }) => <Icon name={icon} size={size} color={active || hovered ? palette.iconHover : palette.iconMuted} />}
-    </PressScale>
-  );
+  return <IconButton icon={icon} label={label} onPress={onPress} size={size} active={active} dot={dot} testID={testID} />;
 }
 
 /**

@@ -37,6 +37,7 @@ export { Turn } from "./Turn";
 export { PickerSheet, Select, type SelectOption, SelectField, SelectPill } from "./Select";
 export { ReorderList } from "./ReorderList";
 export { ListRow, type ListRowProps, RowDivider } from "./ListRow";
+export { IconButton, type IconButtonProps } from "./IconButton";
 export { backEdgeSlop, crossed, flingOrHalf, resist } from "./swipeMath";
 export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";
