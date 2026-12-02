@@ -13,7 +13,9 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
-import { Icon } from "@/ui/Icon";
+import { Icon, type IconName } from "@/ui/Icon";
+import { OfficialLabel } from "@/ui/app/ConversationList";
+import { ulidTime } from "@/ui/discover/logic";
 import { openUserMenu, tapPoint, useOpenProfile } from "@/ui/profile/store";
 import { ThreadChip } from "@/ui/threads/ThreadChip";
 import type { MessageViewerItem } from "@/ui/viewer/AttachmentViewer";
@@ -27,7 +29,7 @@ import { BACK_EDGE } from "@/ui/kit/swipeMath";
 import { MessageContent } from "./MessageContent";
 import { isPictureReady, markPictureReady, messagePictureUrl, type PictureFile } from "./messagePictures";
 import { useSettled } from "./useSettled";
-import { openLink, openViewer, type ViewerItem } from "./overlays";
+import { openLink, openViewer, type ViewerItem, showToast } from "./overlays";
 import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./rich";
 import { TextPreview } from "./rich/TextPreview";
 import { isTextAttachment, textFileUrl } from "./longMessage/textPreview";
@@ -538,6 +540,19 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
   );
 }
 
+/** The id the bridge to other platforms posts under (web BRIDGE_USER) */
+const BRIDGE_USER = "01FHGJ3NPP7XANQQH8C2BE44ZY";
+const DAY = 24 * 60 * 60 * 1000;
+
+/** A 16 px mark after the name; a press says what it means (web: the tooltip) */
+function MarkIcon({ name, label, color }: { name: IconName; label: string; color: string }) {
+  return (
+    <Pressable accessibilityRole="image" accessibilityLabel={label} hitSlop={8} onPress={() => showToast(label)}>
+      <Icon name={name} size="sm" color={color} />
+    </Pressable>
+  );
+}
+
 /**
  * One message, like the web's Message on a phone: 48 px info column with a
  * 36 px avatar at the start of a group, name in the role colour, calendar
@@ -567,6 +582,18 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
     maskedBot: !!m.masquerade && !!m.author?.bot,
     roleIcon: m.iconRole?.icon ? { url: m.iconRole.icon.previewUrl, name: m.iconRole.name } : undefined,
     officialBot: !!m.author?.officialBot,
+    // the small marks after the name (web Message info), first that applies
+    via: m.masquerade && !m.webhook && !m.author?.bot && m.authorId !== BRIDGE_USER ? (m.member?.nickname ?? m.author?.displayName ?? m.author?.username) || undefined : undefined,
+    bridged: !!m.masquerade && m.authorId === BRIDGE_USER,
+    official: !!m.author?.official,
+    privileged: !!m.author?.privileged,
+    webhook: !!m.webhook,
+    silent: !!m.isSuppressed,
+    // only moderators who could lift it see that someone is timed out
+    timedOutUntil:
+      m.member?.timeout && m.member.timeout.getTime() > Date.now() && m.member.server?.member?.hasPermission(m.member.server, "TimeoutMembers") ? m.member.timeout.getTime() : undefined,
+    newAccount: !!m.authorId && Date.now() - (ulidTime(m.authorId) ?? 0) < DAY,
+    newMember: !!m.member?.joinedAt && Date.now() - m.member.joinedAt.getTime() < DAY,
     verifiedBot: !!m.author?.verifiedBot,
     pronouns: m.masquerade || m.webhook ? undefined : (m.member?.pronouns ?? m.author?.pronouns) || undefined,
     at: m.createdAt.getTime(),
@@ -643,8 +670,30 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         recyclingKey={f.roleIcon.url}
         style={{ width: 16, height: 16, borderRadius: radius.xs }}
       />
-    ) : f.bot ? (
+    ) : f.maskedBot ? (
       <BotLabel official={f.officialBot} verified={f.verifiedBot} />
+    ) : f.via ? (
+      <AText testID={`message-via-${id}`} variant="caption" weight="medium" color={palette.muted} numberOfLines={1} accessibilityLabel={t`Sent by ${f.via}`} style={{ flexShrink: 1, maxWidth: 160 }}>
+        {t`via ${f.via}`}
+      </AText>
+    ) : f.bridged ? (
+      <MarkIcon name="link" label={t`Message was sent on another platform`} color={palette.muted} />
+    ) : f.official ? (
+      <OfficialLabel />
+    ) : f.privileged ? (
+      <MarkIcon name="warning" label={t`Official Communication`} color={palette.muted} />
+    ) : f.bot && !f.webhook ? (
+      <BotLabel official={f.officialBot} verified={f.verifiedBot} />
+    ) : f.webhook ? (
+      <MarkIcon name="webhooks-logo" label={t`Webhook`} color={palette.muted} />
+    ) : f.silent ? (
+      <MarkIcon name="bell-slash" label={t`Silent`} color={palette.muted} />
+    ) : f.timedOutUntil ? (
+      <MarkIcon name="timer" label={t`Timed Out until ${new Date(f.timedOutUntil).toLocaleString(i18n.locale)}`} color={palette.danger} />
+    ) : f.newAccount ? (
+      <MarkIcon name="leaf" label={t`New to Zrzur`} color={palette.accentText} />
+    ) : f.newMember ? (
+      <MarkIcon name="leaf" label={t`New to the server`} color={palette.accentText} />
     ) : null;
   return (
     <SwipeToReply enabled={!!onReply && !selecting} onReply={() => onReply?.(message)}>
