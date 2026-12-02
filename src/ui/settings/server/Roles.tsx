@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server, ServerRole } from "@zrzur/sdk/solid";
 import * as ImagePicker from "expo-image-picker";
 import { Image } from "expo-image";
@@ -338,6 +339,7 @@ export function RolesPage({ server }: { server: Server }) {
   const [busy, setBusy] = useState(false);
   const [ordering, setOrdering] = useState(false);
   const [error, setError] = useState<string>();
+  useHardwareBack(!!open, () => setOpen(null));
 
   if (open === "everyone") return <EveryoneEditor server={server} onBack={() => setOpen(null)} />;
   const openRole = open ? server.roles.get(open) : undefined;

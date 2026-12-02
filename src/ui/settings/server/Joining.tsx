@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
@@ -381,6 +382,7 @@ export function JoiningPage({ server }: { server: Server }) {
   const [requests, setRequests] = useState(false);
   const [lobby, setLobby] = useState(false);
   const questions = useWelcomeQuestions(server);
+  useHardwareBack(requests || lobby, () => (lobby ? setLobby(false) : setRequests(false)));
 
   if (requests) return <JoinRequests server={server} onBack={() => setRequests(false)} />;
   if (lobby) return <LobbyDesignPage server={server} onBack={() => setLobby(false)} />;
