@@ -3652,8 +3652,8 @@
     },
     {
       "path": "src/ui/kit/SwipeRow.tsx",
-      "sha256": "812cac01e07839e37306a5f294956d508ad6b9f7caef03410613e9244de2cf2c",
-      "bytes": 8155,
+      "sha256": "40283c2d8703eda1c63279d9ed179c618304332466852a17c149cef26386ee9f",
+      "bytes": 10015,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3700,8 +3700,8 @@
     },
     {
       "path": "src/ui/kit/__tests__/motion-rules.test.ts",
-      "sha256": "0dc03de18fd56a513eb5e0b0facd1b1f14ec1c8ff51390b6ea207afcd00068c0",
-      "bytes": 3506,
+      "sha256": "766ee8dd142ba8021f07a8b9f680e63ce2732519c7ad1c84fcc7273c7b6b01c6",
+      "bytes": 4305,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -3856,8 +3856,8 @@
     },
     {
       "path": "src/ui/kit/swipeMath.ts",
-      "sha256": "d63e5712131c9cc996764e8853ef5b93b11d1872aaae040903df9fe881442ec1",
-      "bytes": 3560,
+      "sha256": "d4cc5b358c3ca7507c34120cc8d32c20b7e9d663ec9fabe63abbff8ecbfbc99f",
+      "bytes": 4171,
       "category": "product-source-or-build-manifest"
     },
     {
