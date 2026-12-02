@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { memo } from "react";
+import { FlashList } from "@shopify/flash-list";
 import { ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
@@ -12,7 +13,7 @@ import { PressScale } from "@/ui/kit/Press";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { call, callStore, type Tile } from "../call";
-import { CALL_EDGE, PHONE_MAX_WIDTH, phoneTiles, TILE_GAP, type TileBox, tileTint } from "../layout";
+import { BIG_ROOM, bigRoomColumns, bigRoomTile, CALL_EDGE, PHONE_MAX_WIDTH, phoneTiles, TILE_GAP, type TileBox, tileTint } from "../layout";
 import { gridColumns, tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { useStore } from "../store";
@@ -46,6 +47,27 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
     list.map((tile) => tile.id),
     selfId,
   );
+  // a big room (up to ~99 people): one size for all, in a list that draws only the tiles on
+  // screen, so the phone never holds every camera and avatar at once
+  if (order.length >= BIG_ROOM && width > 0) {
+    const columns = bigRoomColumns(width);
+    const box = bigRoomTile(width);
+    return (
+      <View testID="voice-grid" onLayout={onLayout} style={{ flex: 1 }}>
+        <FlashList
+          data={order}
+          numColumns={columns}
+          keyExtractor={(id) => id}
+          contentContainerStyle={{ paddingHorizontal: CALL_EDGE - TILE_GAP / 2, paddingVertical: 4 }}
+          renderItem={({ item }) => (
+            <View style={{ padding: TILE_GAP / 2, alignItems: "center" }}>
+              <ParticipantTile tile={byId.get(item)!} box={box} compact connecting={status !== "connected"} onOpen={onOpen} />
+            </View>
+          )}
+        />
+      </View>
+    );
+  }
   const boxes = tileBoxes(order.length, width);
 
   return (
@@ -62,7 +84,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
   );
 }
 
-const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, onOpen }: { tile: Tile; box: TileBox; connecting: boolean; onOpen?: (id: string) => void }) {
+const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, onOpen, compact }: { tile: Tile; box: TileBox; connecting: boolean; onOpen?: (id: string) => void; /** a big room's small tile: a smaller avatar, the name chip tighter */ compact?: boolean }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -75,7 +97,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
   const source = tile.screen ? "screen" : tile.camera ? "camera" : undefined;
   const track = source ? call.videoTrack(tile.id, source) : undefined;
   // web: the avatar is 30 % of the tile's height, 48 to 112 px
-  const avatar = Math.round(Math.min(112, Math.max(48, box.height * 0.3)));
+  const avatar = compact ? Math.round(Math.max(36, box.height * 0.42)) : Math.round(Math.min(112, Math.max(48, box.height * 0.3)));
   const pressable = !!onOpen && !tile.local;
   const label = tile.local ? `${name} (${t`You`})` : name;
 
@@ -113,8 +135,8 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
           )}
         </View>
         {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.xl, borderWidth: 2, borderColor: palette.online }} /> : null}
-        <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: tile.local && tile.camera ? 60 : 10, flexDirection: "row" }}>
-          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.md, backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", start: compact ? 4 : 10, bottom: compact ? 4 : 10, end: tile.local && tile.camera && !compact ? 60 : compact ? 4 : 10, flexDirection: "row" }}>
+          <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: compact ? 4 : 8, paddingHorizontal: compact ? 6 : 10, paddingVertical: compact ? 2 : 4, borderRadius: radius.md, backgroundColor: palette.overlayScrim }}>
             <AText autoDir variant="small" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
@@ -130,7 +152,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
           </View>
         </View>
       </PressScale>
-      {tile.local && tile.camera ? (
+      {tile.local && tile.camera && !compact ? (
         <PressScale
           testID="voice-flip-camera"
           accessibilityRole="button"
