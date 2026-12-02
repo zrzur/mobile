@@ -26,6 +26,9 @@ const ANY_ACCESS = [
 const SEE_MEMBERS = ["ManageServer", "KickMembers", "BanMembers", "TimeoutMembers", "AssignRoles", "ManageNicknames"] as const;
 
 /** Whether the person may open server settings at all */
+/** Subscriptions (Wings) are managed on the website only */
+const WINGS_ON_PHONE = false;
+
 export function canOpenServerSettings(server: Server, selfId?: string) {
   return server.ownerId === selfId || server.orPermission(...ANY_ACCESS);
 }
@@ -53,7 +56,7 @@ export function serverSections(i18n: I18n, server: Server, selfId?: string): Sec
   if (any) out.push({ id: "roles", title: i18n._(msg`Roles`), icon: "key", category: members });
   if (server.havePermission("BanMembers")) out.push({ id: "bans", title: i18n._(msg`Bans`), icon: "gavel", category: members });
   if (manage || server.orPermission("KickMembers", "ManageWebhooks")) out.push({ id: "apps", title: i18n._(msg`Apps`), icon: "robot", category: i18n._(msg`Apps`) });
-  // Wings shows only where billing is on (the page checks the plans and says so otherwise)
-  if (manage) out.push({ id: "wings", title: i18n._(msg({ message: "Wings", context: "server-settings" })), icon: "lightning", category: i18n._(msg`Extras`) });
+  // Wings is a subscription: the website only (owner, 2026-12-02)
+  if (manage && WINGS_ON_PHONE) out.push({ id: "wings", title: i18n._(msg({ message: "Wings", context: "server-settings" })), icon: "lightning", category: i18n._(msg`Extras`) });
   return out;
 }

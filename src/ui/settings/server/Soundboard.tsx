@@ -278,7 +278,7 @@ export function SoundboardPage({ server }: { server: Server }) {
     length: t`This sound is too long. Sounds can be up to ${max} seconds.`,
     unreadable: t`This file can't be played as a sound.`,
   };
-  const hint = error ?? (problem ? problemText[problem] : !emojiOk ? t`Use a single emoji.` : full ? t`The soundboard is full. Remove a sound, or add Wings to the server for more.` : t`An MP3, OGG or WAV file of up to ${kb} KB, then a name. WAV files are big: longer sounds fit as MP3 or OGG.`);
+  const hint = error ?? (problem ? problemText[problem] : !emojiOk ? t`Use a single emoji.` : full ? t`The soundboard is full. Remove a sound to add another.` : t`An MP3, OGG or WAV file of up to ${kb} KB, then a name. WAV files are big: longer sounds fit as MP3 or OGG.`);
   const hintIsProblem = !!error || !!problem || !emojiOk;
 
   const left = soundsLeft(limit, count);
@@ -399,7 +399,7 @@ export function SoundboardPage({ server }: { server: Server }) {
               </View>
               {full ? (
                 <AText variant="small" color={palette.muted}>
-                  {t`The soundboard is full. Remove a sound, or add Wings to the server for more.`}
+                  {t`The soundboard is full. Remove a sound to add another.`}
                 </AText>
               ) : null}
               <InlineError message={error} />

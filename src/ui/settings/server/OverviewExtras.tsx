@@ -51,6 +51,7 @@ import { FieldLabel as Label, Loading, Note, Notice as Banner, SelectField as Se
 import { vanityLevel } from "../wings";
 import { PickerSheet } from "./Channels";
 import { useBillingPlans } from "./Wings";
+import { SUBSCRIPTIONS_ON_PHONE } from "../user/billing";
 import { eligibilityFromError, fetchVanityEligibility, needsMet, type VanityEligibility } from "./vanityEligibility";
 import { openExternal } from "@/ui/kit/openLink";
 import { copyToClipboard } from "@/ui/kit/share";
@@ -500,7 +501,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
   const unlocked = noRule ? legacyUnlocked : !!eligibility?.eligible;
   const checking = !noRule && !eligibility;
   /** with billing on, the Wings level that unlocks it is a second way in */
-  const wingsPath = !free && !!required;
+  const wingsPath = SUBSCRIPTIONS_ON_PHONE && !free && !!required;
   const met = needsMet(eligibility);
   const number = (value: number) => new Intl.NumberFormat(locale).format(value);
   const typed = code ?? s.code;
@@ -572,7 +573,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
           ) : null}
         </View>
         <AText variant="small" color={palette.muted}>
-          {free || !required ? t`One short, memorable link for your server, like zrzur.cc/your-name.` : t`One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level ${requiredLevel}.`}
+          {free || !required || !SUBSCRIPTIONS_ON_PHONE ? t`One short, memorable link for your server, like zrzur.cc/your-name.` : t`One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level ${requiredLevel}.`}
         </AText>
       </View>
 
@@ -807,7 +808,7 @@ export function FeaturesSection({ server }: { server: Server }) {
     { stat: "Members", icon: "users", title: t`Members` },
     { stat: "Channels", icon: "hash", title: t`Channels` },
     { stat: "Roles", icon: "shield", title: t`Roles` },
-    ...(plans?.available ? [{ stat: "Wings" as Stat, icon: "lightning" as IconName, title: t({ message: "Wings", context: "server-settings" }) }] : []),
+    ...(SUBSCRIPTIONS_ON_PHONE && plans?.available ? [{ stat: "Wings" as Stat, icon: "lightning" as IconName, title: t({ message: "Wings", context: "server-settings" }) }] : []),
   ];
   const pickerTitle = picker ? rows.find((r) => r.key === picker)?.title ?? "" : "";
 

@@ -35,26 +35,23 @@ describe("user settings list", () => {
     expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "developers", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
   });
 
-  it("lists Activity after Connections only where the server has rich presence", () => {
+  it("leaves Activity out: game detection is the desktop app's", () => {
     const on = userSectionGroups(userSections(i18n, { billing: false, video: true, activity: true }));
-    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "activity", "connected-apps", "my-data"]);
+    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data"]);
     // the last card's pages open, but are no group rows
     const all = userSections(i18n, { billing: false, video: true });
-    for (const id of ["activity", "notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);
+    for (const id of ["notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);
     expect(all.find((s) => s.id === "connections")?.icon).toBe("link");
     expect(all.find((s) => s.id === "developers")?.external).toBe(true);
   });
 
-  it("shows Feather only where billing is on", () => {
-    const off = userSections(i18n, { billing: false, video: true });
+  it("shows no subscriptions on the phone, even where billing is on", () => {
     const on = userSections(i18n, { billing: true, video: true });
-    expect(userSectionAllowed(off, "plus")).toBe(false);
-    expect(userSectionAllowed(off, "subscriptions")).toBe(false);
-    expect(userSectionAllowed(on, "plus")).toBe(true);
-    expect(userSectionGroups(on).map(([c]) => c)).toContain("Subscriptions");
-    // the tab page stays reachable but is no row
-    expect(userSectionGroups(on).flatMap(([, l]) => l.map((s) => s.id))).not.toContain("subscriptions");
+    expect(userSectionAllowed(on, "plus")).toBe(false);
+    expect(userSectionAllowed(on, "subscriptions")).toBe(false);
+    expect(userSectionGroups(on).map(([c]) => c)).not.toContain("Subscriptions");
   });
+
 
   it("names Voice by the video limit and never lists excluded pages", () => {
     const noVideo = userSections(i18n, { billing: true, video: false });
