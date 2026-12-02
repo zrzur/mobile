@@ -427,6 +427,7 @@ export function StyledName({
   return (
     <InkName
       under={ink.under}
+      gradient={ink.colours}
       autoDir
       variant={variant}
       weight={weight}

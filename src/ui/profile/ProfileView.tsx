@@ -34,6 +34,7 @@ import { profileNameInk } from "@/chat/nameInk";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
+import { InkName } from "@/ui/designs/parts";
 
 const RING = 92;
 const AVATAR = 84;
@@ -281,14 +282,14 @@ export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { 
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0, flexShrink: 1 }}>
           {onOpenFull ? (
             <Pressable testID="profile-name-open" accessibilityRole="button" accessibilityLabel={name} accessibilityHint={t`View full profile`} onPress={onOpenFull} hitSlop={{ top: 10, bottom: 10 }} style={{ flexShrink: 1, minWidth: 0 }}>
-              <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+              <InkName gradient={look.colours} autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
                 {name}
-              </AText>
+              </InkName>
             </Pressable>
           ) : (
-            <AText autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
+            <InkName gradient={look.colours} autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ flexShrink: 1, letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
               {name}
-            </AText>
+            </InkName>
           )}
           {f.official ? (
             <View accessible accessibilityRole="image" accessibilityLabel={t`Official`}>
