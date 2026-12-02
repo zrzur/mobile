@@ -5,7 +5,7 @@ import { memo, type ReactNode, useCallback, useEffect, useMemo, useState } from 
 import { ScrollView, View, useWindowDimensions } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
-import { useChannel, useConversationIds, useFields, useServer } from "@/client/hooks";
+import { useChannel, useConversationIds, useFields, useServer, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -79,9 +79,8 @@ function Section({ title, link, children, testID }: { title: string; link?: { la
 function Hero({ firstRun, friendsOnline }: { firstRun: boolean; friendsOnline: boolean }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const client = useClient();
   const cdn = useCdn();
-  const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  const self = useSelf();
   const me = useFields(self, (u) => ({
     name: u.displayName ?? u.username,
     avatar: u.animatedAvatarURL ?? u.avatarURL,

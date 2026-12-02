@@ -6,7 +6,7 @@ import { Keyboard, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
-import { useConversationIds, useServerIds } from "@/client/hooks";
+import { useConversationIds, useServerIds, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { applyUpdate, watchForUpdates } from "@/ui/home/updateCheck";
@@ -184,8 +184,7 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
   const insets = useSafeAreaInsets();
   const { t } = useLingui();
   const { palette } = useTheme();
-  const client = useClient();
-  const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  const self = useSelf();
   const serverIds = useServerIds();
   const messages = useMessagesBadge();
   const mentions = useMentionsBadge();

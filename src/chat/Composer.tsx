@@ -995,8 +995,13 @@ export function Composer({
     // tell others we are typing, at most every 3 seconds
     const at = Date.now();
     if (value && at - typingSent.current > 3000) {
-      typingSent.current = at;
-      channel.startTyping?.();
+      // offline the socket is gone and the SDK throws: typing is only a hint, so skip it
+      try {
+        channel.startTyping?.();
+        typingSent.current = at;
+      } catch {
+        // retried on the next keystroke
+      }
     }
   }
 

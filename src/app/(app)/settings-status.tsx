@@ -129,7 +129,7 @@ export default function StatusSettings() {
         </View>
         {error ? <ErrorBox message={errorText(i18n, error)} details={error.technical} /> : null}
         <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-          <BackButton label={t`Clear status`} onPress={() => void save(true)} />
+          <BackButton label={t`Clear status`} icon="x" testID="status-clear" onPress={() => void save(true)} />
           <AuthButton status={busy ? "submitting" : "ready"} onPress={() => void save(false)}>
             {t`Save`}
           </AuthButton>
