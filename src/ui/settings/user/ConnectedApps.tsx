@@ -12,6 +12,7 @@ import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 
 import { InlineError, SettingsPage } from "../parts";
+import { useScopeText } from "./oauthScopes";
 import { DangerButton, EmptyRow, LoadError, Loading, Note, OutlinedButton, TextButton, useLoad } from "./profile-parts";
 
 type AuthorizedApp = {
@@ -63,20 +64,7 @@ function AppRow({ app, first, onRevoked }: { app: AuthorizedApp; first: boolean;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
-  const scopeText = (scope: string) => {
-    switch (scope) {
-      case "identify":
-        return t`Know your username and avatar`;
-      case "servers.read":
-        return t`See the names and icons of your servers`;
-      case "applications.commands":
-        return t`Let its commands be used in the server`;
-      case "bot.install":
-        return t`Add its bot to a server you manage`;
-      default:
-        return t`Other access`;
-    }
-  };
+  const scopeText = useScopeText();
 
   const name = app.application.display_name || app.application.username;
   const avatar = app.application.avatar ? new SdkFile(client, app.application.avatar as never).createFileURL() : undefined;

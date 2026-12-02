@@ -6,6 +6,7 @@
 
 import { linkHref, parseDeepLink } from "@/notifications/links";
 import { startOf } from "@/ui/botdm/botLinks";
+import { consentHref } from "@/ui/settings/oauth";
 import { settingsHref } from "@/ui/settings/user/userSections";
 
 /** Hosts that are Zrzur itself: their links stay in the app */
@@ -102,12 +103,19 @@ function plainHost(host: string): string {
  * - `/discover/bots/{id}`: the bot's own page
  * - bot links with `?start` (`/bot/{id}`, `/b/{id}`, zrzur.cc/b/{id}): the
  *   conversation with the bot, Start waiting with the link's payload
+ * - `/oauth2/authorize?…` ("Sign in with Zrzur"): the consent screen, with
+ *   the link's query as it came; `/oauth2/authorized` (old links to the
+ *   authorized apps page): Connected apps (web OAuth.tsx)
  * Undefined for any other path.
  */
 export function specialAppPath(pathname: string, query: URLSearchParams, short = false): string | undefined {
   const segments = pathname.split("/").filter(Boolean);
   const [first, second, third] = segments;
   if (!short && first === "settings" && segments.length === 2) return settingsHref(second);
+  if (!short && first === "oauth2" && segments.length === 2) {
+    if (second === "authorize") return consentHref(query);
+    if (second === "authorized") return settingsHref("connected-apps");
+  }
   if (!short && first === "discover" && second === "bots" && third && RE_BOT_ID.test(third) && segments.length === 3) return `/discover/bots/${third}`;
   if ((first === "bot" || first === "b") && second && RE_BOT_ID.test(second) && segments.length === 2) {
     const start = startOf(query);

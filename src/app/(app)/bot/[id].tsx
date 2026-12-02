@@ -20,26 +20,10 @@ import { AText, Icon, KeyboardFooter, ScreenHeader, SearchField, Skeleton, keybo
 import { botDmsOn } from "@/ui/botdm/botLinks";
 import { BotStartLink } from "@/ui/botdm/BotStartLink";
 import { BotLabel } from "@/ui/profile/parts";
+import { DateText } from "@/ui/discover/DateText";
 import { radius } from "@/theme/tokens";
 
 type Place = { id: string; name: string; icon?: string; server: boolean };
-
-/** A date as the calendar reads it, in the person's language */
-function DateText({ value }: { value: number }) {
-  const { i18n } = useLingui();
-  const { palette } = useTheme();
-  let text = "";
-  try {
-    text = new Intl.DateTimeFormat(i18n.locale || "en", { dateStyle: "long" }).format(new Date(value));
-  } catch {
-    text = new Date(value).toDateString();
-  }
-  return (
-    <AText variant="smallLoose" weight="semibold" color={palette.fg}>
-      {text}
-    </AText>
-  );
-}
 
 /** A tick box (20 px, radius 6), the same as sign-up's consent box */
 function Tick({ checked }: { checked: boolean }) {

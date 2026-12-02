@@ -56,6 +56,7 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   "invite/[serverId]": "modal",
   "invite-preview/[code]": "modal",
   "bot/[id]": "modal",
+  "oauth2/authorize": "modal",
   saved: "modal",
   reminders: "modal",
   find: "modal",

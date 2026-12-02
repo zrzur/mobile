@@ -8,7 +8,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { View, Platform } from "react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/auth/AuthProvider";
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
@@ -59,7 +59,9 @@ export default function RootLayout() {
         // one gesture root for the whole app (swipe rows, sheets, viewers)
         <GestureRoot>
           <I18nProvider i18n={i18n}>
-            <SafeAreaProvider>
+            {/* the insets known from the first frame: without them the first screen drew
+                under the status bar until the native insets came in */}
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
               <ThemeProvider>
                 <Routes />
               </ThemeProvider>

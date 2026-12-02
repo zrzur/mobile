@@ -28,6 +28,7 @@ import { emojiLine, UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
 
 import { roleInk } from "./nameInk";
 import { CodeBlock } from "./format/CodeBlock";
+import { MathBlock } from "./format/MathBlock";
 import { requestCommand } from "./format/commandRequest";
 import { formatTimestamp, type TimestampFormat, timestampTitle, useRelativeClock } from "./format/timestamps";
 
@@ -370,6 +371,7 @@ export const MessageContent = memo(function MessageContent({
 
   const block = (b: Block, i: number) => {
     if (b.t === "codeblock") return <CodeBlock key={i} code={b.v} lang={b.lang} />;
+    if (b.t === "math") return <MathBlock key={i} tex={b.v} fallback={directionText(b.c)} />;
     const last = edited && i === blocks.length - 1 ? <Text style={{ fontSize: 12, color: palette.muted }}>{` ${edited}`}</Text> : null;
     if (b.t === "heading") {
       // web h1 to h6: 600, each block in its own direction
