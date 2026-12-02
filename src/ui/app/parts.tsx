@@ -262,9 +262,12 @@ export function ScreenHeader({
   children,
   back,
   modal,
+  backBadge,
 }: {
   children: ReactNode;
   back?: boolean | (() => void);
+  /** unread mentions elsewhere, on the back arrow (as Discord's phone app): one tap away */
+  backBadge?: number;
   /** the page is presented as a modal task: the back arrow becomes a close X */
   modal?: boolean;
 }) {
@@ -281,6 +284,11 @@ export function ScreenHeader({
         testID="header-back"
         onPress={typeof back === "function" ? back : () => (router.canGoBack() ? router.back() : router.replace("/home"))}
       />
+      {backBadge && !modal ? (
+        <View pointerEvents="none" style={{ position: "absolute", bottom: 2, end: 0 }}>
+          <CountBadge count={backBadge} ring />
+        </View>
+      ) : null}
     </View>
   ) : null;
   return (

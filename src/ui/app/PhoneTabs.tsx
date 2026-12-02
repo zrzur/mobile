@@ -163,7 +163,7 @@ function useMessagesBadge() {
 }
 
 /** Mentions in every channel plus incoming friend requests (Mentions badge) */
-function useMentionsBadge() {
+export function useMentionsBadge() {
   const client = useClient();
   return useSolid(
     useCallback(() => {
