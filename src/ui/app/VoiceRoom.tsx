@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { View } from "react-native";
@@ -86,7 +87,8 @@ export function VoicePeople({ channel }: { channel: Channel | undefined }) {
   );
 }
 
-function VoicePerson({ channel, userId, speaking }: { channel: Channel; userId: string; speaking: boolean }) {
+// memo: in a busy room someone starting to speak redraws that one row, not all of them
+const VoicePerson = memo(function VoicePerson({ channel, userId, speaking }: { channel: Channel; userId: string; speaking: boolean }) {
   const { palette } = useTheme();
   const client = useClient();
   const user = client.users.get(userId);
@@ -108,4 +110,4 @@ function VoicePerson({ channel, userId, speaking }: { channel: Channel; userId: 
       {state?.deaf ? <Icon name="headphones-slash" size="md" color={palette.muted} /> : state?.muted ? <Icon name="microphone-slash" size="md" color={palette.muted} /> : null}
     </View>
   );
-}
+});
