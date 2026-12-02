@@ -28,7 +28,7 @@ const afterSheet = (fn: () => void) => setTimeout(fn, 280);
  * own row, and on everyone's for people who can manage messages, who also
  * get "Remove all reactions".
  */
-export function WhoReactedSheet({ message, emoji, selfId, serverId, onClose }: { message: Message; emoji?: string; selfId?: string; serverId?: string; onClose: () => void }) {
+export function WhoReactedSheet({ visible = true, message, emoji, selfId, serverId, onClose }: { visible?: boolean; message: Message; emoji?: string; selfId?: string; serverId?: string; onClose: () => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -92,7 +92,7 @@ export function WhoReactedSheet({ message, emoji, selfId, serverId, onClose }: {
   };
 
   return (
-    <RichSheet visible onClose={onClose} testID="who-reacted-sheet">
+    <RichSheet visible={visible} onClose={onClose} testID="who-reacted-sheet">
       <View style={{ paddingHorizontal: 16, gap: 12, flexShrink: 1 }}>
         <RText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Reactions`}

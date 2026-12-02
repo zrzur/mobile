@@ -4,7 +4,8 @@
  * finger, lifts (scale 1.04) when the press is long enough (300 ms), gives
  * a medium haptic and calls `onOpen`, which shows the menu (the app's
  * Sheet-based menus; on a wide screen the menu opens at the finger, see
- * kit/anchor). Taps still reach the child's own onPress; once the
+ * kit/anchor). The shrink waits SHRINK_AFTER ms, so a tap or the start of a
+ * scroll never makes the element flinch. Taps still reach the child's own onPress; once the
  * long press fires, the tap is cancelled. Reduce motion: no scaling, the
  * haptic stays.
  *
@@ -15,10 +16,10 @@
  * recycled FlashList cells sizes and recycles badly, and its system styling
  * cannot follow the web look; so the Reanimated version is used everywhere.
  */
-import type { ReactNode } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef } from "react";
 import { View } from "react-native";
 import { GestureDetector, useLongPressGesture } from "react-native-gesture-handler";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useTheme } from "@/theme/ThemeProvider";
@@ -33,34 +34,46 @@ import { AText } from "./Text";
 
 /** How long a press must last before the menu opens (ms; matches the rows) */
 export const MENU_DELAY = 300;
+/** A touch shorter than this (a tap, a scroll starting) shows no shrink */
+const SHRINK_AFTER = 120;
 
 export function ContextMenu({ onOpen, children, enabled = true, lift = 1.04 }: { onOpen: () => void; children: ReactNode; enabled?: boolean; lift?: number }) {
   const reduce = useReduceMotion();
   const scale = useSharedValue(1);
-  const open = (x: number, y: number) => {
+  // the latest onOpen, read when the press is long enough: a new callback
+  // each render must not hand the gesture a new config
+  const openRef = useRef(onOpen);
+  useEffect(() => {
+    openRef.current = onOpen;
+  }, [onOpen]);
+  const open = useCallback((x: number, y: number) => {
     buzz("medium");
     // where the finger is: a wide screen opens the menu there (kit/Sheet)
     notePress(x, y);
-    onOpen();
-  };
-  const press = useLongPressGesture({
-    enabled,
-    minDuration: MENU_DELAY,
-    maxDistance: 10,
-    onBegin: () => {
-      "worklet";
-      if (!reduce) scale.set(withTiming(0.97, { duration: MENU_DELAY }));
-    },
-    onActivate: (e) => {
-      "worklet";
-      if (!reduce) scale.set(withSpring(lift, PRESS_SPRING));
-      scheduleOnRN(open, e.absoluteX, e.absoluteY);
-    },
-    onFinalize: () => {
-      "worklet";
-      scale.set(withSpring(1, PRESS_SPRING));
-    },
-  });
+    openRef.current();
+  }, []);
+  const config = useMemo(
+    () => ({
+      enabled,
+      minDuration: MENU_DELAY,
+      maxDistance: 10,
+      onBegin: () => {
+        "worklet";
+        if (!reduce) scale.set(withDelay(SHRINK_AFTER, withTiming(0.97, { duration: MENU_DELAY - SHRINK_AFTER })));
+      },
+      onActivate: (e: { absoluteX: number; absoluteY: number }) => {
+        "worklet";
+        if (!reduce) scale.set(withSpring(lift, PRESS_SPRING));
+        scheduleOnRN(open, e.absoluteX, e.absoluteY);
+      },
+      onFinalize: () => {
+        "worklet";
+        scale.set(withSpring(1, PRESS_SPRING));
+      },
+    }),
+    [enabled, reduce, lift, scale, open],
+  );
+  const press = useLongPressGesture(config);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
   return (
     <GestureDetector gesture={press}>

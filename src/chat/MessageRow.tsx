@@ -23,7 +23,7 @@ import { AudioAttachment } from "@/ui/viewer/MediaPlayers";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { haptics } from "@/ui/kit/haptics";
 import { PRESS_SPRING, settle, useReduceMotion } from "@/ui/kit/motion";
-import { keepRow, keptRow, useRowMotion } from "@/ui/kit/useMotion";
+import { keepRow, keptRow, useMotionStatus, useRowMotion } from "@/ui/kit/useMotion";
 import { PressableRow } from "@/ui/kit/Press";
 import { backEdgeSlop, crossed } from "@/ui/kit/swipeMath";
 
@@ -76,7 +76,7 @@ const CHIP_SLOP = { top: 8, bottom: 8, left: 4, right: 4 };
 /**
  * The 18 px emoji box of a reaction chip; each time `bounce` goes up it
  * jumps (web bounceEmoji: scale 1.3 and -8° at 35 %, 0.95 and 3° at 70 %,
- * back in 380 ms). Reduce motion: still.
+ * back; the web takes 380 ms, the app 240 ms, its small-motion limit). Reduce motion: still.
  */
 function BouncyEmoji({ bounce, children }: { bounce: number; children: React.ReactNode }) {
   const reduce = useReduceMotion();
@@ -91,8 +91,8 @@ function BouncingEmoji({ bounce, children }: { bounce: number; children: React.R
   const scale = useSharedValue(1);
   const turn = useSharedValue(0);
   useEffect(() => {
-    scale.set(withSequence(withTiming(1.3, { duration: 133 }), withTiming(0.95, { duration: 133 }), withTiming(1, { duration: 114 })));
-    turn.set(withSequence(withTiming(-8, { duration: 133 }), withTiming(3, { duration: 133 }), withTiming(0, { duration: 114 })));
+    scale.set(withSequence(withTiming(1.3, { duration: 84 }), withTiming(0.95, { duration: 84 }), withTiming(1, { duration: 72 })));
+    turn.set(withSequence(withTiming(-8, { duration: 84 }), withTiming(3, { duration: 84 }), withTiming(0, { duration: 72 })));
   }, [bounce, scale, turn]);
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }, { rotate: `${turn.get()}deg` }] }));
   return <Animated.View style={[EMOJI_BOX, style]}>{children}</Animated.View>;
@@ -110,8 +110,17 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
     // a message deleted while its row is still drawn (a bulk delete) has no reactions left
     [...(m.reactions?.entries() ?? [])].filter(([, users]) => users.size > 0).map(([emoji, users]) => ({ emoji, count: users.size, mine: !!selfId && users.has(selfId) })),
   );
-  const [who, setWho] = useState<string | null>(null);
-  const [bounce, setBounce] = useState<Record<string, number>>({});
+  // who reacted: the sheet stays mounted while it slides out (open false), then goes with the next message
+  const [who, setWho] = useState<{ emoji: string; open: boolean } | null>(null);
+  // your own reactions' bounces, for this message only (a recycled row must not replay them)
+  const [bounces, setBounces] = useState<{ id: string; by: Record<string, number> }>({ id: message.id, by: {} });
+  const bounce = bounces.id === message.id ? bounces.by : {};
+  const setBounce = (next: (b: Record<string, number>) => Record<string, number>) => setBounces((x) => ({ id: message.id, by: next(x.id === message.id ? x.by : {}) }));
+  const [whoFor, setWhoFor] = useState(message.id);
+  if (whoFor !== message.id) {
+    setWhoFor(message.id);
+    setWho(null);
+  }
   if (!list?.length) return null;
   const rest = fgMix(palette.fg, 0.07);
   return (
@@ -129,7 +138,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
             // hold: who reacted (web: the tooltip on hover)
             onLongPress={() => {
               haptics.medium();
-              setWho(r.emoji);
+              setWho({ emoji: r.emoji, open: true });
             }}
             delayLongPress={MENU_DELAY}
             onPress={() => {
@@ -162,7 +171,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
               <ReactionEmoji emoji={r.emoji} size={18} />
             </BouncyEmoji>
             <View style={{ minWidth: 8, alignItems: "center" }}>
-              <RollingCount value={r.count} color={r.mine ? palette.accentText : palette.fg2} />
+              <RollingCount id={`${message.id}:${r.emoji}`} value={r.count} color={r.mine ? palette.accentText : palette.fg2} />
             </View>
           </Pressable>
         );
@@ -191,7 +200,7 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
           </AText>
         </Pressable>
       ) : null}
-      {who !== null ? <WhoReactedSheet message={message} emoji={who} selfId={selfId} serverId={serverId} onClose={() => setWho(null)} /> : null}
+      {who !== null ? <WhoReactedSheet key={who.emoji} visible={who.open} message={message} emoji={who.emoji} selfId={selfId} serverId={serverId} onClose={() => setWho((w) => (w ? { ...w, open: false } : w))} /> : null}
     </View>
   );
 }
@@ -887,6 +896,13 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
  * before its row goes (chat/useHistory marks both).
  */
 function MessageMotion({ id, children }: { id: string; children: ReactNode }) {
+  // only while the animation editor is in effect does a row hold animation state
+  // (the editor rarely changes; when it does, rows remount once)
+  const { inEffect } = useMotionStatus();
+  return inEffect ? <MovingMessage id={id}>{children}</MovingMessage> : <>{children}</>;
+}
+
+function MovingMessage({ id, children }: { id: string; children: ReactNode }) {
   const style = useRowMotion("messages", id);
   // its look, in case it is deleted (the store forgets it at once)
   useEffect(() => keepRow("messages", id, children));
