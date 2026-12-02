@@ -6099,6 +6099,10 @@ msgstr "Expired"
 msgid "Expires after"
 msgstr "Expires after"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "Export data"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "Load more"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "Load older entries"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "Load settings file"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "Save file"
 msgid "Save message"
 msgstr "Save message"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "Save settings file"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Save the conversation"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "Save these settings as a file, or load them back."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "Setting up…"
 msgid "Settings"
 msgstr "Settings"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "Settings file"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "Seven Years on Zrzur"
@@ -14724,6 +14744,7 @@ msgstr "Something went wrong on our side. Try again in a moment."
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "Something went wrong."
 
@@ -15536,6 +15557,10 @@ msgstr "That did not work."
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "That didn't work. Try again in a moment."
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "That file can't be read."
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."

@@ -6099,6 +6099,10 @@ msgstr "已过期"
 msgid "Expires after"
 msgstr "有效期"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "导出数据"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "加载更多"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "加载更早的记录"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "加载设置文件"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "保存文件"
 msgid "Save message"
 msgstr "保存消息"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "保存设置文件"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "保存对话"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "将这些设置保存为文件，或重新加载。"
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "正在设置…"
 msgid "Settings"
 msgstr "设置"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "设置文件"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "加入 Zrzur 七周年"
@@ -14724,6 +14744,7 @@ msgstr "我们这边出了点问题。请稍后重试。"
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "出错了。"
 
@@ -15536,6 +15557,10 @@ msgstr "操作未成功。"
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "操作未成功。请稍后重试。"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "无法读取该文件。"
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."

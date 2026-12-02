@@ -6099,6 +6099,10 @@ msgstr "Abgelaufen"
 msgid "Expires after"
 msgstr "Läuft ab nach"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "Daten exportieren"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "Mehr laden"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "Ältere Einträge laden"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "Einstellungsdatei laden"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "Datei speichern"
 msgid "Save message"
 msgstr "Nachricht speichern"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "Einstellungsdatei speichern"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Unterhaltung speichern"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "Speichere diese Einstellungen als Datei oder lade sie zurück."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "Wird eingerichtet…"
 msgid "Settings"
 msgstr "Einstellungen"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "Einstellungsdatei"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "Sieben Jahre auf Zrzur"
@@ -14724,6 +14744,7 @@ msgstr "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal."
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "Etwas ist schiefgelaufen."
 
@@ -15536,6 +15557,10 @@ msgstr "Das hat nicht geklappt."
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "Das hat nicht geklappt. Versuch es gleich noch einmal."
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "Diese Datei lässt sich nicht lesen."
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."

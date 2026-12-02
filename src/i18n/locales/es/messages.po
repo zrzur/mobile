@@ -6099,6 +6099,10 @@ msgstr "Caducada"
 msgid "Expires after"
 msgstr "Caduca después de"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "Exportar datos"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "Cargar más"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "Cargar entradas anteriores"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "Cargar archivo de ajustes"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "Guardar archivo"
 msgid "Save message"
 msgstr "Guardar mensaje"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "Guardar archivo de ajustes"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Guardar la conversación"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "Guarda estos ajustes como un archivo, o cárgalos de nuevo."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "Configurando…"
 msgid "Settings"
 msgstr "Ajustes"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "Archivo de ajustes"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "Siete años en Zrzur"
@@ -14724,6 +14744,7 @@ msgstr "Algo salió mal por nuestra parte. Inténtalo de nuevo en un momento."
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "Algo salió mal."
 
@@ -15536,6 +15557,10 @@ msgstr "Eso no funcionó."
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "No funcionó. Inténtalo de nuevo en un momento."
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "Ese archivo no se puede leer."
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."

@@ -6099,6 +6099,10 @@ msgstr "منتهية"
 msgid "Expires after"
 msgstr "تنتهي الصلاحية بعد"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "تصدير البيانات"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "عرض المزيد"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "تحميل إدخالات أقدم"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "تحميل ملف الإعدادات"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "حفظ الملف"
 msgid "Save message"
 msgstr "احفظ الرسالة"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "حفظ ملف الإعدادات"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "حفظ المحادثة"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "احفظ هذه الإعدادات في ملف، أو حمّلها منه."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "جارٍ الإعداد…"
 msgid "Settings"
 msgstr "الإعدادات"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "ملف الإعدادات"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "سبعة أعوام في زرزور"
@@ -14724,6 +14744,7 @@ msgstr "حدث خطأ من جهتنا. حاول مجددًا بعد قليل."
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "حدث خطأ ما."
 
@@ -15536,6 +15557,10 @@ msgstr "لم ينجح ذلك."
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "لم ينجح ذلك. حاول مرة أخرى بعد قليل."
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "تعذّرت قراءة هذا الملف."
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."

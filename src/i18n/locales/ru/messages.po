@@ -6099,6 +6099,10 @@ msgstr "Истекло"
 msgid "Expires after"
 msgstr "Истекает через"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Export data"
+msgstr "Экспорт данных"
+
 #: src/chat/ChatOverlays.tsx
 #: src/chat/overlays.ts
 msgid "External links can be dangerous!"
@@ -8460,6 +8464,10 @@ msgstr "Загрузить ещё"
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Load older entries"
 msgstr "Загрузить более старые записи"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Load settings file"
+msgstr "Загрузить файл настроек"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -13486,9 +13494,17 @@ msgstr "Сохранить файл"
 msgid "Save message"
 msgstr "Сохранить сообщение"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save settings file"
+msgstr "Сохранить файл настроек"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
 msgstr "Сохранить переписку"
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "Save these settings as a file, or load them back."
+msgstr "Сохраните эти настройки в файл или загрузите их обратно."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -14236,6 +14252,10 @@ msgstr "Настройка…"
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/ui/settings/server/Assistant.tsx
+msgid "Settings file"
+msgstr "Файл настроек"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Seven Years on Zrzur"
 msgstr "Семь лет на Zrzur"
@@ -14724,6 +14744,7 @@ msgstr "Что-то пошло не так на нашей стороне. По�
 
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/chat/interactions/errorText.ts
+#: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
 msgstr "Что-то пошло не так."
 
@@ -15536,6 +15557,10 @@ msgstr "Не получилось."
 #: src/ui/inbox/SavedScreen.tsx
 msgid "That didn't work. Try again in a moment."
 msgstr "Не получилось. Попробуйте ещё раз чуть позже."
+
+#: src/ui/settings/server/Assistant.tsx
+msgid "That file can't be read."
+msgstr "Этот файл не удаётся прочитать."
 
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."
