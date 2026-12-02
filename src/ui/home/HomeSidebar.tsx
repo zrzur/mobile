@@ -13,15 +13,13 @@ import { Avatar } from "@/ui/Avatar";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { conversationName, OfficialLabel } from "@/ui/app/ConversationList";
 import { openFromMenu } from "@/ui/app/openFromMenu";
-import { startDesigns, useCreatorAccess } from "@/ui/designs/hooks";
+import { startDesigns } from "@/ui/designs/hooks";
 import { Decorated, StyledName } from "@/ui/designs/parts";
-import { STUDIO_URL } from "@/ui/designs/routes";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { Icon, type IconName } from "@/ui/Icon";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
-import { openExternal } from "@/ui/kit/openLink";
 import { HoverPress, PressableRow } from "@/ui/kit/Press";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { AText } from "@/ui/kit/Text";
@@ -259,7 +257,6 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
   const ids = useConversationIds();
   const pathname = usePathname();
   const openId = routeChannelId(pathname);
-  const studio = useCreatorAccess();
   const [menuFor, setMenuFor] = useState<string>();
   const ready = useSolid(useCallback(() => client.ready(), [client]));
   const events = useSolid(useCallback(() => eventsEnabled(client), [client]));
@@ -299,13 +296,7 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
         onPress={() => go(savedId ? { pathname: "/channel/[id]", params: { id: savedId } } : "/saved-notes")}
         testID="home-nav-saved"
       />
-      {studio ? (
-        <>
-          {gap}
-          {/* Creator Studio is a web page: it opens in the browser */}
-          <NavRow icon="upload-simple" title={t`Creator Studio`} selected={false} onPress={() => void openExternal(STUDIO_URL)} testID="home-nav-studio" />
-        </>
-      ) : null}
+      {/* no Creator Studio here: making designs is a computer task (owner, 2026-12-02) */}
       {/* web Category: 16 px sides, 16 above (and the list's 4 px gap) and 8 under, 12/600 muted */}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 16, paddingTop: 20, paddingBottom: 8 }}>
         <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">

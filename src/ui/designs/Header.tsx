@@ -31,7 +31,6 @@ import {
 import { radius } from "@/theme/tokens";
 
 import { Feather } from "./Feather";
-import { useCreatorAccess } from "./hooks";
 import { STUDIO_URL } from "./routes";
 
 /** The Designs pages a tab leads to; creators' pages have no tab any more (web, 2026-11-30) */
@@ -49,10 +48,12 @@ export type ChapterTab = {
   hint: string;
 };
 
-/** The chapters as the web names them: Creator Studio only for those who may open it */
+/**
+ * The chapters as the web names them. Creator Studio is a computer tool: on the
+ * phone people find and wear designs, creators make them on a computer (owner, 2026-12-02).
+ */
 export function useChapters(): ChapterTab[] {
   const { t } = useLingui();
-  const studio = useCreatorAccess();
   return [
     {
       id: "gallery",
@@ -66,16 +67,6 @@ export function useChapters(): ChapterTab[] {
       label: t`Favourites`,
       hint: t`Designs you saved`,
     },
-    ...(studio
-      ? [
-          {
-            id: "studio" as const,
-            icon: "upload-simple" as IconName,
-            label: t`Creator Studio`,
-            hint: t`Upload your designs`,
-          },
-        ]
-      : []),
   ];
 }
 
