@@ -168,8 +168,40 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
 
   const safety = [];
   if (!u.self) {
-    if (u.relationship === "Friend") safety.push({ key: "remove", icon: "user-minus", label: t`Remove friend`, danger: true, onPress: () => run(() => user.removeFriend()) });
-    if (u.relationship !== "Blocked") safety.push({ key: "block", icon: "prohibit", label: t`Block user`, danger: true, onPress: () => run(() => user.blockUser()) });
+    const who = u.name ?? u.username;
+    // both are asked first: neither can be undone with a tap
+    if (u.relationship === "Friend")
+      safety.push({
+        key: "remove",
+        icon: "user-minus",
+        label: t`Remove friend`,
+        danger: true,
+        onPress: () =>
+          showAppDialog({
+            title: t`Remove ${who} from your friends?`,
+            text: t`You can send them a friend request again later.`,
+            confirm: t`Remove friend`,
+            cancel: t`Cancel`,
+            danger: true,
+            onConfirm: () => run(() => user.removeFriend()),
+          }),
+      });
+    if (u.relationship !== "Blocked")
+      safety.push({
+        key: "block",
+        icon: "prohibit",
+        label: t`Block user`,
+        danger: true,
+        onPress: () =>
+          showAppDialog({
+            title: t`Block ${who}?`,
+            text: t`They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later.`,
+            confirm: t`Block`,
+            cancel: t`Cancel`,
+            danger: true,
+            onConfirm: () => run(() => user.blockUser()),
+          }),
+      });
     else safety.push({ key: "unblock", icon: "plus-circle", label: t`Unblock user`, onPress: () => run(() => user.unblockUser()) });
     if (wornEffect) safety.push({ key: "reportEffect", icon: "flag", label: t`Report this effect`, danger: true, onPress: go("reportEffect") });
     if (!u.privileged) safety.push({ key: "report", icon: "flag", label: t`Report user`, danger: true, onPress: go("report") });

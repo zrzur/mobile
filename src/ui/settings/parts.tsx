@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useState } from "react";
+import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
@@ -12,7 +12,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
-import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
+import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
@@ -174,12 +174,39 @@ export function SettingsSection({
 }
 
 /**
- * The web Toggle: a 38 × 22 track inside a 44 × 44 tap box. Off: field fill
- * with a rim and a grey knob; on: the accent fill and a white knob 16 px
- * along (the start side follows the language, so it mirrors in RTL).
+ * The switch: a 40 × 24 track inside a 44 × 44 tap box. Off: field fill with
+ * a rim and a grey knob; on: the accent fill and a white knob at the end
+ * (the start side follows the language, so it mirrors in RTL). The knob and
+ * the colours glide over 150 ms as soon as it is pressed; reduce motion: at once.
  */
 export function Toggle({ value, onChange, label, disabled, testID }: { value: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; testID?: string }) {
   const { palette } = useTheme();
+  const reduce = useReduceMotion();
+  // 0 off → 1 on, on the UI thread: the knob and the colours move the moment the switch is
+  // pressed, not after the screen holding it has drawn itself again with the new value
+  const on = useSharedValue(value ? 1 : 0);
+  const latest = useRef(value);
+  useEffect(() => {
+    latest.current = value;
+    on.set(reduce ? (value ? 1 : 0) : withTiming(value ? 1 : 0, TOGGLE_EASE));
+  }, [value, reduce, on]);
+  // a change the screen did not take (a save that failed) goes back after a moment
+  const undo = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(undo.current), []);
+  const rtl = isRTL();
+  const off = palette.field;
+  const onFill = palette.accent;
+  const ring = palette.toggleBorder;
+  const knobOff = palette.fg2;
+  const knobOn = palette.onAccent;
+  const track = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(on.get(), [0, 1], [off, onFill]),
+    borderColor: interpolateColor(on.get(), [0, 1], [ring, onFill]),
+  }));
+  const knob = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(on.get(), [0, 1], [knobOff, knobOn]),
+    transform: [{ translateX: on.get() * KNOB_TRAVEL * (rtl ? -1 : 1) }],
+  }));
   return (
     <Pressable
       testID={testID}
@@ -190,54 +217,31 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
       disabled={disabled}
       onPress={() => {
         haptics.selection();
-        onChange(!value);
+        const next = !value;
+        on.set(reduce ? (next ? 1 : 0) : withTiming(next ? 1 : 0, TOGGLE_EASE));
+        clearTimeout(undo.current);
+        undo.current = setTimeout(() => {
+          if (latest.current !== next) on.set(withTiming(latest.current ? 1 : 0, TOGGLE_EASE));
+        }, 1000);
+        onChange(next);
       }}
       style={{ minWidth: hit.min, minHeight: hit.min, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.5 : 1 }}
     >
-      <View
-        style={{
-          width: 38,
-          height: 22,
-          borderRadius: radius.full,
-          borderWidth: border.hairline,
-          borderColor: value ? "transparent" : palette.toggleBorder,
-          backgroundColor: value ? palette.accent : palette.field,
-        }}
-      >
-        <ToggleKnob on={value} color={value ? palette.onAccent : palette.fg2} />
-      </View>
+      <Animated.View style={[{ width: TRACK_WIDTH, height: TRACK_HEIGHT, borderRadius: radius.full, borderWidth: 1 }, track]}>
+        <Animated.View style={[{ position: "absolute", top: KNOB_INSET, start: KNOB_INSET, width: KNOB, height: KNOB, borderRadius: radius.full }, knob]} />
+      </Animated.View>
     </Pressable>
   );
 }
 
-/** The switch's knob: it slides across (a firm spring, mirrored in Arabic) instead of jumping; reduce motion: at once */
-function ToggleKnob({ on, color }: { on: boolean; color: string }) {
-  const reduce = useReduceMotion();
-  const along = useSharedValue(on ? 1 : 0);
-  useEffect(() => {
-    along.set(reduce ? (on ? 1 : 0) : withSpring(on ? 1 : 0, PRESS_SPRING));
-  }, [on, reduce, along]);
-  const rtl = isRTL();
-  const style = useAnimatedStyle(() => ({ transform: [{ translateX: along.get() * 16 * (rtl ? -1 : 1) }] }));
-  return (
-    <Animated.View
-      style={[
-        {
-          position: "absolute",
-          top: 2,
-          start: 2,
-          width: 16,
-          height: 16,
-          marginTop: -1,
-          marginStart: -1,
-          borderRadius: radius.full,
-          backgroundColor: color,
-        },
-        style,
-      ]}
-    />
-  );
-}
+/** The switch: a 40×24 track with a 1 px ring and an 18 px knob, 2 px from every inner edge (centred both ways) */
+const TRACK_WIDTH = 40;
+const TRACK_HEIGHT = 24;
+const KNOB = 18;
+const KNOB_INSET = (TRACK_HEIGHT - 2 - KNOB) / 2;
+const KNOB_TRAVEL = TRACK_WIDTH - 2 - KNOB - KNOB_INSET * 2;
+/** quick and firm, no bounce: it lands as the finger lifts */
+const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
 
 /** The inset hairline between rows inside a box (web SettingsRow: 16 px in from each side, border-subtle) */
 export function RowDivider() {

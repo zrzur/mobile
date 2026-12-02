@@ -234,16 +234,6 @@ msgstr "{0} im Sprachkanal"
 msgid "{0} invited you"
 msgstr "{0} hat dich eingeladen"
 
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the bottom"
-msgstr "{0} ist bereits unten"
-
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the top"
-msgstr "{0} ist bereits oben"
-
 #. placeholder {0}: String(callerName)
 #: src/voice/ui/CallOverlay.tsx
 msgid "{0} is calling the group"
@@ -260,13 +250,6 @@ msgstr "{0} Mitglied"
 #: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "{0} Mitglieder"
-
-#. placeholder {0}: String(name)
-#. placeholder {1}: String(to + 1)
-#. placeholder {2}: String(siblings.length)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} moved to position {1} of {2}"
-msgstr "{0} an Position {1} von {2} verschoben"
 
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
@@ -2656,14 +2639,22 @@ msgstr "Schwarze Katzenohren"
 msgid "Blizzard"
 msgstr "Schneesturm"
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Block"
 msgstr "Blockieren"
+
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "Block {who}?"
+msgstr "{who} blockieren?"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
 msgstr "Nachricht blockieren"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Block user"
 msgstr "Nutzer blockieren"
@@ -12743,6 +12734,10 @@ msgstr "Eigene Berechtigungen von {name} entfernen"
 msgid "Remove {soundName}"
 msgstr "{soundName} entfernen"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove {who} from your friends?"
+msgstr "{who} aus deinen Freunden entfernen?"
+
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
@@ -14230,7 +14225,6 @@ msgstr "Serif"
 #: src/ui/discover/labels.ts
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
-#: src/ui/server/RailDrag.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
@@ -16376,6 +16370,11 @@ msgstr "Sie haben eigene Berechtigungen: {leakNames}. Lass sie in der Übersicht
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "Sie sehen Titel, Zeit, Titelbild und den Namen des Servers. Nie, wer kommt."
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
+msgstr "Diese Person kann dir keine Nachrichten oder Freundschaftsanfragen mehr senden, und ihre Nachrichten werden ausgeblendet. Du kannst die Blockierung später aufheben."
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
 msgstr "Hältst du das für einen Fehler? Schreib an <0>{SUPPORT}</0> mit der Referenz oben. Jeder Einspruch wird von einem Menschen geprüft."
@@ -17357,6 +17356,7 @@ msgstr "hat die Sperre von {user} aufgehoben"
 msgid "Unblock"
 msgstr "Blockierung aufheben"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Unblock user"
 msgstr "Blockierung aufheben"
@@ -19146,6 +19146,10 @@ msgstr "Du kannst das sehen, aber nicht ändern. Dafür brauchst du die Berechti
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "Du kannst das sehen, aber nicht ändern. Dafür brauchst du die Berechtigung „{ro}“."
+
+#: src/ui/profile/UserMenu.tsx
+msgid "You can send them a friend request again later."
+msgstr "Du kannst später wieder eine Freundschaftsanfrage senden."
 
 #. placeholder {0}: formatUntil()
 #: src/ui/auth/FlowRestricted.tsx

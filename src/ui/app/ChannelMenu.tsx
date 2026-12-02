@@ -46,6 +46,7 @@ export function ChannelMenu({
   const [page, setPage] = useState<MenuPage | "report">(firstPage);
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
   const [confirming, setConfirming] = useState(startPage === "close");
+  const [blocking, setBlocking] = useState(false);
   const { store, options, now } = useNotificationOptions();
   const mutedUntil = useMutedUntil();
   const levelText = useLevelText();
@@ -62,6 +63,9 @@ export function ChannelMenu({
     icon: c.iconURL,
     recipientId: c.type === "DirectMessage" ? c.recipient?.id : undefined,
     recipientName: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : "",
+    // a person in a DM can be blocked from here (a bot has Stop bot instead)
+    recipientBlocked: c.type === "DirectMessage" && c.recipient?.relationship === "Blocked",
+    recipientPerson: c.type === "DirectMessage" && !!c.recipient && !c.recipient.bot && !c.recipient.self,
   }));
   if (!channel || !fields) return null;
 
@@ -127,6 +131,26 @@ export function ChannelMenu({
       <Sheet visible={visible} onClose={persistent ? () => {} : onClose} testID="channel-menu">
         <ReportFlow spec={{ kind: "Channel", id: channelId, serverId: fields.serverId, label: fields.name, image: fields.icon }} onClose={onClose} onStepChange={setReportStep} />
       </Sheet>
+    );
+  }
+
+  // block the person in this DM: asked first (it cannot be undone with a tap)
+  if (blocking) {
+    const who = fields.recipientName;
+    return (
+      <ConfirmDialog
+        visible={visible}
+        title={t`Block ${who}?`}
+        text={t`They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later.`}
+        confirm={t`Block`}
+        onClose={() => {
+          setBlocking(false);
+          onClose();
+        }}
+        onConfirm={async () => {
+          await channel.recipient?.blockUser();
+        }}
+      />
     );
   }
 
@@ -287,6 +311,24 @@ export function ChannelMenu({
       {fields.serverId && !fields.manage ? (
         <RowGroup>
           <GroupRow first icon="flag" label={t`Report channel`} danger testID="channel-report" onPress={() => setPage("report")} />
+        </RowGroup>
+      ) : null}
+      {fields.recipientPerson ? (
+        <RowGroup>
+          {fields.recipientBlocked ? (
+            <GroupRow
+              first
+              icon="plus-circle"
+              label={t`Unblock user`}
+              testID="channel-unblock"
+              onPress={() => {
+                onClose();
+                void channel.recipient?.unblockUser().then(() => haptics.success());
+              }}
+            />
+          ) : (
+            <GroupRow first icon="prohibit" label={t`Block user`} danger testID="channel-block" onPress={() => setBlocking(true)} />
+          )}
         </RowGroup>
       ) : null}
       {group || dm || fields.manage ? (
