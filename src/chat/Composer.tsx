@@ -7,7 +7,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, TextInput, type TextInputInstance, useWindowDimensions, View } from "react-native";
-import Animated, { Easing, FadeIn, FadeOut, KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import Animated, { KeyboardState, Keyframe, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, Button, haptics, Icon, type IconName, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, type IconName, useAppear, useReduceMotion } from "@/ui/kit";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -62,18 +62,6 @@ const riseIn = new Keyframe({
   0: { transform: [{ translateY: 4 }], opacity: 0 },
   100: { transform: [{ translateY: 0 }], opacity: 1 },
 }).duration(160);
-
-/**
- * The reply and edit bars above the box: they fade in rising 6 px (180 ms)
- * and fade out (150 ms); reduce motion: a short fade both ways.
- */
-const barIn = new Keyframe({
-  0: { transform: [{ translateY: 6 }], opacity: 0 },
-  100: { transform: [{ translateY: 0 }], opacity: 1, easing: Easing.out(Easing.cubic) },
-}).duration(180);
-const barOut = FadeOut.duration(150);
-const barFadeIn = FadeIn.duration(120);
-const barFadeOut = FadeOut.duration(120);
 
 /**
  * The send button (web Composition + ui/motion/micro.ts): 40 px, filled
@@ -578,6 +566,8 @@ export function Composer({
   const status = useLiveStatus();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReduceMotion();
+  // the reply and edit bars come and go by the kit's rules (fade, a small rise)
+  const bar = useAppear();
   const window = useWindowDimensions();
   const keyboardHeight = useKeyboardHeight();
   const now = useNow(60_000);
@@ -1291,14 +1281,14 @@ export function Composer({
         ) : null}
         {mode?.kind === "reply" ? (
           // keyed by the message: replying to another one swaps the bar with the same fade
-          <Animated.View key={`reply-${mode.message.id}`} entering={reduceMotion ? barFadeIn : barIn} exiting={reduceMotion ? barFadeOut : barOut}>
+          <Animated.View key={`reply-${mode.message.id}`} entering={bar.entering} exiting={bar.exiting}>
             <ReplyBar message={mode.message} mention={mode.mention} self={replySelf} onToggle={onToggleMention} onDismiss={onClearMode} />
           </Animated.View>
         ) : mode?.kind === "edit" ? (
           <Animated.View
             key="edit"
-            entering={reduceMotion ? barFadeIn : barIn}
-            exiting={reduceMotion ? barFadeOut : barOut}
+            entering={bar.entering}
+            exiting={bar.exiting}
             style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 44, paddingStart: 12, borderRadius: radius.md, backgroundColor: palette.floating, borderWidth: 1, borderColor: palette.borderSoft }}
           >
             <Icon name="pencil-simple" size="md" color={palette.muted} />
