@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
+
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
@@ -13,6 +13,7 @@ import { ChromeScale } from "@/ui/kit/fontScale";
 import { Tabs } from "./userParts";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
+import { LoadError as KitLoadError, Loading as KitLoading } from "@/ui/kit/States";
 
 /**
  * Small pieces shared by the Profile, Sessions, Connections, Connected apps
@@ -21,40 +22,12 @@ import { ListRow } from "@/ui/kit/ListRow";
 
 /** A page's list loading (web: a row saying it loads, no placeholder blocks) */
 export function Loading({ testID }: { testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="progressbar" accessibilityLabel={t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <ActivityIndicator size="small" color={palette.iconNeutral} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {t`Loading…`}
-      </AText>
-    </View>
-  );
+  return <KitLoading testID={testID} />;
 }
 
 /** Web danger row: what failed in red, the server's words under it, Try again at the end */
 export function LoadError({ title, error, onRetry, testID }: { title: string; error: unknown; onRetry: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name="warning-circle" size="lg" color={palette.danger} />
-      </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
-        <AText variant="label" weight="medium" color={palette.danger}>
-          {title}
-        </AText>
-        <AText variant="small" color={palette.muted}>
-          {describeError(error)}
-        </AText>
-      </View>
-      <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" testID={testID ? `${testID}-retry` : undefined} />
-    </View>
-  );
+  return <KitLoadError text={title} detail={describeError(error)} onRetry={onRetry} testID={testID} />;
 }
 
 /** Outlined sm button (web variant "outlined") */

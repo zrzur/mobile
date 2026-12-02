@@ -154,35 +154,8 @@ export function PillRow({ children, label, wrap }: { children: ReactNode; label:
 }
 
 /** The one empty state of a page: 44 px icon, 18/600 title, 14/22 text (web: Empty data-middle) */
-export function EmptyState({
-  icon,
-  title,
-  text,
-  action,
-  testID,
-}: {
-  icon: IconName;
-  title: string;
-  text?: string;
-  action?: ReactNode;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} accessibilityRole="text" style={{ paddingVertical: 48, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
-      <Icon name={icon} size="art" color={palette.iconMuted} />
-      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, textAlign: "center" }}>
-        {title}
-      </AText>
-      {text ? (
-        <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
-          {text}
-        </AText>
-      ) : null}
-      {action}
-    </View>
-  );
-}
+// the kit's one empty-area look
+export { EmptyState } from "@/ui/kit/States";
 
 /** A quiet line in a box: why something can't be done here (web: Reason) */
 export function ReasonNote({ children }: { children: string }) {

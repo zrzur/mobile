@@ -1,16 +1,16 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, type GestureResponderEvent, type LayoutChangeEvent, Pressable, View } from "react-native";
+import { type GestureResponderEvent, type LayoutChangeEvent, Pressable, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon, type IconName } from "@/ui/Icon";
-import { Button } from "@/ui/kit/Button";
 
 import { snap } from "./userPrefs";
 import { haptics } from "@/ui/kit/haptics";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
+import { Loading, LoadError } from "@/ui/kit/States";
 
 /**
  * Small building blocks shared by the user settings pages written here
@@ -248,18 +248,7 @@ export function Slider({
 
 /** A spinner line, an error with Try again, or nothing */
 export function LoadLine({ state, error, onRetry, loadingText }: { state: "loading" | "error" | "ready"; error?: string; onRetry: () => void; loadingText?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
   if (state === "ready") return null;
-  return (
-    <View accessibilityRole={state === "error" ? "alert" : undefined} style={{ paddingVertical: 16, paddingHorizontal: 16, gap: 8, alignItems: "flex-start" }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        {state === "loading" ? <ActivityIndicator size={16} color={palette.muted} /> : <Icon name="warning-circle" size="md" color={palette.danger} />}
-        <AText variant="label" color={state === "error" ? palette.danger : palette.muted} style={{ flexShrink: 1 }}>
-          {state === "loading" ? (loadingText ?? t`Loading…`) : error}
-        </AText>
-      </View>
-      {state === "error" ? <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" /> : null}
-    </View>
-  );
+  if (state === "loading") return <Loading text={loadingText} />;
+  return <LoadError text={error ?? ""} onRetry={onRetry} />;
 }

@@ -1,14 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
-import {
-  Pressable,
-  Text,
-  TextInput,
-  type TextInputInstance,
-  type TextInputProps,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import {Pressable, TextInput, type TextInputInstance, type TextInputProps, useWindowDimensions, View} from "react-native";
 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
@@ -25,6 +17,7 @@ import { isRTL } from "@/ui/kit/direction";
 import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
+import { NoteBox } from "../kit/States";
 
 export { AText } from "../kit/Text";
 
@@ -167,47 +160,7 @@ export function FlowLink({ children, onPress, testID }: { children: string; onPr
 
 /** The server's answer in plain words, with the technical part under "Details" */
 export function ErrorBox({ message, details }: { message: ReactNode; details?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  const [open, setOpen] = useState(false);
-  return (
-    <View
-      accessibilityRole="alert"
-      accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
-    >
-      <View style={{ marginTop: 2 }}>
-        <Icon name="warning-circle" size="md" color={palette.danger} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <AText variant="smallLoose" color={palette.fg}>
-          {message}
-        </AText>
-        {details ? (
-          <View style={{ marginTop: 8 }}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ expanded: open }}
-              onPress={() => setOpen((v) => !v)}
-              style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
-            >
-              <AText variant="caption" color={palette.muted}>
-                {(open ? "▾ " : "▸ ") + t`Details`}
-              </AText>
-            </Pressable>
-            {open ? (
-              <Text
-                selectable
-                style={{ marginTop: 4, fontSize: 12, color: palette.muted, fontFamily: "monospace", writingDirection: "ltr", textAlign: "left" }}
-              >
-                {details}
-              </Text>
-            ) : null}
-          </View>
-        ) : null}
-      </View>
-    </View>
-  );
+  return <NoteBox tone="danger" details={details}>{message}</NoteBox>;
 }
 
 /** The error line under a field: icon 14 + 12/16 medium in the danger colour */

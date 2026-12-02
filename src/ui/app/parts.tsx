@@ -17,6 +17,7 @@ import { radius as radii } from "@/theme/tokens";
 
 import { SCREEN_KINDS } from "./transitions";
 import { useInWidePane } from "./useWide";
+import { EmptyState } from "../kit/States";
 
 /** Mention / unread count bubble (mention badge, white 11/700, "99+") */
 export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
@@ -383,13 +384,5 @@ export function GroupRow({
 
 /** Centered empty / error message (14/1.6 muted, padding 48 24) */
 export function CenterNote({ icon, children }: { icon?: IconName; children: string }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null}
-      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
-        {children}
-      </AText>
-    </View>
-  );
+  return <EmptyState icon={icon} text={children} />;
 }

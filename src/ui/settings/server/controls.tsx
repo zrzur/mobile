@@ -5,7 +5,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Button, Chip, GroupRow, Icon, type IconName } from "@/ui/kit";
+import { Chip, GroupRow, Icon, type IconName } from "@/ui/kit";
 import { IconButton } from "@/ui/kit/IconButton";
 import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
@@ -21,6 +21,8 @@ import { radius } from "@/theme/tokens";
 // the selects moved to the kit (one way for every choice in the app: a field that opens a
 // bottom sheet); kept here under their old names for the settings that import them from here
 export { PickerSheet, SelectField, SelectPill } from "@/ui/kit/Select";
+// a list on its way / that could not be loaded: the kit's one look
+export { Loading, LoadError } from "@/ui/kit/States";
 
 /**
  * An empty list (web: a plain SettingsRow in the section's box): the icon in
@@ -51,37 +53,8 @@ export function EmptyCard({ icon, title, text, children }: { icon: IconName; tit
 }
 
 /** Loading a list (web: a row saying what loads, no placeholder blocks) */
-export function Loading({ text }: { text?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <ActivityIndicator size="small" color={palette.iconNeutral} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {text ?? t`Loading…`}
-      </AText>
-    </View>
-  );
-}
 
 /** A list that failed to load (web: a danger row): the reason in red, Try again at the end */
-export function LoadError({ text, onRetry, testID }: { text: string; onRetry?: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name="warning-circle" size="lg" color={palette.danger} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.danger} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, paddingVertical: 4 }}>
-        {text}
-      </AText>
-      {onRetry ? <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" /> : null}
-    </View>
-  );
-}
 
 /**
  * A notice box (web Discoverable banner): the icon in a 36 px tinted square,

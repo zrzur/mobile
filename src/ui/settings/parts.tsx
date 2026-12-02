@@ -22,6 +22,7 @@ import { useLayoutKind } from "@/ui/app/useWide";
 import { PaneWidthProvider, usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { useReportDirty, useSettingsShellContext } from "./shell";
+import { NoteBox } from "@/ui/kit/States";
 
 /** The settings column's widest measure in two panes (web settings content column) */
 export const SETTINGS_COLUMN = 740;
@@ -358,16 +359,8 @@ export function Choices<T extends string>({
 
 /** A red line under a control that failed to save (role alert) */
 export function InlineError({ message }: { message?: string }) {
-  const { palette } = useTheme();
   if (!message) return null;
-  return (
-    <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, alignItems: "center", paddingTop: 8 }}>
-      <Icon name="warning-circle" size="md" color={palette.danger} />
-      <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
-        {message}
-      </AText>
-    </View>
-  );
+  return <NoteBox tone="danger" inline>{message}</NoteBox>;
 }
 
 /**
