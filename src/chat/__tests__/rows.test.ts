@@ -47,4 +47,16 @@ describe("message grouping", () => {
     const rows = buildRows([msg("a", "u1", at(9, 0))], false);
     expect(rows).toEqual([{ kind: "message", id: "a", tail: false }]);
   });
+
+  it("folds a run of blocked messages into one row, and the next message starts a group", () => {
+    const rows = buildRows(
+      [msg("a", "u1", at(9, 0)), { ...msg("b", "u2", at(9, 1)), blocked: true }, { ...msg("c", "u2", at(9, 2)), blocked: true }, msg("d", "u1", at(9, 3))],
+      false,
+    );
+    expect(rows).toEqual([
+      { kind: "message", id: "a", tail: false },
+      { kind: "blocked", key: "blocked-b", count: 2 },
+      { kind: "message", id: "d", tail: false },
+    ]);
+  });
 });

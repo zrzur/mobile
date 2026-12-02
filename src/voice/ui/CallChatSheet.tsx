@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { ChatToast } from "@/chat/ChatOverlays";
+import { BlockedRow } from "@/chat/BlockedRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
@@ -228,6 +229,7 @@ function CallChat({ channelId }: { channelId: string }) {
         system: !!m.systemMessage,
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
+        blocked: m.author?.relationship === "Blocked",
       });
     }
     const built: ListRow[] = buildRows(metas, atStart);
@@ -273,7 +275,7 @@ function CallChat({ channelId }: { channelId: string }) {
               testID="call-chat-list"
               data={rows}
               onViewableItemsChanged={({ viewableItems }) => visibleRows.set(viewableItems.flatMap((v) => (v.item && v.item.kind === "message" ? [v.item.id] : [])))}
-              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" ? row.key : row.kind)}
+              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
               getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
               onLayout={() => {
                 if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
@@ -305,6 +307,7 @@ function CallChat({ channelId }: { channelId: string }) {
                     </View>
                   );
                 }
+                if (item.kind === "blocked") return <BlockedRow count={item.count} />;
                 if (item.kind === "unread") return null;
                 if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                 if (item.kind === "interaction") return null;

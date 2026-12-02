@@ -15,12 +15,15 @@ export type MessageMeta = {
   reply?: boolean;
   interaction?: boolean;
   official?: boolean;
+  /** from someone the reader blocked: folded into a "# blocked messages" row (web: Messages.tsx) */
+  blocked?: boolean;
 };
 
 export type ChatRow =
   | { kind: "start" }
   | { kind: "date"; key: string; at: number }
   | { kind: "unread" }
+  | { kind: "blocked"; key: string; count: number }
   | { kind: "message"; id: string; tail: boolean };
 
 const GROUP_GAP = 7 * 60 * 1000;
@@ -41,15 +44,26 @@ export function buildRows(messages: MessageMeta[], atStart: boolean, lastReadId?
   if (atStart) rows.push({ kind: "start" });
   let prev: MessageMeta | undefined;
   let unreadPlaced = !lastReadId;
+  /** the time of the message before, blocked ones included (a new day still gets its divider) */
+  let lastAt: number | undefined;
   for (const m of messages) {
-    const newDay = !prev || !sameDay(prev.createdAt, m.createdAt);
-    if (newDay && (prev || atStart)) {
+    const newDay = lastAt === undefined || !sameDay(lastAt, m.createdAt);
+    if (newDay && (lastAt !== undefined || atStart)) {
       rows.push({ kind: "date", key: `date-${m.id}`, at: m.createdAt });
     }
     const unread = !unreadPlaced && m.id > lastReadId!;
     if (unread) {
       unreadPlaced = true;
       rows.push({ kind: "unread" });
+    }
+    if (m.blocked) {
+      // a run of blocked messages is one row; the next message starts a new group
+      const last = rows[rows.length - 1];
+      if (last?.kind === "blocked") last.count++;
+      else rows.push({ kind: "blocked", key: `blocked-${m.id}`, count: 1 });
+      prev = undefined;
+      lastAt = m.createdAt;
+      continue;
     }
     const tail =
       !unread &&
@@ -65,6 +79,7 @@ export function buildRows(messages: MessageMeta[], atStart: boolean, lastReadId?
       !m.official;
     rows.push({ kind: "message", id: m.id, tail });
     prev = m;
+    lastAt = m.createdAt;
   }
   return rows;
 }
