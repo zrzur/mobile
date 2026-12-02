@@ -21,6 +21,7 @@ import { Choices, ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSect
 import { Button } from "@/ui/kit";
 import { DiscoverySection, FeaturesSection, InvitesSharingSection } from "./OverviewExtras";
 import { TicketsSection } from "./Tickets";
+import { VerifiedServerSection } from "../programs/VerifiedServerSection";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
 
@@ -179,6 +180,8 @@ export function OverviewPage({ server }: { server: Server }) {
 
       {/* web order: profile, discovery, invites, features, then the switches */}
       <DiscoverySection server={server} />
+      {/* web Discovery page: the Verified Server check, owner only while applications are open */}
+      <VerifiedServerSection server={server} />
       <InvitesSharingSection server={server} />
       <FeaturesSection server={server} />
 
