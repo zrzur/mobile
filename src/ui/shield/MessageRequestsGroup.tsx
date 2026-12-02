@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import Animated, { FadeIn } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { hit, radius } from "@/theme/tokens";
-import { AText, Icon } from "@/ui/kit";
+import { AText, Icon, Turn } from "@/ui/kit";
 import { haptics } from "@/ui/kit/haptics";
-import { useReduceMotion } from "@/ui/kit/motion";
+import { MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
 
 /**
  * Zrzur Shield: "Message requests" at the top of the conversations, closed
@@ -55,10 +55,12 @@ export function MessageRequestsGroup({ count, children }: { count: number; child
             {count > 99 ? "99+" : String(count)}
           </AText>
         </View>
-        <Icon name={open ? "caret-up" : "caret-down"} size="md" color={palette.fg2} />
+        <Turn deg={open ? 180 : 0}>
+          <Icon name="caret-down" size="md" color={palette.fg2} />
+        </Turn>
       </Pressable>
       {open ? (
-        <Animated.View entering={reduce ? undefined : FadeIn.duration(180)}>
+        <Animated.View entering={reduce ? undefined : FadeIn.duration(180)} exiting={reduce ? undefined : FadeOut.duration(MOTION_MS.exit)}>
           <AText variant="caption" color={palette.fg2} style={{ marginHorizontal: 24, marginBottom: 4 }}>
             {t`Zrzur Shield keeps first messages from people who aren't your friends here until you accept them.`}
           </AText>

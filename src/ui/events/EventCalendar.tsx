@@ -6,9 +6,10 @@
  * switch how much is shown. Times are the person's own clock.
  */
 import { useLingui } from "@lingui/react/macro";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
+import Animated, { Easing, FadeIn, Keyframe } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { describeError } from "@/auth/errorText";
@@ -20,6 +21,8 @@ import { Icon } from "@/ui/Icon";
 import { Button, Chip } from "@/ui/kit";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
+import { FADE_MS, MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
+import { backEdgeSlop, SWIPE_FLING } from "@/ui/kit/swipeMath";
 
 import { type CalendarView, calendarRange, calendarTitle, chosenAfterMove, dayKey, eventsByDay, keyDay, moveAnchor, weekStartsOn } from "./calendarDays";
 import { sdkEvents, useTakingPart } from "./eventsStore";
@@ -38,6 +41,8 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
   const today = dayKey(new Date());
   const [view, setView] = useState<CalendarView>("month");
   const [anchor, setAnchor] = useState(() => new Date());
+  // which way the last move went: the new span slides in from that side
+  const [step, setStep] = useState<-1 | 1 | 0>(0);
   const [chosen, setChosen] = useState(today);
   const [ids, setIds] = useState<string[]>();
   const [error, setError] = useState<string>();
@@ -76,27 +81,52 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
 
   const move = (step: -1 | 1) => {
     haptics.selection();
+    setStep(step);
     const next = moveAnchor(view, anchor, step);
     setAnchor(next);
     setChosen(chosenAfterMove(view, next, weekStart, chosen));
   };
   const goToday = () => {
+    setStep(0);
     setAnchor(new Date());
     setChosen(today);
   };
 
-  // a swipe to the side moves a span, as the arrows do (mirrored in RTL)
+  // a swipe to the side moves a span, as the arrows do (mirrored in RTL); it keeps off
+  // the back-swipe edge, and its config is memoised
   const rtl = isRTL();
-  const swipe = usePanGesture({
-    activeOffsetX: [-24, 24],
-    failOffsetY: [-16, 16],
-    onDeactivate: (e) => {
-      "worklet";
-      if (Math.abs(e.translationX) < 48) return;
-      const forward = rtl ? e.translationX > 0 : e.translationX < 0;
-      scheduleOnRN(move, forward ? 1 : -1);
-    },
+  const latestMove = useRef(move);
+  useEffect(() => {
+    latestMove.current = move;
   });
+  const go = useCallback((by: -1 | 1) => latestMove.current(by), []);
+  const swipe = usePanGesture(
+    useMemo(
+      () => ({
+        activeOffsetX: [-24, 24] as [number, number],
+        failOffsetY: [-16, 16] as [number, number],
+        hitSlop: backEdgeSlop(rtl),
+        onDeactivate: (e: { translationX: number; velocityX: number }) => {
+          "worklet";
+          // far enough, or a quick flick
+          if (Math.abs(e.translationX) < 48 && Math.abs(e.velocityX) < SWIPE_FLING) return;
+          const forward = rtl ? e.translationX > 0 : e.translationX < 0;
+          scheduleOnRN(go, forward ? 1 : -1);
+        },
+      }),
+      [rtl, go],
+    ),
+  );
+  // the new month or week comes in from the side it was moved to (a short fade with reduce motion)
+  const reduce = useReduceMotion();
+  const spanIn = useMemo(() => {
+    if (reduce || !step) return FadeIn.duration(reduce ? FADE_MS : MOTION_MS.enter);
+    const from = (rtl ? -1 : 1) * step * 24;
+    return new Keyframe({
+      0: { opacity: 0, transform: [{ translateX: from }] },
+      100: { opacity: 1, transform: [{ translateX: 0 }], easing: Easing.out(Easing.cubic) },
+    }).duration(MOTION_MS.enter);
+  }, [reduce, step, rtl]);
 
   return (
     <View testID="event-calendar" style={{ gap: 16 }}>
@@ -139,6 +169,7 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
               </View>
             ))}
           </View>
+          <Animated.View key={`${view}-${dayKey(range.days[0])}`} entering={spanIn}>
           {weeks.map((week) => (
             <View key={dayKey(week[0])} style={{ flexDirection: "row" }}>
               {week.map((d) => {
@@ -175,6 +206,7 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
               })}
             </View>
           ))}
+          </Animated.View>
         </View>
       </GestureDetector>
 

@@ -20,6 +20,7 @@ import { Icon, type IconName } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
 import { useFormField } from "../kit/keyboard";
+import { isRTL } from "@/ui/kit/direction";
 import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
@@ -385,7 +386,7 @@ export const FIELD_HEIGHT = 44;
 /** The first flow shown appears as it is; only moving between flows animates (web `hasMountedAuthFlow`) */
 let hasMountedAuthFlow = false;
 
-/** Fades and slides each flow in, like the web (280 ms); not the first one, not with reduce motion */
+/** Fades and slides each flow in from the end side, like the web (250 ms here; mirrored in Arabic); not the first one, not with reduce motion */
 export function FlowEnter({ children }: { children: ReactNode }) {
   const reduce = useReduceMotion();
   const [animate] = useState(() => {
@@ -396,11 +397,13 @@ export function FlowEnter({ children }: { children: ReactNode }) {
   const progress = useSharedValue(animate && !reduce ? 0 : 1);
   useEffect(() => {
     if (progress.value === 1) return;
-    progress.value = withTiming(1, { duration: 280, easing: Easing.bezier(0.05, 0.7, 0.1, 1) });
+    progress.value = withTiming(1, { duration: 250, easing: Easing.bezier(0.05, 0.7, 0.1, 1) });
   }, [progress]);
+  // from the end side: the right in English, the left in Arabic
+  const along = isRTL() ? -20 : 20;
   const style = useAnimatedStyle(() => ({
     opacity: progress.value,
-    transform: [{ translateX: (1 - progress.value) * 20 }, { translateY: (1 - progress.value) * 6 }],
+    transform: [{ translateX: (1 - progress.value) * along }, { translateY: (1 - progress.value) * 6 }],
   }));
   return <Animated.View style={[{ width: "100%" }, style]}>{children}</Animated.View>;
 }
