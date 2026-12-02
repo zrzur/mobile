@@ -2824,8 +2824,8 @@
     },
     {
       "path": "src/ui/auth/parts.tsx",
-      "sha256": "0a6df964bd9fdbfae31f1b70e993cb5029e256bc1d4bc92973dddac1cb1fe397",
-      "bytes": 14544,
+      "sha256": "aa9bc92af83ce4a9da91da627cd526a93c946091c5513d998eafa2b661703428",
+      "bytes": 14735,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3196,8 +3196,8 @@
     },
     {
       "path": "src/ui/events/EventCalendar.tsx",
-      "sha256": "ba20d9d32f6f3e8146b16b815ff191f401b35c552286ffc8503b43fcc2805571",
-      "bytes": 9979,
+      "sha256": "7f11beb70f8168251ad92faf903bc24f2c91a757a48d06e523516f1e491736d6",
+      "bytes": 11531,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4708,8 +4708,8 @@
     },
     {
       "path": "src/ui/settings/parts.tsx",
-      "sha256": "bccd0f72059631d8ee6a676541dfc8db28cd1c9c727c4c87d9ee02f44639f7b0",
-      "bytes": 19504,
+      "sha256": "54f92145674eec342a6bbe79d558081c09c82419d2a094a301b1f1396b64db74",
+      "bytes": 20304,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5296,8 +5296,8 @@
     },
     {
       "path": "src/ui/shield/MessageRequestsGroup.tsx",
-      "sha256": "f3ebfb5f221d69d335dc7a489011e1f336f29550172f335e4ab8110a23fe6976",
-      "bytes": 2895,
+      "sha256": "cdb6976459e52d5ccb91bd6e5bde3c16ddc31cd21f6b1c7d7e34181c5564e995",
+      "bytes": 3017,
       "category": "product-source-or-build-manifest"
     },
     {

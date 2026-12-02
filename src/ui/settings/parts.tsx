@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
@@ -9,7 +10,9 @@ import { AText } from "@/ui/auth/parts";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
+import { PRESS_SPRING, useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { useLeaveGuard } from "@/ui/kit/leaveGuard";
@@ -201,21 +204,38 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
           backgroundColor: value ? palette.accent : palette.field,
         }}
       >
-        <View
-          style={{
-            position: "absolute",
-            top: 2,
-            start: value ? 18 : 2,
-            width: 16,
-            height: 16,
-            marginTop: -1,
-            marginStart: -1,
-            borderRadius: radius.full,
-            backgroundColor: value ? palette.onAccent : palette.fg2,
-          }}
-        />
+        <ToggleKnob on={value} color={value ? palette.onAccent : palette.fg2} />
       </View>
     </Pressable>
+  );
+}
+
+/** The switch's knob: it slides across (a firm spring, mirrored in Arabic) instead of jumping; reduce motion: at once */
+function ToggleKnob({ on, color }: { on: boolean; color: string }) {
+  const reduce = useReduceMotion();
+  const along = useSharedValue(on ? 1 : 0);
+  useEffect(() => {
+    along.set(reduce ? (on ? 1 : 0) : withSpring(on ? 1 : 0, PRESS_SPRING));
+  }, [on, reduce, along]);
+  const rtl = isRTL();
+  const style = useAnimatedStyle(() => ({ transform: [{ translateX: along.get() * 16 * (rtl ? -1 : 1) }] }));
+  return (
+    <Animated.View
+      style={[
+        {
+          position: "absolute",
+          top: 2,
+          start: 2,
+          width: 16,
+          height: 16,
+          marginTop: -1,
+          marginStart: -1,
+          borderRadius: radius.full,
+          backgroundColor: color,
+        },
+        style,
+      ]}
+    />
   );
 }
 
