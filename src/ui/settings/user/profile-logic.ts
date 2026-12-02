@@ -1,10 +1,12 @@
-import { HEX } from "./profile-catalog";
+import { HEX, NAME_EFFECT_IDS, NAME_MAX_COLOURS } from "./profile-catalog";
 
 /** The look fields of `user.style` the profile form edits */
 export type LookStyle = {
   theme?: string[];
   name_font?: string;
   name_colour?: string[];
+  /** halo, edge, lifted or sheen (web name effects) */
+  name_effect?: string;
   decoration?: string;
   /** a creator's decoration (`c:<id>`): its image */
   decoration_file?: string;
@@ -18,15 +20,17 @@ export type LookStyle = {
 export function cleanStyle(style: Record<string, unknown> | null | undefined): LookStyle {
   const out: LookStyle = {};
   if (!style) return out;
-  const colours = (v: unknown) => (Array.isArray(v) ? v.filter((c): c is string => typeof c === "string" && HEX.test(c)).slice(0, 2) : []);
-  const theme = colours(style.theme);
+  const colours = (v: unknown, max: number) => (Array.isArray(v) ? v.filter((c): c is string => typeof c === "string" && HEX.test(c)).slice(0, max) : []);
+  const theme = colours(style.theme, 2);
   if (theme.length) out.theme = theme;
-  const name = colours(style.name_colour);
+  // a name has up to five colours (a spectrum), a theme two
+  const name = colours(style.name_colour, NAME_MAX_COLOURS);
   if (name.length) out.name_colour = name;
   for (const key of ["name_font", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const) {
     const v = style[key];
     if (typeof v === "string" && v && !(key === "name_font" && v === "default")) out[key] = v;
   }
+  if (typeof style.name_effect === "string" && (NAME_EFFECT_IDS as readonly string[]).includes(style.name_effect)) out.name_effect = style.name_effect;
   return out;
 }
 
@@ -82,8 +86,8 @@ export function buildUserEdit(original: ProfileOriginal, draft: ProfileDraft): R
 }
 
 /** "Gradient" / "Solid colour" / "No colour" */
-export const colourKind = (colours: string[] | undefined): "gradient" | "solid" | "none" =>
-  colours?.length === 2 ? "gradient" : colours?.length === 1 ? "solid" : "none";
+export const colourKind = (colours: string[] | undefined): "spectrum" | "gradient" | "solid" | "none" =>
+  (colours?.length ?? 0) >= 3 ? "spectrum" : colours?.length === 2 ? "gradient" : colours?.length === 1 ? "solid" : "none";
 
 // ---------- links ----------
 
@@ -253,7 +257,7 @@ export function humanSize(bytes: number): string {
   return `${bytes} B`;
 }
 
-const LOOK_KEYS = ["theme", "name_font", "name_colour", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const;
+const LOOK_KEYS = ["theme", "name_font", "name_colour", "name_effect", "decoration", "decoration_file", "nameplate", "nameplate_file", "effect", "effect_file"] as const;
 
 /**
  * The whole style to send when the Look changed. The server keeps the style

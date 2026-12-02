@@ -386,8 +386,9 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           name={shownName}
           font={look.name_font}
           colours={look.name_colour}
-          onApply={(font, colours) => {
-            setLook({ name_font: font, name_colour: colours });
+          effect={look.name_effect}
+          onApply={(font, colours, effect) => {
+            setLook({ name_font: font, name_colour: colours, name_effect: effect });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}
