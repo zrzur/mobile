@@ -29,6 +29,7 @@ import { startThread } from "@/ui/threads/startThread";
 import { startAccess } from "@/ui/threads/threadAccess";
 
 import { applyCompletion, findTrigger, slashTrigger } from "./autocomplete";
+import { registerComposer } from "./composerBus";
 import { getDraft, loadDrafts, setDraft } from "./drafts";
 import { CommandForm, CommandPicker, CommandSheet, slashQuery, useChannelCommands, type ApplicationCommand } from "./interactions";
 import { type CommandPrefill, prefillCommand } from "./interactions/commandText";
@@ -1031,6 +1032,19 @@ export function Composer({
     setSelection({ start: result.cursor, end: result.cursor });
     requestAnimationFrame(() => input.current?.setSelection?.(result.cursor, result.cursor));
   }
+
+  // text from elsewhere (the user menu's Mention) lands at the cursor, and the box takes the focus
+  const insertLatest = useRef(insertText);
+  useEffect(() => {
+    insertLatest.current = insertText;
+  });
+  useEffect(() => {
+    if (editing) return;
+    return registerComposer(channel.id, (value) => {
+      insertLatest.current(value);
+      input.current?.focus();
+    });
+  }, [channel.id, editing]);
 
   const tools: ComposerTools = {
     channel,

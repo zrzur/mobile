@@ -635,8 +635,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
   const edited = f.edited ? t`(edited)` : undefined;
   const authorId = f.authorId;
   // with the tap: a tablet opens the small card beside it
-  const profile = authorId ? (e?: GestureResponderEvent) => openProfile(authorId, serverId, tapPoint(e)) : undefined;
-  const userMenu = authorId ? () => openUserMenu(authorId, serverId) : undefined;
+  const profile = authorId ? (e?: GestureResponderEvent) => openProfile(authorId, serverId, tapPoint(e), f.channelId) : undefined;
+  const userMenu = authorId ? () => openUserMenu(authorId, serverId, f.channelId) : undefined;
   // "Show name styles" off: names in the role colour or the text colour, the plain font, no effect (web nameView plain)
   const nameLook = nameStyles ? f.style : undefined;
   const ink = authorInk(f.role, nameLook, palette.fg, palette.dark);
