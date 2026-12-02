@@ -42,7 +42,12 @@ describe("fetchInstanceConfig", () => {
         features: { captcha: { enabled: true, key: "0xKEY" }, email: true, invite_only: false },
       }),
     );
-    expect(config).toEqual({ version: "26.3.0", captchaKey: "0xKEY", email: true, inviteOnly: false });
+    expect(config).toEqual({ version: "26.3.0", captchaKey: "0xKEY", email: true, inviteOnly: false, joinByLink: false });
+  });
+
+  it("reads whether an invite link can make the account and join in one step", async () => {
+    const config = await fetchInstanceConfig("https://api.zrzur.com", answer({ zrzur: "26.3.5", features: { join_by_link: true } }));
+    expect(config.joinByLink).toBe(true);
   });
 
   it("has no captcha key when the captcha is off", async () => {

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
@@ -295,6 +296,10 @@ export function BadgesTab() {
         <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
           {t`Badges you can earn`}
         </AText>
+        <View style={{ flexDirection: "row" }}>
+          {/* the guide is its own page (web MyBadges: settings close first; here it pushes over them) */}
+          <TextButton label={t`How every badge is earned`} onPress={() => router.push("/badges")} testID="badge-guide-link" />
+        </View>
         <View style={{ gap: 8 }}>
           {earnable(held).map((b) => {
             const program = open ? programOf(b.id) : undefined;

@@ -13,6 +13,7 @@ import { NotificationsController } from "@/notifications/NotificationsController
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SideMenu } from "@/ui/app/SideMenu";
+import { ConfirmEmailFrame } from "@/ui/auth/ConfirmEmailStrip";
 import { ConnectionPill } from "@/ui/ConnectionBanner";
 import { SCREEN_KINDS, screenMotion } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
@@ -134,7 +135,10 @@ export default function AppLayout() {
   if (typeof state.account === "object" && state.account.step !== "ready") return null;
   return (
     <ClientProvider session={state.session}>
-      <Pages />
+      {/* an account made from an invite link: "confirm your email" across the top (web ConfirmEmailStrip) */}
+      <ConfirmEmailFrame>
+        <Pages />
+      </ConfirmEmailFrame>
       {/* Expo Go on Android has no push and throws when it is used (local testing only) */}
       {pushAvailable ? <NotificationsController /> : null}
       <ProfileSheetHost />

@@ -1,4 +1,4 @@
-import { initialKind, readServerTickets, readTicket, ticketActions, transcriptFile, transcriptLine, transcriptText } from "../ticketLogic";
+import { initialKind, readServerTickets, readTicket, ticketActions, ticketBoard, ticketBoardLine, transcriptFile, transcriptLine, transcriptText } from "../ticketLogic";
 
 describe("tickets", () => {
   it("reads a channel's ticket state", () => {
@@ -32,5 +32,30 @@ describe("tickets", () => {
     expect(transcriptText("ticket-4", undefined, "About a bug", ["a"])).toBe("ticket-4\nAbout a bug\n\na\n");
     expect(transcriptFile("ticket/4")).toBe("ticket-4.txt");
     expect(transcriptFile("")).toBe("ticket.txt");
+  });
+  describe("the staff's overview", () => {
+    const ticket = (id: string, number: number, extra: { closed?: boolean; claimedById?: string; kind?: string } = {}) => ({ id, name: `ticket-${number}`, ticket: { number, openerId: "u1", ...extra } });
+
+    it("lists the newest first and counts open, taken and closed", () => {
+      const board = ticketBoard([ticket("a", 1, { closed: true }), ticket("b", 3, { claimedById: "s1" }), ticket("c", 2)]);
+      expect(board.tickets.map((c) => c.id)).toEqual(["b", "c", "a"]);
+      expect([board.open, board.taken, board.closed, board.total]).toEqual([2, 1, 1, 3]);
+    });
+
+    it("lists at most 50", () => {
+      const board = ticketBoard(Array.from({ length: 60 }, (_, i) => ticket(String(i), i + 1)));
+      expect(board.tickets).toHaveLength(50);
+      expect(board.tickets[0].ticket.number).toBe(60);
+      expect(board.total).toBe(60);
+    });
+
+    it("says the kind, who opened it and who took it", () => {
+      const names: Record<string, string> = { u1: "Ada", s1: "Sam" };
+      const nameOf = (id: string | undefined) => (id ? (names[id] ?? "") : "");
+      const words = { closed: "Closed", takenBy: (name: string) => `Taken by ${name}`, waiting: "Waiting" };
+      expect(ticketBoardLine({ number: 1, openerId: "u1", kind: "Support", claimedById: "s1" }, nameOf, words)).toBe("Support · Ada · Taken by Sam");
+      expect(ticketBoardLine({ number: 1, openerId: "u1" }, nameOf, words)).toBe("Ada · Waiting");
+      expect(ticketBoardLine({ number: 1, openerId: "gone", closed: true, claimedById: "s1" }, nameOf, words)).toBe("Closed");
+    });
   });
 });

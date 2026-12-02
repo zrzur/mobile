@@ -80,3 +80,21 @@ export function transcriptText(name: string, kind: string | undefined, descripti
 
 /** A file name for the saved conversation */
 export const transcriptFile = (channelName: string) => `${(channelName || "ticket").replace(/[\\/:*?"<>|]+/g, "-")}.txt`;
+
+/** A ticket channel as the SDK keeps it (Channel.ticket) */
+export type BoardTicket = { id: string; name: string; ticket: { number: number; closed?: boolean; kind?: string; openerId: string; claimedById?: string } };
+
+/**
+ * The tickets the viewer can see (web: TicketsSettings TicketBoard): newest
+ * first, how many are open, taken and closed, and the first 50 to list.
+ */
+export function ticketBoard(tickets: BoardTicket[]) {
+  const sorted = [...tickets].sort((a, b) => b.ticket.number - a.ticket.number);
+  const open = sorted.filter((c) => !c.ticket.closed);
+  return { tickets: sorted.slice(0, 50), total: sorted.length, open: open.length, taken: open.filter((c) => c.ticket.claimedById).length, closed: sorted.length - open.length };
+}
+
+/** A ticket's line: its kind, who opened it, and closed, taken by whom or waiting */
+export function ticketBoardLine(ticket: BoardTicket["ticket"], nameOf: (id: string | undefined) => string, words: { closed: string; takenBy: (name: string) => string; waiting: string }): string {
+  return [ticket.kind, nameOf(ticket.openerId), ticket.closed ? words.closed : ticket.claimedById ? words.takenBy(nameOf(ticket.claimedById)) : words.waiting].filter(Boolean).join(" · ");
+}

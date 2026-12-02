@@ -33,6 +33,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "@solid-primitives/set", license: "MIT" },
   { name: "@zrzur/sdk", license: "MIT" },
   { name: "expo", license: "MIT" },
+  { name: "expo-asset", license: "MIT" },
   { name: "expo-audio", license: "MIT" },
   { name: "expo-clipboard", license: "MIT" },
   { name: "expo-constants", license: "MIT" },

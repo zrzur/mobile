@@ -3,7 +3,7 @@ import { File as SdkFile, type Server } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-native";
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -40,7 +40,10 @@ import {
   visibilityLocked,
 } from "./eventFormat";
 import { DateTimeField } from "./DateTimeField";
-import { createEvent, editEvent } from "./eventsStore";
+import { coverFile, COVER_PICTURES } from "./coverPictures";
+import { COVER_KINDS, type CoverKind } from "./eventCovers";
+import { clashNames, clashQuery } from "./eventOrganiser";
+import { createEvent, editEvent, fetchClashes } from "./eventsStore";
 import type { AttendeeList, EventPlace, EventRepeat, ServerEvent } from "./types";
 import { radius } from "@/theme/tokens";
 
@@ -176,6 +179,9 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
   const [description, setDescription] = useState(existing?.description ?? "");
   const [cover, setCover] = useState<{ uri: string; name: string; type: string } | null>(null);
   const [coverRemoved, setCoverRemoved] = useState(false);
+  // a ready cover, uploaded like a picture when saved (web readyCover)
+  const [readyCover, setReadyCover] = useState<CoverKind>();
+  const [found, setFound] = useState<{ key: string; events: ServerEvent[] }>();
   const [problem, setProblem] = useState<string>();
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
@@ -185,7 +191,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
   // something typed or picked that closing would lose
   const dirty =
     !saving &&
-    (title !== (existing?.title ?? "") || description !== (existing?.description ?? "") || !!cover || coverRemoved || location !== (existing?.place.type === "External" ? existing.place.location : ""));
+    (title !== (existing?.title ?? "") || description !== (existing?.description ?? "") || !!cover || !!readyCover || coverRemoved || location !== (existing?.place.type === "External" ? existing.place.location : ""));
   const close = () => (dirty ? confirmDiscard(onClose) : onClose());
 
   const channels = (server?.channels ?? []).filter((c) => c.havePermission("ViewChannel") && (kind === "Voice" ? c.isVoice : !c.isVoice)).map((c) => ({ id: c.id, name: c.name }));
@@ -193,6 +199,29 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
   const roleList = (server?.orderedRoles ?? []).map((r) => ({ id: r.id, name: r.name, colour: r.colour }));
   const storedCover = existing?.cover && !coverRemoved ? new SdkFile(client, existing.cover as never).createFileURL() : undefined;
   const coverUri = cover?.uri ?? storedCover;
+  const hasCover = !!readyCover || !!coverUri;
+
+  // other events of the server at this time and place: a warning, no block (web ServerEventEditor clashes)
+  const clashPlace: EventPlace | undefined = kind === "External" ? (location.trim() ? { type: "External", location: location.trim() } : undefined) : chosenChannel ? { type: kind, channel: chosenChannel } : undefined;
+  const query = clashQuery(start, hasEnd ? end : undefined, clashPlace, existing?._id);
+  const queryKey = query ? JSON.stringify(query) : "";
+  const clashes = found && found.key === queryKey ? found.events : [];
+  useEffect(() => {
+    if (!queryKey) return;
+    let live = true;
+    // typing an address asks once it rests
+    const timer = setTimeout(() => {
+      fetchClashes(client, serverId, JSON.parse(queryKey)).then(
+        (events) => live && setFound({ key: queryKey, events }),
+        // the warning is a help, never a reason to stop
+        () => live && setFound({ key: queryKey, events: [] }),
+      );
+    }, 400);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [client, serverId, queryKey]);
 
   const templateText = (id: EventTemplate["id"]): [string, string] => {
     switch (id) {
@@ -252,6 +281,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     const a = result.assets?.[0];
     if (result.canceled || !a) return;
     setCover({ uri: a.uri, name: a.fileName ?? "cover.jpg", type: a.mimeType ?? "image/jpeg" });
+    setReadyCover(undefined);
     setCoverRemoved(false);
   };
 
@@ -269,7 +299,8 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
     if (found || !where) return;
     setSaving(true);
     try {
-      const coverId = cover ? await client.uploadFile("banners", cover as unknown as File) : undefined;
+      const picture = readyCover ? await coverFile(readyCover) : cover;
+      const coverId = picture ? await client.uploadFile("banners", picture as unknown as File) : undefined;
       const d = {
         title,
         description,
@@ -438,18 +469,28 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                   {kind === "Voice" ? t`This server has no voice channel you can see.` : t`This server has no text channel you can see.`}
                 </AText>
               )}
+              {clashes.length ? (
+                <View testID="server-event-clash" accessibilityRole="summary" accessibilityLiveRegion="polite" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+                  <Icon name="warning" size="md" color={palette.warningText} />
+                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
+                    {t`At this time there is another event: ${clashNames(clashes)}.`}
+                  </AText>
+                </View>
+              ) : null}
             </Section>
 
             <Section title={t`Cover`} description={t`Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none.`}>
               <Pressable
                 testID="server-event-cover-preview"
                 accessibilityRole="button"
-                accessibilityLabel={coverUri ? t`Change the cover` : t`Upload a cover picture`}
+                accessibilityLabel={hasCover ? t`Change the cover` : t`Upload a cover picture`}
                 onPress={() => void pickCover()}
                 style={{ aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field, alignItems: "center", justifyContent: "center", gap: 8 }}
               >
-                {coverUri ? (
-                  <Image source={{ uri: coverUri }} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
+                {readyCover ? (
+                  <Image source={COVER_PICTURES[readyCover]} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
+                ) : coverUri ? (
+                  <Image testID="server-event-cover-own" source={{ uri: coverUri }} style={{ position: "absolute", inset: 0 }} contentFit="cover" />
                 ) : (
                   <>
                     <Icon name="image" size="hero" color={palette.muted} />
@@ -460,18 +501,47 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 )}
               </Pressable>
               <View style={{ flexDirection: "row", gap: 8 }}>
-                {footerButton(coverUri ? t`Change picture` : t`Upload a picture`, () => void pickCover(), "secondary", "server-event-cover-upload")}
-                {coverUri
+                {footerButton(coverUri && !readyCover ? t`Change picture` : t`Upload a picture`, () => void pickCover(), "secondary", "server-event-cover-upload")}
+                {hasCover
                   ? footerButton(
                       t`Remove`,
                       () => {
                         setCover(null);
+                        setReadyCover(undefined);
                         setCoverRemoved(true);
                       },
                       "text",
                       "server-event-cover-remove",
                     )
                   : null}
+              </View>
+              <AText nativeID="server-event-ready-covers" variant="small" weight="semibold" color={palette.fg2}>
+                {t`Or a ready cover`}
+              </AText>
+              <View accessibilityRole="radiogroup" accessibilityLabel={t`Or a ready cover`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {COVER_KINDS.map((coverKind, index) => {
+                  const on = readyCover === coverKind;
+                  return (
+                    <Pressable
+                      key={coverKind}
+                      testID={`server-event-cover-${coverKind}`}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: on }}
+                      aria-checked={on}
+                      accessibilityLabel={t`Ready cover ${index + 1}`}
+                      onPress={() => {
+                        if (on) return setReadyCover(undefined);
+                        setReadyCover(coverKind);
+                        // the own picture goes: one cover, never both
+                        setCover(null);
+                        if (existing?.cover) setCoverRemoved(true);
+                      }}
+                      style={{ width: "31%", flexGrow: 1, aspectRatio: 16 / 9, borderRadius: radius.md, overflow: "hidden", borderWidth: 2, borderColor: on ? palette.accent : "transparent" }}
+                    >
+                      <Image source={COVER_PICTURES[coverKind]} style={{ width: "100%", height: "100%" }} contentFit="cover" />
+                    </Pressable>
+                  );
+                })}
               </View>
             </Section>
 

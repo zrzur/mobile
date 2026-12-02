@@ -167,7 +167,8 @@ export const BADGES: BadgeMeta[] = [
   meta("partner", 524288, 1, 30, ["#4A9DB3", "#2A6C83"]),
   meta("super_creator", 8192, 2, 40, ["#CF7BEB", "#7A52E0"]),
   meta("creator", 4096, 1, 45, ["#A783F0", "#6E4FC9"]),
-  meta("verified_server_owner", 16777216, 1, 46, ["#5E86C4", "#3A5F9A"]),
+  // retired like on the web (owner, 2026-11-24): its text has no way to earn it
+  meta("verified_server_owner", 16777216, 1, 46, ["#5E86C4", "#3A5F9A"], true),
   meta("verified_bot_developer", 33554432, 1, 47, ["#6FB0C9", "#3F7890"]),
   meta("saha_champion", 67108864, 1, 48, ["#E3B93F", "#A97F1C"]),
   meta("elite_bug_hunter", 32768, 2, 50, ["#E8B04A", "#B0702A"]),

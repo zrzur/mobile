@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { useEffect, useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -17,6 +17,8 @@ import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
 import { FieldLabel, PickerSheet, SelectField } from "./controls";
 import { draftOf, MAX_TYPES, newTypeId, sameDraft, type TicketsDraft, type TicketsSettings, ticketsBody, toggleRole, typesReady } from "./ticketsLogic";
 import { radius } from "@/theme/tokens";
+import { openChannel } from "@/ui/server/tickets/OpenTicketSheet";
+import { ticketBoard, ticketBoardLine } from "@/ui/server/tickets/ticketLogic";
 
 type Role = { id: string; name: string; colour?: string | null };
 
@@ -96,6 +98,7 @@ export function TicketsSection({ server }: { server: Server }) {
   const categoryName = info.categories.find((category) => category.id === draft.category)?.title ?? t`No category`;
 
   return (
+    <>
     <SettingsSection
       title={t({ message: "Tickets", context: "server-settings" })}
       description={t`Members open a private channel with your staff.`}
@@ -240,6 +243,76 @@ export function TicketsSection({ server }: { server: Server }) {
         onClose={() => setPicking(false)}
         testID="tickets-category-sheet"
       />
+    </SettingsSection>
+    <TicketBoard server={server} />
+    </>
+  );
+}
+
+/**
+ * The tickets of a server that the viewer can see (web: TicketBoard): how
+ * many are open, taken and closed, and each ticket with its state.
+ */
+function TicketBoard({ server }: { server: Server }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const client = useClient();
+  // the SDK keeps each channel's ticket; names are read here so a member loading later shows
+  const board = useFields(server, (s) => {
+    const nameOf = (id: string | undefined) => (id ? (client.serverMembers.getByKey({ server: s.id, user: id })?.displayName ?? client.users.get(id)?.displayName ?? "") : "");
+    const found = ticketBoard(s.channels.filter((c) => c.ticket).map((c) => ({ id: c.id, name: c.name ?? "", ticket: { ...c.ticket! } })));
+    return {
+      ...found,
+      tickets: found.tickets.map((c) => ({ id: c.id, name: c.name, opener: nameOf(c.ticket.openerId), taker: nameOf(c.ticket.claimedById), ticket: c.ticket })),
+    };
+  });
+  if (!board?.total) return null;
+  const count = (value: number, label: string, testID?: string) => (
+    <View style={{ flex: 1, padding: 12, borderRadius: radius.md, backgroundColor: palette.frame, gap: 2 }}>
+      <AText testID={testID} variant="title" weight="bold" color={palette.header}>
+        {String(value)}
+      </AText>
+      <AText variant="small" color={palette.fg2}>
+        {label}
+      </AText>
+    </View>
+  );
+  return (
+    <SettingsSection title={t`Tickets you can see`} description={t`Open, taken and closed tickets, newest first.`}>
+      <View testID="ticket-board" style={{ gap: 12 }}>
+        <View style={{ flexDirection: "row", gap: 8 }}>
+          {count(board.open, t`Open`, "board-open")}
+          {count(board.taken, t`Taken`, "board-taken")}
+          {count(board.closed, t`Closed`)}
+        </View>
+        <RowGroup>
+          {board.tickets.map((c, i) => {
+            const names: Record<string, string> = { [c.ticket.openerId]: c.opener, ...(c.ticket.claimedById ? { [c.ticket.claimedById]: c.taker } : {}) };
+            const line = ticketBoardLine(c.ticket, (id) => (id ? (names[id] ?? "") : ""), { closed: t`Closed`, takenBy: (name) => t`Taken by ${name}`, waiting: t`Waiting` });
+            return (
+              <Pressable
+                key={c.id}
+                testID="ticket-board-row"
+                accessibilityRole="button"
+                accessibilityHint={line}
+                onPress={() => openChannel(c.id)}
+                style={({ pressed }) => ({ minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
+              >
+                <Icon name="ticket" size="lg" color={palette.iconNeutral} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
+                    {c.name}
+                  </AText>
+                  <AText variant="small" color={palette.muted} numberOfLines={2}>
+                    {line}
+                  </AText>
+                </View>
+                <Icon name="caret-right" size="md" color={palette.iconMuted} />
+              </Pressable>
+            );
+          })}
+        </RowGroup>
+      </View>
     </SettingsSection>
   );
 }

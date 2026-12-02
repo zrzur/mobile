@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { File as SdkFile } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -17,61 +17,27 @@ import { GroupRow, RowGroup, ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Chip } from "@/ui/kit/Chip";
-import { Icon, type IconName } from "@/ui/Icon";
+import { Icon } from "@/ui/Icon";
 import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 import { openProfile } from "@/ui/server/home";
+import { RowTool } from "@/ui/settings/server/controls";
 
 import { EventAnswer, SeatBar } from "./EventAnswer";
 import { JoinButton, usePlace } from "./EventCard";
 import { EventEditor } from "./EventEditor";
+import { EventShare, shortLinkBase } from "./EventShare";
+import { EventStats } from "./EventStats";
+import { InfoRow, Panel, Section } from "./parts";
+import { toAuthError } from "@/auth/flow";
 import { eventLink, eventPhase, eventWhen, isUpcoming, namesShown, seatState, shareLink, startsIn, takesPart } from "./eventFormat";
 import { useNow } from "./useNow";
-import { cancelEvent, deleteEvent, eventAction, fetchAttendees, fetchEvent, setEventMuted, useOrganiser, useRsvp, useServerEvent } from "./eventsStore";
+import { cancelEvent, deleteEvent, eventAction, fetchAttendees, fetchEvent, removeAttendee, seatAttendee, setEventMuted, useOrganiser, useRsvp, useServerEvent } from "./eventsStore";
 import type { Attendee, AttendeeFilter, ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
 import { copyToClipboard, shareTextFile } from "@/ui/kit/share";
 import { showToast } from "@/chat/overlays";
 import { eventIcs, icsFileName } from "./eventIcs";
 import { radius } from "@/theme/tokens";
-
-function Section({ title, children, testID }: { title?: string; children: ReactNode; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ gap: 12 }}>
-      {title ? (
-        <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-          {title}
-        </AText>
-      ) : null}
-      {children}
-    </View>
-  );
-}
-
-/** A settings row with an icon, a title and a line under it */
-function InfoRow({ icon, title, text, first }: { icon: IconName; title: string; text?: string; first?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <Icon name={icon} size="lg" color={palette.iconNeutral} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
-          {title}
-        </AText>
-        {text ? (
-          <AText variant="small" color={palette.muted}>
-            {text}
-          </AText>
-        ) : null}
-      </View>
-    </View>
-  );
-}
-
-function Panel({ children }: { children: ReactNode }) {
-  const { palette } = useTheme();
-  return <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>{children}</View>;
-}
 
 type Confirm = "cancel" | "series" | "delete" | "delete-series";
 
@@ -181,7 +147,7 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
 
   const link = () => {
     const origin = (client.configuration as { app?: string } | undefined)?.app || "https://app.zrzur.com";
-    return event.link ? shareLink((client.configuration as { invite?: string } | undefined)?.invite || "https://zrzur.cc", event.link) : eventLink(origin, serverId, event._id);
+    return event.link ? shareLink(shortLinkBase(client), event.link) : eventLink(origin, serverId, event._id);
   };
 
   const cover = event.cover ? new SdkFile(client, event.cover as never).createFileURL() : undefined;
@@ -363,6 +329,12 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
               {repeating && upcoming ? <GroupRow icon="trash" danger testID="event-delete-series" label={t`Delete the whole series`} onPress={() => setConfirm("delete-series")} /> : null}
             </RowGroup>
           </Section>
+          {upcoming || draft ? <EventShare event={event} serverId={serverId} /> : null}
+          {!draft ? (
+            <Section title={t({ message: "Numbers", context: "scheduled events" })}>
+              <EventStats event={event} serverId={serverId} />
+            </Section>
+          ) : null}
         </>
       ) : null}
 
@@ -404,9 +376,14 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
   const [filter, setFilter] = useState<AttendeeFilter>("Going");
   const [page, setPage] = useState<{ key: string; people: Attendee[]; next?: string; error?: string } | null>(null);
   const [more, setMore] = useState(false);
+  // organisers: who a seat or a removal is being done for, and who would be seated past the limit
+  const [acting, setActing] = useState<string>();
+  const [overLimit, setOverLimit] = useState<Attendee>();
+  const [actError, setActError] = useState<string>();
+  const [reload, setReload] = useState(0);
   const counts = event.counts;
   // the list follows the chosen answer, and the counts (someone answered meanwhile)
-  const key = [event._id, filter, counts?.going, counts?.waiting, counts?.maybe, counts?.not_going].join("|");
+  const key = [event._id, filter, counts?.going, counts?.waiting, counts?.maybe, counts?.not_going, reload].join("|");
 
   useEffect(() => {
     let live = true;
@@ -440,6 +417,22 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
   ];
   const name = (a: Attendee) => client.users.get(a.user._id)?.displayName ?? a.user.display_name ?? a.user.username;
   const current = page?.key === key ? page : null;
+
+  // web People change: a seat past the limit asks first
+  const change = async (attendee: Attendee, action: () => Promise<unknown>) => {
+    if (acting) return;
+    setActing(attendee.user._id);
+    setActError(undefined);
+    try {
+      await action();
+      setReload((n) => n + 1);
+    } catch (err) {
+      if (toAuthError(err).type === "ServerEventOverCapacity") setOverLimit(attendee);
+      else setActError(describeError(err));
+    } finally {
+      setActing(undefined);
+    }
+  };
 
   return (
     <View style={{ gap: 12 }}>
@@ -478,10 +471,29 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
                   </AText>
                 ) : null}
               </View>
+              {organiser ? (
+                <View style={{ flexDirection: "row" }}>
+                  {filter === "Waiting" ? (
+                    <RowTool
+                      icon="check"
+                      label={t`Give ${name(a)} a seat`}
+                      disabled={acting === a.user._id}
+                      onPress={() => void change(a, () => seatAttendee(client, serverId, event._id, a.user._id))}
+                      testID="event-person-seat"
+                    />
+                  ) : null}
+                  <RowTool icon="x" label={t`Remove ${name(a)}`} disabled={acting === a.user._id} onPress={() => void change(a, () => removeAttendee(client, serverId, event._id, a.user._id))} testID="event-person-remove" />
+                </View>
+              ) : null}
             </Pressable>
           ))}
         </RowGroup>
       )}
+      {actError ? (
+        <AText variant="small" color={palette.danger} accessibilityRole="alert">
+          {actError}
+        </AText>
+      ) : null}
       {current?.next ? (
         <Pressable accessibilityRole="button" onPress={() => void loadMore()} style={{ alignSelf: "flex-start", minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, justifyContent: "center", backgroundColor: palette.tonal }}>
           <AText variant="label" weight="semibold" color={palette.fg}>
@@ -489,6 +501,21 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
           </AText>
         </Pressable>
       ) : null}
+      <ConfirmDialog
+        visible={!!overLimit}
+        title={overLimit ? t`Seat ${name(overLimit)} past the limit?` : ""}
+        text={t`All ${event.capacity} seats are taken. The event then shows as over its limit, and the audit log notes it under your name.`}
+        confirm={t`Seat past the limit`}
+        cancel={t`Cancel`}
+        danger={false}
+        onClose={() => setOverLimit(undefined)}
+        onConfirm={async () => {
+          const attendee = overLimit;
+          if (!attendee) return;
+          await seatAttendee(client, serverId, event._id, attendee.user._id, true);
+          setReload((n) => n + 1);
+        }}
+      />
     </View>
   );
 }

@@ -47,6 +47,22 @@ export type ServerEvent = {
   link_public?: boolean;
 };
 
+/** An invitation link of an invited-only event (web: API.ServerEventInvitation) */
+export type EventInvitation = { code: string; creator: string; uses: number; max_uses?: number | null; expires_at?: string | null; created_at: string };
+
+/** Answers first given on one day, in the event's time zone (`YYYY-MM-DD`) */
+export type EventStatsDay = { day: string; going: number; maybe: number; not_going: number };
+
+/** The numbers of an event, for its organisers (web: API.ServerEventStats) */
+export type EventStats = {
+  counts: Omit<EventCounts, "waiting"> & { waiting?: number };
+  capacity?: number | null;
+  registrations: EventStatsDay[];
+  present_at_start?: number | null;
+  started_at?: string | null;
+  ended_at?: string | null;
+};
+
 /** Your own answer to one event */
 export type Rsvp = { answer: EventAnswerValue; waiting?: boolean; position?: number | null; muted?: boolean };
 
