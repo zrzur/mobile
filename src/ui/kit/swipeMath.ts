@@ -95,3 +95,16 @@ export function settleSwipe(offset: number, velocity: number, startWidth: number
   return 0;
 }
 
+
+/**
+ * Where a SwipeRow tray is drawn (translateX, px): each tray is as wide as
+ * the row and waits just past its edge; the row's offset slides that much
+ * of it in. `side` is the tray's edge ("start": shows for a positive
+ * offset); the result is a screen translation (mirrored in Arabic).
+ */
+export function trayShift(offset: number, rowWidth: number, side: "start" | "end", rtl: boolean) {
+  "worklet";
+  const shown = Math.min(rowWidth, Math.max(0, side === "start" ? offset : -offset));
+  const logical = side === "start" ? -(rowWidth - shown) : rowWidth - shown;
+  return rtl ? -logical : logical;
+}

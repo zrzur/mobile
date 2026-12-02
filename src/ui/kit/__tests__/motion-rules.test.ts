@@ -1,7 +1,7 @@
 import { appearPlan, poseFrame } from "../appear";
 import { MOTION_MS, ruleDuration } from "../motion";
 import { defaultAreas, SHOWN } from "../motionPresets";
-import { backEdgeSlop, BACK_EDGE, crossed, flingOrHalf, resist, SWIPE_FLING, swipeOffset } from "../swipeMath";
+import { backEdgeSlop, BACK_EDGE, crossed, flingOrHalf, resist, SWIPE_FLING, swipeOffset, trayShift } from "../swipeMath";
 
 describe("drag rules", () => {
   it("resists past the limit on either side, and stops at the max", () => {
@@ -78,5 +78,23 @@ describe("appear", () => {
 
   it("lists every transform in each frame", () => {
     expect(poseFrame(SHOWN).transform).toHaveLength(4);
+  });
+});
+
+describe("swipe row trays", () => {
+  it("waits just past its edge at rest and slides in by the offset", () => {
+    // English: the start tray is left of the row, the end tray right of it
+    expect(trayShift(0, 390, "start", false)).toBe(-390);
+    expect(trayShift(152, 390, "start", false)).toBe(-238);
+    expect(trayShift(0, 390, "end", false)).toBe(390);
+    expect(trayShift(-152, 390, "end", false)).toBe(238);
+    // a tray never shows for the other side's pull, and never past the row
+    expect(trayShift(-50, 390, "start", false)).toBe(-390);
+    expect(trayShift(900, 390, "start", false)).toBeCloseTo(0);
+  });
+
+  it("mirrors in Arabic", () => {
+    expect(trayShift(152, 390, "start", true)).toBe(238);
+    expect(trayShift(-152, 390, "end", true)).toBe(-238);
   });
 });
