@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText, Button, Chip, haptics, PressableRow, SearchField, SheetModal, Skeleton } from "@/ui/kit";
+import { AText, Button, Card, Chip, haptics, PressableRow, SearchField, SheetModal, Skeleton } from "@/ui/kit";
 
 import { searchCommands } from "./logic";
 import type { CommandsLoad } from "./store";
@@ -104,10 +104,10 @@ export function CommandSheet({
           {loading ? (
             <View accessible accessibilityLabel={t`Loading the commands…`} style={{ gap: 8 }}>
               {[0, 1, 2, 3].map((i) => (
-                <View key={i} style={{ minHeight: 60, borderRadius: radius.card, padding: 12, gap: 8, backgroundColor: palette.field }}>
+                <Card key={i} padding={12} gap={8} style={{ minHeight: 60 }}>
                   <Skeleton width={[96, 120, 80, 104][i]} height={14} />
                   <Skeleton width={(["70%", "55%", "62%", "48%"] as const)[i]} height={12} />
-                </View>
+                </Card>
               ))}
             </View>
           ) : failed ? (

@@ -4,6 +4,7 @@ import type { Message } from "@zrzur/sdk/solid";
 import { memo, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { Card } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { intlLocale, relativeTimeFormat } from "@/chat/time";
 import { useFields } from "@/client/hooks";
@@ -12,7 +13,7 @@ import { ConfirmDialog } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
 import { AText, ParagraphText } from "@/ui/kit/Text";
 
-import { BOX_RADIUS, RADIUS_SM, RText, withAlpha } from "./parts";
+import { RADIUS_SM, RText, withAlpha } from "./parts";
 import { canEndPoll, isClosed, pollPercents, pollTotal, relativeParts, voteAction } from "./poll";
 import { PollEmoji } from "./PollEmoji";
 import { PollVotersSheet } from "./PollVotersSheet";
@@ -93,11 +94,7 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
   const ends = relativeTimeFormat(intlLocale(i18n.locale), { numeric: "auto" }).format(rel.value, rel.unit);
 
   return (
-    <View
-      testID="poll-card"
-      accessibilityLabel={poll.question}
-      style={{ gap: 8, width: "100%", maxWidth: 480, marginVertical: 4, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}
-    >
+    <Card testID="poll-card" accessibilityLabel={poll.question} padding={12} gap={8} style={{ width: "100%", maxWidth: 480, marginVertical: 4 }}>
       {/* people's words: each line reads and sits in its own direction (Arabic on the right in the English app) */}
       <ParagraphText variant="body" weight="semibold" color={palette.fg} accessibilityRole="header">
         {poll.question}
@@ -197,6 +194,6 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
         </RText>
       ) : null}
       {voters ? <PollVotersSheet message={message} visible={voters} onClose={() => setVoters(false)} /> : null}
-    </View>
+    </Card>
   );
 });

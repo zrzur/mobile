@@ -1,9 +1,10 @@
 import { msg, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -19,16 +20,6 @@ import { radius } from "@/theme/tokens";
 
 type Insights = Awaited<ReturnType<Server["fetchInsights"]>>;
 type Row = Insights["rows"][number];
-
-/** A card on the field surface (radius 14, padding 16) */
-function Card({ children, testID }: { children: ReactNode; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 8 }}>
-      {children}
-    </View>
-  );
-}
 
 /** One bar per day, oldest at the start side; touch a bar to read its day */
 function Bars({ heights, labels, label }: { heights: number[]; labels: string[]; label: string }) {
@@ -211,7 +202,7 @@ export function InsightsPage({ server }: { server: Server }) {
       ) : (
         <View style={{ gap: 12 }}>
           {isEmptyRange(rows) ? (
-            <Card testID="insights-empty">
+            <Card gap={8} testID="insights-empty">
               <AText variant="label" color={palette.fg2}>
                 {t`Nothing counted yet. Joins show at once, messages within an hour.`}
               </AText>
@@ -228,7 +219,7 @@ export function InsightsPage({ server }: { server: Server }) {
               return t`${day}: ${shown}`;
             });
             return (
-              <Card key={`${s.id}-${days}`} testID={`insights-${s.id}`}>
+              <Card gap={8} key={`${s.id}-${days}`} testID={`insights-${s.id}`}>
                 <AText variant="small" weight="semibold" color={palette.fg2}>
                   {title}
                 </AText>
@@ -251,7 +242,7 @@ export function InsightsPage({ server }: { server: Server }) {
             );
           })}
 
-          <Card testID="insights-sources">
+          <Card gap={8} testID="insights-sources">
             <AText variant="bodyLarge" weight="semibold" color={palette.header}>
               {t`Where joins came from`}
             </AText>
@@ -272,7 +263,7 @@ export function InsightsPage({ server }: { server: Server }) {
             ))}
           </Card>
 
-          <Card testID="insights-channels">
+          <Card gap={8} testID="insights-channels">
             <AText variant="bodyLarge" weight="semibold" color={palette.header}>
               {t`Busiest channels`}
             </AText>

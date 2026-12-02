@@ -2430,6 +2430,7 @@ msgstr "Attribué aux créateurs reconnus de contenu original et de qualité qui
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
@@ -3809,6 +3810,7 @@ msgstr "clips"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/inbox/InboxPage.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/kit/Sheet.tsx
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
@@ -5229,8 +5231,8 @@ msgstr "Les designs réalisés par la communauté apparaissent ici dès qu’un 
 msgid "Designs you saved"
 msgstr "Designs que tu as enregistrés"
 
-#: src/ui/auth/parts.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Activity.tsx
 msgid "Details"
@@ -8625,24 +8627,14 @@ msgid "Loading this connects to {0}. They get your IP address and may store cook
 msgstr "Le chargement se connecte à {0}. Ils reçoivent ton adresse IP et peuvent stocker des cookies."
 
 #: src/app/(app)/discover.tsx
-#: src/app/(app)/forward/[messageId].tsx
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
-#: src/ui/forum/ForumScreen.tsx
 #: src/ui/kit/Skeleton.tsx
-#: src/ui/profile/ReportFlow.tsx
-#: src/ui/search/FindsList.tsx
-#: src/ui/search/PinsList.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/userParts.tsx
-#: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/SoundboardSheet.tsx
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -17191,36 +17183,26 @@ msgstr "Essayez un autre mot ou parcourez les catégories."
 #: src/chat/rich/GifPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
-#: src/ui/designs/parts.tsx
-#: src/ui/events/EventCalendar.tsx
-#: src/ui/events/EventsScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/forum/ForumScreen.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 #: src/ui/inbox/SavedScreen.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/MemberList.tsx
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/profile/ReportFlow.tsx
 #: src/ui/search/FindsList.tsx
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/PinsList.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
-#: src/ui/settings/server/controls.tsx
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Tickets.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/Support.tsx
-#: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/CallChatSheet.tsx
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"

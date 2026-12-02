@@ -3,6 +3,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { longDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -220,12 +221,7 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
   };
   return (
     <SheetModal visible={!!item} onClose={close} testID="feather-place-sheet" handleOnly maxShare={0.88} panelStyle={{ padding: 16, paddingTop: 24, gap: 12 }}>
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {item?.server_id ? t`Move wing` : t`Give wing`}
-      </AText>
-      <AText variant="small" color={palette.muted}>
-        {t`Pick a server you're in.`}
-      </AText>
+      <SheetHeader title={item?.server_id ? t`Move wing` : t`Give wing`} subtitle={t`Pick a server you're in.`} />
       <View style={{ flexDirection: "row" }}>
         <SearchField value={filter} onChange={setFilter} placeholder={t`Search servers`} testID="feather-place-search" />
       </View>

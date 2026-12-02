@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ReactElement, useRef, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, ScrollView, type ScrollViewInstance, View } from "react-native";
+import { Platform, Pressable, ScrollView, type ScrollViewInstance, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Loading } from "@/ui/kit";
 import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
@@ -247,7 +248,9 @@ export default function ChannelDetails() {
         ) : null}
       </View>
       {!head || !tab ? (
-        <ActivityIndicator color={palette.accent} style={{ marginTop: 48 }} />
+        <View style={{ margin: 16 }}>
+          <Loading />
+        </View>
       ) : tab === "members" ? (
         <MembersTab key="members" channelId={id} header={header} />
       ) : tab === "pins" ? (

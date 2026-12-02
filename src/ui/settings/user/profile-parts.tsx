@@ -13,6 +13,7 @@ import { ChromeScale } from "@/ui/kit/fontScale";
 import { Tabs } from "./userParts";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
+import { Pill as KitPill } from "@/ui/kit/Pill";
 import { LoadError as KitLoadError, Loading as KitLoading } from "@/ui/kit/States";
 
 /**
@@ -147,24 +148,7 @@ export function DangerButton({ label, onPress, disabled, testID }: { label: stri
 
 /** A small status pill next to a title (web SettingsStatus): a 6 px dot and the word on a soft tint of its colour */
 export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "success" | "accent" | "danger" }) {
-  const { palette } = useTheme();
-  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg;
-  return (
-    <View style={{ height: 20, paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: tint(colour, tone === "neutral" ? 0.07 : 0.12), alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6 }}>
-      <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: colour }} />
-      <AText variant="caption" weight="semibold" color={colour}>
-        {label}
-      </AText>
-    </View>
-  );
-}
-
-/** A #RRGGBB colour at an opacity (other forms are returned as they are) */
-function tint(hex: string, alpha: number): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  return <KitPill label={label} tone={tone} />;
 }
 
 /** Muted small text (notes, footers) */

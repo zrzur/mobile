@@ -46,7 +46,7 @@ import { Avatar, presenceColour } from "@/ui/Avatar";
 import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
-import { Button, IconButton } from "@/ui/kit";
+import { Button, Divider, IconButton } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
 import { ConfirmDialog } from "@/ui/settings/parts";
@@ -614,12 +614,8 @@ export default function ChannelScreen() {
                   if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId || undefined} />;
                   if (item.kind === "date") {
                     return (
-                      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-                        <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                        <AText variant="caption" weight="semibold" color={palette.muted}>
-                          {longDate(new Date(item.at), i18n.locale)}
-                        </AText>
-                        <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
+                      <View style={{ marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
+                        <Divider label={longDate(new Date(item.at), i18n.locale)} />
                       </View>
                     );
                   }

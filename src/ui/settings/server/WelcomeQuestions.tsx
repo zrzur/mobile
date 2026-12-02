@@ -4,12 +4,14 @@ import { useCallback, useMemo, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 import { ulid } from "ulid";
 
+import { Card, SheetHeader } from "@/ui/kit/Layout";
+import { NoteBox } from "@/ui/kit/States";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Sheet } from "@/ui/app/parts";
+import { RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 
@@ -122,26 +124,18 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
           {t`New members answer these in a window when they first open the server, and get each answer's role right away. They can skip it and change their answers later from the server menu.`}
         </AText>
       </View>
-      <View style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-        <Icon name="info" size="lg" color={palette.iconMuted} />
-        <AText variant="small" color={palette.fg2} style={{ flex: 1 }}>
-          {t`Only ordinary member roles can be offered: no managed roles and none with moderation or admin permissions.`}
-        </AText>
-      </View>
+      <NoteBox tone="info">{t`Only ordinary member roles can be offered: no managed roles and none with moderation or admin permissions.`}</NoteBox>
       {!canEdit ? (
-        <View accessibilityRole="text" accessibilityLiveRegion="polite" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.warningText }}>
-          <Icon name="warning" size="lg" color={palette.warningText} />
-          <AText variant="small" color={palette.fg} style={{ flex: 1 }}>
-            {t`You need Assign Roles permission to change these questions.`}
-          </AText>
-        </View>
+        <NoteBox tone="warning" icon="warning">
+          {t`You need Assign Roles permission to change these questions.`}
+        </NoteBox>
       ) : null}
 
       <View style={{ gap: 12, opacity: canEdit ? 1 : 0.6 }} pointerEvents={canEdit ? "auto" : "none"}>
         {list.map((q, qi) => {
           const n = qi + 1;
           return (
-            <View key={q.id} testID={`role-question-${qi}`} style={{ gap: 12, padding: 16, paddingTop: 8, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            <Card key={q.id} testID={`role-question-${qi}`} style={{ paddingTop: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", marginEnd: -12 }}>
                 <AText variant="small" weight="bold" color={palette.fg2} style={{ flex: 1 }}>
                   {t`Question ${n}`}
@@ -229,7 +223,7 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
               {q.options.length < MAX_ANSWERS ? (
                 <AddButton label={t`Add an answer`} disabled={disabled} onPress={() => editQuestion(q.id, { options: [...q.options, { id: ulid(), label: "", role: "" }] })} testID={`add-answer-${qi}`} />
               ) : null}
-            </View>
+            </Card>
           );
         })}
         {list.length < MAX_QUESTIONS ? (
@@ -248,10 +242,8 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
       </View>
 
       <Sheet visible={!!picking} onClose={() => setPicking(null)} testID="role-question-picker">
-        <AText variant="bodyLarge" weight="semibold" color={palette.header}>
-          {t`Role it gives`}
-        </AText>
-        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+        <SheetHeader title={t`Role it gives`} />
+        <RowGroup>
           {[{ id: "", name: t`Choose a role`, colour: undefined as string | undefined }, ...eligible].map((r, i) => {
             const on = r.id === pickedRole;
             return (
@@ -274,7 +266,7 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
               </Pressable>
             );
           })}
-        </View>
+        </RowGroup>
       </Sheet>
     </View>
   );

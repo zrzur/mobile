@@ -12,7 +12,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
-import { type StyleProp, View, type ViewStyle } from "react-native";
+import { type AccessibilityRole, type StyleProp, View, type ViewStyle } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { border, radius } from "@/theme/tokens";
@@ -28,6 +28,8 @@ export function Card({
   gap = 12,
   tone,
   style,
+  accessibilityRole,
+  accessibilityLabel,
   testID,
 }: {
   children: ReactNode;
@@ -35,6 +37,9 @@ export function Card({
   gap?: number;
   tone?: "warning" | "danger";
   style?: StyleProp<ViewStyle>;
+  /** what the box is to a screen reader, when it is one thing (a list, a summary) */
+  accessibilityRole?: AccessibilityRole;
+  accessibilityLabel?: string;
   testID?: string;
 }) {
   const { palette } = useTheme();
@@ -42,6 +47,8 @@ export function Card({
   return (
     <View
       testID={testID}
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel}
       style={[{ padding, gap, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: edge ? 1 : 0, borderColor: edge, overflow: padding === 0 ? "hidden" : undefined }, style]}
     >
       {children}
@@ -64,10 +71,11 @@ export function Divider({ label, inset = 0, testID }: { label?: string; inset?: 
   );
 }
 
-/** A sheet's title (subheading, bold) with an optional back arrow before it and a close cross or `end` after it */
+/** A sheet's title (subheading, bold) with an optional back arrow or icon before it and a close cross or `end` after it */
 export function SheetHeader({
   title,
   subtitle,
+  icon,
   onBack,
   onClose,
   end,
@@ -76,6 +84,8 @@ export function SheetHeader({
   title: string;
   /** a muted line under the title */
   subtitle?: string;
+  /** a quiet icon before the title (the clock of "Remind me") */
+  icon?: IconName;
   onBack?: () => void;
   onClose?: () => void;
   end?: ReactNode;
@@ -85,6 +95,11 @@ export function SheetHeader({
   return (
     <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingBottom: 4 }}>
       {onBack ? <BackOrClose kind="back" onPress={onBack} /> : null}
+      {icon ? (
+        <View style={{ marginEnd: 8 }}>
+          <Icon name={icon} size="xl" color={palette.iconNeutral} />
+        </View>
+      ) : null}
       <View style={{ flex: 1, gap: 2 }}>
         <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
           {title}

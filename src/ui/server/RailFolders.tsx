@@ -3,6 +3,7 @@ import { type ReactNode, useCallback, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
+import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useServerIds } from "@/client/hooks";
@@ -12,7 +13,6 @@ import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
 import { AText, AuthButton, TextField } from "@/ui/auth/parts";
 import { MentionDot, StateBar } from "@/ui/app/railMarks";
 import { Avatar } from "@/ui/Avatar";
-import { Icon } from "@/ui/Icon";
 import { alpha } from "@/ui/lobby/lobbyLogic";
 
 import { deleteFolder, editFolder, FOLDER_COLOURS, type RailEntry, railEntries, type ServerFolder, toggleFolder } from "./syncedLogic";
@@ -199,12 +199,7 @@ function FolderEditSheet({ folder, onClose }: { folder: ServerFolder; onClose: (
   };
   return (
     <Sheet visible onClose={onClose} testID="folder-edit-sheet">
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Icon name="folder" size="xl" color={palette.accentText} />
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {t`Edit folder`}
-        </AText>
-      </View>
+      <SheetHeader icon="folder" title={t`Edit folder`} />
       <TextField label={t`Name`} value={name} onChangeText={setName} testID="folder-name" />
       <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Folder colour`}

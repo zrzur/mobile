@@ -1,20 +1,21 @@
 import { useLingui } from "@lingui/react/macro";
 import type { MFA, MFATicket } from "@zrzur/sdk/solid";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Platform, View } from "react-native";
+import { Platform, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
+import { Loading, NoteBox } from "@/ui/kit/States";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { GroupRow, RowGroup } from "@/ui/app/parts";
 import { AText, TextField } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";
 
 import { type MfaMethod, firstMethod, mfaBody } from "./accountLogic";
-import { radius } from "@/theme/tokens";
 
 /**
  * iOS can't show a new modal while the last one is still animating away.
@@ -66,19 +67,9 @@ export function DialogSheet({
     <SheetModal visible={visible} onClose={onClose} testID={testID} handleOnly maxShare={0.88} panelStyle={{ paddingTop: 24 }}>
             {/* the text and fields scroll (keyboard props, the focused field into view); the buttons stay pinned under them */}
             <KeyboardScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 4, gap: 16 }} bounces={false}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                {icon ? <Icon name={icon} size="xxl" color={palette.iconNeutral} /> : null}
-                <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
-                  {title}
-                </AText>
-              </View>
+              <SheetHeader title={title} icon={icon} />
               {error ? (
-                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                  <Icon name="warning-circle" size="md" color={palette.danger} />
-                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                    {error}
-                  </AText>
-                </View>
+                <NoteBox>{error}</NoteBox>
               ) : null}
               {text ? (
                 <AText variant="body" color={palette.fg2}>
@@ -206,7 +197,6 @@ function MfaDialog({
   onConfirm: (method: MfaMethod, value: string) => Promise<void>;
 }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -268,7 +258,7 @@ function MfaDialog({
       testID="mfa-dialog"
     >
       {loading ? (
-        <ActivityIndicator color={palette.muted} style={{ paddingVertical: 16 }} />
+        <Loading />
       ) : method ? (
         <TextField
           key={method}

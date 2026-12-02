@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import { ScrollView, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit";
 import { checkBirth, isUnderMinimumAge } from "@/auth/age";
 import { describeError } from "@/auth/errorText";
 import { useAuth } from "@/auth/AuthProvider";
@@ -183,9 +184,7 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
     <Sheet visible onClose={onClose} testID="age-prompt">
       {step === "refused" ? (
         <>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`Sorry, we can't create your account`}
-          </AText>
+          <SheetHeader title={t`Sorry, we can't create your account`} />
           <AText variant="body" color={palette.fg2}>
             {t`Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up.`}
           </AText>
@@ -193,9 +192,7 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
         </>
       ) : step === "confirm" ? (
         <>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`The date you entered is under 16`}
-          </AText>
+          <SheetHeader title={t`The date you entered is under 16`} />
           <AText variant="body" color={palette.fg2}>
             {t`Zrzur is only for people aged 16 and older. If you continue, a new account is removed. An account that already exists is limited and our team reviews it; entering an older age afterwards does not lift the limit. If you made a mistake, go back.`}
           </AText>
@@ -206,9 +203,7 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
         </>
       ) : step === "restricted" ? (
         <>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`Your account is limited`}
-          </AText>
+          <SheetHeader title={t`Your account is limited`} />
           <AText variant="body" color={palette.fg2}>
             {t`The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com.`}
           </AText>
@@ -216,9 +211,7 @@ function AgePromptSheet({ onClose }: { onClose: () => void }) {
         </>
       ) : (
         <>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`Add your month and year of birth`}
-          </AText>
+          <SheetHeader title={t`Add your month and year of birth`} />
           <AText variant="body" color={palette.fg2}>
             {t`Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed.`}
           </AText>

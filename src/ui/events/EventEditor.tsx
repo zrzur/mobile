@@ -9,6 +9,7 @@ import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-nati
 
 import { Chip } from "@/ui/kit/Chip";
 import { IconButton } from "@/ui/kit/IconButton";
+import { NoteBox } from "@/ui/kit/States";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
@@ -472,12 +473,9 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 </AText>
               )}
               {clashes.length ? (
-                <View testID="server-event-clash" accessibilityRole="summary" accessibilityLiveRegion="polite" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                  <Icon name="warning" size="md" color={palette.warningText} />
-                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                    {t`At this time there is another event: ${clashNames(clashes)}.`}
-                  </AText>
-                </View>
+                <NoteBox testID="server-event-clash" tone="warning" icon="warning">
+                  {t`At this time there is another event: ${clashNames(clashes)}.`}
+                </NoteBox>
               ) : null}
             </Section>
 
@@ -642,20 +640,10 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
             </Section>
 
             {problem && problem !== "title" ? (
-              <View testID="server-event-problem" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size="menu" color={palette.danger} />
-                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                  {problemText(problem) ?? ""}
-                </AText>
-              </View>
+              <NoteBox testID="server-event-problem">{problemText(problem) ?? ""}</NoteBox>
             ) : null}
             {error ? (
-              <View testID="server-event-error" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size="menu" color={palette.danger} />
-                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                  {error}
-                </AText>
-              </View>
+              <NoteBox testID="server-event-error">{error}</NoteBox>
             ) : null}
           </KeyboardScrollView>
           <View style={{ flexDirection: "row", gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>

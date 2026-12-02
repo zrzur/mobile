@@ -3,6 +3,8 @@ import type { Server, ServerMember } from "@zrzur/sdk/solid";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
+import { Loading } from "@/ui/kit/States";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, SearchField, Sheet } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
@@ -67,15 +69,13 @@ export function MemberPickerSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {title}
-      </AText>
+      <SheetHeader title={title} />
       <View style={{ flexDirection: "row" }}>
         <SearchField value={query} onChange={setQuery} placeholder={t`Search members`} testID={`${testID}-search`} />
       </View>
       {error}
       {!all ? (
-        <ActivityIndicator color={palette.accent} />
+        <Loading />
       ) : candidates.length === 0 ? (
         <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 16 }}>
           {t`No members found.`}

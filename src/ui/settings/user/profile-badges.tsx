@@ -1,8 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 
+import { Loading, NoteBox } from "@/ui/kit/States";
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { longDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -125,19 +127,14 @@ export function BadgesTab() {
 
   if (loadError && !data) {
     return (
-      <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8, alignItems: "center" }}>
-        <AText variant="label" color={palette.fg} style={{ textAlign: "center" }}>
-          {describeError(loadError)}
-        </AText>
-        <SmallButton label={t`Try again`} onPress={() => void load()} testID="badges-retry" />
-      </View>
+      <NoteBox testID="badges" onRetry={() => void load()}>
+        {describeError(loadError)}
+      </NoteBox>
     );
   }
   if (!data) {
     return (
-      <View accessibilityLabel={t`Loading…`} style={{ paddingVertical: 48, alignItems: "center" }}>
-        <ActivityIndicator color={palette.muted} />
-      </View>
+      <Loading />
     );
   }
 
@@ -182,7 +179,7 @@ export function BadgesTab() {
     <View style={{ gap: 32 }} testID="badges-tab">
       <InlineError message={error} />
 
-      <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>
+      <Card>
         <View style={{ gap: 2 }}>
           <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`Your collection`}
@@ -219,7 +216,7 @@ export function BadgesTab() {
             {t`No badges yet. Each one below says how to earn it.`}
           </AText>
         )}
-      </View>
+      </Card>
 
       {held.length ? (
         <SettingsSection title={t`Your badges`} description={t`Turn a badge off to hide it from your profile.`}>
@@ -304,7 +301,7 @@ export function BadgesTab() {
           {earnable(held).map((b) => {
             const program = open ? programOf(b.id) : undefined;
             return (
-            <View key={b.id} style={{ flexDirection: "row", gap: 12, alignItems: "center", padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+            <Card key={b.id} style={{ flexDirection: "row", alignItems: "center" }}>
               <BadgeMark meta={b} size={40} quiet />
               <View style={{ flex: 1, gap: 4 }}>
                 <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
@@ -322,7 +319,7 @@ export function BadgesTab() {
                   </View>
                 ) : null}
               </View>
-            </View>
+            </Card>
             );
           })}
         </View>

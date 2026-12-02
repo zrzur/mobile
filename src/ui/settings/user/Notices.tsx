@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
 
 import { SettingsPage, SettingsSection } from "../parts";
@@ -21,16 +21,16 @@ export function NoticesPage() {
   return (
     <SettingsPage title={t`Third-party notices`} testID="user-notices">
       <SettingsSection title={t`Notices`}>
-        <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }} testID="notices-text">
+        <Card testID="notices-text">
           {paragraphs.map((p, i) => (
             <AText key={i} variant="smallLoose" color={i === 0 ? palette.fg : palette.fg2} weight={i === 0 ? "semibold" : "regular"} selectable>
               {p}
             </AText>
           ))}
-        </View>
+        </Card>
       </SettingsSection>
       <SettingsSection title={t`Packages`}>
-        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }} testID="notices-packages">
+        <Card padding={0} gap={0} testID="notices-packages">
           {PACKAGE_LICENSES.map((pkg, i) => (
             <View
               key={pkg.name}
@@ -53,7 +53,7 @@ export function NoticesPage() {
               </AText>
             </View>
           ))}
-        </View>
+        </Card>
       </SettingsSection>
     </SettingsPage>
   );

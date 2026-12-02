@@ -6,6 +6,8 @@ import QRCode from "react-native-qrcode-svg";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Linking, Text, View } from "react-native";
 
+import { Pill } from "@/ui/kit/Pill";
+import { Card } from "@/ui/kit/Layout";
 import { checkBirth } from "@/auth/age";
 import { useAuth } from "@/auth/AuthProvider";
 import { describeError } from "@/auth/errorText";
@@ -136,17 +138,8 @@ export function AccountRow({
 
 /** "Enabled" / "Not set up" / "Checking…" next to a Security row title (web: a dot and the word in a pill) */
 function StatusPill({ state }: { state: "loading" | "on" | "off" }) {
-  const { palette } = useTheme();
   const { t } = useLingui();
-  const on = state === "on";
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.pill }}>
-      {state === "loading" ? null : <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: on ? palette.online : palette.fg2 }} />}
-      <AText variant="caption" weight="semibold" color={on ? palette.onlineText : palette.fg2}>
-        {state === "loading" ? t`Checking…` : on ? t`Enabled` : t`Not set up`}
-      </AText>
-    </View>
-  );
+  return <Pill label={state === "loading" ? t`Checking…` : state === "on" ? t`Enabled` : t`Not set up`} tone={state === "on" ? "success" : "neutral"} dot={state !== "loading"} />;
 }
 
 /** Short note at the bottom (web snackbar / toast) */
@@ -394,7 +387,7 @@ function UserSummary({ user }: { user: User }) {
   const d = { since: new Intl.DateTimeFormat(i18n.locale, { dateStyle: "long" }).format(new Date(me.since)) };
   const tag = userTag(me, streamer);
   return (
-    <View testID="account-summary" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+    <Card testID="account-summary" padding={0} gap={0}>
       <View style={{ height: 96, backgroundColor: palette.tonal }}>
         {banner ? (
           <Image source={{ uri: banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
@@ -429,7 +422,7 @@ function UserSummary({ user }: { user: User }) {
           <RowButton kind="outlined" icon="pencil-simple" label={t`Edit profile`} onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "profile" } })} testID="account-edit-profile" />
         </View>
       </View>
-    </View>
+    </Card>
   );
 }
 
@@ -503,7 +496,7 @@ function ChangeRequests() {
     <SettingsSection title={t`Requests from Zrzur`} description={t`Zrzur asks you to agree to these changes to your profile. Nothing changes unless you accept.`}>
       <View style={{ gap: 12 }}>
         {requests.map((r) => (
-          <View key={r._id} testID={`change-request-${r._id}`} style={{ gap: 8, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card key={r._id} testID={`change-request-${r._id}`} gap={8}>
             <AText variant="body" color={palette.fg}>
               {r.reason}
             </AText>
@@ -524,7 +517,7 @@ function ChangeRequests() {
               <RowButton kind="primary" label={t`Accept change`} disabled={busy} onPress={() => void answer(r._id, true)} testID="change-request-accept" />
               <RowButton label={t`Decline`} disabled={busy} onPress={() => void answer(r._id, false)} testID="change-request-decline" />
             </View>
-          </View>
+          </Card>
         ))}
         <InlineError message={error} />
       </View>
@@ -1039,7 +1032,7 @@ function TotpDialog({
         },
       ]}
     >
-      <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <Card>
         {uri ? (
           // white quiet zone so every authenticator app can read it in both themes
           <View testID="totp-qr" accessibilityLabel={t`Enable authenticator app`} style={{ alignSelf: "center", padding: 12, borderRadius: radius.md, backgroundColor: "#FFFFFF" }}>
@@ -1065,7 +1058,7 @@ function TotpDialog({
           />
           <RowButton icon="arrow-square-out" label={t`Open in authenticator app`} onPress={() => void Linking.openURL(uri).catch(() => {})} testID="totp-open" />
         </View>
-      </View>
+      </Card>
       <TextField
         label={t`Enter code`}
         value={code}
@@ -1100,13 +1093,13 @@ function RecoveryDialog({ visible, codes, onClose, onReset }: { visible: boolean
         { label: t`Reset`, kind: "danger", onPress: onReset, testID: "recovery-reset" },
       ]}
     >
-      <View style={{ flexDirection: "row", flexWrap: "wrap", padding: 16, rowGap: 8, borderRadius: radius.lg, backgroundColor: palette.field }} testID="recovery-codes">
+      <Card gap={0} style={{ flexDirection: "row", flexWrap: "wrap", rowGap: 8 }} testID="recovery-codes">
         {codes.map((code) => (
           <Text key={code} selectable style={{ width: "50%", fontFamily: "monospace", fontSize: 15, lineHeight: 22, color: palette.fg, textAlign: "center", writingDirection: "ltr" }}>
             {code}
           </Text>
         ))}
-      </View>
+      </Card>
     </DialogSheet>
   );
 }

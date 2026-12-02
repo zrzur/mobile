@@ -3,6 +3,7 @@ import type { Channel } from "@zrzur/sdk/solid";
 import { useEffect, useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 
+import { ListHeading, SheetHeader } from "@/ui/kit";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -17,7 +18,7 @@ import { ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { ROOM_LIMIT_MAX, type RoomInfo, stepLimit } from "../logic";
 import { canLetIn, type FoundState, foundState, isRoomMuted, type RoomChannel, roomActions, roomGuests, roomRemoved, roomRole } from "../roomAccess";
-import { Note, PillButton, SheetTitle } from "./parts";
+import { Note, PillButton } from "./parts";
 import { radius } from "@/theme/tokens";
 
 /** People shown for one search (web RoomControlsPanel RESULTS) */
@@ -164,7 +165,7 @@ export function RoomControlsSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="room-controls-sheet">
-      <SheetTitle>{role === "moderator" ? t`Moderate room` : t`Your room`}</SheetTitle>
+      <SheetHeader title={role === "moderator" ? t`Moderate room` : t`Your room`} />
       {role === "moderator" ? (
         <Note>{t`You are moderating ${nameOf(owner ?? "")}'s room.`}</Note>
       ) : (
@@ -225,7 +226,7 @@ export function RoomControlsSheet({
 
       {inside.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`In the room`}</GroupTitle>
+          <ListHeading title={t`In the room`} />
           {inside.map((id) => (
             <Person key={id} testID={`room-person-${id}`} name={nameOf(id)} tags={[...(id === owner ? [t`Owner`] : []), ...(muted.has(id) ? [t`Muted here`] : [])]}>
               {id !== owner ? (
@@ -265,7 +266,7 @@ export function RoomControlsSheet({
       ) : null}
 
       <View style={{ gap: 6 }}>
-        <GroupTitle>{t`Let someone in`}</GroupTitle>
+        <ListHeading title={t`Let someone in`} />
         <TextInput
           testID="room-find"
           value={query}
@@ -303,7 +304,7 @@ export function RoomControlsSheet({
 
       {guests.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`People you let in`}</GroupTitle>
+          <ListHeading title={t`People you let in`} />
           {guests.map((id) => (
             <Person key={id} name={nameOf(id)}>
               <PillButton label={t`Take back`} disabled={pending} testID={`room-guest-remove-${id}`} onPress={() => void run(() => actions.takeBack(id))} />
@@ -314,7 +315,7 @@ export function RoomControlsSheet({
 
       {removed.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`Removed from the room`}</GroupTitle>
+          <ListHeading title={t`Removed from the room`} />
           {removed.map((id) => (
             <Person key={id} name={nameOf(id)}>
               <PillButton label={t`Let in again`} disabled={pending} testID={`room-removed-let-in-${id}`} onPress={() => letIn(id)} />
@@ -346,15 +347,6 @@ function foundTag(state: FoundState, t: ReturnType<typeof useLingui>["t"]): stri
     default:
       return [];
   }
-}
-
-function GroupTitle({ children }: { children: string }) {
-  const { palette } = useTheme();
-  return (
-    <AText variant="small" weight="semibold" color={palette.muted} accessibilityRole="header">
-      {children}
-    </AText>
-  );
 }
 
 function IconAction({ icon, label, onPress, disabled, selected, danger, testID }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean; selected?: boolean; danger?: boolean; testID: string }) {

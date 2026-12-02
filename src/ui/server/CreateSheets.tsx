@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -70,9 +71,7 @@ export function CreateChannelSheet({ serverId, category, onClose }: { serverId: 
 
   return (
     <Sheet visible onClose={onClose} testID="create-channel">
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {t`Create channel`}
-      </AText>
+      <SheetHeader title={t`Create channel`} />
       <AText variant="body" color={palette.fg2}>
         {title ?? t`Channels are where your community talks.`}
       </AText>
@@ -113,7 +112,6 @@ export function CreateChannelSheet({ serverId, category, onClose }: { serverId: 
 /** Create a category (web: CreateCategory modal) */
 export function CreateCategorySheet({ serverId, onClose }: { serverId: string; onClose: () => void }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const server = useServer(serverId);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -136,9 +134,7 @@ export function CreateCategorySheet({ serverId, onClose }: { serverId: string; o
   };
   return (
     <Sheet visible onClose={onClose} testID="create-category">
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {t`Create a new category`}
-      </AText>
+      <SheetHeader title={t`Create a new category`} />
       <TextField label={t`Name`} value={name} onChangeText={setName} maxLength={32} error={error} testID="category-name" />
       <View style={{ flexDirection: "row" }}>
         <AuthButton status={busy ? "submitting" : "ready"} disabled={!name.trim()} onPress={create} testID="category-create">

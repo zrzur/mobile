@@ -2,8 +2,9 @@ import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { fetchSoundboard, type SoundboardSound } from "@zrzur/sdk/solid/voiceExtras";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
+import { Loading, SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -13,7 +14,7 @@ import { Icon } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
 
 import { call } from "../call";
-import { Note, PillButton, SheetTitle } from "./parts";
+import { Note, PillButton } from "./parts";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -61,20 +62,14 @@ export function SoundboardSheet({ channel, visible, onClose }: { channel: Channe
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="soundboard-sheet">
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <SheetTitle>{t`Soundboard`}</SheetTitle>
-        <IconButton testID="soundboard-close" icon="x" label={t`Close soundboard`} onPress={onClose} />
-      </View>
+      <SheetHeader title={t`Soundboard`} end={<IconButton testID="soundboard-close" icon="x" label={t`Close soundboard`} onPress={onClose} />} />
       {failed ? (
         <View style={{ gap: 12, paddingBottom: 8 }}>
           <Note>{t`The sounds could not load. Close them and open them again.`}</Note>
           <PillButton label={t`Close`} onPress={onClose} />
         </View>
       ) : !sounds ? (
-        <View style={{ paddingVertical: 24, alignItems: "center", gap: 8 }}>
-          <ActivityIndicator color={palette.accent} />
-          <Note>{t`Loading…`}</Note>
-        </View>
+        <Loading />
       ) : !sounds.length ? (
         <Note>{t`No sounds yet. People who manage the soundboard add them in Server settings, Soundboard.`}</Note>
       ) : (

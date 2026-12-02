@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { RowGroup } from "@/ui/kit";
 import { clock, shortDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { mixHex } from "@/client/connection";
@@ -389,7 +390,11 @@ export default function Notifications() {
     );
   };
 
-  const card = (children: React.ReactNode) => <View style={{ marginHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>;
+  const card = (children: React.ReactNode) => (
+    <View style={{ marginHorizontal: 12 }}>
+      <RowGroup>{children}</RowGroup>
+    </View>
+  );
 
   const showFriends = filter !== "mentions" && requests.length > 0;
   const showMentions = filter !== "friends";

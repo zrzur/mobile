@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -12,8 +12,9 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 
 import { type ReasonOption, type ReportStep, REPORT_MAX, afterReason, detailsOk, errorType, offeredSubs, stepBack } from "./logic";
-import { StepButton, StepError } from "./StepPanel";
+import { StepButton } from "./StepPanel";
 import { radius } from "@/theme/tokens";
+import { Card, Loading, NoteBox } from "@/ui/kit";
 
 /** What is reported (web ReportTargetSpec) */
 export type ReportSpec = {
@@ -117,20 +118,6 @@ function useSafetyLabels() {
   return { category, subcategory, kind, receipt };
 }
 
-function Notice({ children, danger }: { children: string; danger?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-      <View style={{ paddingTop: 2 }}>
-        <Icon name={danger ? "warning-circle" : "info"} size="md" color={danger ? palette.danger : palette.muted} />
-      </View>
-      <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-        {children}
-      </AText>
-    </View>
-  );
-}
-
 function ChoiceRow({ title, hint, first, onPress, pressed: selected, testID }: { title: string; hint?: string; first: boolean; onPress: () => void; pressed: boolean; testID?: string }) {
   const { palette } = useTheme();
   return (
@@ -159,7 +146,7 @@ function ChoiceRow({ title, hint, first, onPress, pressed: selected, testID }: {
 function Summary({ rows }: { rows: [string, string][] }) {
   const { palette } = useTheme();
   return (
-    <View style={{ gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+    <Card padding={12} gap={8}>
       {rows.map(([k, v]) => (
         <View key={k} style={{ gap: 4 }}>
           <AText variant="caption" weight="semibold" color={palette.muted}>
@@ -170,7 +157,7 @@ function Summary({ rows }: { rows: [string, string][] }) {
           </AText>
         </View>
       ))}
-    </View>
+    </Card>
   );
 }
 
@@ -276,7 +263,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   };
 
   const target = (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
+    <Card padding={12} style={{ flexDirection: "row", alignItems: "center" }}>
       {spec.image ? <Image source={{ uri: spec.image }} style={{ width: 40, height: 40, borderRadius: radius.full }} accessibilityIgnoresInvertColors /> : null}
       <View style={{ flex: 1, minWidth: 0 }}>
         <AText variant="caption" color={palette.muted}>
@@ -286,7 +273,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
           {spec.label || spec.id}
         </AText>
       </View>
-    </View>
+    </Card>
   );
 
   let body: React.ReactNode = null;
@@ -299,19 +286,11 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
           {t`What's the problem? Your report goes to Zrzur's Trust & Safety team, not to the server's moderators, and the reported person won't know it was you.`}
         </AText>
         {reasons.state === "loading" ? (
-          <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
-            <ActivityIndicator color={palette.muted} />
-            <AText variant="label" color={palette.muted}>
-              {t`Loading…`}
-            </AText>
-          </View>
+          <Loading />
         ) : reasons.state === "error" ? (
-          <View style={{ gap: 8 }}>
-            <Notice danger>{t`The reasons couldn't be loaded.`}</Notice>
-            <View style={{ flexDirection: "row" }}>
-              <StepButton testID="report-retry" label={t`Try again`} onPress={() => setTick((n) => n + 1)} />
-            </View>
-          </View>
+          <NoteBox tone="danger" testID="report" onRetry={() => setTick((n) => n + 1)}>
+            {t`The reasons couldn't be loaded.`}
+          </NoteBox>
         ) : (
           <RowGroup>
             {reasons.list.map((entry, i) => (
@@ -372,7 +351,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   } else if (step === "details") {
     body = (
       <>
-        {category === "SelfHarm" ? <Notice danger>{t`If someone is in immediate danger, contact your local emergency services now.`}</Notice> : null}
+        {category === "SelfHarm" ? <NoteBox tone="danger">{t`If someone is in immediate danger, contact your local emergency services now.`}</NoteBox> : null}
         <TextField
           testID="report-description"
           multiline
@@ -386,7 +365,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
         <AText variant="caption" color={palette.muted} style={{ alignSelf: "flex-end" }}>
           {`${description.length} / ${REPORT_MAX}`}
         </AText>
-        <Notice>{t`We automatically include the reported content and, for messages, a few messages around it. You don't need to describe anything graphic.`}</Notice>
+        <NoteBox tone="info">{t`We automatically include the reported content and, for messages, a few messages around it. You don't need to describe anything graphic.`}</NoteBox>
       </>
     );
     actions = (
@@ -401,7 +380,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
       <>
         {target}
         <Summary rows={[[t`Reason`, reason], ...(description.trim() ? ([[t`Details`, description.trim()]] as [string, string][]) : [])]} />
-        <Notice>{t`Reporting doesn't remove anything by itself. A reviewer checks the report against the Zrzur guidelines.`}</Notice>
+        <NoteBox tone="info">{t`Reporting doesn't remove anything by itself. A reviewer checks the report against the Zrzur guidelines.`}</NoteBox>
       </>
     );
     actions = (
@@ -413,7 +392,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
   } else if (step === "done" && receipt) {
     body = (
       <>
-        <Notice>{receipt.existing ? t`You already reported this. Your earlier report is still being handled.` : t`Thanks. Your report was sent to Zrzur Trust & Safety.`}</Notice>
+        <NoteBox tone="info">{receipt.existing ? t`You already reported this. Your earlier report is still being handled.` : t`Thanks. Your report was sent to Zrzur Trust & Safety.`}</NoteBox>
         <Summary
           rows={[
             [t`Reference`, receipt.reference],
@@ -449,7 +428,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
         </AText>
       </View>
       {body}
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       <View style={{ flexDirection: "row", gap: 8 }}>{actions}</View>
     </View>
   );

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -170,9 +171,7 @@ export function ProgramSheet({
 
   return (
     <Sheet visible onClose={onClose} dismissible={!busy} maxShare={0.92} testID={`program-sheet-${program}`}>
-      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-        {t`Apply for ${words.program(program)}`}
-      </AText>
+      <SheetHeader title={t`Apply for ${words.program(program)}`} />
       <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
         <BadgeMark id={PROGRAM_BADGE[program]} size={32} />
         <AText variant="smallLoose" color={palette.fg2} style={{ flex: 1 }}>

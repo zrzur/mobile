@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { Card } from "@/ui/kit/Layout";
 import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server, ServerRole } from "@zrzur/sdk/solid";
 import * as ImagePicker from "expo-image-picker";
@@ -117,7 +118,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
       footer={locked ? null : <SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={save} />}
     >
       {locked ? (
-        <View style={{ flexDirection: "row", gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+        <Card style={{ flexDirection: "row" }}>
           <Icon name="lock-simple" size="lg" color={palette.iconMuted} />
           <View style={{ flex: 1, gap: 2 }}>
             <AText variant="label" weight="semibold" color={palette.fg}>
@@ -127,7 +128,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
               {t`It is at or above your highest role. Only someone higher can change it.`}
             </AText>
           </View>
-        </View>
+        </Card>
       ) : null}
       <View pointerEvents={locked ? "none" : "auto"} style={{ gap: 32, opacity: locked ? 0.6 : 1 }}>
         <SettingsSection title={t`Role`}>

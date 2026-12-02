@@ -4,6 +4,8 @@ import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
+import { LoadError, Loading } from "@/ui/kit/States";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
@@ -199,12 +201,9 @@ function Dialog({
   actions: { label: string; onPress: () => void; primary?: boolean; disabled?: boolean; busy?: boolean; testID?: string }[];
   testID?: string;
 }) {
-  const { palette } = useTheme();
   return (
     <SheetModal visible={visible} onClose={onClose} testID={testID} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {title}
-          </AText>
+          <SheetHeader title={title} />
           {/* the fields scroll on a small phone (the focused one into view above the keyboard); the buttons stay under them */}
           {children ? (
             <KeyboardScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: 16 }} bounces={false}>
@@ -534,23 +533,17 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
 
       {/* The list */}
       {list.state === "error" ? (
-        <NoteRow
-          icon="webhooks-logo"
-          title={t`The webhooks could not be loaded.`}
-          description={list.error}
-          action={
-            <RowButton
-              label={t`Try again`}
-              onPress={() => {
-                setList((prev) => ({ ...prev, state: "loading" }));
-                refresh();
-              }}
-              testID="webhooks-retry"
-            />
-          }
+        <LoadError
+          text={t`The webhooks could not be loaded.`}
+          detail={list.error}
+          onRetry={() => {
+            setList((prev) => ({ ...prev, state: "loading" }));
+            refresh();
+          }}
+          testID="webhooks"
         />
       ) : list.state === "loading" && list.hooks.length === 0 ? (
-        <NoteRow title={t`Loading…`} />
+        <Loading />
       ) : list.hooks.length === 0 ? (
         <NoteRow icon="webhooks-logo" title={t`No webhooks yet.`} description={t`Create one above.`} />
       ) : (

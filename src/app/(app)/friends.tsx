@@ -18,12 +18,13 @@ import { AText, TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { IconButton } from "@/ui/kit/IconButton";
+import { EmptyState, NoteBox } from "@/ui/kit/States";
 import { ChromeScale } from "@/ui/kit/fontScale";
 import { type FriendPerson, type FriendTab, errorType, friendGroups, isUserId, statusLine } from "@/ui/profile/logic";
 import { type Mood, MOODS } from "@/ui/profile/moods";
 import { ProfileAvatar } from "@/ui/profile/parts";
 import { openProfile, openUserMenu } from "@/ui/profile/store";
-import { StepButton, StepError } from "@/ui/profile/StepPanel";
+import { StepButton } from "@/ui/profile/StepPanel";
 import { HEX, contrast } from "@/ui/profile/theme";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -177,7 +178,7 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
         onSubmitEditing={() => void send()}
         testID="friends-username"
       />
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <StepButton testID="friends-close" label={t`Close`} onPress={close} />
         <StepButton testID="friends-send" tone="primary" label={t`Send request`} busy={busy} disabled={!username.trim()} onPress={() => void send()} />
@@ -186,27 +187,22 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
   );
 }
 
-/** Calm empty state (web EmptyState): the mood, one line of context, one action */
+/** Calm empty state (kit EmptyState): the mood, one line of context, one action */
 function Empty({ mood, title, description, action, onAction }: { mood: Mood; title: string; description?: string; action?: string; onAction?: () => void }) {
   const { palette } = useTheme();
   return (
-    <View testID="friends-empty" style={{ flexGrow: 1, justifyContent: "center", alignItems: "center", paddingVertical: 40, paddingHorizontal: 24, gap: 4 }}>
-      <View style={{ marginBottom: 12 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <SvgXml xml={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="${palette.header}" fill-rule="evenodd" d="${MOODS[mood]}"/></svg>`} width={64} height={64} />
-      </View>
-      <AText variant="bodyLoose" weight="semibold" color={palette.fg} style={{ textAlign: "center", maxWidth: 420 }}>
-        {title}
-      </AText>
-      {description ? (
-        <AText variant="smallLoose" color={palette.fg2} style={{ textAlign: "center", maxWidth: 420 }}>
-          {description}
-        </AText>
-      ) : null}
-      {action && onAction ? (
-        <View style={{ marginTop: 12 }}>
-          <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} />
-        </View>
-      ) : null}
+    <View style={{ flexGrow: 1, justifyContent: "center" }}>
+      <EmptyState
+        testID="friends-empty"
+        art={
+          <View style={{ marginBottom: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <SvgXml xml={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="${palette.header}" fill-rule="evenodd" d="${MOODS[mood]}"/></svg>`} width={64} height={64} />
+          </View>
+        }
+        title={title}
+        text={description}
+        action={action && onAction ? <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} /> : undefined}
+      />
     </View>
   );
 }
@@ -345,7 +341,7 @@ export default function Friends() {
       </View>
       {linkError ? (
         <View style={{ marginHorizontal: 16, marginTop: 12 }}>
-          <StepError message={t`This profile could not be opened. The account may no longer exist.`} />
+          <NoteBox tone="danger">{t`This profile could not be opened. The account may no longer exist.`}</NoteBox>
         </View>
       ) : null}
       {/* the list and the empty state end above the keyboard */}

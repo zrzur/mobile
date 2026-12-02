@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { Card, NoteBox } from "@/ui/kit";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
@@ -56,9 +57,9 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
   const consent = needsConsent(url, display);
   const offerTrust = canTrust(url, display);
   const warn = (text: React.ReactNode) => (
-    <AText variant="label" color={palette.danger}>
+    <NoteBox tone="danger" inline>
       {text}
-    </AText>
+    </NoteBox>
   );
   return (
     <ConfirmDialog
@@ -74,14 +75,14 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
         await openExternal(url.toString());
       }}
     >
-      <View testID="link-warning" style={{ gap: 4, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+      <Card testID="link-warning" padding={12} gap={4} style={{ paddingHorizontal: 16, borderWidth: 1, borderColor: palette.borderSubtle }}>
         <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {url.hostname}
         </AText>
         <AText variant="small" color={palette.muted} numberOfLines={4}>
           {url.toString()}
         </AText>
-      </View>
+      </Card>
       {insecure(url)
         ? warn(t`This site doesn't use a secure connection (no HTTPS). Others on your network could see or change what you send.`)
         : null}

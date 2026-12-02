@@ -9,7 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
-import { AText, haptics, IconButton } from "@/ui/kit";
+import { AText, haptics, IconButton, ListHeading } from "@/ui/kit";
 
 import { mentionChannel, mentionRole, mentionUser, rank } from "../autocomplete";
 
@@ -303,7 +303,9 @@ export function CommandBar({
       {level.subs.length ? (
         <View testID="command-subs" accessibilityRole="list" accessibilityLabel={t`Choose a sub-command`} style={[card, { maxHeight: maxListHeight }]}>
           <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
-            <ListTitle>{t`Choose a sub-command`}</ListTitle>
+            <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 4 }}>
+              <ListHeading title={t`Choose a sub-command`} />
+            </View>
             {level.subs.map((sub) => (
               <Pressable
                 key={sub.name}
@@ -329,7 +331,9 @@ export function CommandBar({
       ) : suggestions.length && current ? (
         <View testID="command-choices" accessibilityRole="list" accessibilityLabel={label(current)} style={[card, { maxHeight: maxListHeight }]}>
           <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
-            <ListTitle>{label(current)}</ListTitle>
+            <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 4 }}>
+              <ListHeading title={label(current)} />
+            </View>
             {suggestions.map((s, i) => (
               <Pressable
                 key={s.key}
@@ -405,11 +409,3 @@ export function CommandBar({
   );
 }
 
-function ListTitle({ children }: { children: string }) {
-  const { palette } = useTheme();
-  return (
-    <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 4 }}>
-      {children}
-    </AText>
-  );
-}

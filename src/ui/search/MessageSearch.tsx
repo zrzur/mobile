@@ -3,9 +3,10 @@ import { FlashList } from "@shopify/flash-list";
 import type { Channel } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, TextInput, type TextInputInstance, View } from "react-native";
+import { Platform, Pressable, TextInput, type TextInputInstance, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Loading } from "@/ui/kit";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { MessageRow } from "@/chat/MessageRow";
 import { useClient } from "@/client/ClientProvider";
@@ -198,21 +199,18 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
         </View>
       ) : null}
       {problems.length ? (
-        <View accessibilityRole="alert" style={{ alignItems: "center", gap: 8, paddingVertical: 24, paddingHorizontal: 16 }}>
-          <Icon name="warning-circle" size="xl" color={palette.iconNeutral} />
-          {problems.map((p, i) => (
-            <AText key={i} variant="label" color={palette.muted} style={{ textAlign: "center" }}>
-              {labels.problem(p)}
-            </AText>
-          ))}
-        </View>
+        <EmptyState alert icon="warning-circle" text={problems.map((p) => labels.problem(p)).join("\n")} />
       ) : null}
       {request.truncated ? (
         <AText variant="caption" color={palette.muted} style={{ textAlign: "center", paddingHorizontal: 12 }}>
           {t`Only the first 64 characters are searched.`}
         </AText>
       ) : null}
-      {lookingUp || (ready && current.status === "loading") ? <ActivityIndicator color={palette.accent} style={{ marginTop: 24 }} /> : null}
+      {lookingUp || (ready && current.status === "loading") ? (
+        <View style={{ marginHorizontal: 16, marginTop: 16 }}>
+          <Loading />
+        </View>
+      ) : null}
     </View>
   );
 
@@ -221,22 +219,16 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
     empty = <EmptyState testID="search-empty" icon="magnifying-glass" title={t`Search messages`} text={t`Type words, or choose filters with the button beside the field.`} />;
   } else if (ready && current.status === "error") {
     empty = (
-      <View accessibilityRole="alert" style={{ alignItems: "center", gap: 8, paddingVertical: 40, paddingHorizontal: 16 }}>
-        <Icon name="warning-circle" size="xl" color={palette.iconNeutral} />
-        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
-          {current.limited ? t`Too many searches. Wait a moment, then try again.` : t`Search isn't available right now. Try again soon.`}
-        </AText>
-        <TextButton testID="search-retry" label={t`Try again`} onPress={() => setAttempt((n) => n + 1)} />
-      </View>
+      <EmptyState
+        alert
+        icon="warning-circle"
+        text={current.limited ? t`Too many searches. Wait a moment, then try again.` : t`Search isn't available right now. Try again soon.`}
+        action={<TextButton testID="search-retry" label={t`Try again`} onPress={() => setAttempt((n) => n + 1)} />}
+      />
     );
   } else if (ready && current.status === "done") {
     empty = (
-      <View accessibilityRole="text" style={{ alignItems: "center", gap: 8, paddingVertical: 40, paddingHorizontal: 16 }}>
-        <Icon name="magnifying-glass" size="xl" color={palette.iconNeutral} />
-        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
-          {effectiveScope === "server" ? t`No messages in this server match your search.` : t`No messages in this channel match your search.`}
-        </AText>
-      </View>
+      <EmptyState icon="magnifying-glass" text={effectiveScope === "server" ? t`No messages in this server match your search.` : t`No messages in this channel match your search.`} />
     );
   }
 

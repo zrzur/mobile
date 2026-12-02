@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
 import { AText } from "@/ui/auth/parts";
 import type { IconName } from "@/ui/Icon";
+import { Card } from "@/ui/kit/Layout";
 import { ListRow } from "@/ui/kit/ListRow";
 
 /** A titled block of the event page (web: SettingsSection) */
@@ -33,12 +33,7 @@ export function Section({ title, description, children, testID }: { title?: stri
 
 /** A filled box for words and small forms (web: SettingsFormPanel) */
 export function Panel({ children, testID }: { children: ReactNode; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 12 }}>
-      {children}
-    </View>
-  );
+  return <Card testID={testID}>{children}</Card>;
 }
 
 /**
@@ -69,15 +64,4 @@ export function InfoRow({
   testID?: string;
 }) {
   return <ListRow size="lg" first={first} icon={icon} leading={leading} title={title} autoDir description={text} end={end} onPress={onPress} danger={danger} disabled={disabled} testID={testID} />;
-}
-
-/** A problem in plain words, under the tools that caused it */
-export function Problem({ text, testID }: { text?: string; testID?: string }) {
-  const { palette } = useTheme();
-  if (!text) return null;
-  return (
-    <AText testID={testID} variant="small" color={palette.danger} accessibilityRole="alert">
-      {text}
-    </AText>
-  );
 }

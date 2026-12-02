@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 
+import { NoteBox, RowGroup, SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { relativeParts } from "@/chat/rich/poll";
 import { intlLocale } from "@/chat/time";
@@ -17,7 +18,6 @@ import { AText } from "@/ui/kit/Text";
 import { CheckRow } from "@/ui/settings/user/profile-parts";
 
 import { type PolicyChangeLike, policyText, safePolicyLink } from "./noticeModel";
-import { radius } from "@/theme/tokens";
 
 /** Shown once per app run, as the web does once per session */
 let shownThisRun = false;
@@ -87,17 +87,12 @@ export function PolicySheet() {
 
   return (
     <SheetModal visible onClose={() => setChanges(null)} testID="policy-dialog" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name="shield-check" size="xl" color={palette.iconNeutral} />
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
-          {t`Review policy changes`}
-        </AText>
-      </View>
+      <SheetHeader icon="shield-check" title={t`Review policy changes`} />
       <AText variant="body" color={palette.fg2}>
         {t`Click on the items below to learn more about different changes!`}
       </AText>
       <ScrollView style={{ flexGrow: 0, maxHeight: 320 }}>
-        <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+        <RowGroup>
           {changes.list.map((change, i) => {
             const link = safePolicyLink(change.url);
             const { day, rel } = when(change.effective_time);
@@ -125,22 +120,17 @@ export function PolicySheet() {
               </PressableRow>
             );
           })}
-        </View>
+        </RowGroup>
       </ScrollView>
-      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+      <RowGroup>
         <CheckRow first checked={read} onChange={setRead} label={t`I've read and reviewed the changes.`} testID="policy-read">
           <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
             {t`I've read and reviewed the changes.`}
           </AText>
         </CheckRow>
-      </View>
+      </RowGroup>
       {error ? (
-        <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-          <Icon name="warning-circle" size="md" color={palette.danger} />
-          <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-            {error}
-          </AText>
-        </View>
+        <NoteBox>{error}</NoteBox>
       ) : null}
       <View style={{ gap: 8 }}>
         <Button testID="policy-acknowledge" label={t`Acknowledge`} disabled={!read} status={busy ? "submitting" : "ready"} onPress={() => void acknowledge()} fill />

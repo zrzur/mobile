@@ -6,6 +6,7 @@ import { type ReactNode, useState } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Card } from "@/ui/kit";
 import { MessageContent } from "@/chat/MessageContent";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -86,7 +87,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48, gap: 24 }}>
-        <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
+        <RowGroup>
           {f.banner ? <Image source={{ uri: f.banner }} style={{ width: "100%", aspectRatio: 3 }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16 }}>
             <Avatar url={f.icon} name={f.name} size={48} square />
@@ -102,13 +103,13 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
               </AText>
             </View>
           </View>
-        </View>
+        </RowGroup>
 
         <View style={{ gap: 12 }}>
           <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`About`}
           </AText>
-          <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card>
             {f.description ? (
               <MessageContent content={f.description} />
             ) : (
@@ -116,7 +117,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
                 {t`No description provided.`}
               </AText>
             )}
-          </View>
+          </Card>
         </View>
 
         <View style={{ gap: 12 }}>

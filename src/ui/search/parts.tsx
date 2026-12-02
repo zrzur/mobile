@@ -157,18 +157,6 @@ export function PillRow({ children, label, wrap }: { children: ReactNode; label:
 // the kit's one empty-area look
 export { EmptyState } from "@/ui/kit/States";
 
-/** A quiet line in a box: why something can't be done here (web: Reason) */
-export function ReasonNote({ children }: { children: string }) {
-  const { palette } = useTheme();
-  return (
-    <View accessibilityRole="text" style={{ marginHorizontal: 16, padding: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
-      <AText variant="label" color={palette.fg2}>
-        {children}
-      </AText>
-    </View>
-  );
-}
-
 /** A quiet action under a message ("Try again"): the kit's tonal button */
 export function TextButton({ label, onPress, testID }: { label: string; onPress: () => void; testID?: string }) {
   return <Button testID={testID} variant="tonal" label={label} onPress={onPress} />;

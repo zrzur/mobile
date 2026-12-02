@@ -4,6 +4,7 @@ import { editStage, endStage, inviteToSpeak, lowerHand, moveToAudience, raiseHan
 import { type ComponentProps, type ReactNode, useState } from "react";
 import { TextInput, View } from "react-native";
 
+import { Card } from "@/ui/kit";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -84,11 +85,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
   const nameOf = (id: string) => user(id)?.displayName ?? user(id)?.username ?? "";
 
   return (
-    <View
-      testID="stage-panel"
-      accessibilityLabel={t`Stage`}
-      style={{ marginHorizontal: 16, marginBottom: 12, paddingTop: 14, paddingHorizontal: 16, paddingBottom: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
-    >
+    <Card testID="stage-panel" accessibilityLabel={t`Stage`} gap={0} style={{ marginHorizontal: 16, marginBottom: 12, paddingTop: 14, paddingBottom: 12 }}>
       <View style={{ flexDirection: "row", alignItems: editing ? "center" : "flex-start", gap: 12, minHeight: 40 }}>
         <View style={{ marginTop: editing ? 0 : 2 }} aria-hidden>
           <Icon name="waveform" size="xl" color={palette.accent} />
@@ -309,7 +306,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
           </Note>
         </View>
       ) : null}
-    </View>
+    </Card>
   );
 }
 

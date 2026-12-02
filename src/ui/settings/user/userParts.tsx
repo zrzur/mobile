@@ -10,6 +10,7 @@ import { snap } from "./userPrefs";
 import { haptics } from "@/ui/kit/haptics";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
+import { Pill as KitPill } from "@/ui/kit/Pill";
 import { Loading, LoadError } from "@/ui/kit/States";
 
 /**
@@ -87,15 +88,7 @@ export function InfoRow({ icon, text, first }: { icon: IconName; text: string; f
 
 /** A small status pill */
 export function Pill({ children, tone }: { children: string; tone?: "accent" | "ok" | "warn" | "danger" }) {
-  const { palette } = useTheme();
-  const colour = tone === "accent" ? palette.accentText : tone === "ok" ? palette.onlineText : tone === "warn" ? palette.warningText : tone === "danger" ? palette.danger : palette.fg2;
-  return (
-    <View style={{ borderRadius: radius.full, paddingHorizontal: 8, paddingVertical: 2, backgroundColor: palette.pill, alignSelf: "flex-start" }}>
-      <AText variant="caption" weight="semibold" color={colour}>
-        {children}
-      </AText>
-    </View>
-  );
+  return <KitPill label={children} tone={tone === "ok" ? "success" : tone === "warn" ? "warning" : (tone ?? "neutral")} />;
 }
 
 /** A segmented radio group (Dark | Light | System) */

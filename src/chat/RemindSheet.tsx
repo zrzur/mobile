@@ -3,6 +3,7 @@ import type { Message } from "@zrzur/sdk/solid";
 import { useState } from "react";
 import { View } from "react-native";
 
+import { NoteBox, RowGroup, SheetHeader } from "@/ui/kit";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { DateTimeField } from "@/ui/events/DateTimeField";
@@ -16,7 +17,6 @@ import { describeError } from "@/auth/errorText";
 
 import { createReminder, dueProblem, moveReminder, presetTimes, type Reminder, type ReminderPreset, suggestedCustomTime } from "./keep";
 import { clock, dateLocale, messageTime } from "./time";
-import { radius } from "@/theme/tokens";
 
 /**
  * "Remind me" on a message (web: modals/RemindMessage): four ready-made
@@ -124,12 +124,7 @@ export function RemindSheet({
 
   return (
     <SheetModal visible onClose={onClose} testID="remind-dialog" dismissible={!busy} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <Icon name="clock" size="xl" color={palette.iconNeutral} />
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
-          {reminder ? t`Change the time` : t`Remind me`}
-        </AText>
-      </View>
+      <SheetHeader icon="clock" title={reminder ? t`Change the time` : t`Remind me`} />
       {words ? (
         <View style={{ borderStartWidth: 2, borderStartColor: palette.borderStrong, paddingStart: 12 }}>
           <AText autoDir variant="label" color={palette.fg2} numberOfLines={2}>
@@ -137,27 +132,29 @@ export function RemindSheet({
           </AText>
         </View>
       ) : null}
-      <View accessibilityRole="radiogroup" accessibilityLabel={t`When`} style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
-        {presets.map((p) =>
-          choice(
-            p.preset,
-            p.preset === "morning" && p.sameDay ? t`This morning` : names[p.preset],
-            <AText variant="small" color={palette.muted}>
-              {shown(p.at)}
-            </AText>,
-            () => void set(p.at),
-          ),
-        )}
-        {choice(
-          "custom",
-          t`Pick a time`,
-          <Icon name={custom ? "caret-up" : "caret-down"} size="md" color={palette.muted} />,
-          () => {
-            haptics.selection();
-            setCustom((v) => !v);
-          },
-          { accessibilityState: { expanded: custom } },
-        )}
+      <View accessibilityRole="radiogroup" accessibilityLabel={t`When`}>
+        <RowGroup>
+          {presets.map((p) =>
+            choice(
+              p.preset,
+              p.preset === "morning" && p.sameDay ? t`This morning` : names[p.preset],
+              <AText variant="small" color={palette.muted}>
+                {shown(p.at)}
+              </AText>,
+              () => void set(p.at),
+            ),
+          )}
+          {choice(
+            "custom",
+            t`Pick a time`,
+            <Icon name={custom ? "caret-up" : "caret-down"} size="md" color={palette.muted} />,
+            () => {
+              haptics.selection();
+              setCustom((v) => !v);
+            },
+            { accessibilityState: { expanded: custom } },
+          )}
+        </RowGroup>
       </View>
       {custom ? (
         <DateTimeField
@@ -172,12 +169,7 @@ export function RemindSheet({
         />
       ) : null}
       {problem ? (
-        <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-          <Icon name="warning-circle" size="md" color={palette.danger} />
-          <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-            {problem}
-          </AText>
-        </View>
+        <NoteBox>{problem}</NoteBox>
       ) : null}
       <View style={{ gap: 8 }}>
         {custom ? (

@@ -2,12 +2,13 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, BackHandler, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { BackHandler, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { type PanGesture, GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, { Easing, Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
+import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -179,19 +180,23 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
       <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent" }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 16, paddingEnd: 8, minHeight: 48 }}>
         <Icon name="chat-circle" size="menu" color={palette.iconMuted} />
-        <AText autoDir variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
-          {name}
-        </AText>
-        <IconButton
-          testID="call-chat-close"
-          icon="x"
-          color={palette.fg}
-          label={t`Close`}
-          onPress={() => {
-            haptics.selection();
-            onClose();
-          }}
-        />
+        <View style={{ flex: 1 }}>
+          <SheetHeader
+            title={name}
+            end={
+              <IconButton
+                testID="call-chat-close"
+                icon="x"
+                color={palette.fg}
+                label={t`Close`}
+                onPress={() => {
+                  haptics.selection();
+                  onClose();
+                }}
+              />
+            }
+          />
+        </View>
       </View>
     </View>
   );
@@ -264,19 +269,12 @@ function CallChat({ channelId }: { channelId: string }) {
       <VisibleRowsProvider rows={visibleRows}>
         <View style={{ flex: 1 }}>
           {loading && ids.length === 0 ? (
-            <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-              <ActivityIndicator color={palette.accent} />
+            <View style={{ flex: 1, justifyContent: "center", padding: 16 }}>
+              <Loading />
             </View>
           ) : error && ids.length === 0 ? (
-            <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 12 }}>
-              <AText variant="label" color={palette.muted}>
-                {t`Couldn't load messages.`}
-              </AText>
-              <Pressable accessibilityRole="button" onPress={() => void history.reload()} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 12 }}>
-                <AText variant="label" weight="semibold" color={palette.accentText}>
-                  {t`Try again`}
-                </AText>
-              </Pressable>
+            <View style={{ flex: 1, justifyContent: "center", padding: 16 }}>
+              <NoteBox onRetry={() => void history.reload()}>{t`Couldn't load messages.`}</NoteBox>
             </View>
           ) : (
             <FlashList
@@ -322,12 +320,8 @@ function CallChat({ channelId }: { channelId: string }) {
                 if (item.kind === "interaction") return null;
                 if (item.kind === "date") {
                   return (
-                    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-                      <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                      <AText variant="caption" weight="semibold" color={palette.muted}>
-                        {longDate(new Date(item.at), i18n.locale)}
-                      </AText>
-                      <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
+                    <View style={{ marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
+                      <Divider label={longDate(new Date(item.at), i18n.locale)} />
                     </View>
                   );
                 }

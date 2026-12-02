@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { NoteBox } from "@/ui/kit/States";
 import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import type { Server } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -270,23 +271,17 @@ function OnJoinSection({ server }: { server: Server }) {
           </View>
         )}
         {powerful.length ? (
-          <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8, borderWidth: 1, borderColor: palette.warningText }}>
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <Icon name="warning" size="lg" color={palette.warningText} />
-              <AText variant="label" weight="semibold" color={palette.fg} style={{ flex: 1 }}>
-                {t`Everyone who joins would be able to manage or moderate`}
-              </AText>
-            </View>
-            <AText variant="small" color={palette.fg2}>
+          <NoteBox tone="warning" icon="warning" title={t`Everyone who joins would be able to manage or moderate`}>
+            <AText variant="smallLoose" color={palette.fg2}>
               {t`${names} can change the server or act on other members. A stranger with an invite link gets it too.`}
             </AText>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginStart: -8 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginStart: -8, marginTop: 6 }}>
               <Toggle label={t`Give it to everyone anyway`} value={confirmed} onChange={setConfirmed} />
               <AText variant="label" color={palette.fg}>
                 {t`Give it to everyone anyway`}
               </AText>
             </View>
-          </View>
+          </NoteBox>
         ) : null}
         {!canRoles ? (
           <AText variant="small" color={palette.muted}>

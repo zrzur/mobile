@@ -4,7 +4,7 @@ import { File as SdkFile } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
@@ -17,6 +17,7 @@ import { GroupRow, RowGroup, ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Chip } from "@/ui/kit/Chip";
+import { Loading, NoteBox } from "@/ui/kit/States";
 import { Icon } from "@/ui/Icon";
 import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 import { openProfile } from "@/ui/server/home";
@@ -87,17 +88,12 @@ export function EventScreen({ serverId, eventId }: { serverId: string; eventId: 
       {event && synced ? (
         <Detail event={event} serverId={serverId} />
       ) : loadError ? (
-        <View accessibilityRole="alert" style={{ margin: 16, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
-          <AText variant="body" weight="semibold" color={palette.fg}>
-            {t`This event is not there any more, or you can't see where it takes place.`}
-          </AText>
-          <AText variant="small" color={palette.fg2}>
-            {loadError}
-          </AText>
+        <View style={{ margin: 16 }}>
+          <NoteBox title={t`This event is not there any more, or you can't see where it takes place.`}>{loadError}</NoteBox>
         </View>
       ) : (
-        <View accessibilityLabel={t`Loading events`} style={{ paddingVertical: 48, alignItems: "center" }}>
-          <ActivityIndicator color={palette.muted} />
+        <View style={{ margin: 16 }}>
+          <Loading text={t`Loading events`} />
         </View>
       )}
     </SafeAreaView>
@@ -339,11 +335,7 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
       ) : null}
 
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-          <AText variant="small" color={palette.fg}>
-            {error}
-          </AText>
-        </View>
+        <NoteBox>{error}</NoteBox>
       ) : null}
 
       <ConfirmDialog
@@ -442,11 +434,11 @@ function People({ event, serverId, organiser }: { event: ServerEvent; serverId: 
         ))}
       </View>
       {!current ? (
-        <ActivityIndicator color={palette.muted} />
+        <Loading />
       ) : current.error ? (
-        <AText variant="small" color={palette.danger} accessibilityRole="alert">
+        <NoteBox tone="danger" inline>
           {current.error}
-        </AText>
+        </NoteBox>
       ) : !current.people.length ? (
         <AText variant="small" color={palette.fg2}>
           {t`Nobody yet.`}

@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { memo, type ReactElement, useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { relativeParts } from "@/chat/rich/poll";
@@ -15,8 +15,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
-import { EmptyState, Pill, PillRow, ReasonNote, TextButton } from "@/ui/search/parts";
+import { Button, Loading, NoteBox } from "@/ui/kit";
+import { EmptyState, Pill, PillRow, TextButton } from "@/ui/search/parts";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
 import { startThread } from "@/ui/threads/startThread";
 import { StartThreadHost, TagEmoji } from "@/ui/threads/StartThreadSheet";
@@ -243,14 +243,26 @@ export function ForumScreen({ id }: { id: string }) {
         ))}
         <Pill testID="forum-archived" label={t`Archived`} icon="archive" on={archived} onPress={() => setArchived(!archived)} />
       </PillRow>
-      {head?.access === "switched-off" ? <ReasonNote>{t`Forums are off in this server. You can still read the posts.`}</ReasonNote> : null}
-      {head?.access === "no-permission" ? <ReasonNote>{t`You can't start posts in this forum.`}</ReasonNote> : null}
+      {head?.access === "switched-off" ? (
+        <View style={{ marginHorizontal: 16 }}>
+          <NoteBox tone="plain">{t`Forums are off in this server. You can still read the posts.`}</NoteBox>
+        </View>
+      ) : null}
+      {head?.access === "no-permission" ? (
+        <View style={{ marginHorizontal: 16 }}>
+          <NoteBox tone="plain">{t`You can't start posts in this forum.`}</NoteBox>
+        </View>
+      ) : null}
     </View>
   );
 
   let empty: ReactElement | null = null;
   if (!ids.length) {
-    if (status === "loading") empty = <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} accessibilityLabel={t`Loading…`} />;
+    if (status === "loading") empty = (
+        <View style={{ margin: 16 }}>
+          <Loading />
+        </View>
+      );
     else if (status === "error")
       empty = <EmptyState icon="warning-circle" title={t`Posts couldn't be loaded.`} action={<TextButton testID="forum-retry" label={t`Try again`} onPress={() => setAttempt((n) => n + 1)} />} />;
     else

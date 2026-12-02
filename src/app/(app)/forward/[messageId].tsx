@@ -3,7 +3,7 @@ import { FlashList } from "@shopify/flash-list";
 import type { Channel, Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
@@ -19,7 +19,7 @@ import { channelIcon } from "@/ui/app/ServerPanel";
 import { AText, TextField } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
-import { Button, KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit";
+import { Button, KeyboardSafeScreen, keyboardScrollProps, Loading } from "@/ui/kit";
 import { radius } from "@/theme/tokens";
 
 type Target = TargetLike & { avatar?: string; place: string; channel: Channel };
@@ -220,7 +220,7 @@ export default function ForwardScreen() {
                 {t`It was deleted, or you can no longer see it.`}
               </AText>
             ) : (
-              <ActivityIndicator size="small" color={palette.muted} accessibilityLabel={t`Loading…`} style={{ alignSelf: "flex-start" }} />
+              <Loading />
             )}
           </View>
           <View style={{ flexDirection: "row" }}>
@@ -230,7 +230,9 @@ export default function ForwardScreen() {
         <View style={{ flex: 1 }}>
           {targets.length === 0 ? (
             ready === 0 ? (
-              <ActivityIndicator size="small" color={palette.muted} accessibilityLabel={t`Loading…`} style={{ padding: 24 }} />
+              <View style={{ margin: 16 }}>
+                <Loading />
+              </View>
             ) : (
               <AText variant="label" color={palette.muted} style={{ textAlign: "center", padding: 24 }}>
                 <Trans>Nothing found. Try another name.</Trans>

@@ -1,7 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
+import { Loading, NoteBox } from "@/ui/kit/States";
 import { describeError } from "@/auth/errorText";
 import { dateLocale, shortDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -87,9 +89,7 @@ function NewTicketSheet({ onClose, onCreated }: { onClose: () => void; onCreated
   };
   return (
     <Sheet visible onClose={close} testID="support-new">
-      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-        {t`Write to support`}
-      </AText>
+      <SheetHeader title={t`Write to support`} />
       <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`About`}
       </AText>
@@ -152,28 +152,17 @@ function TicketSheet({ id, onClose, onChanged }: { id: string; onClose: () => vo
 
   return (
     <Sheet visible onClose={onClose} testID="support-ticket">
-      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-        {ticket?.subject ?? ""}
-      </AText>
-      {ticket ? (
-        <AText variant="small" color={palette.muted}>
-          {labels.status(ticket.status)}
-        </AText>
-      ) : null}
-      {state === "loading" ? <ActivityIndicator color={palette.muted} /> : null}
+      <SheetHeader title={ticket?.subject ?? ""} subtitle={ticket ? labels.status(ticket.status) : undefined} />
+      {state === "loading" ? <Loading /> : null}
       {state === "error" ? (
-        <View style={{ gap: 8, alignItems: "flex-start" }}>
-          <AText variant="label" color={palette.danger}>
-            {t`This ticket couldn't be loaded.`}
-          </AText>
-          <SmallButton
-            label={t`Try again`}
-            onPress={() => {
-              setState("loading");
-              setTick((n) => n + 1);
-            }}
-          />
-        </View>
+        <NoteBox
+          onRetry={() => {
+            setState("loading");
+            setTick((n) => n + 1);
+          }}
+        >
+          {t`This ticket couldn't be loaded.`}
+        </NoteBox>
       ) : null}
       {ticket ? (
         <>

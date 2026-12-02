@@ -4,6 +4,7 @@ import { router } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -15,9 +16,10 @@ import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { PressableRow } from "@/ui/kit/Press";
 import { Chip } from "@/ui/kit/Chip";
+import { NoteBox } from "@/ui/kit/States";
 
 import { TIMEOUT_SECONDS, canToggleRole, moderationActions, toggledRoles } from "./logic";
-import { RadioRow, StepButton, StepError, StepPanel } from "./StepPanel";
+import { RadioRow, StepButton, StepPanel } from "./StepPanel";
 import { contrast } from "./theme";
 import { type ProfileLayer, closeProfile, leaveLayer, showLayer } from "./store";
 import { hasComposer, insertIntoComposer } from "@/chat/composerBus";
@@ -239,7 +241,7 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
             ))}
           </View>
         ))}
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
     </View>
   );
 }
@@ -294,9 +296,7 @@ export function RolesPanel({ member }: { member: ServerMember }) {
   };
   return (
     <View testID="roles-panel" style={{ gap: 16 }}>
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {t`Edit ${name}'s roles`}
-      </AText>
+      <SheetHeader title={t`Edit ${name}'s roles`} />
       <RowGroup>
         {f.roles.map((r, i) => {
           const on = f.mine.includes(r.id);
@@ -323,7 +323,7 @@ export function RolesPanel({ member }: { member: ServerMember }) {
           );
         })}
       </RowGroup>
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       <View style={{ flexDirection: "row" }}>
         <StepButton testID="roles-close" label={t`Close`} onPress={leaveLayer} />
       </View>

@@ -1,12 +1,12 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
+import { ListHeading } from "@/ui/kit/Layout";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
-import { Icon } from "@/ui/Icon";
 import { AText } from "@/ui/kit/Text";
 
 import { MessageContent } from "../MessageContent";
@@ -48,12 +48,7 @@ function Frame({ origin, serverId, children }: { origin: Origin; serverId?: stri
         testID="forwarded-message"
         style={{ gap: 4, minWidth: 0, paddingVertical: 4, paddingStart: 12, borderStartWidth: 4, borderStartColor: palette.borderStrong }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name="arrow-bend-up-right" size="md" color={palette.iconMuted} />
-          <AText variant="caption" weight="semibold" color={palette.muted}>
-            <Trans>Forwarded</Trans>
-          </AText>
-        </View>
+        <ListHeading icon="arrow-bend-up-right" title={t`Forwarded`} />
         {children}
         {link ? (
           <Pressable

@@ -8,7 +8,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { AuthButton, BackButton, ErrorBox } from "@/ui/auth/parts";
-import { AText, Icon, KeyboardFooter, ScreenHeader, TextField, useLeaveGuard } from "@/ui/kit";
+import { AText, Icon, KeyboardFooter, RowGroup, ScreenHeader, TextField, useLeaveGuard } from "@/ui/kit";
 import { type IconName } from "@/ui/Icon";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { copyToClipboard } from "@/ui/kit/share";
@@ -45,7 +45,7 @@ function Box({ title, children }: { title?: string; children: React.ReactNode })
           {title}
         </AText>
       ) : null}
-      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
+      <RowGroup>{children}</RowGroup>
     </View>
   );
 }

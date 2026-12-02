@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 
+import { Loading } from "@/ui/kit";
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -29,8 +30,8 @@ export default function SavedNotes() {
   }, [client, selfId]);
 
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: palette.frame }}>
-      <ActivityIndicator color={palette.accent} />
+    <View style={{ flex: 1, justifyContent: "center", padding: 16, backgroundColor: palette.frame }}>
+      <Loading />
     </View>
   );
 }

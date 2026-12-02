@@ -8,12 +8,12 @@ import { describeError } from "@/auth/errorText";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { TextField } from "@/ui/auth/parts";
-import { AText, Button, IconButton, inputDirStyle, ParagraphText, ReorderList, Select, Sheet } from "@/ui/kit";
+import { AText, Button, Card, IconButton, inputDirStyle, ListHeading, NoteBox, ParagraphText, ReorderList, Select, Sheet, SheetHeader } from "@/ui/kit";
 import { Toggle } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
 import { FormScope, keyboardScrollProps, useRevealInScroll } from "@/ui/kit/keyboard";
 
-import { BOX_RADIUS, RADIUS_SM, RText, RichSheet, SheetButton } from "./parts";
+import { RADIUS_SM, RText, RichSheet, SheetButton } from "./parts";
 import {
   ANSWERS_MAX,
   ANSWER_MAX,
@@ -150,17 +150,7 @@ export function PollCreateSheet({
     <RichSheet visible={visible} onClose={close} dismissable={!dirty && !sending} testID="create-poll">
       <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={32} {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
         <FormScope reveal={reveal}>
-        <View style={{ gap: 4 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Icon name="list-checks" size="xl" color={palette.accentText} />
-            <RText variant="subheading" weight="bold" color={palette.header}>
-              {t`Create poll`}
-            </RText>
-          </View>
-          <RText variant="label" color={palette.fg2}>
-            {t`Ask a question and let people vote. Results update live.`}
-          </RText>
-        </View>
+        <SheetHeader icon="list-checks" title={t`Create poll`} subtitle={t`Ask a question and let people vote. Results update live.`} />
 
         <View>
           <TextField
@@ -293,42 +283,42 @@ export function PollCreateSheet({
           <Toggle value={multiple} onChange={setMultiple} label={t`Allow more than one answer`} testID="poll-multiple" />
         </View>
 
-        <View testID="poll-preview" accessibilityLabel={t`Preview`} style={{ gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-          <RText variant="caption" weight="semibold" color={palette.muted}>
-            {t`Preview`}
-          </RText>
-          <ParagraphText variant="body" weight="semibold" color={palette.fg}>
-            {question.trim() || t`Your question`}
-          </ParagraphText>
-          <RText variant="caption" color={palette.muted}>
-            {multiple ? t`Choose one or more answers` : t`Choose one answer`}
-          </RText>
-          {filled.map((answer) => (
-            <View
-              key={answer.key}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 8,
-                minHeight: 44,
-                paddingVertical: 12,
-                paddingHorizontal: 12,
-                borderRadius: RADIUS_SM,
-                borderWidth: 1,
-                borderColor: palette.borderSubtle,
-                backgroundColor: palette.frame,
-              }}
-            >
-              <View style={{ width: 16, height: 16, borderRadius: multiple ? 4 : 8, borderWidth: 2, borderColor: palette.borderStrong }} />
-              {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
-              <AText autoDir variant="label" color={palette.fg} style={{ flex: 1 }}>
-                {answer.text}
-              </AText>
-            </View>
-          ))}
-          <RText variant="caption" color={palette.muted}>
-            {t`Open for ${durationLabel(duration)}`}
-          </RText>
+        <View testID="poll-preview" accessibilityLabel={t`Preview`}>
+          <Card padding={12} gap={8}>
+            <ListHeading title={t`Preview`} />
+            <ParagraphText variant="body" weight="semibold" color={palette.fg}>
+              {question.trim() || t`Your question`}
+            </ParagraphText>
+            <RText variant="caption" color={palette.muted}>
+              {multiple ? t`Choose one or more answers` : t`Choose one answer`}
+            </RText>
+            {filled.map((answer) => (
+              <View
+                key={answer.key}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  minHeight: 44,
+                  paddingVertical: 12,
+                  paddingHorizontal: 12,
+                  borderRadius: RADIUS_SM,
+                  borderWidth: 1,
+                  borderColor: palette.borderSubtle,
+                  backgroundColor: palette.frame,
+                }}
+              >
+                <View style={{ width: 16, height: 16, borderRadius: multiple ? 4 : 8, borderWidth: 2, borderColor: palette.borderStrong }} />
+                {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
+                <AText autoDir variant="label" color={palette.fg} style={{ flex: 1 }}>
+                  {answer.text}
+                </AText>
+              </View>
+            ))}
+            <RText variant="caption" color={palette.muted}>
+              {t`Open for ${durationLabel(duration)}`}
+            </RText>
+          </Card>
         </View>
         </FormScope>
       </ScrollView>
@@ -336,12 +326,7 @@ export function PollCreateSheet({
       {/* a line over the buttons: words scrolled under them read as cut off without it */}
       <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
         {banner ? (
-          <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-            <Icon name="warning-circle" size="md" color={palette.danger} />
-            <RText variant="label" color={palette.fg} style={{ flex: 1 }}>
-              {banner}
-            </RText>
-          </View>
+          <NoteBox>{banner}</NoteBox>
         ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           <SheetButton label={t`Cancel`} onPress={close} disabled={sending} />
@@ -350,9 +335,7 @@ export function PollCreateSheet({
       </View>
       {/* an answer's emoji: a sheet from the bottom, like every other choice in the app */}
       <Sheet visible={!!emojiFor} onClose={() => setEmojiFor(undefined)} testID="poll-emoji-sheet">
-        <RText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {t`Emoji for the answer`}
-        </RText>
+        <SheetHeader title={t`Emoji for the answer`} />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
           {QUICK_EMOJI.map((emoji) => {
             const answer = answers.find((a) => a.key === emojiFor);

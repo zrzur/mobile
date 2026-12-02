@@ -3,6 +3,7 @@ import type { LobbyAppearance, LobbySection, Server, ServerLobby } from "@zrzur/
 import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
@@ -447,7 +448,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           {d.actions.map((a, i) => {
             const setAction = (patch: Partial<LobbyDraft["actions"][number]>) => update({ actions: d.actions.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-button-${i}`} style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <Card key={i} testID={`lobby-button-${i}`}>
                 <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
                   <View style={{ width: 72 }}>
                     <TextField label={t`Emoji`} value={a.emoji ?? ""} maxLength={8} placeholder="👋" onChangeText={(v) => setAction({ emoji: v || undefined })} />
@@ -463,7 +464,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                   </AText>
                   <SelectField label={t`Opens`} value={channels.find((c) => c.id === a.channel) ? channelName(a.channel) : "—"} onPress={() => setSheet({ kind: "channel", target: i })} />
                 </View>
-              </View>
+              </Card>
             );
           })}
           {d.actions.length < MAX_BUTTONS && channels.length ? (
@@ -552,7 +553,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             const n = i + 1;
             const setFaq = (patch: Partial<LobbyDraft["faq"][number]>) => update({ faq: d.faq.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-faq-${i}`} style={{ gap: 12, padding: 16, paddingTop: 8, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <Card key={i} testID={`lobby-faq-${i}`} style={{ paddingTop: 8 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", marginEnd: -12 }}>
                   <AText variant="small" weight="bold" color={palette.fg2} style={{ flex: 1 }}>
                     {t`Question ${n}`}
@@ -563,7 +564,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 </View>
                 <TextField label={t`Question`} value={q.question} maxLength={150} placeholder={t`How do I get a role?`} onChangeText={(v) => setFaq({ question: v })} />
                 <TextField label={t`Answer`} value={q.answer} maxLength={2000} multiline onChangeText={(v) => setFaq({ answer: v })} style={{ minHeight: 56, textAlignVertical: "top" }} />
-              </View>
+              </Card>
             );
           })}
           {d.faq.length < MAX_FAQ ? <AddButton label={t`Add a question`} testID="lobby-add-faq" onPress={() => update({ faq: [...d.faq, { question: "", answer: "" }] })} /> : null}

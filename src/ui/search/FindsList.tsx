@@ -4,8 +4,9 @@ import type { File, Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { memo, type ReactElement, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
+import { Loading } from "@/ui/kit";
 import { useChannel } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/auth/parts";
@@ -159,7 +160,9 @@ export function FindsList({ channelId, kind, header }: { channelId: string; kind
   };
   const empty =
     current.status === "loading" ? (
-      <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} accessibilityLabel={t`Loading…`} />
+      <View style={{ margin: 16 }}>
+        <Loading />
+      </View>
     ) : current.status === "error" ? (
       <EmptyState
         icon="warning-circle"

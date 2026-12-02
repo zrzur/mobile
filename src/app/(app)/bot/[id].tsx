@@ -16,7 +16,7 @@ import { AuthButton, BackButton, ErrorBox } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { usePermissionTitles } from "@/ui/discover/labels";
 import { SENSITIVE, askedGroups, askedPermissions, hasBit, inviteQuery, toggleBit, ulidTime } from "@/ui/discover/logic";
-import { AText, Icon, KeyboardFooter, ScreenHeader, SearchField, Skeleton, keyboardScrollProps } from "@/ui/kit";
+import { AText, Card, Divider, Icon, KeyboardFooter, keyboardScrollProps, ScreenHeader, SearchField, Skeleton } from "@/ui/kit";
 import { botDmsOn } from "@/ui/botdm/botLinks";
 import { BotStartLink } from "@/ui/botdm/BotStartLink";
 import { BotLabel } from "@/ui/profile/parts";
@@ -201,7 +201,7 @@ function AddBot() {
         </View>
 
         {step === "place" ? (
-          <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card>
             <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`This lets the bot:`}
             </AText>
@@ -220,7 +220,7 @@ function AddBot() {
                 </AText>
               </View>
             ) : null}
-            <View style={{ height: 1, backgroundColor: palette.divider }} />
+            <Divider />
             <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Add to server`}
             </AText>
@@ -263,9 +263,9 @@ function AddBot() {
             <AText variant="caption" color={palette.muted}>
               {t`You need Manage Server on that server.`}
             </AText>
-          </View>
+          </Card>
         ) : (
-          <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card>
             {groups.length ? (
               <>
                 <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
@@ -311,7 +311,7 @@ function AddBot() {
                 {t`The bot will not be granted any permissions.`}
               </AText>
             )}
-            <View style={{ height: 1, backgroundColor: palette.divider }} />
+            <Divider />
             <View style={{ gap: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                 <Icon name="shield-check" size="md" color={palette.fg2} />
@@ -340,7 +340,7 @@ function AddBot() {
                 </View>
               ) : null}
             </View>
-          </View>
+          </Card>
         )}
         {error ? <ErrorBox message={errorText(i18n, error)} details={errorDetails(error)} /> : null}
       </ScrollView>

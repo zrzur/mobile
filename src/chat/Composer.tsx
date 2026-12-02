@@ -22,7 +22,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
-import { AText, Button, haptics, Icon, IconButton, type IconName, MOTION_MS, Turn, useAppear, useReduceMotion } from "@/ui/kit";
+import { AText, Button, haptics, Icon, IconButton, type IconName, MOTION_MS, NoteBox, Turn, useAppear, useReduceMotion } from "@/ui/kit";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -1369,17 +1369,20 @@ export function Composer({
           </Animated.View>
         ) : null}
         {tooLong ? (
-          <View testID="composer-too-long" style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
-            <Icon name="warning" size="menu" color={palette.danger} />
-            <AText variant="label" color={palette.danger} style={{ flex: 1 }} accessibilityLiveRegion="polite">
+          <NoteBox testID="composer-too-long" icon="warning">
+            <AText variant="smallLoose" color={palette.fg}>
               <Plural
                 value={over}
                 one={`This message is too long. Remove # character to send it (up to ${maxLength}).`}
                 other={`This message is too long. Remove # characters to send it (up to ${maxLength}).`}
               />
             </AText>
-            {canSendAsFile ? <Button testID="composer-send-as-file" variant="outline" size="sm" label={t`Send as a file`} onPress={() => void sendAsFile()} /> : null}
-          </View>
+            {canSendAsFile ? (
+              <View style={{ alignSelf: "flex-start", marginTop: 6 }}>
+                <Button testID="composer-send-as-file" variant="outline" size="sm" label={t`Send as a file`} onPress={() => void sendAsFile()} />
+              </View>
+            ) : null}
+          </NoteBox>
         ) : null}
         {slashNote || error ? (
           <AText variant="small" color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
