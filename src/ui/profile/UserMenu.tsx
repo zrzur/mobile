@@ -68,7 +68,7 @@ function useChatFacts(channelId: string | undefined, userId: string) {
     useCallback(() => {
       const c = channelId ? client.channels.get(channelId) : undefined;
       if (!c) return "";
-      return JSON.stringify({ type: c.type, name: c.name ?? "", ownerIsUser: c.ownerId === userId, canManage: !!c.owner?.self || c.havePermission("ManageChannel") });
+      return JSON.stringify({ type: c.type, name: c.name ?? "", ownerIsUser: c.ownerId === userId, canManage: (!!client.user && c.ownerId === client.user.id) || c.havePermission("ManageChannel") });
     }, [client, channelId, userId]),
   );
   return raw ? (JSON.parse(raw) as { type: string; name: string; ownerIsUser: boolean; canManage: boolean }) : null;
