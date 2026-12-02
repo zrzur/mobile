@@ -362,6 +362,10 @@ function OnJoinSection({ server }: { server: Server }) {
 }
 
 /** Joining (web: JoiningPage) */
+
+/** Computer-only: the lobby is designed on the website */
+const LOBBY_DESIGN_ON_PHONE = false;
+
 export function JoiningPage({ server }: { server: Server }) {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -503,6 +507,8 @@ export function JoiningPage({ server }: { server: Server }) {
         <WelcomeQuestions server={server} state={questions} />
       </SettingsSection>
 
+      {/* designing the lobby is a computer tool, like Creator Studio (owner, 2026-12-02) */}
+      {LOBBY_DESIGN_ON_PHONE ? (
       <SettingsSection title={t({ message: "Lobby", context: "server-settings" })} description={t`What new members see first.`} readOnly={readOnly(t`Manage server`, manage)}>
         <RowGroup>
           <Pressable testID="open-lobby-design" accessibilityRole="button" onPress={() => setLobby(true)}>
@@ -516,6 +522,7 @@ export function JoiningPage({ server }: { server: Server }) {
           </Pressable>
         </RowGroup>
       </SettingsSection>
+      ) : null}
 
       <ConfirmDialog
         visible={!!confirm}

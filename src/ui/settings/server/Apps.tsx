@@ -612,6 +612,10 @@ function BotPage({ server, appId, onBack }: { server: Server; appId: string; onB
 /* ------------------------------------------------------------------ */
 
 /** Apps (web: server settings › Apps): bots, then webhooks */
+
+/** Computer-only: the Assistant is set up on the website (Discord's bots are too) */
+const ASSISTANT_ON_PHONE = false;
+
 export function AppsPage({ server }: { server: Server }) {
   const { t } = useLingui();
   const [bot, setBot] = useState<string | null>(null);
@@ -639,7 +643,8 @@ export function AppsPage({ server }: { server: Server }) {
 
   return (
     <SettingsPage title={t`Apps`} description={t`Bots and webhooks.`} testID="server-apps">
-      {manage && assistantAvailable() ? (
+      {/* the Assistant's control panel is a computer tool, as bot dashboards are (owner, 2026-12-02) */}
+      {ASSISTANT_ON_PHONE && manage && assistantAvailable() ? (
         <SettingsSection title={t`Zrzur Assistant`} description={t`The official bot: safety, community and support in one place.`}>
           <RowGroup>
             <ControlRow
