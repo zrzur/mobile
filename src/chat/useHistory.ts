@@ -156,19 +156,60 @@ export function useHistory(channel: Channel | undefined, around?: string) {
     };
   }, [channel, around, client]);
 
+  /**
+   * The page before the oldest loaded message, asked for as soon as the
+   * last one came (Discord reads ahead): scrolling up usually meets it
+   * already here, so the list grows above the reader without a wait.
+   */
+  const ahead = useRef<{ before: string; page: Promise<Message[]> } | undefined>(undefined);
+  useEffect(() => {
+    ahead.current = undefined;
+  }, [channel]);
+  const readAhead = useCallback(
+    (before: string) => {
+      if (!channel || ahead.current?.before === before) return;
+      const page = channel.fetchMessagesWithUsers({ limit: PAGE, before, sort: "Latest" }).then((r) => r.messages);
+      page.catch(() => {
+        if (ahead.current?.page === page) ahead.current = undefined;
+      });
+      ahead.current = { before, page };
+    },
+    [channel],
+  );
+
+  /** The reader started scrolling: have the page above ready before they get there */
+  const prepareOlder = useCallback(() => {
+    const w = winRef.current;
+    if (!w.atStart && w.ids.length) readAhead(w.ids[0]);
+  }, [readAhead]);
+
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const loadOlder = useCallback(async () => {
     const w = winRef.current;
     if (!channel || busy.current || w.atStart || !w.ids.length) return;
     busy.current = true;
+    const before = w.ids[0];
+    const kept = ahead.current?.before === before ? ahead.current.page : undefined;
+    ahead.current = undefined;
+    // the spinner only when the page is not here yet
+    let shown = false;
+    const timer = setTimeout(() => {
+      shown = true;
+      setLoadingOlder(true);
+    }, 120);
     try {
-      const { messages } = await channel.fetchMessagesWithUsers({ limit: PAGE, before: w.ids[0], sort: "Latest" });
+      const messages = await (kept ?? channel.fetchMessagesWithUsers({ limit: PAGE, before, sort: "Latest" }).then((r) => r.messages));
+      const next = addOlder(winRef.current, ids(messages), PAGE, MAX);
       setWin((current) => addOlder(current, ids(messages), PAGE, MAX));
+      if (!next.atStart && next.ids.length) readAhead(next.ids[0]);
     } catch (err) {
       setError(err);
     } finally {
+      clearTimeout(timer);
+      if (shown) setLoadingOlder(false);
       busy.current = false;
     }
-  }, [channel]);
+  }, [channel, readAhead]);
 
   const loadNewer = useCallback(async () => {
     const w = winRef.current;
@@ -291,5 +332,5 @@ export function useHistory(channel: Channel | undefined, around?: string) {
     void load();
   }, [load]);
 
-  return { ids: win.ids, atStart: win.atStart, atEnd: win.atEnd, loading, error, landed, loadOlder, loadNewer, jumpTo, present, reload };
+  return { ids: win.ids, atStart: win.atStart, atEnd: win.atEnd, loading, loadingOlder, error, landed, loadOlder, prepareOlder, loadNewer, jumpTo, present, reload };
 }

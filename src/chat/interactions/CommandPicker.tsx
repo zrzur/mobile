@@ -112,7 +112,7 @@ export const CommandPicker = memo(function CommandPicker({
         </Pressable>
       ) : (
         <>
-          <ScrollView keyboardShouldPersistTaps="always" bounces={false} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 4 }}>
+          <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 4 }}>
             {showFrequent ? (
               <>
                 <SectionTitle icon="clock" testID="command-frequent">
