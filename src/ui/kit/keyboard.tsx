@@ -38,7 +38,7 @@ import {
   type ViewInstance,
   type ViewStyle,
 } from "react-native";
-import Animated, { type KeyboardState, type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { type AnimatedKeyboardInfo, type KeyboardState, type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { usePaneBottom, useScreenBottomInset } from "./screenInsets";
@@ -102,8 +102,13 @@ export function useKeyboardHeight(): SharedValue<number> {
       if (up && !seen.get()) seen.set(true);
     },
   );
+  // a height reanimated keeps after the keyboard went down counts as none (the event's then: 0)
+  const stale = useLeftoverHeight(keyboard);
   // over the pane's bottom (the tablet's page pane ends above the screen's)
-  return useDerivedValue(() => Math.max(0, (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()) - pane));
+  return useDerivedValue(() => {
+    const animated = stale.get() >= 0 ? 0 : keyboard.height.get();
+    return Math.max(0, (android ? mergedKeyboard(animated, fallback.get(), seen.get() && stale.get() < 0) : animated) - pane);
+  });
 }
 
 /**
@@ -117,14 +122,28 @@ export function useKeyboardHeight(): SharedValue<number> {
  */
 export function useChatKeyboard(): { height: SharedValue<number>; state: SharedValue<KeyboardState> } {
   const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
+  const stale = useLeftoverHeight(keyboard);
+  // over the pane's bottom (the tablet's page pane ends above the screen's)
+  const pane = usePaneBottom();
+  const height = useDerivedValue(() => (stale.get() >= 0 ? 0 : Math.max(0, keyboard.height.get() - pane)));
+  return { height, state: keyboard.state };
+}
+
+/**
+ * A height reanimated keeps while the keyboard is down (-1: none). Android
+ * says the keyboard went down (keyboardDidHide), but reanimated may keep its
+ * last height: the chat's box (owner 2026-12-02) and a sheet put away its
+ * keyboard with the phone's Back button (the poll sheet stayed up over an
+ * empty space, owner 2026-12-03) floated where the keyboard had been. That
+ * height counts as 0 until it changes or the keyboard comes up again.
+ */
+function useLeftoverHeight(keyboard: AnimatedKeyboardInfo): SharedValue<number> {
   const stale = useSharedValue(-1);
   useEffect(() => {
     if (Platform.OS !== "android") return;
     const now = keyboard.height.get();
     if (now > 0 && !keyboardShown()) stale.set(now);
     const show = Keyboard.addListener("keyboardDidShow", () => stale.set(-1));
-    // Android says the keyboard went down, but reanimated may keep its last height (the box
-    // stayed up over an empty space, owner 2026-12-02): that height counts as 0 until it changes
     const hide = Keyboard.addListener("keyboardDidHide", () => {
       const h = keyboard.height.get();
       if (h > 0) stale.set(h);
@@ -140,10 +159,7 @@ export function useChatKeyboard(): { height: SharedValue<number>; state: SharedV
       if (before && stale.get() >= 0 && leftoverEnds(before, now)) stale.set(-1);
     },
   );
-  // over the pane's bottom (the tablet's page pane ends above the screen's)
-  const pane = usePaneBottom();
-  const height = useDerivedValue(() => (stale.get() >= 0 ? 0 : Math.max(0, keyboard.height.get() - pane)));
-  return { height, state: keyboard.state };
+  return stale;
 }
 
 /** iPad: sheet cards (pageSheet / formSheet) may end above the screen bottom */

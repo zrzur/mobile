@@ -563,12 +563,13 @@ function ReplyPull({ onReply, children }: { onReply: () => void; children: React
   return (
     <GestureDetector gesture={pan}>
       <View>
-        <Animated.View
-          pointerEvents="none"
-          style={[{ position: "absolute", end: 14, top: 8, width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }, mark]}
-        >
-          <Icon name="arrow-bend-up-left" size="lg" color={palette.fg} />
-        </Animated.View>
+        {/* level with the middle of the row: at its top, a tall message (a picture, an embed) had
+            the arrow off the screen and the pull showed nothing (owner 2026-12-03) */}
+        <View pointerEvents="none" style={{ position: "absolute", end: 14, top: 0, bottom: 0, justifyContent: "center" }}>
+          <Animated.View style={[{ width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center" }, mark]}>
+            <Icon name="arrow-bend-up-left" size="lg" color={palette.fg} />
+          </Animated.View>
+        </View>
         <Animated.View style={row}>{children}</Animated.View>
       </View>
     </GestureDetector>

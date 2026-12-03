@@ -16,8 +16,14 @@ import type { RailEntry, ServerFolder } from "./syncedLogic";
 
 /** Time a finger rests before the entry lifts and can be dragged (web: TOUCH_HOLD_MS) */
 export const HOLD_MS = 350;
-/** A lifted finger that keeps resting this long opens the menu (web: TOUCH_MENU_MS) */
-export const MENU_MS = 500;
+/**
+ * A lifted finger that keeps resting this long opens the menu. The web waits
+ * 500 ms (TOUCH_MENU_MS), only 150 ms after the lift: on a phone a finger
+ * rarely starts moving that soon, so the menu always won and an icon could
+ * not be dragged (owner, 2026-12-03). Letting go without moving opens it
+ * at once, as before.
+ */
+export const MENU_MS = 900;
 /** How far a lifted finger moves before the drag starts (web: TOUCH_DRAG_PX) */
 export const DRAG_PX = 5;
 /** Band at the top and bottom of the rail where a drag scrolls it (web: EDGE_SCROLL_PX) */
