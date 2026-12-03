@@ -12,8 +12,12 @@
 export const PULL_START = 12;
 export const PULL_ARMED = 64;
 export const PULL_MAX = 88;
-/** More up-or-down movement than this before the pull starts: it is a scroll */
-export const SCROLL_SLOP = 10;
+/**
+ * More up-or-down movement than this before the pull starts: it is a scroll.
+ * A thumb swiping sideways drifts up or down on its arc; at 10 px most real
+ * swipes turned into a scroll and the reply never came (owner, 2026-12-03).
+ */
+export const SCROLL_SLOP = 20;
 
 /** How far the row is drawn for a pull: 1:1, then harder and harder */
 export function rowOffset(pull: number) {

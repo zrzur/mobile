@@ -1132,8 +1132,8 @@
     },
     {
       "path": "src/chat/MessageRow.tsx",
-      "sha256": "333ce863d34077e4b2e9e89c0393bf1773e46661c2704e8a28e949e3be11f6d8",
-      "bytes": 44299,
+      "sha256": "123db36cfb9aedb0bd7e4a0dd40795ebf7c7bc879af637cb0af76c7c4c6c53e1",
+      "bytes": 44542,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1954,8 +1954,8 @@
     },
     {
       "path": "src/chat/swipe.ts",
-      "sha256": "59b6c38a147709d5310f905c262dbf3fb05392e2506b2d196d9ca908a99f1e2d",
-      "bytes": 2075,
+      "sha256": "aa84fc406d04cbe423475338fde1753d64898b82754150dae25e60a51c9059bf",
+      "bytes": 2234,
       "category": "product-source-or-build-manifest"
     },
     {
