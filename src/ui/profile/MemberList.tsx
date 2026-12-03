@@ -28,7 +28,7 @@ import { MemberPlate } from "./MemberPlate";
 import { PlateMeasurer } from "./plateMeasure";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { customStatusEmoji, StatusText } from "./StatusText";
-import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
+import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
 import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
 
@@ -66,7 +66,7 @@ type Person = {
 /**
  * One person (web MemberSidebar Member): avatar with decoration and presence,
  * name in role colour, status; their nameplate behind the row, fading in
- * from the start. The row is 44 px, its painted box 36.
+ * from the start. The row is 52 px, its painted box 44.
  */
 function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
   const { t } = useLingui();
@@ -120,7 +120,7 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         }}
       >
         <View style={{ opacity: p.timedOut && canModerate ? 0.5 : online ? 1 : 0.3 }}>
-          <ProfileAvatar url={p.avatar} name={p.name} size={32} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
+          <ProfileAvatar url={p.avatar} name={p.name} size={MEMBER_AVATAR} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
@@ -220,7 +220,7 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
   return (
     <View
       accessibilityRole="header"
-      style={{ height: MEMBER_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
+      style={{ height: MEMBER_TITLE_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
       {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
       <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>

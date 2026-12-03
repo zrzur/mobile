@@ -3,7 +3,6 @@ import { MEMBER_ROW, PLATE_FADE, PLATE_RATIO, drawnBox, fadeStart, fitRow, fitWh
 describe("plateFrame (web nameplateLayer)", () => {
   it("takes the row's height less 3 px above and below, at the art's shape", () => {
     const f = plateFrame();
-    expect(MEMBER_ROW).toBe(44);
     expect(f.top).toBe(3);
     expect(f.height).toBe(38);
     expect(f.width).toBeCloseTo(38 * (448 / 84), 5);
@@ -69,8 +68,9 @@ describe("plateInk (web --z-plate-ink)", () => {
 });
 
 describe("memberRowBox (web MenuButton on a phone)", () => {
-  it("paints a 36 px box in a 44 px row", () => {
-    for (const boxed of [true, false]) expect(MEMBER_ROW - memberRowBox(boxed).inset * 2).toBe(36);
+  it("paints a 44 px box in a 52 px row", () => {
+    expect(MEMBER_ROW).toBe(52);
+    for (const boxed of [true, false]) expect(MEMBER_ROW - memberRowBox(boxed).inset * 2).toBe(44);
   });
   it("lines up with the invite row inside the channel details' box", () => {
     expect(memberRowBox(true)).toMatchObject({ margin: 6, padStart: 8, padEnd: 8, gap: 12, radius: 12 });
