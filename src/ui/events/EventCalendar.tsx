@@ -16,9 +16,8 @@ import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
-import { Button, Chip } from "@/ui/kit";
+import { AText } from "@/ui/kit/Text";
+import { Button, Chip, IconButton, NoteBox } from "@/ui/kit";
 import { isRTL } from "@/ui/kit/direction";
 import { haptics } from "@/ui/kit/haptics";
 import { FADE_MS, MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
@@ -131,12 +130,8 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
   return (
     <View testID="event-calendar" style={{ gap: 16 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-        <Pressable testID="calendar-previous" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month before` : t`Week before`} onPress={() => move(-1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-          <Icon name="caret-left" size="md" color={palette.fg2} />
-        </Pressable>
-        <Pressable testID="calendar-next" accessibilityRole="button" accessibilityLabel={view === "month" ? t`Month after` : t`Week after`} onPress={() => move(1)} style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}>
-          <Icon name="caret-right" size="md" color={palette.fg2} />
-        </Pressable>
+        <IconButton testID="calendar-previous" icon="caret-left" size="md" color={palette.fg2} label={view === "month" ? t`Month before` : t`Week before`} onPress={() => move(-1)} />
+        <IconButton testID="calendar-next" icon="caret-right" size="md" color={palette.fg2} label={view === "month" ? t`Month after` : t`Week after`} onPress={() => move(1)} />
         <AText testID="calendar-title" accessibilityLiveRegion="polite" accessibilityLabel={calendarTitle(view, anchor, weekStart, locale)} variant="bodyLarge" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }}>
           {calendarTitle(view, anchor, weekStart, locale, true)}
         </AText>
@@ -148,14 +143,7 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
       </View>
 
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
-          <AText variant="small" color={palette.fg2}>
-            {error}
-          </AText>
-          <View style={{ alignSelf: "flex-start" }}>
-            <Button size="sm" variant="tonal" label={t`Try again`} onPress={() => setAttempt((n) => n + 1)} />
-          </View>
-        </View>
+        <NoteBox onRetry={() => setAttempt((n) => n + 1)}>{error}</NoteBox>
       ) : null}
 
       <GestureDetector gesture={swipe}>

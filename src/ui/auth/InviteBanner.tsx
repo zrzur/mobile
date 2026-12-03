@@ -3,11 +3,12 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { API_URL, fetchInstanceConfig } from "@/lib/apiUrl";
 import { peekLink, pendingInviteCode } from "@/notifications/pending";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
-import { AText, AuthButton } from "@/ui/auth/parts";
+import { AuthButton } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { useInvite } from "@/ui/invite/InviteCard";
@@ -46,7 +47,7 @@ function InviteBannerCard({ code }: { code: string }) {
   const data = load.data;
   const icon = data.server_icon ? fileUrl(cdn, "icons", data.server_icon) : undefined;
   return (
-    <View testID="auth-invite" style={{ gap: 12, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSoft }}>
+    <Card testID="auth-invite" padding={12} style={{ borderWidth: 1, borderColor: palette.borderSoft }}>
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
       <Avatar url={icon} name={data.server_name} size={48} square />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
@@ -77,6 +78,6 @@ function InviteBannerCard({ code }: { code: string }) {
           </AuthButton>
         </View>
       ) : null}
-    </View>
+    </Card>
   );
 }

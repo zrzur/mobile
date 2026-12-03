@@ -4,8 +4,10 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import QRCode from "react-native-qrcode-svg";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Linking, Text, View } from "react-native";
 
+import { Pill } from "@/ui/kit/Pill";
+import { Card } from "@/ui/kit/Layout";
 import { checkBirth } from "@/auth/age";
 import { useAuth } from "@/auth/AuthProvider";
 import { describeError } from "@/auth/errorText";
@@ -15,7 +17,8 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { BirthMonthField } from "@/ui/auth/BirthMonthField";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
@@ -35,9 +38,9 @@ import {
 import { DialogSheet, useMfaTicket } from "../MfaFlow";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
-import { OutlinedButton } from "./profile-parts";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 type AgeBand = "unknown" | "under_minimum" | "teen" | "adult_declared";
 type AgeInfo = { birth_month?: string | null; band: AgeBand; can_raise?: boolean } | null;
@@ -63,8 +66,8 @@ type LooseApi = {
 type ButtonKind = "tonal" | "primary" | "outlined" | "danger" | "text";
 
 /**
- * The web's small row buttons: the kit Button (sm: a 36 px face in a 44 px
- * tap box); outlined has no kit variant and uses the shared OutlinedButton.
+ * The web's small row buttons: the kit Button (sm: a 32 px face in a 44 px
+ * tap box).
  */
 export function RowButton({
   label,
@@ -83,8 +86,7 @@ export function RowButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  if (kind === "outlined") return <OutlinedButton label={label} onPress={onPress} icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
-  return <Button label={label} onPress={onPress} variant={kind === "text" ? "ghost" : kind} size="sm" icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
+  return <Button label={label} onPress={onPress} variant={kind === "outlined" ? "outline" : kind} size="sm" icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /**
@@ -115,64 +117,28 @@ export function AccountRow({
   below?: ReactNode;
   testID?: string;
 }) {
-  const { palette } = useTheme();
-  const body = (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
-      <View style={{ flexDirection: "row", gap: 12, alignItems: "center", flexGrow: 1, flexShrink: 1, flexBasis: 180 }}>
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 }}>
-            <AText variant="label" weight="semibold" color={danger ? palette.danger : palette.fg}>
-              {title}
-            </AText>
-            {pill}
-          </View>
-          {description ? (
-            typeof description === "string" ? (
-              <AText variant="small" color={palette.muted}>
-                {description}
-              </AText>
-            ) : (
-              description
-            )
-          ) : null}
-        </View>
-        {onPress ? <Icon name="caret-right" size="md" color={palette.iconMuted} /> : null}
-      </View>
-      {controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : null}
-    </View>
-  );
-  const style = { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, minHeight: 52, justifyContent: "center" as const, gap: 12 };
-  if (onPress) {
-    return (
-      <Pressable testID={testID} accessibilityRole="button" onPress={onPress} style={({ pressed }) => [style, { backgroundColor: pressed ? palette.navSelected : "transparent" }]}>
-        {body}
-      </Pressable>
-    );
-  }
   return (
-    <View testID={testID} style={style}>
-      {body}
-      {below}
-    </View>
+    <ListRow
+      first={first}
+      icon={icon}
+      title={title}
+      titleEnd={pill}
+      description={description}
+      danger={danger}
+      wrap
+      end={controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : undefined}
+      chevron={!!onPress}
+      onPress={onPress}
+      below={onPress ? undefined : below}
+      testID={testID}
+    />
   );
 }
 
 /** "Enabled" / "Not set up" / "Checking…" next to a Security row title (web: a dot and the word in a pill) */
 function StatusPill({ state }: { state: "loading" | "on" | "off" }) {
-  const { palette } = useTheme();
   const { t } = useLingui();
-  const on = state === "on";
-  return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.full, backgroundColor: palette.pill }}>
-      {state === "loading" ? null : <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: on ? palette.online : palette.fg2 }} />}
-      <AText variant="caption" weight="semibold" color={on ? palette.onlineText : palette.fg2}>
-        {state === "loading" ? t`Checking…` : on ? t`Enabled` : t`Not set up`}
-      </AText>
-    </View>
-  );
+  return <Pill label={state === "loading" ? t`Checking…` : state === "on" ? t`Enabled` : t`Not set up`} tone={state === "on" ? "success" : "neutral"} dot={state !== "loading"} />;
 }
 
 /** Short note at the bottom (web snackbar / toast) */
@@ -420,7 +386,7 @@ function UserSummary({ user }: { user: User }) {
   const d = { since: new Intl.DateTimeFormat(i18n.locale, { dateStyle: "long" }).format(new Date(me.since)) };
   const tag = userTag(me, streamer);
   return (
-    <View testID="account-summary" style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+    <Card testID="account-summary" padding={0} gap={0}>
       <View style={{ height: 96, backgroundColor: palette.tonal }}>
         {banner ? (
           <Image source={{ uri: banner }} style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0 }} contentFit="cover" accessibilityIgnoresInvertColors />
@@ -455,7 +421,7 @@ function UserSummary({ user }: { user: User }) {
           <RowButton kind="outlined" icon="pencil-simple" label={t`Edit profile`} onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "profile" } })} testID="account-edit-profile" />
         </View>
       </View>
-    </View>
+    </Card>
   );
 }
 
@@ -529,7 +495,7 @@ function ChangeRequests() {
     <SettingsSection title={t`Requests from Zrzur`} description={t`Zrzur asks you to agree to these changes to your profile. Nothing changes unless you accept.`}>
       <View style={{ gap: 12 }}>
         {requests.map((r) => (
-          <View key={r._id} testID={`change-request-${r._id}`} style={{ gap: 8, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card key={r._id} testID={`change-request-${r._id}`} gap={8}>
             <AText variant="body" color={palette.fg}>
               {r.reason}
             </AText>
@@ -550,7 +516,7 @@ function ChangeRequests() {
               <RowButton kind="primary" label={t`Accept change`} disabled={busy} onPress={() => void answer(r._id, true)} testID="change-request-accept" />
               <RowButton label={t`Decline`} disabled={busy} onPress={() => void answer(r._id, false)} testID="change-request-decline" />
             </View>
-          </View>
+          </Card>
         ))}
         <InlineError message={error} />
       </View>
@@ -1065,7 +1031,7 @@ function TotpDialog({
         },
       ]}
     >
-      <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+      <Card>
         {uri ? (
           // white quiet zone so every authenticator app can read it in both themes
           <View testID="totp-qr" accessibilityLabel={t`Enable authenticator app`} style={{ alignSelf: "center", padding: 12, borderRadius: radius.md, backgroundColor: "#FFFFFF" }}>
@@ -1091,7 +1057,7 @@ function TotpDialog({
           />
           <RowButton icon="arrow-square-out" label={t`Open in authenticator app`} onPress={() => void Linking.openURL(uri).catch(() => {})} testID="totp-open" />
         </View>
-      </View>
+      </Card>
       <TextField
         label={t`Enter code`}
         value={code}
@@ -1126,13 +1092,13 @@ function RecoveryDialog({ visible, codes, onClose, onReset }: { visible: boolean
         { label: t`Reset`, kind: "danger", onPress: onReset, testID: "recovery-reset" },
       ]}
     >
-      <View style={{ flexDirection: "row", flexWrap: "wrap", padding: 16, rowGap: 8, borderRadius: radius.lg, backgroundColor: palette.field }} testID="recovery-codes">
+      <Card gap={0} style={{ flexDirection: "row", flexWrap: "wrap", rowGap: 8 }} testID="recovery-codes">
         {codes.map((code) => (
           <Text key={code} selectable style={{ width: "50%", fontFamily: "monospace", fontSize: 15, lineHeight: 22, color: palette.fg, textAlign: "center", writingDirection: "ltr" }}>
             {code}
           </Text>
         ))}
-      </View>
+      </Card>
     </DialogSheet>
   );
 }

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router, useNavigation, useRoute } from "expo-router";
 import { createContext, type ReactNode, useContext, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 
 import { fontFamily } from "@/theme/fonts";
 import { RADIUS } from "@/theme/palette";
@@ -11,11 +11,13 @@ import { inputDirStyle } from "../kit/bidi";
 import { AText } from "../kit/Text";
 import { CHROME_MAX_FONT_SCALE, ChromeScale } from "../kit/fontScale";
 import { Icon, type IconName } from "../Icon";
-import { PressableRow, PressScale } from "../kit/Press";
+import { IconButton } from "../kit/IconButton";
+import { PressableRow } from "../kit/Press";
 import { radius as radii } from "@/theme/tokens";
 
 import { SCREEN_KINDS } from "./transitions";
 import { useInWidePane } from "./useWide";
+import { EmptyState } from "../kit/States";
 
 /** Mention / unread count bubble (mention badge, white 11/700, "99+") */
 export function CountBadge({ count, ring }: { count: number; ring?: boolean }) {
@@ -127,15 +129,9 @@ export function SearchField({
         }}
       />
       {value ? (
-        <Pressable
-          testID={testID ? `${testID}-clear` : undefined}
-          accessibilityRole="button"
-          accessibilityLabel={t`Clear search`}
-          onPress={() => onChange("")}
-          style={{ flexShrink: 0, width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
-        >
-          <Icon name="x" size="md" color={palette.muted} />
-        </Pressable>
+        <View style={{ flexShrink: 0, marginEnd: -12 }}>
+          <IconButton testID={testID ? `${testID}-clear` : undefined} icon="x" size="md" label={t`Clear search`} onPress={() => onChange("")} />
+        </View>
       ) : null}
     </View>
   );
@@ -159,40 +155,11 @@ export function ToolButton({
   primary?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
+  // a filled 36 px square in the 44 tap box; the box is pulled in 4 px each side so a row of them stays tight
   return (
-    <PressScale
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      scale={0.92}
-      style={{ width: 44, height: 44, marginHorizontal: -4, alignItems: "center", justifyContent: "center" }}
-    >
-      {({ pressed, hovered }) => (
-        <View
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: radii.card,
-            alignItems: "center",
-            justifyContent: "center",
-            // a pointer over it (iPad trackpad): the web's hover fills
-            backgroundColor: primary
-              ? pressed
-                ? palette.accentPressed
-                : hovered
-                  ? palette.accentHover
-                  : palette.accent
-              : pressed || hovered
-                ? palette.navSelected
-                : palette.field,
-          }}
-        >
-          <Icon name={icon} size="xl" color={primary ? palette.onAccent : palette.fg2} />
-        </View>
-      )}
-    </PressScale>
+    <View style={{ marginHorizontal: -4 }}>
+      <IconButton icon={icon} label={label} onPress={onPress} tone={primary ? "primary" : "field"} testID={testID} />
+    </View>
   );
 }
 
@@ -204,6 +171,7 @@ export function HeaderButton({
   size = 20,
   testID,
   active,
+  dot,
 }: {
   icon: IconName;
   label: string;
@@ -212,28 +180,10 @@ export function HeaderButton({
   testID?: string;
   /** a toggle that is on (web toolbar IconButton aria-pressed): the selected fill, a bright icon */
   active?: boolean;
+  /** a small accent dot (a filter that is set) */
+  dot?: boolean;
 }) {
-  const { palette } = useTheme();
-  return (
-    <PressScale
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={active === undefined ? undefined : { selected: active }}
-      onPress={onPress}
-      scale={0.92}
-      style={({ pressed, hovered }) => ({
-        minWidth: 44,
-        minHeight: 44,
-        borderRadius: radii.sm,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: active ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
-      })}
-    >
-      {({ hovered }) => <Icon name={icon} size={size} color={active || hovered ? palette.iconHover : palette.iconMuted} />}
-    </PressScale>
-  );
+  return <IconButton icon={icon} label={label} onPress={onPress} size={size} active={active} dot={dot} testID={testID} />;
 }
 
 /**
@@ -315,7 +265,6 @@ export function ScreenHeader({
 }
 
 /** The bottom sheet: Sheet v2 lives in the kit (drag, detents, keyboard); same props as before */
-export { Sheet, type SheetProps } from "../kit/Sheet";
 
 /** A grouped card of rows (radius 14, sheet-group background, hairlines) */
 /** A RowGroup's own colours, when it sits on a profile's colours (the You sheet) */
@@ -434,13 +383,5 @@ export function GroupRow({
 
 /** Centered empty / error message (14/1.6 muted, padding 48 24) */
 export function CenterNote({ icon, children }: { icon?: IconName; children: string }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-      {icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null}
-      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
-        {children}
-      </AText>
-    </View>
-  );
+  return <EmptyState icon={icon} text={children} />;
 }

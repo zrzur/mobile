@@ -24,9 +24,9 @@ export {
   type TextDir,
 } from "./bidi";
 export { DismissKeyboard, KeyboardFooter, KeyboardSafeScreen, KEYBOARD_OPTIONS, dismissKeyboardResponder, keyboardScrollProps, keyboardShown } from "./keyboard";
-export { FIELD_HEIGHT, TextField } from "../auth/parts";
-export { CenterNote, CountBadge, GroupRow, HeaderButton, RowGroup, ScreenHeader, SearchField, Sheet, ToolButton } from "../app/parts";
-export { Choices, ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../settings/parts";
+export { ErrorBox, FIELD_HEIGHT, FieldError, TextField } from "../auth/parts";
+export { CenterNote, CountBadge, GroupRow, HeaderButton, RowGroup, ScreenHeader, SearchField, ToolButton } from "../app/parts";
+export { Choices, ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../settings/parts";
 export { Icon, type IconName, MIRRORED } from "../Icon";
 
 // interaction foundation (iPhone feel): each file's header documents its use
@@ -34,10 +34,17 @@ export { haptics, buzz, type HapticKind, useHapticsSetting, loadHapticsPref } fr
 export { useReduceMotion, PRESS_SPRING, SHEET_SPRING, FADE_MS, MOTION_MS, ruleDuration, settle } from "./motion";
 export { appearPlan, useAppear, type AppearOptions } from "./appear";
 export { Turn } from "./Turn";
+export { PickerSheet, Select, type SelectOption, SelectField, SelectPill } from "./Select";
+export { ReorderList } from "./ReorderList";
+export { ListRow, type ListRowProps, RowDivider } from "./ListRow";
+export { IconButton, type IconButtonProps } from "./IconButton";
+export { EmptyState, Loading, LoadError, NoteBox, type NoteTone } from "./States";
+export { Card, Divider, ListHeading, SheetHeader } from "./Layout";
+export { Pill, type PillTone, tintOf } from "./Pill";
 export { backEdgeSlop, crossed, flingOrHalf, resist } from "./swipeMath";
 export { GestureRoot } from "./GestureRoot";
 export { PressScale, PressableRow, type PressProps } from "./Press";
-export { SheetModal, type SheetProps } from "./Sheet";
+export { Sheet, SheetModal, type SheetProps } from "./Sheet";
 export { SwipeRow, type SwipeAction, closeSwipeRows, swipeA11y } from "./SwipeRow";
 export { ContextMenu, MENU_DELAY, MenuRow } from "./ContextMenu";
 export { Skeleton, SkeletonRows } from "./Skeleton";
@@ -48,3 +55,6 @@ export { useScrollToTop, scrollTabToTop } from "./scrollToTop";
 export { useLeaveGuard, confirmDiscard } from "./leaveGuard";
 export { copyToClipboard, saveToPhotos, shareFile, shareText } from "./share";
 export { screenMotion, type ScreenKind } from "../app/transitions";
+export { Segmented, type SegmentedOption, Tabs } from "./Tabs";
+export { CheckBox, Checkbox, RadioDot } from "./Checkbox";
+export { Dialog, type DialogAction } from "./Dialog";

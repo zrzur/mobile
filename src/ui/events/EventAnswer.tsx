@@ -3,10 +3,11 @@ import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 
+import { NoteBox } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { answerAction, seatState } from "./eventFormat";
@@ -123,11 +124,7 @@ export function EventAnswer({ event, serverId }: { event: ServerEvent; serverId:
         </AText>
       ) : null}
       {error ? (
-        <View accessibilityRole="alert" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-          <AText variant="small" color={palette.fg}>
-            {error}
-          </AText>
-        </View>
+        <NoteBox>{error}</NoteBox>
       ) : null}
     </View>
   );

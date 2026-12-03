@@ -3,16 +3,14 @@ import type { Message, MessageEmbed, TextEmbed, WebsiteEmbed } from "@zrzur/sdk/
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { useTheme } from "@/theme/ThemeProvider";
 import { ConfirmDialog } from "@/ui/settings/parts";
-import { Icon } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit";
 
 import { type EmbedWithPictures, pictureUrlsOf } from "../messagePictures";
 import { useSettled } from "../useSettled";
 import { EmbedView, type EmbedActions } from "./Embed";
 import { cardDirection, embedKey } from "./embeds";
 import { useRoom } from "./parts";
-import { radius } from "@/theme/tokens";
 
 /**
  * Asks before a message's link previews are removed for everyone (web
@@ -35,7 +33,6 @@ export function RemovePreviewsDialog({ message, visible, onClose }: { message: M
 
 /** One preview with its X: a press on the card shows the X, a second press hides it */
 function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room: number; onAsk: () => void; actions: EmbedActions }) {
-  const { palette } = useTheme();
   const { t, i18n } = useLingui();
   const [open, setOpen] = useState(false);
   // the X goes to the card's own end: a card in the other direction puts it first
@@ -56,32 +53,22 @@ function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room:
       </Pressable>
       <View
         pointerEvents={open ? "auto" : "none"}
+        accessibilityElementsHidden={!open}
+        importantForAccessibility={open ? "auto" : "no-hide-descendants"}
         style={{ zIndex: 1, marginTop: 6, marginStart: flipped ? 0 : -50, marginEnd: flipped ? -50 : 0, opacity: open ? 1 : 0 }}
       >
-        <Pressable
+        <IconButton
           testID="remove-previews"
-          accessibilityRole="button"
-          accessibilityLabel={t`Remove link previews`}
-          accessibilityElementsHidden={!open}
-          importantForAccessibility={open ? "auto" : "no-hide-descendants"}
+          icon="x"
+          size="md"
+          tone="field"
+          box={44}
+          label={t`Remove link previews`}
           onPress={() => {
             setOpen(false);
             onAsk();
           }}
-          style={({ pressed }) => ({
-            width: 44,
-            height: 44,
-            borderRadius: radius.md,
-            borderWidth: 1,
-            borderColor: palette.borderSubtle,
-            backgroundColor: palette.field,
-            alignItems: "center",
-            justifyContent: "center",
-            opacity: pressed ? 0.8 : 1,
-          })}
-        >
-          <Icon name="x" size="md" color={palette.muted} />
-        </Pressable>
+        />
       </View>
     </View>
   );

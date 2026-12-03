@@ -18,7 +18,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius, type TypeToken } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { type CommunityItem, apiBase, communityApi, withoutNull } from "@/ui/designs/api";
 import { useStyleLabels } from "@/ui/designs/labels";
 import { NAMEPLATE_RATIO, type UserStyle, communityFileUrl, communityStillUrl, decorationUrl, effectStillUrl, isCommunityRef, nameplateUrl, userStyleOf } from "@/ui/designs/style";

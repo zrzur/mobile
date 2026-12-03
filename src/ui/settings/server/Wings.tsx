@@ -3,18 +3,19 @@ import type { Server } from "@zrzur/sdk/solid";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { type BillingPlans, kbps, megabytes, streamQuality, wingsProgress } from "../wings";
-import { Loading } from "./controls";
+import { Loading } from "@/ui/kit/States";
 import { radius } from "@/theme/tokens";
 
 type ApiClient = ReturnType<typeof useClient>;
@@ -116,7 +117,7 @@ export function WingsPage({ server }: { server: Server }) {
         const perks = [t`${slots} emoji slots`, t`${uploads} uploads for everyone`, t`${voice} kbps voice`, t`${stream} streams`, ...(l.vanity_invite ? [t`Custom invite link zrzur.cc/your-name`] : [])];
         return (
           <SettingsSection key={l.level} title={t`Level ${lv}`} description={unlocked ? t`Unlocked` : t`From ${supercharges} Wings`}>
-            <View testID={`wings-level-${l.level}`} style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12, opacity: unlocked ? 1 : 0.6 }}>
+            <Card testID={`wings-level-${l.level}`} style={{ opacity: unlocked ? 1 : 0.6 }}>
               {perks.map((p) => (
                 <View key={p} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                   <Icon name={unlocked ? "check-circle" : "lock-simple"} size="lg" color={unlocked ? palette.online : palette.iconMuted} />
@@ -125,7 +126,7 @@ export function WingsPage({ server }: { server: Server }) {
                   </AText>
                 </View>
               ))}
-            </View>
+            </Card>
           </SettingsSection>
         );
       })}

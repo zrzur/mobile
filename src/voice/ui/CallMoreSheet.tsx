@@ -1,13 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 
-import { GroupRow, RowGroup, Sheet } from "@/ui/app/parts";
+import { SheetHeader } from "@/ui/kit";
+import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
 
 import { call, callStore } from "../call";
 import { deafenLabel } from "../logic";
 import { canShareScreen } from "../native";
 import { useStoreFields } from "../store";
-import { SheetTitle } from "./parts";
 
 /**
  * A DM or group call's More (web: DmCallRoom PhoneControls MoreButton):
@@ -30,7 +31,7 @@ export function CallMoreSheet({ visible, live, onClose, onAway }: { visible: boo
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="call-more-sheet">
-      <SheetTitle>{t`More`}</SheetTitle>
+      <SheetHeader title={t`More`} />
       <RowGroup>
         <GroupRow
           first

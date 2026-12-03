@@ -7,11 +7,12 @@ import { LOCALES, LOCALE_NAMES, type Locale, isLocale } from "@/i18n/locale";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { RowGroup, SearchField } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection } from "../parts";
-import { PickerSheet } from "../server/controls";
+import { PickerSheet } from "@/ui/kit/Select";
 import { useDevicePrefs } from "./devicePrefs";
 import { NavRow } from "./userParts";
 import { DATETIME_DEFAULTS, DATETIME_KEY, DATE_FORMATS, TIME_FORMATS, formatPattern } from "./userPrefs";
@@ -55,7 +56,11 @@ export function LanguagePage() {
   const choose = (locale: Locale) => {
     if (busy || locale === current) return;
     setBusy(locale);
-    changeLocale(locale).finally(() => setBusy(null));
+    changeLocale(locale).finally(() => {
+      setBusy(null);
+      setOpen(false);
+      setQuery("");
+    });
   };
 
   const dateLabel = (f: string) => {
@@ -86,8 +91,7 @@ export function LanguagePage() {
           <Pressable
             testID="language-trigger"
             accessibilityRole="button"
-            accessibilityState={{ expanded: open }}
-            onPress={() => setOpen((v) => !v)}
+            onPress={() => setOpen(true)}
             style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 16, paddingVertical: 12, backgroundColor: pressed ? palette.navSelected : "transparent" })}
           >
             {badge(current)}
@@ -102,11 +106,25 @@ export function LanguagePage() {
               ) : null}
             </View>
             <AText variant="label" weight="semibold" color={palette.accentText}>
-              {open ? t`Close` : t`Change`}
+              {t`Change`}
             </AText>
           </Pressable>
-          {open ? (
-            <View style={{ borderTopWidth: 1, borderTopColor: palette.borderSubtle, padding: 12, gap: 12 }}>
+        </RowGroup>
+      </View>
+
+      {/* the languages open as a sheet from the bottom, like every choice in the app */}
+      <Sheet
+        visible={open}
+        onClose={() => {
+          setOpen(false);
+          setQuery("");
+        }}
+        testID="language-sheet"
+      >
+        <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
+          {t`Language`}
+        </AText>
+            <View style={{ gap: 12 }}>
               <View style={{ flexDirection: "row", height: 44 }}>
                 <SearchField value={query} onChange={setQuery} placeholder={t`Search languages`} testID="language-search" />
               </View>
@@ -153,9 +171,7 @@ export function LanguagePage() {
                 </View>
               )}
             </View>
-          ) : null}
-        </RowGroup>
-      </View>
+      </Sheet>
 
       <SettingsSection title={t`Date and time`}>
         <RowGroup>

@@ -7,7 +7,7 @@ import { Pressable, View } from "react-native";
 import { usePlaybackOwner, useVideoPlaying } from "@/media/hooks";
 import { prepareAudio } from "@/media/playback";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { radius } from "@/theme/tokens";
 

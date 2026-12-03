@@ -6,6 +6,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { AText } from "@/ui/kit";
+import { ListHeading } from "@/ui/kit/Layout";
 
 import type { BuiltinCommand } from "../format/builtinCommands";
 import { BuiltinMark, useBuiltinDetail } from "../Suggestions";
@@ -115,13 +116,15 @@ export const CommandPicker = memo(function CommandPicker({
           <ScrollView keyboardShouldPersistTaps="always" bounces={false} showsVerticalScrollIndicator={false} style={{ flexShrink: 1 }} contentContainerStyle={{ paddingVertical: 4 }}>
             {showFrequent ? (
               <>
-                <SectionTitle icon="clock" testID="command-frequent">
-                  {t`Frequently used`}
-                </SectionTitle>
+                <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 4 }}>
+                  <ListHeading icon="clock" testID="command-frequent" title={t`Frequently used`} />
+                </View>
                 {frequent.map((c) => row(c, "frequent-"))}
               </>
             ) : null}
-            <SectionTitle>{app ? (appOf(app)?.display_name ?? appOf(app)?.username ?? t`Commands`) : t`Commands`}</SectionTitle>
+            <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 4 }}>
+              <ListHeading title={app ? (appOf(app)?.display_name ?? appOf(app)?.username ?? t`Commands`) : t`Commands`} />
+            </View>
             {list.length === 0 && (app || !builtins.length) ? (
               <AText variant="label" color={palette.muted} style={{ paddingHorizontal: 16, paddingVertical: 12 }}>
                 {t`No commands match`}
@@ -183,19 +186,6 @@ export const CommandPicker = memo(function CommandPicker({
 });
 
 const rowStyle = (backgroundColor: string) => ({ minHeight: 56, paddingHorizontal: 12, paddingVertical: 8, flexDirection: "row" as const, alignItems: "center" as const, gap: 12, backgroundColor });
-
-/** A section's small title; "Frequently used" carries the clock */
-function SectionTitle({ icon, testID, children }: { icon?: "clock"; testID?: string; children: ReactNode }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} accessibilityRole="header" style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 4 }}>
-      {icon ? <Icon name={icon} size="sm" color={palette.muted} /> : null}
-      <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
-        {children}
-      </AText>
-    </View>
-  );
-}
 
 /** `/name` over its description; the slash a little apart from the name, as Discord draws it */
 function RowText({ name, description }: { name: string; description?: string }) {

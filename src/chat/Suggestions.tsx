@@ -6,7 +6,7 @@ import { Pressable, ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { searchEmoji } from "@/ui/emoji/data";

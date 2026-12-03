@@ -8,12 +8,13 @@ import Svg, { Path } from "react-native-svg";
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 
-import { Icon } from "../Icon";
 import { Logo } from "../Logo";
-import { AText, FlowEnter } from "./parts";
+import { FlowEnter } from "./parts";
+import { AText } from "@/ui/kit/Text";
 import { Sky } from "./Sky";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { openExternal } from "@/ui/kit/openLink";
+import { IconButton } from "@/ui/kit/IconButton";
 import { radius } from "@/theme/tokens";
 
 const GITHUB =
@@ -108,21 +109,7 @@ export function AuthPage({
                   </AText>
                 </Pressable>
               ) : null}
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t`Toggle colour theme`}
-                onPress={toggle}
-                style={({ pressed }) => ({
-                  width: 44,
-                  height: 44,
-                  borderRadius: radius.full,
-                  alignItems: "center",
-                  justifyContent: "center",
-                  backgroundColor: pressed ? palette.navHover : "transparent",
-                })}
-              >
-                <Icon name="moon" size="lg" color={palette.iconMuted} />
-              </Pressable>
+              <IconButton icon="moon" shape="round" label={t`Toggle colour theme`} onPress={toggle} />
             </View>
           </View>
 

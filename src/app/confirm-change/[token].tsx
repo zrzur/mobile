@@ -7,7 +7,8 @@ import { useAuth } from "@/auth/AuthProvider";
 import { type SecurityChange, answerSecurityChange, readSecurityChange } from "@/auth/flow";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthPage } from "@/ui/auth/AuthPage";
-import { AText, AuthButton, FlowText, FlowTitle } from "@/ui/auth/parts";
+import { AuthButton, FlowText, FlowTitle } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit";
 
 type State = { state: "loading" } | { state: "invalid" } | { state: "open"; change: SecurityChange } | { state: "done"; accepted: boolean; kind: SecurityChange["kind"] };

@@ -10,13 +10,15 @@ import { useClient } from "@/client/ClientProvider";
 import { clock, intlLocale } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 
 import { ACTION_TYPES, type ApiUser, describeEntry, type Entry, type Kind, type Names } from "../auditText";
 import { SettingsPage, SettingsSection, SmallButton } from "../parts";
-import { EmptyCard, LoadError, Loading, PickerSheet, SelectPill } from "./controls";
+import { EmptyCard } from "./controls";
+import { LoadError, Loading } from "@/ui/kit/States";
+import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { radius } from "@/theme/tokens";
 
 const PAGE = 50;

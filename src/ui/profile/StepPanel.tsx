@@ -4,9 +4,10 @@ import { Pressable, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
+import { SheetHeader } from "@/ui/kit/Layout";
+import { NoteBox } from "@/ui/kit/States";
 import { radius } from "@/theme/tokens";
 
 /** A step's button: the kit Button sharing the row (quiet = tonal) */
@@ -28,22 +29,6 @@ export function StepButton({
   return (
     <View style={{ flex: 1, minWidth: 0 }}>
       <Button testID={testID} label={label} onPress={onPress} variant={tone === "quiet" ? "tonal" : tone} disabled={disabled} status={busy ? "submitting" : "ready"} fill />
-    </View>
-  );
-}
-
-/** An error line inside a step (the step stays open) */
-export function StepError({ message }: { message?: string }) {
-  const { palette } = useTheme();
-  if (!message) return null;
-  return (
-    <View accessibilityLiveRegion="polite" style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: radius.md, backgroundColor: palette.field }}>
-      <View style={{ paddingTop: 2 }}>
-        <Icon name="warning-circle" size="md" color={palette.danger} />
-      </View>
-      <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-        {message}
-      </AText>
     </View>
   );
 }
@@ -89,16 +74,14 @@ export function StepPanel({
   };
   return (
     <View testID={testID} style={{ gap: 16 }}>
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {title}
-      </AText>
+      <SheetHeader title={title} />
       {text ? (
         <AText variant="body" color={palette.fg2}>
           {text}
         </AText>
       ) : null}
       {children}
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <StepButton testID="step-cancel" label={t`Cancel`} onPress={onCancel} disabled={busy} />
         <StepButton testID="step-confirm" label={confirm} tone={tone} busy={busy} disabled={disabled} onPress={() => void run()} />

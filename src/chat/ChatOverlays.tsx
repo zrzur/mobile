@@ -1,47 +1,26 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
+import { Card, NoteBox } from "@/ui/kit";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { AText } from "@/ui/kit/Text";
+
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { Toast } from "@/ui/settings/user/profile-parts";
 import { AttachmentViewer } from "@/ui/viewer/AttachmentViewer";
 import { openExternal } from "@/ui/kit/openLink";
 
 import { canTrust, insecure, isOpenable, lookalike, needsConsent, parseUrl, scrutiny } from "./links";
+import { Checkbox } from "@/ui/kit/Checkbox";
 import { closeOverlay, trust, useOverlay, useOverlayHost, useToastText } from "./overlays";
-import { radius } from "@/theme/tokens";
 
-/** A tick row; the whole row is the 44 px target */
+/** A tick row inside a dialog: the kit Checkbox, compact */
 export function Tick({ checked, onChange, children, testID }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode; testID?: string }) {
-  const { palette } = useTheme();
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-      aria-checked={checked}
-      onPress={() => onChange(!checked)}
-      style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12 }}
-    >
-      <View
-        style={{
-          width: 20,
-          height: 20,
-          borderRadius: radius.xs,
-          borderWidth: 2,
-          borderColor: checked ? palette.accent : palette.muted,
-          backgroundColor: checked ? palette.accent : "transparent",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {checked ? <Icon name="check" size="sm" color="#FFFFFF" /> : null}
-      </View>
-      <View style={{ flex: 1 }}>{children}</View>
-    </Pressable>
+    <Checkbox compact checked={checked} onChange={onChange} testID={testID}>
+      {children}
+    </Checkbox>
   );
 }
 
@@ -56,9 +35,9 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
   const consent = needsConsent(url, display);
   const offerTrust = canTrust(url, display);
   const warn = (text: React.ReactNode) => (
-    <AText variant="label" color={palette.danger}>
+    <NoteBox tone="danger" inline>
       {text}
-    </AText>
+    </NoteBox>
   );
   return (
     <ConfirmDialog
@@ -74,14 +53,14 @@ function LinkWarning({ href, display }: { href: string; display?: string }) {
         await openExternal(url.toString());
       }}
     >
-      <View testID="link-warning" style={{ gap: 4, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.borderSubtle, backgroundColor: palette.field }}>
+      <Card testID="link-warning" padding={12} gap={4} style={{ paddingHorizontal: 16, borderWidth: 1, borderColor: palette.borderSubtle }}>
         <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {url.hostname}
         </AText>
         <AText variant="small" color={palette.muted} numberOfLines={4}>
           {url.toString()}
         </AText>
-      </View>
+      </Card>
       {insecure(url)
         ? warn(t`This site doesn't use a secure connection (no HTTPS). Others on your network could see or change what you send.`)
         : null}

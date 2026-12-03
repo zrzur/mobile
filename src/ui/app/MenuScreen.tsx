@@ -7,7 +7,7 @@ import { useLingui } from "@lingui/react/macro";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
-import { AText } from "../auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Logo } from "../Logo";
 
 import { PhoneTabs, type Tab } from "./PhoneTabs";

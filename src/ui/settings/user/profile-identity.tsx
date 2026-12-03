@@ -8,7 +8,8 @@ import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 
 import { DialogSheet } from "../MfaFlow";

@@ -234,16 +234,6 @@ msgstr "{0} в голосовом"
 msgid "{0} invited you"
 msgstr "{0} приглашает вас"
 
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the bottom"
-msgstr "{0} уже внизу"
-
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the top"
-msgstr "{0} уже в самом верху"
-
 #. placeholder {0}: String(callerName)
 #: src/voice/ui/CallOverlay.tsx
 msgid "{0} is calling the group"
@@ -260,13 +250,6 @@ msgstr "{0} участник"
 #: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "Участников: {0}"
-
-#. placeholder {0}: String(name)
-#. placeholder {1}: String(to + 1)
-#. placeholder {2}: String(siblings.length)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} moved to position {1} of {2}"
-msgstr "Сервер «{0}» перемещён на позицию {1} из {2}"
 
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
@@ -2447,6 +2430,7 @@ msgstr "Выдаётся известным создателям оригина�
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
@@ -2656,14 +2640,22 @@ msgstr "Ушки чёрной кошки"
 msgid "Blizzard"
 msgstr "Метель"
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Block"
 msgstr "Заблокировать"
+
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "Block {who}?"
+msgstr "Заблокировать {who}?"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
 msgstr "Заблокировать сообщение"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Block user"
 msgstr "Заблокировать пользователя"
@@ -3818,6 +3810,7 @@ msgstr "клипы"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/inbox/InboxPage.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/kit/Sheet.tsx
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
@@ -3827,7 +3820,6 @@ msgstr "клипы"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5239,8 +5231,8 @@ msgstr "Дизайны от сообщества появятся здесь, к
 msgid "Designs you saved"
 msgstr "Сохранённые дизайны"
 
-#: src/ui/auth/parts.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Activity.tsx
 msgid "Details"
@@ -5815,6 +5807,10 @@ msgstr "Эмодзи (необязательно)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "Эмодзи для ответа {0}"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "Эмодзи для ответа"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -8631,24 +8627,14 @@ msgid "Loading this connects to {0}. They get your IP address and may store cook
 msgstr "При загрузке устанавливается соединение с {0}. Они получат твой IP-адрес и могут сохранять cookie."
 
 #: src/app/(app)/discover.tsx
-#: src/app/(app)/forward/[messageId].tsx
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
-#: src/ui/forum/ForumScreen.tsx
 #: src/ui/kit/Skeleton.tsx
-#: src/ui/profile/ReportFlow.tsx
-#: src/ui/search/FindsList.tsx
-#: src/ui/search/PinsList.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/userParts.tsx
-#: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/SoundboardSheet.tsx
 msgid "Loading…"
 msgstr "Загрузка…"
 
@@ -9615,6 +9601,11 @@ msgstr "Переместить {label} вниз"
 msgid "Move {label} up"
 msgstr "Переместить {label} вверх"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "Переместить ответ {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "Переместить ответ {a} вниз"
@@ -9623,7 +9614,7 @@ msgstr "Переместить ответ {a} вниз"
 msgid "Move answer {a} up"
 msgstr "Переместить ответ {a} вверх"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9645,7 +9636,7 @@ msgstr "Передвигать участников между голосовы�
 msgid "Move to voice channel"
 msgstr "Переместить в голосовой канал"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -10780,6 +10771,7 @@ msgstr "Не в сети"
 #: src/app/(setup)/age.tsx
 #: src/lib/permissions.ts
 #: src/ui/onboarding/AgeGate.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 msgid "OK"
 msgstr "Ок"
 
@@ -11269,11 +11261,6 @@ msgstr "необязательно"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Optional: one line under the question."
 msgstr "Необязательно: одна строка под вопросом."
-
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "Параметры ответа {0}"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
@@ -12691,7 +12678,6 @@ msgid "Reminders for this event"
 msgstr "Напоминания об этом событии"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12743,6 +12729,10 @@ msgstr "Убрать собственные права {name}"
 msgid "Remove {soundName}"
 msgstr "Удалить {soundName}"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove {who} from your friends?"
+msgstr "Удалить {who} из друзей?"
+
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
@@ -12751,6 +12741,11 @@ msgstr "Убрать все реакции"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "Убрать ответ"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "Удалить ответ {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"
@@ -14230,7 +14225,6 @@ msgstr "С засечками"
 #: src/ui/discover/labels.ts
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
-#: src/ui/server/RailDrag.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
@@ -16376,6 +16370,11 @@ msgstr "У них свои права: {leakNames}. Синхронизируй �
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "Они видят название, время, обложку и имя сервера. Но не то, кто придёт."
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
+msgstr "Этот человек не сможет писать вам и отправлять запросы в друзья, а его сообщения будут скрыты. Позже вы сможете разблокировать его."
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
 msgstr "Считаете это ошибкой? Напишите на <0>{SUPPORT}</0>, указав номер выше. Каждую апелляцию рассматривает человек."
@@ -17185,36 +17184,26 @@ msgstr "Попробуйте другое слово или откройте к�
 #: src/chat/rich/GifPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
-#: src/ui/designs/parts.tsx
-#: src/ui/events/EventCalendar.tsx
-#: src/ui/events/EventsScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/forum/ForumScreen.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 #: src/ui/inbox/SavedScreen.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/MemberList.tsx
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/profile/ReportFlow.tsx
 #: src/ui/search/FindsList.tsx
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/PinsList.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
-#: src/ui/settings/server/controls.tsx
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Tickets.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/Support.tsx
-#: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/CallChatSheet.tsx
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"
@@ -17357,6 +17346,7 @@ msgstr "разблокировал(а) {user}"
 msgid "Unblock"
 msgstr "Разблокировать"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Unblock user"
 msgstr "Разблокировать пользователя"
@@ -19146,6 +19136,10 @@ msgstr "Ты можешь это видеть, но не менять. Нужн�
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "Вы можете это видеть, но не менять. Нужно разрешение «{ro}»."
+
+#: src/ui/profile/UserMenu.tsx
+msgid "You can send them a friend request again later."
+msgstr "Позже вы сможете снова отправить запрос в друзья."
 
 #. placeholder {0}: formatUntil()
 #: src/ui/auth/FlowRestricted.tsx

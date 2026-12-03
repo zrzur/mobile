@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { PressScale } from "@/ui/kit/Press";
@@ -248,14 +248,3 @@ export function Note({ children, alert, center, size = 14 }: { children: ReactNo
   );
 }
 
-/** Section title inside a sheet */
-export function SheetTitle({ children }: { children: string }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ paddingBottom: 4 }}>
-      <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-        {children}
-      </AText>
-    </View>
-  );
-}

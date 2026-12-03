@@ -12,7 +12,7 @@ import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { buzz } from "@/ui/kit/haptics";
 

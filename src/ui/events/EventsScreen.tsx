@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
@@ -9,10 +9,11 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useServer } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, ScreenHeader, SearchField, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { GroupRow, RowGroup, ScreenHeader, SearchField } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
-import { Button, Chip } from "@/ui/kit";
+import { Button, Card, Chip, EmptyState, IconButton, NoteBox } from "@/ui/kit";
 import { serverEventsOn } from "@/ui/server/home";
 
 import { EventRow } from "./EventCard";
@@ -26,7 +27,6 @@ import type { ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
 import { useNow } from "./useNow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
-import { radius } from "@/theme/tokens";
 
 type Tab = "upcoming" | "mine" | "calendar" | "past" | "drafts";
 
@@ -46,49 +46,6 @@ export function EventGroup({ title, children }: { title?: string; children: Reac
   );
 }
 
-/** The web's EmptyState: a title, a line, an action */
-export function Empty({ title, text, action, onAction }: { title: string; text: string; action?: string; onAction?: () => void }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 8 }}>
-      <Icon name="calendar" size="hero" color={palette.muted} />
-      <AText variant="bodyLarge" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
-        {title}
-      </AText>
-      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
-        {text}
-      </AText>
-      {action && onAction ? (
-        <View style={{ marginTop: 8 }}>
-          <Button label={action} onPress={onAction} />
-        </View>
-      ) : null}
-    </View>
-  );
-}
-
-export function Problem({ title, detail, onRetry }: { title: string; detail?: string; onRetry?: () => void }) {
-  const { t } = useLingui();
-  const { palette } = useTheme();
-  return (
-    <View accessibilityRole="alert" testID="events-error" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 8 }}>
-      <AText variant="body" weight="semibold" color={palette.fg}>
-        {title}
-      </AText>
-      {detail ? (
-        <AText variant="small" color={palette.fg2}>
-          {detail}
-        </AText>
-      ) : null}
-      {onRetry ? (
-        <View style={{ alignSelf: "flex-start" }}>
-          <Button size="sm" variant="tonal" label={t`Try again`} onPress={onRetry} />
-        </View>
-      ) : null}
-    </View>
-  );
-}
-
 /** The page of a server whose managers have not turned events on (web: EventsOff) */
 function EventsOff({ serverId }: { serverId: string }) {
   const { t } = useLingui();
@@ -97,7 +54,7 @@ function EventsOff({ serverId }: { serverId: string }) {
   const canManage = useFields(server, (s) => s.havePermission("ManageServer"));
   return (
     // web Off: one plain line in a box, and for managers the way to the switch
-    <View testID="events-off" style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "flex-start", gap: 8 }}>
+    <Card testID="events-off" gap={8} style={{ alignItems: "flex-start" }}>
       <AText variant="bodyLoose" color={palette.fg}>
         {t`Events are off in this server.`}
       </AText>
@@ -109,7 +66,7 @@ function EventsOff({ serverId }: { serverId: string }) {
           onPress={() => router.push({ pathname: "/server-settings/[id]", params: { id: serverId } })}
         />
       ) : null}
-    </View>
+    </Card>
   );
 }
 
@@ -229,7 +186,11 @@ export function EventsScreen({ serverId }: { serverId: string }) {
         </View>
       );
     if (!on) return <EventsOff serverId={serverId} />;
-    if (error && !loaded) return <Problem title={t`The events could not be loaded.`} detail={error} onRetry={() => setAttempt((n) => n + 1)} />;
+    if (error && !loaded) return (
+        <NoteBox testID="events-error" title={t`The events could not be loaded.`} onRetry={() => setAttempt((n) => n + 1)}>
+          {error}
+        </NoteBox>
+      );
     if (!loaded)
       return (
         <View accessible accessibilityLabel={t`Loading events`}>
@@ -257,12 +218,16 @@ export function EventsScreen({ serverId }: { serverId: string }) {
             <SkeletonRows count={4} avatar={48} square padding={0} label={false} testID="events-loading" />
           </View>
         );
-      if (past.error) return <Problem title={t`The events could not be loaded.`} detail={past.error} />;
-      if (!past.ids.length) return <Empty title={t`Nothing in the last three months`} text={t`Events that are over or were called off show up here.`} />;
+      if (past.error) return (
+          <NoteBox testID="events-error" title={t`The events could not be loaded.`}>
+            {past.error}
+          </NoteBox>
+        );
+      if (!past.ids.length) return <EmptyState icon="calendar" title={t`Nothing in the last three months`} text={t`Events that are over or were called off show up here.`} />;
       return <PastList ids={past.ids} serverId={serverId} now={now} search={search} place={place} nothing={nothing} />;
     }
     if (tab === "drafts") {
-      if (!draftIds.length) return <Empty title={t`No drafts`} text={t`Save an event as a draft to finish it later. Only organisers see drafts.`} />;
+      if (!draftIds.length) return <EmptyState icon="calendar" title={t`No drafts`} text={t`Save an event as a draft to finish it later. Only organisers see drafts.`} />;
       return (
         <EventGroup>
           {draftIds.map((id, i) => (
@@ -291,13 +256,13 @@ export function EventsScreen({ serverId }: { serverId: string }) {
             nothing
           ) : null
         ) : tab === "mine" ? (
-          <Empty title={t`You have not answered any event here`} text={t`Events you answer Going or Maybe to are kept here.`} />
+          <EmptyState icon="calendar" title={t`You have not answered any event here`} text={t`Events you answer Going or Maybe to are kept here.`} />
         ) : !events.some((e) => e.status === "Active") ? (
-          <Empty
+          <EmptyState
+            icon="calendar"
             title={t`No events planned yet`}
             text={manage ? t`Plan a game night, a tournament or a meetup. Members answer once and keep their place.` : t`When the organisers plan something, it shows up here.`}
-            action={manage ? t`New event` : undefined}
-            onAction={() => setEditing(true)}
+            action={manage ? <Button label={t`New event`} onPress={() => setEditing(true)} /> : undefined}
           />
         ) : null}
       </View>
@@ -312,18 +277,7 @@ export function EventsScreen({ serverId }: { serverId: string }) {
           {t({ message: "Events", context: "scheduled events" })}
         </AText>
         {on && tab !== "drafts" ? (
-          <Pressable
-            testID="events-find"
-            accessibilityRole="button"
-            accessibilityLabel={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`}
-            onPress={() => setFinder(true)}
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-          >
-            <View>
-              <Icon name="magnifying-glass" size="menu" color={palette.fg2} />
-              {finding ? <View style={{ position: "absolute", top: -2, end: -4, width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
-            </View>
-          </Pressable>
+          <IconButton testID="events-find" icon="magnifying-glass" size="menu" color={palette.fg2} dot={finding} label={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`} onPress={() => setFinder(true)} />
         ) : null}
         {on && manage ? <Button size="sm" icon="plus" label={t`New event`} variant={live.length ? "tonal" : "primary"} testID="events-schedule" onPress={() => setEditing(true)} /> : null}
       </ScreenHeader>

@@ -7,7 +7,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
 
 import { dayBarWidth, dayLabel, statsView } from "./eventOrganiser";

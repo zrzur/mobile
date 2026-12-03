@@ -1,17 +1,18 @@
 import { useLingui } from "@lingui/react/macro";
 import { router, useLocalSearchParams } from "expo-router";
 import { type ReactElement, useRef, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, ScrollView, type ScrollViewInstance, View } from "react-native";
+import { Platform, Pressable, ScrollView, type ScrollViewInstance, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Loading } from "@/ui/kit";
 import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
-import { AText } from "@/ui/auth/parts";
-import { ParagraphText } from "@/ui/kit/Text";
-import { Icon, type IconName } from "@/ui/Icon";
+import { AText , ParagraphText } from "@/ui/kit/Text";
+import { Icon } from "@/ui/Icon";
 import { isRTL } from "@/ui/kit/direction";
-import { PressableRow, PressScale } from "@/ui/kit/Press";
+import { PressableRow } from "@/ui/kit/Press";
+import { IconButton } from "@/ui/kit/IconButton";
 import { type DetailsTab, centredScrollX, detailsTabs, pickTab, stripOffset } from "@/ui/search/detailsTabs";
 import { FindsList } from "@/ui/search/FindsList";
 import { PinsList } from "@/ui/search/PinsList";
@@ -238,15 +239,17 @@ export default function ChannelDetails() {
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       {/* web Top: no title on a phone, 56 px under an 8 px gap, 6 px in, no line under it */}
       <View style={{ minHeight: 64, paddingTop: 8, paddingHorizontal: 6, flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: palette.frame }}>
-        <TopButton testID="header-back" icon="arrow-left" label={t`Back`} onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
+        <IconButton size="xl" color={palette.fg2} testID="header-back" icon="arrow-left" label={t`Back`} onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} />
         <View style={{ flex: 1 }} />
-        {head && head.type !== "SavedMessages" ? <TopButton testID="details-notifications" icon="bell" label={t`Notifications`} onPress={() => setBell(true)} /> : null}
+        {head && head.type !== "SavedMessages" ? <IconButton size="xl" color={palette.fg2} testID="details-notifications" icon="bell" label={t`Notifications`} onPress={() => setBell(true)} /> : null}
         {head?.canSettings ? (
-          <TopButton testID="channel-details-settings" icon="gear-six" label={t`Channel settings`} onPress={() => router.push({ pathname: "/channel-settings/[id]", params: { id } })} />
+          <IconButton size="xl" color={palette.fg2} testID="channel-details-settings" icon="gear-six" label={t`Channel settings`} onPress={() => router.push({ pathname: "/channel-settings/[id]", params: { id } })} />
         ) : null}
       </View>
       {!head || !tab ? (
-        <ActivityIndicator color={palette.accent} style={{ marginTop: 48 }} />
+        <View style={{ margin: 16 }}>
+          <Loading />
+        </View>
       ) : tab === "members" ? (
         <MembersTab key="members" channelId={id} header={header} />
       ) : tab === "pins" ? (
@@ -258,22 +261,5 @@ export default function ChannelDetails() {
       )}
       {bell ? <ChannelMenu channelId={id} visible startPage="level" onClose={() => setBell(false)} /> : null}
     </SafeAreaView>
-  );
-}
-
-/** web TopButton: 44 px, radius 12, a 22 px icon in the secondary ink, a tint while pressed */
-function TopButton({ icon, label, onPress, testID }: { icon: IconName; label: string; onPress: () => void; testID: string }) {
-  const { palette } = useTheme();
-  return (
-    <PressScale
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      scale={0.92}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.card, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="xl" color={palette.fg2} />
-    </PressScale>
   );
 }

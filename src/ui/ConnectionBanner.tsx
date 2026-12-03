@@ -17,7 +17,7 @@ import { radius } from "@/theme/tokens";
 import { withPhoneNetwork } from "@/ui/home/network";
 import { FADE_MS, useReduceMotion } from "@/ui/kit/motion";
 
-import { AText } from "./auth/parts";
+import { AText } from "@/ui/kit/Text";
 
 /**
  * The connection pill (web: the phone Titlebar status, since 2026-11-18): a

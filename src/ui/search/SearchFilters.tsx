@@ -5,13 +5,15 @@ import { Pressable, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, SearchField, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { GroupRow, RowGroup, SearchField } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 
-import { Pill, PillRow, Segmented } from "./parts";
+import { Pill, PillRow } from "./parts";
+import { Segmented } from "@/ui/kit/Tabs";
 import { anyMatches, searchChannels, searchPeople } from "./people";
 import { addFilter, dayValue, removeFilter, removeKey, type SearchScope, type SearchSort } from "./searchChoices";
 import { useSearchLabels } from "./searchLabels";

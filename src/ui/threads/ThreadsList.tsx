@@ -3,17 +3,19 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { memo, type ReactElement, useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, Loading, NoteBox } from "@/ui/kit";
 import { channelRoute } from "@/ui/forum/channelRoute";
-import { EmptyState, ReasonNote, Segmented, TextButton } from "@/ui/search/parts";
+import { TextButton } from "@/ui/search/parts";
+import { EmptyState } from "@/ui/kit/States";
+import { Segmented } from "@/ui/kit/Tabs";
 
 import { startThread } from "./startThread";
 import { StartThreadHost } from "./StartThreadSheet";
@@ -66,7 +68,6 @@ const ThreadRow = memo(function ThreadRow({ id }: { id: string }) {
  */
 export function ThreadsList({ channelId, header }: { channelId: string; header?: ReactElement }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const client = useClient();
   const opened = useChannel(channelId);
   // inside a thread, the list shows the threads of the channel it is in
@@ -128,7 +129,9 @@ export function ThreadsList({ channelId, header }: { channelId: string; header?:
       </View>
       {access === "switched-off" ? (
         <View style={{ paddingBottom: 12 }}>
-          <ReasonNote>{t`Threads are off in this server. You can still read the ones it has.`}</ReasonNote>
+          <View style={{ marginHorizontal: 16 }}>
+            <NoteBox tone="plain">{t`Threads are off in this server. You can still read the ones it has.`}</NoteBox>
+          </View>
         </View>
       ) : null}
     </View>
@@ -136,7 +139,11 @@ export function ThreadsList({ channelId, header }: { channelId: string; header?:
 
   let empty: ReactElement | null = null;
   if (!ids.length) {
-    if (status === "loading") empty = <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} accessibilityLabel={t`Loading…`} />;
+    if (status === "loading") empty = (
+        <View style={{ margin: 16 }}>
+          <Loading />
+        </View>
+      );
     else if (status === "error")
       empty = (
         <EmptyState

@@ -5,8 +5,8 @@ import Animated, { FadeInDown, FadeOutDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";
+import { IconButton } from "@/ui/kit/IconButton";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { AText } from "@/ui/kit/Text";
 
@@ -81,15 +81,7 @@ export function NoticeSnack() {
           </AText>
         </Pressable>
       ) : null}
-      <Pressable
-        testID="notice-snack-close"
-        accessibilityRole="button"
-        accessibilityLabel={t`Close`}
-        onPress={() => closeSnack()}
-        style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
-      >
-        <Icon name="x" size="menu" color={palette.iconMuted} />
-      </Pressable>
+      <IconButton testID="notice-snack-close" icon="x" size="menu" label={t`Close`} onPress={() => closeSnack()} />
     </Animated.View>
   );
 }

@@ -13,16 +13,21 @@ import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
-import { CountBadge, ScreenHeader, SearchField, Sheet, ToolButton } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { CountBadge, ScreenHeader, SearchField, ToolButton } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
+import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { ChromeScale } from "@/ui/kit/fontScale";
+import { Chip } from "@/ui/kit/Chip";
+import { IconButton } from "@/ui/kit/IconButton";
+import { EmptyState, NoteBox } from "@/ui/kit/States";
+
 import { type FriendPerson, type FriendTab, errorType, friendGroups, isUserId, statusLine } from "@/ui/profile/logic";
 import { type Mood, MOODS } from "@/ui/profile/moods";
 import { ProfileAvatar } from "@/ui/profile/parts";
 import { openProfile, openUserMenu } from "@/ui/profile/store";
-import { StepButton, StepError } from "@/ui/profile/StepPanel";
+import { StepButton } from "@/ui/profile/StepPanel";
 import { HEX, contrast } from "@/ui/profile/theme";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -30,22 +35,6 @@ import { radius } from "@/theme/tokens";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
 type Row = { type: "heading"; key: string; title: string; count: number; first: boolean } | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean };
-
-/** A bare 44 px icon in a row: no ring round it, a round tint when pressed (web Actions, phone) */
-function RowIcon({ icon, label, onPress, testID }: { icon: IconName; label: string; onPress: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="menu" color={palette.iconNeutral} />
-    </Pressable>
-  );
-}
 
 /**
  * One person with the actions of their kind (web Friends Person, phone): a
@@ -124,16 +113,16 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {kind === "friend" ? <RowIcon testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
+        {kind === "friend" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
         {kind === "incoming" ? (
           <>
-            <RowIcon testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
-            <RowIcon testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
+            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
+            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
           </>
         ) : null}
-        {kind === "outgoing" ? <RowIcon testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
+        {kind === "outgoing" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
         {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} onPress={() => run(() => user.unblockUser())} /> : null}
-        <RowIcon testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
+        <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
       </View>
     </View>
   );
@@ -192,7 +181,7 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
         onSubmitEditing={() => void send()}
         testID="friends-username"
       />
-      <StepError message={error} />
+      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <StepButton testID="friends-close" label={t`Close`} onPress={close} />
         <StepButton testID="friends-send" tone="primary" label={t`Send request`} busy={busy} disabled={!username.trim()} onPress={() => void send()} />
@@ -201,61 +190,23 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
   );
 }
 
-/** Calm empty state (web EmptyState): the mood, one line of context, one action */
+/** Calm empty state (kit EmptyState): the mood, one line of context, one action */
 function Empty({ mood, title, description, action, onAction }: { mood: Mood; title: string; description?: string; action?: string; onAction?: () => void }) {
   const { palette } = useTheme();
   return (
-    <View testID="friends-empty" style={{ flexGrow: 1, justifyContent: "center", alignItems: "center", paddingVertical: 40, paddingHorizontal: 24, gap: 4 }}>
-      <View style={{ marginBottom: 12 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <SvgXml xml={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="${palette.header}" fill-rule="evenodd" d="${MOODS[mood]}"/></svg>`} width={64} height={64} />
-      </View>
-      <AText variant="bodyLoose" weight="semibold" color={palette.fg} style={{ textAlign: "center", maxWidth: 420 }}>
-        {title}
-      </AText>
-      {description ? (
-        <AText variant="smallLoose" color={palette.fg2} style={{ textAlign: "center", maxWidth: 420 }}>
-          {description}
-        </AText>
-      ) : null}
-      {action && onAction ? (
-        <View style={{ marginTop: 12 }}>
-          <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} />
-        </View>
-      ) : null}
+    <View style={{ flexGrow: 1, justifyContent: "center" }}>
+      <EmptyState
+        testID="friends-empty"
+        art={
+          <View style={{ marginBottom: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <SvgXml xml={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="${palette.header}" fill-rule="evenodd" d="${MOODS[mood]}"/></svg>`} width={64} height={64} />
+          </View>
+        }
+        title={title}
+        text={description}
+        action={action && onAction ? <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} /> : undefined}
+      />
     </View>
-  );
-}
-
-/** A filter chip with an optional count (kit Chip metrics; the kit Chip has no count slot) */
-function TabChip({ label, selected, count, onPress, testID }: { label: string; selected: boolean; count?: number; onPress: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="tab"
-      accessibilityLabel={label}
-      accessibilityState={{ selected }}
-      aria-selected={selected}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        minWidth: 44,
-        paddingHorizontal: 16,
-        borderRadius: radius.full,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        backgroundColor: selected ? palette.navSelected : pressed ? palette.navHover : palette.field,
-      })}
-    >
-      <ChromeScale>
-        <AText variant="label" weight={selected ? "semibold" : "medium"} color={selected ? palette.fg : palette.fg2} numberOfLines={1}>
-          {label}
-        </AText>
-        {count ? <CountBadge count={count} /> : null}
-      </ChromeScale>
-    </Pressable>
   );
 }
 
@@ -351,7 +302,7 @@ export default function Friends() {
           contentContainerStyle={{ gap: 4, paddingHorizontal: 16 }}
         >
           {tabs.map(([value, label]) => (
-            <TabChip key={value} testID={`friends-tab-${value}`} label={label} selected={tab === value} count={value === "pending" ? pending : undefined} onPress={() => setTab(value)} />
+            <Chip key={value} tab testID={`friends-tab-${value}`} label={label} selected={tab === value} end={value === "pending" && pending ? <CountBadge count={pending} /> : null} onPress={() => setTab(value)} />
           ))}
         </ScrollView>
         <View style={{ flexDirection: "row", marginHorizontal: 16 }}>
@@ -360,7 +311,7 @@ export default function Friends() {
       </View>
       {linkError ? (
         <View style={{ marginHorizontal: 16, marginTop: 12 }}>
-          <StepError message={t`This profile could not be opened. The account may no longer exist.`} />
+          <NoteBox tone="danger">{t`This profile could not be opened. The account may no longer exist.`}</NoteBox>
         </View>
       ) : null}
       {/* the list and the empty state end above the keyboard */}

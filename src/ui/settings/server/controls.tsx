@@ -5,7 +5,8 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Button, Chip, ChromeScale, GroupRow, Icon, type IconName, RowGroup, Sheet } from "@/ui/kit";
+import { Chip, GroupRow, Icon, type IconName } from "@/ui/kit";
+import { IconButton } from "@/ui/kit/IconButton";
 import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
@@ -17,182 +18,7 @@ import { radius } from "@/theme/tokens";
  * stay local to this area because the kit has no select or empty card yet.
  */
 
-/** Options in a bottom sheet (web: select). Rows are the kit settings row: 52 px, 12/16. */
-export function PickerSheet<T extends string | number>({
-  visible,
-  title,
-  options,
-  value,
-  onPick,
-  onClose,
-  testID,
-}: {
-  visible: boolean;
-  title: string;
-  /** `family`: the label drawn in that font (Appearance → Fonts); `hint`: a muted line under it */
-  options: { value: T; label: string; family?: string; hint?: string }[];
-  value: T;
-  onPick: (value: T) => void;
-  onClose: () => void;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <Sheet visible={visible} onClose={onClose} testID={testID}>
-      <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
-        {title}
-      </AText>
-      <RowGroup>
-        <View accessibilityRole="radiogroup">
-          {options.map((o, i) => {
-            const on = o.value === value;
-            return (
-              <Pressable
-                key={String(o.value)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: on }}
-                aria-checked={on}
-                onPress={() => {
-                  onPick(o.value);
-                  onClose();
-                }}
-                style={({ pressed }) => ({
-                  minHeight: 52,
-                  paddingVertical: 12,
-                  paddingHorizontal: 16,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 12,
-                  borderTopWidth: i ? 1 : 0,
-                  borderTopColor: palette.divider,
-                  backgroundColor: pressed ? palette.navSelected : "transparent",
-                })}
-              >
-                <View style={{ flex: 1, gap: 2 }}>
-                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
-                    {o.label}
-                  </AText>
-                  {o.hint ? (
-                    <AText variant="caption" color={palette.muted}>
-                      {o.hint}
-                    </AText>
-                  ) : null}
-                </View>
-                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
-              </Pressable>
-            );
-          })}
-        </View>
-      </RowGroup>
-    </Sheet>
-  );
-}
-
-/**
- * A compact select (filters, slow mode, a row's value): a 36 px tonal pill
- * with a hairline and a caret, inside a 44 × 44 tap box (like kit Button sm).
- */
-export function SelectPill({
-  label,
-  value,
-  onPress,
-  disabled,
-  icon,
-  testID,
-}: {
-  /** what is being chosen, for screen readers */
-  label: string;
-  value: string;
-  onPress: () => void;
-  disabled?: boolean;
-  icon?: IconName;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityValue={{ text: value }}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={{ minHeight: 44, minWidth: 44, maxWidth: 240, flexShrink: 1, justifyContent: "center", alignSelf: "flex-start", opacity: disabled ? 0.5 : 1 }}
-    >
-      {({ pressed }) => (
-        <ChromeScale>
-          <View
-            style={{
-              minHeight: 36,
-              paddingStart: 12,
-              paddingEnd: 8,
-              borderRadius: RADIUS,
-              borderWidth: 1,
-              borderColor: palette.tonalBorder,
-              backgroundColor: pressed && !disabled ? palette.tonalHover : palette.tonal,
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 4,
-            }}
-          >
-            {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
-            <AText variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {value}
-            </AText>
-            <Icon name="caret-down" size="md" color={palette.iconMuted} />
-          </View>
-        </ChromeScale>
-      )}
-    </Pressable>
-  );
-}
-
-/** A form select: the kit text-field box (44 px, radius 10, 12 px padding) with a caret */
-export function SelectField({
-  label,
-  value,
-  onPress,
-  disabled,
-  testID,
-}: {
-  label: string;
-  value: string;
-  onPress: () => void;
-  disabled?: boolean;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityValue={{ text: value }}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        borderRadius: radius.row,
-        paddingStart: 12,
-        paddingEnd: 10,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: palette.field,
-        borderWidth: 1,
-        borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder,
-      })}
-    >
-      <AText variant="bodyLargeTight" color={palette.fg} style={{ flex: 1 }} numberOfLines={1}>
-        {value}
-      </AText>
-      <Icon name="caret-down" size="md" color={palette.iconMuted} />
-    </Pressable>
-  );
-}
+// the selects moved to the kit (one way for every choice in the app: a field that opens a
 
 /**
  * An empty list (web: a plain SettingsRow in the section's box): the icon in
@@ -223,37 +49,8 @@ export function EmptyCard({ icon, title, text, children }: { icon: IconName; tit
 }
 
 /** Loading a list (web: a row saying what loads, no placeholder blocks) */
-export function Loading({ text }: { text?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View accessibilityRole="progressbar" accessibilityLabel={text ?? t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <ActivityIndicator size="small" color={palette.iconNeutral} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {text ?? t`Loading…`}
-      </AText>
-    </View>
-  );
-}
 
 /** A list that failed to load (web: a danger row): the reason in red, Try again at the end */
-export function LoadError({ text, onRetry, testID }: { text: string; onRetry?: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 4 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name="warning-circle" size="lg" color={palette.danger} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.danger} style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, paddingVertical: 4 }}>
-        {text}
-      </AText>
-      {onRetry ? <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" /> : null}
-    </View>
-  );
-}
 
 /**
  * A notice box (web Discoverable banner): the icon in a 36 px tinted square,
@@ -326,42 +123,10 @@ export function FieldLabel({ children, counter, hint }: { children: string; coun
   );
 }
 
-/** A radio dot (20 px ring, 10 px accent dot when on), for rows that pick one */
-export function RadioDot({ on }: { on: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, alignItems: "center", justifyContent: "center" }}>
-      {on ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
-    </View>
-  );
-}
-
-/** A checkbox square (20 px, radius 6, accent fill with a check when on) */
-export function CheckBox({ on }: { on: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 2, borderColor: on ? palette.accent : palette.borderStrong, backgroundColor: on ? palette.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
-      {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
-    </View>
-  );
-}
 
 /** A 44 px icon tool at a row's end (gear, trash, copy) */
 export function RowTool({ icon, label, onPress, danger, disabled, testID }: { icon: IconName; label: string; onPress: () => void; danger?: boolean; disabled?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", opacity: disabled ? 0.4 : 1, backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconMuted} />
-    </Pressable>
-  );
+  return <IconButton icon={icon} label={label} onPress={onPress} danger={danger} disabled={disabled} testID={testID} />;
 }
 
 /*

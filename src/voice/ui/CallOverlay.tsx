@@ -15,7 +15,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { haptics } from "@/ui/kit/haptics";
 import { FADE_MS, MOTION_MS, SHEET_SPRING, useReduceMotion } from "@/ui/kit/motion";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { ConfirmDialog } from "@/ui/settings/parts";

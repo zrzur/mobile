@@ -1,35 +1,23 @@
 import { useLingui } from "@lingui/react/macro";
 import type { LobbyAppearance, LobbySection, Server, ServerLobby } from "@zrzur/sdk/solid";
 import { type ReactNode, useCallback, useMemo, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 
-import {
-  clampStep,
-  draftOf,
-  isLobbyColour,
-  type LobbyDraft,
-  type LobbyProblem,
-  lobbyBody,
-  lobbyProblem,
-  MAX_BUTTONS,
-  MAX_FAQ,
-  MAX_MAIN_CHANNELS,
-  MAX_STAFF_ROLES,
-  move,
-  sameDraft,
-  toggleIn,
-  withEnabled,
-} from "../lobby";
+import {clampStep, draftOf, isLobbyColour, type LobbyDraft, type LobbyProblem, lobbyBody, lobbyProblem, MAX_BUTTONS, MAX_FAQ, MAX_MAIN_CHANNELS, MAX_STAFF_ROLES, move, sameDraft, toggleIn, withEnabled} from "../lobby";
 import { ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { ChipChoice, PickerSheet, RowTool as IconBtn, SelectField, SelectPill } from "./controls";
+import { ChipChoice, RowTool as IconBtn } from "./controls";
+import { PickerSheet, SelectField, SelectPill } from "@/ui/kit/Select";
 import { AddButton } from "./WelcomeQuestions";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
@@ -75,10 +63,9 @@ function Counter({ value, max }: { value: string; max: number }) {
 
 /** Lobby design (web: LobbySettings + LobbyAppearanceEditor) */
 export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: () => void }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const { palette } = useTheme();
   const manage = server.havePermission("ManageServer");
-  const font = fontFamily(i18n.locale);
   const storedJson = useSolid(useCallback(() => JSON.stringify(server.lobby ?? null), [server]));
   const stored = useMemo(() => (JSON.parse(storedJson) ?? undefined) as ServerLobby | undefined, [storedJson]);
   const base = useMemo(() => draftOf(stored), [stored]);
@@ -307,20 +294,21 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                     onPress={() => setSheet({ kind: "colour", key: f.key })}
                     style={{ width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, borderColor: palette.borderStrong, backgroundColor: isLobbyColour(value) ? value : SWATCH_DEFAULT[f.key] }}
                   />
-                  <TextInput
+                  <TextField
                     testID={`lobby-hex-${f.key}`}
-                    accessibilityLabel={t`${label} hex`}
+                    label={t`${label} hex`}
+                    hideLabel
+                    latin
+                    invalid={!!value && !isLobbyColour(value)}
+                    containerStyle={{ flex: 1, minWidth: 0 }}
                     value={value}
                     onChangeText={(v) => setColour(f.key, v)}
                     maxLength={7}
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                returnKeyType="done"
+                    returnKeyType="done"
                     placeholder={t`Automatic`}
-                    placeholderTextColor={palette.muted}
                     autoCapitalize="none"
                     autoCorrect={false}
                     spellCheck={false}
-                    style={{ flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.frame, borderWidth: 1, borderColor: value && !isLobbyColour(value) ? palette.danger : palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
                   />
                   <IconBtn icon="arrow-counter-clockwise" label={t`Reset ${label}`} disabled={!value} onPress={() => setColour(f.key, "")} />
                 </View>
@@ -447,7 +435,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           {d.actions.map((a, i) => {
             const setAction = (patch: Partial<LobbyDraft["actions"][number]>) => update({ actions: d.actions.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-button-${i}`} style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <Card key={i} testID={`lobby-button-${i}`}>
                 <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
                   <View style={{ width: 72 }}>
                     <TextField label={t`Emoji`} value={a.emoji ?? ""} maxLength={8} placeholder="👋" onChangeText={(v) => setAction({ emoji: v || undefined })} />
@@ -463,7 +451,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                   </AText>
                   <SelectField label={t`Opens`} value={channels.find((c) => c.id === a.channel) ? channelName(a.channel) : "—"} onPress={() => setSheet({ kind: "channel", target: i })} />
                 </View>
-              </View>
+              </Card>
             );
           })}
           {d.actions.length < MAX_BUTTONS && channels.length ? (
@@ -552,7 +540,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
             const n = i + 1;
             const setFaq = (patch: Partial<LobbyDraft["faq"][number]>) => update({ faq: d.faq.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
             return (
-              <View key={i} testID={`lobby-faq-${i}`} style={{ gap: 12, padding: 16, paddingTop: 8, borderRadius: radius.lg, backgroundColor: palette.field }}>
+              <Card key={i} testID={`lobby-faq-${i}`} style={{ paddingTop: 8 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", marginEnd: -12 }}>
                   <AText variant="small" weight="bold" color={palette.fg2} style={{ flex: 1 }}>
                     {t`Question ${n}`}
@@ -563,7 +551,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 </View>
                 <TextField label={t`Question`} value={q.question} maxLength={150} placeholder={t`How do I get a role?`} onChangeText={(v) => setFaq({ question: v })} />
                 <TextField label={t`Answer`} value={q.answer} maxLength={2000} multiline onChangeText={(v) => setFaq({ answer: v })} style={{ minHeight: 56, textAlignVertical: "top" }} />
-              </View>
+              </Card>
             );
           })}
           {d.faq.length < MAX_FAQ ? <AddButton label={t`Add a question`} testID="lobby-add-faq" onPress={() => update({ faq: [...d.faq, { question: "", answer: "" }] })} /> : null}
@@ -622,18 +610,17 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
                 );
               })}
             </View>
-            <TextInput
-              accessibilityLabel={t`${colourSheet.label} hex`}
+            <TextField
+              label={t`${colourSheet.label} hex`}
+              hideLabel
+              latin
               value={colourOf(colourSheet.key)}
               onChangeText={(v) => setColour(colourSheet.key, v)}
               maxLength={7}
-                keyboardAppearance={palette.dark ? "dark" : "light"}
-                returnKeyType="done"
+              returnKeyType="done"
               placeholder={t`Automatic`}
-              placeholderTextColor={palette.muted}
               autoCapitalize="none"
               autoCorrect={false}
-              style={{ minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.md, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder, color: palette.fg, fontSize: 16, lineHeight: 20, fontFamily: font, writingDirection: "ltr", textAlign: "left" }}
             />
             <View style={{ flexDirection: "row", justifyContent: "flex-end" }}>
               <SmallButton label={t`Done`} primary testID="lobby-colour-done" onPress={() => setSheet(null)} />

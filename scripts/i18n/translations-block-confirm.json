@@ -1,0 +1,34 @@
+{
+  "Block {who}?": {
+    "ar": "حظر {who}؟",
+    "de": "{who} blockieren?",
+    "es": "¿Bloquear a {who}?",
+    "fr": "Bloquer {who} ?",
+    "ru": "Заблокировать {who}?",
+    "zh-Hans": "屏蔽 {who}？"
+  },
+  "Remove {who} from your friends?": {
+    "ar": "إزالة {who} من أصدقائك؟",
+    "de": "{who} aus deinen Freunden entfernen?",
+    "es": "¿Eliminar a {who} de tus amigos?",
+    "fr": "Retirer {who} de vos amis ?",
+    "ru": "Удалить {who} из друзей?",
+    "zh-Hans": "将 {who} 从好友中移除？"
+  },
+  "You can send them a friend request again later.": {
+    "ar": "يمكنك إرسال طلب صداقة له مرة أخرى لاحقًا.",
+    "de": "Du kannst später wieder eine Freundschaftsanfrage senden.",
+    "es": "Puedes volver a enviarle una solicitud de amistad más tarde.",
+    "fr": "Vous pourrez lui renvoyer une demande d'ami plus tard.",
+    "ru": "Позже вы сможете снова отправить запрос в друзья.",
+    "zh-Hans": "你之后可以再次发送好友请求。"
+  },
+  "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later.": {
+    "ar": "لن يتمكن من مراسلتك أو إرسال طلبات صداقة إليك، وستُخفى رسائله. يمكنك إلغاء الحظر لاحقًا.",
+    "de": "Diese Person kann dir keine Nachrichten oder Freundschaftsanfragen mehr senden, und ihre Nachrichten werden ausgeblendet. Du kannst die Blockierung später aufheben.",
+    "es": "No podrá enviarte mensajes ni solicitudes de amistad, y sus mensajes se ocultarán. Puedes desbloquearle más tarde.",
+    "fr": "Cette personne ne pourra plus vous écrire ni vous envoyer de demandes d'ami, et ses messages seront masqués. Vous pourrez la débloquer plus tard.",
+    "ru": "Этот человек не сможет писать вам и отправлять запросы в друзья, а его сообщения будут скрыты. Позже вы сможете разблокировать его.",
+    "zh-Hans": "对方将无法给你发消息或发送好友请求，其消息也会被隐藏。你之后可以取消屏蔽。"
+  }
+}

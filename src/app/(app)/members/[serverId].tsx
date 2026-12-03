@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { MemberList } from "@/ui/profile/MemberList";
 
 /** A server's members (web member sidebar, a page of its own on a phone) */

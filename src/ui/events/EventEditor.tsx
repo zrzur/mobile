@@ -8,6 +8,9 @@ import { ActivityIndicator, Modal, Platform, Pressable, View } from "react-nativ
 import { type EdgeInsets, SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Chip } from "@/ui/kit/Chip";
+import { CheckBox } from "@/ui/kit/Checkbox";
+import { IconButton } from "@/ui/kit/IconButton";
+import { NoteBox } from "@/ui/kit/States";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
@@ -18,7 +21,8 @@ import { useClient } from "@/client/ClientProvider";
 import { useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton, RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Avatar } from "@/ui/Avatar";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
@@ -80,9 +84,7 @@ function PeoplePicker({ server, label, value, onChange, max, exclude = [], testI
               <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                 {nameOf(id)}
               </AText>
-              <Pressable accessibilityRole="button" accessibilityLabel={t`Remove ${nameOf(id)}`} hitSlop={8} onPress={() => onChange(value.filter((x) => x !== id))} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                <Icon name="x" size="md" color={palette.iconMuted} />
-              </Pressable>
+              <IconButton icon="x" size="md" label={t`Remove ${nameOf(id)}`} onPress={() => onChange(value.filter((x) => x !== id))} />
             </View>
           ))}
         </RowGroup>
@@ -473,12 +475,9 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                 </AText>
               )}
               {clashes.length ? (
-                <View testID="server-event-clash" accessibilityRole="summary" accessibilityLiveRegion="polite" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                  <Icon name="warning" size="md" color={palette.warningText} />
-                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                    {t`At this time there is another event: ${clashNames(clashes)}.`}
-                  </AText>
-                </View>
+                <NoteBox testID="server-event-clash" tone="warning" icon="warning">
+                  {t`At this time there is another event: ${clashNames(clashes)}.`}
+                </NoteBox>
               ) : null}
             </Section>
 
@@ -583,9 +582,7 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                             <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                               {r.name}
                             </AText>
-                            <View style={{ width: 20, height: 20, borderRadius: radius.sm, borderWidth: 1, borderColor: on ? "transparent" : palette.borderStrong, backgroundColor: on ? palette.accent : palette.field, alignItems: "center", justifyContent: "center" }}>
-                              {on ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
-                            </View>
+                            <CheckBox on={on} />
                           </Pressable>
                         );
                       })}
@@ -643,20 +640,10 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
             </Section>
 
             {problem && problem !== "title" ? (
-              <View testID="server-event-problem" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size="menu" color={palette.danger} />
-                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                  {problemText(problem) ?? ""}
-                </AText>
-              </View>
+              <NoteBox testID="server-event-problem">{problemText(problem) ?? ""}</NoteBox>
             ) : null}
             {error ? (
-              <View testID="server-event-error" accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                <Icon name="warning-circle" size="menu" color={palette.danger} />
-                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                  {error}
-                </AText>
-              </View>
+              <NoteBox testID="server-event-error">{error}</NoteBox>
             ) : null}
           </KeyboardScrollView>
           <View style={{ flexDirection: "row", gap: 8, padding: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>

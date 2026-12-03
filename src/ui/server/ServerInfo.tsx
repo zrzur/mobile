@@ -6,11 +6,12 @@ import { type ReactNode, useState } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Card } from "@/ui/kit";
 import { MessageContent } from "@/chat/MessageContent";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet } from "@/ui/profile/ReportFlow";
@@ -20,21 +21,10 @@ import { canOpenServerSettings } from "@/ui/settings/serverSections";
 import { IdentitySheet } from "./IdentitySheet";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 function Row({ icon, title, first, children }: { icon: IconName; title: string; first?: boolean; children?: ReactNode }) {
-  const { palette } = useTheme();
-  return (
-    // the kit GroupRow's metrics: 52 px, 12/16, a 20 px icon in a 24 px slot
-    <View style={{ minHeight: 52, paddingVertical: 4, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: first ? 0 : 1, borderTopColor: palette.divider }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name={icon} size="lg" color={palette.iconNeutral} />
-      </View>
-      <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1, paddingVertical: 8 }}>
-        {title}
-      </AText>
-      {children}
-    </View>
-  );
+  return <ListRow first={first} icon={icon} title={title} end={children} />;
 }
 
 function Value({ children }: { children: string }) {
@@ -97,7 +87,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48, gap: 24 }}>
-        <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
+        <RowGroup>
           {f.banner ? <Image source={{ uri: f.banner }} style={{ width: "100%", aspectRatio: 3 }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors /> : null}
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 16 }}>
             <Avatar url={f.icon} name={f.name} size={48} square />
@@ -113,13 +103,13 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
               </AText>
             </View>
           </View>
-        </View>
+        </RowGroup>
 
         <View style={{ gap: 12 }}>
           <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
             {t`About`}
           </AText>
-          <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+          <Card>
             {f.description ? (
               <MessageContent content={f.description} />
             ) : (
@@ -127,7 +117,7 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
                 {t`No description provided.`}
               </AText>
             )}
-          </View>
+          </Card>
         </View>
 
         <View style={{ gap: 12 }}>

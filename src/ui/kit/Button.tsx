@@ -9,7 +9,7 @@ import { ChromeScale } from "./fontScale";
 import { AText } from "./Text";
 import { PressScale } from "./Press";
 
-export type ButtonVariant = "primary" | "tonal" | "outline" | "danger" | "ghost";
+export type ButtonVariant = "primary" | "tonal" | "outline" | "danger" | "ghost" | "text";
 export type ButtonSize = "lg" | "md" | "sm";
 
 /**
@@ -24,7 +24,9 @@ export type ButtonSize = "lg" | "md" | "sm";
  *   "Change" or "Edit"
  * Variants: primary = accent fill, tonal = raised slate with a hairline,
  * outline = a strong hairline and no fill (web "outlined"), danger =
- * destructive fill, ghost = no fill (pressed tint only).
+ * destructive fill, ghost = no fill (pressed tint only), text = no fill
+ * and accent words (web "text": "Edit", "Show more"). `danger` turns the
+ * words red on the unfilled ones (outline, ghost, text: "Remove").
  */
 export function Button({
   label,
@@ -35,6 +37,8 @@ export function Button({
   status = "ready",
   disabled,
   fill,
+  grow,
+  danger,
   testID,
   accessibilityLabel,
 }: {
@@ -48,6 +52,10 @@ export function Button({
   disabled?: boolean;
   /** stretch to the width of the parent */
   fill?: boolean;
+  /** share a row with its neighbours, one width each (a sheet's Cancel / Save) */
+  grow?: boolean;
+  /** red words on an unfilled button (outline, ghost, text) */
+  danger?: boolean;
   testID?: string;
   accessibilityLabel?: string;
 }) {
@@ -56,9 +64,18 @@ export function Button({
   const busy = status !== "ready";
   const sm = size === "sm";
   const drawn = size === "sm" ? hit.controlSm : size === "md" ? hit.controlMd : hit.control;
-  const padding = size === "sm" ? 12 : 16;
+  const padding = variant === "text" ? (size === "sm" ? 8 : 12) : size === "sm" ? 12 : 16;
+  const unfilled = variant === "outline" || variant === "ghost" || variant === "text";
   const ink =
-    variant === "primary" ? palette.onAccent : variant === "danger" ? palette.onAccent : variant === "ghost" ? palette.fg2 : palette.fg;
+    variant === "primary" || variant === "danger"
+      ? palette.onAccent
+      : danger && unfilled
+        ? palette.danger
+        : variant === "ghost"
+          ? palette.fg2
+          : variant === "text"
+            ? palette.accentText
+            : palette.fg;
   const background = (pressed: boolean) => {
     const down = pressed && !busy && !disabled;
     switch (variant) {
@@ -70,6 +87,7 @@ export function Button({
         return down ? palette.borderStrong : palette.tonal;
       case "outline":
       case "ghost":
+      case "text":
         return down ? palette.navHover : "transparent";
     }
   };
@@ -88,6 +106,7 @@ export function Button({
         minWidth: hit.min,
         justifyContent: "center",
         alignSelf: fill ? "stretch" : "auto",
+        ...(grow ? { flex: 1, minWidth: 0 } : null),
         opacity: disabled ? 0.5 : 1,
       }}
     >
@@ -99,7 +118,7 @@ export function Button({
               paddingHorizontal: padding,
               borderRadius: radius.md,
               borderWidth: 1,
-              borderColor: variant === "tonal" ? palette.tonalBorder : variant === "outline" ? palette.borderStrong : "transparent",
+              borderColor: variant === "tonal" ? palette.tonalBorder : variant === "outline" ? palette.outlineBorder : "transparent",
               backgroundColor: background(pressed),
               flexDirection: "row",
               alignItems: "center",

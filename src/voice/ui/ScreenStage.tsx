@@ -8,10 +8,12 @@ import { useFields } from "@/client/hooks";
 import { DARK } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { PressScale } from "@/ui/kit/Press";
+import { haptics } from "@/ui/kit/haptics";
+import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore, type Tile } from "../call";
 import { tileTint } from "../layout";
@@ -187,7 +189,6 @@ const StripFace = memo(function StripFace({ tile, onPress }: { tile: Tile; onPre
  */
 function FullScreen({ id, name, visible, onClose }: { id: string; name: string; visible: boolean; onClose: () => void }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <Modal
@@ -200,27 +201,19 @@ function FullScreen({ id, name, visible, onClose }: { id: string; name: string; 
     >
       <View testID="voice-screen-full" accessibilityViewIsModal accessibilityLabel={name} style={{ flex: 1, backgroundColor: DARK.frame }}>
         {visible ? <SharedScreen id={id} /> : null}
-        <PressScale
-          testID="voice-screen-full-close"
-          accessibilityRole="button"
-          accessibilityLabel={t`Exit full screen`}
-          haptic="light"
-          scale={0.94}
-          onPress={onClose}
-          style={({ pressed }) => ({
-            position: "absolute",
-            top: insets.top + 8,
-            end: insets.right + 12,
-            width: 44,
-            height: 44,
-            borderRadius: radius.full,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: pressed ? palette.overlayScrimPressed : palette.overlayScrim,
-          })}
-        >
-          <Icon name="arrows-in" size="lg" color={palette.onOverlay} />
-        </PressScale>
+        <View style={{ position: "absolute", top: insets.top + 8, end: insets.right + 12 }}>
+          <IconButton
+            testID="voice-screen-full-close"
+            icon="arrows-in"
+            tone="overlay"
+            shape="round"
+            label={t`Exit full screen`}
+            onPress={() => {
+              haptics.light();
+              onClose();
+            }}
+          />
+        </View>
       </View>
     </Modal>
   );

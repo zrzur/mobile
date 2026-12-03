@@ -2,7 +2,7 @@ import { Plural } from "@lingui/react/macro";
 import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 
 /** Messages from people the reader blocked, folded into one quiet line (web: BlockedMessage) */

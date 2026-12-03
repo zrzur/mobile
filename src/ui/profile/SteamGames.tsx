@@ -14,8 +14,8 @@ import { openLink } from "@/chat/overlays";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
-import { Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 

@@ -9,20 +9,19 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, Card, Loading } from "@/ui/kit";
 
 import { DateMark } from "./EventCard";
 import { eventTimes, isInvitationCode, isSharePath } from "./eventFormat";
 import { acceptEventInvitation, type EventLinkPreview, fetchEventLink } from "./eventsStore";
-import { radius } from "@/theme/tokens";
 
 const goEvent = (server: string, event: string) => router.replace({ pathname: "/event/[id]", params: { id: event, server } });
 
@@ -57,11 +56,6 @@ function Gone({ title, text }: { title: string; text: string }) {
       </View>
     </>
   );
-}
-
-function Waiting() {
-  const { palette } = useTheme();
-  return <ActivityIndicator color={palette.muted} />;
 }
 
 /** A share link */
@@ -103,13 +97,13 @@ export function EventLinkScreen({ path }: { path: string }) {
   if (!preview)
     return (
       <Frame testID="event-link-page">
-        <Waiting />
+        <Loading />
       </Frame>
     );
   const quiet = preview.status === "Cancelled" || preview.status === "Completed";
   return (
     <Frame testID="event-link-page">
-      <View testID="event-link-ticket" style={{ flexDirection: "row", gap: 16, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "flex-start" }}>
+      <Card testID="event-link-ticket" gap={16} style={{ flexDirection: "row", alignItems: "flex-start" }}>
         <DateMark startsAt={preview.starts_at} quiet={quiet} />
         <View style={{ flex: 1, gap: 6, minWidth: 0 }}>
           <AText autoDir variant="small" weight="semibold" color={palette.fg2}>
@@ -134,7 +128,7 @@ export function EventLinkScreen({ path }: { path: string }) {
             </AText>
           ) : null}
         </View>
-      </View>
+      </Card>
       <AText variant="smallLoose" color={palette.fg2}>
         {t`Members of the server see the whole event and can answer it.`}
       </AText>
@@ -171,7 +165,7 @@ export function EventInvitationScreen({ code }: { code: string }) {
       ) : problem === "gone" ? (
         <Gone title={t`This invitation no longer works`} text={t`It ran out or was taken away. Ask the organiser for a new one.`} />
       ) : (
-        <Waiting />
+        <Loading />
       )}
     </Frame>
   );

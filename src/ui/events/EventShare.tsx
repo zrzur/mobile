@@ -9,16 +9,19 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
+import { NoteBox } from "@/ui/kit/States";
 import { copyToClipboard } from "@/ui/kit/share";
 import { ControlRow, Toggle } from "@/ui/settings/parts";
-import { PickerSheet, RowTool, SelectField } from "@/ui/settings/server/controls";
+import { RowTool } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 
 import { shareLink } from "./eventFormat";
 import { INVITATION_EXPIRES, INVITATION_USES, invitationBody, invitationLink, MAX_INVITATIONS, typedLinkName } from "./eventOrganiser";
 import { createInvitation, deleteInvitation, fetchInvitations, removeEventLink, setEventLink } from "./eventsStore";
-import { InfoRow, Panel, Problem, Section } from "./parts";
+import { InfoRow, Panel, Section } from "./parts";
 import type { EventInvitation, ServerEvent } from "./types";
 
 /** Where the short links live: the invite address, else zrzur.cc (web linkBase) */
@@ -113,7 +116,7 @@ export function EventShare({ event, serverId }: { event: ServerEvent; serverId: 
                 </AText>
                 <Button size="sm" variant="ghost" icon="copy" label={copied === "link" ? t`Copied` : t({ message: "Copy", context: "scheduled events" })} onPress={() => copy("link", shareLink(base, link))} testID="event-link-copy" />
               </View>
-              {copied === "failed:link" ? <Problem text={t`The link could not be copied. Select it and copy it.`} /> : null}
+              {copied === "failed:link" ? <NoteBox tone="danger" inline>{t`The link could not be copied. Select it and copy it.`}</NoteBox> : null}
               <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
                 <View style={{ flex: 1 }}>
                   <TextField testID="event-link-name" label={t`Name in the link`} maxLength={40} value={typed} onChangeText={setName} autoCapitalize="none" autoCorrect={false} />
@@ -244,7 +247,11 @@ export function EventShare({ event, serverId }: { event: ServerEvent; serverId: 
         </Section>
       ) : null}
 
-      <Problem text={error} />
+      {error ? (
+        <NoteBox tone="danger" inline>
+          {error}
+        </NoteBox>
+      ) : null}
 
     </View>
   );

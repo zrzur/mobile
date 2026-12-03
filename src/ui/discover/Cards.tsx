@@ -8,7 +8,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { type IconName } from "@/ui/Icon";
 import { fileUrl } from "@/ui/invite/media";
-import { AText, Icon, PressableRow, Sheet, Skeleton } from "@/ui/kit";
+import { AText, Icon, PressableRow, Sheet, SheetHeader, Skeleton } from "@/ui/kit";
 import { BadgeMark, BotLabel, Gradient } from "@/ui/profile/parts";
 import { mixColours } from "@/ui/profile/theme";
 
@@ -69,9 +69,7 @@ export function AdLabel({ kind, name }: { kind: DiscoverKind; name: string }) {
         </AText>
       </Pressable>
       <Sheet visible={open} onClose={() => setOpen(false)} testID="ad-note">
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {t`Why am I seeing this?`}
-        </AText>
+        <SheetHeader title={t`Why am I seeing this?`} />
         <AText variant="body" color={palette.fg2}>
           {kind === "bots" ? (
             <Trans>

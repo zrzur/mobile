@@ -4,10 +4,11 @@ import * as WebBrowser from "expo-web-browser";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
@@ -281,15 +282,6 @@ function Footer({ note, children }: { note: string; children: ReactNode }) {
   );
 }
 
-function Card({ testID, children }: { testID: string; children: ReactNode }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
-      {children}
-    </View>
-  );
-}
-
 /** Not linked yet: what linking shows, then the consent step */
 function ConnectCard({ service, available, onLinked }: { service: ServiceId; available: boolean; onLinked: () => Promise<void> }) {
   const { t } = useLingui();
@@ -329,7 +321,7 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
 
   return (
     <SettingsSection title={name}>
-      <Card testID={`connect-card-${service}`}>
+      <Card padding={0} gap={0} testID={`connect-card-${service}`}>
         <AccountRow
           service={service}
           title={steam ? t`Connect Steam` : t`Not linked`}
@@ -475,7 +467,7 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
 
   return (
     <SettingsSection title={name} aside={<Status on={onProfile(account, now)} />}>
-      <Card testID={`linked-card-${service}`}>
+      <Card padding={0} gap={0} testID={`linked-card-${service}`}>
         <AccountRow
           service={service}
           title={title}

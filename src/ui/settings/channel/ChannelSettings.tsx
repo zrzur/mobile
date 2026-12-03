@@ -7,7 +7,7 @@ import { Fragment, type ReactNode, useState } from "react";
 import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { useSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { useWide } from "@/ui/app/useWide";

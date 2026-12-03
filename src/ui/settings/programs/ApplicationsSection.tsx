@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useState } from "react";
 import { View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit/Layout";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -168,9 +169,7 @@ function AppealSheet({ application, onClose, onSent }: { application: BadgeAppli
 
   return (
     <Sheet visible onClose={onClose} dismissible={!busy && !text.trim()} testID="application-appeal">
-      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-        {t`Appeal the decision`}
-      </AText>
+      <SheetHeader title={t`Appeal the decision`} />
       <AText variant="smallLoose" color={palette.fg2}>
         {t`You can appeal once. Say what the team missed or what changed; a person reads it.`}
       </AText>

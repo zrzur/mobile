@@ -3,7 +3,6 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Pressable, Text, type TextInputInstance, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
 
 import { useAuth } from "@/auth/AuthProvider";
 import { Captcha, type CaptchaHandle } from "@/auth/Captcha";
@@ -14,10 +13,11 @@ import { checkConsent, checkEmail, checkLength } from "@/auth/validate";
 import { API_URL, type InstanceConfig, fetchInstanceConfig } from "@/lib/apiUrl";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AuthPage, useIsPhone } from "@/ui/auth/AuthPage";
-import { AText, AuthButton, ErrorBox, FlowActions, FlowTitle, TextField } from "@/ui/auth/parts";
+import { AuthButton, ErrorBox, FlowActions, FlowTitle, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
+import { CheckBox } from "@/ui/kit/Checkbox";
 import { openExternal } from "@/ui/kit/openLink";
 import { fontFamily } from "@/theme/fonts";
-import { radius } from "@/theme/tokens";
 
 /**
  * A link inside the consent line (web: SignUpConsent <a>): link colour,
@@ -157,24 +157,7 @@ export default function SignUp() {
             hitSlop={12}
             style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}
           >
-            <View
-              style={{
-                width: 20,
-                height: 20,
-                borderRadius: radius.sm,
-                borderWidth: 1,
-                borderColor: checks.consent ? palette.danger : accepted ? "transparent" : palette.borderStrong,
-                backgroundColor: accepted ? palette.accent : palette.field,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {accepted ? (
-                <Svg width={12} height={12} viewBox="0 0 12 12">
-                  <Path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke={palette.onAccent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-                </Svg>
-              ) : null}
-            </View>
+            <CheckBox on={accepted} invalid={!!checks.consent} />
             <AText variant="label" color={palette.fg2} style={{ flex: 1 }}>
               <Trans>
                 I accept the <ConsentLink url="https://zrzur.com/legal/terms">Terms of Service</ConsentLink> and the{" "}

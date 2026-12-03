@@ -6,8 +6,8 @@ import { AccessibilityInfo, type NativeScrollEvent, type NativeSyntheticEvent, P
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SearchField } from "@/ui/app/parts";
-import { Button } from "@/ui/kit";
-import { Icon, type IconName } from "@/ui/Icon";
+import { Button, EmptyState, IconButton } from "@/ui/kit";
+import { Icon } from "@/ui/Icon";
 
 import {
   GIF_URL,
@@ -39,28 +39,6 @@ function useGifToken() {
   } catch {
     return undefined;
   }
-}
-
-function PickerState({ icon, title, children, action }: { icon: IconName; title: string; children: string; action?: { label: string; onPress: () => void } }) {
-  const { palette } = useTheme();
-  return (
-    <View accessibilityRole="text" accessibilityLiveRegion="polite" style={{ minHeight: 140, alignItems: "center", justifyContent: "center", gap: 12, paddingVertical: 16, paddingHorizontal: 16 }}>
-      <View style={{ width: 48, height: 48, borderRadius: radius.card, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
-        <Icon name={icon} size="hero" color={palette.muted} />
-      </View>
-      <RText variant="bodyLarge" weight="bold" color={palette.fg} style={{ textAlign: "center" }}>
-        {title}
-      </RText>
-      <RText variant="smallLoose" color={palette.muted} style={{ textAlign: "center", maxWidth: 290 }}>
-        {children}
-      </RText>
-      {action ? (
-        <View style={{ marginTop: 4 }}>
-          <Button label={action.label} onPress={action.onPress} />
-        </View>
-      ) : null}
-    </View>
-  );
 }
 
 function CategoryTile({ label, image, width, trending, onPress }: { label: ReactNode; image?: string; width: number; trending?: boolean; onPress: () => void }) {
@@ -260,9 +238,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
   let body: ReactNode;
   if (!enabled) {
     body = (
-      <PickerState icon="gif" title={t`GIFs aren't available yet`}>
-        {t`You can still send emoji in the meantime.`}
-      </PickerState>
+      <EmptyState icon="gif" title={t`GIFs aren't available yet`} text={t`You can still send emoji in the meantime.`} />
     );
   } else if (loading) {
     body = (
@@ -274,9 +250,13 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     );
   } else if (failed) {
     body = (
-      <PickerState icon="arrow-clockwise" title={t`Couldn't load GIFs`} action={{ label: t`Try again`, onPress: () => setNonce((n) => n + 1) }}>
-        {t`The GIF service couldn't be reached. Please try again.`}
-      </PickerState>
+      <EmptyState
+        alert
+        icon="arrow-clockwise"
+        title={t`Couldn't load GIFs`}
+        text={t`The GIF service couldn't be reached. Please try again.`}
+        action={<Button label={t`Try again`} onPress={() => setNonce((n) => n + 1)} />}
+      />
     );
   } else if (browsing) {
     body = (
@@ -299,9 +279,7 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     );
   } else if (!gifs.length) {
     body = (
-      <PickerState icon="magnifying-glass" title={t`No GIFs found`} action={{ label: t`Browse categories`, onPress: reset }}>
-        {t`Try a different word or explore the categories.`}
-      </PickerState>
+      <EmptyState icon="magnifying-glass" title={t`No GIFs found`} text={t`Try a different word or explore the categories.`} action={<Button label={t`Browse categories`} onPress={reset} />} />
     );
   } else {
     body = (
@@ -325,14 +303,9 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
       <View accessibilityLabel={t`GIF picker`} style={{ flex: 1 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
           {!browsing ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t`Back to categories`}
-              onPress={reset}
-              style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", marginStart: -8 }}
-            >
-              <Icon name="arrow-left" size="menu" color={palette.fg2} />
-            </Pressable>
+            <View style={{ marginStart: -8 }}>
+              <IconButton icon="arrow-left" size="menu" color={palette.fg2} label={t`Back to categories`} onPress={reset} />
+            </View>
           ) : null}
           <SearchField testID="gif-search" value={filter} onChange={type} placeholder={t`Search KLIPY`} />
         </View>

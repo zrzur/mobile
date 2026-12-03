@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 
+import { Card } from "@/ui/kit/Layout";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
 import { Icon } from "@/ui/Icon";
 import { AText } from "@/ui/kit/Text";
 
@@ -23,7 +23,7 @@ export function ProgramChecklist({ program, eligibility }: { program: ProgramId;
   const until = eligibility.blocked_until ? words.date(eligibility.blocked_until) : "";
   return (
     <View style={{ gap: 8 }}>
-      <View accessibilityRole="list" style={{ borderRadius: radius.lg, backgroundColor: palette.field, paddingVertical: 4 }}>
+      <Card accessibilityRole="list" padding={0} gap={0} style={{ paddingVertical: 4 }}>
         {eligibility.checks.map((line, i) => {
           const person = line.met === undefined;
           const colour = person ? palette.iconMuted : line.met ? palette.onlineText : palette.danger;
@@ -43,7 +43,7 @@ export function ProgramChecklist({ program, eligibility }: { program: ProgramId;
             </View>
           );
         })}
-      </View>
+      </Card>
       {blocked ? (
         <AText variant="small" color={palette.danger} accessibilityRole="alert" testID="program-blocked">
           {blocked}

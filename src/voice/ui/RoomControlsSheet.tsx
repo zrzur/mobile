@@ -1,22 +1,25 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useEffect, useRef, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 
+import { ListHeading, SheetHeader } from "@/ui/kit";
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
+import { type IconName } from "@/ui/Icon";
+import { IconButton } from "@/ui/kit/IconButton";
 import { ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { ROOM_LIMIT_MAX, type RoomInfo, stepLimit } from "../logic";
 import { canLetIn, type FoundState, foundState, isRoomMuted, type RoomChannel, roomActions, roomGuests, roomRemoved, roomRole } from "../roomAccess";
-import { Note, PillButton, SheetTitle } from "./parts";
+import { Note, PillButton } from "./parts";
 import { radius } from "@/theme/tokens";
 
 /** People shown for one search (web RoomControlsPanel RESULTS) */
@@ -163,7 +166,7 @@ export function RoomControlsSheet({
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="room-controls-sheet">
-      <SheetTitle>{role === "moderator" ? t`Moderate room` : t`Your room`}</SheetTitle>
+      <SheetHeader title={role === "moderator" ? t`Moderate room` : t`Your room`} />
       {role === "moderator" ? (
         <Note>{t`You are moderating ${nameOf(owner ?? "")}'s room.`}</Note>
       ) : (
@@ -224,7 +227,7 @@ export function RoomControlsSheet({
 
       {inside.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`In the room`}</GroupTitle>
+          <ListHeading title={t`In the room`} />
           {inside.map((id) => (
             <Person key={id} testID={`room-person-${id}`} name={nameOf(id)} tags={[...(id === owner ? [t`Owner`] : []), ...(muted.has(id) ? [t`Muted here`] : [])]}>
               {id !== owner ? (
@@ -264,7 +267,7 @@ export function RoomControlsSheet({
       ) : null}
 
       <View style={{ gap: 6 }}>
-        <GroupTitle>{t`Let someone in`}</GroupTitle>
+        <ListHeading title={t`Let someone in`} />
         <TextInput
           testID="room-find"
           value={query}
@@ -302,7 +305,7 @@ export function RoomControlsSheet({
 
       {guests.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`People you let in`}</GroupTitle>
+          <ListHeading title={t`People you let in`} />
           {guests.map((id) => (
             <Person key={id} name={nameOf(id)}>
               <PillButton label={t`Take back`} disabled={pending} testID={`room-guest-remove-${id}`} onPress={() => void run(() => actions.takeBack(id))} />
@@ -313,7 +316,7 @@ export function RoomControlsSheet({
 
       {removed.length ? (
         <View style={{ gap: 6 }}>
-          <GroupTitle>{t`Removed from the room`}</GroupTitle>
+          <ListHeading title={t`Removed from the room`} />
           {removed.map((id) => (
             <Person key={id} name={nameOf(id)}>
               <PillButton label={t`Let in again`} disabled={pending} testID={`room-removed-let-in-${id}`} onPress={() => letIn(id)} />
@@ -347,38 +350,8 @@ function foundTag(state: FoundState, t: ReturnType<typeof useLingui>["t"]): stri
   }
 }
 
-function GroupTitle({ children }: { children: string }) {
-  const { palette } = useTheme();
-  return (
-    <AText variant="small" weight="semibold" color={palette.muted} accessibilityRole="header">
-      {children}
-    </AText>
-  );
-}
-
 function IconAction({ icon, label, onPress, disabled, selected, danger, testID }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean; selected?: boolean; danger?: boolean; testID: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled, selected: !!selected }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        width: 44,
-        height: 44,
-        borderRadius: radius.card,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: pressed ? palette.tonalHover : palette.tonal,
-        opacity: disabled ? 0.4 : 1,
-      })}
-    >
-      <Icon name={icon} size="menu" color={danger || selected ? palette.danger : palette.fg} />
-    </Pressable>
-  );
+  return <IconButton testID={testID} icon={icon} size="menu" tone="tonal" box={44} active={!!selected} danger={danger || selected} disabled={disabled} label={label} onPress={onPress} />;
 }
 
 function Person({ name, tags = [], testID, children }: { name: string; tags?: string[]; testID?: string; children?: React.ReactNode }) {
@@ -401,26 +374,5 @@ function Person({ name, tags = [], testID, children }: { name: string; tags?: st
 }
 
 function Step({ icon, label, onPress, disabled, testID }: { icon: "minus" | "plus"; label: string; onPress: () => void; disabled?: boolean; testID: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        width: 44,
-        height: 44,
-        borderRadius: radius.card,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: pressed ? palette.tonalHover : palette.tonal,
-        opacity: disabled ? 0.4 : 1,
-      })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg} />
-    </Pressable>
-  );
+  return <IconButton testID={testID} icon={icon} size="menu" tone="tonal" box={44} disabled={disabled} label={label} onPress={onPress} />;
 }

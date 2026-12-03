@@ -1,17 +1,19 @@
-import { useLingui } from "@lingui/react/macro";
+
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
-import { Icon, type IconName } from "@/ui/Icon";
+import { AText } from "@/ui/kit/Text";
+import { type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { ChromeScale } from "@/ui/kit/fontScale";
+import { Checkbox } from "@/ui/kit/Checkbox";
 
-import { Tabs } from "./userParts";
+import { Tabs } from "@/ui/kit/Tabs";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
+import { Pill as KitPill } from "@/ui/kit/Pill";
+import { LoadError as KitLoadError, Loading as KitLoading } from "@/ui/kit/States";
 
 /**
  * Small pieces shared by the Profile, Sessions, Connections, Connected apps
@@ -20,40 +22,12 @@ import { radius } from "@/theme/tokens";
 
 /** A page's list loading (web: a row saying it loads, no placeholder blocks) */
 export function Loading({ testID }: { testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="progressbar" accessibilityLabel={t`Loading…`} style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <ActivityIndicator size="small" color={palette.iconNeutral} />
-      </View>
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {t`Loading…`}
-      </AText>
-    </View>
-  );
+  return <KitLoading testID={testID} />;
 }
 
 /** Web danger row: what failed in red, the server's words under it, Try again at the end */
 export function LoadError({ title, error, onRetry, testID }: { title: string; error: unknown; onRetry: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  return (
-    <View testID={testID} accessibilityRole="alert" style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}>
-      <View style={{ width: 24, alignItems: "center" }}>
-        <Icon name="warning-circle" size="lg" color={palette.danger} />
-      </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 }}>
-        <AText variant="label" weight="medium" color={palette.danger}>
-          {title}
-        </AText>
-        <AText variant="small" color={palette.muted}>
-          {describeError(error)}
-        </AText>
-      </View>
-      <Button label={t`Try again`} onPress={onRetry} variant="tonal" size="sm" icon="arrow-clockwise" testID={testID ? `${testID}-retry` : undefined} />
-    </View>
-  );
+  return <KitLoadError text={title} detail={describeError(error)} onRetry={onRetry} testID={testID} />;
 }
 
 /** Outlined sm button (web variant "outlined") */
@@ -76,45 +50,7 @@ export function OutlinedButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  const { palette } = useTheme();
-  const colour = danger ? palette.danger : palette.fg;
-  // the kit Button has no outlined variant: same metrics here (a 36 px face in a 44 px tap box)
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
-      disabled={disabled || busy}
-      onPress={onPress}
-      style={{ minHeight: 44, minWidth: 44, justifyContent: "center", opacity: disabled ? 0.5 : 1 }}
-    >
-      {({ pressed }) => (
-        <ChromeScale>
-          <View
-            style={{
-              minHeight: 36,
-              paddingHorizontal: 12,
-              borderRadius: radius.md,
-              borderWidth: 1,
-              borderColor: palette.outlineBorder,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              backgroundColor: pressed && !disabled && !busy ? palette.navHover : "transparent",
-              transform: [{ scale: pressed && !disabled && !busy ? 0.98 : 1 }],
-            }}
-          >
-            {busy ? <ActivityIndicator size={16} color={colour} /> : icon ? <Icon name={icon} size="md" color={colour} /> : null}
-            <AText variant="label" weight="semibold" color={colour} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {label}
-            </AText>
-          </View>
-        </ChromeScale>
-      )}
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} variant="outline" size="sm" danger={danger} icon={icon} disabled={disabled} status={busy ? "submitting" : "ready"} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /** Text sm button (web variant "text") */
@@ -135,35 +71,7 @@ export function TextButton({
   testID?: string;
   accessibilityLabel?: string;
 }) {
-  const { palette } = useTheme();
-  const colour = danger ? palette.danger : palette.accentText;
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: !!disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        minWidth: 44,
-        paddingHorizontal: 8,
-        borderRadius: radius.md,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 8,
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      {icon ? <Icon name={icon} size="md" color={colour} /> : null}
-      <AText variant="label" weight="semibold" color={colour}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} variant="text" size="sm" danger={danger} icon={icon} disabled={disabled} testID={testID} accessibilityLabel={accessibilityLabel} />;
 }
 
 /** Danger-filled sm button (web variant "error") */
@@ -173,24 +81,7 @@ export function DangerButton({ label, onPress, disabled, testID }: { label: stri
 
 /** A small status pill next to a title (web SettingsStatus): a 6 px dot and the word on a soft tint of its colour */
 export function Pill({ label, tone = "neutral" }: { label: string; tone?: "neutral" | "success" | "accent" | "danger" }) {
-  const { palette } = useTheme();
-  const colour = tone === "success" ? palette.onlineText : tone === "accent" ? palette.accentText : tone === "danger" ? palette.danger : palette.fg;
-  return (
-    <View style={{ height: 20, paddingHorizontal: 8, borderRadius: radius.full, backgroundColor: tint(colour, tone === "neutral" ? 0.07 : 0.12), alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6 }}>
-      <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: colour }} />
-      <AText variant="caption" weight="semibold" color={colour}>
-        {label}
-      </AText>
-    </View>
-  );
-}
-
-/** A #RRGGBB colour at an opacity (other forms are returned as they are) */
-function tint(hex: string, alpha: number): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  return <KitPill label={label} tone={tone} />;
 }
 
 /** Muted small text (notes, footers) */
@@ -208,72 +99,9 @@ export function TabsBar<T extends string>(props: { label: string; tabs: { id: T;
   return <Tabs {...props} />;
 }
 
-/** A tick box row: the whole row is the 44 px target */
-export function CheckRow({
-  checked,
-  onChange,
-  label,
-  children,
-  disabled,
-  first,
-  compact,
-  testID,
-}: {
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-  label: string;
-  children: ReactNode;
-  disabled?: boolean;
-  first?: boolean;
-  /** a box and its text inside a padded panel: no row padding or line (web Checkbox) */
-  compact?: boolean;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="checkbox"
-      accessibilityLabel={label}
-      accessibilityState={{ checked, disabled: !!disabled }}
-      aria-checked={checked}
-      disabled={disabled}
-      onPress={() => onChange(!checked)}
-      style={({ pressed }) => ({
-        minHeight: compact ? 44 : 52,
-        paddingVertical: compact ? 4 : 12,
-        paddingHorizontal: compact ? 0 : 16,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: compact ? 10 : 12,
-        opacity: disabled ? 0.5 : 1,
-        borderTopWidth: first || compact ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-        borderRadius: compact ? radius.xs : 0,
-        backgroundColor: pressed && !compact ? palette.navSelected : "transparent",
-      })}
-    >
-      <View
-        style={{
-          width: 20,
-          height: 20,
-          borderRadius: radius.xs,
-          borderWidth: 2,
-          borderColor: checked ? palette.accent : palette.borderStrong,
-          backgroundColor: checked ? palette.accent : "transparent",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        {checked ? (
-          <Svg width={12} height={12} viewBox="0 0 12 12">
-            <Path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke={palette.onAccent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
-          </Svg>
-        ) : null}
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>{children}</View>
-    </Pressable>
-  );
+/** A tick box row: the kit Checkbox (the whole row is the target) */
+export function CheckRow(props: { checked: boolean; onChange: (checked: boolean) => void; label: string; children: ReactNode; disabled?: boolean; first?: boolean; compact?: boolean; testID?: string }) {
+  return <Checkbox {...props} />;
 }
 
 /** A tappable row with a title, a line under it and a caret (web navigational SettingsRow) */
@@ -299,60 +127,26 @@ export function NavRow({
   expanded?: boolean;
   testID?: string;
 }) {
-  const { palette } = useTheme();
   return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
+    <ListRow
+      first={first}
+      icon={icon}
+      leading={leading}
+      title={title}
+      titleLines={1}
+      description={description}
+      danger={danger}
+      chevron={expanded === undefined ? true : expanded ? "up" : "down"}
       accessibilityState={expanded === undefined ? undefined : { expanded }}
       onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 52,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.borderSubtle,
-        backgroundColor: pressed ? palette.navSelected : "transparent",
-      })}
-    >
-      {leading ?? (icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} />
-        </View>
-      ) : null)}
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="label" weight="medium" color={danger ? palette.danger : palette.fg} numberOfLines={1}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      <Icon name={expanded === undefined ? "caret-right" : expanded ? "caret-up" : "caret-down"} size="md" color={palette.iconMuted} />
-    </Pressable>
+      testID={testID}
+    />
   );
 }
 
 /** The empty line inside a row group ("No other device is signed in.") */
 export function EmptyRow({ children, icon }: { children: string; icon?: IconName }) {
-  const { palette } = useTheme();
-  return (
-    <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
-      {icon ? (
-        <View style={{ width: 24, alignItems: "center" }}>
-          <Icon name={icon} size="lg" color={palette.iconNeutral} />
-        </View>
-      ) : null}
-      <AText variant="label" weight="medium" color={palette.fg2} style={{ flex: 1 }}>
-        {children}
-      </AText>
-    </View>
-  );
+  return <ListRow first icon={icon} title={children} quiet />;
 }
 
 /**

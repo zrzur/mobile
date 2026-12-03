@@ -15,10 +15,10 @@ import { AuthButton, BackButton, ErrorBox } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { DateText } from "@/ui/discover/DateText";
 import { ulidTime } from "@/ui/discover/logic";
-import { AText, Icon, type IconName, KeyboardFooter, ScreenHeader, Skeleton } from "@/ui/kit";
+import { AText, Card, Divider, Icon, type IconName, KeyboardFooter, ScreenHeader, Skeleton } from "@/ui/kit";
 import { BotLabel } from "@/ui/profile/parts";
 import { authorizeBody, type LinkParams, linkValue, permissionList, previewQuery, redirectHost } from "@/ui/settings/oauth";
-import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { usePermissionNames, useScopeText } from "@/ui/settings/user/oauthScopes";
 
 type Preview = API.AuthorizationPreview;
@@ -194,7 +194,7 @@ export default function OAuthConsent() {
           </AText>
         </View>
 
-        <View style={{ gap: 12, padding: 16, borderRadius: radius.lg, backgroundColor: palette.field }}>
+        <Card>
           <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`This will allow it to:`}
           </AText>
@@ -216,7 +216,7 @@ export default function OAuthConsent() {
 
           {installs ? (
             <>
-              <View style={{ height: 1, backgroundColor: palette.divider }} />
+              <Divider />
               <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
                 {t`Add to server`}
               </AText>
@@ -247,7 +247,7 @@ export default function OAuthConsent() {
             </>
           ) : null}
 
-          <View style={{ height: 1, backgroundColor: palette.divider }} />
+          <Divider />
           <View style={{ gap: 8 }}>
             <Line small icon="shield-check" color={palette.muted}>
               {preview.verified ? t`Zrzur verified who runs this bot.` : t`This bot is not verified by Zrzur.`}
@@ -267,7 +267,7 @@ export default function OAuthConsent() {
               </View>
             ) : null}
           </View>
-        </View>
+        </Card>
         {error ? <ErrorBox message={error} /> : null}
       </ScrollView>
       <KeyboardFooter style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>

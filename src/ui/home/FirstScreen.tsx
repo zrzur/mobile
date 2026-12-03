@@ -3,6 +3,7 @@ import { router } from "expo-router";
 import { useCallback } from "react";
 import { View } from "react-native";
 
+import { Divider, RowGroup } from "@/ui/kit";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
@@ -93,13 +94,13 @@ export function FirstScreen({ onAddFriend }: { onAddFriend: () => void }) {
         </View>
       </View>
       <Button testID="home-create-server" icon="plus" label={t`Create your server`} onPress={() => router.push("/add-server")} fill />
-      <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
+      <RowGroup>
         <Way testID="home-join-invite" icon="link" title={t`Join with an invite`} line={t`A friend sent you a link? Paste it here.`} onPress={() => router.push("/add-server")} />
-        <View style={{ height: 1, backgroundColor: palette.divider }} />
+        <Divider />
         <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />
-        <View style={{ height: 1, backgroundColor: palette.divider }} />
+        <Divider />
         <Way testID="home-add-friend" icon="user-plus" title={t`Add a friend`} line={t`Send a request by username.`} onPress={onAddFriend} />
-      </View>
+      </RowGroup>
     </View>
   );
 }

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Divider } from "@/ui/kit";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -27,7 +28,7 @@ import { useHistory } from "@/chat/useHistory";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { TextButton } from "@/ui/search/parts";
 import { Icon } from "@/ui/Icon";
@@ -278,12 +279,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                 }
                 if (item.kind === "date") {
                   return (
-                    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-                      <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                      <AText variant="caption" weight="semibold" color={palette.muted}>
-                        {longDate(new Date(item.at), i18n.locale)}
-                      </AText>
-                      <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
+                    <View style={{ marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
+                      <Divider label={longDate(new Date(item.at), i18n.locale)} />
                     </View>
                   );
                 }

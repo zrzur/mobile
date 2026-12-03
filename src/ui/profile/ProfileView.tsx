@@ -11,7 +11,7 @@ import { describeError } from "@/auth/errorText";
 import { useFields } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { PressScale } from "@/ui/kit/Press";

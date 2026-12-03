@@ -9,7 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 import { EmojiPicker } from "@/ui/emoji/EmojiPicker";
-import { Button, Icon } from "@/ui/kit";
+import { Button, Icon, IconButton } from "@/ui/kit";
 import { PressScale } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { TagEmoji } from "@/ui/threads/StartThreadSheet";
@@ -123,26 +123,9 @@ export function ForumTags({ channel, onBack, backLabel }: { channel: Channel; on
                     />
                   </View>
                   {tag.emoji ? (
-                    <PressScale
-                      accessibilityRole="button"
-                      accessibilityLabel={t`Remove the emoji`}
-                      onPress={() => change(tag.id, { emoji: undefined })}
-                      scale={0.94}
-                      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-                    >
-                      <Icon name="x" size="md" color={palette.iconNeutral} />
-                    </PressScale>
+                    <IconButton icon="x" size="md" color={palette.iconNeutral} label={t`Remove the emoji`} onPress={() => change(tag.id, { emoji: undefined })} />
                   ) : null}
-                  <PressScale
-                    accessibilityRole="button"
-                    accessibilityLabel={t`Remove tag ${tag.name}`}
-                    onPress={() => setRemoving(tag.id)}
-                    scale={0.94}
-                    testID={`forum-tag-trash-${index}`}
-                    style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-                  >
-                    <Icon name="trash" size="menu" color={palette.danger} />
-                  </PressScale>
+                  <IconButton testID={`forum-tag-trash-${index}`} icon="trash" size="menu" danger label={t`Remove tag ${tag.name}`} onPress={() => setRemoving(tag.id)} />
                 </View>
               )}
             </View>

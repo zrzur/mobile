@@ -3,6 +3,7 @@ import type { Message } from "@zrzur/sdk/solid";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -94,9 +95,7 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
   return (
     <RichSheet visible={visible} onClose={onClose} testID="who-reacted-sheet">
       <View style={{ paddingHorizontal: 16, gap: 12, flexShrink: 1 }}>
-        <RText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {t`Reactions`}
-        </RText>
+        <SheetHeader title={t`Reactions`} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="tablist" contentContainerStyle={{ gap: 8 }} style={{ flexGrow: 0 }}>
           {groups.map((g) => {
             const on = g.emoji === group?.emoji;

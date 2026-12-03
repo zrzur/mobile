@@ -2,16 +2,17 @@ import { useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import { View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { PressableRow } from "@/ui/kit/Press";
 
 import { call, callStore } from "../call";
 import type { OutputRoute } from "../logic";
 import { useStore } from "../store";
-import { SheetTitle } from "./parts";
 import { useVoiceText } from "./text";
 
 export const ROUTE_ICON: Record<OutputRoute, IconName> = {
@@ -35,7 +36,7 @@ export function OutputSheet({ visible, onClose }: { visible: boolean; onClose: (
 
   return (
     <Sheet visible={visible} onClose={onClose} testID="output-sheet">
-      <SheetTitle>{t`Sound output`}</SheetTitle>
+      <SheetHeader title={t`Sound output`} />
       <View style={{ paddingBottom: 8 }}>
         <RowGroup>
           {outputs.map((route, index) => {

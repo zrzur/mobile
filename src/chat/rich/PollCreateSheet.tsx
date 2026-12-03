@@ -8,12 +8,12 @@ import { describeError } from "@/auth/errorText";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { TextField } from "@/ui/auth/parts";
-import { AText, Button, inputDirStyle, ParagraphText } from "@/ui/kit";
-import { Choices, Toggle } from "@/ui/settings/parts";
+import { AText, Button, Card, IconButton, inputDirStyle, ListHeading, NoteBox, ParagraphText, ReorderList, Select, Sheet, SheetHeader } from "@/ui/kit";
+import { Toggle } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
 import { FormScope, keyboardScrollProps, useRevealInScroll } from "@/ui/kit/keyboard";
 
-import { BOX_RADIUS, RADIUS_SM, RText, RichSheet, SheetButton } from "./parts";
+import { RADIUS_SM, RText, RichSheet, SheetButton } from "./parts";
 import {
   ANSWERS_MAX,
   ANSWER_MAX,
@@ -61,9 +61,8 @@ export function PollCreateSheet({
   const [error, setError] = useState<string>();
   const [sending, setSending] = useState(false);
   const [tried, setTried] = useState(false);
+  // the answer whose emoji is being chosen (in a sheet from the bottom)
   const [emojiFor, setEmojiFor] = useState<string>();
-  const [menuFor, setMenuFor] = useState<string>();
-  const [choosing, setChoosing] = useState(false);
   const [focusKey, setFocusKey] = useState<string>();
   const key = useRef(randomUUID());
   // the focused field scrolls into view above the keyboard; Return on the question goes to answer 1
@@ -151,17 +150,7 @@ export function PollCreateSheet({
     <RichSheet visible={visible} onClose={close} dismissable={!dirty && !sending} testID="create-poll">
       <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={32} {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
         <FormScope reveal={reveal}>
-        <View style={{ gap: 4 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Icon name="list-checks" size="xl" color={palette.accentText} />
-            <RText variant="subheading" weight="bold" color={palette.header}>
-              {t`Create poll`}
-            </RText>
-          </View>
-          <RText variant="label" color={palette.fg2}>
-            {t`Ask a question and let people vote. Results update live.`}
-          </RText>
-        </View>
+        <SheetHeader icon="list-checks" title={t`Create poll`} subtitle={t`Ask a question and let people vote. Results update live.`} />
 
         <View>
           <TextField
@@ -190,23 +179,27 @@ export function PollCreateSheet({
           <RText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Answers`}
           </RText>
-          {answers.map((answer, index) => (
-            <View key={answer.key} style={{ gap: 8 }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          {/* hold the grip and drag an answer up or down (owner 2026-12-02: by touch, not a menu) */}
+          <ReorderList
+            testID="poll-answers"
+            items={answers}
+            keyOf={(answer) => answer.key}
+            rowHeight={44}
+            onMove={(from, to) => setAnswers((l) => moveItem(l, from, to))}
+            handleLabel={(index) => t`Move answer ${index + 1}`}
+            renderItem={(answer, index, handle) => (
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8, height: 44 }}>
+                {handle}
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t`Emoji for answer ${index + 1}`}
-                  accessibilityState={{ expanded: emojiFor === answer.key }}
-                  onPress={() => {
-                    setMenuFor(undefined);
-                    setEmojiFor(emojiFor === answer.key ? undefined : answer.key);
-                  }}
+                  onPress={() => setEmojiFor(answer.key)}
                   style={{
                     width: 44,
                     height: 44,
                     borderRadius: RADIUS_SM,
                     borderWidth: 1,
-                    borderColor: emojiFor === answer.key ? palette.accent : palette.borderSubtle,
+                    borderColor: palette.borderSubtle,
                     backgroundColor: palette.field,
                     alignItems: "center",
                     justifyContent: "center",
@@ -254,91 +247,10 @@ export function PollCreateSheet({
                     ...inputDirStyle(answer.text),
                   }}
                 />
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t`Options for answer ${index + 1}`}
-                  accessibilityState={{ expanded: menuFor === answer.key }}
-                  onPress={() => {
-                    setEmojiFor(undefined);
-                    setMenuFor(menuFor === answer.key ? undefined : answer.key);
-                  }}
-                  style={({ pressed }) => ({
-                    width: 44,
-                    height: 44,
-                    borderRadius: RADIUS_SM,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: pressed || menuFor === answer.key ? palette.navSelected : "transparent",
-                  })}
-                >
-                  <Icon name="dots-three-vertical" size="lg" color={palette.iconMuted} />
-                </Pressable>
+                <IconButton testID={`poll-answer-remove-${index}`} icon="x" box={36} label={t`Remove answer ${index + 1}`} onPress={() => setAnswers((l) => removeAnswer(l, index))} />
               </View>
-
-              {menuFor === answer.key ? (
-                <View accessibilityRole="menu" style={{ borderRadius: BOX_RADIUS, backgroundColor: palette.field, overflow: "hidden" }}>
-                  {[
-                    index > 0 ? { icon: "caret-up" as const, label: t`Move up`, act: () => setAnswers((l) => moveItem(l, index, index - 1)) } : null,
-                    index < answers.length - 1 ? { icon: "caret-down" as const, label: t`Move down`, act: () => setAnswers((l) => moveItem(l, index, index + 1)) } : null,
-                    { icon: "x" as const, label: t`Remove`, act: () => setAnswers((l) => removeAnswer(l, index)) },
-                  ]
-                    .filter((item) => item !== null)
-                    .map((item, i) => (
-                      <Pressable
-                        key={item.label}
-                        accessibilityRole="menuitem"
-                        onPress={() => {
-                          setMenuFor(undefined);
-                          item.act();
-                        }}
-                        style={({ pressed }) => ({
-                          minHeight: 48,
-                          paddingHorizontal: 12,
-                          flexDirection: "row",
-                          alignItems: "center",
-                          gap: 12,
-                          borderTopWidth: i ? 1 : 0,
-                          borderTopColor: palette.divider,
-                          backgroundColor: pressed ? palette.navSelected : "transparent",
-                        })}
-                      >
-                        <Icon name={item.icon} size="lg" color={palette.iconNeutral} />
-                        <RText variant="bodyTight" weight="medium" color={palette.fg}>
-                          {item.label}
-                        </RText>
-                      </Pressable>
-                    ))}
-                </View>
-              ) : null}
-
-              {emojiFor === answer.key ? (
-                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4, padding: 8, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-                  {QUICK_EMOJI.map((emoji) => (
-                    <Pressable
-                      key={emoji}
-                      accessibilityRole="button"
-                      accessibilityLabel={emoji}
-                      accessibilityState={{ selected: answer.emoji === emoji }}
-                      onPress={() => {
-                        update(answer.key, { emoji: answer.emoji === emoji ? undefined : emoji });
-                        setEmojiFor(undefined);
-                      }}
-                      style={{
-                        width: 44,
-                        height: 44,
-                        borderRadius: RADIUS_SM,
-                        alignItems: "center",
-                        justifyContent: "center",
-                        backgroundColor: answer.emoji === emoji ? palette.navSelected : "transparent",
-                      }}
-                    >
-                      <Text style={{ fontSize: 24, lineHeight: 30 }}>{emoji}</Text>
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
-            </View>
-          ))}
+            )}
+          />
           {answers.length < ANSWERS_MAX ? (
             <View style={{ alignSelf: "flex-start" }}>
               <Button testID="poll-add-answer" variant="tonal" icon="plus" label={t`Add answer`} onPress={addAnswer} />
@@ -350,39 +262,13 @@ export function PollCreateSheet({
           <RText variant="smallLoose" weight="semibold" color={palette.fg2}>
             {t`Open for`}
           </RText>
-          <Pressable
+          <Select
             testID="poll-duration"
-            accessibilityRole="button"
-            accessibilityLabel={`${t`Open for`}: ${durationLabel(duration)}`}
-            accessibilityState={{ expanded: choosing }}
-            onPress={() => setChoosing(!choosing)}
-            style={{
-              minHeight: 44,
-              paddingHorizontal: 12,
-              borderRadius: radius.md,
-              borderWidth: 1,
-              borderColor: choosing ? palette.accent : palette.fieldBorder,
-              backgroundColor: palette.field,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <RText variant="bodyLargeTight" color={palette.fg}>
-              {durationLabel(duration)}
-            </RText>
-            <Icon name={choosing ? "caret-up" : "caret-down"} size="md" color={palette.muted} />
-          </Pressable>
-          {choosing ? (
-            <Choices
-              value={String(duration)}
-              options={POLL_DURATIONS.map((hours) => ({ value: String(hours), title: durationLabel(hours) }))}
-              onChange={(value) => {
-                setDuration(Number(value));
-                setChoosing(false);
-              }}
-            />
-          ) : null}
+            label={t`Open for`}
+            value={duration}
+            options={POLL_DURATIONS.map((hours) => ({ value: hours, label: durationLabel(hours) }))}
+            onChange={setDuration}
+          />
         </View>
 
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
@@ -397,42 +283,42 @@ export function PollCreateSheet({
           <Toggle value={multiple} onChange={setMultiple} label={t`Allow more than one answer`} testID="poll-multiple" />
         </View>
 
-        <View testID="poll-preview" accessibilityLabel={t`Preview`} style={{ gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-          <RText variant="caption" weight="semibold" color={palette.muted}>
-            {t`Preview`}
-          </RText>
-          <ParagraphText variant="body" weight="semibold" color={palette.fg}>
-            {question.trim() || t`Your question`}
-          </ParagraphText>
-          <RText variant="caption" color={palette.muted}>
-            {multiple ? t`Choose one or more answers` : t`Choose one answer`}
-          </RText>
-          {filled.map((answer) => (
-            <View
-              key={answer.key}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 8,
-                minHeight: 44,
-                paddingVertical: 12,
-                paddingHorizontal: 12,
-                borderRadius: RADIUS_SM,
-                borderWidth: 1,
-                borderColor: palette.borderSubtle,
-                backgroundColor: palette.frame,
-              }}
-            >
-              <View style={{ width: 16, height: 16, borderRadius: multiple ? 4 : 8, borderWidth: 2, borderColor: palette.borderStrong }} />
-              {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
-              <AText autoDir variant="label" color={palette.fg} style={{ flex: 1 }}>
-                {answer.text}
-              </AText>
-            </View>
-          ))}
-          <RText variant="caption" color={palette.muted}>
-            {t`Open for ${durationLabel(duration)}`}
-          </RText>
+        <View testID="poll-preview" accessibilityLabel={t`Preview`}>
+          <Card padding={12} gap={8}>
+            <ListHeading title={t`Preview`} />
+            <ParagraphText variant="body" weight="semibold" color={palette.fg}>
+              {question.trim() || t`Your question`}
+            </ParagraphText>
+            <RText variant="caption" color={palette.muted}>
+              {multiple ? t`Choose one or more answers` : t`Choose one answer`}
+            </RText>
+            {filled.map((answer) => (
+              <View
+                key={answer.key}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  minHeight: 44,
+                  paddingVertical: 12,
+                  paddingHorizontal: 12,
+                  borderRadius: RADIUS_SM,
+                  borderWidth: 1,
+                  borderColor: palette.borderSubtle,
+                  backgroundColor: palette.frame,
+                }}
+              >
+                <View style={{ width: 16, height: 16, borderRadius: multiple ? 4 : 8, borderWidth: 2, borderColor: palette.borderStrong }} />
+                {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
+                <AText autoDir variant="label" color={palette.fg} style={{ flex: 1 }}>
+                  {answer.text}
+                </AText>
+              </View>
+            ))}
+            <RText variant="caption" color={palette.muted}>
+              {t`Open for ${durationLabel(duration)}`}
+            </RText>
+          </Card>
         </View>
         </FormScope>
       </ScrollView>
@@ -440,18 +326,45 @@ export function PollCreateSheet({
       {/* a line over the buttons: words scrolled under them read as cut off without it */}
       <View style={{ paddingHorizontal: 16, paddingTop: 12, gap: 8, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
         {banner ? (
-          <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: BOX_RADIUS, backgroundColor: palette.field }}>
-            <Icon name="warning-circle" size="md" color={palette.danger} />
-            <RText variant="label" color={palette.fg} style={{ flex: 1 }}>
-              {banner}
-            </RText>
-          </View>
+          <NoteBox>{banner}</NoteBox>
         ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           <SheetButton label={t`Cancel`} onPress={close} disabled={sending} />
           <SheetButton testID="poll-post" label={t`Post poll`} primary onPress={() => void send()} disabled={sending} />
         </View>
       </View>
+      {/* an answer's emoji: a sheet from the bottom, like every other choice in the app */}
+      <Sheet visible={!!emojiFor} onClose={() => setEmojiFor(undefined)} testID="poll-emoji-sheet">
+        <SheetHeader title={t`Emoji for the answer`} />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
+          {QUICK_EMOJI.map((emoji) => {
+            const answer = answers.find((a) => a.key === emojiFor);
+            const on = answer?.emoji === emoji;
+            return (
+              <Pressable
+                key={emoji}
+                accessibilityRole="button"
+                accessibilityLabel={emoji}
+                accessibilityState={{ selected: on }}
+                onPress={() => {
+                  if (emojiFor) update(emojiFor, { emoji: on ? undefined : emoji });
+                  setEmojiFor(undefined);
+                }}
+                style={({ pressed }) => ({
+                  width: 52,
+                  height: 52,
+                  borderRadius: RADIUS_SM,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: on || pressed ? palette.navSelected : "transparent",
+                })}
+              >
+                <Text style={{ fontSize: 28, lineHeight: 34 }}>{emoji}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </Sheet>
     </RichSheet>
   );
 }

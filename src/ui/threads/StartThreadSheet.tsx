@@ -11,9 +11,9 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { SheetModal } from "@/ui/kit/Sheet";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, NoteBox } from "@/ui/kit";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { canSubmitThread, CUSTOM_EMOJI, toggleTag, validTagEmoji } from "@/ui/forum/tags";
@@ -130,12 +130,7 @@ function StartThreadSheet({ channel, request }: { channel: Channel; request: Sta
                 </View>
               ) : null}
               {error ? (
-                <View accessibilityRole="alert" style={{ flexDirection: "row", gap: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field }}>
-                  <Icon name="warning-circle" size="lg" color={palette.danger} />
-                  <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-                    {error}
-                  </AText>
-                </View>
+                <NoteBox>{error}</NoteBox>
               ) : null}
             </KeyboardScrollView>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "flex-end", paddingHorizontal: 16, paddingTop: 12 }}>

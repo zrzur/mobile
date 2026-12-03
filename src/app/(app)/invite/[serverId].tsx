@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { errorDetails, errorText } from "@/auth/errorText";
@@ -14,8 +14,8 @@ import { foldSearch } from "@/ui/app/ConversationList";
 import { ErrorBox } from "@/ui/auth/parts";
 import { UserAvatar } from "@/ui/Avatar";
 import { DEFAULT_EXPIRY, EXPIRY_CHOICES, USES_CHOICES, inviteLink, inviteRequest, shownFriends } from "@/ui/invite/inviteLogic";
-import { AText, Button, RowGroup, ScreenHeader, SearchField, copyToClipboard, shareText } from "@/ui/kit";
-import { PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { AText, Button, copyToClipboard, Loading, RowGroup, ScreenHeader, SearchField, shareText } from "@/ui/kit";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 
@@ -177,21 +177,16 @@ export default function Invite() {
         {/* no link could be made: the error alone, not an empty box and buttons that do nothing */}
         {error && !link ? null : (
         <>
-        <View style={{ minHeight: 44, borderRadius: radius.md, backgroundColor: palette.field, paddingHorizontal: 12, justifyContent: "center" }}>
-          {link ? (
-            // a link reads left to right: in Arabic its start (https://) stays in view
+        {link ? (
+          <View style={{ minHeight: 44, borderRadius: radius.md, backgroundColor: palette.field, paddingHorizontal: 12, justifyContent: "center" }}>
+            {/* a link reads left to right: in Arabic its start (https://) stays in view */}
             <AText variant="bodyLarge" color={palette.fg} selectable numberOfLines={1} style={{ writingDirection: "ltr", textAlign: "left" }} testID="invite-link">
               {link}
             </AText>
-          ) : error ? null : (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <ActivityIndicator color={palette.accent} />
-              <AText variant="label" color={palette.muted}>
-                {t`Generating invite…`}
-              </AText>
-            </View>
-          )}
-        </View>
+          </View>
+        ) : (
+          <Loading text={t`Generating invite…`} />
+        )}
         <View style={{ flexDirection: "row", gap: 12 }}>
           <View style={{ flex: 1 }}>
             <Button

@@ -2,14 +2,15 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { router } from "expo-router";
 import { memo, type ReactElement, useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
+import { Loading } from "@/ui/kit";
 import { MessageRow } from "@/chat/MessageRow";
 import { useChannel, useSelfId } from "@/client/hooks";
-import { useTheme } from "@/theme/ThemeProvider";
 import { channelRoute } from "@/ui/forum/channelRoute";
 
-import { EmptyState, TextButton } from "./parts";
+import { TextButton } from "./parts";
+import { EmptyState } from "@/ui/kit/States";
 
 const noop = () => {};
 
@@ -37,7 +38,6 @@ const PinnedMessage = memo(function PinnedMessage({ id, channelId, thread, selfI
  */
 export function PinsList({ channelId, header }: { channelId: string; header?: ReactElement }) {
   const { t } = useLingui();
-  const { palette } = useTheme();
   const channel = useChannel(channelId);
   const selfId = useSelfId();
   const [attempt, setAttempt] = useState(0);
@@ -60,7 +60,9 @@ export function PinsList({ channelId, header }: { channelId: string; header?: Re
 
   const empty =
     current.status === "loading" ? (
-      <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} accessibilityLabel={t`Loading…`} />
+      <View style={{ margin: 16 }}>
+        <Loading />
+      </View>
     ) : current.status === "error" ? (
       <EmptyState
         icon="warning-circle"

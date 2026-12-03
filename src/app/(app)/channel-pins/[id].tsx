@@ -5,7 +5,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { ChatToast } from "@/chat/ChatOverlays";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { PinsList } from "@/ui/search/PinsList";
 
 /** The channel's pinned messages; a tap opens the message in its channel */

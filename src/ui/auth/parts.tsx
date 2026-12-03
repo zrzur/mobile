@@ -1,14 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, forwardRef, useCallback, useEffect, useRef, useState } from "react";
-import {
-  Pressable,
-  Text,
-  TextInput,
-  type TextInputInstance,
-  type TextInputProps,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Pressable, type StyleProp, TextInput, type TextInputInstance, type TextInputProps, useWindowDimensions, View, type ViewStyle } from "react-native";
 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
@@ -19,13 +11,14 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon, type IconName } from "../Icon";
 import { inputDirStyle, isLatinInput } from "../kit/bidi";
 import { Button } from "../kit/Button";
+import { IconButton } from "../kit/IconButton";
 import { useFormField } from "../kit/keyboard";
 import { isRTL } from "@/ui/kit/direction";
 import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
+import { NoteBox } from "../kit/States";
 
-export { AText } from "../kit/Text";
 
 /** h1 22/30 bold, optional subtitle 15/24 */
 /** `greeting`: the subtitle only greets (log in, sign up); a phone leaves it out */
@@ -84,31 +77,8 @@ export function AuthButton({
 /** ← Back (or another label): transparent, fg-secondary */
 /** A quiet text button; a back arrow unless another icon is given */
 export function BackButton({ label, onPress, icon = "arrow-left", testID }: { label?: string; onPress: () => void; icon?: IconName; testID?: string }) {
-  const { palette } = useTheme();
   const { t } = useLingui();
-  const text = label ?? t`Back`;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={text}
-      onPress={onPress}
-      testID={testID}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        paddingHorizontal: 12,
-        borderRadius: RADIUS,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      <Icon name={icon} size="menu" color={palette.fg2} />
-      <AText variant="body" weight="medium" color={palette.fg2}>
-        {text}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label ?? t`Back`} onPress={onPress} variant="ghost" icon={icon} testID={testID} />;
 }
 
 /** [Back] + the primary button filling the rest */
@@ -166,47 +136,7 @@ export function FlowLink({ children, onPress, testID }: { children: string; onPr
 
 /** The server's answer in plain words, with the technical part under "Details" */
 export function ErrorBox({ message, details }: { message: ReactNode; details?: string }) {
-  const { palette } = useTheme();
-  const { t } = useLingui();
-  const [open, setOpen] = useState(false);
-  return (
-    <View
-      accessibilityRole="alert"
-      accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
-    >
-      <View style={{ marginTop: 2 }}>
-        <Icon name="warning-circle" size="md" color={palette.danger} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <AText variant="smallLoose" color={palette.fg}>
-          {message}
-        </AText>
-        {details ? (
-          <View style={{ marginTop: 8 }}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ expanded: open }}
-              onPress={() => setOpen((v) => !v)}
-              style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
-            >
-              <AText variant="caption" color={palette.muted}>
-                {(open ? "▾ " : "▸ ") + t`Details`}
-              </AText>
-            </Pressable>
-            {open ? (
-              <Text
-                selectable
-                style={{ marginTop: 4, fontSize: 12, color: palette.muted, fontFamily: "monospace", writingDirection: "ltr", textAlign: "left" }}
-              >
-                {details}
-              </Text>
-            ) : null}
-          </View>
-        ) : null}
-      </View>
-    </View>
-  );
+  return <NoteBox tone="danger" details={details}>{message}</NoteBox>;
 }
 
 /** The error line under a field: icon 14 + 12/16 medium in the danger colour */
@@ -249,8 +179,14 @@ export const TextField = forwardRef<
     /** always Latin text: left to right once typed */
     latin?: boolean;
     /** content at the end of the box (unit, button) */ end?: ReactNode;
+    /** the label is only read out (a field in a row that names itself: an answer, a hex colour) */
+    hideLabel?: boolean;
+    /** a danger edge without a message under it (the row says what is wrong) */
+    invalid?: boolean;
+    /** the outer box (flex: 1 in a row) */
+    containerStyle?: StyleProp<ViewStyle>;
   }
->(function TextField({ label, error, helper, password, latin, end, onFocus, onBlur, onChangeText, style, multiline, ...rest }, ref) {
+>(function TextField({ label, error, helper, password, latin, end, hideLabel, invalid, containerStyle, onFocus, onBlur, onChangeText, style, multiline, ...rest }, ref) {
   const { palette } = useTheme();
   const { t, i18n } = useLingui();
   const [focused, setFocused] = useState(false);
@@ -271,12 +207,14 @@ export const TextField = forwardRef<
   // an uncontrolled field (no value) still follows what is typed
   const [typed, setTyped] = useState<string | undefined>(undefined);
   const dirStyle = inputDirStyle(rest.value ?? typed ?? rest.defaultValue, { latin: latin || password || isLatinInput(rest) });
-  const border = error ? palette.danger : focused ? palette.accent : palette.fieldBorder;
+  const border = error || invalid ? palette.danger : focused ? palette.accent : palette.fieldBorder;
   return (
-    <View style={{ gap: 8 }}>
-      <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
-        {label}
-      </AText>
+    <View style={[{ gap: 8 }, containerStyle]}>
+      {hideLabel ? null : (
+        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
+          {label}
+        </AText>
+      )}
       <View
         style={{
           minHeight: FIELD_HEIGHT,
@@ -291,7 +229,7 @@ export const TextField = forwardRef<
         <TextInput
           ref={setRef}
           accessibilityLabel={label}
-          aria-invalid={!!error}
+          aria-invalid={!!error || !!invalid}
           placeholderTextColor={palette.muted}
           selectionColor={palette.accent}
           cursorColor={palette.accent}
@@ -341,14 +279,9 @@ export const TextField = forwardRef<
         />
         {end}
         {password ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={shown ? t`Hide password` : t`Show password`}
-            onPress={() => setShown((v) => !v)}
-            style={{ width: 44, height: 44, marginEnd: -12, alignItems: "center", justifyContent: "center" }}
-          >
-            <Icon name={shown ? "eye-slash" : "eye"} size="menu" color={palette.muted} />
-          </Pressable>
+          <View style={{ marginEnd: -12 }}>
+            <IconButton icon={shown ? "eye-slash" : "eye"} size="menu" label={shown ? t`Hide password` : t`Show password`} onPress={() => setShown((v) => !v)} />
+          </View>
         ) : null}
         {/* the border sits over the input so the input keeps the full height */}
         <View

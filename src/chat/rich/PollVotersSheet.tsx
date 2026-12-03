@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Message, User } from "@zrzur/sdk/solid";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 
+import { Loading, SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
@@ -60,9 +61,7 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
     <RichSheet visible={visible} onClose={onClose} testID="poll-voters-dialog">
       <View style={{ paddingHorizontal: 16, gap: 12, flexShrink: 1 }}>
         <View style={{ gap: 4 }}>
-          <RText variant="subheading" weight="bold" color={palette.header}>
-            {t`Votes`}
-          </RText>
+          <SheetHeader title={t`Votes`} />
           <ParagraphText variant="label" color={palette.fg2}>
             {poll.question}
           </ParagraphText>
@@ -122,7 +121,7 @@ export function PollVotersSheet({ message, visible, onClose }: { message: Messag
               </RText>
             </View>
           ))}
-          {loading ? <ActivityIndicator color={palette.muted} /> : null}
+          {loading ? <Loading /> : null}
         </ScrollView>
         {page.next ? (
           <View style={{ flexDirection: "row" }}>

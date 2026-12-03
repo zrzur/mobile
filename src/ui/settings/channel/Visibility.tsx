@@ -9,7 +9,8 @@ import { describeError, errorDetails } from "@/auth/errorText";
 import { toAuthError } from "@/auth/flow";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText, ErrorBox } from "@/ui/auth/parts";
+import { ErrorBox } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 
@@ -30,6 +31,7 @@ import { InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
 import type { RoleInfo } from "./data";
 import { MemberPickerSheet } from "./MemberPickerSheet";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
@@ -49,24 +51,7 @@ export type VisibilityWords = {
 
 /** A row of the section: icon or dot, title, description, a control at the end */
 function Row({ first, lead, title, titleColour, description, control, testID, extra, wrap }: { first?: boolean; lead: ReactNode; title: string; titleColour?: string; description?: string; control?: ReactNode; testID?: string; extra?: ReactNode; /** a note: the whole sentence, never cut */ wrap?: boolean }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
-      <View style={{ width: 24, alignItems: "center" }}>{lead}</View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="bodyLarge" weight="medium" color={titleColour ?? palette.fg} numberOfLines={wrap ? undefined : 2}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-        {extra}
-      </View>
-      {control}
-    </View>
-  );
+  return <ListRow size="lg" first={first} leading={lead} title={title} titleColor={titleColour} titleLines={wrap ? undefined : 2} description={description} below={extra} end={control} testID={testID} />;
 }
 
 /**

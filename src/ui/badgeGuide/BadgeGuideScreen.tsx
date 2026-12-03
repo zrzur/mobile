@@ -7,7 +7,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { ScreenHeader } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { BadgeMark } from "@/ui/profile/parts";
 import { SUBSCRIPTIONS_ON_PHONE } from "@/ui/settings/user/billing";
 import { type BadgeHow, useBadgeText } from "@/ui/settings/user/profile-badge-text";

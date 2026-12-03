@@ -8,12 +8,13 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { SheetHeader } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
-import { Icon } from "@/ui/Icon";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
 import { haptics } from "@/ui/kit/haptics";
 
@@ -50,17 +51,7 @@ export function OpenTicketSheet({ serverId, types, onClose }: { serverId: string
 
   return (
     <Sheet visible onClose={onClose} testID="open-ticket">
-      <View style={{ gap: 4 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Icon name="ticket" size="xl" color={palette.accentText} />
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`Open a ticket`}
-          </AText>
-        </View>
-        <AText variant="label" color={palette.fg2}>
-          {t`A private channel between you and the staff of this server.`}
-        </AText>
-      </View>
+      <SheetHeader icon="ticket" title={t`Open a ticket`} subtitle={t`A private channel between you and the staff of this server.`} />
       <View style={{ gap: 8 }}>
         <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
           {t`What is it about?`}

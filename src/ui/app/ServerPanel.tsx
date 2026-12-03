@@ -8,6 +8,7 @@ import { Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
+import { EmptyState } from "@/ui/kit/States";
 import { useChannel, useFields, useSelfId, useServer } from "@/client/hooks";
 import { canJoinVoice, type RoomChannel } from "@/voice/roomAccess";
 import { useSolid } from "@/sdk/bridge";
@@ -24,7 +25,7 @@ import { UnreadCalloutPill } from "@/ui/server/UnreadCallout";
 import { calloutFor, jumpTarget, type UnreadRow, type Visible, visibleRange } from "@/ui/server/calloutLogic";
 import { Button } from "@/ui/kit/Button";
 
-import { AText } from "../auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Turn } from "@/ui/kit/Turn";
 import { isRTL } from "../kit/direction";
 import { Icon, type IconName } from "../Icon";
@@ -510,16 +511,13 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
   // a server without a channel you can see (web: ServerHome empty state)
   const empty =
     !query.trim() && !rows.length ? (
-      <View testID="server-no-channels" style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-        <Icon name="chats-circle" size="empty" color={palette.muted} />
-        <AText variant="bodyLarge" weight="semibold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
-          {t`This server has no channels yet`}
-        </AText>
-        <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
-          {head.canCreate ? t`Create a channel so members have a place to talk.` : t`Channels you can see will show up here once they are added.`}
-        </AText>
-        {head.canCreate ? <Button label={t`Create channel`} icon="plus" onPress={() => setCreating(true)} testID="server-create-first-channel" /> : null}
-      </View>
+      <EmptyState
+        testID="server-no-channels"
+        icon="chats-circle"
+        title={t`This server has no channels yet`}
+        text={head.canCreate ? t`Create a channel so members have a place to talk.` : t`Channels you can see will show up here once they are added.`}
+        action={head.canCreate ? <Button label={t`Create channel`} icon="plus" onPress={() => setCreating(true)} testID="server-create-first-channel" /> : undefined}
+      />
     ) : null;
 
   return (

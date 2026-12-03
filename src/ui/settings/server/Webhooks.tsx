@@ -4,92 +4,37 @@ import * as ImagePicker from "expo-image-picker";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { LoadError, Loading } from "@/ui/kit/States";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SheetModal } from "@/ui/kit/Sheet";
+
 import { RowGroup } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit";
-import { KeyboardScrollView } from "@/ui/kit/keyboard";
+import { Segmented as KitSegmented } from "@/ui/kit/Tabs";
+import { Dialog } from "@/ui/kit/Dialog";
+
 import { Avatar } from "@/ui/Avatar";
 import { describeError } from "@/auth/errorText";
 import { Icon, type IconName } from "@/ui/Icon";
 
 import { ConfirmDialog } from "../parts";
-import {
-  channelLabel,
-  codePoints,
-  filterWebhooks,
-  groupByChannel,
-  newestFirst,
-  WEBHOOK_NAME_MAX,
-  type WebhookMaker,
-  webhookChanges,
-  webhookFacts,
-  webhookNameProblem,
-} from "../webhooks";
-import { PickerSheet, SelectField as SelectBox } from "./controls";
+import {channelLabel, codePoints, filterWebhooks, groupByChannel, newestFirst, WEBHOOK_NAME_MAX, type WebhookMaker, webhookChanges, webhookFacts, webhookNameProblem} from "../webhooks";
+import { PickerSheet, SelectField as SelectBox } from "@/ui/kit/Select";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces (also used by Apps)                                    */
 /* ------------------------------------------------------------------ */
 
-/** The web Segmented: options in one pill row, the chosen one raised */
-export function Segmented<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  disabled,
-  testID,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-  disabled?: boolean;
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <View
-      testID={testID}
-      accessibilityRole="radiogroup"
-      accessibilityLabel={label}
-      style={{ flexDirection: "row", alignSelf: "flex-start", padding: 2, gap: 2, borderRadius: radius.card, backgroundColor: palette.field, opacity: disabled ? 0.5 : 1 }}
-    >
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <Pressable
-            key={o.value}
-            testID={testID ? `${testID}-${o.value}` : undefined}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: on, disabled }}
-            aria-checked={on}
-            disabled={disabled}
-            onPress={() => onChange(o.value)}
-            style={({ pressed }) => ({
-              minHeight: 44,
-              paddingHorizontal: 16,
-              borderRadius: radius.md,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: on ? palette.tonal : pressed ? palette.navSelected : "transparent",
-            })}
-          >
-            <AText variant="label" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.fg2}>
-              {o.label}
-            </AText>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
+/** The kit's Segmented, as wide as its words (a choice at the start of a form) */
+export function Segmented<T extends string>(props: { label: string; value: T; options: { value: T; label: string }[]; onChange: (value: T) => void; disabled?: boolean; testID?: string }) {
+  return <KitSegmented {...props} fit />;
 }
 
 /** The web BotLabel: "Bot", "Bot" with a check (verified) or "Official bot" */
@@ -128,52 +73,16 @@ export function SelectField({ label, hideLabel, value, onPress, disabled, testID
 
 /** A row in a group that only says something (loading, empty, error), with an optional button */
 export function NoteRow({ icon, title, description, danger, action }: { icon?: IconName; title: string; description?: string; danger?: boolean; action?: ReactNode }) {
-  const { palette } = useTheme();
   return (
     <RowGroup>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16 }}>
-        {icon ? <Icon name={icon} size="lg" color={danger ? palette.danger : palette.iconNeutral} /> : null}
-        <View style={{ flex: 1, gap: 2 }}>
-          <AText variant="bodyLarge" weight="medium" color={danger ? palette.danger : palette.fg}>
-            {title}
-          </AText>
-          {description ? (
-            <AText variant="small" color={palette.muted}>
-              {description}
-            </AText>
-          ) : null}
-        </View>
-        {action}
-      </View>
+      <ListRow first size="lg" icon={icon} title={title} description={description} danger={danger} end={action} />
     </RowGroup>
   );
 }
 
 /** A row button: the kit's small tonal button, or a text-only danger one (Delete) in the same 44 px box */
 export function RowButton({ label, onPress, disabled, danger, testID }: { label: string; onPress: () => void; disabled?: boolean; danger?: boolean; testID?: string }) {
-  const { palette } = useTheme();
-  if (!danger) return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant="tonal" size="sm" />;
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 44,
-        paddingHorizontal: 12,
-        borderRadius: radius.md,
-        justifyContent: "center",
-        opacity: disabled ? 0.5 : 1,
-        backgroundColor: pressed ? palette.navHover : "transparent",
-      })}
-    >
-      <AText variant="label" weight="semibold" color={palette.danger}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <Button label={label} onPress={onPress} disabled={disabled} testID={testID} variant={danger ? "ghost" : "tonal"} danger={danger} size="sm" />;
 }
 
 /** A sub-heading inside a section (web: SettingsSection title) */
@@ -190,46 +99,6 @@ function GroupTitle({ title, description }: { title: string; description?: strin
         </AText>
       ) : null}
     </View>
-  );
-}
-
-/**
- * A dialog with its own buttons (web Dialog): the same bottom card as
- * ConfirmDialog, the primary action first.
- */
-function Dialog({
-  visible,
-  title,
-  onClose,
-  children,
-  actions,
-  testID,
-}: {
-  visible: boolean;
-  title: string;
-  onClose: () => void;
-  children?: ReactNode;
-  actions: { label: string; onPress: () => void; primary?: boolean; disabled?: boolean; busy?: boolean; testID?: string }[];
-  testID?: string;
-}) {
-  const { palette } = useTheme();
-  return (
-    <SheetModal visible={visible} onClose={onClose} testID={testID} panelStyle={{ padding: 16, paddingTop: 24, gap: 16 }}>
-          <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-            {title}
-          </AText>
-          {/* the fields scroll on a small phone (the focused one into view above the keyboard); the buttons stay under them */}
-          {children ? (
-            <KeyboardScrollView style={{ flexGrow: 0, flexShrink: 1 }} contentContainerStyle={{ gap: 16 }} bounces={false}>
-              {children}
-            </KeyboardScrollView>
-          ) : null}
-          <View style={{ gap: 8 }}>
-            {actions.map((a) => (
-              <Button key={a.label} testID={a.testID} label={a.label} onPress={a.onPress} disabled={a.disabled} status={a.busy ? "submitting" : "ready"} variant={a.primary ? "primary" : "tonal"} fill />
-            ))}
-          </View>
-    </SheetModal>
   );
 }
 
@@ -547,23 +416,17 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
 
       {/* The list */}
       {list.state === "error" ? (
-        <NoteRow
-          icon="webhooks-logo"
-          title={t`The webhooks could not be loaded.`}
-          description={list.error}
-          action={
-            <RowButton
-              label={t`Try again`}
-              onPress={() => {
-                setList((prev) => ({ ...prev, state: "loading" }));
-                refresh();
-              }}
-              testID="webhooks-retry"
-            />
-          }
+        <LoadError
+          text={t`The webhooks could not be loaded.`}
+          detail={list.error}
+          onRetry={() => {
+            setList((prev) => ({ ...prev, state: "loading" }));
+            refresh();
+          }}
+          testID="webhooks"
         />
       ) : list.state === "loading" && list.hooks.length === 0 ? (
-        <NoteRow title={t`Loading…`} />
+        <Loading />
       ) : list.hooks.length === 0 ? (
         <NoteRow icon="webhooks-logo" title={t`No webhooks yet.`} description={t`Create one above.`} />
       ) : (
@@ -621,7 +484,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         title={t`Address of ${freshName}`}
         onClose={() => setFresh(null)}
         actions={[
-          { label: copied ? t`Copied` : t`Copy`, primary: true, onPress: () => fresh && void copyAddress(fresh.url), testID: "webhook-address-copy" },
+          { label: copied ? t`Copied` : t`Copy`, kind: "primary", onPress: () => fresh && void copyAddress(fresh.url), testID: "webhook-address-copy" },
           { label: t`Done`, onPress: () => setFresh(null), testID: "webhook-address-done" },
         ]}
       >
@@ -638,7 +501,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
         title={t`Edit webhook`}
         onClose={() => setEditing(null)}
         actions={[
-          { label: t`Save`, primary: true, busy: saving, disabled: !!editProblem, onPress: () => void saveEdit(), testID: "webhook-edit-save" },
+          { label: t`Save`, kind: "primary", busy: saving, disabled: !!editProblem, onPress: () => void saveEdit(), testID: "webhook-edit-save" },
           { label: t`Cancel`, onPress: () => setEditing(null) },
         ]}
       >

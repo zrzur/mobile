@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 
-import { yearDigits } from "@/ui/auth/BirthMonthField";
+import { yearDigits } from "@/ui/auth/yearDigits";
 import { SKY_H, SKY_W, skyFlock, skyLayers, skyScattered } from "@/ui/auth/flock";
 
 import { checkBirth, isUnderMinimumAge } from "../age";

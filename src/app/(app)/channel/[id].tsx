@@ -41,12 +41,12 @@ import { hasMemberList, MemberColumn, memberColumn, useMemberColumn } from "@/ui
 import { useLayoutKind } from "@/ui/app/useWide";
 import { ChannelMenu } from "@/ui/app/ChannelMenu";
 import { channelIcon } from "@/ui/app/ServerPanel";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar, presenceColour } from "@/ui/Avatar";
 import { useMentionsBadge } from "@/ui/app/PhoneTabs";
 import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
-import { Button } from "@/ui/kit";
+import { Button, Divider, IconButton } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
 import { ConfirmDialog } from "@/ui/settings/parts";
@@ -140,9 +140,7 @@ function NewMessagesBar({ lastId, onJump, onDismiss }: { lastId: string; onJump:
           <Icon name="caret-up" size="md" color={palette.onAccent} />
         </View>
       </Pressable>
-      <Pressable testID="new-messages-dismiss" accessibilityRole="button" accessibilityLabel={t`Dismiss`} onPress={onDismiss} style={{ minWidth: 44, alignItems: "center", justifyContent: "center" }}>
-        <Icon name="x" size="md" color={palette.onAccent} />
-      </Pressable>
+      <IconButton testID="new-messages-dismiss" icon="x" size="md" color={palette.onAccent} label={t`Dismiss`} onPress={onDismiss} />
     </Animated.View>
   );
 }
@@ -616,12 +614,8 @@ export default function ChannelScreen() {
                   if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId || undefined} />;
                   if (item.kind === "date") {
                     return (
-                      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
-                        <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
-                        <AText variant="caption" weight="semibold" color={palette.muted}>
-                          {longDate(new Date(item.at), i18n.locale)}
-                        </AText>
-                        <View style={{ flex: 1, height: 1, backgroundColor: palette.borderSoft }} />
+                      <View style={{ marginTop: 16, marginHorizontal: 16, marginBottom: 8 }}>
+                        <Divider label={longDate(new Date(item.at), i18n.locale)} />
                       </View>
                     );
                   }

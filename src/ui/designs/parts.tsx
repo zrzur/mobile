@@ -39,14 +39,7 @@ import { Avatar } from "@/ui/Avatar";
 import { DEFAULT_AVATARS } from "@/ui/defaultAvatars.generated";
 import { defaultAvatarIndex } from "@/ui/defaultAvatar";
 import { useCdn } from "@/ui/invite/media";
-import {
-  AText,
-  Button,
-  Icon,
-  type IconName,
-  PressScale,
-  Skeleton,
-} from "@/ui/kit";
+import { AText, Button, EmptyState, type IconName, NoteBox, PressScale, Skeleton } from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
 import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
@@ -894,44 +887,16 @@ export function Notice({
   role?: "alert";
   testID?: string;
 }) {
-  const { palette } = useTheme();
   return (
-    <View
+    <EmptyState
       testID={testID}
-      accessibilityRole={role === "alert" ? "alert" : undefined}
-      style={{
-        alignItems: "center",
-        gap: 12,
-        paddingVertical: 56,
-        paddingHorizontal: 16,
-      }}
-    >
-      {art ? (
-        <View aria-hidden style={{ marginBottom: 12 }}>
-          {art}
-        </View>
-      ) : icon ? (
-        <Icon name={icon} size="empty" color={palette.muted} />
-      ) : null}
-      <AText
-        variant="subheading"
-        weight="bold"
-        color={palette.fg}
-        style={{ textAlign: "center" }}
-      >
-        {title}
-      </AText>
-      {children ? (
-        <AText
-          variant="bodyLoose"
-          color={palette.fg2}
-          style={{ textAlign: "center", maxWidth: 440 }}
-        >
-          {children}
-        </AText>
-      ) : null}
-      {action ? (
-        <View style={{ marginTop: 8 }}>
+      alert={role === "alert"}
+      icon={icon}
+      art={art ? <View aria-hidden>{art}</View> : undefined}
+      title={title}
+      text={children}
+      action={
+        action ? (
           <Button
             label={action.label}
             variant={action.filled ? "primary" : "tonal"}
@@ -939,9 +904,9 @@ export function Notice({
             onPress={action.onPress}
             testID={action.testID}
           />
-        </View>
-      ) : null}
-    </View>
+        ) : undefined
+      }
+    />
   );
 }
 
@@ -949,19 +914,11 @@ export function Notice({
 export function LoadError({ onRetry }: { onRetry?: () => void }) {
   const { t } = useLingui();
   return (
-    <Notice
-      role="alert"
-      icon="warning-circle"
-      title={t`Designs couldn't be loaded`}
-      action={
-        onRetry
-          ? { label: t`Try again`, onPress: onRetry, testID: "designs-retry" }
-          : undefined
-      }
-      testID="designs-load-error"
-    >
-      {t`Check your connection and try again in a moment.`}
-    </Notice>
+    <View testID="designs-load-error" style={{ paddingVertical: 16 }}>
+      <NoteBox testID="designs" title={t`Designs couldn't be loaded`} onRetry={onRetry}>
+        {t`Check your connection and try again in a moment.`}
+      </NoteBox>
+    </View>
   );
 }
 

@@ -234,16 +234,6 @@ msgstr "{0} 人在语音中"
 msgid "{0} invited you"
 msgstr "{0} 邀请了你"
 
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the bottom"
-msgstr "{0} 已经在最底部"
-
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the top"
-msgstr "{0} 已经在最顶部"
-
 #. placeholder {0}: String(callerName)
 #: src/voice/ui/CallOverlay.tsx
 msgid "{0} is calling the group"
@@ -260,13 +250,6 @@ msgstr "{0} 位成员"
 #: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "{0} 位成员"
-
-#. placeholder {0}: String(name)
-#. placeholder {1}: String(to + 1)
-#. placeholder {2}: String(siblings.length)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} moved to position {1} of {2}"
-msgstr "{0} 已移到第 {1} 位（共 {2} 位）"
 
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
@@ -2447,6 +2430,7 @@ msgstr "授予符合 Zrzur 验证和质量标准、创作原创优质内容的�
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
@@ -2656,14 +2640,22 @@ msgstr "黑猫耳朵"
 msgid "Blizzard"
 msgstr "暴风雪"
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Block"
 msgstr "屏蔽"
+
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "Block {who}?"
+msgstr "屏蔽 {who}？"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
 msgstr "拦截消息"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Block user"
 msgstr "屏蔽用户"
@@ -3818,6 +3810,7 @@ msgstr "短片"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/inbox/InboxPage.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/kit/Sheet.tsx
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
@@ -3827,7 +3820,6 @@ msgstr "短片"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5239,8 +5231,8 @@ msgstr "创作者一发布，社区制作的设计就会出现在这里。"
 msgid "Designs you saved"
 msgstr "你收藏的设计"
 
-#: src/ui/auth/parts.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Activity.tsx
 msgid "Details"
@@ -5815,6 +5807,10 @@ msgstr "表情(可选)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "选项 {0} 的表情符号"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "答案的表情"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -8631,24 +8627,14 @@ msgid "Loading this connects to {0}. They get your IP address and may store cook
 msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能存储 Cookie。"
 
 #: src/app/(app)/discover.tsx
-#: src/app/(app)/forward/[messageId].tsx
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
-#: src/ui/forum/ForumScreen.tsx
 #: src/ui/kit/Skeleton.tsx
-#: src/ui/profile/ReportFlow.tsx
-#: src/ui/search/FindsList.tsx
-#: src/ui/search/PinsList.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/userParts.tsx
-#: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/SoundboardSheet.tsx
 msgid "Loading…"
 msgstr "加载中…"
 
@@ -9615,6 +9601,11 @@ msgstr "下移{label}"
 msgid "Move {label} up"
 msgstr "上移{label}"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "移动答案 {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "下移答案 {a}"
@@ -9623,7 +9614,7 @@ msgstr "下移答案 {a}"
 msgid "Move answer {a} up"
 msgstr "上移答案 {a}"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9645,7 +9636,7 @@ msgstr "在语音频道之间移动成员"
 msgid "Move to voice channel"
 msgstr "移至语音频道"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -10780,6 +10771,7 @@ msgstr "离线"
 #: src/app/(setup)/age.tsx
 #: src/lib/permissions.ts
 #: src/ui/onboarding/AgeGate.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 msgid "OK"
 msgstr "确定"
 
@@ -11269,11 +11261,6 @@ msgstr "可选"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Optional: one line under the question."
 msgstr "可选：问题下方的一行文字。"
-
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "答案 {0} 的选项"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
@@ -12691,7 +12678,6 @@ msgid "Reminders for this event"
 msgstr "此活动的提醒"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12743,6 +12729,10 @@ msgstr "移除 {name} 的专属权限"
 msgid "Remove {soundName}"
 msgstr "移除 {soundName}"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove {who} from your friends?"
+msgstr "将 {who} 从好友中移除？"
+
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
@@ -12751,6 +12741,11 @@ msgstr "移除所有反应"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "移除回答"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "移除答案 {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"
@@ -14230,7 +14225,6 @@ msgstr "衬线体"
 #: src/ui/discover/labels.ts
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
-#: src/ui/server/RailDrag.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
@@ -16376,6 +16370,11 @@ msgstr "它们有自己的权限：{leakNames}。请在“概览”中让它们�
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "他们能看到标题、时间、封面和服务器名称，但看不到谁会参加。"
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
+msgstr "对方将无法给你发消息或发送好友请求，其消息也会被隐藏。你之后可以取消屏蔽。"
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
 msgstr "认为这是误判？请写信至 <0>{SUPPORT}</0> 并附上上方的编号。每份申诉都由人工审核。"
@@ -17185,36 +17184,26 @@ msgstr "换个词试试，或浏览分类。"
 #: src/chat/rich/GifPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
-#: src/ui/designs/parts.tsx
-#: src/ui/events/EventCalendar.tsx
-#: src/ui/events/EventsScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/forum/ForumScreen.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 #: src/ui/inbox/SavedScreen.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/MemberList.tsx
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/profile/ReportFlow.tsx
 #: src/ui/search/FindsList.tsx
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/PinsList.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
-#: src/ui/settings/server/controls.tsx
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Tickets.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/Support.tsx
-#: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/CallChatSheet.tsx
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"
@@ -17357,6 +17346,7 @@ msgstr "解除了 {user} 的封禁"
 msgid "Unblock"
 msgstr "取消屏蔽"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Unblock user"
 msgstr "取消屏蔽用户"
@@ -19146,6 +19136,10 @@ msgstr "你可以查看但无法更改。需要“{readOnly}”权限。"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "你可以查看但无法更改。需要“{ro}”权限。"
+
+#: src/ui/profile/UserMenu.tsx
+msgid "You can send them a friend request again later."
+msgstr "你之后可以再次发送好友请求。"
 
 #. placeholder {0}: formatUntil()
 #: src/ui/auth/FlowRestricted.tsx

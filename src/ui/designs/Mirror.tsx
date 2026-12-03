@@ -10,7 +10,7 @@ import { View } from "react-native";
 import { intlLocale } from "@/chat/time";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Icon, type IconName } from "@/ui/kit";
-import { Segmented } from "@/ui/search/parts";
+import { Segmented } from "@/ui/kit/Tabs";
 import { ProfileEffect } from "@/ui/profile/ProfileFrame";
 
 import { type Person, useCast } from "./labels";

@@ -7,8 +7,9 @@ import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { Sheet } from "@/ui/app/parts";
-import { AText, AuthButton, TextField } from "@/ui/auth/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AuthButton, TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 

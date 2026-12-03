@@ -10,7 +10,7 @@ import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { channelIcon } from "@/ui/app/ServerPanel";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit";
 import { haptics } from "@/ui/kit/haptics";

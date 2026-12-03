@@ -4,17 +4,19 @@ import type { File, Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { memo, type ReactElement, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
+import { Loading } from "@/ui/kit";
 import { useChannel } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { channelRoute } from "@/ui/forum/channelRoute";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 
 import { findFiles, findLinks, type FindsKind, findsHas, host, mergeNewest } from "./finds";
-import { EmptyState, TextButton } from "./parts";
+import { TextButton } from "./parts";
+import { EmptyState } from "@/ui/kit/States";
 import { radius } from "@/theme/tokens";
 
 type Item =
@@ -159,7 +161,9 @@ export function FindsList({ channelId, kind, header }: { channelId: string; kind
   };
   const empty =
     current.status === "loading" ? (
-      <ActivityIndicator color={palette.accent} style={{ marginTop: 32 }} accessibilityLabel={t`Loading…`} />
+      <View style={{ margin: 16 }}>
+        <Loading />
+      </View>
     ) : current.status === "error" ? (
       <EmptyState
         icon="warning-circle"

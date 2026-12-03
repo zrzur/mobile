@@ -1,11 +1,15 @@
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, type TextStyle, View } from "react-native";
+import { Pressable, type TextStyle, View } from "react-native";
 
+import { Loading } from "@/ui/kit/States";
+import { Card, SheetHeader } from "@/ui/kit/Layout";
 import { useTheme } from "@/theme/ThemeProvider";
-import { SearchField, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { SearchField } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
@@ -18,6 +22,7 @@ import { communityStillUrl } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { colourKind } from "./profile-logic";
 import { TextButton } from "./profile-parts";
+import { Chip as KitChip } from "@/ui/kit/Chip";
 import { radius } from "@/theme/tokens";
 import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
@@ -161,16 +166,7 @@ export function LookPickerSheet({
 
   return (
     <Sheet visible onClose={onClose} testID={testID}>
-      <View style={{ gap: 4 }}>
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="label" color={palette.fg2}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
+      <SheetHeader title={title} subtitle={description} />
       <View style={{ flexDirection: "row" }}>
         <SearchField value={query} onChange={setQuery} placeholder={searchLabel} testID={testID ? `${testID}-search` : undefined} />
       </View>
@@ -184,9 +180,7 @@ export function LookPickerSheet({
       </View>
       {!q ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>{tileButton({ id: undefined, label: noneLabel })}</View> : null}
       {loading && shown.length === 0 ? (
-        <View testID={testID ? `${testID}-loading` : undefined} style={{ paddingVertical: 24, alignItems: "center" }}>
-          <ActivityIndicator color={palette.accent} />
-        </View>
+        <Loading testID={testID ? `${testID}-loading` : undefined} />
       ) : shown.length === 0 ? (
         <AText variant="label" color={palette.muted} style={{ textAlign: "center", paddingVertical: 24 }}>
           {emptyText}
@@ -242,23 +236,9 @@ function Swatch({ colours, on, onPress, label }: { colours: string[]; on: boolea
   );
 }
 
+/** A choice in a row of chips: the kit Chip as a radio */
 function Chip({ label, on, onPress, icon, testID }: { label: string; on: boolean; onPress: () => void; icon?: IconName; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="radio"
-      accessibilityState={{ checked: on }}
-      aria-checked={on}
-      onPress={onPress}
-      style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.full, flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: on ? palette.navSelected : palette.field, borderWidth: 1, borderColor: on ? palette.accent : "transparent" }}
-    >
-      {icon ? <Icon name={icon} size="md" color={palette.fg2} /> : null}
-      <AText variant="label" weight="semibold" color={on ? palette.fg : palette.fg2}>
-        {label}
-      </AText>
-    </Pressable>
-  );
+  return <KitChip radio label={label} selected={on} onPress={onPress} icon={icon} testID={testID} />;
 }
 
 /** Dialog "Display name style": font grid, colour mode, swatches */
@@ -306,17 +286,10 @@ export function NameStyleSheet({
 
   return (
     <Sheet visible onClose={onClose} testID="name-style-dialog">
-      <View style={{ gap: 4 }}>
-        <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
-          {t`Display name style`}
-        </AText>
-        <AText variant="label" color={palette.fg2}>
-          {t`Pick a font and colour for your display name.`}
-        </AText>
-      </View>
-      <View style={{ padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, alignItems: "center" }}>
+      <SheetHeader title={t`Display name style`} subtitle={t`Pick a font and colour for your display name.`} />
+      <Card style={{ alignItems: "center" }}>
         <StyledName text={name} font={f} colours={c} effect={e} size={20} />
-      </View>
+      </Card>
       <AText variant="small" weight="semibold" color={palette.fg2}>
         {t`Choose font`}
       </AText>
@@ -512,7 +485,7 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
     );
   };
   return (
-    <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, padding: 16, gap: 12 }}>
+    <Card>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {square(0, t`Main colour`)}
         {square(1, t`Second colour`)}
@@ -578,6 +551,6 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
           );
         })}
       </View>
-    </View>
+    </Card>
   );
 }

@@ -6,7 +6,7 @@ import { Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
-import { AText, Icon } from "@/ui/kit";
+import { AText, Icon, NoteBox } from "@/ui/kit";
 
 import { MessageContent } from "../MessageContent";
 import { openLink, openViewer } from "../overlays";
@@ -157,12 +157,9 @@ export const InteractionRow = memo(function InteractionRow({ entry, serverId }: 
       <View accessibilityLiveRegion="polite" testID={`interaction-pending-${p.id}`}>
         <BotRow botId={p.applicationId} at={entry.at} label={p.label}>
           {p.state === "failed" ? (
-            <View accessibilityRole="alert" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <Icon name="warning-circle" size="md" color={palette.danger} />
-              <AText variant="label" color={palette.danger} style={{ flex: 1 }}>
-                {errorText(p.error)}
-              </AText>
-            </View>
+            <NoteBox tone="danger" inline>
+              {errorText(p.error)}
+            </NoteBox>
           ) : (
             <AText variant="label" color={palette.muted} style={{ fontStyle: "italic" }}>
               {p.state === "deferred" ? thinking(botName(client, p.applicationId, t`The bot`)) : t`Sending command…`}

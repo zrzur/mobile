@@ -7,17 +7,18 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { GroupRow, RowGroup, ScreenHeader, SearchField, Sheet } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { GroupRow, RowGroup, ScreenHeader, SearchField } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
-import { Button, Chip } from "@/ui/kit";
+import { Button, Chip, EmptyState, IconButton, NoteBox } from "@/ui/kit";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { eventsEnabled } from "@/ui/server/home";
@@ -25,12 +26,11 @@ import { eventsEnabled } from "@/ui/server/home";
 import { EventRow } from "./EventCard";
 import { EventCalendar } from "./EventCalendar";
 import { eventMatches, type MyEventsTab, myEventsShown, type PlaceFilter } from "./eventFormat";
-import { EventGroup, Problem } from "./EventsScreen";
+import { EventGroup } from "./EventsScreen";
 import { fetchMyEvents, sdkEvents, useTakingPart } from "./eventsStore";
 import type { ServerEvent } from "./types";
 import { useNow } from "./useNow";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
-import { radius } from "@/theme/tokens";
 
 export function MyEventsScreen() {
   const { t } = useLingui();
@@ -109,20 +109,7 @@ export function MyEventsScreen() {
   ];
 
   const empty = (title: string, text: string, action?: { label: string; onPress: () => void }) => (
-    <View style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 8 }}>
-      <Icon name="calendar" size="hero" color={palette.muted} />
-      <AText variant="bodyLarge" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
-        {title}
-      </AText>
-      <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
-        {text}
-      </AText>
-      {action ? (
-        <View style={{ marginTop: 8 }}>
-          <Button variant="tonal" label={action.label} onPress={action.onPress} testID="my-events-see-all" />
-        </View>
-      ) : null}
-    </View>
+    <EmptyState icon="calendar" title={title} text={text} action={action ? <Button variant="tonal" label={action.label} onPress={action.onPress} testID="my-events-see-all" /> : undefined} />
   );
 
   const body = () => {
@@ -141,7 +128,11 @@ export function MyEventsScreen() {
           )}
         />
       );
-    if (error && !ids) return <Problem title={t`The events could not be loaded.`} detail={error} onRetry={() => setAttempt((n) => n + 1)} />;
+    if (error && !ids) return (
+        <NoteBox testID="events-error" title={t`The events could not be loaded.`} onRetry={() => setAttempt((n) => n + 1)}>
+          {error}
+        </NoteBox>
+      );
     if (!ids)
       return (
         <View accessible accessibilityLabel={t`Loading events`}>
@@ -179,18 +170,7 @@ export function MyEventsScreen() {
           {t`My events`}
         </AText>
         {on ? (
-          <Pressable
-            testID="events-find"
-            accessibilityRole="button"
-            accessibilityLabel={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`}
-            onPress={() => setFinder(true)}
-            style={({ pressed }) => ({ width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.navHover : "transparent" })}
-          >
-            <View>
-              <Icon name="magnifying-glass" size="menu" color={palette.fg2} />
-              {finding ? <View style={{ position: "absolute", top: -2, end: -4, width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
-            </View>
-          </Pressable>
+          <IconButton testID="events-find" icon="magnifying-glass" size="menu" color={palette.fg2} dot={finding} label={finding ? t`Search and filter events (a filter is set)` : t`Search and filter events`} onPress={() => setFinder(true)} />
         ) : null}
       </ScreenHeader>
       {on ? (

@@ -3,18 +3,23 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Platform, View } from "react-native";
+import { Platform, View } from "react-native";
 
+import { Card, SheetHeader } from "@/ui/kit/Layout";
+import { Loading } from "@/ui/kit/States";
 import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { RowGroup, Sheet } from "@/ui/app/parts";
-import { AText, TextField } from "@/ui/auth/parts";
+import { RowGroup } from "@/ui/app/parts";
+import { Sheet } from "@/ui/kit/Sheet";
+import { TextField } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Chip } from "@/ui/kit/Chip";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
-import { NavRow, Pill, Tabs } from "./userParts";
+import { NavRow, Pill } from "./userParts";
+import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
@@ -210,9 +215,7 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
 
   return (
     <Sheet visible onClose={onClose} testID="bug-report">
-      <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
-        {t`Report a bug`}
-      </AText>
+      <SheetHeader title={t`Report a bug`} />
       <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
         {t`Type`}
       </AText>
@@ -266,7 +269,7 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
       <AText variant="bodyLarge" weight="semibold" color={palette.header} accessibilityRole="header">
         {t`My reports`}
       </AText>
-      {mine === undefined ? <ActivityIndicator color={palette.muted} /> : null}
+      {mine === undefined ? <Loading /> : null}
       {mine && mine.length === 0 ? (
         <AText variant="label" color={palette.muted}>
           {t`You haven't sent any reports yet.`}
@@ -375,7 +378,7 @@ function StandingRow({ entry, outOfCourt, onAppealed }: { entry: Entry; outOfCou
   };
 
   return (
-    <View testID={`standing-${entry.action_id}`} style={{ borderRadius: radius.lg, padding: 16, gap: 8, backgroundColor: palette.field }}>
+    <Card testID={`standing-${entry.action_id}`} gap={8}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {labels.action[entry.kind] ?? entry.kind}
@@ -440,7 +443,7 @@ function StandingRow({ entry, outOfCourt, onAppealed }: { entry: Entry; outOfCou
           </View>
         )
       ) : null}
-    </View>
+    </Card>
   );
 }
 
@@ -468,7 +471,7 @@ function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => vo
   };
   const tone = report.status === "InReview" ? "accent" : report.status === "NeedsInfo" ? "warn" : report.status === "ActionTaken" ? "ok" : undefined;
   return (
-    <View testID={`report-${report._id}`} style={{ borderRadius: radius.lg, padding: 16, gap: 8, backgroundColor: palette.field }}>
+    <Card testID={`report-${report._id}`} gap={8}>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         <AText variant="label" weight="semibold" color={palette.fg} style={{ writingDirection: "ltr" }} selectable>
           {report.reference}
@@ -499,7 +502,7 @@ function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => vo
           </View>
         </View>
       ) : null}
-    </View>
+    </Card>
   );
 }
 

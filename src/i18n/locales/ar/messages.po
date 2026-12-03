@@ -234,16 +234,6 @@ msgstr "{0} في الصوت"
 msgid "{0} invited you"
 msgstr "دعاك {0}"
 
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the bottom"
-msgstr "{0} في الأسفل بالفعل"
-
-#. placeholder {0}: String(name)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} is already at the top"
-msgstr "{0} في الأعلى بالفعل"
-
 #. placeholder {0}: String(callerName)
 #: src/voice/ui/CallOverlay.tsx
 msgid "{0} is calling the group"
@@ -260,13 +250,6 @@ msgstr "{0} عضو"
 #: src/ui/home/HomeSidebar.tsx
 msgid "{0} members"
 msgstr "{0} أعضاء"
-
-#. placeholder {0}: String(name)
-#. placeholder {1}: String(to + 1)
-#. placeholder {2}: String(siblings.length)
-#: src/ui/server/RailDrag.tsx
-msgid "{0} moved to position {1} of {2}"
-msgstr "نُقل {0} إلى الموضع {1} من {2}"
 
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
@@ -2447,6 +2430,7 @@ msgstr "شارة تُمنح لصنّاع المحتوى الأصلي والمت�
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/auth/parts.tsx
 #: src/ui/designs/Header.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
@@ -2656,14 +2640,22 @@ msgstr "آذان قطّة سوداء"
 msgid "Blizzard"
 msgstr "عاصفة ثلج"
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Block"
 msgstr "حظر"
+
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "Block {who}?"
+msgstr "حظر {who}؟"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Block the message"
 msgstr "احجب الرسالة"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Block user"
 msgstr "حجب المستخدم"
@@ -3818,6 +3810,7 @@ msgstr "مقاطع"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/inbox/InboxPage.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/Layout.tsx
 #: src/ui/kit/Sheet.tsx
 #: src/ui/notices/ChangelogSheet.tsx
 #: src/ui/notices/NoticeSnack.tsx
@@ -3827,7 +3820,6 @@ msgstr "مقاطع"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/Language.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 #: src/voice/ui/CallChatSheet.tsx
@@ -5239,8 +5231,8 @@ msgstr "تظهر هنا تصاميم المجتمع فور أن ينشر مصم�
 msgid "Designs you saved"
 msgstr "التصاميم التي حفظتها"
 
-#: src/ui/auth/parts.tsx
 #: src/ui/events/EventEditor.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Activity.tsx
 msgid "Details"
@@ -5815,6 +5807,10 @@ msgstr "إيموجي (اختياري)"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Emoji for answer {0}"
 msgstr "الرمز التعبيري للإجابة {0}"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Emoji for the answer"
+msgstr "رمز تعبيري للإجابة"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Emoji name"
@@ -8631,24 +8627,14 @@ msgid "Loading this connects to {0}. They get your IP address and may store cook
 msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0} عنوان IP الخاص بك وقد يخزّن ملفات تعريف الارتباط."
 
 #: src/app/(app)/discover.tsx
-#: src/app/(app)/forward/[messageId].tsx
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
-#: src/ui/forum/ForumScreen.tsx
 #: src/ui/kit/Skeleton.tsx
-#: src/ui/profile/ReportFlow.tsx
-#: src/ui/search/FindsList.tsx
-#: src/ui/search/PinsList.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/userParts.tsx
-#: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/SoundboardSheet.tsx
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
@@ -9615,6 +9601,11 @@ msgstr "نقل {label} للأسفل"
 msgid "Move {label} up"
 msgstr "نقل {label} للأعلى"
 
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Move answer {0}"
+msgstr "نقل الإجابة {0}"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Move answer {a} down"
 msgstr "نقل الإجابة {a} للأسفل"
@@ -9623,7 +9614,7 @@ msgstr "نقل الإجابة {a} للأسفل"
 msgid "Move answer {a} up"
 msgstr "نقل الإجابة {a} للأعلى"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -9645,7 +9636,7 @@ msgstr "نقل الأعضاء بين القنوات الصوتية"
 msgid "Move to voice channel"
 msgstr "نقل إلى غرفة صوتية"
 
-#: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -10780,6 +10771,7 @@ msgstr "غير متصل"
 #: src/app/(setup)/age.tsx
 #: src/lib/permissions.ts
 #: src/ui/onboarding/AgeGate.tsx
+#: src/ui/threads/ChannelHeaderActions.tsx
 msgid "OK"
 msgstr "حسنًا"
 
@@ -11269,11 +11261,6 @@ msgstr "اختياري"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Optional: one line under the question."
 msgstr "اختياري: سطر واحد تحت السؤال."
-
-#. placeholder {0}: index + 1
-#: src/chat/rich/PollCreateSheet.tsx
-msgid "Options for answer {0}"
-msgstr "خيارات الإجابة {0}"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Or a ready cover"
@@ -12691,7 +12678,6 @@ msgid "Reminders for this event"
 msgstr "تذكيرات هذه الفعالية"
 
 #: src/chat/interactions/InteractionModal.tsx
-#: src/chat/rich/PollCreateSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -12743,6 +12729,10 @@ msgstr "إزالة الصلاحيات الخاصة بـ {name}"
 msgid "Remove {soundName}"
 msgstr "إزالة {soundName}"
 
+#: src/ui/profile/UserMenu.tsx
+msgid "Remove {who} from your friends?"
+msgstr "إزالة {who} من أصدقائك؟"
+
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
@@ -12751,6 +12741,11 @@ msgstr "إزالة كل التفاعلات"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
 msgstr "إزالة الإجابة"
+
+#. placeholder {0}: index + 1
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Remove answer {0}"
+msgstr "إزالة الإجابة {0}"
 
 #: src/ui/settings/server/Apps.tsx
 msgid "Remove app"
@@ -14230,7 +14225,6 @@ msgstr "مُذيّل"
 #: src/ui/discover/labels.ts
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
-#: src/ui/server/RailDrag.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
@@ -16376,6 +16370,11 @@ msgstr "لديها صلاحيات خاصة بها: {leakNames}. اجعلها ت�
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "يرون العنوان والوقت والغلاف واسم السيرفر. ولا يرون أبدًا من سيحضر."
 
+#: src/ui/app/ChannelMenu.tsx
+#: src/ui/profile/UserMenu.tsx
+msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
+msgstr "لن يتمكن من مراسلتك أو إرسال طلبات صداقة إليك، وستُخفى رسائله. يمكنك إلغاء الحظر لاحقًا."
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
 msgstr "تظن أن هذا خطأ؟ اكتب إلى <0>{SUPPORT}</0> مع المرجع أعلاه. يراجع شخص كل اعتراض."
@@ -17185,36 +17184,26 @@ msgstr "جرّب كلمة أخرى أو تصفّح الفئات."
 #: src/chat/rich/GifPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
-#: src/ui/designs/parts.tsx
-#: src/ui/events/EventCalendar.tsx
-#: src/ui/events/EventsScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/forum/ForumScreen.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 #: src/ui/inbox/SavedScreen.tsx
 #: src/ui/invite/InviteCard.tsx
+#: src/ui/kit/States.tsx
 #: src/ui/profile/MemberList.tsx
 #: src/ui/profile/ProfileSections.tsx
-#: src/ui/profile/ReportFlow.tsx
 #: src/ui/search/FindsList.tsx
 #: src/ui/search/MessageSearch.tsx
 #: src/ui/search/PinsList.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
-#: src/ui/settings/server/controls.tsx
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Tickets.tsx
-#: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
-#: src/ui/settings/user/profile-badges.tsx
-#: src/ui/settings/user/profile-parts.tsx
-#: src/ui/settings/user/Support.tsx
-#: src/ui/settings/user/userParts.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
-#: src/voice/ui/CallChatSheet.tsx
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"
@@ -17357,6 +17346,7 @@ msgstr "ألغى حظر {user}"
 msgid "Unblock"
 msgstr "إلغاء الحجب"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
 msgid "Unblock user"
 msgstr "إلغاء حجب المستخدم"
@@ -19146,6 +19136,10 @@ msgstr "يمكنك رؤية هذا لكن لا يمكنك تغييره. يتطل
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "You can see this but not change it. It needs the permission \"{ro}\"."
 msgstr "يمكنك رؤية هذا لكن لا يمكنك تغييره. يحتاج إلى الصلاحية \"{ro}\"."
+
+#: src/ui/profile/UserMenu.tsx
+msgid "You can send them a friend request again later."
+msgstr "يمكنك إرسال طلب صداقة له مرة أخرى لاحقًا."
 
 #. placeholder {0}: formatUntil()
 #: src/ui/auth/FlowRestricted.tsx

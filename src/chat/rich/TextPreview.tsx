@@ -1,14 +1,14 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, PixelRatio, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { PixelRatio, Platform, Pressable, ScrollView, Text, View } from "react-native";
 
 import { secureStorage } from "@/lib/secureStorage";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius, type as typeScale } from "@/theme/tokens";
 import { Icon } from "@/ui/Icon";
-import { AText, Button, haptics } from "@/ui/kit";
+import { AText, Button, Card, haptics, Loading } from "@/ui/kit";
 import { directionRuns, paragraphSideStyle } from "@/ui/kit/bidi";
 import { MENU_DELAY } from "@/ui/kit/ContextMenu";
 import { openExternal } from "@/ui/kit/openLink";
@@ -150,7 +150,7 @@ export function TextPreview({
   const download = () => url && void openExternal(url);
 
   return (
-    <View testID={`attachment-${id}`} style={{ width, padding: 10, gap: 8, borderRadius: radius.lg, backgroundColor: palette.field }}>
+    <Card testID={`attachment-${id}`} padding={12} gap={8} style={{ width }}>
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={name}
@@ -211,7 +211,7 @@ export function TextPreview({
             <Button variant="ghost" size="sm" label={t`Try again`} onPress={() => void load()} testID={`text-preview-retry-${id}`} />
           </View>
         ) : loading || (eligible && auto !== false) ? (
-          <ActivityIndicator color={palette.muted} />
+          <Loading />
         ) : (
           <View style={{ alignItems: "center", padding: 4 }}>
             <Button variant="primary" size="sm" label={t`Load file (${humanFileSize(bytes ?? 0)})`} onPress={() => void load()} testID={`text-preview-load-${id}`} />
@@ -256,6 +256,6 @@ export function TextPreview({
           ) : null}
         </View>
       ) : null}
-    </View>
+    </Card>
   );
 }

@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 
@@ -18,54 +18,18 @@ import { OverrideEditor } from "./OverrideEditor";
 import { MemberPickerSheet, memberName } from "./MemberPickerSheet";
 import { ChannelPeople, VisibilitySection } from "./Visibility";
 import { radius } from "@/theme/tokens";
+import { ListRow } from "@/ui/kit/ListRow";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 /** A tappable row with a lead (icon, dot or avatar), title, description and a chevron */
 export function NavRow({ first, lead, title, titleColour, description, onPress, testID }: { first?: boolean; lead?: React.ReactNode; title: string; titleColour?: string; description?: string; onPress?: () => void; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <Pressable
-      testID={testID}
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed ? palette.navSelected : "transparent" })}
-    >
-      {lead ? <View style={{ width: 24, alignItems: "center" }}>{lead}</View> : null}
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="bodyLarge" weight="medium" color={titleColour ?? palette.fg} numberOfLines={1}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      <Icon name="caret-right" size="md" color={palette.iconMuted} />
-    </Pressable>
-  );
+  return <ListRow size="lg" first={first} leading={lead} title={title} titleColor={titleColour} titleLines={1} description={description} chevron onPress={onPress} testID={testID} />;
 }
 
 /** A plain row with an icon (notes, follow state) */
 export function NoteRow({ first, icon, title, description, control, testID }: { first?: boolean; icon: IconName; title: string; description?: string; control?: React.ReactNode; testID?: string }) {
-  const { palette } = useTheme();
-  return (
-    <View testID={testID} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
-      <Icon name={icon} size="lg" color={palette.iconNeutral} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <AText variant="bodyLarge" weight="medium" color={palette.fg}>
-          {title}
-        </AText>
-        {description ? (
-          <AText variant="small" color={palette.muted}>
-            {description}
-          </AText>
-        ) : null}
-      </View>
-      {control}
-    </View>
-  );
+  return <ListRow size="lg" first={first} icon={icon} title={title} description={description} end={control} testID={testID} />;
 }
 
 export function RoleDot({ colour }: { colour?: string }) {

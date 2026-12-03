@@ -5,9 +5,10 @@ import { useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { ConfirmDialog } from "@/ui/settings/parts";
-import { FieldLabel, PickerSheet, SelectField } from "@/ui/settings/server/controls";
+import { FieldLabel } from "@/ui/settings/server/controls";
+import { PickerSheet, SelectField } from "@/ui/kit/Select";
 
 import { pickRecent, RECENT_COUNTS } from "./selection";
 

@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText, haptics, Icon, PressScale } from "@/ui/kit";
+import { AText, Card, haptics, Icon, NoteBox, PressScale } from "@/ui/kit";
 
 import { MessageContent } from "../MessageContent";
 import { openLink, openViewer } from "../overlays";
@@ -199,7 +199,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
     case "Container": {
       const accent = safeColour(block.accent ?? undefined);
       return (
-        <View style={{ padding: 12, borderRadius: radius.md, backgroundColor: palette.field, borderStartWidth: accent ? 4 : 0, borderStartColor: accent }}>
+        <Card padding={12} style={{ borderStartWidth: accent ? 4 : 0, borderStartColor: accent }}>
           <Veil hidden={block.spoiler}>
             <View style={{ gap: 8 }}>
               {/* a card in a card is not drawn (web) */}
@@ -208,7 +208,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
               ))}
             </View>
           </Veil>
-        </View>
+        </Card>
       );
     }
     default:
@@ -390,11 +390,10 @@ function ComponentView({ component, context }: { component: Component; context: 
     <>
       {control}
       {failure ? (
-        <View accessibilityRole="alert" style={{ flexBasis: "100%", flexDirection: "row", alignItems: "center", gap: 4 }}>
-          <Icon name="warning-circle" size="sm" color={palette.danger} />
-          <AText variant="small" color={palette.danger} style={{ flex: 1 }}>
+        <View style={{ flexBasis: "100%" }}>
+          <NoteBox tone="danger" inline>
             {errorText(failure)}
-          </AText>
+          </NoteBox>
         </View>
       ) : null}
     </>

@@ -3,13 +3,13 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { Card } from "@/ui/kit";
 import { describeError } from "@/auth/errorText";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AText } from "@/ui/auth/parts";
+import { AText } from "@/ui/kit/Text";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { radius } from "@/theme/tokens";
 
 /** Whether the rules gate replaces the message box in a channel of this server */
 export function useMustAcceptRules(serverId: string | undefined): boolean {
@@ -45,7 +45,7 @@ export function RulesGate({ serverId }: { serverId: string }) {
   }
 
   return (
-    <View testID="rules-gate" accessibilityRole="summary" style={{ marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+    <Card testID="rules-gate" accessibilityRole="summary" padding={12} gap={8} style={{ marginHorizontal: 16, marginBottom: 8, flexDirection: "row", flexWrap: "wrap", alignItems: "center" }}>
       <Icon name="rules" size="menu" color={palette.iconNeutral} />
       <AText variant="label" color={error ? palette.danger : palette.fg} style={{ flex: 1, minWidth: 160 }} accessibilityRole={error ? "alert" : undefined}>
         {error ?? t`Accept the server rules to start writing here.`}
@@ -60,6 +60,6 @@ export function RulesGate({ serverId }: { serverId: string }) {
         ) : null}
         <Button size="sm" testID="rules-gate-accept" label={t`Accept the rules`} status={pending ? "submitting" : "ready"} onPress={() => void accept()} />
       </View>
-    </View>
+    </Card>
   );
 }
