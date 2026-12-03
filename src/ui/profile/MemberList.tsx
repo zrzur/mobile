@@ -92,7 +92,6 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
   const menu = () => openUserMenu(p.id, p.server, channelId);
   return (
     <View style={{ height: MEMBER_ROW }}>
-      {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} inset={box.margin} radius={box.radius} /> : null}
       {/* long press: the row lifts with a medium tap, then the user menu */}
       <PressableRow
         testID="member-row"
@@ -119,6 +118,11 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
           gap: box.gap,
         }}
       >
+        {({ pressed }) => (
+        <>
+        {/* over the pressed highlight, under the words: a pressed row keeps its plate; the fade
+            at its start is drawn in the highlight's colour then */}
+        {p.plate ? <MemberPlate uri={p.plate} ground={pressed ? palette.navSelected : boxed ? palette.field : palette.frame} inset={0} top={-box.inset} radius={box.radius} /> : null}
         <View style={{ opacity: p.timedOut && canModerate ? 0.5 : online ? 1 : 0.3 }}>
           <ProfileAvatar url={p.avatar} name={p.name} size={MEMBER_AVATAR} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
         </View>
@@ -143,6 +147,8 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
             {status}
           </StatusText>
         </View>
+        </>
+        )}
       </PressableRow>
     </View>
   );

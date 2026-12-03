@@ -3898,8 +3898,8 @@
     },
     {
       "path": "src/ui/kit/keyboard.tsx",
-      "sha256": "817b6caf4fc5604db28ecbccd881f5649cfecf6623c5e9bbbfdd56173033d776",
-      "bytes": 18716,
+      "sha256": "98b25798f0e0875d7fd86ebd9262c5c77bd3f810ff256f026834d20584f64592",
+      "bytes": 19377,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4120,14 +4120,14 @@
     },
     {
       "path": "src/ui/profile/MemberList.tsx",
-      "sha256": "1e0e757100266b50995dcf5a57b138e87a7be47c29401670c926339f2b7eb66b",
-      "bytes": 19206,
+      "sha256": "16f1bcb822732651e06cb3aec99447eb1e253daf96d49ac89f72711708dd7056",
+      "bytes": 19476,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/ui/profile/MemberPlate.tsx",
-      "sha256": "498c7292a4ce73f9ff33e3fa1febfbb4b3d6a85b26f0bb070cd4b46b03438d6a",
-      "bytes": 3522,
+      "sha256": "4c14c337976664491449e4d950fc47dd798495491b712f4b8fce57816a4f9f7c",
+      "bytes": 3682,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4432,8 +4432,8 @@
     },
     {
       "path": "src/ui/server/RailDrag.tsx",
-      "sha256": "562f976f58cc32c358f6d4dedf0e3bc5bfb6898290cc4696a109581bdbc8fabd",
-      "bytes": 18615,
+      "sha256": "6dfe75426bbc7cd7b7b836e611f09bad4f9a23031d5d11337cef26f0132fb411",
+      "bytes": 19018,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4528,8 +4528,8 @@
     },
     {
       "path": "src/ui/server/railReorder.ts",
-      "sha256": "a6271b21501cf0035fb56e79a1ed7050eeaca99048333eb9227241aad637a0c8",
-      "bytes": 12451,
+      "sha256": "c0793c67190898f1c153fa6032e156e0e8de92b09a9252bbf3f3ef606f7ca2de",
+      "bytes": 12697,
       "category": "product-source-or-build-manifest"
     },
     {

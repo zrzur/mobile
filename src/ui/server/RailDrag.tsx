@@ -290,10 +290,17 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
   const lifted = useSharedValue(0);
   const enabled = !!drag;
 
+  // the controller is a new object each time it locks the rail or shows the ghost (on the lift
+  // itself): read through a ref, so the gesture is not rebuilt under the finger, which ended the
+  // drag before it could start (owner 2026-12-03: the menu opened, the icon never moved)
+  const control = useRef(drag);
+  useLayoutEffect(() => {
+    control.current = drag;
+  });
   const config = useMemo(() => {
-  const startDrag = (x: number, y: number) => drag?.lift(id, x, y);
-  const beginDrag = () => drag?.begin();
-  const endDrag = (canceled: boolean) => drag?.end(id, canceled);
+  const startDrag = (x: number, y: number) => control.current?.lift(id, x, y);
+  const beginDrag = () => control.current?.begin();
+  const endDrag = (canceled: boolean) => control.current?.end(id, canceled);
   return {
     enabled,
     activateAfterLongPress: HOLD_MS,
@@ -327,7 +334,7 @@ export function RailDraggable({ id, label, onMenu, children }: { id: string; lab
       if (held.get() === id) scheduleOnRN(endDrag, e.canceled);
     },
   };
-  }, [drag, enabled, id, reduce, phase, held, pointerX, pointerY, startX, lift, lifted]);
+  }, [enabled, id, reduce, phase, held, pointerX, pointerY, startX, lift, lifted]);
   const pan = usePanGesture(config);
 
   const style = useAnimatedStyle(() => {
