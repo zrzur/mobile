@@ -550,8 +550,8 @@
     },
     {
       "path": "src/app/(app)/_layout.tsx",
-      "sha256": "d77e97da4782e80726ba281458e1ec9236a9e0e99be8134aeddc28dff243a57d",
-      "bytes": 8194,
+      "sha256": "df826b87f4e9e2d11adc934768e55367b56af2ad479e10f57aff17635c52b8ac",
+      "bytes": 9023,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3244,8 +3244,8 @@
     },
     {
       "path": "src/ui/events/EventEditor.tsx",
-      "sha256": "826bd7a0deaf76650d96822ea6df9520f2f5bb95112cce8b4bb0f1a10f9dc5bc",
-      "bytes": 33528,
+      "sha256": "9b07c8470d84c4789d21e054357e4ff9a22d53b8f284508b8637789789b8f05e",
+      "bytes": 33656,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3676,8 +3676,8 @@
     },
     {
       "path": "src/ui/kit/GestureRoot.tsx",
-      "sha256": "9fefe062b5f43b2b4d376570a8b0a7616c7d23d7124bf7ae2b7e1fe0b5711733",
-      "bytes": 1044,
+      "sha256": "c477a226e99e14cf4971c52a8e20fd299aaa9f84d78c3e37f99c0674ef2b23f2",
+      "bytes": 1208,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3796,8 +3796,8 @@
     },
     {
       "path": "src/ui/kit/__tests__/keyboard-math.test.ts",
-      "sha256": "5776ba576d582428224a0891e443bc3f4540d5905e1c9e773c20ab956ca70deb",
-      "bytes": 6491,
+      "sha256": "927b90a5326ed498a3d28cb3abb287944857e26d4882b317cbc0f8264f56e74a",
+      "bytes": 7203,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -3898,14 +3898,14 @@
     },
     {
       "path": "src/ui/kit/keyboard.tsx",
-      "sha256": "05f22b91fd4fc3ef3fa1a59fd7030292c3ee5769993cdff43b90049403fba44a",
-      "bytes": 18286,
+      "sha256": "817b6caf4fc5604db28ecbccd881f5649cfecf6623c5e9bbbfdd56173033d776",
+      "bytes": 18716,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/ui/kit/keyboardMath.ts",
-      "sha256": "246adea430c7e836f0b38abdfde90cc9b679c4c366cbc988a3915fb9f50762c1",
-      "bytes": 6230,
+      "sha256": "11540cc7cc1b0fd8032aed41580f9c97807c40f52eb30d51fe225cda6cb65497",
+      "bytes": 6884,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3954,6 +3954,12 @@
       "path": "src/ui/kit/reorderMath.ts",
       "sha256": "e7bddc2b9d4f1edefc96c5c60382347ffe51d1880a576e07c67fa876fc7da86b",
       "bytes": 826,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/ui/kit/screenInsets.tsx",
+      "sha256": "5ed22d47b4a1c6b5bd667ca24d140766497e9a655fdb9f138ad074c08d2262fb",
+      "bytes": 3003,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5518,8 +5524,8 @@
     },
     {
       "path": "src/ui/viewer/AttachmentViewer.tsx",
-      "sha256": "608a9178a8de3199061c7c9bd5d0feb0083bf51b2b59234bc3c8b5e6589f1d42",
-      "bytes": 10106,
+      "sha256": "497da505724379b9db05d0ed68346c98552fa8447a6f9ba4d23de638d6c131ee",
+      "bytes": 10166,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5788,8 +5794,8 @@
     },
     {
       "path": "src/voice/ui/ScreenStage.tsx",
-      "sha256": "fe277a0b223b81b902b60287341062ef421823953ba3a5956f365e195163889b",
-      "bytes": 9419,
+      "sha256": "d4c5c25b4dabe59213a1f98adc0fcdbb16bd0543d118dacefa7995cb10549a8d",
+      "bytes": 9479,
       "category": "product-source-or-build-manifest"
     },
     {

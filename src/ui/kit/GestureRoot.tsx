@@ -14,11 +14,13 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { dismissKeyboardResponder } from "./keyboard";
+import { ScreenEdges } from "./screenInsets";
 
 export function GestureRoot({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
     <GestureHandlerRootView style={[{ flex: 1 }, style]} {...dismissKeyboardResponder}>
-      {children}
+      {/* a Modal covers the whole screen, even one opened from the tablet's page pane */}
+      <ScreenEdges>{children}</ScreenEdges>
     </GestureHandlerRootView>
   );
 }

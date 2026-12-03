@@ -41,7 +41,8 @@ import {
 import Animated, { type KeyboardState, type SharedValue, useAnimatedKeyboard, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { bottomInset, distanceBelow, eventKeyboardHeight, footerPadding, keyboardLift, mergedKeyboard, revealDelta } from "./keyboardMath";
+import { usePaneBottom, useScreenBottomInset } from "./screenInsets";
+import { bottomInset, distanceBelow, eventKeyboardHeight, footerPadding, keyboardLift, leftoverEnds, mergedKeyboard, revealDelta } from "./keyboardMath";
 
 /** The same options everywhere (the sheet uses them too): Android is edge-to-edge */
 export const KEYBOARD_OPTIONS = { isStatusBarTranslucentAndroid: true, isNavigationBarTranslucentAndroid: true } as const;
@@ -76,7 +77,9 @@ export function useKeyboardHeight(): SharedValue<number> {
   const keyboard = useAnimatedKeyboard(KEYBOARD_OPTIONS);
   const insets = useSafeAreaInsets();
   const android = Platform.OS === "android";
-  const nav = insets.bottom;
+  // the event leaves out the screen's navigation bar (or taskbar), not the pane's
+  const nav = useScreenBottomInset(insets.bottom);
+  const pane = usePaneBottom();
   // the keyboard may be up already when this mounts (a sheet opened from a field)
   const fallback = useSharedValue(android && keyboardShown() ? eventKeyboardHeight(Keyboard.metrics()?.height ?? 0, nav) : 0);
   const seen = useSharedValue(false);
@@ -99,7 +102,8 @@ export function useKeyboardHeight(): SharedValue<number> {
       if (up && !seen.get()) seen.set(true);
     },
   );
-  return useDerivedValue(() => (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()));
+  // over the pane's bottom (the tablet's page pane ends above the screen's)
+  return useDerivedValue(() => Math.max(0, (android ? mergedKeyboard(keyboard.height.get(), fallback.get(), seen.get()) : keyboard.height.get()) - pane));
 }
 
 /**
@@ -133,10 +137,12 @@ export function useChatKeyboard(): { height: SharedValue<number>; state: SharedV
   useAnimatedReaction(
     () => ({ h: keyboard.height.get(), s: keyboard.state.get() }),
     (now, before) => {
-      if (before && stale.get() >= 0 && (now.h !== before.h || now.s !== before.s)) stale.set(-1);
+      if (before && stale.get() >= 0 && leftoverEnds(before, now)) stale.set(-1);
     },
   );
-  const height = useDerivedValue(() => (stale.get() >= 0 ? 0 : keyboard.height.get()));
+  // over the pane's bottom (the tablet's page pane ends above the screen's)
+  const pane = usePaneBottom();
+  const height = useDerivedValue(() => (stale.get() >= 0 ? 0 : Math.max(0, keyboard.height.get() - pane)));
   return { height, state: keyboard.state };
 }
 
