@@ -2825,10 +2825,6 @@ msgstr "تحصل على «صائد الأخطاء» مع أول بلاغ يتم 
 msgid "Bug reports"
 msgstr "بلاغات الأخطاء"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Bug tracker"
-msgstr "متعقب الأخطاء"
-
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Build the server"
 msgstr "ابنِ السيرفر"
@@ -4229,6 +4225,10 @@ msgstr "الحسابات المرتبطة"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Consistency: the channel rests on one viral upload rather than regular work."
 msgstr "الاستمرارية: تعتمد القناة على عمل واحد واسع الانتشار لا على نشر منتظم."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Contact"
+msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -7596,6 +7596,10 @@ msgstr "الصور"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Impersonation"
 msgstr "انتحال شخصية"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Impressum"
+msgstr "بيانات الناشر"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -15383,14 +15387,6 @@ msgstr "إرسال"
 msgid "Submit again"
 msgstr "أعد التقديم"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feature suggestion"
-msgstr "اقتراح ميزة"
-
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feedback"
-msgstr "إرسال ملاحظات"
-
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Submit to Discover"
 msgstr "أرسل إلى «اكتشف»"
@@ -15404,8 +15400,8 @@ msgid "Sugar Rush"
 msgstr "رشّة سكّر"
 
 #: src/ui/settings/user/Feedback.tsx
-msgid "Suggest new Zrzur features once the public repository is available."
-msgstr "اقترح ميزات جديدة لزرزور عندما يصبح المستودع العام متاحًا."
+msgid "Suggest a feature or send feedback"
+msgstr "اقترح ميزة أو أرسل ملاحظاتك"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -17943,10 +17939,6 @@ msgstr "عرض القناة"
 msgid "View channels"
 msgstr "عرض القنوات"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "View currently active bug reports here."
-msgstr "اطّلع هنا على بلاغات الأخطاء المفتوحة حاليًا."
-
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18967,6 +18959,10 @@ msgstr "اكتب السؤال."
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Write to support"
 msgstr "راسل الدعم"
+
+#: src/ui/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "راسل فريق زرزور. يقرأ رسالتك أشخاص حقيقيون، وتصلك الإجابة في «التواصل مع الدعم»."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

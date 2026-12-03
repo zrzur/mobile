@@ -1,7 +1,8 @@
 /**
  * Opening links outside the app.
  *
- *   openExternal(url)  http(s) opens in the in-app browser (SFSafariViewController
+ *   openExternal(url)  http(s) opens in the in-app browser (a zrzur.com page
+ *                      in the app's language) (SFSafariViewController
  *                      as a page sheet on iPhone, a form sheet on iPad; Chrome
  *                      Custom Tabs on Android) in the theme's colours; mailto:,
  *                      tel:, otpauth: and store links go to the system.
@@ -13,10 +14,12 @@
  * useBrowserTheme() keeps the browser colours in step with the theme; it is
  * mounted once in the root layout.
  */
+import { i18n } from "@lingui/core";
 import * as WebBrowser from "expo-web-browser";
 import { useEffect } from "react";
 import { Linking, Platform } from "react-native";
 
+import { inSiteLanguage } from "@/lib/website";
 import { useTheme } from "@/theme/ThemeProvider";
 
 let colours: { controls?: string; toolbar?: string } = {};
@@ -39,7 +42,9 @@ function isStoreLink(url: string): boolean {
 }
 
 /** Open a link outside the app's screens (no warning: use openLink for links people wrote) */
-export async function openExternal(url: string): Promise<void> {
+export async function openExternal(link: string): Promise<void> {
+  // a website page opens in the app's language (zrzur.com/ar/legal/terms)
+  const url = inSiteLanguage(link, i18n.locale);
   if (!isWebLink(url) || isStoreLink(url) || Platform.OS === "web") {
     await Linking.openURL(url).catch(() => {});
     return;

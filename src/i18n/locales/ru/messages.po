@@ -2825,10 +2825,6 @@ msgstr "Bug Hunter выдаётся за первый подтверждённы
 msgid "Bug reports"
 msgstr "Отчёты об ошибках"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Bug tracker"
-msgstr "Трекер ошибок"
-
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Build the server"
 msgstr "Создать сервер"
@@ -4229,6 +4225,10 @@ msgstr "Подключения"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Consistency: the channel rests on one viral upload rather than regular work."
 msgstr "Постоянство: канал держится на одной вирусной публикации, а не на регулярной работе."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Contact"
+msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -7596,6 +7596,10 @@ msgstr "Изображения"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Impersonation"
 msgstr "Выдача себя за кого-то другого"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Impressum"
+msgstr "Impressum"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -15383,14 +15387,6 @@ msgstr "Отправить"
 msgid "Submit again"
 msgstr "Отправить ещё раз"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feature suggestion"
-msgstr "Отправить предложение"
-
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feedback"
-msgstr "Отправить отзыв"
-
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Submit to Discover"
 msgstr "Отправить в Discover"
@@ -15404,8 +15400,8 @@ msgid "Sugar Rush"
 msgstr "Сахарный вихрь"
 
 #: src/ui/settings/user/Feedback.tsx
-msgid "Suggest new Zrzur features once the public repository is available."
-msgstr "Предлагайте новые функции Zrzur, когда появится публичный репозиторий."
+msgid "Suggest a feature or send feedback"
+msgstr {"es": "Sugerir una función o enviar comentarios", "fr": "Suggérer une fonctionnalité ou envoyer un avis", "ru": "Предложить функцию или оставить отзыв", "zh-Hans": "建议功能或发送反馈"}
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -17943,10 +17939,6 @@ msgstr "Просмотр канала"
 msgid "View channels"
 msgstr "Просматривать каналы"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "View currently active bug reports here."
-msgstr "Посмотреть активные в настоящее время отчеты об ошибках можно здесь."
-
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18967,6 +18959,10 @@ msgstr "Напишите вопрос."
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Write to support"
 msgstr "Написать в поддержку"
+
+#: src/ui/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr {"es": "Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.", "fr": "Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.", "ru": "Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».", "zh-Hans": "写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"}
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

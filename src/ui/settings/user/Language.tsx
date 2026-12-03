@@ -185,7 +185,7 @@ export function LanguagePage() {
       </SettingsSection>
 
       <RowGroup>
-        <NavRow first external icon="translate" title={t`Contribute a language`} description={t`Help translate Zrzur into an existing or new language`} onPress={() => void openExternal("https://zrzur.com/translate")} />
+        <NavRow first external icon="translate" title={t`Contribute a language`} description={t`Help translate Zrzur into an existing or new language`} onPress={() => void openExternal("https://app.zrzur.com/translate")} />
       </RowGroup>
 
       <PickerSheet<string>

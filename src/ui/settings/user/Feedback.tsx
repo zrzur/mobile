@@ -18,13 +18,11 @@ import { AText } from "@/ui/kit/Text";
 import { Chip } from "@/ui/kit/Chip";
 
 import { InlineError, SettingsPage, SettingsSection, SmallButton } from "../parts";
+import { NewTicketSheet } from "./Support";
 import { NavRow, Pill } from "./userParts";
 import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
-import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
-
-const GITHUB = "https://github.com/zrzur";
 
 type Picked = { uri: string; name: string; type: string };
 type Bug = { _id: string; kind: string; title: string; status: string; reviewer_note?: string | null; created_at: number };
@@ -298,11 +296,13 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
   );
 }
 
-/** Tab Feedback: bug dialog and the GitHub links */
+/**
+ * Tab Feedback (web Feedback): a bug report, or a suggestion written to the
+ * team. Both reach the team inside Zrzur; there is no public tracker yet.
+ */
 function FeedbackTab() {
   const { t } = useLingui();
-  const [reporting, setReporting] = useState(false);
-  const open = () => void openExternal(GITHUB);
+  const [open, setOpen] = useState<"bug" | "idea" | null>(null);
   return (
     <>
       <RowGroup>
@@ -311,16 +311,20 @@ function FeedbackTab() {
           icon="bug"
           title={t`Report a bug`}
           description={t`Send a bug or a private security report to the Zrzur team and follow its status. Verified reports earn Bug Hunter.`}
-          onPress={() => setReporting(true)}
+          onPress={() => setOpen("bug")}
           testID="feedback-report-bug"
         />
+        <NavRow
+          icon="chat-circle-dots"
+          title={t`Suggest a feature or send feedback`}
+          description={t`Write to the Zrzur team. Your message is read by people and you get the answer in Contact support.`}
+          onPress={() => setOpen("idea")}
+          testID="feedback-suggest"
+        />
       </RowGroup>
-      <RowGroup>
-        <NavRow first external icon="chat-circle-dots" title={t`Submit feature suggestion`} description={t`Suggest new Zrzur features once the public repository is available.`} onPress={open} />
-        <NavRow external icon="list-numbers" title={t`Submit feedback`} onPress={open} />
-        <NavRow external icon="bug" title={t`Bug tracker`} description={t`View currently active bug reports here.`} onPress={open} />
-      </RowGroup>
-      {reporting ? <BugReportSheet onClose={() => setReporting(false)} beta={[]} /> : null}
+      {open === "bug" ? <BugReportSheet onClose={() => setOpen(null)} beta={[]} /> : null}
+      {/* web: support/new/feature, the support form with "An idea for Zrzur" chosen */}
+      {open === "idea" ? <NewTicketSheet category="feature" onClose={() => setOpen(null)} onCreated={() => setOpen(null)} /> : null}
     </>
   );
 }

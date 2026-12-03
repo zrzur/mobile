@@ -62,13 +62,13 @@ function useLabels() {
 /** Big text box for the sheets */
 const AREA = { minHeight: 120, textAlignVertical: "top" as const };
 
-/** Dialog "Write to support" */
-function NewTicketSheet({ onClose, onCreated }: { onClose: () => void; onCreated: (ticket: Ticket) => void }) {
+/** Dialog "Write to support"; `category` is the topic chosen when it opens (Feedback opens it on "An idea for Zrzur") */
+export function NewTicketSheet({ category: initial = "account", onClose, onCreated }: { category?: SupportCategory; onClose: () => void; onCreated: (ticket: Ticket) => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const labels = useLabels();
-  const [category, setCategory] = useState<SupportCategory>("account");
+  const [category, setCategory] = useState<SupportCategory>(initial);
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);

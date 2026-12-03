@@ -62,10 +62,14 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const activity = !!(config?.features as { rich_presence?: boolean } | undefined)?.rich_presence;
   const groups = useMemo(() => userSectionGroups(userSections(i18n, { billing, video, activity })), [i18n, billing, video, activity]);
   // the server's own links, else Zrzur's: the stores ask for them inside the app, not only at sign-up
+  // the server sends imprint and contact too (the website's footer: Terms, Privacy, Guidelines, Impressum, Contact)
+  const links = config?.features?.legal_links as { terms_of_service?: string; privacy_policy?: string; guidelines?: string; imprint?: string; contact?: string } | undefined;
   const legal = {
-    terms_of_service: config?.features?.legal_links?.terms_of_service || "https://zrzur.com/legal/terms",
-    privacy_policy: config?.features?.legal_links?.privacy_policy || "https://zrzur.com/legal/privacy",
-    guidelines: config?.features?.legal_links?.guidelines || "https://zrzur.com/legal/community-guidelines",
+    terms_of_service: links?.terms_of_service || "https://zrzur.com/legal/terms",
+    privacy_policy: links?.privacy_policy || "https://zrzur.com/legal/privacy",
+    guidelines: links?.guidelines || "https://zrzur.com/legal/community-guidelines",
+    imprint: links?.imprint || "https://zrzur.com/legal/imprint",
+    contact: links?.contact || "https://zrzur.com/legal/contact",
   };
   const server = serverBuildOf(config);
 
@@ -199,6 +203,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
                 [legal.terms_of_service, t`Terms`],
                 [legal.privacy_policy, t`Privacy`],
                 [legal.guidelines, t`Guidelines`],
+                [legal.imprint, t`Impressum`],
+                [legal.contact, t`Contact`],
               ] as const
             ).map(([url, label]) =>
               url ? (
