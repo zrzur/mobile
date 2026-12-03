@@ -1,6 +1,6 @@
 {
   "name": "zrzur-mobile",
-  "version": "26.3.10",
+  "version": "26.3.11",
   "main": "expo-router/entry",
   "dependencies": {
     "@config-plugins/react-native-webrtc": "^15.0.2",
