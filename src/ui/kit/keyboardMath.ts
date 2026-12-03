@@ -144,3 +144,17 @@ export function laidOutSpace(previous: number, previousLive: number, live: numbe
   if (settled) next = live;
   return Math.max(0, Math.min(next, live));
 }
+
+/**
+ * Whether a keyboard height set aside as left over (useChatKeyboard) counts
+ * again: once the height itself changes, or once the keyboard starts coming
+ * up (state OPENING = 1, OPEN = 2). Not on its going down (CLOSING, CLOSED):
+ * Android may say so after keyboardDidHide while reanimated keeps the old
+ * height, and the message box floated over an empty space where the
+ * keyboard had been (tablet, owner 2026-12-03).
+ */
+export function leftoverEnds(before: { h: number; s: number }, now: { h: number; s: number }): boolean {
+  "worklet";
+  if (now.h !== before.h) return true;
+  return now.s !== before.s && (now.s === 1 || now.s === 2);
+}

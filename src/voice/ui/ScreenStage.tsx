@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { memo, useMemo, useState } from "react";
 import { Modal, ScrollView, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -21,6 +20,7 @@ import { tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { chooseScreen, NO_SCREEN_FOCUS, nextScreenFocus, remoteShares, type ScreenFocus } from "../screenFocus";
 import { useStore } from "../store";
+import { useScreenInsets } from "@/ui/kit/screenInsets";
 
 /** A face in the strip under a shared screen (web dmCall.css: 64 px squares, 8 apart) */
 export const STRIP_FACE = 64;
@@ -189,7 +189,8 @@ const StripFace = memo(function StripFace({ tile, onPress }: { tile: Tile; onPre
  */
 function FullScreen({ id, name, visible, onClose }: { id: string; name: string; visible: boolean; onClose: () => void }) {
   const { t } = useLingui();
-  const insets = useSafeAreaInsets();
+  // a full-screen Modal: the screen's edges, wherever it is opened from
+  const insets = useScreenInsets();
   return (
     <Modal
       visible={visible}

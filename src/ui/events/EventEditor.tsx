@@ -51,6 +51,7 @@ import { clashNames, clashQuery } from "./eventOrganiser";
 import { createEvent, editEvent, fetchClashes } from "./eventsStore";
 import type { AttendeeList, EventPlace, EventRepeat, ServerEvent } from "./types";
 import { radius } from "@/theme/tokens";
+import { useScreenInsets } from "@/ui/kit/screenInsets";
 
 type PlaceKind = EventPlace["type"];
 type Repeat = EventRepeat | "None";
@@ -189,7 +190,8 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
   const [problem, setProblem] = useState<string>();
   const [error, setError] = useState<string>();
   const [saving, setSaving] = useState(false);
-  const rootInsets = useSafeAreaInsets();
+  // a full-screen Modal: the screen's edges, wherever it is opened from
+  const rootInsets = useScreenInsets();
   const ios = Platform.OS === "ios";
   const [now] = useState(() => new Date());
   // something typed or picked that closing would lose

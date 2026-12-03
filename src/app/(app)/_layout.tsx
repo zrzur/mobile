@@ -1,7 +1,7 @@
 import { Stack, useGlobalSearchParams, useSegments } from "expo-router";
 import { useCallback, useEffect } from "react";
 import { Platform, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/auth/AuthProvider";
 import { ChatOverlays } from "@/chat/ChatOverlays";
@@ -22,6 +22,7 @@ import { ROUTE_AREAS } from "@/ui/kit/motionPresets";
 import { useMotionStatus } from "@/ui/kit/useMotion";
 import { useWide, WidePaneContext } from "@/ui/app/useWide";
 import { radius } from "@/theme/tokens";
+import { PaneEdges, ScreenEdges } from "@/ui/kit/screenInsets";
 import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
@@ -74,6 +75,8 @@ function useFullPage(): boolean {
 function Pages() {
   const { palette } = useTheme();
   const wide = useWide();
+  // the screen's safe area (this is above the page pane's own provider)
+  const screenInsets = useSafeAreaInsets();
   const serverId = useCurrentServer();
   useChatHeadStart();
   // a full page whose own menu fills the list slot is laid out like any other page
@@ -101,7 +104,9 @@ function Pages() {
         Platform.OS === "ios" && options.presentation === "modal" ? (
           // a modal is not in the tablet's page pane: its header keeps the phone's top gap
           <WidePaneContext.Provider value={false}>
-            <SafeAreaProvider style={{ backgroundColor: palette.frame }}>{children}</SafeAreaProvider>
+            <ScreenEdges>
+              <SafeAreaProvider style={{ backgroundColor: palette.frame }}>{children}</SafeAreaProvider>
+            </ScreenEdges>
           </WidePaneContext.Provider>
         ) : (
           children
@@ -140,7 +145,15 @@ function Pages() {
             : { flex: 1 }
         }
       >
-        <WidePaneContext.Provider value={wide}>{stack}</WidePaneContext.Provider>
+        {/* the pages' own safe area: the part of the screen's edges this pane covers. A page's
+            SafeAreaView pads by its nearest provider; with the screen's, a tablet's pane (already
+            inside the safe area) took the taskbar's height again under the message box. On a
+            phone the pane is the whole screen, so its insets are the screen's, as before. */}
+        <SafeAreaProvider style={{ flex: 1 }}>
+          <PaneEdges screen={screenInsets} paneBottom={wide ? screenInsets.bottom : 0}>
+            <WidePaneContext.Provider value={wide}>{stack}</WidePaneContext.Provider>
+          </PaneEdges>
+        </SafeAreaProvider>
       </View>
     </SafeAreaView>
   );

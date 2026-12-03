@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro";
 import { useCallback, useRef, useState } from "react";
 import { AccessibilityInfo, FlatList, Modal, Pressable, StatusBar, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { ViewerItem } from "@/chat/overlays";
 import { DARK } from "@/theme/palette";
@@ -18,6 +17,7 @@ import { copyToClipboard, saveToPhotos, shareFile } from "@/ui/kit/share";
 import { useClient } from "@/client/ClientProvider";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { radius } from "@/theme/tokens";
+import { useScreenInsets } from "@/ui/kit/screenInsets";
 
 /** A viewer item from a message: what Report attachment needs (message rows pass it; embeds have none) */
 export type MessageViewerItem = ViewerItem & { messageId?: string; authorId?: string; serverId?: string };
@@ -67,7 +67,8 @@ function MenuRow({ icon, label, onPress, danger, testID }: { icon: IconName; lab
 export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[]; index: number; onClose: () => void }) {
   const { t } = useLingui();
   const { width, height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  // a full-screen Modal: the screen's edges, wherever it is opened from
+  const insets = useScreenInsets();
   const [page, setPage] = useState(index);
   const [zoomed, setZoomed] = useState(false);
   const [bars, setBars] = useState(true);

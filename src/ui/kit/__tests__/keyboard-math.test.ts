@@ -1,4 +1,4 @@
-import { bottomInset, composerSpace, distanceBelow, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, laidOutSpace, mergedKeyboard, pinnedOffset } from "../keyboardMath";
+import { bottomInset, composerSpace, distanceBelow, eventKeyboardHeight, footerPadding, keyboardCoversPanel, keyboardLift, laidOutSpace, leftoverEnds, mergedKeyboard, pinnedOffset } from "../keyboardMath";
 
 describe("footerPadding (a bottom bar riding on the keyboard)", () => {
   it("keyboard down: the bar clears the home indicator", () => {
@@ -148,4 +148,17 @@ describe("chat keyboard space by transform (Android)", () => {
     expect(laidOutSpace(300, 300, 137, 0, false, true)).toBe(137);
   });
 
+});
+
+describe("leftoverEnds (a keyboard height left over while the keyboard is down)", () => {
+  it("stays set aside while the keyboard only says it went down", () => {
+    expect(leftoverEnds({ h: 339, s: 2 }, { h: 339, s: 3 })).toBe(false);
+    expect(leftoverEnds({ h: 339, s: 3 }, { h: 339, s: 4 })).toBe(false);
+    expect(leftoverEnds({ h: 339, s: 4 }, { h: 339, s: 4 })).toBe(false);
+  });
+  it("counts again once the height moves or the keyboard comes up", () => {
+    expect(leftoverEnds({ h: 339, s: 4 }, { h: 300, s: 4 })).toBe(true);
+    expect(leftoverEnds({ h: 339, s: 4 }, { h: 339, s: 1 })).toBe(true);
+    expect(leftoverEnds({ h: 339, s: 0 }, { h: 339, s: 2 })).toBe(true);
+  });
 });
