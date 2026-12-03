@@ -7,17 +7,17 @@ import { nameplateUrl, type UserStyle } from "@/ui/designs/style";
 
 /**
  * Height of a member row. The web's is 44 (--z-member-row-height) in a
- * 240 px sidebar; a phone's row is half again as wide, so it is 52 here and
+ * 240 px sidebar; a phone's row is half again as wide, so it is 56 here and
  * a nameplate, drawn at the row's height, runs about the row's whole width
  * as it does on a computer, big enough to be seen (owner, 2026-12-03).
  */
-export const MEMBER_ROW = 52;
+export const MEMBER_ROW = 56;
 
 /** Height of a member list's group title row (web: 44) */
 export const MEMBER_TITLE_ROW = 44;
 
 /** Size of a member row's picture (web: 32 in its 44 px row) */
-export const MEMBER_AVATAR = 36;
+export const MEMBER_AVATAR = 40;
 
 /** Shape of every nameplate (web NAMEPLATE_RATIO "448 / 84") */
 export const PLATE_RATIO = 448 / 84;
@@ -149,8 +149,8 @@ export function plateInk(dark: boolean, lightInk: string) {
 }
 
 /**
- * A member row's box (web MenuButton on a phone): a 52 px row whose painted
- * box is 44 px high (4 px above and under take the touch). In the channel
+ * A member row's box (web MenuButton on a phone): a 56 px row whose painted
+ * box is 48 px high (4 px above and under take the touch). In the channel
  * details' filled box (web ChannelDetailsPhone `Members`) the row lines up
  * with the invite row: 6 px in, 8 px padding, 12 px between picture and
  * name, radius 12. Elsewhere (the member page, web sidebar): 8 px in, 14 px

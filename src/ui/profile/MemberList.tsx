@@ -66,7 +66,7 @@ type Person = {
 /**
  * One person (web MemberSidebar Member): avatar with decoration and presence,
  * name in role colour, status; their nameplate behind the row, fading in
- * from the start. The row is 52 px, its painted box 44.
+ * from the start. The row is 56 px, its painted box 48.
  */
 function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
   const { t } = useLingui();

@@ -68,9 +68,9 @@ describe("plateInk (web --z-plate-ink)", () => {
 });
 
 describe("memberRowBox (web MenuButton on a phone)", () => {
-  it("paints a 44 px box in a 52 px row", () => {
-    expect(MEMBER_ROW).toBe(52);
-    for (const boxed of [true, false]) expect(MEMBER_ROW - memberRowBox(boxed).inset * 2).toBe(44);
+  it("paints a 48 px box in a 56 px row", () => {
+    expect(MEMBER_ROW).toBe(56);
+    for (const boxed of [true, false]) expect(MEMBER_ROW - memberRowBox(boxed).inset * 2).toBe(48);
   });
   it("lines up with the invite row inside the channel details' box", () => {
     expect(memberRowBox(true)).toMatchObject({ margin: 6, padStart: 8, padEnd: 8, gap: 12, radius: 12 });
