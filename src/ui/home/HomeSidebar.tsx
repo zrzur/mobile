@@ -26,6 +26,7 @@ import { AText } from "@/ui/kit/Text";
 import { statusLine } from "@/ui/profile/logic";
 import { eventsEnabled } from "@/ui/server/home";
 import { routeChannelId } from "@/ui/server/routeChannel";
+import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 
 /**
  * The web's tablet and desktop sizes (MenuButton size "normal"): a 34 px row
@@ -181,6 +182,7 @@ const Entry = memo(function Entry({ id, active, onMenu }: { id: string; active: 
         style: c.type === "DirectMessage" && user ? userStyleOf(user) : undefined,
         // web Entry: the custom status, else the presence in words
         status: user ? statusLine(user.statusEmoji, user.statusMessage(presence)) : "",
+        statusCustom: user ? customStatusEmoji(user.statusEmoji) : undefined,
         members: c.recipientIds?.size ?? 0,
         unread: !!c.unread,
         muted: !!c.muted,
@@ -228,10 +230,10 @@ const Entry = memo(function Entry({ id, active, onMenu }: { id: string; active: 
               </AText>
             )}
             {fields.dm ? (
-              fields.status ? (
-                <AText autoDir autoAlign variant="caption" color={color} numberOfLines={1}>
+              fields.status || fields.statusCustom ? (
+                <StatusText custom={fields.statusCustom} autoDir autoAlign variant="caption" color={color} numberOfLines={1}>
                   {fields.status}
-                </AText>
+                </StatusText>
               ) : null
             ) : (
               <AText variant="caption" color={color} numberOfLines={1}>

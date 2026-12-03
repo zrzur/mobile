@@ -37,6 +37,7 @@ import { statusLine } from "@/ui/profile/logic";
 import { openFromMenu } from "./openFromMenu";
 import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
+import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -153,6 +154,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       style: c.type === "DirectMessage" && user ? userStyleOf(user) : undefined,
       // web Entry: the custom status (emoji and text) while they are online, "Focus" in focus mode; nothing else
       status: user ? statusLine(user.statusEmoji, user.statusMessage((p) => (p === "Focus" ? t`Focus` : p))) : "",
+      statusCustom: user ? customStatusEmoji(user.statusEmoji) : undefined,
       members: c.recipientIds?.size ?? 0,
       preview: text ? (last?.authorId === selfId ? t`You: ${text}` : text) : "",
       time: (c.lastMessageAt ?? c.createdAt).getTime(),
@@ -261,9 +263,11 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
           </AText>
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-          <AText autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1} style={{ flex: 1 }}>
-            {secondLine}
-          </AText>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
+              {secondLine}
+            </StatusText>
+          </View>
           {fields.unread ? (
             fields.mentions > 0 ? (
               <ConversationCount count={fields.mentions} />

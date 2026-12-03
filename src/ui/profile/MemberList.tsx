@@ -26,6 +26,7 @@ import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
+import { customStatusEmoji, StatusText } from "./StatusText";
 import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
 import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
@@ -35,6 +36,8 @@ const HEX = /^#[0-9a-f]{6}$/i;
 /** What one row shows, whoever it is (a server member or a group's person) */
 type Person = {
   id: string;
+  /** the status's custom emoji (its picture before the words) */
+  statusCustom?: string;
   server?: string;
   name: string;
   avatar?: string;
@@ -69,7 +72,8 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
   const { palette } = useTheme();
   const box = memberRowBox(boxed);
   const presenceText: Record<string, string> = { Online: t`Online`, Busy: t`Busy`, Focus: t`Focus`, Idle: t`Idle` };
-  const status = p.status || (online && p.presence ? (presenceText[p.presence] ?? t`Offline`) : t`Offline`);
+  // a status of an emoji only shows the emoji alone
+  const status = p.status || (p.statusCustom ? "" : online && p.presence ? (presenceText[p.presence] ?? t`Offline`) : t`Offline`);
   // web attention: active rows in the primary ink, offline ones muted with a faded picture
   const base = online ? palette.fg : palette.muted;
   const ink = p.plate ? plateInk(palette.dark, palette.fg) : undefined;
@@ -93,7 +97,7 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         testID="member-row"
         accessibilityRole="button"
         accessibilityLabel={p.name}
-        accessibilityHint={status}
+        accessibilityHint={status || undefined}
         highlight={palette.navSelected}
         onPress={(e) => openProfile(p.id, p.server, tapPoint(e), channelId)}
         onLongPress={menu}
@@ -134,9 +138,9 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
               </View>
             ) : null}
           </View>
-          <AText autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
+          <StatusText custom={p.statusCustom} autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
             {status}
-          </AText>
+          </StatusText>
         </View>
       </PressableRow>
     </View>
@@ -158,6 +162,7 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
     effect: style.name_effect,
     presence: user?.presence as string | undefined,
     status: statusLine(user?.statusEmoji, user?.status?.text),
+    statusCustom: customStatusEmoji(user?.statusEmoji),
     bot: !!user?.bot,
     officialBot: !!user?.officialBot,
     verifiedBot: !!user?.verifiedBot,

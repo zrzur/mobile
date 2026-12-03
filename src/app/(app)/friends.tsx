@@ -31,6 +31,7 @@ import { StepButton } from "@/ui/profile/StepPanel";
 import { HEX, contrast } from "@/ui/profile/theme";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
+import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
@@ -51,6 +52,7 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
     presence: u.presence as string,
     online: u.online,
     status: statusLine(u.statusEmoji, u.status?.text),
+    statusCustom: customStatusEmoji(u.statusEmoji),
     decoration: u.style?.decoration,
     font: u.style?.name_font,
     colour: u.style?.name_colour?.[0],
@@ -64,7 +66,8 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         : kind === "blocked"
           ? t`Blocked`
           : f.status ||
-            (f.online ? (f.presence === "Busy" ? t`Do not disturb` : f.presence === "Idle" ? t`Idle` : f.presence === "Focus" ? t`Focus` : t`Online`) : t`Offline`);
+            // a status of an emoji only shows the emoji alone
+            (f.statusCustom ? "" : f.online ? (f.presence === "Busy" ? t`Do not disturb` : f.presence === "Idle" ? t`Idle` : f.presence === "Focus" ? t`Focus` : t`Online`) : t`Offline`);
   const message = async () => {
     const dm = await user.openDM();
     router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
@@ -107,9 +110,9 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
           <AText autoDir variant="bodyTight" weight="semibold" color={nameColour} numberOfLines={1} style={nameFontStyle(f.font)}>
             {f.name}
           </AText>
-          <AText autoDir testID="friend-status" variant="small" color={palette.muted} numberOfLines={1}>
+          <StatusText custom={kind === "friend" ? f.statusCustom : undefined} autoDir testID="friend-status" variant="small" color={palette.muted} numberOfLines={1}>
             {status}
-          </AText>
+          </StatusText>
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>

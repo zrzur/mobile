@@ -5,12 +5,14 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { isRTL } from "@/ui/kit/direction";
 
-import { MEMBER_ROW, PLATE_RATIO, plateCoverStops, plateFrame } from "./plate";
+import { MEMBER_ROW, PLATE_RATIO, plateCoverStops } from "./plate";
 
 /**
  * A nameplate behind a member row (web MemberSidebar `nameplateLayer` +
- * `.z-plate`): a rounded layer 3 px inside the row's height, at the row's end,
- * at the art's own shape, never wider than the row less 8 px each side. The
+ * `.z-plate`), at the art's own shape and never wider than the row. On the
+ * web it fills a narrow sidebar row; a phone's row is about twice as wide, so
+ * here it takes the row's whole height and runs to its end edge, a band under
+ * the row rather than a box floating at its end (owner, 2026-12-03). The
  * art fills it (`100% 100%`) and comes in from the start: a faint trace under
  * the avatar and the name, whole from the middle to the emblem. In
  * right-to-left the whole plate is mirrored (web `.z-plate:dir(rtl)`).
@@ -21,7 +23,6 @@ import { MEMBER_ROW, PLATE_RATIO, plateCoverStops, plateFrame } from "./plate";
  * the web.
  */
 export function MemberPlate({ uri, ground, row = MEMBER_ROW }: { uri: string; ground: string; row?: number }) {
-  const frame = plateFrame(row);
   const rtl = isRTL();
   const id = `plate${useId().replace(/[^A-Za-z0-9]/g, "")}`;
   return (
@@ -30,10 +31,12 @@ export function MemberPlate({ uri, ground, row = MEMBER_ROW }: { uri: string; gr
       aria-hidden
       importantForAccessibility="no-hide-descendants"
       // the row's width less 8 px each side: the plate keeps to its end and shrinks to fit
-      style={{ position: "absolute", top: frame.top, height: frame.height, start: frame.end, end: frame.end, flexDirection: "row", justifyContent: "flex-end" }}
+      // a phone row is about twice the web sidebar's, where the plate fills its row: here it takes
+      // the row's whole height and runs to the edge, a band under the row rather than a box at its end
+      style={{ position: "absolute", top: 0, height: row, start: 0, end: 0, flexDirection: "row", justifyContent: "flex-end" }}
     >
       {/* right-to-left mirrors the whole plate, art and fade, laid out as left-to-right */}
-      <View testID="member-plate" style={{ height: frame.height, aspectRatio: PLATE_RATIO, maxWidth: "100%", borderRadius: frame.radius, overflow: "hidden", transform: [{ scaleX: rtl ? -1 : 1 }] }}>
+      <View testID="member-plate" style={{ height: row, aspectRatio: PLATE_RATIO, maxWidth: "100%", overflow: "hidden", transform: [{ scaleX: rtl ? -1 : 1 }] }}>
         <Image source={{ uri }} recyclingKey={uri} cachePolicy="memory-disk" contentFit="fill" accessibilityIgnoresInvertColors style={StyleSheet.absoluteFill} />
         {/* a pixel past each edge, so no column of the art peeks out beside the cover */}
         <Svg width="100%" height="100%" preserveAspectRatio="none" style={{ position: "absolute", top: -1, bottom: -1, start: -1, end: -1 }}>
