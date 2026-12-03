@@ -100,8 +100,8 @@
     },
     {
       "path": "app.json",
-      "sha256": "124ebe4e647d47582087e4e96dadaf5c4d9cbf2da11b50e7e54ecdd91fce7b96",
-      "bytes": 6870,
+      "sha256": "8a663051f285cb04ec0193c1f3c23b3f3a9790811fcb6319b564ef75a5e5e1a5",
+      "bytes": 6871,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -268,14 +268,14 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "3eb82ec83b698cd7d567a4a8078d75cc08536d9fa893f8917134c848da53d758",
-      "bytes": 822613,
+      "sha256": "6fd3f3a5bfaae03c18f2240a294b10cd0a11d3220fcd5c9ab642af866e79b4fc",
+      "bytes": 822615,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "package.json",
-      "sha256": "4af691e7f3992c67a14a05af1c62a4e315f9f79eee6ea86e62b341e36211abad",
-      "bytes": 3864,
+      "sha256": "77c0b3a85a5137b02876d1eb2bea89907a433ee7928674e468a4150038e78c82",
+      "bytes": 3865,
       "category": "product-source-or-build-manifest"
     },
     {
