@@ -1096,8 +1096,8 @@
     },
     {
       "path": "src/chat/Composer.tsx",
-      "sha256": "a6cf121862cde48f8548ef886692bcdcf3e877f0d42e80a9e4431b345bf8453e",
-      "bytes": 72542,
+      "sha256": "7064c71689f0abf22ab5368e30d69a453015e40af4c7b9dcd521f7aff4352729",
+      "bytes": 73602,
       "category": "product-source-or-build-manifest"
     },
     {
