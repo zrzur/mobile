@@ -1,13 +1,17 @@
 /**
  * GIF client for the picker, the web's `composition/picker/klipy.ts`. The
- * phone talks only to Zrzur's own GIF service (gifbox, gif.zrzur.com): it
+ * phone talks only to Zrzur's own GIF service (gifbox, api.zrzur.com/gifbox): it
  * holds the KLIPY key, searches KLIPY for us and serves the media files, so
  * KLIPY never sees a reader's IP address. The session token only proves to
  * our service who is asking; it is never passed on.
  */
 
-/** Zrzur's GIF service; a development build may point at a local one */
-export const DEFAULT_GIF_URL = "https://gif.zrzur.com";
+/**
+ * Zrzur's GIF service, where the web app reaches it (VITE_DEV_GIFBOX_URL);
+ * the old gif.zrzur.com host no longer answers (Cloudflare 525). A
+ * development build may point at a local one.
+ */
+export const DEFAULT_GIF_URL = "https://api.zrzur.com/gifbox";
 
 export function resolveGifUrl(override: string | undefined, dev: boolean): string {
   if (!dev || !override) return DEFAULT_GIF_URL;
