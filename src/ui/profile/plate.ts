@@ -23,6 +23,67 @@ export function plateFrame(row: number = MEMBER_ROW, rowWidth?: number) {
   return { top: 3, end: 8, height, width, radius: 10 };
 }
 
+/** A nameplate image measured: its size and the box of its drawn pixels (web PlateDrawn) */
+export type PlateDrawn = {
+  width: number;
+  height: number;
+  box: { minX: number; minY: number; maxX: number; maxY: number };
+};
+
+/**
+ * A nameplate in a member row, as the web shows one (userStyle fitRow): the
+ * drawing, its empty margin left out, scaled to the row's height in its own
+ * proportions and held to the row's end; whatever is left over at the start
+ * runs under the avatar, where the fade hides it. In pixels: the image's
+ * size, how far its end and top edges sit past the plate's, and where in
+ * the image the drawing starts (`start`, from the image's own start).
+ */
+export function fitRow(drawn: PlateDrawn, row: number = MEMBER_ROW) {
+  const { width, height, box } = drawn;
+  const drawnH = Math.max(1, box.maxY - box.minY + 1);
+  const scale = row / drawnH;
+  // `|| 0`: no -0 where the drawing already reaches the edge
+  const px = (n: number) => Math.round(n * 100) / 100 || 0;
+  return { width: px(width * scale), height: px(height * scale), end: px(-(width - 1 - box.maxX) * scale), top: px(-box.minY * scale), start: px(box.minX * scale) };
+}
+
+/** The image whole at the row's height, in its own shape, held to the end: until it is measured, or when it can't be */
+export function fitWhole(width: number, height: number, row: number = MEMBER_ROW) {
+  const ratio = width > 0 && height > 0 ? width / height : PLATE_RATIO;
+  return { width: Math.round(row * ratio * 100) / 100, height: row, end: 0, top: 0, start: 0 };
+}
+
+/** The box of an image's visible pixels, alpha above a faint trace (web drawnBox) */
+/**
+ * Where the fade starts, from the plate's start: at the drawing's own start.
+ * On a computer the drawing is wider than the sidebar's row and runs under
+ * the avatar, so the web's fade over the row hides its start; a phone's row
+ * is wider than the drawing, so the fade starts where the drawing does and
+ * no edge of it is ever seen. Never before the plate's start.
+ */
+export function fadeStart(fit: { width: number; end: number; start: number }, plateWidth: number) {
+  const imageStart = plateWidth - fit.end - fit.width;
+  return Math.max(0, Math.round((imageStart + fit.start) * 100) / 100);
+}
+
+export function drawnBox(alpha: (x: number, y: number) => number, width: number, height: number) {
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (alpha(x, y) > 12) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  return maxX < 0 ? undefined : { minX, minY, maxX, maxY };
+}
+
 /**
  * The web's mask (`--z-plate-fade`): how much of the plate shows from its
  * start (0) to its middle (0.5); whole from there to the emblem end. A faint

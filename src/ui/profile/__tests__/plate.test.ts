@@ -1,4 +1,4 @@
-import { MEMBER_ROW, PLATE_FADE, PLATE_RATIO, memberRowBox, plateCoverStops, plateFrame, plateInk, plateSource } from "../plate";
+import { MEMBER_ROW, PLATE_FADE, PLATE_RATIO, drawnBox, fadeStart, fitRow, fitWhole, memberRowBox, plateCoverStops, plateFrame, plateInk, plateSource } from "../plate";
 
 describe("plateFrame (web nameplateLayer)", () => {
   it("takes the row's height less 3 px above and below, at the art's shape", () => {
@@ -77,5 +77,54 @@ describe("memberRowBox (web MenuButton on a phone)", () => {
   });
   it("keeps the sidebar's spacing on the member page", () => {
     expect(memberRowBox(false)).toMatchObject({ margin: 8, padStart: 14, padEnd: 8, gap: 8, radius: 10 });
+  });
+});
+
+describe("fitRow (web userStyle fitRow)", () => {
+  // Wicktooth Jack: a 512 x 96 still whose drawing is x 186..507, y 8..87
+  const jack = { width: 512, height: 96, box: { minX: 186, minY: 8, maxX: 507, maxY: 87 } };
+
+  it("scales the drawing, not its empty margin, to the row's height", () => {
+    const f = fitRow(jack, 44);
+    const scale = 44 / 80;
+    expect(f.height).toBeCloseTo(96 * scale, 1);
+    expect(f.width).toBeCloseTo(512 * scale, 1);
+    // the drawing's top on the row's top, its bottom on the row's bottom
+    expect(f.top).toBeCloseTo(-8 * scale, 1);
+    expect(f.top + 88 * scale).toBeCloseTo(44, 0);
+  });
+
+  it("keeps the art's own shape and holds the drawing's end to the row's end", () => {
+    const f = fitRow(jack, 44);
+    expect(f.width / f.height).toBeCloseTo(512 / 96, 2);
+    expect(f.end).toBeCloseTo(-(512 - 1 - 507) * (44 / 80), 1);
+  });
+
+  it("an image drawn to its edges fills the row's height exactly", () => {
+    const f = fitRow({ width: 512, height: 96, box: { minX: 0, minY: 0, maxX: 511, maxY: 95 } }, 44);
+    expect(f).toEqual({ width: 234.67, height: 44, end: 0, top: 0, start: 0 });
+  });
+
+  it("shows an unmeasured image whole, in its own shape", () => {
+    expect(fitWhole(1024, 192, 44)).toEqual({ width: 234.67, height: 44, end: 0, top: 0, start: 0 });
+    expect(fitWhole(0, 0, 44).width).toBeCloseTo(44 * PLATE_RATIO, 1);
+  });
+});
+
+describe("drawnBox (web drawnBox)", () => {
+  it("finds the visible pixels, ignoring a faint trace", () => {
+    const alpha = (x: number, y: number) => (x >= 3 && x <= 6 && y >= 1 && y <= 2 ? 255 : x === 0 ? 10 : 0);
+    expect(drawnBox(alpha, 10, 4)).toEqual({ minX: 3, minY: 1, maxX: 6, maxY: 2 });
+    expect(drawnBox(() => 0, 10, 4)).toBeUndefined();
+  });
+});
+
+describe("fadeStart", () => {
+  it("starts the fade where the drawing starts on a row wider than it", () => {
+    // a 300 px image held to the end of a 375 px plate, drawn from 30 px in
+    expect(fadeStart({ width: 300, end: 0, start: 30 }, 375)).toBe(105);
+  });
+  it("never before the plate's start when the drawing is wider than the row", () => {
+    expect(fadeStart({ width: 300, end: -2, start: 10 }, 220)).toBe(0);
   });
 });

@@ -25,6 +25,7 @@ import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
+import { PlateMeasurer } from "./plateMeasure";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { customStatusEmoji, StatusText } from "./StatusText";
 import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
@@ -91,7 +92,7 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
   const menu = () => openUserMenu(p.id, p.server, channelId);
   return (
     <View style={{ height: MEMBER_ROW }}>
-      {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} /> : null}
+      {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} inset={box.margin} radius={box.radius} /> : null}
       {/* long press: the row lifts with a medium tap, then the user menu */}
       <PressableRow
         testID="member-row"
@@ -329,27 +330,31 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
     <CenterNote icon="users">{t`No member matches`}</CenterNote>
   );
   return (
-    <FlashList<MemberListRow>
-      testID="member-list"
-      data={server ? rows : []}
-      keyExtractor={(r) => r.key}
-      getItemType={(r) => r.kind}
-      ListHeaderComponent={header}
-      renderItem={({ item, index }) => (
-        <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
-          {item.kind === "title" ? (
-            <Title name={item.name} count={item.count} icon={item.icon} boxed={boxed} />
-          ) : (
-            <MemberById serverId={serverId} userId={item.id} online={item.online} canModerate={mod} boxed={boxed} />
-          )}
-        </BoxPart>
-      )}
-      contentContainerStyle={{ paddingBottom: 24 }}
-      refreshControl={pull.control}
-      onScroll={pull.onScroll}
-      scrollEventThrottle={16}
-      ListEmptyComponent={empty}
-    />
+    <>
+      <FlashList<MemberListRow>
+        testID="member-list"
+        data={server ? rows : []}
+        keyExtractor={(r) => r.key}
+        getItemType={(r) => r.kind}
+        ListHeaderComponent={header}
+        renderItem={({ item, index }) => (
+          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+            {item.kind === "title" ? (
+              <Title name={item.name} count={item.count} icon={item.icon} boxed={boxed} />
+            ) : (
+              <MemberById serverId={serverId} userId={item.id} online={item.online} canModerate={mod} boxed={boxed} />
+            )}
+          </BoxPart>
+        )}
+        contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={pull.control}
+        onScroll={pull.onScroll}
+        scrollEventThrottle={16}
+        ListEmptyComponent={empty}
+      />
+      {/* measures the nameplates' drawings, once each (web plateDrawn) */}
+      <PlateMeasurer />
+    </>
   );
 }
 
@@ -385,28 +390,32 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
     return [{ kind: "title", key: "title", count: people.length }, ...people.map((p) => ({ kind: "person" as const, key: p.id, id: p.id }))];
   }, [snapshot]);
   return (
-    <FlashList<GroupRow>
-      testID="member-list"
-      data={rows}
-      keyExtractor={(r) => r.key}
-      getItemType={(r) => r.kind}
-      ListHeaderComponent={header}
-      renderItem={({ item, index }) => (
-        <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
-          {item.kind === "title" ? (
-            // web MemberTitle: 12 px above, 16 in, 13/600 muted
-            <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
-              <AText variant="small" weight="semibold" color={palette.muted}>
-                {t`${plural(item.count, { one: "# member", other: "# members" })}`}
-              </AText>
-            </View>
-          ) : (
-            <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
-          )}
-        </BoxPart>
-      )}
-      contentContainerStyle={{ paddingBottom: 24 }}
-      ListEmptyComponent={snapshot ? <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote> : null}
-    />
+    <>
+      <FlashList<GroupRow>
+        testID="member-list"
+        data={rows}
+        keyExtractor={(r) => r.key}
+        getItemType={(r) => r.kind}
+        ListHeaderComponent={header}
+        renderItem={({ item, index }) => (
+          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+            {item.kind === "title" ? (
+              // web MemberTitle: 12 px above, 16 in, 13/600 muted
+              <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
+                <AText variant="small" weight="semibold" color={palette.muted}>
+                  {t`${plural(item.count, { one: "# member", other: "# members" })}`}
+                </AText>
+              </View>
+            ) : (
+              <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
+            )}
+          </BoxPart>
+        )}
+        contentContainerStyle={{ paddingBottom: 24 }}
+        ListEmptyComponent={snapshot ? <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote> : null}
+      />
+      {/* measures the nameplates' drawings, once each (web plateDrawn) */}
+      <PlateMeasurer />
+    </>
   );
 }

@@ -4114,14 +4114,14 @@
     },
     {
       "path": "src/ui/profile/MemberList.tsx",
-      "sha256": "7824244a88d6648df9717187033e78c2160f57d845eaa591949a2678c7172fd5",
-      "bytes": 18751,
+      "sha256": "605e9924e49c1603cd58eb47a6c47834c0fb3706f3f2aa0dec65b4d5526bf5fe",
+      "bytes": 19156,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/ui/profile/MemberPlate.tsx",
-      "sha256": "12f4a6b18b54629a4963d2cba1533b368f337ca7c4f06ef99da98c7790775a18",
-      "bytes": 2983,
+      "sha256": "498c7292a4ce73f9ff33e3fa1febfbb4b3d6a85b26f0bb070cd4b46b03438d6a",
+      "bytes": 3522,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4216,8 +4216,8 @@
     },
     {
       "path": "src/ui/profile/__tests__/plate.test.ts",
-      "sha256": "8758f1acb409099002f9ab60f858335daa2c2882609b67157d37594088b68466",
-      "bytes": 3793,
+      "sha256": "2753c4e84daf7c4638d099062f863c73a3434aa4183dc1702533851a53bb53ef",
+      "bytes": 6027,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -4282,8 +4282,14 @@
     },
     {
       "path": "src/ui/profile/plate.ts",
-      "sha256": "7fc86aec504df87d0200fc49153fddc6c1385b73fe1c78306ec88eee771c3724",
-      "bytes": 3655,
+      "sha256": "f5e086ffb0a7834250c26077acf56f7be897107af34b74b5a37bb8c5732d4850",
+      "bytes": 6383,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/ui/profile/plateMeasure.tsx",
+      "sha256": "bb4bcf651026ae470a2a2f52a6052d293eb003590b5fa103f2d94fcb4c00ddfe",
+      "bytes": 7695,
       "category": "product-source-or-build-manifest"
     },
     {
