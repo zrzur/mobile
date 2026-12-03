@@ -2825,10 +2825,6 @@ msgstr "Bug Hunter comes with your first verified report. Security reports stay 
 msgid "Bug reports"
 msgstr "Bug reports"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Bug tracker"
-msgstr "Bug tracker"
-
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Build the server"
 msgstr "Build the server"
@@ -4229,6 +4225,10 @@ msgstr "Connections"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Consistency: the channel rests on one viral upload rather than regular work."
 msgstr "Consistency: the channel rests on one viral upload rather than regular work."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Contact"
+msgstr "Contact"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -7596,6 +7596,10 @@ msgstr "Images"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Impersonation"
 msgstr "Impersonation"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Impressum"
+msgstr "Impressum"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -15383,14 +15387,6 @@ msgstr "Submit"
 msgid "Submit again"
 msgstr "Submit again"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feature suggestion"
-msgstr "Submit feature suggestion"
-
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feedback"
-msgstr "Submit feedback"
-
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Submit to Discover"
 msgstr "Submit to Discover"
@@ -15404,8 +15400,8 @@ msgid "Sugar Rush"
 msgstr "Sugar Rush"
 
 #: src/ui/settings/user/Feedback.tsx
-msgid "Suggest new Zrzur features once the public repository is available."
-msgstr "Suggest new Zrzur features once the public repository is available."
+msgid "Suggest a feature or send feedback"
+msgstr "Suggest a feature or send feedback"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -17943,10 +17939,6 @@ msgstr "View channel"
 msgid "View channels"
 msgstr "View channels"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "View currently active bug reports here."
-msgstr "View currently active bug reports here."
-
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18967,6 +18959,10 @@ msgstr "Write the question."
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Write to support"
 msgstr "Write to support"
+
+#: src/ui/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

@@ -23,6 +23,7 @@ import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
 import { useNow } from "@/ui/events/useNow";
 import { AText, Button, haptics, Icon, IconButton, type IconName, MOTION_MS, NoteBox, Turn, useAppear, useReduceMotion } from "@/ui/kit";
+import { useHardwareBack } from "@/ui/kit/hardwareBack";
 import { useChatKeyboard } from "@/ui/kit/keyboard";
 import { composerSpace, keyboardCoversPanel } from "@/ui/kit/keyboardMath";
 import { startThread } from "@/ui/threads/startThread";
@@ -801,6 +802,8 @@ export function Composer({
     },
     [panel, panelTarget, handOver, reduceMotion],
   );
+  // Android's Back closes the open "+" panel first, like the keyboard, instead of leaving the chat
+  useHardwareBack(adding, () => closePanel());
 
   // the keyboard went down while no sheet or panel holds its place: the space under the box
   // goes too (a held space could stay behind when Android hid the keyboard behind our back)
@@ -831,6 +834,34 @@ export function Composer({
     panel.set(now);
     if (keyboardUp) Keyboard.dismiss();
   }, [keyboard, panel, panelTarget, handOver, bottomInset]);
+  /**
+   * Hold the space and open a sheet over the box. On Android the sheet's window
+   * never hears the keyboard go when it opens while the keyboard is still going
+   * down (the sheet stayed lifted by the keyboard's height over an empty space,
+   * seen 2026-12-03), so it opens once the chat has heard the keyboard go.
+   */
+  const openOver = useCallback(
+    (open: () => void) => {
+      const keyboardUp = Keyboard.isVisible();
+      holdSpace();
+      Keyboard.dismiss();
+      if (!keyboardUp || Platform.OS !== "android") {
+        open();
+        return;
+      }
+      let done = false;
+      const go = () => {
+        if (done) return;
+        done = true;
+        sub.remove();
+        clearTimeout(timer);
+        open();
+      };
+      const sub = Keyboard.addListener("keyboardDidHide", go);
+      const timer = setTimeout(go, 400);
+    },
+    [holdSpace],
+  );
   const releaseSpace = useCallback(
     (refocus = true) => {
       const from = heldFrom.current;
@@ -956,9 +987,10 @@ export function Composer({
     if (text.startsWith("/")) change("");
     // as for the sheets: the form's window takes the keyboard, and on Android the
     // chat never heard it go (the box stayed up with an empty space under it)
-    holdSpace();
-    setPrefill(typed);
-    setCommand(c);
+    openOver(() => {
+      setPrefill(typed);
+      setCommand(c);
+    });
   }
 
   /** A command went out from the bar: the box empties, the use is counted */
@@ -1201,9 +1233,7 @@ export function Composer({
 
   /** The commands sheet (the "+" tile and the row button); typing "/" keeps the list above the box */
   function openCommands() {
-    holdSpace();
-    Keyboard.dismiss();
-    setCommandSheet(true);
+    openOver(() => setCommandSheet(true));
   }
 
   /** A command picked in the sheet: the sheet leaves first, then it runs or its form opens */
@@ -1512,8 +1542,7 @@ export function Composer({
                   label={t`Open emoji picker`}
                   onPress={() => {
                     // the picker opens over the box; the box stays where it is behind it
-                    holdSpace();
-                    setEmoji(true);
+                    openOver(() => setEmoji(true));
                   }}
                 />
                 <View style={{ alignItems: "center" }}>

@@ -25,8 +25,10 @@ import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
+import { PlateMeasurer } from "./plateMeasure";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
-import { MEMBER_ROW, memberRowBox, plateInk, plateSource } from "./plate";
+import { customStatusEmoji, StatusText } from "./StatusText";
+import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
 import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
 
@@ -35,6 +37,8 @@ const HEX = /^#[0-9a-f]{6}$/i;
 /** What one row shows, whoever it is (a server member or a group's person) */
 type Person = {
   id: string;
+  /** the status's custom emoji (its picture before the words) */
+  statusCustom?: string;
   server?: string;
   name: string;
   avatar?: string;
@@ -62,14 +66,15 @@ type Person = {
 /**
  * One person (web MemberSidebar Member): avatar with decoration and presence,
  * name in role colour, status; their nameplate behind the row, fading in
- * from the start. The row is 44 px, its painted box 36.
+ * from the start. The row is 56 px, its painted box 48.
  */
 function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const box = memberRowBox(boxed);
   const presenceText: Record<string, string> = { Online: t`Online`, Busy: t`Busy`, Focus: t`Focus`, Idle: t`Idle` };
-  const status = p.status || (online && p.presence ? (presenceText[p.presence] ?? t`Offline`) : t`Offline`);
+  // a status of an emoji only shows the emoji alone
+  const status = p.status || (p.statusCustom ? "" : online && p.presence ? (presenceText[p.presence] ?? t`Offline`) : t`Offline`);
   // web attention: active rows in the primary ink, offline ones muted with a faded picture
   const base = online ? palette.fg : palette.muted;
   const ink = p.plate ? plateInk(palette.dark, palette.fg) : undefined;
@@ -87,13 +92,13 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
   const menu = () => openUserMenu(p.id, p.server, channelId);
   return (
     <View style={{ height: MEMBER_ROW }}>
-      {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} /> : null}
+      {p.plate ? <MemberPlate uri={p.plate} ground={boxed ? palette.field : palette.frame} inset={box.margin} radius={box.radius} /> : null}
       {/* long press: the row lifts with a medium tap, then the user menu */}
       <PressableRow
         testID="member-row"
         accessibilityRole="button"
         accessibilityLabel={p.name}
-        accessibilityHint={status}
+        accessibilityHint={status || undefined}
         highlight={palette.navSelected}
         onPress={(e) => openProfile(p.id, p.server, tapPoint(e), channelId)}
         onLongPress={menu}
@@ -115,7 +120,7 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         }}
       >
         <View style={{ opacity: p.timedOut && canModerate ? 0.5 : online ? 1 : 0.3 }}>
-          <ProfileAvatar url={p.avatar} name={p.name} size={32} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
+          <ProfileAvatar url={p.avatar} name={p.name} size={MEMBER_AVATAR} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
@@ -134,9 +139,9 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
               </View>
             ) : null}
           </View>
-          <AText autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
+          <StatusText custom={p.statusCustom} autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
             {status}
-          </AText>
+          </StatusText>
         </View>
       </PressableRow>
     </View>
@@ -158,6 +163,7 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
     effect: style.name_effect,
     presence: user?.presence as string | undefined,
     status: statusLine(user?.statusEmoji, user?.status?.text),
+    statusCustom: customStatusEmoji(user?.statusEmoji),
     bot: !!user?.bot,
     officialBot: !!user?.officialBot,
     verifiedBot: !!user?.verifiedBot,
@@ -214,7 +220,7 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
   return (
     <View
       accessibilityRole="header"
-      style={{ height: MEMBER_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
+      style={{ height: MEMBER_TITLE_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
       {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
       <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
@@ -324,27 +330,31 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
     <CenterNote icon="users">{t`No member matches`}</CenterNote>
   );
   return (
-    <FlashList<MemberListRow>
-      testID="member-list"
-      data={server ? rows : []}
-      keyExtractor={(r) => r.key}
-      getItemType={(r) => r.kind}
-      ListHeaderComponent={header}
-      renderItem={({ item, index }) => (
-        <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
-          {item.kind === "title" ? (
-            <Title name={item.name} count={item.count} icon={item.icon} boxed={boxed} />
-          ) : (
-            <MemberById serverId={serverId} userId={item.id} online={item.online} canModerate={mod} boxed={boxed} />
-          )}
-        </BoxPart>
-      )}
-      contentContainerStyle={{ paddingBottom: 24 }}
-      refreshControl={pull.control}
-      onScroll={pull.onScroll}
-      scrollEventThrottle={16}
-      ListEmptyComponent={empty}
-    />
+    <>
+      <FlashList<MemberListRow>
+        testID="member-list"
+        data={server ? rows : []}
+        keyExtractor={(r) => r.key}
+        getItemType={(r) => r.kind}
+        ListHeaderComponent={header}
+        renderItem={({ item, index }) => (
+          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+            {item.kind === "title" ? (
+              <Title name={item.name} count={item.count} icon={item.icon} boxed={boxed} />
+            ) : (
+              <MemberById serverId={serverId} userId={item.id} online={item.online} canModerate={mod} boxed={boxed} />
+            )}
+          </BoxPart>
+        )}
+        contentContainerStyle={{ paddingBottom: 24 }}
+        refreshControl={pull.control}
+        onScroll={pull.onScroll}
+        scrollEventThrottle={16}
+        ListEmptyComponent={empty}
+      />
+      {/* measures the nameplates' drawings, once each (web plateDrawn) */}
+      <PlateMeasurer />
+    </>
   );
 }
 
@@ -380,28 +390,32 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
     return [{ kind: "title", key: "title", count: people.length }, ...people.map((p) => ({ kind: "person" as const, key: p.id, id: p.id }))];
   }, [snapshot]);
   return (
-    <FlashList<GroupRow>
-      testID="member-list"
-      data={rows}
-      keyExtractor={(r) => r.key}
-      getItemType={(r) => r.kind}
-      ListHeaderComponent={header}
-      renderItem={({ item, index }) => (
-        <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
-          {item.kind === "title" ? (
-            // web MemberTitle: 12 px above, 16 in, 13/600 muted
-            <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
-              <AText variant="small" weight="semibold" color={palette.muted}>
-                {t`${plural(item.count, { one: "# member", other: "# members" })}`}
-              </AText>
-            </View>
-          ) : (
-            <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
-          )}
-        </BoxPart>
-      )}
-      contentContainerStyle={{ paddingBottom: 24 }}
-      ListEmptyComponent={snapshot ? <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote> : null}
-    />
+    <>
+      <FlashList<GroupRow>
+        testID="member-list"
+        data={rows}
+        keyExtractor={(r) => r.key}
+        getItemType={(r) => r.kind}
+        ListHeaderComponent={header}
+        renderItem={({ item, index }) => (
+          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+            {item.kind === "title" ? (
+              // web MemberTitle: 12 px above, 16 in, 13/600 muted
+              <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
+                <AText variant="small" weight="semibold" color={palette.muted}>
+                  {t`${plural(item.count, { one: "# member", other: "# members" })}`}
+                </AText>
+              </View>
+            ) : (
+              <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
+            )}
+          </BoxPart>
+        )}
+        contentContainerStyle={{ paddingBottom: 24 }}
+        ListEmptyComponent={snapshot ? <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote> : null}
+      />
+      {/* measures the nameplates' drawings, once each (web plateDrawn) */}
+      <PlateMeasurer />
+    </>
   );
 }

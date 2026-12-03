@@ -1,6 +1,7 @@
 import { memo } from "react";
 import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react-native-svg";
 
+import { ICON_FIXES } from "./iconFixes";
 import { ICONS, type IconName as LineIconName, type IconShape } from "./icons.generated";
 import { isRTL } from "./kit/direction";
 import { type IconSizeToken, iconSize } from "@/theme/tokens";
@@ -84,7 +85,7 @@ export const Icon = memo(function Icon({ name, size: sizeProp = "lg", color, mir
       {name === "rules" ? (
         <Path d={RULES_PATH} fill={color} fillRule="evenodd" />
       ) : (
-        (ICONS[name] as readonly IconShape[]).map((s, i) => <Shape key={i} s={s} color={color} />)
+        ((ICON_FIXES[name] ?? ICONS[name]) as readonly IconShape[]).map((s, i) => <Shape key={i} s={s} color={color} />)
       )}
     </Svg>
   );

@@ -2825,10 +2825,6 @@ msgstr "Fehlerjäger bekommst du mit deiner ersten bestätigten Meldung. Sicherh
 msgid "Bug reports"
 msgstr "Fehlermeldungen"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Bug tracker"
-msgstr "Bug-Tracker"
-
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Build the server"
 msgstr "Server anlegen"
@@ -4229,6 +4225,10 @@ msgstr "Verknüpfungen"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Consistency: the channel rests on one viral upload rather than regular work."
 msgstr "Beständigkeit: Der Kanal beruht auf einem einzelnen viralen Upload statt auf regelmäßiger Arbeit."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Contact"
+msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -7596,6 +7596,10 @@ msgstr "Bilder"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Impersonation"
 msgstr "Identitätsmissbrauch / Nachahmung"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Impressum"
+msgstr "Impressum"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -15383,14 +15387,6 @@ msgstr "Absenden"
 msgid "Submit again"
 msgstr "Erneut einreichen"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feature suggestion"
-msgstr "Funktionsvorschlag einreichen"
-
-#: src/ui/settings/user/Feedback.tsx
-msgid "Submit feedback"
-msgstr "Feedback einreichen"
-
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Submit to Discover"
 msgstr "Bei Entdecken einreichen"
@@ -15404,8 +15400,8 @@ msgid "Sugar Rush"
 msgstr "Zuckerregen"
 
 #: src/ui/settings/user/Feedback.tsx
-msgid "Suggest new Zrzur features once the public repository is available."
-msgstr "Schlage neue Zrzur-Funktionen vor, sobald das öffentliche Repository verfügbar ist."
+msgid "Suggest a feature or send feedback"
+msgstr "Funktion vorschlagen oder Feedback senden"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -17943,10 +17939,6 @@ msgstr "Kanal ansehen"
 msgid "View channels"
 msgstr "Kanäle ansehen"
 
-#: src/ui/settings/user/Feedback.tsx
-msgid "View currently active bug reports here."
-msgstr "Aktuelle Fehlerberichte werden hier aufgelistet."
-
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18967,6 +18959,10 @@ msgstr "Schreib die Frage."
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Write to support"
 msgstr "An den Support schreiben"
+
+#: src/ui/settings/user/Feedback.tsx
+msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
+msgstr "Schreib dem Zrzur-Team. Deine Nachricht lesen Menschen, und die Antwort bekommst du unter „Support kontaktieren“."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

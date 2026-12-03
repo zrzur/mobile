@@ -19,6 +19,7 @@ import { useBadgeText } from "@/ui/settings/user/profile-badge-text";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 
 import { useFullProfile, useTargetMember, useTargetUser, useTargetUserLoad } from "./data";
+import { customStatusEmoji, StatusText } from "./StatusText";
 import { actionsRoom, leadIconOnly, nameRowBadges, profileBadgeIds, statusLine } from "./logic";
 import { BadgeMark, BotLabel, EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, ProfileButton, useInk, useProfileInkFor } from "./parts";
 import { ProfileBody } from "./ProfileSections";
@@ -49,6 +50,8 @@ export type Facts = {
   avatar?: string;
   presence?: string;
   status: string;
+  /** the status's custom emoji (its picture beside the words) */
+  statusCustom?: string;
   relationship: string;
   self: boolean;
   bot: boolean;
@@ -230,19 +233,20 @@ function Header({ user, member, f, bannerURL, width, bannerHeight, onLeave, onMo
         </Pressable>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-start", gap: 8, paddingTop: 8, paddingStart: INSET + RING + 8, paddingEnd: INSET, minHeight: RING / 2 + 8 }}>
-        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: f.status ? 120 : 0, minWidth: f.status ? 120 : 0 }}>
-          {f.status ? (
+        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: f.status || f.statusCustom ? 120 : 0, minWidth: f.status || f.statusCustom ? 120 : 0 }}>
+          {f.status || f.statusCustom ? (
             // dark glass across the banner's edge, the same on every profile (web ProfileBanner Bubble)
             <View testID="profile-status-bubble" style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.glassEdge, backgroundColor: palette.glassFill }}>
               {/* dir="auto": the status's own letters decide its direction */}
-              <AText
+              <StatusText
+                custom={f.statusCustom}
                 variant="caption"
                 color={palette.onOverlay}
                 numberOfLines={1}
                 style={{ writingDirection: RTL_FIRST.test(f.status) ? "rtl" : "ltr", textShadowColor: palette.glassTextShadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 }}
               >
                 {f.status}
-              </AText>
+              </StatusText>
             </View>
           ) : null}
         </View>
@@ -502,6 +506,7 @@ export function useProfileFacts(user: User | undefined): Facts | undefined {
     avatar: u.animatedAvatarURL,
     presence: u.presence as string,
     status: statusLine(u.statusEmoji, u.status?.text),
+    statusCustom: customStatusEmoji(u.statusEmoji),
     relationship: u.relationship,
     // relationship is live; u.self compares with client.user, which is unset
     // when the profile opens before the gateway is ready (cold start, deep link)

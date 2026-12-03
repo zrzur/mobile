@@ -1,0 +1,32 @@
+import type { IconName, IconShape } from "./icons.generated";
+
+/**
+ * Drawings the phone corrects over the web's table (icons.generated.ts is
+ * rebuilt from it, so the fixes live here). Owner, 2026-12-03: every icon
+ * drawn right and alike.
+ * - game-controller: the table's pad had a cable running out of its middle
+ * - robot: a plain head with two eyes, like the other line icons (the table's
+ *   had ears, a mouth and a ball on its antenna)
+ * - chat-circle-dots: the table's bubble held an eye; now the three dots
+ */
+const PAD =
+  "M20.153 20.917c1.861-.588 2.407-4.162 1.218-7.983s-3.662-6.44-5.524-5.851c-1.15.363-1.203 1.779-2.15 2.295-.224.122-.537.122-1.165.122h-1.064c-.627 0-.941 0-1.165-.122-.947-.516-1-1.932-2.15-2.295-1.862-.589-4.335 2.031-5.524 5.851s-.643 7.395 1.218 7.983c1.36.43 3.044-.85 4.317-3.059.85-1.473 1.234-1.858 2.94-1.858h1.792c1.706 0 2.09.385 2.94 1.858 1.273 2.209 2.958 3.489 4.317 3.06Z";
+const BUBBLE =
+  "M21.5 12a9.5 9.5 0 0 1-9.5 9.5c-1.628 0-3.16-.41-4.5-1.131-1.868-1.007-3.125-.071-4.234.097a.53.53 0 0 1-.456-.156.64.64 0 0 1-.117-.703c.436-1.025.835-2.969.29-4.607a9.5 9.5 0 0 1-.483-3 9.5 9.5 0 1 1 19 0";
+
+export const ICON_FIXES: Partial<Record<IconName, readonly IconShape[]>> = {
+  "game-controller": [
+    { t: "path", d: PAD, shape: 1 },
+    { t: "path", cap: "round", join: "round", d: "M7.5 11.5v3M6 13h3" },
+    { t: "circle", cx: 16, cy: 11.75, r: 0.6, fill: "current" },
+    { t: "circle", cx: 17.75, cy: 13.75, r: 0.6, fill: "current" },
+  ],
+  robot: [
+    { t: "path", join: "round", d: "M10.5 7h3c3.3 0 4.95 0 5.975 1.025S20.5 10.7 20.5 14s0 4.95-1.025 5.975S16.8 21 13.5 21h-3c-3.3 0-4.95 0-5.975-1.025S3.5 17.3 3.5 14s0-4.95 1.025-5.975S7.2 7 10.5 7Z", shape: 1 },
+    { t: "path", cap: "round", join: "round", d: "M12 7V3.5M9 13v2M15 13v2" },
+  ],
+  "chat-circle-dots": [
+    { t: "path", cap: "round", join: "round", d: BUBBLE, shape: 1 },
+    { t: "path", cap: "round", join: "round", d: "M12.126 12H12m-3.876 0H8m8.125 0H16m-3.75 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m-4 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0m8 0a.25.25 0 1 1-.5 0 .25.25 0 0 1 .5 0" },
+  ],
+};

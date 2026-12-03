@@ -23,6 +23,7 @@ import { nameRowBadges, profileBadgeIds, statusLine } from "@/ui/profile/logic";
 import { BadgeMark, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, useInk, useProfileInkFor } from "@/ui/profile/parts";
 import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { userTag } from "@/ui/settings/accountLogic";
+import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 
 import { StyledName } from "./parts";
 import { type UserStyle, decorationUrl } from "./style";
@@ -77,6 +78,7 @@ function useYou() {
     avatar: u.animatedAvatarURL ?? u.avatarURL,
     presence: u.presence as string,
     status: statusLine(u.statusEmoji, u.status?.text),
+    statusCustom: customStatusEmoji(u.statusEmoji),
     badges: u.badges ?? 0,
     bot: !!u.bot,
   }));
@@ -152,16 +154,17 @@ function Card({ you, style, width }: { you: NonNullable<ReturnType<typeof useYou
       </View>
       {/* the status: dark glass across the banner's edge, beside the avatar */}
       <View style={{ minHeight: RING / 2 + 8, paddingTop: 8, paddingStart: INSET + RING + 8, paddingEnd: INSET }}>
-        {you.status ? (
+        {you.status || you.statusCustom ? (
           <View style={{ alignSelf: "flex-start", maxWidth: "100%", marginTop: -24, paddingVertical: 4, paddingHorizontal: 12, borderRadius: radius.md, borderWidth: 1, borderColor: palette.glassEdge, backgroundColor: palette.glassFill }}>
-            <AText
+            <StatusText
+              custom={you.statusCustom}
               variant="caption"
               color={palette.onOverlay}
               numberOfLines={1}
               style={{ writingDirection: RTL_FIRST.test(you.status) ? "rtl" : "ltr", textShadowColor: palette.glassTextShadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 2 }}
             >
               {you.status}
-            </AText>
+            </StatusText>
           </View>
         ) : null}
       </View>
