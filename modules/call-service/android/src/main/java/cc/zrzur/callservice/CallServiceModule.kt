@@ -46,9 +46,10 @@ class CallServiceModule : Module() {
 
     /** The call ended */
     Function("stop") {
-      val context = appContext.reactContext ?: return@Function
+      val context = appContext.reactContext ?: return@Function false
       CallService.stop(context)
       (context as? ReactContext)?.let { releaseTimers(it) }
+      true
     }
   }
 
