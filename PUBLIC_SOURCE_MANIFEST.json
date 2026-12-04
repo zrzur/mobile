@@ -100,7 +100,7 @@
     },
     {
       "path": "app.json",
-      "sha256": "4fd7b05dcaa9300d847e7fd7966f5e8c99f78cb3e3275c377167bfb3ae03eeb4",
+      "sha256": "eb4097d74302f62682927b212a3f3968585fb985095492653b14548cc1d873bc",
       "bytes": 6871,
       "category": "product-source-or-build-manifest"
     },
@@ -267,14 +267,56 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "modules/call-service/android/build.gradle",
+      "sha256": "9b3e9a3d91e4297ce14b8b4ed39a0d983c4d94c8f6eb40f54de6984a2d2d074a",
+      "bytes": 341,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/android/src/main/AndroidManifest.xml",
+      "sha256": "efcbfd15cf6433bd73c487b382316b1cc804ae62b4d9798ac6a1b4b8338bcf35",
+      "bytes": 696,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/android/src/main/java/cc/zrzur/callservice/CallService.kt",
+      "sha256": "dc8c68ba7297df4542ecbdc6b0eae18033e03e27f4ac2a598109657cf55a2a11",
+      "bytes": 6291,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/android/src/main/java/cc/zrzur/callservice/CallServiceModule.kt",
+      "sha256": "d3273cbcd59bdb9bc8bd6488b4205a61a22b139bd46ab2cffd8325eb6bd4a5bd",
+      "bytes": 3205,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/android/src/main/res/drawable/zrzur_call_notification.xml",
+      "sha256": "b59651ef73a4a323961b343ae63f3c8179904c9f09b3ab1be6612ad189cc9516",
+      "bytes": 642,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/expo-module.config.json",
+      "sha256": "3f43faebd25b159419c1f4e144bbb0969e64f3cf9fedbb670e30a3505ed72e1b",
+      "bytes": 109,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/package.json",
+      "sha256": "2277d88d6644ead8f8fb7f98a073db94dfe011950aeebac647db877d1f907043",
+      "bytes": 157,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "package-lock.json",
-      "sha256": "222d4a2476227771554586231d235b121541cb7b57c1176b9c18528aeeff367f",
+      "sha256": "6e200da13a3af4d5ac7f96bedcd9c65d6cfae146d4cb4a4d4cf0fe013eaff86d",
       "bytes": 822615,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "package.json",
-      "sha256": "efce56e8bf508d853bdc271fe2c7709d6fa7af55c181cf32251a92925dc8f425",
+      "sha256": "ab95a08742ca4f08c5bb8b8184867c8cc4fe0c1a01a4c5130ea881ab9545b3dd",
       "bytes": 3865,
       "category": "product-source-or-build-manifest"
     },
@@ -550,8 +592,8 @@
     },
     {
       "path": "src/app/(app)/_layout.tsx",
-      "sha256": "df826b87f4e9e2d11adc934768e55367b56af2ad479e10f57aff17635c52b8ac",
-      "bytes": 9023,
+      "sha256": "d6f0a808a43adb34cda6cf6e4b0fae0f4f04b1c9c38a34a70ca7a5a055f2afe4",
+      "bytes": 9191,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1984,8 +2026,8 @@
     },
     {
       "path": "src/client/ClientProvider.tsx",
-      "sha256": "a819ffdea37bd916117005d848e8e42e082bb2296d0612347d56718343a33d83",
-      "bytes": 9151,
+      "sha256": "fd30291045a68527809ec412616acd6882fab25b11d1cb5671c409c2ad5b52d4",
+      "bytes": 9281,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5572,8 +5614,8 @@
     },
     {
       "path": "src/voice/__tests__/logic.test.ts",
-      "sha256": "fad5e2b53e6375388326f91e453ce30fbd5ee1f165277dadbea5706dd30f45d6",
-      "bytes": 12430,
+      "sha256": "29c6dc7311292a34872ce51b0da4e6d474435c9d646c1cf0e3227d1aa6f4cc52",
+      "bytes": 12823,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -5637,6 +5679,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "src/voice/keepAlive.tsx",
+      "sha256": "d4d05da435057118b87655978ce7c16be7729d715e9e1df76f77e4ea1bc364e2",
+      "bytes": 3174,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": "src/voice/layout.ts",
       "sha256": "a6be1227cd15aaa81a8efb92a2412a59a9d6a4f133281fc656b45f52879783b7",
       "bytes": 5450,
@@ -5644,8 +5692,8 @@
     },
     {
       "path": "src/voice/logic.ts",
-      "sha256": "d67360cbc405bb59df3b42cddee1625e7a3af52c10093df7d9ef0763854b81e7",
-      "bytes": 15457,
+      "sha256": "983114152454e908de4d70862dbdd0e54bc9206a3e098d55019c1616820e984c",
+      "bytes": 15896,
       "category": "product-source-or-build-manifest"
     },
     {

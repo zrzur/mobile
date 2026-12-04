@@ -1,0 +1,6 @@
+{
+  "name": "call-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android: keeps a voice call going while Zrzur is in the background"
+}

@@ -162,7 +162,8 @@ export function ClientProvider({ session, children }: { session: Session; childr
       if (!alive) return;
       const back = networkCameBack(wasOnline, state);
       wasOnline = state.isConnected !== false && state.isInternetReachable !== false;
-      if (!back || AppState.currentState !== "active") return;
+      // in the background only for a call going on there (it needs its events)
+      if (!back || (AppState.currentState !== "active" && mayCloseInBackground(callStore.get().status))) return;
       if (!client.configured()) {
         attempt.current = 0;
         retryConfig();

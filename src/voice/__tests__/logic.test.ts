@@ -22,6 +22,7 @@ import {
   soundUrl,
   SpeakingThrottle,
   mayActOn,
+  keepsAppAwake,
   stageRoles,
   stepLimit,
   tileOrder,
@@ -271,5 +272,15 @@ describe("sending video", () => {
   });
   it("names a refused track a permission, not a broken connection", () => {
     expect(voiceErrorKind(new Error("insufficient permissions to publish"))).toBe("permission");
+  });
+});
+
+describe("background", () => {
+  it("keeps the app awake only while a call is on or coming back", () => {
+    expect(keepsAppAwake("connecting")).toBe(true);
+    expect(keepsAppAwake("connected")).toBe(true);
+    expect(keepsAppAwake("reconnecting")).toBe(true);
+    expect(keepsAppAwake("idle")).toBe(false);
+    expect(keepsAppAwake("disconnected")).toBe(false);
   });
 });
