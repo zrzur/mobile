@@ -1,0 +1,144 @@
+# Changelog
+
+All notable changes to Zrzur Mobile are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow the Zrzur product scheme `YY.M.N` described in the [README](./README.md#releases-and-changelog); Android test builds and release notes are on [GitHub Releases](https://github.com/zrzur/mobile/releases).
+
+## [Unreleased]
+
+## [26.3.12] - 2026-12-04
+
+### Added
+
+- An "in a call" notification on Android shows the call and its time; tap it to go back to the call, or press Disconnect to leave. ([#36](https://github.com/zrzur/mobile/pull/36))
+
+### Fixed
+
+- Voice calls keep going when you switch to another app or turn the screen off, and the app stays connected. ([#36](https://github.com/zrzur/mobile/pull/36))
+
+## [26.3.11] - 2026-12-03
+
+### Fixed
+
+- Swipe to reply: the reply arrow shows on tall messages too, and a slightly crooked swipe still counts. ([#34](https://github.com/zrzur/mobile/pull/34))
+- Server icons can be dragged to reorder them again. ([#34](https://github.com/zrzur/mobile/pull/34))
+- Sheets and dialogs come back down after you close the keyboard with Back. ([#34](https://github.com/zrzur/mobile/pull/34))
+- Nameplates stay visible when you press a member in the list. ([#34](https://github.com/zrzur/mobile/pull/34))
+
+## [26.3.10] - 2026-12-03
+
+### Changed
+
+- On tablets the message box sits at the bottom of the chat, and page headers line up with the side menu. ([#33](https://github.com/zrzur/mobile/pull/33))
+- Smoother motion everywhere: chat, swipe to reply, server and channel lists, sheets and dialogs, calls, pictures and video, the calendar, settings and sign-in. Steps mirror in Arabic. ([#21](https://github.com/zrzur/mobile/pull/21) to [#29](https://github.com/zrzur/mobile/pull/29))
+- One set of controls for every screen. Removing a friend or blocking someone asks first, Block is in the DM menu, poll answers are ordered by dragging, and every chooser opens as a sheet. ([#31](https://github.com/zrzur/mobile/pull/31))
+
+### Fixed
+
+- GIFs load again: the picker, categories and search use the same address as the web app. ([#32](https://github.com/zrzur/mobile/pull/32))
+- Nameplates in the member list look as on the web, and custom status emoji show as pictures everywhere. ([#32](https://github.com/zrzur/mobile/pull/32))
+- Android Back closes the "+" panel instead of leaving the chat. ([#32](https://github.com/zrzur/mobile/pull/32))
+
+## [26.3.9] - 2026-12-02
+
+### Changed
+
+- Recovery codes can only be generated, not viewed again. ([#20](https://github.com/zrzur/mobile/pull/20))
+- Channels open faster, and older messages load without jumps. ([#20](https://github.com/zrzur/mobile/pull/20))
+
+### Fixed
+
+- The server banner no longer shows twice, and tapping a channel several times opens one screen. ([#20](https://github.com/zrzur/mobile/pull/20))
+- On Android the message box comes down when the keyboard closes. ([#20](https://github.com/zrzur/mobile/pull/20))
+
+## [26.3.8] - 2026-12-02
+
+### Fixed
+
+- On a stage, a listener can no longer press share screen or camera, and a track the voice server refuses says "Missing permission" instead of a failed connection. ([#19](https://github.com/zrzur/mobile/pull/19))
+
+## [26.3.7] - 2026-12-02
+
+### Added
+
+- Slash commands with "Frequently used" commands, a strip of bots to filter by, and options typed in the message box with their choices and autocomplete. ([#18](https://github.com/zrzur/mobile/pull/18))
+- Maths in messages, drawn with KaTeX. ([#18](https://github.com/zrzur/mobile/pull/18))
+
+### Fixed
+
+- The app reconnects as soon as the network returns, and typing while offline no longer crashes. ([#18](https://github.com/zrzur/mobile/pull/18))
+- A bot's private reply shows its text, and deleted accounts show as "Unknown user". ([#18](https://github.com/zrzur/mobile/pull/18))
+
+### Security
+
+- node-forge 1.4.4. ([#17](https://github.com/zrzur/mobile/pull/17))
+
+## [26.3.6] - 2026-12-01
+
+### Changed
+
+- Faster start: the server settings and the latest messages are kept on the device, so the app and channels open without waiting. ([#16](https://github.com/zrzur/mobile/pull/16))
+- Bot cards, buttons, menus, forms and slash commands work as on the web. ([#16](https://github.com/zrzur/mobile/pull/16))
+- iPad sheets and long lists stay above the keyboard, and older messages load before you reach the top. ([#16](https://github.com/zrzur/mobile/pull/16))
+
+## [26.3.5] - 2026-12-01
+
+### Changed
+
+- Nothing sits under Android's navigation buttons, sign-in and sign-up are simpler, and the message box looks like the website again. ([#15](https://github.com/zrzur/mobile/pull/15))
+- Sheets rise with the keyboard on Android. ([#15](https://github.com/zrzur/mobile/pull/15))
+
+### Fixed
+
+- Turning on the camera or sharing the screen no longer drops you from the voice room. ([#15](https://github.com/zrzur/mobile/pull/15))
+
+### Security
+
+- Patched glob and minimatch. ([#14](https://github.com/zrzur/mobile/pull/14))
+
+## [26.3.4] - 2026-12-01
+
+The first Android test build on GitHub Releases. ([#10](https://github.com/zrzur/mobile/pull/10), [#12](https://github.com/zrzur/mobile/pull/12), [#13](https://github.com/zrzur/mobile/pull/13))
+
+### Added
+
+- Privacy settings: a private account, message requests, and who may send friend requests, see the profile and see what you have in common. ([#10](https://github.com/zrzur/mobile/pull/10))
+- Temporary voice rooms: moderate, mute, remove and hand over a room. ([#10](https://github.com/zrzur/mobile/pull/10))
+- Zrzur Plus and Feathers shown as status only; nothing can be bought on the phone. ([#10](https://github.com/zrzur/mobile/pull/10))
+
+### Changed
+
+- The phone and iPad app is redesigned to match the web app, screen by screen. ([#9](https://github.com/zrzur/mobile/pull/9))
+
+### Security
+
+- cross-spawn 7.1.2. ([#11](https://github.com/zrzur/mobile/pull/11))
+
+## [26.3.3] - 2026-11-29
+
+### Changed
+
+- Product version 26.3.3. ([#7](https://github.com/zrzur/mobile/pull/7), [#8](https://github.com/zrzur/mobile/pull/8))
+
+## [26.3.0] - 2026-11-25
+
+First release of the Zrzur phone app for Android, iPhone and iPad, built with Expo and React Native.
+
+### Added
+
+- Android builds in GitHub Actions: arm64 only, with a Gradle cache. ([#4](https://github.com/zrzur/mobile/pull/4))
+
+### Changed
+
+- LICENSE holds the official GNU AGPL-3.0 text; NOTICE names the parts that come from Stoat Frontend and credits Hugeicons. ([#1](https://github.com/zrzur/mobile/pull/1), [#3](https://github.com/zrzur/mobile/pull/3))
+
+[Unreleased]: https://github.com/zrzur/mobile/compare/v26.3.12...HEAD
+[26.3.12]: https://github.com/zrzur/mobile/releases/tag/v26.3.12
+[26.3.11]: https://github.com/zrzur/mobile/releases/tag/v26.3.11
+[26.3.10]: https://github.com/zrzur/mobile/releases/tag/v26.3.10
+[26.3.9]: https://github.com/zrzur/mobile/releases/tag/v26.3.9
+[26.3.8]: https://github.com/zrzur/mobile/releases/tag/v26.3.8
+[26.3.7]: https://github.com/zrzur/mobile/releases/tag/v26.3.7
+[26.3.6]: https://github.com/zrzur/mobile/releases/tag/v26.3.6
+[26.3.5]: https://github.com/zrzur/mobile/releases/tag/v26.3.5
+[26.3.4]: https://github.com/zrzur/mobile/releases/tag/v26.3.4
+[26.3.3]: https://github.com/zrzur/mobile/releases/tag/v26.3.3
+[26.3.0]: https://github.com/zrzur/mobile/releases/tag/v26.3.0
