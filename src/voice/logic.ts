@@ -411,3 +411,12 @@ export function callDuration(ms: number): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
 }
+
+/**
+ * The call holds the app awake in the background (Android's "in a call"
+ * notification, keepAlive.tsx) while it is joining, joined or getting back
+ * in; a call that ended or dropped lets Android pause the app again.
+ */
+export function keepsAppAwake(status: "idle" | "connecting" | "connected" | "reconnecting" | "disconnected"): boolean {
+  return status === "connecting" || status === "connected" || status === "reconnecting";
+}
