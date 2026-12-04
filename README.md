@@ -1,22 +1,49 @@
 <!-- zrzur-publication -->
-# Zrzur Mobile
+<p align="center">
+  <a href="https://zrzur.com"><img src="https://zrzur.com/brand/icon-192.png" alt="Zrzur" width="96" height="96"></a>
+</p>
 
-The phone app of [Zrzur](https://zrzur.com) for Android, iPhone and iPad: an open-source group chat platform for friends and communities. It is a native app built with [Expo](https://expo.dev) and React Native, with the same design as the phone layout of [app.zrzur.com](https://app.zrzur.com).
+<h1 align="center">Zrzur Mobile</h1>
 
-- Android phones, iPhone and iPad (with a split view on iPad).
-- Seven languages: English, Arabic (right to left), German, Spanish, French, Russian and Simplified Chinese.
-- The app talks to Zrzur's own servers only (`https://api.zrzur.com`), through [`@zrzur/sdk`](https://www.npmjs.com/package/@zrzur/sdk).
+<p align="center">The Zrzur app for Android, iPhone and iPad, built with Expo and React Native.</p>
+
+<p align="center">
+  <a href="https://github.com/zrzur/mobile/releases/latest"><img src="https://img.shields.io/github/v/release/zrzur/mobile?label=release" alt="Latest release"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/zrzur/mobile" alt="License: AGPL-3.0"></a>
+  <a href="https://github.com/zrzur/mobile/actions/workflows/ci.yml"><img src="https://github.com/zrzur/mobile/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/zrzur/mobile/actions/workflows/build-android.yml"><img src="https://github.com/zrzur/mobile/actions/workflows/build-android.yml/badge.svg" alt="Android build"></a>
+</p>
+
+<p align="center">
+  <a href="https://zrzur.com">Website</a> ·
+  <a href="https://app.zrzur.com">Open the app</a> ·
+  <a href="https://developers.zrzur.com">Developers</a> ·
+  <a href="https://zrzur.cc/zrzur">Official server</a>
+</p>
+
+## What is this
+
+This repository is the phone app of [Zrzur](https://zrzur.com), an open-source chat platform for friends and communities. It is a native app built with [Expo](https://expo.dev) and React Native, with the same design as the phone layout of the [web app](https://github.com/zrzur/web). It talks to the [backend](https://github.com/zrzur/backend) at `https://api.zrzur.com` through [`@zrzur/sdk`](https://github.com/zrzur/sdk-js). The computer app is [desktop](https://github.com/zrzur/desktop).
+
+## Features
+
+- Android phones, iPhone and iPad, with a split view on iPad
+- Servers, channels, direct messages, voice calls and screen sharing, matched to the web app
+- Slash commands, bot buttons, menus and forms, as on the web
+- Privacy settings, Discover, Designs and temporary voice rooms
+- Calls that keep going in the background on Android
+- Seven languages: English, Arabic (right to left), German, Spanish, French, Russian and Simplified Chinese
 
 ## Status
 
-The app is in development. There is no store release yet. The Actions in this repository build test files only:
+The app is in development and not in the stores yet. Android test builds (APK) are published on [GitHub Releases](https://github.com/zrzur/mobile/releases) from version tags. The Actions in this repository build:
 
 - **Android:** an APK, signed with the release key when the repository has one, otherwise a clearly named test build signed with the debug key.
 - **iOS:** an unsigned build for the iOS Simulator. A build that installs on a real iPhone or iPad needs the project's Apple Developer signing (or EAS with the project's Expo account). This is not set up yet.
 
 Nothing is uploaded to Google Play or the App Store automatically.
 
-## Quick start
+## Getting started
 
 Needs Git and Node.js 24.
 
@@ -48,7 +75,7 @@ ZRZUR_LOCAL_API=<computer address>:14702 npm run start:local   # from a phone on
 
 An Android emulator reaches the computer at `10.0.2.2`.
 
-## Checks
+### Checks
 
 ```bash
 npm run typecheck   # TypeScript (tsc --noEmit)
@@ -59,7 +86,7 @@ npm run check       # all three
 
 CI runs the same checks and confirms that the compiled translation catalogs match the `.po` files.
 
-## Translations
+### Translations
 
 [Lingui](https://lingui.dev) catalogs live in `src/i18n/locales/<language>/messages.po`. The message ids are the same as in the web app, so existing translations are reused.
 
@@ -88,7 +115,7 @@ Arabic is Modern Standard Arabic, and every screen is checked right to left.
 | Workflow | When | Result |
 | --- | --- | --- |
 | `CI` | Push and pull request to `main` and `beta` | Type check, lint, tests, translation check |
-| `Android build` | By hand, and on version tags | APK as a workflow artifact |
+| `Android build` | By hand, and on version tags | APK as a workflow artifact; on a version tag, signed with the release key and published as a GitHub Release |
 | `iOS build` | By hand only | Unsigned simulator `.app` (zipped) as a workflow artifact |
 
 Android release signing reads these repository secrets. Without them the APK is signed with the debug key and named `zrzur-mobile-android-TEST-debug-signed`:
@@ -100,24 +127,33 @@ Android release signing reads these repository secrets. Without them the APK is 
 | `ANDROID_KEY_ALIAS` | Key alias |
 | `ANDROID_KEY_PASSWORD` | Key password |
 
-## Other parts of Zrzur
+## Releases and changelog
 
-- [zrzur/web](https://github.com/zrzur/web): the web app
-- [zrzur/desktop](https://github.com/zrzur/desktop): the desktop app for Windows, macOS and Linux
-- [zrzur/backend](https://github.com/zrzur/backend): API, real-time gateway, files and media
-- [zrzur/sdk-js](https://github.com/zrzur/sdk-js): `@zrzur/sdk`, the library this app uses
-- [zrzur/self-hosted](https://github.com/zrzur/self-hosted): run your own instance
+- What changed: [CHANGELOG.md](./CHANGELOG.md). Android test builds and release notes: [GitHub Releases](https://github.com/zrzur/mobile/releases).
+- Zrzur products share one version in the form **YY.M.N**: the year (`26` is 2026), the release line within that year, and the release in that line. For example `26.3.12`. Tags are `v` plus the version, such as `v26.3.12`.
+- The app's version is in [`package.json`](./package.json) and [`app.json`](./app.json). The phone app publishes more often than the server, so its last number moves faster than the other repositories'.
+- `main` is the released version; `beta` is what comes next.
 
-## Contributing and security
+## Contributing
 
-- Contributing: [CONTRIBUTING.md](./CONTRIBUTING.md). Open pull requests into `beta`.
-- Security reports: [SECURITY.md](./SECURITY.md).
-- Code of conduct: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) first. Open pull requests into `beta`, keep changes focused and keep the attribution. This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-## Licence
+## Security
+
+Do not open a public issue for a security problem. Follow [SECURITY.md](./SECURITY.md).
+
+## License
 
 - Licence: GNU Affero General Public License v3.0, see [LICENSE](./LICENSE).
 - Notices and bundled assets: [NOTICE](./NOTICE).
 - "Zrzur" and the Zrzur logo are trademarks of the Zrzur project and are not covered by the source code licence.
 
 Zrzur is not affiliated with Stoat, stoat.chat or Revolt Platforms Ltd. Please do not report Zrzur issues to the Stoat team.
+
+## Links
+
+- Website: https://zrzur.com
+- Web app: https://app.zrzur.com
+- Developers: https://developers.zrzur.com
+- Official server: https://zrzur.cc/zrzur
+- Other repositories: [backend](https://github.com/zrzur/backend) · [web](https://github.com/zrzur/web) · [desktop](https://github.com/zrzur/desktop) · [sdk-js](https://github.com/zrzur/sdk-js) · [self-hosted](https://github.com/zrzur/self-hosted) · [website](https://github.com/zrzur/website)
