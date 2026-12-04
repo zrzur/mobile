@@ -105,7 +105,8 @@ class CallService : Service() {
       Intent(this, CallService::class.java).setAction(ACTION_LEAVE),
       PendingIntent.FLAG_UPDATE_CURRENT or immutable,
     )
-    val icon = resources.getIdentifier("notification_icon", "drawable", packageName).takeIf { it != 0 } ?: applicationInfo.icon
+    // the launcher icon is a full-colour picture, which the status bar shows as a blank circle
+    val icon = R.drawable.zrzur_call_notification
     return NotificationCompat.Builder(this, CHANNEL_ID)
       .setSmallIcon(icon)
       .setContentTitle(texts.title)

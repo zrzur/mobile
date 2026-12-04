@@ -280,14 +280,20 @@
     },
     {
       "path": "modules/call-service/android/src/main/java/cc/zrzur/callservice/CallService.kt",
-      "sha256": "7410873a8cec8aa4899d1a1b96943f899bd59d490bb55e9d2fb53d0fc754933a",
-      "bytes": 6273,
+      "sha256": "dc8c68ba7297df4542ecbdc6b0eae18033e03e27f4ac2a598109657cf55a2a11",
+      "bytes": 6291,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "modules/call-service/android/src/main/java/cc/zrzur/callservice/CallServiceModule.kt",
       "sha256": "d3273cbcd59bdb9bc8bd6488b4205a61a22b139bd46ab2cffd8325eb6bd4a5bd",
       "bytes": 3205,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "modules/call-service/android/src/main/res/drawable/zrzur_call_notification.xml",
+      "sha256": "b59651ef73a4a323961b343ae63f3c8179904c9f09b3ab1be6612ad189cc9516",
+      "bytes": 642,
       "category": "product-source-or-build-manifest"
     },
     {
