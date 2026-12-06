@@ -341,6 +341,10 @@ msgstr "{change} in this range"
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, one {# blocked message} other {# blocked messages}}"
 
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, one {# ignored message} other {# ignored messages}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# line} other {# lines}}"
@@ -862,6 +866,10 @@ msgstr "A channel"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "A channel follows the category's permissions until you change permissions on the channel itself."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "A channel you can't see"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
@@ -1700,6 +1708,10 @@ msgstr "All"
 msgid "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
 msgstr "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
 
+#: src/auth/errorText.ts
+msgid "All {capacity} seats are taken. Confirm to seat one more person."
+msgstr "All {capacity} seats are taken. Confirm to seat one more person."
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
 msgstr "All actions"
@@ -1759,6 +1771,10 @@ msgstr "All roles have overrides."
 msgid "All seats are taken"
 msgstr "All seats are taken"
 
+#: src/auth/errorText.ts
+msgid "All seats are taken and there is no waiting list."
+msgstr "All seats are taken and there is no waiting list."
+
 #: src/app/(app)/discover.tsx
 msgid "All servers"
 msgstr "All servers"
@@ -1816,6 +1832,10 @@ msgstr "Alpine Lake"
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
 msgstr "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
 
+#: src/auth/errorText.ts
+msgid "Already friends with this user."
+msgstr "Already friends with this user."
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
 msgstr "Already have an account?"
@@ -1835,6 +1855,10 @@ msgstr "AMOLED"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "An answer can be at most {ANSWER_MAX} characters."
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "An answer with an emoji needs words too."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "An app that misrepresents what it does or where its links go"
@@ -3116,6 +3140,10 @@ msgstr "Candy"
 msgid "Cannot delete account until servers are deleted or transferred"
 msgstr "Cannot delete account until servers are deleted or transferred"
 
+#: src/auth/errorText.ts
+msgid "Cannot edit this message."
+msgstr "Cannot edit this message."
+
 #: src/ui/settings/user/profile-labels.ts
 msgid "Capricorn"
 msgstr "Capricorn"
@@ -3465,6 +3493,10 @@ msgstr "Channels: {0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "Chat"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Chat in Zrzur Voice"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -4630,6 +4662,10 @@ msgstr "Create or join a server"
 #: src/chat/RichComposer.tsx
 msgid "Create poll"
 msgstr "Create poll"
+
+#: src/ui/settings/permissions.ts
+msgid "Create polls"
+msgstr "Create polls"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Create role"
@@ -5859,6 +5895,7 @@ msgstr "End poll"
 msgid "End poll now?"
 msgstr "End poll now?"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "Ended"
@@ -5990,6 +6027,7 @@ msgstr "Events"
 msgid "Events and lobby"
 msgstr "Events and lobby"
 
+#: src/auth/errorText.ts
 #: src/ui/events/EventsScreen.tsx
 msgid "Events are off in this server."
 msgstr "Events are off in this server."
@@ -6187,6 +6225,10 @@ msgstr "Failed to enable notifications. Zrzur does not have notification permiss
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable push notifications. Please try again later."
 msgstr "Failed to enable push notifications. Please try again later."
+
+#: src/auth/errorText.ts
+msgid "Failed to process the image you provided."
+msgstr "Failed to process the image you provided."
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Failed to send"
@@ -6582,6 +6624,10 @@ msgstr "Forum"
 #: src/ui/settings/server/Overview.tsx
 msgid "Forums"
 msgstr "Forums"
+
+#: src/auth/errorText.ts
+msgid "Forums are off in this server. Existing posts can only be read."
+msgstr "Forums are off in this server. Existing posts can only be read."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Forums are off in this server. This post can only be read."
@@ -7184,6 +7230,7 @@ msgstr "Hang out"
 msgid "Hangout"
 msgstr "Hangout"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -7358,6 +7405,7 @@ msgstr "Hidden"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "Hide"
@@ -7546,9 +7594,14 @@ msgstr "If you sent a lot of messages"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "Ignore"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "Ignored"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -8627,6 +8680,7 @@ msgstr "Loading this connects to {0}. They get your IP address and may store coo
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -9582,6 +9636,10 @@ msgstr "Most played"
 msgid "Most played games"
 msgstr "Most played games"
 
+#: src/chat/rich/PollCard.tsx
+msgid "Most votes"
+msgstr "Most votes"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "Motion is reduced, so the preview shows a short fade."
@@ -9645,6 +9703,10 @@ msgstr "Move up"
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
 msgstr "Move wing"
+
+#: src/auth/errorText.ts
+msgid "Multi-factor authentication is already enabled for this account."
+msgstr "Multi-factor authentication is already enabled for this account."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -11202,6 +11264,10 @@ msgstr "Open settings"
 msgid "Open Steam profile"
 msgstr "Open Steam profile"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "Open the channel"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -12022,6 +12088,10 @@ msgstr "Please select a method to authenticate your request."
 msgid "Please wait…"
 msgstr "Please wait…"
 
+#: src/auth/errorText.ts
+msgid "Plugins aren't available on Zrzur right now."
+msgstr "Plugins aren't available on Zrzur right now."
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Pop"
 msgstr "Pop"
@@ -12161,6 +12231,7 @@ msgstr "Private account"
 msgid "Private category"
 msgstr "Private category"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -13432,6 +13503,10 @@ msgid "Room between cards and inside them."
 msgstr "Room between cards and inside them."
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "Room chat"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Room controls"
 
@@ -13446,6 +13521,10 @@ msgstr "Room name"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "Room size of {channelName}"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Rooms made here use the same chat."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -14520,6 +14599,7 @@ msgstr "Short sounds members play in voice calls."
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15145,6 +15225,10 @@ msgstr "Start"
 msgid "Start a call"
 msgstr "Start a call"
 
+#: src/ui/settings/permissions.ts
+msgid "Start a poll for others to vote on"
+msgstr "Start a poll for others to vote on"
+
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Start a thread"
 msgstr "Start a thread"
@@ -15263,6 +15347,7 @@ msgstr "Steady"
 msgid "Steam account"
 msgstr "Steam account"
 
+#: src/auth/errorText.ts
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam can't be linked on this server yet."
 msgstr "Steam can't be linked on this server yet."
@@ -15308,6 +15393,11 @@ msgstr "Stop bot"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "Stop camera"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "Stop ignoring"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -15706,9 +15796,7 @@ msgstr "Text"
 msgid "Text channel"
 msgstr "Text channel"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Text channels"
 
@@ -15735,6 +15823,10 @@ msgstr "Thanks! Your report was sent. Reviewers will look at it."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Thanks. Your report was sent to Zrzur Trust & Safety."
 msgstr "Thanks. Your report was sent to Zrzur Trust & Safety."
+
+#: src/auth/errorText.ts
+msgid "That action had no effect."
+msgstr "That action had no effect."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "That change wasn't saved. Check it and try again."
@@ -15893,6 +15985,14 @@ msgstr "The channel's own permissions for everyone and for roles are removed and
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "The channels and their categories."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "The chat linked to this room can't be shown to you. These are the room's own messages."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16223,6 +16323,14 @@ msgstr "The server's own emoji."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "The server's purpose is not clear from what the team saw."
 
+#: src/auth/errorText.ts
+msgid "The sound library isn't ready yet. Try again in a minute."
+msgstr "The sound library isn't ready yet. Try again in a minute."
+
+#: src/auth/errorText.ts
+msgid "The soundboard has {max} sounds already. Remove one first."
+msgstr "The soundboard has {max} sounds already. Remove one first."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "The soundboard is full. Remove a sound to add another."
@@ -16230,6 +16338,10 @@ msgstr "The soundboard is full. Remove a sound to add another."
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "The sounds could not load. Close them and open them again."
+
+#: src/auth/errorText.ts
+msgid "The stage has {max} speakers already. Send one back to the listeners first."
+msgstr "The stage has {max} speakers already. Send one back to the listeners first."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
@@ -16427,6 +16539,10 @@ msgstr "This bot is not available in this channel."
 msgid "This bot is not verified by Zrzur."
 msgstr "This bot is not verified by Zrzur."
 
+#: src/auth/errorText.ts
+msgid "This bot is private and can only be added by the creator."
+msgstr "This bot is private and can only be added by the creator."
+
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "This bot isn't on Discover."
@@ -16450,6 +16566,10 @@ msgstr "This category is no longer here."
 #: src/ui/search/SearchFilters.tsx
 msgid "This channel"
 msgstr "This channel"
+
+#: src/auth/errorText.ts
+msgid "This channel has as many webhooks as it can have ({max}). Delete one first."
+msgstr "This channel has as many webhooks as it can have ({max}). Delete one first."
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "This channel is about..."
@@ -16499,10 +16619,15 @@ msgstr "This device stays signed in."
 msgid "This email address can't be used."
 msgstr "This email address can't be used."
 
+#: src/auth/errorText.ts
+msgid "This event can't be saved like this. Check the fields and try again."
+msgstr "This event can't be saved like this. Check the fields and try again."
+
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
 msgstr "This event has no waiting list."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "This event is not there any more, or you can't see where it takes place."
@@ -16512,9 +16637,18 @@ msgstr "This event is not there any more, or you can't see where it takes place.
 msgid "This event is over"
 msgstr "This event is over"
 
+#: src/auth/errorText.ts
+msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
+msgstr "This event is private. Write why you need its list of people; your access is noted in the audit log."
+
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "This event was called off."
+
+#: src/auth/errorText.ts
+msgid "This feature is currently disabled."
+msgstr "This feature is currently disabled."
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This field takes at most {max} files."
@@ -16532,9 +16666,21 @@ msgstr "This file could not be played. Check your connection and try again."
 msgid "This file is too big. Sounds can be up to {kb} KB."
 msgstr "This file is too big. Sounds can be up to {kb} KB."
 
+#: src/auth/errorText.ts
+msgid "This file type is not allowed."
+msgstr "This file type is not allowed."
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This form has expired."
 msgstr "This form has expired."
+
+#: src/auth/errorText.ts
+msgid "This group is too large, you can have up to {max} users."
+msgstr "This group is too large, you can have up to {max} users."
+
+#: src/auth/errorText.ts
+msgid "This has already been sent."
+msgstr "This has already been sent."
 
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
@@ -16643,6 +16789,14 @@ msgstr "This link no longer works"
 msgid "This list couldn't be loaded"
 msgstr "This list couldn't be loaded"
 
+#: src/auth/errorText.ts
+msgid "This message is already pinned."
+msgstr "This message is already pinned."
+
+#: src/auth/errorText.ts
+msgid "This message is empty and has not been sent."
+msgstr "This message is empty and has not been sent."
+
 #: src/ui/inbox/InboxEntry.tsx
 msgid "This message is no longer available."
 msgstr "This message is no longer available."
@@ -16701,6 +16855,18 @@ msgstr "This room is locked. Its owner can let you in."
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "This room is yours while you are in it. It is removed when everyone has left."
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "This room's messages"
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} event drafts. Publish or delete one first."
+msgstr "This server already has {max} event drafts. Publish or delete one first."
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} upcoming events. Cancel or delete one first."
+msgstr "This server already has {max} upcoming events. Cancel or delete one first."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This server already has channels or roles. Copy the setup into a new server."
 msgstr "This server already has channels or roles. Copy the setup into a new server."
@@ -16720,6 +16886,10 @@ msgstr "This server has {limit} categories already, the most it can have."
 #: src/auth/errorText.ts
 msgid "This server has {limit} invite links already. Delete an old one first."
 msgstr "This server has {limit} invite links already. Delete an old one first."
+
+#: src/auth/errorText.ts
+msgid "This server has as many webhooks as it can have ({max}). Delete one first."
+msgstr "This server has as many webhooks as it can have ({max}). Delete one first."
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -16790,6 +16960,10 @@ msgstr "This site doesn't use a secure connection (no HTTPS). Others on your net
 msgid "This sound couldn't be played. Check your output device."
 msgstr "This sound couldn't be played. Check your output device."
 
+#: src/auth/errorText.ts
+msgid "This sound is on the soundboard already."
+msgstr "This sound is on the soundboard already."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "This sound is too long. Sounds can be up to {max} seconds."
 msgstr "This sound is too long. Sounds can be up to {max} seconds."
@@ -16850,6 +17024,10 @@ msgstr "This ties your {name} account to your Zrzur account."
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 
+#: src/auth/errorText.ts
+msgid "This user has blocked you."
+msgstr "This user has blocked you."
+
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
 msgstr "This user is not part of the server and may already be banned"
@@ -16895,6 +17073,10 @@ msgstr "Threads"
 #: src/ui/settings/server/Overview.tsx
 msgid "Threads and forums"
 msgstr "Threads and forums"
+
+#: src/auth/errorText.ts
+msgid "Threads are off in this server. Existing ones can only be read."
+msgstr "Threads are off in this server. Existing ones can only be read."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Threads are off in this server. This thread can only be read."
@@ -17266,6 +17448,10 @@ msgstr "Twitch, GitHub and Battle.net are trademarks of their owners. Zrzur is n
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
 msgstr "Twitter emoji"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Two answers say the same thing."
+msgstr "Two answers say the same thing."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Two people on the team approve. Permanent."
@@ -17932,6 +18118,10 @@ msgstr "View channel"
 msgid "View channels"
 msgstr "View channels"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "View event"
+
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18021,10 +18211,6 @@ msgstr "Voice channel"
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "Voice channel settings"
 msgstr "Voice channel settings"
-
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "Voice channels"
 
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
@@ -18342,6 +18528,10 @@ msgstr "Webhooks"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Webhooks are switched off here."
 msgstr "Webhooks are switched off here."
+
+#: src/auth/errorText.ts
+msgid "Webhooks in a forum post into a thread, so name one when sending."
+msgstr "Webhooks in a forum post into a thread, so name one when sending."
 
 #: src/ui/events/EventCalendar.tsx
 msgctxt "calendar"
@@ -18884,7 +19074,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Without an end time it ends 12 hours after it starts, or when a manager ends it."
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "Without category"
 
@@ -19055,6 +19244,10 @@ msgstr "You are moderating {0}'s room."
 msgid "You are not allowed to do this."
 msgstr "You are not allowed to do this."
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "You are not ignoring anyone."
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
 msgstr "You are not taking part in any event yet"
@@ -19187,14 +19380,28 @@ msgstr "You can't open this channel any more."
 msgid "You can't report yourself or your own content."
 msgstr "You can't report yourself or your own content."
 
+#: src/auth/errorText.ts
+msgid "You can't start polls in this channel."
+msgstr "You can't start polls in this channel."
+
+#: src/auth/errorText.ts
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "You can't start posts in this forum."
+
+#: src/auth/errorText.ts
+msgid "You can't start threads in this channel."
+msgstr "You can't start threads in this channel."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You can't use Zrzur for a while."
 msgstr "You can't use Zrzur for a while."
 
+#: src/chat/rich/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "You can't vote in this channel"
+
+#: src/auth/errorText.ts
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
 msgstr "You can't write in this thread."
@@ -19202,6 +19409,26 @@ msgstr "You can't write in this thread."
 #: src/auth/errorText.ts
 msgid "You cannot give yourself missing permissions."
 msgstr "You cannot give yourself missing permissions."
+
+#: src/auth/errorText.ts
+msgid "You cannot join this call."
+msgstr "You cannot join this call."
+
+#: src/auth/errorText.ts
+msgid "You cannot remove yourself."
+msgstr "You cannot remove yourself."
+
+#: src/auth/errorText.ts
+msgid "You cannot report yourself."
+msgstr "You cannot report yourself."
+
+#: src/auth/errorText.ts
+msgid "You cannot timeout yourself."
+msgstr "You cannot timeout yourself."
+
+#: src/auth/errorText.ts
+msgid "You changed your username twice today. Try again tomorrow."
+msgstr "You changed your username twice today. Try again tomorrow."
 
 #. placeholder {0}: display ?? ""
 #: src/chat/ChatOverlays.tsx
@@ -19231,6 +19458,10 @@ msgstr "You don't have permission."
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "You don't manage any server it can be added to."
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
@@ -19271,6 +19502,10 @@ msgstr "You have several recent violations."
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
 msgstr "You have this role. Choose again to remove it."
+
+#: src/auth/errorText.ts
+msgid "You have this user blocked."
+msgstr "You have this user blocked."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You have three open applications. Finish or withdraw one first."
@@ -19393,6 +19628,10 @@ msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "You'll join this server as soon as someone who runs it approves you."
 
 #: src/auth/errorText.ts
+msgid "You're already part of this group."
+msgstr "You're already part of this group."
+
+#: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "You're already part of this server."
 
@@ -19403,6 +19642,10 @@ msgstr "You're not in any servers yet"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "You're wearing this. Everyone sees it on your profile."
+
+#: src/auth/errorText.ts
+msgid "You've already sent a request to this user."
+msgstr "You've already sent a request to this user."
 
 #: src/ui/auth/InviteBanner.tsx
 msgid "You've been invited to join"
@@ -19424,9 +19667,17 @@ msgstr "You've made {max} servers this week, the most for one week. You can make
 msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
 msgstr "You've made {max} servers today, the most for one day. Try again tomorrow."
 
+#: src/auth/errorText.ts
+msgid "You've reached your personal bot limit."
+msgstr "You've reached your personal bot limit."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
 msgstr "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
+
+#: src/auth/errorText.ts
+msgid "You've sent too many friend requests, the maximum is {max}"
+msgstr "You've sent too many friend requests, the maximum is {max}"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Youngest account allowed, in days"
@@ -19630,6 +19881,10 @@ msgstr "Your look"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "Your message"
+
+#: src/auth/errorText.ts
+msgid "Your message is too long, please remove some characters and try again."
+msgstr "Your message is too long, please remove some characters and try again."
 
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."

@@ -137,7 +137,7 @@ export function roomInfoOf(raw: unknown): RoomInfo {
   const voice = (raw as { voice?: Record<string, unknown> } | null)?.voice ?? {};
   return {
     maker: voice.maker === true,
-    temporaryFor: typeof voice.temporary_for === "string" ? voice.temporary_for : undefined,
+    temporaryFor: typeof voice.temporary === "string" ? voice.temporary : undefined,
     locked: voice.locked === true,
     hidden: voice.hidden === true,
   };

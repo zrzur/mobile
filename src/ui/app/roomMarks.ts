@@ -3,7 +3,9 @@
  * drops when it reads a channel: whether a voice channel is a room maker
  * (`voice.maker`, web `Channel.isRoomMaker`) and whether a room is locked
  * (`voice.locked`), hidden (`voice.hidden`) and whose temporary room it is
- * (`voice.temporary_for`), for the join check (roomAccess `canJoinVoice`). They are read off the raw channel data the API sends:
+ * (`voice.temporary`), for the join check (roomAccess `canJoinVoice`), and
+ * the text channel linked as the room's chat (`voice.chat`, backend 26.4.0).
+ * They are read off the raw channel data the API sends:
  * the gateway's `Ready`, `ChannelCreate` and `ChannelUpdate` events while
  * the list is attached, and a channel's own `GET /channels/:id` once per
  * session for a voice channel seen before that.
@@ -11,9 +13,15 @@
 import type { Client } from "@zrzur/sdk/solid";
 import { useSyncExternalStore } from "react";
 
-export type RoomMark = { maker: boolean; locked: boolean; hidden?: boolean; temporaryFor?: string };
+export type RoomMark = { maker: boolean; locked: boolean; hidden?: boolean; temporaryFor?: string; chat?: string };
 
-type RawVoice = { maker?: unknown; locked?: unknown; hidden?: unknown; temporary_for?: unknown } | null | undefined;
+type RawVoice = { maker?: unknown; locked?: unknown; hidden?: unknown; temporary?: unknown; chat?: unknown } | null | undefined;
+
+/** The member a temporary room is for (the API's `voice.temporary`; this app read `temporary_for` before, which the API never sent) */
+function temporaryOwner(voice: RawVoice): string | undefined {
+  const id = voice?.temporary;
+  return typeof id === "string" && id ? id : undefined;
+}
 
 const known = new Map<string, RoomMark>();
 const asked = new Set<string>();
@@ -30,11 +38,12 @@ function put(id: unknown, voice: RawVoice): boolean {
     maker: !!voice?.maker,
     locked: !!voice?.locked,
     hidden: !!voice?.hidden,
-    temporaryFor: typeof voice?.temporary_for === "string" ? voice.temporary_for : undefined,
+    temporaryFor: temporaryOwner(voice),
+    chat: typeof voice?.chat === "string" && voice.chat ? voice.chat : undefined,
   };
   const before = known.get(id);
-  if (before && before.maker === next.maker && before.locked === next.locked && !!before.hidden === next.hidden && before.temporaryFor === next.temporaryFor) return false;
-  if (!before && !next.maker && !next.locked && !next.hidden && !next.temporaryFor) {
+  if (before && before.maker === next.maker && before.locked === next.locked && !!before.hidden === next.hidden && before.temporaryFor === next.temporaryFor && before.chat === next.chat) return false;
+  if (!before && !next.maker && !next.locked && !next.hidden && !next.temporaryFor && !next.chat) {
     // nothing to mark; remembered so it is not asked for again
     known.set(id, next);
     return false;

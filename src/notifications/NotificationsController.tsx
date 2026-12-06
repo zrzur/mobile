@@ -24,6 +24,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { Platform } from "react-native";
 
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
+import { isIgnored } from "@/client/ignored";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
 import { attachShield, isRequestNow } from "@/ui/shield/store";
 
@@ -197,6 +198,8 @@ export function NotificationsController() {
     // a message request not accepted yet waits quietly in Message requests:
     // no notification, no sound (the server sends no push for it either)
     if (isRequestNow(client, channel)) return;
+    // nothing of someone the reader ignores notifies them (client/ignored)
+    if (isIgnored(message.authorId)) return;
     const us = client.user;
     const options = store.options();
     const serverId = channel.serverId || undefined;

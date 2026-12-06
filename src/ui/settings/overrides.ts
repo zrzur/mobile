@@ -1,6 +1,8 @@
 import type { I18n, MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { Permission, serverChannelPermission } from "@zrzur/sdk";
+import { serverChannelPermission } from "@zrzur/sdk";
+
+import { Permission } from "@/sdk/permissions";
 
 import type { PermissionGroup, PermissionKey } from "./permissions";
 
@@ -171,6 +173,19 @@ export function isPrivateCategory(serverDefault: bigint, category: { default_per
   return isPrivate(serverDefault, pair(category.default_permissions));
 }
 
+/**
+ * A channel people with no role cannot see (web category.ts
+ * isPrivateChannel): its own @everyone override, or its category's when it
+ * follows the category's permissions
+ */
+export function isPrivateChannel(
+  serverDefault: bigint | number,
+  channel: { syncedCategory?: { default_permissions?: RawPair | null } | unknown; defaultPermissions?: RawPair | null },
+): boolean {
+  const synced = channel.syncedCategory as { default_permissions?: RawPair | null } | undefined;
+  return isPrivate(BigInt(serverDefault), pair(synced ? synced.default_permissions : channel.defaultPermissions));
+}
+
 /** A channel with its own permissions that people with no role can see */
 export function openToEveryone(serverDefault: bigint, channelDefault?: Pair): boolean {
   return sees(serverDefault, channelDefault ?? NONE);
@@ -287,6 +302,7 @@ const GROUP_KEYS: PermissionKey[] = [
   "UploadFiles",
   "Masquerade",
   "React",
+  "CreatePolls",
   "UseExternalEmojis",
   "MentionEveryone",
   "MentionRoles",
@@ -351,9 +367,10 @@ export function clampUserLimit(n: number): number {
 
 /** Only the fields that changed, with `remove` for cleared ones (PATCH /channels/{id}) */
 export function channelChanges(
-  initial: { name: string; description: string; slowmode: number; announcement: boolean; maxUsers: number; roomName: string },
-  next: { name: string; description: string; slowmode: number; announcement: boolean; maxUsers: number; roomName: string },
-  opts: { voice: boolean; roomMaker: boolean },
+  initial: { name: string; description: string; slowmode: number; announcement: boolean; maxUsers: number; roomName: string; chat?: string },
+  next: { name: string; description: string; slowmode: number; announcement: boolean; maxUsers: number; roomName: string; chat?: string },
+  /** `chat`: the room has its own chat setting (`voice.chat`; "" is the room's own messages) */
+  opts: { voice: boolean; roomMaker: boolean; chat?: boolean },
 ): Record<string, unknown> {
   const changes: Record<string, unknown> = { remove: [] as string[] };
   const remove = changes.remove as string[];
@@ -366,6 +383,7 @@ export function channelChanges(
     const voice: Record<string, unknown> = {};
     if (next.maxUsers !== initial.maxUsers) voice.max_users = next.maxUsers > 0 ? next.maxUsers : 0;
     if (opts.roomMaker && next.roomName.trim() !== initial.roomName) voice.room_name = next.roomName.trim();
+    if (opts.chat && (next.chat ?? "") !== (initial.chat ?? "")) voice.chat = next.chat ?? "";
     if (Object.keys(voice).length) changes.voice = voice;
   } else {
     if (next.slowmode !== initial.slowmode) changes.slowmode = next.slowmode;
@@ -396,8 +414,8 @@ export function formatMegabytes(bytes: number, locale: string): string {
 }
 
 /** Room maker fields the SDK 2.0.0 store drops: read from GET /channels/{id} */
-export type RawVoice = { maker?: boolean; room_name?: string | null; temporary_for?: string | null };
+export type RawVoice = { maker?: boolean; room_name?: string | null; temporary?: string | null; chat?: string | null };
 
-export function roomMakerOf(channel: { voice?: RawVoice | null } | undefined): { maker: boolean; roomName: string; temporary: boolean } {
-  return { maker: !!channel?.voice?.maker, roomName: channel?.voice?.room_name ?? "", temporary: !!channel?.voice?.temporary_for };
+export function roomMakerOf(channel: { voice?: RawVoice | null } | undefined): { maker: boolean; roomName: string; temporary: boolean; chat: string } {
+  return { maker: !!channel?.voice?.maker, roomName: channel?.voice?.room_name ?? "", temporary: !!channel?.voice?.temporary, chat: channel?.voice?.chat ?? "" };
 }

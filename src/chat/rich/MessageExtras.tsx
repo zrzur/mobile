@@ -4,11 +4,13 @@ import { Platform, View } from "react-native";
 
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
+import { EventLinkCard } from "@/ui/events/EventLinkCard";
 import { MediaShieldContext } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./embeds";
 import { MessageEmbeds } from "./MessageEmbeds";
+import { loneEventLink } from "./ownLink";
 import { PollCard } from "./PollCard";
 import { isAudioTrack, isVoiceAttachment, playableVoiceSrc } from "./voice";
 import { VoiceMessage } from "./VoiceMessage";
@@ -41,6 +43,8 @@ export const MessageExtras = memo(function MessageExtras({
   const shield = useMediaShieldFor(message);
   const f = useFields(message, (m) => ({
     poll: !!m.poll,
+    // an event link sent alone shows the event (web EventLinkCard)
+    event: loneEventLink(m.content) ?? null,
     canRemove: canRemoveLinkPreviews({
       embeds: m.embeds,
       author: m.author ? { self: m.author.relationship === "User" || m.author.self, official: m.author.official } : null,
@@ -61,7 +65,7 @@ export const MessageExtras = memo(function MessageExtras({
 
   // our own invite and bot links show their card in the text instead
   const shown = shownEmbeds(embeds);
-  if (!f.files.length && !shown.length && !f.poll) return null;
+  if (!f.files.length && !shown.length && !f.poll && !f.event) return null;
 
   return (
     <MediaShieldContext.Provider value={shield}>
@@ -73,6 +77,7 @@ export const MessageExtras = memo(function MessageExtras({
           <VoiceMessage key={file.id} src={file.url} title={file.name ?? ""} detail={file.size} download={file.url} onOpenLink={onOpenLink} onLongPress={onLongPress} />
         ),
       )}
+      {f.event ? <EventLinkCard link={f.event} /> : null}
       {shown.length ? (
         <MessageEmbeds message={message} embeds={shown} canRemove={f.canRemove} onOpenLink={onOpenLink} onOpenImage={onOpenImage} onLongPress={onLongPress} />
       ) : null}

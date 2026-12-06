@@ -2,6 +2,8 @@
  * What the composer may offer in a channel, as the web's Composition
  * decides it (the "+" panel on phones: GIF picker, voice message, poll)
  */
+import { channelHas, type PermissionChannel } from "@/sdk/permissions";
+
 import { pollsEnabled } from "./poll";
 
 type ChannelLike = { havePermission(permission: "UploadFiles" | "SendEmbeds" | "SendMessage"): boolean };
@@ -15,8 +17,10 @@ export const canRecordVoice = (channel: ChannelLike) => channel.havePermission("
 
 /**
  * "Create poll": polls on for this server, and the person may post rich
- * content here. The caller adds the web's other two rules: not timed out,
- * and not an announcement channel without Manage Messages.
+ * content here and start polls (Create polls, a role's or a channel's; in
+ * the defaults, so only a server that takes it away hides the tile). The
+ * caller adds the web's other two rules: not timed out, and not an
+ * announcement channel without Manage Messages.
  */
-export const canCreatePoll = (channel: ChannelLike, client: ClientLike) =>
-  pollsEnabled(client) && channel.havePermission("SendMessage") && channel.havePermission("SendEmbeds");
+export const canCreatePoll = (channel: PermissionChannel, client: ClientLike) =>
+  pollsEnabled(client) && channelHas(channel, "SendMessage", "SendEmbeds", "CreatePolls");

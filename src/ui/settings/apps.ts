@@ -1,6 +1,6 @@
 import type { I18n } from "@lingui/core";
 import { msg, plural } from "@lingui/core/macro";
-import { Permission } from "@zrzur/sdk";
+import { Permission } from "@/sdk/permissions";
 
 import type { PermissionKey } from "./permissions";
 
@@ -80,7 +80,7 @@ export const hasBit = (permissions: number, bit: number) => Math.floor(permissio
 
 /** The web's permission order for a bot (server, members, messages, voice) */
 const BIT_ORDER = [
-  0, 1, 2, 3, 4, 24, 42, 40, 6, 7, 8, 9, 10, 11, 12, 13, 20, 21, 22, 23, 25, 26, 27, 28, 29, 37, 38, 39, 41, 43, 44, 45, 30, 31, 32, 33, 34, 35, 36,
+  0, 1, 2, 3, 4, 24, 42, 40, 6, 7, 8, 9, 10, 11, 12, 13, 20, 21, 22, 23, 25, 26, 27, 28, 29, 37, 38, 39, 41, 43, 44, 45, 50, 30, 31, 32, 33, 34, 35, 36,
 ];
 
 /**

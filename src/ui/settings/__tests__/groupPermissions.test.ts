@@ -25,6 +25,7 @@ describe("group permissions (web ChannelPermissionsEditor, type group)", () => {
       "UploadFiles",
       "Masquerade",
       "React",
+      "CreatePolls",
       "UseExternalEmojis",
       "MentionEveryone",
       "MentionRoles",

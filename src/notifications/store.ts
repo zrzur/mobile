@@ -10,6 +10,8 @@ import type { Channel, Client } from "@zrzur/sdk/solid";
 import { File, Paths } from "expo-file-system";
 import { type Accessor, createSignal } from "solid-js";
 
+import { isIgnoredConversation } from "@/client/ignored";
+
 import {
   type MuteMinutes,
   type MuteState,
@@ -103,8 +105,9 @@ export class NotificationStore {
     if (this.#started) return;
     this.#started = true;
     const mutes = this.#client.options as unknown as MuteOptions;
-    mutes.channelIsMuted = (channel) => channelMuted(this.options(), channel.id, channel.serverId || undefined, this.now());
-    mutes.channelExclusiveMuted = (channel) => muteActive(this.options().channel_mutes[channel.id], this.now());
+    // a direct message with someone ignored is quiet like a muted one (client/ignored)
+    mutes.channelIsMuted = (channel) => isIgnoredConversation(channel) || channelMuted(this.options(), channel.id, channel.serverId || undefined, this.now());
+    mutes.channelExclusiveMuted = (channel) => isIgnoredConversation(channel) || muteActive(this.options().channel_mutes[channel.id], this.now());
     this.#tick = setInterval(() => this.#setNow(Date.now()), 60_000);
     (this.#client as unknown as SettingsEvents).on("userSettingsUpdate", this.#onRemote);
     void loadCache().then((cache) => {

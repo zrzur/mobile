@@ -16,6 +16,7 @@ import {
   isHiddenFrom,
   isPrivate,
   isPrivateCategory,
+  isPrivateChannel,
   leaksOutside,
   listedPeople,
   memberAdd,
@@ -252,6 +253,10 @@ describe("channel form", () => {
     expect(channelChanges({ ...initial, maxUsers: 5 }, { ...initial, maxUsers: 0 }, { voice: true, roomMaker: false })).toEqual({ voice: { max_users: 0 }, remove: [] });
     expect(channelChanges(initial, { ...initial, roomName: " {name}'s room " }, { voice: true, roomMaker: true })).toEqual({ voice: { room_name: "{name}'s room" }, remove: [] });
     expect(channelChanges(initial, { ...initial, roomName: "x" }, { voice: true, roomMaker: false })).toEqual({ remove: [] });
+    // the room's chat: a channel links it, "" goes back to the room's own messages
+    expect(channelChanges({ ...initial, chat: "" }, { ...initial, chat: "c1" }, { voice: true, roomMaker: false, chat: true })).toEqual({ voice: { chat: "c1" }, remove: [] });
+    expect(channelChanges({ ...initial, chat: "c1" }, { ...initial, chat: "" }, { voice: true, roomMaker: false, chat: true })).toEqual({ voice: { chat: "" }, remove: [] });
+    expect(channelChanges({ ...initial, chat: "" }, { ...initial, chat: "c1" }, { voice: true, roomMaker: false })).toEqual({ remove: [] });
     // slowmode does not apply to voice
     expect(channelChanges(initial, { ...initial, slowmode: 5 }, { voice: true, roomMaker: false })).toEqual({ remove: [] });
   });
@@ -265,9 +270,10 @@ describe("channel form", () => {
   });
 
   it("reads room maker fields from the raw channel", () => {
-    expect(roomMakerOf({ voice: { maker: true, room_name: "{name}" } })).toEqual({ maker: true, roomName: "{name}", temporary: false });
-    expect(roomMakerOf({ voice: { temporary_for: "u1" } })).toEqual({ maker: false, roomName: "", temporary: true });
-    expect(roomMakerOf(undefined)).toEqual({ maker: false, roomName: "", temporary: false });
+    expect(roomMakerOf({ voice: { maker: true, room_name: "{name}" } })).toEqual({ maker: true, roomName: "{name}", temporary: false, chat: "" });
+    expect(roomMakerOf({ voice: { temporary: "u1" } })).toEqual({ maker: false, roomName: "", temporary: true, chat: "" });
+    expect(roomMakerOf({ voice: { chat: "c1" } }).chat).toBe("c1");
+    expect(roomMakerOf(undefined)).toEqual({ maker: false, roomName: "", temporary: false, chat: "" });
   });
 
   it("formats slowmode durations", () => {
@@ -284,5 +290,20 @@ describe("access errors", () => {
     expect(accessErrorKind("CannotGiveMissingPermissions")).toBe("give");
     expect(accessErrorKind("NotFound")).toBe("gone");
     expect(accessErrorKind("Unknown")).toBeUndefined();
+  });
+});
+
+describe("a private channel (web isPrivateChannel, 26.4.0)", () => {
+  const VIEW = 1n << 20n;
+  it("is private when people with no role can't see it", () => {
+    expect(isPrivateChannel(VIEW, { defaultPermissions: { a: 0, d: Number(VIEW) } })).toBe(true);
+    expect(isPrivateChannel(VIEW, { defaultPermissions: { a: 0, d: 0 } })).toBe(false);
+    expect(isPrivateChannel(0n, { defaultPermissions: { a: Number(VIEW), d: 0 } })).toBe(false);
+  });
+
+  it("follows its category when it is synced with one", () => {
+    const category = { default_permissions: { a: 0, d: Number(VIEW) } };
+    expect(isPrivateChannel(VIEW, { syncedCategory: category, defaultPermissions: { a: 0, d: 0 } })).toBe(true);
+    expect(isPrivateChannel(VIEW, { syncedCategory: { default_permissions: null }, defaultPermissions: { a: 0, d: Number(VIEW) } })).toBe(false);
   });
 });

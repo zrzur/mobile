@@ -211,8 +211,9 @@ export function ChannelsPage({ server }: { server: Server }) {
 
   return (
     <SettingsPage title={t`Channels`} description={t`The channels and their categories.`} testID="server-channels">
+      {/* no "Text channels" title over counts that include voice rooms (web 26.4.0) */}
       <SettingsSection
-        title={t`Text channels`}
+        title=""
         description={t`Every channel by category. Change slow mode and room size here; the gear opens all settings of a channel.`}
       >
         {canManage ? (
@@ -249,7 +250,9 @@ export function ChannelsPage({ server }: { server: Server }) {
       ) : null}
 
       {reordering ? null : categories.map((cat) => {
-        const title = cat.id === "default" ? t`Without category` : cat.title;
+        // channels without a category: at the top, with no title (web ChannelsSettings 26.4.0)
+        if (cat.id === "default" && cat.channels.length === 0) return null;
+        const title = cat.id === "default" ? "" : cat.title;
         return (
           <SettingsSection
             key={cat.id}

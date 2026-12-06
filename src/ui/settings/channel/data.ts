@@ -1,7 +1,8 @@
-import { DEFAULT_PERMISSION_DIRECT_MESSAGE, type Channel, type Server } from "@zrzur/sdk/solid";
+import type { Channel, Server } from "@zrzur/sdk/solid";
 import { useMemo } from "react";
 
 import { useFields } from "@/client/hooks";
+import { DEFAULT_PERMISSION_DIRECT_MESSAGE } from "@/sdk/permissions";
 
 import { groupValue, type Pair, pair, pairText, type RawPair, type StoredCategory } from "../overrides";
 

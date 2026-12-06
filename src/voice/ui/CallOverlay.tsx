@@ -8,6 +8,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useClient } from "@/client/ClientProvider";
+import { isIgnored } from "@/client/ignored";
 import { useChannel, useFields } from "@/client/hooks";
 import { playback } from "@/media/playback";
 import { loopSound } from "@/sounds";
@@ -103,7 +104,10 @@ export function CallOverlay() {
     // them from the gateway
     const events = client.events as unknown as { on(e: "event", fn: (ev: unknown) => void): void; off(e: "event", fn: (ev: unknown) => void): void };
     const onEvent = (event: unknown) => {
-      if (isRingEvent(event)) receiveRingEvent(event, client.user?.id);
+      if (!isRingEvent(event)) return;
+      // someone the reader ignores does not ring here (the server holds the push too)
+      if (event.type === "VoiceCallUpdate" && !event.ended && isIgnored(event.initiator_id)) return;
+      receiveRingEvent(event, client.user?.id);
     };
     events.on("event", onEvent);
     client.on("logout", resetRings);

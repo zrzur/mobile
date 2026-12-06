@@ -143,3 +143,10 @@ describe("fields per row on a phone", () => {
     expect(fieldRows(f).map((r) => r.length)).toEqual([3]);
   });
 });
+
+describe("an event link sent alone", () => {
+  it("hides the link's text (the event card takes its place)", () => {
+    expect(hidesContent("https://zrzur.cc/e/k7m2p9qx", [])).toBe(true);
+    expect(hidesContent("see https://zrzur.cc/e/k7m2p9qx", [])).toBe(false);
+  });
+});

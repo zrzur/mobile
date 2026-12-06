@@ -45,6 +45,46 @@ const BY_TYPE = {
   DirectMessagesRestricted: msg`This person's privacy settings don't let you message them. Try sending a friend request.`,
   FriendRequestsRestricted: msg`This person's privacy settings don't let you send them a friend request.`,
   GroupInvitesRestricted: msg`This person's privacy settings don't let you add them to group chats.`,
+  // the rest of the web's plain sentences (i18n/errors.tsx, 26.4.0)
+  AlreadyFriends: msg`Already friends with this user.`,
+  AlreadyInGroup: msg`You're already part of this group.`,
+  AlreadyPinned: msg`This message is already pinned.`,
+  AlreadySentRequest: msg`You've already sent a request to this user.`,
+  Blocked: msg`You have this user blocked.`,
+  BlockedByOther: msg`This user has blocked you.`,
+  BotIsPrivate: msg`This bot is private and can only be added by the creator.`,
+  CannotEditMessage: msg`Cannot edit this message.`,
+  CannotJoinCall: msg`You cannot join this call.`,
+  CannotRemoveYourself: msg`You cannot remove yourself.`,
+  CannotReportYourself: msg`You cannot report yourself.`,
+  CannotTimeoutYourself: msg`You cannot timeout yourself.`,
+  DiscriminatorChangeRatelimited: msg`You changed your username twice today. Try again tomorrow.`,
+  DuplicateNonce: msg`This has already been sent.`,
+  EmptyMessage: msg`This message is empty and has not been sent.`,
+  FileTypeNotAllowed: msg`This file type is not allowed.`,
+  ImageProcessingFailed: msg`Failed to process the image you provided.`,
+  NoEffect: msg`That action had no effect.`,
+  ReachedMaximumBots: msg`You've reached your personal bot limit.`,
+  SoundAlreadyAdded: msg`This sound is on the soundboard already.`,
+  SoundLibraryUnavailable: msg`The sound library isn't ready yet. Try again in a minute.`,
+  ServerEventFull: msg`All seats are taken and there is no waiting list.`,
+  ServerEventReasonRequired: msg`This event is private. Write why you need its list of people; your access is noted in the audit log.`,
+  ServerEventInvalid: msg`This event can't be saved like this. Check the fields and try again.`,
+  ThreadsDisabled: msg`Threads are off in this server. Existing ones can only be read.`,
+  ForumsDisabled: msg`Forums are off in this server. Existing posts can only be read.`,
+  PluginsDisabled: msg`Plugins aren't available on Zrzur right now.`,
+  ForumThreadRequired: msg`Webhooks in a forum post into a thread, so name one when sending.`,
+  PayloadTooLarge: msg`Your message is too long, please remove some characters and try again.`,
+  TotpAlreadyEnabled: msg`Multi-factor authentication is already enabled for this account.`,
+  FeatureDisabled: msg`This feature is currently disabled.`,
+} as const;
+
+/** A refused right the server names gets its own sentence (web i18n/errors.tsx) */
+const BY_PERMISSION = {
+  CreateThreads: msg`You can't start threads in this channel.`,
+  CreateForumPosts: msg`You can't start posts in this forum.`,
+  SendMessageInThreads: msg`You can't write in this thread.`,
+  CreatePolls: msg`You can't start polls in this channel.`,
 } as const;
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;
@@ -92,6 +132,26 @@ function capText(
       const limit = max ?? 50;
       return i18n._(msg`This category has ${limit} channels already. Put the channel in another category.`);
     }
+    case "GroupTooLarge":
+      return max === undefined ? undefined : i18n._(msg`This group is too large, you can have up to ${max} users.`);
+    case "TooManySounds":
+      return max === undefined ? undefined : i18n._(msg`The soundboard has ${max} sounds already. Remove one first.`);
+    case "TooManySpeakers":
+      return max === undefined ? undefined : i18n._(msg`The stage has ${max} speakers already. Send one back to the listeners first.`);
+    case "TooManyChannelWebhooks":
+      return max === undefined ? undefined : i18n._(msg`This channel has as many webhooks as it can have (${max}). Delete one first.`);
+    case "TooManyServerWebhooks":
+      return max === undefined ? undefined : i18n._(msg`This server has as many webhooks as it can have (${max}). Delete one first.`);
+    case "TooManyServerEvents":
+      return max === undefined ? undefined : i18n._(msg`This server already has ${max} upcoming events. Cancel or delete one first.`);
+    case "TooManyServerEventDrafts":
+      return max === undefined ? undefined : i18n._(msg`This server already has ${max} event drafts. Publish or delete one first.`);
+    case "TooManyPendingFriendRequests":
+      return max === undefined ? undefined : i18n._(msg`You've sent too many friend requests, the maximum is ${max}`);
+    case "ServerEventOverCapacity": {
+      const capacity = typeof body.capacity === "number" ? body.capacity : undefined;
+      return capacity === undefined ? undefined : i18n._(msg`All ${capacity} seats are taken. Confirm to seat one more person.`);
+    }
     default:
       return undefined;
   }
@@ -115,6 +175,12 @@ export function errorText(i18n: I18n, error: AuthError): string {
     if (error.type === "TooManyChannels") return i18n._(msg`You can't have more than ${max} channels on this server.`);
     if (error.type === "TooManyEmoji") return i18n._(msg`You can't have more than ${max} emojis on this server.`);
   }
+  if (error.type === "MissingPermission" && typeof error.body.permission === "string") {
+    const named = BY_PERMISSION[error.body.permission as keyof typeof BY_PERMISSION];
+    if (named) return i18n._(named);
+  }
+  if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
+  if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
   const known = BY_TYPE[error.type as keyof typeof BY_TYPE];
   if (known) return i18n._(known);
   if (error.code === "RateLimited" && error.retryAfter) {
