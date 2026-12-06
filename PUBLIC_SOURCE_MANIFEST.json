@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/workflows/build-android.yml",
-      "sha256": "c20e6eb94b8b3b634d39e7992c0c3737a2aad9ba808cd61622da48d89881ef3c",
-      "bytes": 9544,
+      "sha256": "cc81156f03e676bcc21f82c64b164fb869b3fcb4e306d8fe85ef5ec5d0254f9e",
+      "bytes": 10855,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -28,8 +28,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "8ab034fff39daef53a7b03c5c82015b4dcfb40f85aebbdab2b18b1ff4bead39b",
-      "bytes": 1870,
+      "sha256": "7e20f1808756a0fdcae7eb05636ec10dcbf757e879d291e7ba417ffb3b833309",
+      "bytes": 2030,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -52,8 +52,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "4ed2b97d08a62573a8b795e3fe25fadaf4277cf7ba13cfbf960947e2c6e0a0c0",
-      "bytes": 7533,
+      "sha256": "e37790c468ae150e06bf13c3d21dd09d465a7a635994d7ce61cc74f426208136",
+      "bytes": 8146,
       "category": "public-documentation"
     },
     {
@@ -94,8 +94,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "9a282446c3d45913c479bdd36c1922958f972f0a8ea704ca5c2367147ccc6534",
-      "bytes": 7867,
+      "sha256": "1cc1e596c65a0f9fa8c28df54b3deee76a171fbd4b4532f9e48b4240a1798ac6",
+      "bytes": 7910,
       "category": "public-documentation"
     },
     {
@@ -106,8 +106,8 @@
     },
     {
       "path": "app.json",
-      "sha256": "eb4097d74302f62682927b212a3f3968585fb985095492653b14548cc1d873bc",
-      "bytes": 6871,
+      "sha256": "4d5106bca203cd0d998a84b4ab69e2974300f55c645f47526bd1d339fd473466",
+      "bytes": 6870,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -322,8 +322,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "ab95a08742ca4f08c5bb8b8184867c8cc4fe0c1a01a4c5130ea881ab9545b3dd",
-      "bytes": 3865,
+      "sha256": "2cd972f4b2b748166cc0e9ca4cc95b5bf1ea16a1c47471def4e13855ff000220",
+      "bytes": 3864,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1006,8 +1006,8 @@
     },
     {
       "path": "src/auth/AuthProvider.tsx",
-      "sha256": "bcca6f3ad0b029159f317e7513f9b8ec8a1ba8afdf4e89796b838513412dba94",
-      "bytes": 6890,
+      "sha256": "e298f1ae01a5b0f7f7e7b3580ef88f85c0580faea96145da11440a7c5036e259",
+      "bytes": 7687,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1021,6 +1021,12 @@
       "sha256": "c4a2f6416d5243e7b21c3dadb182e0cde2af9ae1fd61053ea4016de3bed62eb4",
       "bytes": 573,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/auth/__tests__/AuthProvider.stale.test.tsx",
+      "sha256": "244225652fa6d0b7bf92f3ab9d76a3a6bff25cadb4d5dcbfdae75be6c49179aa",
+      "bytes": 4411,
+      "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "src/auth/__tests__/captchaPage.test.ts",
@@ -2355,6 +2361,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "src/notifications/__tests__/backgroundTask.test.ts",
+      "sha256": "218026e8d3c463d5be2a7c2ee8241023e7a6bf912347fa2412450193eab9f0d7",
+      "bytes": 1701,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "src/notifications/__tests__/levels.test.ts",
       "sha256": "aa4ba48b627158609059d5c735bc554159c377469858cf88edd0716d08c10b0f",
       "bytes": 6893,
@@ -2380,8 +2392,8 @@
     },
     {
       "path": "src/notifications/backgroundTask.ts",
-      "sha256": "bf15d090f9be9e80e260048932ae35dac59e6a87ffb704826bc9a6eb32fb5193",
-      "bytes": 3482,
+      "sha256": "ad023ae7ad3c76dc5da45657b0d93a41d6bdb651330c0332f51340bda00ecfd3",
+      "bytes": 3687,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4702,8 +4714,8 @@
     },
     {
       "path": "src/ui/settings/__tests__/oauth.test.ts",
-      "sha256": "d4c3eb560e39111dd655a4f0c619aab9f3431128e2d4017b4f40d8dad1e2cdbe",
-      "bytes": 2964,
+      "sha256": "06c55bdd88d410574cbe616638c7da530b1b20db4ab1c833a19bdf4cc5998d95",
+      "bytes": 3235,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -4882,8 +4894,8 @@
     },
     {
       "path": "src/ui/settings/oauth.ts",
-      "sha256": "8c729fe0187197640b7020457a783863e77b95cefea310a0b6e77d67e0f6bd98",
-      "bytes": 3559,
+      "sha256": "6a8168219b09c25ea57c3859c155101678847b94c6f67db095b407f8812ef6d7",
+      "bytes": 3670,
       "category": "product-source-or-build-manifest"
     },
     {
