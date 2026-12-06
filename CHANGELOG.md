@@ -4,6 +4,11 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Security
+
+- Signing out or being signed out elsewhere now also clears this phone's saved notification settings and recent places, stops notifications for that account, and a slow account check can no longer sign you back in or undo a sign-out.
+- The "Sign in with Zrzur" screen shows the same permissions that will be granted when the link leaves them empty.
+
 ### Fixed
 
 - Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
