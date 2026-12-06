@@ -1,11 +1,15 @@
+import { isSharePath } from "@/ui/events/eventFormat";
+
 /**
- * Zrzur's own invite and bot links, read exactly like the web's
+ * Zrzur's own invite, bot and event links, read exactly like the web's
  * `modal/modals/ownLink.ts`: a website preview of one of these is hidden,
- * because the link shows the server or bot card instead.
+ * because the link shows the server, bot or event card instead.
  */
 export type OwnLink =
   | { kind: "invite"; code: string; path: string }
-  | { kind: "bot"; id: string; permissions?: number; path: string };
+  | { kind: "bot"; id: string; permissions?: number; path: string }
+  /** An event: by its address in the app, or by its share link (`share`) */
+  | { kind: "event"; server?: string; id?: string; share?: string; path: string };
 
 export type OwnLinkOptions = {
   /** Short invite origin besides zrzur.cc (web: VITE_INVITE_ORIGIN) */
@@ -84,11 +88,22 @@ function botLink(id: string, query: URLSearchParams): OwnLink | null {
     : { kind: "bot", id, path: `/bot/${id}` };
 }
 
+/** An event's share link: `/e/<name>-<code>` (the name may be Arabic) */
+function eventShareLink(raw: string): OwnLink | null {
+  let share: string;
+  try {
+    share = decodeURIComponent(raw);
+  } catch {
+    return null;
+  }
+  return isSharePath(share) ? { kind: "event", share, path: `/e/${encodeURIComponent(share)}` } : null;
+}
+
 function inviteLink(code: string): OwnLink | null {
   return isInviteCode(code) ? { kind: "invite", code, path: `/invite/${code}` } : null;
 }
 
-/** Whether `href` is one of our own invite or bot links, and what it points at */
+/** Whether `href` is one of our own invite, bot or event links, and what it points at */
 export function parseOwnLink(href: string, options: OwnLinkOptions = {}): OwnLink | null {
   let url: URL;
   try {
@@ -117,6 +132,10 @@ export function parseOwnLink(href: string, options: OwnLinkOptions = {}): OwnLin
       const bot = botLink(rest[1], url.searchParams);
       if (bot) return bot;
     }
+    if (rest.length === 2 && rest[0] === "e" && !trailingSlash) {
+      const event = eventShareLink(rest[1]);
+      if (event) return event;
+    }
     if (rest.length === 1 && !trailingSlash && !(appHosts.has(host) && APP_PAGES.has(rest[0].toLowerCase()))) {
       const invite = inviteLink(rest[0]);
       if (invite) return invite;
@@ -130,8 +149,24 @@ export function parseOwnLink(href: string, options: OwnLinkOptions = {}): OwnLin
     if (prefixed !== host && !appHosts.has(prefixed)) return null;
     rest = rest.slice(2);
   }
+  // an event of a server: /server/{id}/events/{id}
+  if (rest.length === 4 && rest[0] === "server" && rest[2] === "events" && RE_BOT_ID.test(rest[1]) && RE_BOT_ID.test(rest[3])) {
+    return { kind: "event", server: rest[1], id: rest[3], path: `/server/${rest[1]}/events/${rest[3]}` };
+  }
   if (rest.length !== 2) return null;
+  if (rest[0] === "e") return eventShareLink(rest[1]);
   if (rest[0] === "invite") return inviteLink(rest[1]);
   if (rest[0] === "bot" || rest[0] === "b") return botLink(rest[1], url.searchParams);
   return null;
+}
+
+/**
+ * The event a message points at when it is nothing but one event link (web
+ * RenderAnchor: the link becomes the event's card); undefined otherwise
+ */
+export function loneEventLink(content: string | null | undefined, options: OwnLinkOptions = {}): Extract<OwnLink, { kind: "event" }> | undefined {
+  const text = content?.trim();
+  if (!text || /\s/.test(text)) return undefined;
+  const own = parseOwnLink(text, options);
+  return own?.kind === "event" ? own : undefined;
 }

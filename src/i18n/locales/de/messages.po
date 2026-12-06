@@ -5891,6 +5891,7 @@ msgstr "Umfrage beenden"
 msgid "End poll now?"
 msgstr "Umfrage jetzt beenden?"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "Beendet"
@@ -7225,6 +7226,7 @@ msgstr "Abhängen"
 msgid "Hangout"
 msgstr "Treffpunkt"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "Beim Laden wird eine Verbindung zu {0} hergestellt. Dabei erhält {0} de
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "So kann das Event nicht gespeichert werden. Prüfe die Felder und versuc
 msgid "This event has no waiting list."
 msgstr "Dieses Event hat keine Warteliste."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "Dieses Event gibt es nicht mehr, oder du kannst den Ort nicht sehen."
@@ -16621,6 +16625,7 @@ msgstr "Dieses Event ist vorbei"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "Dieses Event ist privat. Schreibe, warum du die Personenliste brauchst; dein Zugriff wird im Audit-Log vermerkt."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "Dieses Event wurde abgesagt."
@@ -18096,6 +18101,10 @@ msgstr "Kanal ansehen"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "Kanäle ansehen"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "Event ansehen"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

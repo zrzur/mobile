@@ -5891,6 +5891,7 @@ msgstr "Terminer le sondage"
 msgid "End poll now?"
 msgstr "Terminer le sondage maintenant ?"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "Terminé"
@@ -7225,6 +7226,7 @@ msgstr "Traîner ensemble"
 msgid "Hangout"
 msgstr "Détente"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "Le chargement se connecte à {0}. Ils reçoivent ton adresse IP et peuve
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "Cet événement ne peut pas être enregistré ainsi. Vérifiez les champ
 msgid "This event has no waiting list."
 msgstr "Cet événement n'a pas de liste d'attente."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "Cet événement n'existe plus, ou tu ne peux pas voir où il a lieu."
@@ -16621,6 +16625,7 @@ msgstr "Cet événement est terminé"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "Cet événement est privé. Écrivez pourquoi vous avez besoin de sa liste de personnes ; votre accès est noté dans le journal d'audit."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "Cet événement a été annulé."
@@ -18096,6 +18101,10 @@ msgstr "Voir le salon"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "Voir les salons"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "Voir l’événement"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

@@ -5891,6 +5891,7 @@ msgstr "End poll"
 msgid "End poll now?"
 msgstr "End poll now?"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "Ended"
@@ -7225,6 +7226,7 @@ msgstr "Hang out"
 msgid "Hangout"
 msgstr "Hangout"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "Loading this connects to {0}. They get your IP address and may store coo
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "This event can't be saved like this. Check the fields and try again."
 msgid "This event has no waiting list."
 msgstr "This event has no waiting list."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "This event is not there any more, or you can't see where it takes place."
@@ -16621,6 +16625,7 @@ msgstr "This event is over"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "This event is private. Write why you need its list of people; your access is noted in the audit log."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "This event was called off."
@@ -18096,6 +18101,10 @@ msgstr "View channel"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "View channels"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "View event"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

@@ -5891,6 +5891,7 @@ msgstr "Завершить опрос"
 msgid "End poll now?"
 msgstr "Завершить опрос сейчас?"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "Завершено"
@@ -7225,6 +7226,7 @@ msgstr "Пообщаться"
 msgid "Hangout"
 msgstr "Посиделки"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "При загрузке устанавливается соединен�
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "Событие нельзя сохранить в таком виде. �
 msgid "This event has no waiting list."
 msgstr "У этого события нет списка ожидания."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "Этого события больше нет, или ты не видишь, где оно проходит."
@@ -16621,6 +16625,7 @@ msgstr "Это событие закончилось"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "Это событие приватное. Напишите, зачем вам нужен его список людей; ваш доступ будет отмечен в журнале аудита."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "Это событие отменено."
@@ -18096,6 +18101,10 @@ msgstr "Просмотр канала"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "Просматривать каналы"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "Открыть событие"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

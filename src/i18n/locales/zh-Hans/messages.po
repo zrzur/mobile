@@ -5891,6 +5891,7 @@ msgstr "结束投票"
 msgid "End poll now?"
 msgstr "现在结束投票？"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "已结束"
@@ -7225,6 +7226,7 @@ msgstr "一起聊聊"
 msgid "Hangout"
 msgstr "休闲聚会"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能�
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "此活动无法按当前内容保存。请检查各字段后重试。"
 msgid "This event has no waiting list."
 msgstr "此活动没有候补名单。"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "此活动已不存在,或你看不到举办地点。"
@@ -16621,6 +16625,7 @@ msgstr "此活动已结束"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "此活动是私密的。请写明你为何需要其参与者名单；你的访问会记录在审计日志中。"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "此活动已取消。"
@@ -18096,6 +18101,10 @@ msgstr "查看频道"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "查看频道"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "查看活动"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

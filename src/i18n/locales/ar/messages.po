@@ -5891,6 +5891,7 @@ msgstr "أنهِ الاستطلاع"
 msgid "End poll now?"
 msgstr "هل تريد إنهاء الاستطلاع الآن؟"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "انتهى"
@@ -7225,6 +7226,7 @@ msgstr "الدردشة الصوتية"
 msgid "Hangout"
 msgstr "جلسة"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -8668,6 +8670,7 @@ msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0}
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -16608,6 +16611,7 @@ msgstr "لا يمكن حفظ الفعالية بهذا الشكل. راجع ال
 msgid "This event has no waiting list."
 msgstr "لا قائمة انتظار لهذه الفعالية."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "لم تعد هذه الفعالية موجودة، أو لا يمكنك رؤية مكان إقامتها."
@@ -16621,6 +16625,7 @@ msgstr "انتهت هذه الفعالية"
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
 msgstr "هذه الفعالية خاصة. اكتب سبب حاجتك إلى قائمة أشخاصها؛ يُسجَّل اطّلاعك في سجل التدقيق."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "أُلغيت هذه الفعالية."
@@ -18096,6 +18101,10 @@ msgstr "عرض القناة"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "View channels"
 msgstr "عرض القنوات"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "عرض الفعالية"
 
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx

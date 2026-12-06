@@ -10,8 +10,9 @@
  *   /server/{s}/channel/{c}/{message}  a channel in a server, optionally a message
  *   /channel/{c}/{message}             a direct message, group or any channel
  *   /server/{s}                        a server (also /server/{s}/lobby, /events)
+ *   /server/{s}/events/{e}             one event of a server
  *   /friends?profile={user}            someone's profile (friend request pushes)
- *   /e/{path}                          an event link
+ *   /e/{path}                          an event link (also zrzur.cc/e/{path})
  *   /discover/{link or id}             a listed server's page (/discover/bots/{id}: a bot)
  *   /login/verify/{code}, /login/reset/{token}
  *   /login/delete/{token}              confirm deleting the account
@@ -45,6 +46,7 @@ export type DeepLink =
   | { kind: "server"; serverId: string }
   | { kind: "user"; userId: string }
   | { kind: "event"; path: string }
+  | { kind: "server-event"; serverId: string; eventId: string }
   | { kind: "discover"; slug: string }
   | { kind: "designs"; href: string }
   | { kind: "page"; page: "home" | "friends" | "discover" | "settings" | "notifications" };
@@ -160,6 +162,7 @@ function readAppPath(segments: string[], query: Record<string, string>): DeepLin
       return botLink(second, query);
     case "server": {
       if (!isId(second)) return undefined;
+      if (third === "events" && isId(fourth)) return { kind: "server-event", serverId: second, eventId: fourth };
       if (third === "channel" && isId(fourth)) {
         return { kind: "channel", serverId: second, channelId: fourth, ...(isId(fifth) ? { messageId: fifth } : {}) };
       }
@@ -208,6 +211,8 @@ export function parseDeepLink(url: string): DeepLink | undefined {
     if (segments.length === 1 && isInviteCode(segments[0])) return { kind: "invite", code: segments[0] };
     if (segments[0] === "b" || segments[0] === "bot") return botLink(segments[1], query);
     if (segments[0] === "invite" && segments[1] && isInviteCode(segments[1])) return { kind: "invite", code: segments[1] };
+    // an event's short share link (web: eventLinks shareLink on the invite origin)
+    if (segments[0] === "e" && segments.length === 2) return { kind: "event", path: segments[1] };
     return undefined;
   }
   if ((DESIGNS_HOSTS as readonly string[]).includes(host)) return { kind: "designs", href: designsHref(segments) };
@@ -246,6 +251,8 @@ export function linkHref(link: DeepLink): string {
       return link.permissions ? `/bot/${link.id}?permissions=${link.permissions}` : `/bot/${link.id}`;
     case "event":
       return `/e/${link.path.split("/").map(encodeURIComponent).join("/")}`;
+    case "server-event":
+      return `/event/${link.eventId}?server=${link.serverId}`;
     case "discover":
       return `/discover/${encodeURIComponent(link.slug)}`;
     case "designs":
