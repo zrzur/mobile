@@ -341,6 +341,10 @@ msgstr "{change} за этот период"
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, one {# заблокированное сообщение} few {# заблокированных сообщения} many {# заблокированных сообщений} other {# заблокированного сообщения}}"
 
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, one {# игнорируемое сообщение} few {# игнорируемых сообщения} many {# игнорируемых сообщений} other {# игнорируемого сообщения}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}"
@@ -7401,6 +7405,7 @@ msgstr "Скрыто"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "Скрыта от всех, кроме ролей, которым вы разрешите ниже. Её название остаётся видимым тем, кто видит канал внутри неё, а также тем, кто управляет каналами или правами либо читает журнал аудита."
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "Скрыть"
@@ -7589,9 +7594,14 @@ msgstr "Если вы отправили много сообщений"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "Игнорировать"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "Игнорируемые"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14589,6 +14599,7 @@ msgstr "Короткие звуки, которые участники восп�
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "Короткая вибрация при переключении вкладок и переключателей, смахивании строки, открытии меню или отправке сообщения. Хранится на этом устройстве."
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15382,6 +15393,11 @@ msgstr "Остановить бота"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "Выключить камеру"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "Перестать игнорировать"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -19228,6 +19244,10 @@ msgstr "Вы модерируете комнату {0}."
 msgid "You are not allowed to do this."
 msgstr "Вам это не разрешено."
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "Вы никого не игнорируете."
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
 msgstr "Вы пока не участвуете ни в одном событии"
@@ -19438,6 +19458,10 @@ msgstr "У вас нет прав."
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "Вы не управляете ни одним сервером, на который его можно добавить."
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "От людей, которых вы игнорируете, не приходят уведомления, упоминания и звонки, а их сообщения остаются свёрнутыми. Им об этом не сообщается, и они могут писать вам дальше."
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."

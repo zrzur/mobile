@@ -11,6 +11,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
+import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
@@ -23,6 +24,7 @@ import { showToast } from "@/chat/overlays";
 import { RichComposer } from "@/chat/RichComposer";
 import { longDate } from "@/chat/time";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
+import { useIgnoredFolding } from "@/client/ignored";
 import { useHistory } from "@/chat/useHistory";
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
@@ -269,6 +271,8 @@ function CallChat({ channelId }: { channelId: string }) {
   useOutboxFlush();
   const outbox = useOutbox(channelId);
 
+  // who is ignored and which of their runs are open: the rows are built again when it changes
+  const folding = useIgnoredFolding();
   const rows = useMemo(() => {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
@@ -283,13 +287,14 @@ function CallChat({ channelId }: { channelId: string }) {
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
         blocked: m.author?.relationship === "Blocked",
+        ignored: !!m.authorId && folding.people.has(m.authorId),
       });
     }
-    const built: ListRow[] = buildRows(metas, atStart);
+    const built: ListRow[] = buildRows(metas, atStart, undefined, folding.shown);
     if (!atEnd) return built;
     const last = metas[metas.length - 1];
     return [...built, ...extraRows(visibleEntries(outbox, new Set(ids)), [], last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
-  }, [ids, atStart, atEnd, client, outbox, selfId]);
+  }, [folding, ids, atStart, atEnd, client, outbox, selfId]);
 
   // read while it is on screen, as on the chat page
   const lastId = ids[ids.length - 1];
@@ -321,7 +326,7 @@ function CallChat({ channelId }: { channelId: string }) {
               testID="call-chat-list"
               data={rows}
               onViewableItemsChanged={({ viewableItems }) => visibleRows.set(viewableItems.flatMap((v) => (v.item && v.item.kind === "message" ? [v.item.id] : [])))}
-              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
+              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" || row.kind === "ignored" ? row.key : row.kind)}
               getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
               onLayout={() => {
                 if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
@@ -354,6 +359,7 @@ function CallChat({ channelId }: { channelId: string }) {
                   );
                 }
                 if (item.kind === "blocked") return <BlockedRow count={item.count} />;
+                if (item.kind === "ignored") return <IgnoredRow count={item.count} ids={item.ids} shown={item.shown} />;
                 if (item.kind === "unread") return null;
                 if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                 if (item.kind === "interaction") return null;

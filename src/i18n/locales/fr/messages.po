@@ -341,6 +341,10 @@ msgstr "{change} sur cette période"
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, one {# message bloqué} other {# messages bloqués}}"
 
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, one {# message ignoré} other {# messages ignorés}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, one {# ligne} other {# lignes}}"
@@ -7401,6 +7405,7 @@ msgstr "Masqué"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "Masquée pour tout le monde sauf les rôles que tu autorises ci-dessous. Son nom reste visible pour ceux qui voient un salon à l'intérieur, et pour ceux qui gèrent les salons ou les permissions ou lisent le journal d'audit."
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "Masquer"
@@ -7589,9 +7594,14 @@ msgstr "Si tu as envoyé beaucoup de messages"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "Ignorer"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "Ignorés"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14589,6 +14599,7 @@ msgstr "Courts sons que les membres jouent dans les appels vocaux."
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "Courtes vibrations quand tu changes d'onglet, actives un interrupteur, balaies une ligne, ouvres un menu ou envoies un message. Enregistré sur cet appareil."
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15382,6 +15393,11 @@ msgstr "Arrêter le bot"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "Couper la caméra"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "Ne plus ignorer"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -19228,6 +19244,10 @@ msgstr "Tu modères le salon de {0}."
 msgid "You are not allowed to do this."
 msgstr "Tu n’es pas autorisé à faire cela."
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "Vous n’ignorez personne."
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
 msgstr "Tu ne participes encore à aucun événement"
@@ -19438,6 +19458,10 @@ msgstr "Vous n'avez pas la permission."
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "Tu ne gères aucun serveur auquel il peut être ajouté."
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "Vous ne recevez ni notifications, ni mentions, ni appels des personnes que vous ignorez, et leurs messages restent repliés. Elles n’en sont pas informées et peuvent toujours vous écrire."
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."

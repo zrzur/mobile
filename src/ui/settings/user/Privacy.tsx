@@ -1,10 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { describeError } from "@/auth/errorText";
 import { forgetMediaPlayers, setAlwaysLoadMediaPlayers, usePlayerConsent } from "@/chat/rich/playerConsent";
 import { useClient } from "@/client/ClientProvider";
+import { unignoreUser, useIgnoredUsers } from "@/client/ignored";
+import { useSolid } from "@/sdk/bridge";
 
 import { RowGroup } from "@/ui/app/parts";
 
@@ -195,6 +197,8 @@ export function PrivacyPage() {
         <InlineError message={error} />
       </SettingsSection>
 
+      <IgnoredSection />
+
       <SettingsSection title={t`Media from other sites`}>
         <RowGroup>
           <AccountRow
@@ -235,5 +239,61 @@ export function PrivacyPage() {
         onClose={() => setPicking(null)}
       />
     </SettingsPage>
+  );
+}
+
+/**
+ * The people this account ignores (web IgnoredUsers): no notifications,
+ * pings or calls from them, their messages folded; each can be let back.
+ */
+function IgnoredSection() {
+  const { t } = useLingui();
+  const client = useClient();
+  const ids = useIgnoredUsers();
+  const [error, setError] = useState<string>();
+  const people = useSolid(
+    useCallback(
+      () =>
+        JSON.stringify(
+          ids.map((id) => {
+            const user = client.users.get(id);
+            return { id, name: user?.displayName ?? id, username: user?.username };
+          }),
+        ),
+      [client, ids],
+    ),
+  );
+  // names of people not loaded yet: ask once for each
+  useEffect(() => {
+    for (const id of ids) if (!client.users.get(id)) void client.users.fetch(id).catch(() => undefined);
+  }, [client, ids]);
+  const list = JSON.parse(people) as { id: string; name: string; username?: string }[];
+  const stop = (id: string) => {
+    setError(undefined);
+    unignoreUser(client, id).catch((err) => setError(describeError(err)));
+  };
+  return (
+    <SettingsSection
+      title={t`Ignored`}
+      description={t`You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you.`}
+    >
+      <RowGroup>
+        {list.length ? (
+          list.map((person, i) => (
+            <AccountRow
+              key={person.id}
+              first={i === 0}
+              icon="eye-slash"
+              title={person.name}
+              description={person.username ? `@${person.username}` : undefined}
+              controls={<RowButton label={t`Stop ignoring`} onPress={() => stop(person.id)} testID={`stop-ignoring-${person.id}`} />}
+            />
+          ))
+        ) : (
+          <AccountRow first icon="eye-slash" title={t`You are not ignoring anyone.`} testID="ignored-empty" />
+        )}
+      </RowGroup>
+      <InlineError message={error} />
+    </SettingsSection>
   );
 }

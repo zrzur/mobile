@@ -9,6 +9,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 import { Divider } from "@/ui/kit";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
+import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
 import { InteractionModalHost, InteractionRow, useInteractionEntries, useInteractions } from "@/chat/interactions";
@@ -22,6 +23,7 @@ import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
 import { showToast } from "@/chat/overlays";
 import { RichComposer } from "@/chat/RichComposer";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
+import { useIgnoredFolding } from "@/client/ignored";
 import { longDate } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
 import { useHistory } from "@/chat/useHistory";
@@ -96,6 +98,8 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
   const outbox = useOutbox(id);
   const interactions = useInteractionEntries(id);
 
+  // who is ignored and which of their runs are open: the rows are built again when it changes
+  const folding = useIgnoredFolding();
   const rows = useMemo(() => {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
@@ -110,13 +114,14 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
         blocked: m.author?.relationship === "Blocked",
+        ignored: !!m.authorId && folding.people.has(m.authorId),
       });
     }
-    const built: ListRow[] = buildRows(metas, atStart);
+    const built: ListRow[] = buildRows(metas, atStart, undefined, folding.shown);
     if (!atEnd) return built;
     const last = metas[metas.length - 1];
     return [...built, ...extraRows(visibleEntries(outbox, new Set(ids)), interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
-  }, [ids, atStart, atEnd, client, outbox, interactions, selfId]);
+  }, [folding, ids, atStart, atEnd, client, outbox, interactions, selfId]);
 
   // the first frames after opening (the cached page, then the fresh one): the list settles at its
   // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
@@ -231,7 +236,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
               testID="thread-message-list"
               data={rows}
               extraData={highlight}
-              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
+              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" || row.kind === "ignored" ? row.key : row.kind)}
               getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
               maintainVisibleContentPosition={{ startRenderingFromBottom: true, autoscrollToBottomThreshold: atEnd ? 0.2 : undefined }}
               onStartReached={loadOlder}
@@ -285,6 +290,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
                   );
                 }
                 if (item.kind === "blocked") return <BlockedRow count={item.count} />;
+                if (item.kind === "ignored") return <IgnoredRow count={item.count} ids={item.ids} shown={item.shown} />;
                 if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                 if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId} />;
                 if (item.kind !== "message") return null;

@@ -341,6 +341,10 @@ msgstr "此范围内 {change}"
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, other {# 条已屏蔽的消息}}"
 
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, other {# 条已忽略的消息}}"
+
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
 msgstr "{count, plural, other {# 行}}"
@@ -7401,6 +7405,7 @@ msgstr "已隐藏"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "对所有人隐藏,下方允许的角色除外。能看到其中某个频道的人,以及管理频道或权限、查看审核日志的人,仍可看到它的名称。"
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "隐藏"
@@ -7589,9 +7594,14 @@ msgstr "如果你发送了很多消息"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "忽略"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "已忽略"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -14589,6 +14599,7 @@ msgstr "成员在语音通话中播放的短音效。"
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "切换标签、拨动开关、滑动行、打开菜单或发送消息时短暂振动。保存在此设备上。"
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15382,6 +15393,11 @@ msgstr "停止机器人"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "关闭摄像头"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "取消忽略"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -19228,6 +19244,10 @@ msgstr "你正在管理 {0} 的房间。"
 msgid "You are not allowed to do this."
 msgstr "你无权执行此操作。"
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "你没有忽略任何人。"
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
 msgstr "你还没有参加任何活动"
@@ -19438,6 +19458,10 @@ msgstr "你没有权限。"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "你没有管理任何可以添加它的服务器。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "你不会收到被你忽略的人发来的通知、提及或通话，他们的消息会保持折叠。对方不会收到通知，仍然可以给你发消息。"
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
