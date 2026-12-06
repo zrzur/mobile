@@ -156,4 +156,4 @@ Zrzur is not affiliated with Stoat, stoat.chat or Revolt Platforms Ltd. Please d
 - Web app: https://app.zrzur.com
 - Developers: https://developers.zrzur.com
 - Official server: https://zrzur.cc/zrzur
-- Other repositories: [backend](https://github.com/zrzur/backend) · [web](https://github.com/zrzur/web) · [desktop](https://github.com/zrzur/desktop) · [sdk-js](https://github.com/zrzur/sdk-js) · [self-hosted](https://github.com/zrzur/self-hosted) · [website](https://github.com/zrzur/website)
+- Other repositories: [backend](https://github.com/zrzur/backend) · [web](https://github.com/zrzur/web) · [desktop](https://github.com/zrzur/desktop) · [voice](https://github.com/zrzur/voice) · [sdk-js](https://github.com/zrzur/sdk-js) · [self-hosted](https://github.com/zrzur/self-hosted) · [website](https://github.com/zrzur/website)
