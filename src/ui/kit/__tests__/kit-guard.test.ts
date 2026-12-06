@@ -19,7 +19,7 @@ function sources(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-const files = sources(SRC).map((path) => ({ file: relative(ROOT, path), text: readFileSync(path, "utf8") }));
+const files = sources(SRC).map((path) => ({ file: relative(ROOT, path).split("\\").join("/"), text: readFileSync(path, "utf8") }));
 const outsideKit = files.filter((f) => !f.file.startsWith("src/ui/kit/"));
 
 /** files (and lines) where `pattern` shows up, less the allowed files */
