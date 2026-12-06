@@ -23,6 +23,7 @@ export const LIMITS = {
   noShow: [5, 60],
   dqReason: 500,
   teamName: 64,
+  commentators: 2,
 } as const;
 
 export const FORMATS: TournamentFormat[] = ["SingleElimination", "DoubleElimination", "RoundRobin", "GroupsKnockout"];
@@ -195,6 +196,8 @@ export type Draft = {
   participantRole: string;
   championRole: string;
   noShow: string;
+  commentary: boolean;
+  commentators: string[];
 };
 
 export type DraftProblem =
@@ -212,7 +215,8 @@ export type DraftProblem =
   | "rules"
   | "prize"
   | "account-age"
-  | "no-show";
+  | "no-show"
+  | "commentators";
 
 const int = (text: string) => (/^\d{1,5}$/.test(text.trim()) ? Number(text.trim()) : NaN);
 const within = (n: number, [lo, hi]: readonly [number, number]) => Number.isInteger(n) && n >= lo && n <= hi;
@@ -247,6 +251,8 @@ export function blankDraft(now = new Date()): Draft {
     participantRole: "",
     championRole: "",
     noShow: "10",
+    commentary: false,
+    commentators: [],
   };
 }
 
@@ -279,6 +285,8 @@ export function draftOf(t: Tournament): Draft {
     participantRole: t.participant_role ?? "",
     championRole: t.champion_role ?? "",
     noShow: String(t.no_show_minutes),
+    commentary: !!t.commentary?.enabled,
+    commentators: [...(t.commentary?.commentators ?? [])],
   };
 }
 
@@ -287,10 +295,10 @@ export function draftOf(t: Tournament): Draft {
  * the draft can be sent. `startChanged`: a start already in the past may be
  * kept while editing, not set anew.
  */
-export type Caps = { participants: number; teamSize: number; formats?: TournamentFormat[] };
+export type Caps = { participants: number; teamSize: number; commentators?: number; formats?: TournamentFormat[] };
 
 /** The contract's own maximums (a server's perks may set lower ones) */
-export const CONTRACT_CAPS: Caps = { participants: LIMITS.participants[1], teamSize: LIMITS.teamSize[1] };
+export const CONTRACT_CAPS: Caps = { participants: LIMITS.participants[1], teamSize: LIMITS.teamSize[1], commentators: LIMITS.commentators };
 
 export function draftProblem(d: Draft, now: Date, startChanged = true, caps: Caps = CONTRACT_CAPS): DraftProblem | undefined {
   const name = d.name.trim();
@@ -316,6 +324,7 @@ export function draftProblem(d: Draft, now: Date, startChanged = true, caps: Cap
   if (d.prize.trim().length > LIMITS.prize) return "prize";
   if (!within(int(d.accountAge), LIMITS.accountAge)) return "account-age";
   if (!within(int(d.noShow), LIMITS.noShow)) return "no-show";
+  if (d.commentary && (!d.commentators.length || d.commentators.length > (caps.commentators ?? LIMITS.commentators))) return "commentators";
   return undefined;
 }
 
@@ -338,6 +347,7 @@ export function createBody(d: Draft): TournamentChanges {
     eligibility: { members_only: d.membersOnly, min_account_age_days: int(d.accountAge), approval_required: d.approval },
     public: d.public,
     no_show_minutes: int(d.noShow),
+    commentary: { enabled: d.commentary, commentators: d.commentary ? d.commentators : [] },
   };
   if (d.format === "GroupsKnockout") body.groups = { count: int(d.groupCount), advance: int(d.groupAdvance) };
   if (d.announceChannel) body.announce_channel = d.announceChannel;

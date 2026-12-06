@@ -151,6 +151,11 @@ export async function setReferees(client: Client, server: string, id: string, re
   return keptTournament(client, server, id, await request(client, "PUT", `${one(server, id)}/referees`, {}, { referees }));
 }
 
+/** Point the commentary at another match (organiser or a commentator) */
+export async function setCommentaryMatch(client: Client, server: string, id: string, match: string): Promise<Tournament> {
+  return keptTournament(client, server, id, await request(client, "POST", `${one(server, id)}/commentary/match`, {}, { match }));
+}
+
 export async function fetchLog(client: Client, server: string, id: string): Promise<TournamentLogEntry[]> {
   return listOf<TournamentLogEntry>(await request(client, "GET", `${one(server, id)}/log`), "log");
 }

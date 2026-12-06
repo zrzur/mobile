@@ -30,6 +30,7 @@ import { CallKeepAlive } from "@/voice/keepAlive";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { prefetchLatest } from "@/chat/useHistory";
 import { onChatOpening } from "@/ui/kit/navGuard";
+import { useTournamentsGateway } from "@/ui/tournaments/hooks";
 
 /** A chat page asked for: its newest messages start loading while it slides in */
 function useChatHeadStart() {
@@ -55,7 +56,7 @@ function useCurrentServer(): string | undefined {
       // pages whose id is the server
       if (page === "server" || page === "lobby" || page === "server-info" || page === "server-settings" || page === "server-section") return id;
       // pages that name the server in another parameter
-      if (page === "members" || page === "events" || page === "invite" || page === "event") return serverParam;
+      if (page === "members" || page === "events" || page === "invite" || page === "event" || page === "tournaments" || page === "tournament" || page === "tournament-match" || page === "tournament-edit") return serverParam;
       // pages whose id is a channel (threads and forum posts belong to the parent's server)
       if (
         (page === "channel" || page === "channel-details" || page === "channel-pins" || page === "channel-settings" || page === "thread" || page === "forum" || page === "search" || page === "voice") &&
@@ -80,6 +81,8 @@ function Pages() {
   const screenInsets = useSafeAreaInsets();
   const serverId = useCurrentServer();
   useChatHeadStart();
+  // tournaments: the gateway's tournament events and the servers' settings (proposal 0006)
+  useTournamentsGateway();
   // a full page whose own menu fills the list slot is laid out like any other page
   const hasPageMenu = useHasSideMenuSlot();
   const fullPage = useFullPage() && !hasPageMenu;

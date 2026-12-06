@@ -19,6 +19,9 @@ export type ServerPerks = {
   tournament_team_size?: number;
   tournament_referees?: number;
   tournament_waitlist?: number;
+  tournament_commentary?: boolean;
+  tournament_commentators?: number;
+  tournament_listeners?: number;
   tournament_formats?: string[];
   tournament_match_rooms?: boolean;
   tournament_featured?: boolean;
@@ -105,7 +108,7 @@ export function usePerks(serverId: string | undefined): ServerPerks | null | und
   return value;
 }
 
-export type NumberPerk = "tournaments_active" | "tournament_participants" | "tournament_team_size" | "tournament_referees" | "tournament_waitlist" | "ticket_panels" | "ticket_types";
+export type NumberPerk = "tournaments_active" | "tournament_participants" | "tournament_team_size" | "tournament_referees" | "tournament_waitlist" | "tournament_commentators" | "tournament_listeners" | "ticket_panels" | "ticket_types";
 
 /** A number limit: the perk, else the contract's own maximum */
 export function perkLimit(p: ServerPerks | null | undefined, key: NumberPerk, fallback: number): number {
@@ -114,7 +117,7 @@ export function perkLimit(p: ServerPerks | null | undefined, key: NumberPerk, fa
 }
 
 /** A yes/no perk: missing means allowed (the server refuses if not) */
-export function perkOn(p: ServerPerks | null | undefined, key: "tournament_match_rooms" | "tournament_featured" | "ticket_forms" | "ticket_custom_messages" | "ticket_bot" | "ticket_archive"): boolean {
+export function perkOn(p: ServerPerks | null | undefined, key: "tournament_match_rooms" | "tournament_featured" | "tournament_commentary" | "ticket_forms" | "ticket_custom_messages" | "ticket_bot" | "ticket_archive"): boolean {
   const v = p?.[key];
   return typeof v === "boolean" ? v : true;
 }

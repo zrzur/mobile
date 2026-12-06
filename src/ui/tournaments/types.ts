@@ -44,12 +44,21 @@ export type Tournament = {
   no_show_minutes: number;
   created_at: string;
   updated_at?: string;
+  /** the commentary room (proposal 0006, "Commentary room") */
+  commentary?: Commentary | null;
   /** Discover lists may add the server's name and icon */
   server_name?: string;
   server_icon?: TournamentFile | null;
   /** lists may count the registered participants */
   participant_count?: number;
 };
+
+/**
+ * One or two commentators talk in a voice channel, the audience listens and
+ * writes in its chat. `channel` is the voice channel once Zrzur made it
+ * (the proposal does not name the field yet; read as sent).
+ */
+export type Commentary = { enabled: boolean; commentators: string[]; match?: string | null; channel?: string | null };
 
 export type ParticipantStatus = "Pending" | "Registered" | "Waitlisted" | "CheckedIn" | "Eliminated" | "Disqualified" | "Withdrawn";
 
@@ -132,6 +141,7 @@ export type TournamentChanges = {
   participant_role?: string | null;
   champion_role?: string | null;
   no_show_minutes?: number;
+  commentary?: { enabled: boolean; commentators: string[] };
 };
 
 /** GET /discover/tournaments/summary */
