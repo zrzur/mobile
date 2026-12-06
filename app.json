@@ -96,6 +96,11 @@
             },
             {
               "scheme": "https",
+              "host": "app.zrzur.com",
+              "pathPrefix": "/e/"
+            },
+            {
+              "scheme": "https",
               "host": "zrzur.cc"
             }
           ],
