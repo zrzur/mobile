@@ -32,6 +32,14 @@ jobs:
     name: Release APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    # The signing secrets live in the "android-release" environment, which
+    # GitHub limits to main and v* tags (Settings > Environments > deployment
+    # branches and tags). Any other branch runs in "android-test" (no
+    # secrets) and gets a debug-signed test APK.
+    environment: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'android-release' || 'android-test' }}
     # only the version leaves this job: GitHub drops a job output that contains
     # a secret's value, and the file name holds "zrzur", the key alias
     outputs:
@@ -40,6 +48,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      # a release comes only from a commit on main whose full CI passed
+      - name: The tag is on main and its CI passed
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::The tag $GITHUB_REF_NAME is not on main; no release is built."
+            exit 1
+          fi
+          state=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${GITHUB_SHA}&status=success&per_page=1" --jq '.total_count')
+          if [ "$state" = "0" ]; then
+            echo "::error::No passed CI run for this commit; no release is built."
+            exit 1
+          fi
       - name: Version and Android version code
         id: version
         env:
