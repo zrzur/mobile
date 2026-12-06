@@ -178,7 +178,7 @@ class CallController {
         this.leave();
         return;
       }
-      void this.join(channel, { auth: { url: node.public_url, token: move.token } });
+      void this.join(channel, { auth: { url: node.public_url, token: move.token }, listenOnly: this.#listenOnly });
       this.onRoomMade?.(channel);
     };
     const onLeave = (channelId: string, userId: string) => {
@@ -226,10 +226,12 @@ class CallController {
    * @param options.auth Token already issued (a move)
    * @param options.roomMaker The channel hands out rooms: ask for one first
    * @param options.video Camera on once connected (accept with video)
+   * @param options.listenOnly Join only to listen (a tournament's commentary):
+   *   the microphone is never asked for, and a rejoin keeps it that way
    */
   async join(
     target: Channel,
-    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean } = {},
+    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean; listenOnly?: boolean } = {},
   ): Promise<void> {
     const client = this.#client;
     if (!client) return;
@@ -291,7 +293,9 @@ class CallController {
     if (this.#prefs.pushToTalk) patch({ pushToTalk: true, micOn: false });
     else if (callStore.get().pushToTalk) patch({ pushToTalk: false, micOn: true });
 
-    const micRefused = !(await this.#askMicrophone());
+    // a listener (commentary audience) is never asked for the microphone
+    if (!options.previousSession) this.#listenOnly = !!options.listenOnly;
+    const micRefused = this.#listenOnly ? true : !(await this.#askMicrophone());
     if (micRefused) {
       // no microphone: join to listen, muted
       patch({ micOn: false });
@@ -396,7 +400,7 @@ class CallController {
   rejoin() {
     const channel = this.#channel;
     const s = callStore.get();
-    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel);
+    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel, { listenOnly: this.#listenOnly });
   }
 
   /** Leave the call */
@@ -785,6 +789,9 @@ class CallController {
    * will not ask again. Android 12+ also asks for nearby devices, so
    * Bluetooth headsets can be listed and used.
    */
+  /** The call was joined only to listen (no microphone, also after a rejoin) */
+  #listenOnly = false;
+
   async #askMicrophone(): Promise<boolean> {
     let outcome: PermissionOutcome;
     try {
