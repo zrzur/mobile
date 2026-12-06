@@ -78,6 +78,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
   const [sessionEnded, setSessionEnded] = useState(false);
   const lastSessionCheck = useRef(0);
+  // the token of the session this screen is signed in with: an answer for any other one is stale
+  const activeToken = useRef<string | null>(null);
 
   const session = state.status === "signedIn" ? state.session : null;
   const api = useMemo(
@@ -89,17 +91,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const signedIn = createApi(current.apiUrl, current.token);
     try {
       const account = await nextAccountStep(signedIn);
+      // signed out, or into another account, while this was asking: drop the answer
+      if (activeToken.current !== current.token) return;
       // remember whether it was ready, for the next start (session.ts `ready`)
       const ready = account.step === "ready" ? { username: account.username, displayName: account.displayName } : undefined;
       const kept: Session = { ...current, ready };
       if (JSON.stringify(kept.ready) !== JSON.stringify(current.ready)) void saveSession(secureStorage, kept).catch(() => {});
       setState({ status: "signedIn", session: kept, account });
     } catch (err) {
+      if (activeToken.current !== current.token) return;
       const error = toAuthError(err);
       if (error.code === "SessionEnded") {
-        // the session was ended elsewhere
+        // the session was ended elsewhere: the same clean-up as a sign-out
+        activeToken.current = null;
         await clearSession(secureStorage);
+        clearNotificationCache();
         clearMessageCache();
+        forgetRecentPlaces();
         setSessionEnded(true);
         setState({ status: "signedOut" });
         return;
@@ -120,6 +128,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setState({ status: "signedOut" });
         return;
       }
+      activeToken.current = saved.token;
       if (saved.ready) {
         // ready last time: open the app now (it connects at once) and check in the background
         setState({ status: "signedIn", session: saved, account: { step: "ready", ...saved.ready } });
@@ -154,6 +163,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSessionEnded(false);
         if (result.kind === "disabled") return "disabled";
         await saveSession(secureStorage, result.session);
+        activeToken.current = result.session.token;
         setState({ status: "signedIn", session: result.session, account: "checking" });
         await checkAccount(result.session);
         return "done";
@@ -169,8 +179,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         void checkAccount(state.session);
       },
       async signOut() {
+        activeToken.current = null;
         if (state.status === "signedIn") {
-          await logoutRequest(createApi(state.session.apiUrl, state.session.token));
+          const signedIn = createApi(state.session.apiUrl, state.session.token);
+          // the logout may not reach the server: stop pushes to this phone first
+          await signedIn.post("/push/unsubscribe").catch(() => {});
+          await logoutRequest(signedIn);
         }
         await clearSession(secureStorage);
         // the closed-app copy of the mutes and levels belongs to this account

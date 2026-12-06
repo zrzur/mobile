@@ -36,6 +36,9 @@ describe("OAuth2 consent (web OAuth.tsx)", () => {
       permissions: undefined,
     });
     expect(previewQuery({ ...LINK, permissions: "8" }).permissions).toBe(8);
+    // an empty value is "not named", as in the answer: the page must preview the same grant the server gives
+    expect(previewQuery({ ...LINK, permissions: "" }).permissions).toBeUndefined();
+    expect(previewQuery({ ...LINK, permissions: "0" }).permissions).toBe(0);
   });
 
   it("answers with the link's fields and the choice", () => {
