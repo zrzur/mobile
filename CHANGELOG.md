@@ -4,19 +4,18 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [26.4.0] - 2026-12-06
+
 ### Security
 
 - Signing out or being signed out elsewhere now also clears this phone's saved notification settings and recent places, stops notifications for that account, and a slow account check can no longer sign you back in or undo a sign-out.
 - The "Sign in with Zrzur" screen shows the same permissions that will be granted when the link leaves them empty.
+- The Android release key is only used for builds of the main branch and release tags, and a release is only built from a commit on main that passed its checks.
 
 ### Fixed
 
 - Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
 - The "Contact" entry in Settings shows one word in your language instead of a list of all languages.
-
-### Security
-
-- The Android release key is only used for builds of the main branch and release tags, and a release is only built from a commit on main that passed its checks.
 
 ## [26.3.12] - 2026-12-04
 
@@ -144,7 +143,8 @@ First release of the Zrzur phone app for Android, iPhone and iPad, built with Ex
 
 - LICENSE holds the official GNU AGPL-3.0 text; NOTICE names the parts that come from Stoat Frontend and credits Hugeicons. ([#1](https://github.com/zrzur/mobile/pull/1), [#3](https://github.com/zrzur/mobile/pull/3))
 
-[Unreleased]: https://github.com/zrzur/mobile/compare/v26.3.12...HEAD
+[Unreleased]: https://github.com/zrzur/mobile/compare/v26.4.0...HEAD
+[26.4.0]: https://github.com/zrzur/mobile/releases/tag/v26.4.0
 [26.3.12]: https://github.com/zrzur/mobile/releases/tag/v26.3.12
 [26.3.11]: https://github.com/zrzur/mobile/releases/tag/v26.3.11
 [26.3.10]: https://github.com/zrzur/mobile/releases/tag/v26.3.10

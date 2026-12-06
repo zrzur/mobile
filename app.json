@@ -2,7 +2,7 @@
   "expo": {
     "name": "Zrzur",
     "slug": "zrzur",
-    "version": "26.3.12",
+    "version": "26.4.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "zrzur",
