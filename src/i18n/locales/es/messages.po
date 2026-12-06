@@ -1700,6 +1700,10 @@ msgstr "Todos"
 msgid "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
 msgstr "Las {0} plazas están ocupadas. El evento aparecerá por encima de su límite y el registro de auditoría lo anotará a tu nombre."
 
+#: src/auth/errorText.ts
+msgid "All {capacity} seats are taken. Confirm to seat one more person."
+msgstr "Las {capacity} plazas están ocupadas. Confirma para sentar a una persona más."
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
 msgstr "Todas las acciones"
@@ -1759,6 +1763,10 @@ msgstr "Todos los roles tienen permisos personalizados."
 msgid "All seats are taken"
 msgstr "Todas las plazas están ocupadas"
 
+#: src/auth/errorText.ts
+msgid "All seats are taken and there is no waiting list."
+msgstr "Todas las plazas están ocupadas y no hay lista de espera."
+
 #: src/app/(app)/discover.tsx
 msgid "All servers"
 msgstr "Todos los servidores"
@@ -1816,6 +1824,10 @@ msgstr "Lago alpino"
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
 msgstr "Ser ya Bug Hunter, con al menos 10 informes confirmados o una vulnerabilidad de seguridad grave verificada; la gravedad la fija el revisor."
 
+#: src/auth/errorText.ts
+msgid "Already friends with this user."
+msgstr "Ya eres amigo de este usuario."
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
 msgstr "¿Ya tienes cuenta?"
@@ -1835,6 +1847,10 @@ msgstr "AMOLED"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "Una respuesta puede tener como máximo {ANSWER_MAX} caracteres."
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "Una respuesta con emoji también necesita texto."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "An app that misrepresents what it does or where its links go"
@@ -3115,6 +3131,10 @@ msgstr "Caramelo"
 #: src/ui/settings/user/Account.tsx
 msgid "Cannot delete account until servers are deleted or transferred"
 msgstr "No puedes eliminar tu cuenta hasta que elimines o transfieras tus servidores"
+
+#: src/auth/errorText.ts
+msgid "Cannot edit this message."
+msgstr "No se pudo editar este mensaje."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Capricorn"
@@ -4631,6 +4651,10 @@ msgstr "Crear o unirse a un servidor"
 msgid "Create poll"
 msgstr "Crear encuesta"
 
+#: src/ui/settings/permissions.ts
+msgid "Create polls"
+msgstr "Crear encuestas"
+
 #: src/ui/settings/server/Roles.tsx
 msgid "Create role"
 msgstr "Crear rol"
@@ -5990,6 +6014,7 @@ msgstr "Eventos"
 msgid "Events and lobby"
 msgstr "Eventos y lobby"
 
+#: src/auth/errorText.ts
 #: src/ui/events/EventsScreen.tsx
 msgid "Events are off in this server."
 msgstr "Los eventos están desactivados en este servidor."
@@ -6187,6 +6212,10 @@ msgstr "No se pudieron activar las notificaciones. Zrzur no tiene permisos de no
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable push notifications. Please try again later."
 msgstr "No se pudieron activar las notificaciones emergentes. Por favor, inténtalo de nuevo más tarde."
+
+#: src/auth/errorText.ts
+msgid "Failed to process the image you provided."
+msgstr "No se pudo procesar la imagen que has enviado."
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Failed to send"
@@ -6582,6 +6611,10 @@ msgstr "Foro"
 #: src/ui/settings/server/Overview.tsx
 msgid "Forums"
 msgstr "Foros"
+
+#: src/auth/errorText.ts
+msgid "Forums are off in this server. Existing posts can only be read."
+msgstr "Los foros están desactivados en este servidor. Las publicaciones existentes solo se pueden leer."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Forums are off in this server. This post can only be read."
@@ -9582,6 +9615,10 @@ msgstr "Más jugados"
 msgid "Most played games"
 msgstr "Juegos más jugados"
 
+#: src/chat/rich/PollCard.tsx
+msgid "Most votes"
+msgstr "Más votos"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "El movimiento está reducido, así que la vista previa muestra un breve desvanecimiento."
@@ -9645,6 +9682,10 @@ msgstr "Mover arriba"
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
 msgstr "Mover ala"
+
+#: src/auth/errorText.ts
+msgid "Multi-factor authentication is already enabled for this account."
+msgstr "La autenticación de varios factores ya está activada para esta cuenta."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -12021,6 +12062,10 @@ msgstr "Por favor, seleccione un método para autenticar su solicitud."
 #: src/ui/kit/Button.tsx
 msgid "Please wait…"
 msgstr "Espera un momento…"
+
+#: src/auth/errorText.ts
+msgid "Plugins aren't available on Zrzur right now."
+msgstr "Los plugins no están disponibles en Zrzur ahora mismo."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Pop"
@@ -15145,6 +15190,10 @@ msgstr "Iniciar"
 msgid "Start a call"
 msgstr "Iniciar una llamada"
 
+#: src/ui/settings/permissions.ts
+msgid "Start a poll for others to vote on"
+msgstr "Iniciar una encuesta para que otros voten"
+
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Start a thread"
 msgstr "Iniciar un hilo"
@@ -15263,6 +15312,7 @@ msgstr "Constante"
 msgid "Steam account"
 msgstr "Cuenta de Steam"
 
+#: src/auth/errorText.ts
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam can't be linked on this server yet."
 msgstr "Steam aún no se puede vincular en este servidor."
@@ -15735,6 +15785,10 @@ msgstr "¡Gracias! Tu denuncia se envió. Los revisores la examinarán."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Thanks. Your report was sent to Zrzur Trust & Safety."
 msgstr "Gracias. Tu denuncia se envió al equipo de Confianza y Seguridad de Zrzur."
+
+#: src/auth/errorText.ts
+msgid "That action had no effect."
+msgstr "Esta acción no tuvo efecto."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "That change wasn't saved. Check it and try again."
@@ -16223,6 +16277,14 @@ msgstr "Los emojis propios del servidor."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "El propósito del servidor no queda claro con lo que vio el equipo."
 
+#: src/auth/errorText.ts
+msgid "The sound library isn't ready yet. Try again in a minute."
+msgstr "La biblioteca de sonidos aún no está lista. Vuelve a intentarlo en un minuto."
+
+#: src/auth/errorText.ts
+msgid "The soundboard has {max} sounds already. Remove one first."
+msgstr "La mesa de sonidos ya tiene {max} sonidos. Quita uno primero."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "El tablero de sonidos está lleno. Quita un sonido para añadir otro."
@@ -16230,6 +16292,10 @@ msgstr "El tablero de sonidos está lleno. Quita un sonido para añadir otro."
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "No se pudieron cargar los sonidos. Ciérralos y ábrelos de nuevo."
+
+#: src/auth/errorText.ts
+msgid "The stage has {max} speakers already. Send one back to the listeners first."
+msgstr "El escenario ya tiene {max} ponentes. Devuelve primero a uno a los oyentes."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
@@ -16427,6 +16493,10 @@ msgstr "Este bot no está disponible en este canal."
 msgid "This bot is not verified by Zrzur."
 msgstr "Este bot no está verificado por Zrzur."
 
+#: src/auth/errorText.ts
+msgid "This bot is private and can only be added by the creator."
+msgstr "Este bot es privado y solo puede ser añadido por su creador."
+
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "Este bot no está en Descubrir."
@@ -16450,6 +16520,10 @@ msgstr "Esta categoría ya no existe."
 #: src/ui/search/SearchFilters.tsx
 msgid "This channel"
 msgstr "Este canal"
+
+#: src/auth/errorText.ts
+msgid "This channel has as many webhooks as it can have ({max}). Delete one first."
+msgstr "Este canal tiene el máximo de webhooks permitido ({max}). Elimina uno primero."
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "This channel is about..."
@@ -16499,6 +16573,10 @@ msgstr "Este dispositivo sigue con la sesión iniciada."
 msgid "This email address can't be used."
 msgstr "Esta dirección de correo no se puede usar."
 
+#: src/auth/errorText.ts
+msgid "This event can't be saved like this. Check the fields and try again."
+msgstr "Este evento no se puede guardar así. Revisa los campos y vuelve a intentarlo."
+
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
 msgstr "Este evento no tiene lista de espera."
@@ -16512,9 +16590,17 @@ msgstr "Este evento ya no existe, o no puedes ver dónde se celebra."
 msgid "This event is over"
 msgstr "Este evento ha terminado"
 
+#: src/auth/errorText.ts
+msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
+msgstr "Este evento es privado. Escribe por qué necesitas su lista de personas; tu acceso queda anotado en el registro de auditoría."
+
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "Este evento se canceló."
+
+#: src/auth/errorText.ts
+msgid "This feature is currently disabled."
+msgstr "Esta función está desactivada."
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This field takes at most {max} files."
@@ -16532,9 +16618,21 @@ msgstr "No se pudo reproducir este archivo. Comprueba tu conexión e inténtalo 
 msgid "This file is too big. Sounds can be up to {kb} KB."
 msgstr "Este archivo es demasiado grande. Los sonidos pueden pesar hasta {kb} KB."
 
+#: src/auth/errorText.ts
+msgid "This file type is not allowed."
+msgstr "Este tipo de archivo no está permitido."
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This form has expired."
 msgstr "Este formulario ha caducado."
+
+#: src/auth/errorText.ts
+msgid "This group is too large, you can have up to {max} users."
+msgstr "Este grupo es demasiado grande, puedes tener como máximo {max} usuarios."
+
+#: src/auth/errorText.ts
+msgid "This has already been sent."
+msgstr "Esto ya se ha enviado."
 
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
@@ -16643,6 +16741,14 @@ msgstr "Este enlace ya no funciona"
 msgid "This list couldn't be loaded"
 msgstr "No se pudo cargar esta lista"
 
+#: src/auth/errorText.ts
+msgid "This message is already pinned."
+msgstr "Este mensaje ya está fijado."
+
+#: src/auth/errorText.ts
+msgid "This message is empty and has not been sent."
+msgstr "Este mensaje está vacío y no se ha enviado."
+
 #: src/ui/inbox/InboxEntry.tsx
 msgid "This message is no longer available."
 msgstr "Este mensaje ya no está disponible."
@@ -16701,6 +16807,14 @@ msgstr "Esta sala está bloqueada. Su dueño puede dejarte entrar."
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "Esta sala es tuya mientras estés en ella. Se elimina cuando todos se han ido."
 
+#: src/auth/errorText.ts
+msgid "This server already has {max} event drafts. Publish or delete one first."
+msgstr "Este servidor ya tiene {max} borradores de eventos. Publica o elimina uno primero."
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} upcoming events. Cancel or delete one first."
+msgstr "Este servidor ya tiene {max} eventos próximos. Cancela o elimina uno primero."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This server already has channels or roles. Copy the setup into a new server."
 msgstr "Este servidor ya tiene canales o roles. Copia la configuración en un servidor nuevo."
@@ -16720,6 +16834,10 @@ msgstr "Este servidor ya tiene {limit} categorías, el máximo permitido."
 #: src/auth/errorText.ts
 msgid "This server has {limit} invite links already. Delete an old one first."
 msgstr "Este servidor ya tiene {limit} enlaces de invitación. Elimina uno antiguo primero."
+
+#: src/auth/errorText.ts
+msgid "This server has as many webhooks as it can have ({max}). Delete one first."
+msgstr "Este servidor tiene el máximo de webhooks permitido ({max}). Elimina uno primero."
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -16790,6 +16908,10 @@ msgstr "Este sitio no usa una conexión segura (sin HTTPS). Otras personas de tu
 msgid "This sound couldn't be played. Check your output device."
 msgstr "No se pudo reproducir este sonido. Revisa tu dispositivo de salida."
 
+#: src/auth/errorText.ts
+msgid "This sound is on the soundboard already."
+msgstr "Este sonido ya está en la mesa de sonidos."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "This sound is too long. Sounds can be up to {max} seconds."
 msgstr "Este sonido es demasiado largo. Los sonidos pueden durar hasta {max} segundos."
@@ -16850,6 +16972,10 @@ msgstr "Esto vincula tu cuenta de {name} con tu cuenta de Zrzur."
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "esto vincula tu cuenta de Steam con tu cuenta de Zrzur. Los días de desbloqueo muestran cuándo jugaste."
 
+#: src/auth/errorText.ts
+msgid "This user has blocked you."
+msgstr "Este usuario te ha bloqueado."
+
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
 msgstr "Este usuario no es parte del servidor y puede que ya esté baneado"
@@ -16895,6 +17021,10 @@ msgstr "Hilos"
 #: src/ui/settings/server/Overview.tsx
 msgid "Threads and forums"
 msgstr "Hilos y foros"
+
+#: src/auth/errorText.ts
+msgid "Threads are off in this server. Existing ones can only be read."
+msgstr "Los hilos están desactivados en este servidor. Los existentes solo se pueden leer."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Threads are off in this server. This thread can only be read."
@@ -17266,6 +17396,10 @@ msgstr "Twitch, GitHub y Battle.net son marcas registradas de sus propietarios. 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
 msgstr "Emoji de Twitter"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Two answers say the same thing."
+msgstr "Dos respuestas dicen lo mismo."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Two people on the team approve. Permanent."
@@ -18343,6 +18477,10 @@ msgstr "Webhooks"
 msgid "Webhooks are switched off here."
 msgstr "Los webhooks están desactivados aquí."
 
+#: src/auth/errorText.ts
+msgid "Webhooks in a forum post into a thread, so name one when sending."
+msgstr "Los webhooks de un foro publican en un hilo, así que indica uno al enviar."
+
 #: src/ui/events/EventCalendar.tsx
 msgctxt "calendar"
 msgid "Week"
@@ -19187,14 +19325,28 @@ msgstr "Ya no puedes abrir este canal."
 msgid "You can't report yourself or your own content."
 msgstr "No puedes denunciarte a ti mismo ni tu propio contenido."
 
+#: src/auth/errorText.ts
+msgid "You can't start polls in this channel."
+msgstr "No puedes iniciar encuestas en este canal."
+
+#: src/auth/errorText.ts
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "No puedes crear publicaciones en este foro."
+
+#: src/auth/errorText.ts
+msgid "You can't start threads in this channel."
+msgstr "No puedes crear hilos en este canal."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You can't use Zrzur for a while."
 msgstr "No puedes usar Zrzur durante un tiempo."
 
+#: src/chat/rich/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "No puedes votar en este canal"
+
+#: src/auth/errorText.ts
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
 msgstr "No puedes escribir en este hilo."
@@ -19202,6 +19354,26 @@ msgstr "No puedes escribir en este hilo."
 #: src/auth/errorText.ts
 msgid "You cannot give yourself missing permissions."
 msgstr "No te puedes dar a ti mismo permisos que no tengas."
+
+#: src/auth/errorText.ts
+msgid "You cannot join this call."
+msgstr "No puedes unirte a esta llamada."
+
+#: src/auth/errorText.ts
+msgid "You cannot remove yourself."
+msgstr "No te puedes eliminar a ti mismo."
+
+#: src/auth/errorText.ts
+msgid "You cannot report yourself."
+msgstr "No te puedes reportar a ti mismo."
+
+#: src/auth/errorText.ts
+msgid "You cannot timeout yourself."
+msgstr "No te puedes aislar a ti mismo."
+
+#: src/auth/errorText.ts
+msgid "You changed your username twice today. Try again tomorrow."
+msgstr "Has cambiado tu nombre de usuario dos veces hoy. Inténtalo de nuevo mañana."
 
 #. placeholder {0}: display ?? ""
 #: src/chat/ChatOverlays.tsx
@@ -19271,6 +19443,10 @@ msgstr "Tienes varias infracciones recientes."
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
 msgstr "Tienes este rol. Elígelo de nuevo para quitarlo."
+
+#: src/auth/errorText.ts
+msgid "You have this user blocked."
+msgstr "Tienes a este usuario bloqueado."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You have three open applications. Finish or withdraw one first."
@@ -19393,6 +19569,10 @@ msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "Te unirás a este servidor en cuanto alguien que lo administra te apruebe."
 
 #: src/auth/errorText.ts
+msgid "You're already part of this group."
+msgstr "Ya eres parte de este grupo."
+
+#: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "Ya eres miembro de este servidor."
 
@@ -19403,6 +19583,10 @@ msgstr "Aún no estás en ningún servidor"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "Llevas esto puesto. Todo el mundo lo ve en tu perfil."
+
+#: src/auth/errorText.ts
+msgid "You've already sent a request to this user."
+msgstr "Ya has enviado una solicitud a este usuario."
 
 #: src/ui/auth/InviteBanner.tsx
 msgid "You've been invited to join"
@@ -19424,9 +19608,17 @@ msgstr "Has creado {max} servidores esta semana, el máximo para una semana. Pod
 msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
 msgstr "Has creado {max} servidores hoy, el máximo para un día. Vuelve a intentarlo mañana."
 
+#: src/auth/errorText.ts
+msgid "You've reached your personal bot limit."
+msgstr "Has alcanzado tu límite de bots personal."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
 msgstr "Has enviado muchas denuncias hoy. Inténtalo mañana o elige un motivo urgente si alguien está en peligro."
+
+#: src/auth/errorText.ts
+msgid "You've sent too many friend requests, the maximum is {max}"
+msgstr "Has enviado demasiadas solicitudes de amistad, el máximo es {max}"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Youngest account allowed, in days"
@@ -19630,6 +19822,10 @@ msgstr "Tu look"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "Tu mensaje"
+
+#: src/auth/errorText.ts
+msgid "Your message is too long, please remove some characters and try again."
+msgstr "Tu mensaje es demasiado largo, elimina algunos caracteres y vuelve a intentarlo."
 
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."

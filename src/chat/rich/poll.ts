@@ -27,13 +27,33 @@ type Counted = { answers: { id: number; text: string; count?: number }[] };
 
 const length = (text: string) => [...text].length;
 
-/** What still stops the poll from being sent, if anything */
-export function draftProblem(question: string, answers: DraftAnswer[]): "question" | "answers" | "answer" | undefined {
+/**
+ * What still stops the poll from being sent, if anything (web draftProblem)
+ * @returns "question" (empty or too long), "emoji-only" (an answer has an
+ *   emoji but no words: it would vanish), "answers" (fewer than two or more
+ *   than ten filled in), "answer" (one is too long) or "same" (two answers
+ *   say the same thing)
+ */
+export function draftProblem(question: string, answers: DraftAnswer[]): "question" | "emoji-only" | "answers" | "answer" | "same" | undefined {
   if (!question.trim() || length(question) > QUESTION_MAX) return "question";
+  if (answers.some((answer) => answer.emoji && !answer.text.trim())) return "emoji-only";
   const filled = answers.filter((answer) => answer.text.trim());
   if (filled.length < ANSWERS_MIN || filled.length > ANSWERS_MAX) return "answers";
   if (filled.some((answer) => length(answer.text) > ANSWER_MAX)) return "answer";
+  const seen = new Set<string>();
+  for (const answer of filled) {
+    const key = answer.text.trim().toLocaleLowerCase();
+    if (seen.has(key)) return "same";
+    seen.add(key);
+  }
   return undefined;
+}
+
+/** The answers that won a closed poll: the most votes, ties included; none without a vote */
+export function pollWinners(poll: Counted): number[] {
+  const most = Math.max(0, ...poll.answers.map((answer) => answer.count ?? 0));
+  if (!most) return [];
+  return poll.answers.filter((answer) => (answer.count ?? 0) === most).map((answer) => answer.id);
 }
 
 /** The poll as the server takes it: text trimmed, empty rows left out */

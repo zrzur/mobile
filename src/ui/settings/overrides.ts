@@ -1,6 +1,8 @@
 import type { I18n, MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { Permission, serverChannelPermission } from "@zrzur/sdk";
+import { serverChannelPermission } from "@zrzur/sdk";
+
+import { Permission } from "@/sdk/permissions";
 
 import type { PermissionGroup, PermissionKey } from "./permissions";
 
@@ -287,6 +289,7 @@ const GROUP_KEYS: PermissionKey[] = [
   "UploadFiles",
   "Masquerade",
   "React",
+  "CreatePolls",
   "UseExternalEmojis",
   "MentionEveryone",
   "MentionRoles",

@@ -1,8 +1,8 @@
 import { i18n } from "@lingui/core";
-import { Permission } from "@zrzur/sdk";
 
 import { errorText } from "@/auth/errorText";
 import { AuthError } from "@/auth/flow";
+import { Permission } from "@/sdk/permissions";
 
 import { permissionGroups, stateOf, withState } from "../permissions";
 
@@ -57,5 +57,16 @@ describe("server error wording", () => {
   it("uses the web words for permission errors", () => {
     expect(errorText(i18n, err("MissingPermission"))).toBe("You do not have permission to do this.");
     expect(errorText(i18n, err("NotElevated"))).toBe("Your role ranking is too low to take this action.");
+  });
+});
+
+describe("Create polls in the editor (26.4.0)", () => {
+  it("is listed under Messaging after React", () => {
+    const messaging = permissionGroups(i18n).find((g) => g.items.some((p) => p.key === "React"))!;
+    const keys = messaging.items.map((p) => p.key);
+    expect(keys.indexOf("CreatePolls")).toBe(keys.indexOf("React") + 1);
+    const [a, d] = withState("CreatePolls", "deny", 0n, 0n);
+    expect(d).toBe(1n << 50n);
+    expect(stateOf("CreatePolls", a, d)).toBe("deny");
   });
 });

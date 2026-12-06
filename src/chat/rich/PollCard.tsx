@@ -11,10 +11,11 @@ import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { Icon } from "@/ui/Icon";
+import { threadIsReadOnly } from "@/ui/threads/threadAccess";
 import { AText, ParagraphText } from "@/ui/kit/Text";
 
 import { RADIUS_SM, RText, withAlpha } from "./parts";
-import { canEndPoll, isClosed, pollPercents, pollTotal, relativeParts, voteAction } from "./poll";
+import { canEndPoll, isClosed, pollPercents, pollTotal, pollWinners, relativeParts, voteAction } from "./poll";
 import { PollEmoji } from "./PollEmoji";
 import { PollVotersSheet } from "./PollVotersSheet";
 
@@ -57,7 +58,8 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const poll = useFields(message, (m) => m.poll);
-  const canReact = useFields(message, (m) => !!m.channel?.havePermission("React"));
+  // web canVote: React in the channel, and not a thread that was made read-only
+  const canReact = useFields(message, (m) => !!m.channel?.havePermission("React") && !(m.channel && threadIsReadOnly(m.channel)));
   const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState<number>();
   const [error, setError] = useState<string>();
@@ -73,6 +75,8 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
   const total = pollTotal(poll);
   const percents = pollPercents(poll);
   const canVote = !closed && !!canReact;
+  // a closed poll marks what won (ties too)
+  const winners = closed ? pollWinners(poll) : [];
   const multiple = !!poll.allow_multiselect;
 
   const press = async (answer: number) => {
@@ -105,6 +109,7 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
       <View accessibilityRole={multiple ? undefined : "radiogroup"} style={{ gap: 8 }}>
         {poll.answers.map((answer, index) => {
           const mine = !!poll.me?.includes(answer.id);
+          const winner = winners.includes(answer.id);
           const share = percents[index] ?? 0;
           return (
             <Pressable
@@ -156,9 +161,14 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
                 {mine ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
               </View>
               {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : null}
-              <AText autoDir variant="label" color={palette.fg} style={{ flex: 1, minWidth: 0 }}>
+              <AText autoDir variant="label" weight={winner ? "semibold" : undefined} color={palette.fg} style={{ flex: 1, minWidth: 0 }}>
                 {answer.text}
               </AText>
+              {winner ? (
+                <View testID="poll-winner" accessible accessibilityLabel={t`Most votes`}>
+                  <Icon name="medal" size="sm" color={palette.warningText} />
+                </View>
+              ) : null}
               <View style={{ alignItems: "flex-end" }}>
                 <RText variant="small" weight="semibold" color={palette.fg} style={{ fontVariant: ["tabular-nums"] }}>
                   {`${share}%`}
@@ -174,6 +184,8 @@ export const PollCard = memo(function PollCard({ message, onLongPress }: { messa
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
         <RText testID="poll-status" variant="caption" color={palette.muted}>
           {closed ? `${votes} · ${t`Final results`}` : `${votes} · ${t`Ends ${String(ends)}`}`}
+          {/* why the answers don't press, while the poll is open */}
+          {!closed && !canVote ? ` · ${t`You can't vote in this channel`}` : null}
         </RText>
         {total > 0 ? (
           <Pressable
