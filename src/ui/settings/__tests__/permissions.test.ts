@@ -70,3 +70,14 @@ describe("Create polls in the editor (26.4.0)", () => {
     expect(stateOf("CreatePolls", a, d)).toBe("deny");
   });
 });
+
+describe("Manage tournaments in the editor (proposal 0006)", () => {
+  it("is bit 51, listed under Admin after Manage events", () => {
+    expect(Permission.ManageTournaments).toBe(1n << 51n);
+    const admin = permissionGroups(i18n)[0];
+    const keys = admin.items.map((p) => p.key);
+    expect(keys.indexOf("ManageTournaments")).toBe(keys.indexOf("ManageEvents") + 1);
+    const [a, d] = withState("ManageTournaments", "allow", 0n, 0n);
+    expect(stateOf("ManageTournaments", a, d)).toBe("allow");
+  });
+});

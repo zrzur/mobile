@@ -85,6 +85,7 @@ const BY_PERMISSION = {
   CreateForumPosts: msg`You can't start posts in this forum.`,
   SendMessageInThreads: msg`You can't write in this thread.`,
   CreatePolls: msg`You can't start polls in this channel.`,
+  ManageTournaments: msg`You can't run tournaments in this server.`,
 } as const;
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;

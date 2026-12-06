@@ -1,15 +1,18 @@
 import { DEFAULT_PERMISSION_DIRECT_MESSAGE as SDK_DIRECT_MESSAGE, Permission as SdkPermission } from "@zrzur/sdk";
 
 /**
- * The channel permissions with the ones newer than the SDK this app ships
+ * The permissions with the ones newer than the SDK this app ships
  * (@zrzur/sdk 2.2.0 on npm): Create polls, bit 50 (backend 26.4.0,
- * migration 108; web stoat.js `Permission.CreatePolls`). Drop this file once
- * the SDK on npm has it.
+ * migration 108; web stoat.js `Permission.CreatePolls`) and Manage
+ * tournaments, bit 51 (proposal 0006). Drop them once the SDK on npm has
+ * them.
  */
 export const Permission = {
   ...SdkPermission,
   /** Start a poll in a channel (on top of Send Messages and Send Embeds; in the defaults) */
   CreatePolls: 2n ** 50n,
+  /** Create, edit, run, seed and cancel the server's tournaments (a server right, not in the defaults) */
+  ManageTournaments: 2n ** 51n,
 } as const;
 
 /** A direct message's rights and a group's defaults, as the server has them */
