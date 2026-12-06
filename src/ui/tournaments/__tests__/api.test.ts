@@ -67,6 +67,21 @@ describe("tournament routes", () => {
     expect(calls[0]).toEqual({ url: "https://api.test/servers/S1/tournaments", method: "POST", body: { name: "Cup", format: "SingleElimination" } });
   });
 
+  it("reads a TournamentView: counts on the tournament, your entry in the store", async () => {
+    answers.push({ body: { tournament: T, registered: 7, waitlisted: 2, entry: P, organiser: false, referee: false } });
+    await createTournament(client, "S1", { name: "Cup" });
+    expect(getTournament("T1")).toMatchObject({ participant_count: 7, waitlist_count: 2 });
+    expect(getParticipants("T1").map((p) => p._id)).toEqual(["P1"]);
+  });
+
+  it("drops a removed field when the whole tournament comes again", async () => {
+    answers.push({ body: { tournament: { ...T, prize: "Badge" }, registered: 3, waitlisted: 0, organiser: true, referee: true } }, { body: [T] });
+    await createTournament(client, "S1", { name: "Cup" });
+    await fetchServerTournaments(client, "S1");
+    expect(getTournament("T1")?.prize).toBeUndefined();
+    expect(getTournament("T1")?.participant_count).toBe(3);
+  });
+
   it("changes the state with { to }", async () => {
     answers.push({ body: { ...T, status: "Running" } });
     await changeState(client, "S1", "T1", "start");
@@ -118,11 +133,11 @@ describe("tournament routes", () => {
   });
 
   it("pages through participants with after", async () => {
-    const page = Array.from({ length: 50 }, (_, i) => ({ ...P, _id: `P${i}` }));
+    const page = Array.from({ length: 100 }, (_, i) => ({ ...P, _id: `P${i}` }));
     answers.push({ body: page }, { body: [{ ...P, _id: "last" }] });
     const all = await fetchParticipants(client, "S1", "T1");
-    expect(all).toHaveLength(51);
-    expect(calls[1].url).toBe("https://api.test/servers/S1/tournaments/T1/participants?after=P49");
+    expect(all).toHaveLength(101);
+    expect(calls[1].url).toBe("https://api.test/servers/S1/tournaments/T1/participants?after=P99");
   });
 
   it("reports, resolves and links a stream", async () => {
@@ -144,12 +159,13 @@ describe("tournament routes", () => {
 });
 
 describe("Discover and settings", () => {
-  it("leaves out the All region and reads the summary", async () => {
-    answers.push({ body: [T] }, { body: { starting_today: 2, open_registration: 5, live_now: 1 } });
+  it("leaves out the All region, unwraps the rows and reads the summary", async () => {
+    answers.push({ body: [{ tournament: T, server_name: "Falcon House", registered: 9, featured: true }] }, { body: { starting_today: 2, open_registration: 5, live_now: 1 } });
     await discoverTournaments(client, { region: "All", game: "Chess" });
     const summary = await discoverSummary(client);
     expect(calls[0].url).toBe("https://api.test/discover/tournaments?game=Chess");
     expect(summary).toEqual({ starting_today: 2, open_registration: 5, live_now: 1 });
+    expect(getTournament("T1")).toMatchObject({ name: "Cup", server_name: "Falcon House", participant_count: 9, featured: true });
   });
 
   it("reads and saves a server's settings and keeps its perks", async () => {

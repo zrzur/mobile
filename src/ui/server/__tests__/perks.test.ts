@@ -1,9 +1,16 @@
-import { formatAllowed, limitLocked, lockedByLevel, perkLimit, perkOn } from "../perks";
+import { flatPerks, formatAllowed, limitLocked, lockedByLevel, perkLimit, perkOn } from "../perks";
 
 jest.mock("@/client/ClientProvider", () => ({ useClient: () => ({}) }));
 
 describe("server perks (proposal 0007)", () => {
   const free = { level: 0, tournaments_active: 1, tournament_participants: 64, tournament_formats: ["SingleElimination", "RoundRobin"], tournament_match_rooms: false };
+  it("reads GET /servers/<id>/perks ({ level, limits }) flat", () => {
+    const p = flatPerks({ level: 0, limits: { tournaments_active: 1, tournament_formats: ["SingleElimination"] } });
+    expect(p).toEqual({ level: 0, tournaments_active: 1, tournament_formats: ["SingleElimination"] });
+    expect(flatPerks({ level: 3, tournaments_active: 10 })).toEqual({ level: 3, tournaments_active: 10 });
+    expect(flatPerks(null)).toBeNull();
+  });
+
   it("reads the limits the server sends, never above the contract", () => {
     expect(perkLimit(free, "tournament_participants", 1024)).toBe(64);
     expect(perkLimit({ tournament_participants: 5000 }, "tournament_participants", 1024)).toBe(1024);

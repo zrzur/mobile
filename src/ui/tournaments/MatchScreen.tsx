@@ -100,7 +100,7 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
   const sections = sectionsOf(matches);
   const rounds = part.kind === "Losers" ? sections.losers : part.kind === "Winners" ? sections.winners : [];
   const index = rounds.findIndex((r) => r.round === m.round);
-  const roundLabel = part.kind === "GrandFinal" ? t`Grand final` : index >= 0 ? labels.round(roundName(index, rounds.length, part.kind === "Losers")) : t`Round ${m.round + 1}`;
+  const roundLabel = part.kind === "GrandFinal" ? t`Grand final` : index >= 0 ? labels.round(roundName(index, rounds.length, part.kind === "Losers")) : t`Round ${m.round}`;
 
   const act = async (key: string, action: () => Promise<unknown>, after?: string) => {
     setBusy(key);

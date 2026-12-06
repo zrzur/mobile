@@ -44,7 +44,7 @@ export function CommentaryCard({ tournament: t, match, testID = "commentary-card
   const me = useSelfId();
   const perks = usePerks(t.server);
   const c = t.commentary;
-  const channelId = c?.channel ?? undefined;
+  const channelId = t.commentary_channel ?? undefined;
   const channel = channelId ? client.channels.get(channelId) : undefined;
   const inCall = useFields(channel, (ch) => [...ch.voiceParticipants.keys()]) ?? [];
   const current = useStore(callStore, (s) => s.channelId);

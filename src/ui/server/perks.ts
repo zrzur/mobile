@@ -1,8 +1,9 @@
 /**
  * What a server may do at its level (proposal 0007, "Free limits and Level 3
- * perks"): the API sends the effective limits as the server's `perks`
- * (GET /servers/<id>, the Ready event's servers and ServerUpdate), so the
- * app never hard-codes a number. A server the API sends no perks for (an
+ * perks"): the API sends the effective limits from GET /servers/<id>/perks
+ * as `{ level, limits: { <key>: value } }` (read flat here; a `perks`
+ * object on the Ready event's servers or a ServerUpdate is read too), so
+ * the app never hard-codes a number. A server the API sends no perks for (an
  * older node, or billing switched off) is not limited by the app: the
  * server still refuses with LevelRequired, which has its own sentence.
  */
@@ -58,10 +59,17 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** The API's `{ level, limits: {...} }` as one flat object (a flat object stays as it is) */
+export function flatPerks(value: unknown): ServerPerks | null {
+  if (!value || typeof value !== "object") return null;
+  const { limits, ...rest } = value as { limits?: unknown } & Record<string, unknown>;
+  return (limits && typeof limits === "object" && !Array.isArray(limits) ? { ...(limits as object), ...rest } : rest) as ServerPerks;
+}
+
 /** Keep a server's perks from any answer that carries them (`undefined`: not in the answer) */
 export function keepPerks(serverId: string, value: unknown) {
   if (value === undefined) return;
-  perks.set(serverId, value && typeof value === "object" ? (value as ServerPerks) : null);
+  perks.set(serverId, flatPerks(value));
   emit();
 }
 
@@ -85,11 +93,17 @@ export function readPerksEvent(raw: unknown) {
   }
 }
 
-/** Fetch a server's perks once (GET /servers/<id>) */
+/** Fetch a server's perks once (GET /servers/<id>/perks; an older API without the route: no limits) */
 export async function fetchPerks(client: Client, serverId: string): Promise<ServerPerks | null> {
-  const raw = (await client.api.get(`/servers/${serverId as ""}` as never)) as { perks?: ServerPerks | null };
-  keepPerks(serverId, raw?.perks ?? null);
-  return raw?.perks ?? null;
+  let raw: unknown = null;
+  try {
+    raw = await client.api.get(`/servers/${serverId as ""}/perks` as never);
+  } catch (err) {
+    // a node without the route answers 404: nothing is limited by the app then
+    if ((err as { response?: { status?: number }; status?: number })?.response?.status !== 404 && (err as { status?: number })?.status !== 404) throw err;
+  }
+  keepPerks(serverId, raw);
+  return getPerks(serverId) ?? null;
 }
 
 /** A server's perks: undefined while unknown, null when the API sends none */

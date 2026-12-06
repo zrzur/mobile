@@ -1,0 +1,25 @@
+import { i18n } from "@lingui/core";
+
+import { errorText } from "../errorText";
+import { AuthError } from "../flow";
+
+beforeAll(() => {
+  i18n.load("en", {});
+  i18n.activate("en");
+});
+
+const err = (type: string, body: Record<string, unknown> = {}) => new AuthError("Unknown", type, { type, body });
+
+describe("tournament errors (proposal 0006)", () => {
+  it.each([
+    ["TournamentConflict", { reason: "team_full" }, "This team is already full."],
+    ["TournamentConflict", { reason: "something_new" }, "That can't be done right now. The tournament may have moved on in the meantime."],
+    ["TournamentIneligible", { reason: "account_age" }, "Your account is too new to enter this tournament."],
+    ["TournamentInvalid", { field: "url", reason: "not_https" }, "Use an https:// link."],
+    ["CommentaryRoomFull", { max: 50 }, "The commentary room is full (50 listeners). Try again in a moment."],
+    ["TooManyTournaments", { max: 1 }, "This server already runs 1 tournament at once, the most it can. Finish or cancel one first."],
+    ["LevelRequired", { level: 3, feature: "tournament_formats" }, "This needs a Level 3 server. Wings on the website unlock it; everything saved stays as it is."],
+  ])("%s %j", (type, body, text) => {
+    expect(errorText(i18n, err(type, body))).toBe(text);
+  });
+});

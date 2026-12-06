@@ -1,0 +1,77 @@
+import type { MessageDescriptor } from "@lingui/core";
+import { msg, plural } from "@lingui/core/macro";
+
+/**
+ * Tournament errors (proposal 0006; backend revolt_result::ErrorType):
+ * TournamentConflict { reason }, TournamentIneligible { reason },
+ * TournamentInvalid { field, reason }, CommentaryRoomFull { max },
+ * TooManyTournaments { max }. Each reason a person can meet has its own
+ * sentence; anything else gets the type's general one.
+ */
+
+const CONFLICT: Record<string, MessageDescriptor> = {
+  status: msg`That can't be done at this stage of the tournament.`,
+  already_registered: msg`You are already in this tournament.`,
+  not_registered: msg`You are not in this tournament.`,
+  team_full: msg`This team is already full.`,
+  not_invited: msg`This invitation is no longer open.`,
+  not_captain: msg`Only the team's captain can do that.`,
+  captain: msg`The captain can't leave the team. Withdraw the team instead.`,
+  not_enough_participants: msg`There are not enough entries to start yet.`,
+  matches_open: msg`Some matches are still open. Settle them first.`,
+  decided: msg`This match is already decided.`,
+  full: msg`Every place is taken and the waiting list is full.`,
+  no_checkin: msg`Check-in is not open.`,
+  has_entries: msg`People have already entered: this can't be changed any more.`,
+  commentary_off: msg`Commentary is off for this tournament.`,
+  busy: msg`Someone changed this at the same moment. Try again.`,
+  not_your_turn: msg`It's the other side's turn.`,
+  veto_over: msg`The map choice is already over.`,
+  no_veto: msg`This match has no map choice.`,
+};
+
+const INELIGIBLE: Record<string, MessageDescriptor> = {
+  members_only: msg`Only members of this server can enter.`,
+  account_age: msg`Your account is too new to enter this tournament.`,
+  banned: msg`You can't enter this tournament.`,
+  bot: msg`Bots can't enter tournaments.`,
+  closed: msg`Registration is closed.`,
+};
+
+const INVALID: Record<string, MessageDescriptor> = {
+  name: msg`Give the tournament a name (up to 64 characters).`,
+  game_name: msg`Name the game (up to 48 characters).`,
+  starts_at: msg`The start must be in the future, at most a year ahead.`,
+  registration_closes_at: msg`Registration has to open before it closes, and close before the start.`,
+  url: msg`Use an https:// link.`,
+  winner: msg`The winner must be one of the two sides.`,
+  score: msg`That score can't end this match.`,
+  user: msg`That person is not a member of this server.`,
+  referees: msg`Too many referees for this server's level.`,
+  commentators: msg`Choose one or two commentators.`,
+  reason: msg`Write a reason.`,
+  team_name: msg`Give the team a name (up to 32 characters).`,
+  accept_rules: msg`Accept the rules to enter.`,
+  answers: msg`Answer the organiser's questions.`,
+};
+
+export function tournamentErrorText(type: string, body: Record<string, unknown>): MessageDescriptor | undefined {
+  const reason = typeof body.reason === "string" ? body.reason : "";
+  const max = typeof body.max === "number" ? body.max : undefined;
+  switch (type) {
+    case "TournamentConflict":
+      return CONFLICT[reason] ?? msg`That can't be done right now. The tournament may have moved on in the meantime.`;
+    case "TournamentIneligible":
+      return INELIGIBLE[reason] ?? msg`You can't enter this tournament.`;
+    case "TournamentInvalid": {
+      const field = typeof body.field === "string" ? body.field : "";
+      return INVALID[field] ?? msg`Something in the form isn't right. Check the fields and try again.`;
+    }
+    case "CommentaryRoomFull":
+      return max !== undefined ? msg`The commentary room is full (${max} listeners). Try again in a moment.` : msg`The commentary room is full. Try again in a moment.`;
+    case "TooManyTournaments":
+      return max !== undefined ? msg`${plural(max, { one: "This server already runs # tournament at once, the most it can.", other: "This server already runs # tournaments at once, the most it can." })} Finish or cancel one first.` : msg`This server already runs as many tournaments as it can.`;
+    default:
+      return undefined;
+  }
+}

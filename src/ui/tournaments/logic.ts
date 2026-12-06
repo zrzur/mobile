@@ -5,7 +5,7 @@
  */
 import { Permission } from "@/sdk/permissions";
 
-import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentFormat, TournamentRegion, TournamentStatus } from "./types";
+import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentField, TournamentFormat, TournamentRegion, TournamentStatus } from "./types";
 
 // ----- the contract's limits -------------------------------------------------
 
@@ -332,7 +332,7 @@ export function draftProblem(d: Draft, now: Date, startChanged = true, caps: Cap
 export function createBody(d: Draft): TournamentChanges {
   const body: TournamentChanges = {
     name: d.name.trim(),
-    game: d.gameIcon ? { name: d.game.trim(), icon: d.gameIcon } : { name: d.game.trim() },
+    game_name: d.game.trim(),
     format: d.format,
     team_size: int(d.teamSize),
     max_participants: int(d.maxParticipants),
@@ -343,12 +343,14 @@ export function createBody(d: Draft): TournamentChanges {
     best_of: d.finalBestOf ? { default: d.bestOf, final: d.finalBestOf } : { default: d.bestOf },
     rules: d.rules,
     region: d.region,
-    prize: d.prize.trim(),
     eligibility: { members_only: d.membersOnly, min_account_age_days: int(d.accountAge), approval_required: d.approval },
     public: d.public,
     no_show_minutes: int(d.noShow),
-    commentary: { enabled: d.commentary, commentators: d.commentary ? d.commentators : [] },
   };
+  if (d.gameIcon) body.game_icon = d.gameIcon;
+  // the API wants 1 or 2 commentators whenever commentary is sent: off is "not sent" (PATCH: removed)
+  if (d.commentary) body.commentary = { enabled: true, commentators: d.commentators };
+  if (d.prize.trim()) body.prize = d.prize.trim();
   if (d.format === "GroupsKnockout") body.groups = { count: int(d.groupCount), advance: int(d.groupAdvance) };
   if (d.announceChannel) body.announce_channel = d.announceChannel;
   if (d.participantRole) body.participant_role = d.participantRole;
@@ -356,7 +358,7 @@ export function createBody(d: Draft): TournamentChanges {
   return body;
 }
 
-/** The body of PATCH: only what changed (a cleared channel or role is sent as null) */
+/** The body of PATCH: only what changed; a cleared field goes in `remove` */
 export function editBody(before: Draft, d: Draft): TournamentChanges {
   const all = createBody(d);
   const old = createBody(before);
@@ -364,10 +366,18 @@ export function editBody(before: Draft, d: Draft): TournamentChanges {
   for (const [key, value] of Object.entries(all)) {
     if (JSON.stringify(value) !== JSON.stringify((old as Record<string, unknown>)[key])) out[key] = value;
   }
-  for (const key of ["announce_channel", "participant_role", "champion_role"] as const) {
-    if (old[key] && !all[key]) out[key] = null;
-  }
-  if (old.groups && !all.groups) delete out.groups;
+  const remove: TournamentField[] = [];
+  const removable: [keyof TournamentChanges, TournamentField][] = [
+    ["game_icon", "GameIcon"],
+    ["prize", "Prize"],
+    ["announce_channel", "AnnounceChannel"],
+    ["participant_role", "ParticipantRole"],
+    ["champion_role", "ChampionRole"],
+    ["groups", "Groups"],
+    ["commentary", "Commentary"],
+  ];
+  for (const [key, field] of removable) if (old[key] !== undefined && all[key] === undefined) remove.push(field);
+  if (remove.length) out.remove = remove;
   return out as TournamentChanges;
 }
 

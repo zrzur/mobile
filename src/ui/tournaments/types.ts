@@ -1,8 +1,8 @@
 /**
  * Zrzur Tournaments as the API sends them (docs/proposals/0006-tournaments.md,
- * "Data" and "API"). The SDK on npm (2.2.0) has no tournament types yet:
- * they live here until it does. Field names and enum spellings follow the
- * proposal exactly.
+ * "Data" and "API"; backend: crates/core/models/src/v0/tournaments.rs). The
+ * SDK on npm (2.2.0) has no tournament types yet: they live here until it
+ * does. Field names and enum spellings follow the API exactly.
  */
 
 export type TournamentFormat = "SingleElimination" | "DoubleElimination" | "RoundRobin" | "GroupsKnockout";
@@ -42,23 +42,39 @@ export type Tournament = {
   /** a participant id */
   champion?: string | null;
   no_show_minutes: number;
-  created_at: string;
-  updated_at?: string;
+  /** seeds come from the organiser's order; else drawn at random at the start */
+  manual_seeding?: boolean;
+  /** category of the match rooms and the commentary room */
+  room_category?: string | null;
   /** the commentary room (proposal 0006, "Commentary room") */
   commentary?: Commentary | null;
-  /** Discover lists may add the server's name and icon */
+  /** the commentary voice channel, while it exists */
+  commentary_channel?: string | null;
+  ended_at?: string | null;
+  created_at: string;
+  updated_at?: string;
+  /** Discover adds the server's name and icon (DiscoverTournament) */
   server_name?: string;
   server_icon?: TournamentFile | null;
-  /** lists may count the registered participants */
+  /** entries with a place, when an answer counts them (TournamentView, DiscoverTournament) */
   participant_count?: number;
+  /** entries on the waiting list, when an answer counts them */
+  waitlist_count?: number;
+  /** Discover: the server's level features it (shown first) */
+  featured?: boolean;
 };
+
+/** GET /<t>, POST and PATCH answer a tournament with what you may do there */
+export type TournamentView = { tournament: Tournament; registered: number; waitlisted: number; entry?: Participant | null; organiser: boolean; referee: boolean };
+
+/** One row of GET /discover/tournaments */
+export type DiscoverTournament = { tournament: Tournament; server_name: string; server_icon?: TournamentFile | null; registered: number; featured?: boolean };
 
 /**
  * One or two commentators talk in a voice channel, the audience listens and
- * writes in its chat. `channel` is the voice channel once Zrzur made it
- * (the proposal does not name the field yet; read as sent).
+ * writes in its chat. The channel is the tournament's `commentary_channel`.
  */
-export type Commentary = { enabled: boolean; commentators: string[]; match?: string | null; channel?: string | null };
+export type Commentary = { enabled: boolean; commentators: string[]; match?: string | null };
 
 export type ParticipantStatus = "Pending" | "Registered" | "Waitlisted" | "CheckedIn" | "Eliminated" | "Disqualified" | "Withdrawn";
 
@@ -72,8 +88,12 @@ export type Participant = {
   members: string[];
   invited: string[];
   status: ParticipantStatus;
+  approved?: boolean;
   waitlist_at?: string | null;
+  checked_in_at?: string | null;
   seed?: number | null;
+  /** group (groups → knockout, 0-based), once it started */
+  group?: number | null;
   dq_reason?: string | null;
   created_at: string;
 };
@@ -108,6 +128,8 @@ export type Match = {
   reports: { a?: MatchReport | null; b?: MatchReport | null };
   result?: { score_a: number; score_b: number; winner: string; decided: ResultDecision } | null;
   ready_at?: string | null;
+  ready_a?: boolean;
+  ready_b?: boolean;
   text_channel?: string | null;
   voice_channel?: string | null;
   stream_url?: string | null;
@@ -119,10 +141,15 @@ export type TournamentLogEntry = { _id: string; tournament: string; actor: strin
 /** POST /state `{ to }` */
 export type StateChange = "open" | "checkin" | "start" | "finish" | "cancel";
 
+/** Fields PATCH can remove (`remove: [...]`) */
+export type TournamentField = "GameIcon" | "Prize" | "AnnounceChannel" | "ParticipantRole" | "ChampionRole" | "Groups" | "Commentary";
+
 /** What POST and PATCH take: every field of the contract a person sets */
 export type TournamentChanges = {
   name?: string;
-  game?: { name: string; icon?: string };
+  game_name?: string;
+  /** id of an uploaded icon (tag `icons`) */
+  game_icon?: string;
   format?: TournamentFormat;
   team_size?: number;
   max_participants?: number;
@@ -137,35 +164,24 @@ export type TournamentChanges = {
   prize?: string;
   eligibility?: { members_only: boolean; min_account_age_days: number; approval_required: boolean };
   public?: boolean;
-  announce_channel?: string | null;
-  participant_role?: string | null;
-  champion_role?: string | null;
+  announce_channel?: string;
+  participant_role?: string;
+  champion_role?: string;
   no_show_minutes?: number;
-  commentary?: { enabled: boolean; commentators: string[] };
+  referees?: string[];
+  commentary?: { enabled: boolean; commentators: string[]; match?: string };
+  /** PATCH only: fields to remove */
+  remove?: TournamentField[];
 };
 
 /** GET /discover/tournaments/summary */
 export type DiscoverSummary = { starting_today: number; open_registration: number; live_now: number };
 
-/** One line of GET /users/<user>/tournaments */
-export type ProfileEntry = {
-  tournament: Pick<Tournament, "_id" | "server" | "name" | "game" | "status" | "starts_at" | "format"> & Partial<Tournament>;
-  participant?: Partial<Participant> | null;
-  /** final place, when the server works it out */
-  placement?: number | null;
-};
+/** One tournament someone took part in (GET /users/<user>/tournaments) */
+export type ProfileEntry = { tournament: Tournament; participant: Participant; champion: boolean };
 
-/** A trophy: a tournament the person (or their team) won */
-export type ProfileTrophy = {
-  tournament: string;
-  name: string;
-  game?: string;
-  server?: string;
-  won_at?: string;
-  team?: string | null;
-};
-
-export type ProfileTournaments = { entries: ProfileEntry[]; trophies: ProfileTrophy[] };
+/** Newest first; trophies are the tournaments won (also among `entries` when on the page) */
+export type ProfileTournaments = { entries: ProfileEntry[]; trophies: ProfileEntry[] };
 
 /**
  * A server's tournament settings (proposal 0006, "Turning it on"): off by

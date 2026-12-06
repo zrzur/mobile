@@ -43,7 +43,14 @@ function subscribe(listener: () => void) {
 // ----- writes ------------------------------------------------------------------
 
 export function keepTournament(t: Tournament, quiet = false) {
-  tournaments.set(t._id, { ...tournaments.get(t._id), ...t });
+  // a whole tournament replaces the old one (the API leaves removed fields out);
+  // only what answers add beside it (counts, Discover's server) carries over
+  const old = tournaments.get(t._id);
+  const extra: Partial<Tournament> = {};
+  for (const key of ["participant_count", "waitlist_count", "server_name", "server_icon", "featured"] as const) {
+    if (t[key] === undefined && old?.[key] !== undefined) (extra as Record<string, unknown>)[key] = old[key];
+  }
+  tournaments.set(t._id, { ...t, ...extra });
   if (!quiet) emit();
 }
 

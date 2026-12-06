@@ -23,8 +23,10 @@ import {
 } from "./store";
 import type {
   DiscoverSummary,
+  DiscoverTournament,
   Match,
   Participant,
+  ProfileEntry,
   ProfileTournaments,
   StateChange,
   Tournament,
@@ -33,6 +35,7 @@ import type {
   TournamentRegion,
   TournamentSettings,
   TournamentStatus,
+  TournamentView,
 } from "./types";
 
 type RawApi = { baseURL: string; config: { headers?: Record<string, string> } };
@@ -77,9 +80,26 @@ function oneOf<T extends { _id: string }>(answer: unknown, name: string): T | un
 const base = (server: string) => `/servers/${encodeURIComponent(server)}/tournaments`;
 const one = (server: string, t: string) => `${base(server)}/${encodeURIComponent(t)}`;
 
+/**
+ * The tournament of an answer: a Tournament, or a TournamentView
+ * `{ tournament, registered, waitlisted, entry, organiser, referee }` whose
+ * counts are kept on the tournament and whose own entry goes to the store.
+ */
+function tournamentOf(answer: unknown): Tournament | undefined {
+  const t = oneOf<Tournament>(answer, "tournament");
+  if (!t || t === answer) return t;
+  const view = answer as Partial<TournamentView>;
+  if (view.entry && typeof view.entry === "object" && typeof view.entry._id === "string") keepParticipant({ ...view.entry, tournament: view.entry.tournament ?? t._id });
+  return {
+    ...t,
+    ...(typeof view.registered === "number" ? { participant_count: view.registered } : {}),
+    ...(typeof view.waitlisted === "number" ? { waitlist_count: view.waitlisted } : {}),
+  };
+}
+
 /** Keep a tournament an answer carries; without one, fetch it again */
 async function keptTournament(client: Client, server: string, id: string, answer: unknown): Promise<Tournament> {
-  const t = oneOf<Tournament>(answer, "tournament");
+  const t = tournamentOf(answer);
   if (t) {
     keepTournament(t);
     return t;
@@ -120,7 +140,7 @@ export async function fetchServerTournaments(client: Client, server: string, que
 
 export async function fetchTournament(client: Client, server: string, id: string): Promise<Tournament> {
   const answer = await request<unknown>(client, "GET", one(server, id));
-  const t = oneOf<Tournament>(answer, "tournament");
+  const t = tournamentOf(answer);
   if (!t) throw { type: "NotFound" };
   keepTournament(t);
   // an answer may carry the lists too
@@ -132,7 +152,7 @@ export async function fetchTournament(client: Client, server: string, id: string
 }
 
 export async function createTournament(client: Client, server: string, body: TournamentChanges): Promise<Tournament> {
-  const t = oneOf<Tournament>(await request(client, "POST", base(server), {}, body), "tournament");
+  const t = tournamentOf(await request(client, "POST", base(server), {}, body));
   if (!t) throw { type: "Unknown" };
   keepTournament(t);
   return t;
@@ -204,8 +224,8 @@ export async function fetchParticipants(client: Client, server: string, id: stri
     const last = list[list.length - 1]?._id;
     if (!list.length || !last || last === after) break;
     after = last;
-    // a short page is the last one (any page size the server picks under 100)
-    if (list.length < 50) break;
+    // a short page is the last one (the server sends 100 at a time)
+    if (list.length < 100) break;
   }
   keepParticipants(id, all, !status);
   return all;
@@ -264,8 +284,13 @@ export async function setStream(client: Client, server: string, id: string, matc
 
 export type DiscoverTournamentQuery = { game?: string; region?: TournamentRegion; status?: TournamentStatus; after?: string };
 
+/** Public tournaments on Discover, each with its server's name and icon and the count of places taken */
 export async function discoverTournaments(client: Client, query: DiscoverTournamentQuery = {}): Promise<Tournament[]> {
-  const list = listOf<Tournament>(await request(client, "GET", "/discover/tournaments", { ...query, region: query.region === "All" ? undefined : query.region }), "tournaments");
+  const rows = listOf<DiscoverTournament | Tournament>(await request(client, "GET", "/discover/tournaments", { ...query, region: query.region === "All" ? undefined : query.region }), "tournaments");
+  const list = rows.map((row): Tournament => {
+    if (!("tournament" in row) || !row.tournament || typeof row.tournament !== "object") return row as Tournament;
+    return { ...row.tournament, server_name: row.server_name, server_icon: row.server_icon ?? null, participant_count: row.registered, featured: !!row.featured };
+  });
   for (const t of list) keepTournament(t, true);
   return list;
 }
@@ -277,7 +302,8 @@ export async function discoverSummary(client: Client): Promise<DiscoverSummary> 
 
 export async function profileTournaments(client: Client, user: string, after?: string): Promise<ProfileTournaments> {
   const answer = await request<unknown>(client, "GET", `/users/${encodeURIComponent(user)}/tournaments`, { after });
-  return { entries: listOf(answer, "entries"), trophies: listOf(answer, "trophies") };
+  const ok = (e: ProfileEntry) => !!e && typeof e === "object" && !!e.tournament && typeof e.tournament._id === "string";
+  return { entries: listOf<ProfileEntry>(answer, "entries").filter(ok), trophies: listOf<ProfileEntry>(answer, "trophies").filter(ok) };
 }
 
 // ----- server settings ---------------------------------------------------------
@@ -286,7 +312,7 @@ export async function profileTournaments(client: Client, user: string, after?: s
 export async function fetchSettings(client: Client, server: string): Promise<TournamentSettings | null> {
   const raw = await request<{ tournaments?: TournamentSettings | null; perks?: unknown }>(client, "GET", `/servers/${encodeURIComponent(server)}`);
   const value = raw?.tournaments ?? null;
-  keepPerks(server, raw?.perks ?? null);
+  if (raw && "perks" in raw) keepPerks(server, raw.perks);
   keepSettings(server, value);
   return value;
 }

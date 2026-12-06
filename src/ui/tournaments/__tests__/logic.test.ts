@@ -166,7 +166,7 @@ describe("the editor", () => {
     const body = createBody({ ...good(), format: "GroupsKnockout", checkin: false, finalBestOf: 0, announceChannel: "C1", prize: "  Badge " });
     expect(body).toMatchObject({
       name: "Spring cup",
-      game: { name: "Rocket League" },
+      game_name: "Rocket League",
       format: "GroupsKnockout",
       team_size: 1,
       max_participants: 16,
@@ -181,12 +181,17 @@ describe("the editor", () => {
       no_show_minutes: 10,
     });
     expect(body).not.toHaveProperty("participant_role");
+    // commentary off is "not sent": the API wants 1 or 2 commentators whenever it is
+    expect(body).not.toHaveProperty("commentary");
   });
 
-  it("patches only what changed, and clears a removed channel", () => {
-    const t = { ...createBody(good()), _id: "T", server: "S", creator: "u", referees: [], status: "Registration", created_at: "", announce_channel: "C1", groups: null } as unknown as Tournament;
+  it("patches only what changed, and removes a cleared channel", () => {
+    const t = { ...createBody(good()), game: { name: "Rocket League" }, _id: "T", server: "S", creator: "u", referees: [], status: "Registration", created_at: "", announce_channel: "C1", groups: null } as unknown as Tournament;
     const before = draftOf(t);
-    expect(editBody(before, { ...before, name: "New name", announceChannel: "" })).toEqual({ name: "New name", announce_channel: null });
+    expect(editBody(before, { ...before, name: "New name", announceChannel: "" })).toEqual({ name: "New name", remove: ["AnnounceChannel"] });
+    const commented = { ...before, commentary: true, commentators: ["u1"] };
+    expect(editBody(commented, { ...commented, commentary: false })).toEqual({ remove: ["Commentary"] });
+    expect(editBody(before, commented)).toEqual({ commentary: { enabled: true, commentators: ["u1"] } });
   });
 });
 
