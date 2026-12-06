@@ -14,6 +14,10 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 - Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
 - The "Contact" entry in Settings shows one word in your language instead of a list of all languages.
 
+### Security
+
+- The Android release key is only used for builds of the main branch and release tags, and a release is only built from a commit on main that passed its checks.
+
 ## [26.3.12] - 2026-12-04
 
 ### Added
