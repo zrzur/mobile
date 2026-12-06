@@ -863,6 +863,10 @@ msgstr "一个频道"
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "频道会沿用分类的权限,直到你更改该频道自己的权限。"
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "你看不到的频道"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
 msgstr "清晰准确的描述、至少一项可用功能、处理用户数据时提供隐私政策，以及与其功能相符的权限。"
@@ -3485,6 +3489,10 @@ msgstr "频道：{0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "聊天"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Zrzur Voice 中的聊天"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -11243,6 +11251,10 @@ msgstr "打开设置"
 msgid "Open Steam profile"
 msgstr "打开 Steam 个人资料"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "打开频道"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -13477,6 +13489,10 @@ msgid "Room between cards and inside them."
 msgstr "卡片之间和卡片内部的间距。"
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "房间聊天"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "房间控制"
 
@@ -13491,6 +13507,10 @@ msgstr "房间名称"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "{channelName} 的房间人数上限"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "在此创建的房间使用同一个聊天。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -15758,7 +15778,6 @@ msgstr "文字频道"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "文字频道"
 
@@ -15947,6 +15966,14 @@ msgstr "该频道针对所有人和身份组的专属权限将被移除，改用
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "频道及其分类。"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "通话中所有人看到的聊天：在 Zrzur Voice 中，以及此处房间旁边。选择一个文字频道，让多个房间共用一个聊天。"
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "无法向你显示与此房间关联的聊天。这里显示的是房间自己的消息。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16806,6 +16833,10 @@ msgstr "此房间已锁定。房主可以让你进入。"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "你在房间里时它归你所有,所有人离开后会被删除。"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "此房间的消息"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."

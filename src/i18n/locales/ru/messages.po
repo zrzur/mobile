@@ -863,6 +863,10 @@ msgstr "Канал"
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "Канал использует права категории, пока вы не измените права самого канала."
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "Канал, который вы не видите"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
 msgstr "Понятное и точное описание, хотя бы одна работающая функция, политика конфиденциальности, если он обрабатывает данные пользователей, и права, соответствующие его задачам."
@@ -3485,6 +3489,10 @@ msgstr "Каналы: {0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "Чат"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Чат в Zrzur Voice"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -11243,6 +11251,10 @@ msgstr "Открыть настройки"
 msgid "Open Steam profile"
 msgstr "Открыть профиль Steam"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "Открыть канал"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -13477,6 +13489,10 @@ msgid "Room between cards and inside them."
 msgstr "Отступы между карточками и внутри них."
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "Чат комнаты"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Управление комнатой"
 
@@ -13491,6 +13507,10 @@ msgstr "Название комнаты"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "Размер комнаты {channelName}"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Комнаты, созданные здесь, используют этот же чат."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -15758,7 +15778,6 @@ msgstr "Текстовый канал"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Текстовые каналы"
 
@@ -15947,6 +15966,14 @@ msgstr "Собственные права канала для всех и для
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "Каналы и их категории."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "Чат, который видят все участники звонка: в Zrzur Voice и здесь, рядом с комнатой. Выберите текстовый канал, чтобы у нескольких комнат был один общий чат."
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "Чат, привязанный к этой комнате, вам недоступен. Здесь показаны собственные сообщения комнаты."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16806,6 +16833,10 @@ msgstr "Эта комната закрыта. Её владелец может �
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "Эта комната твоя, пока ты в ней. Она удаляется, когда все ушли."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "Сообщения этой комнаты"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."

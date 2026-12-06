@@ -863,6 +863,10 @@ msgstr "Un salon"
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "Un salon suit les permissions de la catégorie tant que tu ne modifies pas les permissions du salon lui-même."
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "Un salon que tu ne peux pas voir"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
 msgstr "Une description claire et exacte, au moins une fonctionnalité qui marche, une politique de confidentialité s'il traite des données d'utilisateurs, et des permissions adaptées à ce qu'il fait."
@@ -3485,6 +3489,10 @@ msgstr "Salons : {0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "Chat"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Discussion dans Zrzur Voice"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -11243,6 +11251,10 @@ msgstr "Ouvrir les réglages"
 msgid "Open Steam profile"
 msgstr "Ouvrir le profil Steam"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "Ouvrir le salon"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -13477,6 +13489,10 @@ msgid "Room between cards and inside them."
 msgstr "Espace entre les cartes et à l'intérieur."
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "Discussion du salon"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Commandes du salon"
 
@@ -13491,6 +13507,10 @@ msgstr "Nom du salon"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "Taille de la salle de {channelName}"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Les salons créés ici utilisent la même discussion."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -15758,7 +15778,6 @@ msgstr "Salon textuel"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Salons textuels"
 
@@ -15947,6 +15966,14 @@ msgstr "Les permissions propres du salon pour tout le monde et pour les rôles s
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "Les salons et leurs catégories."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "La discussion que voient toutes les personnes de l’appel : dans Zrzur Voice et ici, à côté du salon. Choisis un salon textuel pour partager une même discussion entre plusieurs salons."
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "La discussion liée à ce salon ne peut pas t’être affichée. Voici les messages du salon lui-même."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16806,6 +16833,10 @@ msgstr "Ce salon est verrouillé. Son propriétaire peut te laisser entrer."
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "Ce salon est à toi tant que tu y es. Il est supprimé quand tout le monde est parti."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "Messages de ce salon"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."

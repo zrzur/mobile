@@ -863,6 +863,10 @@ msgstr "Ein Kanal"
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "Ein Kanal folgt den Berechtigungen der Kategorie, bis du Berechtigungen am Kanal selbst änderst."
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "Ein Kanal, den du nicht sehen kannst"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
 msgstr "Eine klare und zutreffende Beschreibung, mindestens eine funktionierende Funktion, eine Datenschutzerklärung bei Nutzerdaten und Berechtigungen, die zur Aufgabe passen."
@@ -3485,6 +3489,10 @@ msgstr "Kanäle: {0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "Chat"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Chat in Zrzur Voice"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -11243,6 +11251,10 @@ msgstr "Einstellungen öffnen"
 msgid "Open Steam profile"
 msgstr "Steam-Profil öffnen"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "Kanal öffnen"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -13477,6 +13489,10 @@ msgid "Room between cards and inside them."
 msgstr "Abstand zwischen und in den Karten."
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "Raum-Chat"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "Raumsteuerung"
 
@@ -13491,6 +13507,10 @@ msgstr "Raumname"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "Raumgröße von {channelName}"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "Räume, die hier entstehen, nutzen denselben Chat."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -15758,7 +15778,6 @@ msgstr "Textkanal"
 
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "Textkanäle"
 
@@ -15947,6 +15966,14 @@ msgstr "Die eigenen Berechtigungen des Kanals für alle und für Rollen werden e
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "Die Kanäle und ihre Kategorien."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "Der Chat, den alle im Anruf sehen: in Zrzur Voice und hier neben dem Raum. Wähle einen Textkanal, damit sich mehrere Räume einen Chat teilen."
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "Der mit diesem Raum verknüpfte Chat kann dir nicht angezeigt werden. Das hier sind die eigenen Nachrichten des Raums."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16806,6 +16833,10 @@ msgstr "Dieser Raum ist gesperrt. Die Person, der er gehört, kann dich hereinla
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "Dieser Raum gehört dir, solange du darin bist. Er wird entfernt, sobald alle gegangen sind."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "Nachrichten dieses Raums"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."
