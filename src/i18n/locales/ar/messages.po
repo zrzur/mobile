@@ -12221,6 +12221,7 @@ msgstr "الحساب الخاص"
 msgid "Private category"
 msgstr "فئة خاصة"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -15779,7 +15780,6 @@ msgstr "نصية"
 msgid "Text channel"
 msgstr "قناة نصية"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Text channels"
 msgstr "القنوات النصية"
@@ -18196,10 +18196,6 @@ msgstr "قناة صوتية"
 msgid "Voice channel settings"
 msgstr "إعدادات القناة الصوتية"
 
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "القنوات الصوتية"
-
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
 msgstr "تعذر الاتصال الصوتي. تحقق من اتصالك وحاول مجددًا."
@@ -19062,7 +19058,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "دون وقت انتهاء، تنتهي الفعالية بعد 12 ساعة من بدئها أو حين ينهيها أحد المشرفين."
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "بلا فئة"
 

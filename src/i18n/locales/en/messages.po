@@ -12221,6 +12221,7 @@ msgstr "Private account"
 msgid "Private category"
 msgstr "Private category"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -15779,7 +15780,6 @@ msgstr "Text"
 msgid "Text channel"
 msgstr "Text channel"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Text channels"
 msgstr "Text channels"
@@ -18196,10 +18196,6 @@ msgstr "Voice channel"
 msgid "Voice channel settings"
 msgstr "Voice channel settings"
 
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "Voice channels"
-
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
 msgstr "Voice connection failed. Check your connection and try again."
@@ -19062,7 +19058,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Without an end time it ends 12 hours after it starts, or when a manager ends it."
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "Without category"
 

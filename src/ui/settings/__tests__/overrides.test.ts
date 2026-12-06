@@ -16,6 +16,7 @@ import {
   isHiddenFrom,
   isPrivate,
   isPrivateCategory,
+  isPrivateChannel,
   leaksOutside,
   listedPeople,
   memberAdd,
@@ -289,5 +290,20 @@ describe("access errors", () => {
     expect(accessErrorKind("CannotGiveMissingPermissions")).toBe("give");
     expect(accessErrorKind("NotFound")).toBe("gone");
     expect(accessErrorKind("Unknown")).toBeUndefined();
+  });
+});
+
+describe("a private channel (web isPrivateChannel, 26.4.0)", () => {
+  const VIEW = 1n << 20n;
+  it("is private when people with no role can't see it", () => {
+    expect(isPrivateChannel(VIEW, { defaultPermissions: { a: 0, d: Number(VIEW) } })).toBe(true);
+    expect(isPrivateChannel(VIEW, { defaultPermissions: { a: 0, d: 0 } })).toBe(false);
+    expect(isPrivateChannel(0n, { defaultPermissions: { a: Number(VIEW), d: 0 } })).toBe(false);
+  });
+
+  it("follows its category when it is synced with one", () => {
+    const category = { default_permissions: { a: 0, d: Number(VIEW) } };
+    expect(isPrivateChannel(VIEW, { syncedCategory: category, defaultPermissions: { a: 0, d: 0 } })).toBe(true);
+    expect(isPrivateChannel(VIEW, { syncedCategory: { default_permissions: null }, defaultPermissions: { a: 0, d: Number(VIEW) } })).toBe(false);
   });
 });

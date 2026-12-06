@@ -12221,6 +12221,7 @@ msgstr "Privates Konto"
 msgid "Private category"
 msgstr "Private Kategorie"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -15779,7 +15780,6 @@ msgstr "Textkanal"
 msgid "Text channel"
 msgstr "Textkanal"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
 msgid "Text channels"
 msgstr "Textkanäle"
@@ -18196,10 +18196,6 @@ msgstr "Sprachkanal"
 msgid "Voice channel settings"
 msgstr "Sprachkanal-Einstellungen"
 
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "Sprachkanäle"
-
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
 msgstr "Sprachverbindung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
@@ -19062,7 +19058,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "Ohne Endzeit endet es 12 Stunden nach dem Beginn oder wenn die Verwaltung es beendet."
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "Ohne Kategorie"
 

@@ -48,7 +48,7 @@ import { alpha } from "@/ui/lobby/lobbyLogic";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 import { channelGlyph } from "@/ui/channelGlyph";
-import { isPrivateCategory } from "@/ui/settings/overrides";
+import { isPrivateCategory, isPrivateChannel } from "@/ui/settings/overrides";
 import { attachRoomMarks, fetchRoomMarks, noteRoomChannels, useRoomMark } from "./roomMarks";
 
 /** The glyph for a channel row (web: SidebarIcon, channelGlyph) */
@@ -105,6 +105,8 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
     // visible but closed to you: read-only text, or a voice room you can't join (web ServerSidebar)
     // a temporary room its owner locked counts too (web canJoinVoice)
     locked: c.isVoice ? !canJoinVoice(c as unknown as RoomChannel, room, selfId) : !c.havePermission("SendMessage"),
+    // hidden from people with no role: the same small lock as a private category's (web ServerSidebar, 26.4.0)
+    hidden: !!c.server && isPrivateChannel(c.server.defaultPermissions ?? 0, c),
     // web ChannelEntry tools: invite and settings, on the open channel (touch) or under the pointer
     canInvite: c.havePermission("InviteOthers"),
     canEdit: (["ManageChannel", "ManagePermissions", "ManageWebhooks"] as const).some((perm) => c.havePermission(perm)),
@@ -171,11 +173,12 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
             ) : (
               <Icon name={glyph} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
             )}
-            {fields.locked ? (
+            {fields.locked || fields.hidden ? (
               // web lockBadge: a small lock cut out of the row on the icon's bottom corner
               <View
+                testID={`channel-${id}-lock`}
                 accessibilityRole="image"
-                accessibilityLabel={fields.voice ? t`You can't join this voice channel` : t`You can read this channel but not send messages`}
+                accessibilityLabel={fields.locked ? (fields.voice ? t`You can't join this voice channel` : t`You can read this channel but not send messages`) : t`Private channel`}
                 style={{
                   position: "absolute",
                   bottom: -3,
@@ -386,8 +389,10 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     };
     for (const cat of parsed) {
       if (cat.id === "default") {
-        push("default-text", t`Text channels`, cat.channels.filter((c) => !c.voice));
-        push("default-voice", t`Voice channels`, cat.channels.filter((c) => c.voice));
+        // channels outside a category sit at the top with no heading, text then voice, and
+        // can't be closed (web ServerSidebar, owner 2026-12-06: a "Text channels" title there was wrong)
+        const loose = [...cat.channels.filter((c) => !c.voice), ...cat.channels.filter((c) => c.voice)];
+        for (const c of q ? loose.filter((c) => foldSearch(c.name).includes(q)) : loose) out.push({ kind: "channel", id: c.id });
       } else {
         push(cat.id, cat.title, cat.channels, cat.private);
       }

@@ -173,6 +173,19 @@ export function isPrivateCategory(serverDefault: bigint, category: { default_per
   return isPrivate(serverDefault, pair(category.default_permissions));
 }
 
+/**
+ * A channel people with no role cannot see (web category.ts
+ * isPrivateChannel): its own @everyone override, or its category's when it
+ * follows the category's permissions
+ */
+export function isPrivateChannel(
+  serverDefault: bigint | number,
+  channel: { syncedCategory?: { default_permissions?: RawPair | null } | unknown; defaultPermissions?: RawPair | null },
+): boolean {
+  const synced = channel.syncedCategory as { default_permissions?: RawPair | null } | undefined;
+  return isPrivate(BigInt(serverDefault), pair(synced ? synced.default_permissions : channel.defaultPermissions));
+}
+
 /** A channel with its own permissions that people with no role can see */
 export function openToEveryone(serverDefault: bigint, channelDefault?: Pair): boolean {
   return sees(serverDefault, channelDefault ?? NONE);
