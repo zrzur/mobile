@@ -334,3 +334,38 @@ export function leadIconOnly(natural: number, others: number, room: number) {
   if (!(natural > 0) || !(room > 0)) return false;
   return natural + others * (44 + 8) > room;
 }
+
+/**
+ * Whether this profile is kept from the person looking (web privateProfile
+ * profileLocked): a private account, or a profile shown to fewer people,
+ * seen by someone outside them. Then only the plain picture, the name and
+ * the username show.
+ */
+export function profileLocked(self: boolean, profile: { private?: boolean } | null | undefined): boolean {
+  return !self && !!profile?.private;
+}
+
+/**
+ * The parts of a locked profile that still show (web 26.4.0, owner
+ * 2026-12-06: "like Discord's private profile, nothing else shows"): no
+ * online dot, status, badges, pronouns, profile colours, name style,
+ * effect or decoration. The server already leaves out the profile itself.
+ */
+export function plainFacts<F extends { presence?: string; status: string; statusCustom?: string; badges: number; pronouns?: string; theme?: string[]; font?: string; colours?: string[]; effect?: string; profileEffect?: string; profileEffectFile?: string; decoration?: string; decorationFile?: string }>(f: F): F {
+  return {
+    ...f,
+    presence: undefined,
+    status: "",
+    statusCustom: undefined,
+    badges: 0,
+    pronouns: undefined,
+    theme: undefined,
+    font: undefined,
+    colours: undefined,
+    effect: undefined,
+    profileEffect: undefined,
+    profileEffectFile: undefined,
+    decoration: undefined,
+    decorationFile: undefined,
+  };
+}

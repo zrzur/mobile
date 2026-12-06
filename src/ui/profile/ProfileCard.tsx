@@ -24,6 +24,7 @@ import { FADE_MS, MOTION_MS, useReduceMotion } from "@/ui/kit/motion";
 
 import { usePublicBot } from "./BotSections";
 import { useFullProfile, useTargetMember, useTargetUser } from "./data";
+import { plainFacts, profileLocked } from "./logic";
 import { EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, useInk, useProfileInkFor } from "./parts";
 import { useDesignMotion, ProfileEffect, useEffectUrl } from "./ProfileFrame";
 import { ProfileBody } from "./ProfileSections";
@@ -116,9 +117,12 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
   const { t } = useLingui();
   const user = useTargetUser(userId);
   const member = useTargetMember(serverId, userId);
-  const f = useProfileFacts(user);
+  const facts = useProfileFacts(user);
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
+  // a private profile: the plain picture, the name and the username only (web profileLocked)
+  const locked = !!facts && profileLocked(facts.self, profile.data);
+  const f = facts && locked ? plainFacts(facts) : facts;
   const ink = useProfileInkFor(f?.theme);
   const effect = useEffectUrl(f?.profileEffect, f?.profileEffectFile);
   const { bot: publicBot } = usePublicBot(f?.bot && !f.self ? userId : undefined);
@@ -157,9 +161,9 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
       <View testID={ink.themed ? "profile-themed" : undefined} style={{ flexShrink: 1, backgroundColor: ink.surface }}>
         <ProfileBackdrop />
         <ScrollView style={{ flexGrow: 0 }} bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-          <CardHeader user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} userId={userId} serverId={serverId} />
+          <CardHeader user={user} member={member} f={f} bannerURL={locked ? undefined : profile.data?.bannerURL} userId={userId} serverId={serverId} />
           <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: INSET, paddingBottom: INSET }}>
-            <Identity f={f} memberName={mf?.name} memberPronouns={mf?.pronouns} card onOpenFull={openFull} />
+            <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} card onOpenFull={openFull} />
             {/* a bot's main action, under the name (web Profile.Actions compact) */}
             {publicBot ? <Button testID="profile-add-bot" size="md" label={t`Add bot`} icon="plus" fill onPress={addBot} /> : null}
             <ProfileBody card user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={closeProfile} onRetry={profile.reload} />

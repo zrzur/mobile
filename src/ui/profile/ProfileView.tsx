@@ -20,7 +20,7 @@ import { nameFontStyle } from "@/ui/settings/user/profile-look";
 
 import { useFullProfile, useTargetMember, useTargetUser, useTargetUserLoad } from "./data";
 import { customStatusEmoji, StatusText } from "./StatusText";
-import { actionsRoom, leadIconOnly, nameRowBadges, profileBadgeIds, statusLine } from "./logic";
+import { actionsRoom, leadIconOnly, nameRowBadges, plainFacts, profileBadgeIds, profileLocked, statusLine } from "./logic";
 import { BadgeMark, BotLabel, EdgeButton, Gradient, InkProvider, ProfileAvatar, ProfileBackdrop, ProfileButton, useInk, useProfileInkFor } from "./parts";
 import { ProfileBody } from "./ProfileSections";
 import { usePublicBot } from "./BotSections";
@@ -565,16 +565,19 @@ export function ProfileView({
 }) {
   const { user, gone } = useTargetUserLoad(userId);
   const member = useTargetMember(serverId, userId);
-  const f = useProfileFacts(user);
+  const facts = useProfileFacts(user);
   const mf = useFields(member, (m) => ({ name: m.displayName, pronouns: m.pronouns }));
   const profile = useFullProfile(userId, !!user);
+  // a private profile: the plain picture, the name and the username only (web profileLocked)
+  const locked = !!facts && profileLocked(facts.self, profile.data);
+  const f = facts && locked ? plainFacts(facts) : facts;
   const ink = useProfileInkFor(f?.theme);
   // a frame stands the profile in from the edges as a card, drawn round it (web UserProfile
   // data-framed). Wide screens only: on a phone the profile fills its sheet in the card's
   // colour, without the frame's art (owner, 2026-12-01)
   const wideLayout = useWide();
   const anyFrame = useProfileFrame(userId);
-  const frame = wideLayout ? anyFrame : undefined;
+  const frame = wideLayout && !locked ? anyFrame : undefined;
   const card = frame ? framedCardWidth(width) : width;
   const room = frameRoom(frame?.frame, card);
   // 3:1 of the screen's width on a phone, even in a framed card (web
@@ -621,9 +624,9 @@ export function ProfileView({
   };
   return surface(
     <>
-      <Header user={user} member={member} f={f} bannerURL={profile.data?.bannerURL} width={card} bannerHeight={bannerHeight} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
+      <Header user={user} member={member} f={f} bannerURL={locked ? undefined : profile.data?.bannerURL} width={card} bannerHeight={bannerHeight} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
       <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: 16, paddingBottom: 12 }}>
-        <Identity f={f} memberName={mf?.name} memberPronouns={mf?.pronouns} />
+        <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} />
         <ProfileBody user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={onLeave} onRetry={profile.reload} />
       </View>
       <View testID="profile-full-foot" style={{ gap: 8, paddingTop: 12, paddingHorizontal: 16, paddingBottom: 16, borderTopWidth: 1, borderTopColor: ink.line }}>
