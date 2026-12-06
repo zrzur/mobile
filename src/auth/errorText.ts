@@ -180,6 +180,12 @@ export function errorText(i18n: I18n, error: AuthError): string {
     const named = BY_PERMISSION[error.body.permission as keyof typeof BY_PERMISSION];
     if (named) return i18n._(named);
   }
+  // proposal 0007: a level-3 perk the server does not have (yet)
+  if (error.type === "LevelRequired") {
+    const level = typeof error.body.level === "number" ? error.body.level : 3;
+    return i18n._(msg`This needs a Level ${level} server. Wings on the website unlock it; everything saved stays as it is.`);
+  }
+  if (error.type === "TournamentsDisabled") return i18n._(msg`Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
   const known = BY_TYPE[error.type as keyof typeof BY_TYPE];
