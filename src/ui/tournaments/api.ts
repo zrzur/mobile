@@ -1,0 +1,295 @@
+/**
+ * The tournament routes (proposal 0006, "API"). The SDK's API drops query
+ * parameters of routes missing from its route table, so the requests are
+ * built here with the same base address and session headers (as Discover's
+ * are). Every answer is kept in the store; a failure throws the server's
+ * error body, which `describeError` reads like any other.
+ */
+import type { Client } from "@zrzur/sdk/solid";
+
+import { queryString } from "@/ui/discover/logic";
+import { keepPerks } from "@/ui/server/perks";
+
+import {
+  keepMatch,
+  keepMatches,
+  keepParticipant,
+  keepParticipants,
+  keepServerList,
+  keepSettings,
+  keepTournament,
+  getParticipants,
+  patchParticipant,
+} from "./store";
+import type {
+  DiscoverSummary,
+  Match,
+  Participant,
+  ProfileTournaments,
+  StateChange,
+  Tournament,
+  TournamentChanges,
+  TournamentLogEntry,
+  TournamentRegion,
+  TournamentSettings,
+  TournamentStatus,
+} from "./types";
+
+type RawApi = { baseURL: string; config: { headers?: Record<string, string> } };
+type Query = Record<string, string | number | boolean | undefined>;
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+export async function request<T>(client: Client, method: Method, path: string, query: Query = {}, body?: unknown): Promise<T> {
+  const api = client.api as unknown as RawApi;
+  const response = await fetch(`${api.baseURL}${path}${queryString(query as never)}`, {
+    method,
+    headers: { ...(api.config.headers ?? {}), ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  const text = await response.text();
+  if (!response.ok) {
+    let parsed: unknown = text;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      // not JSON: the plain text stays the error
+    }
+    throw typeof parsed === "object" && parsed ? { ...(parsed as object), status: response.status } : { type: response.status === 404 ? "NotFound" : "Unknown", status: response.status, error: text };
+  }
+  return (text ? JSON.parse(text) : undefined) as T;
+}
+
+/** A list answer: the array itself, or `{ <name>: [...] }` */
+function listOf<T>(answer: unknown, name: string): T[] {
+  if (Array.isArray(answer)) return answer as T[];
+  const inner = answer && typeof answer === "object" ? (answer as Record<string, unknown>)[name] : undefined;
+  return Array.isArray(inner) ? (inner as T[]) : [];
+}
+
+/** One object answer: itself, or `{ <name>: {...} }` */
+function oneOf<T extends { _id: string }>(answer: unknown, name: string): T | undefined {
+  if (!answer || typeof answer !== "object") return undefined;
+  if (typeof (answer as { _id?: unknown })._id === "string") return answer as T;
+  const inner = (answer as Record<string, unknown>)[name];
+  return inner && typeof inner === "object" && typeof (inner as { _id?: unknown })._id === "string" ? (inner as T) : undefined;
+}
+
+const base = (server: string) => `/servers/${encodeURIComponent(server)}/tournaments`;
+const one = (server: string, t: string) => `${base(server)}/${encodeURIComponent(t)}`;
+
+/** Keep a tournament an answer carries; without one, fetch it again */
+async function keptTournament(client: Client, server: string, id: string, answer: unknown): Promise<Tournament> {
+  const t = oneOf<Tournament>(answer, "tournament");
+  if (t) {
+    keepTournament(t);
+    return t;
+  }
+  return fetchTournament(client, server, id);
+}
+
+/** Keep a participant an answer carries; without one, fetch the list again */
+async function keptParticipant(client: Client, server: string, tournament: string, answer: unknown): Promise<Participant | undefined> {
+  const p = oneOf<Participant>(answer, "participant");
+  if (p) {
+    keepParticipant({ ...p, tournament: p.tournament ?? tournament });
+    return p;
+  }
+  await fetchParticipants(client, server, tournament);
+  return undefined;
+}
+
+async function keptMatch(client: Client, server: string, tournament: string, answer: unknown): Promise<Match | undefined> {
+  const m = oneOf<Match>(answer, "match");
+  if (m) {
+    keepMatch({ ...m, tournament: m.tournament ?? tournament });
+    return m;
+  }
+  await fetchMatches(client, server, tournament);
+  return undefined;
+}
+
+// ----- tournaments -----------------------------------------------------------
+
+/** A server's tournaments (`status`: one list; `before`: older pages) */
+export async function fetchServerTournaments(client: Client, server: string, query: { status?: TournamentStatus; before?: string } = {}): Promise<Tournament[]> {
+  const list = listOf<Tournament>(await request(client, "GET", base(server), query), "tournaments");
+  if (query.before) for (const t of list) keepTournament(t);
+  else keepServerList(server, list, query.status ? [query.status] : undefined);
+  return list;
+}
+
+export async function fetchTournament(client: Client, server: string, id: string): Promise<Tournament> {
+  const answer = await request<unknown>(client, "GET", one(server, id));
+  const t = oneOf<Tournament>(answer, "tournament");
+  if (!t) throw { type: "NotFound" };
+  keepTournament(t);
+  // an answer may carry the lists too
+  const ps = listOf<Participant>(answer, "participants");
+  if (ps.length) keepParticipants(id, ps, true);
+  const ms = listOf<Match>(answer, "matches");
+  if (ms.length) keepMatches(id, ms);
+  return t;
+}
+
+export async function createTournament(client: Client, server: string, body: TournamentChanges): Promise<Tournament> {
+  const t = oneOf<Tournament>(await request(client, "POST", base(server), {}, body), "tournament");
+  if (!t) throw { type: "Unknown" };
+  keepTournament(t);
+  return t;
+}
+
+export async function editTournament(client: Client, server: string, id: string, body: TournamentChanges): Promise<Tournament> {
+  return keptTournament(client, server, id, await request(client, "PATCH", one(server, id), {}, body));
+}
+
+/** Open registration, open check-in, start, finish or cancel by hand */
+export async function changeState(client: Client, server: string, id: string, to: StateChange): Promise<Tournament> {
+  return keptTournament(client, server, id, await request(client, "POST", `${one(server, id)}/state`, {}, { to }));
+}
+
+export async function setReferees(client: Client, server: string, id: string, referees: string[]): Promise<Tournament> {
+  return keptTournament(client, server, id, await request(client, "PUT", `${one(server, id)}/referees`, {}, { referees }));
+}
+
+export async function fetchLog(client: Client, server: string, id: string): Promise<TournamentLogEntry[]> {
+  return listOf<TournamentLogEntry>(await request(client, "GET", `${one(server, id)}/log`), "log");
+}
+
+// ----- taking part -----------------------------------------------------------
+
+/** Sign up alone, or with `teamName` as the captain of a new team */
+export async function register(client: Client, server: string, id: string, teamName?: string): Promise<Participant | undefined> {
+  const name = teamName?.trim();
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/register`, {}, name ? { team_name: name } : undefined));
+}
+
+/** Withdraw your entry (a captain withdraws the team) */
+export async function withdraw(client: Client, server: string, id: string, entry?: string): Promise<void> {
+  const answer = await request<unknown>(client, "DELETE", `${one(server, id)}/register`);
+  const p = oneOf<Participant>(answer, "participant");
+  if (p) keepParticipant({ ...p, tournament: p.tournament ?? id });
+  else if (entry) patchParticipant(id, entry, { status: "Withdrawn" });
+  // a withdrawal moves the first on the waiting list in: the list is fetched again
+  await fetchParticipants(client, server, id).catch(() => undefined);
+}
+
+export async function inviteToTeam(client: Client, server: string, id: string, team: string, user: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/invite`, {}, { user }));
+}
+
+export async function acceptInvite(client: Client, server: string, id: string, team: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/accept`));
+}
+
+export async function leaveTeam(client: Client, server: string, id: string, team: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/leave`));
+}
+
+export async function checkIn(client: Client, server: string, id: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/checkin`));
+}
+
+/** Every participant, page by page (`after` the last one) */
+export async function fetchParticipants(client: Client, server: string, id: string, status?: Participant["status"]): Promise<Participant[]> {
+  const all: Participant[] = [];
+  let after: string | undefined;
+  for (let page = 0; page < 30; page++) {
+    const list = listOf<Participant>(await request(client, "GET", `${one(server, id)}/participants`, { status, after }), "participants");
+    all.push(...list);
+    const last = list[list.length - 1]?._id;
+    if (!list.length || !last || last === after) break;
+    after = last;
+    // a short page is the last one (any page size the server picks under 100)
+    if (list.length < 50) break;
+  }
+  keepParticipants(id, all, !status);
+  return all;
+}
+
+export async function approve(client: Client, server: string, id: string, participant: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/participants/${encodeURIComponent(participant)}/approve`));
+}
+
+export async function reject(client: Client, server: string, id: string, participant: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/participants/${encodeURIComponent(participant)}/reject`));
+}
+
+export async function disqualify(client: Client, server: string, id: string, participant: string, reason: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/participants/${encodeURIComponent(participant)}/disqualify`, {}, { reason: reason.trim() }));
+}
+
+/** The organiser's seeding: participant ids, first seed first */
+export async function setSeeds(client: Client, server: string, id: string, order: string[]): Promise<void> {
+  await request(client, "PUT", `${one(server, id)}/seeds`, {}, { order });
+  order.forEach((pid, i) => {
+    if (getParticipants(id).some((p) => p._id === pid)) patchParticipant(id, pid, { seed: i + 1 });
+  });
+}
+
+// ----- matches -----------------------------------------------------------------
+
+export async function fetchMatches(client: Client, server: string, id: string): Promise<Match[]> {
+  const list = listOf<Match>(await request(client, "GET", `${one(server, id)}/matches`), "matches").map((m) => ({ ...m, tournament: m.tournament ?? id }));
+  keepMatches(id, list);
+  return list;
+}
+
+const matchPath = (server: string, id: string, match: string) => `${one(server, id)}/matches/${encodeURIComponent(match)}`;
+
+/** Say your side is here (no-show check) */
+export async function markReady(client: Client, server: string, id: string, match: string) {
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/ready`));
+}
+
+export async function reportScore(client: Client, server: string, id: string, match: string, score: { score_a: number; score_b: number; evidence?: string[] }) {
+  const body = score.evidence?.length ? score : { score_a: score.score_a, score_b: score.score_b };
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/report`, {}, body));
+}
+
+/** Referees and organisers: set the result (logged with the reason) */
+export async function resolveMatch(client: Client, server: string, id: string, match: string, result: { score_a: number; score_b: number; winner: string; reason: string }) {
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/resolve`, {}, { ...result, reason: result.reason.trim() }));
+}
+
+export async function setStream(client: Client, server: string, id: string, match: string, url: string) {
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/stream`, {}, { url: url.trim() }));
+}
+
+// ----- Discover and profiles ---------------------------------------------------
+
+export type DiscoverTournamentQuery = { game?: string; region?: TournamentRegion; status?: TournamentStatus; after?: string };
+
+export async function discoverTournaments(client: Client, query: DiscoverTournamentQuery = {}): Promise<Tournament[]> {
+  const list = listOf<Tournament>(await request(client, "GET", "/discover/tournaments", { ...query, region: query.region === "All" ? undefined : query.region }), "tournaments");
+  for (const t of list) keepTournament(t, true);
+  return list;
+}
+
+export async function discoverSummary(client: Client): Promise<DiscoverSummary> {
+  const s = await request<Partial<DiscoverSummary>>(client, "GET", "/discover/tournaments/summary");
+  return { starting_today: Number(s?.starting_today ?? 0), open_registration: Number(s?.open_registration ?? 0), live_now: Number(s?.live_now ?? 0) };
+}
+
+export async function profileTournaments(client: Client, user: string, after?: string): Promise<ProfileTournaments> {
+  const answer = await request<unknown>(client, "GET", `/users/${encodeURIComponent(user)}/tournaments`, { after });
+  return { entries: listOf(answer, "entries"), trophies: listOf(answer, "trophies") };
+}
+
+// ----- server settings ---------------------------------------------------------
+
+/** The server's tournament settings (the SDK does not keep them) */
+export async function fetchSettings(client: Client, server: string): Promise<TournamentSettings | null> {
+  const raw = await request<{ tournaments?: TournamentSettings | null; perks?: unknown }>(client, "GET", `/servers/${encodeURIComponent(server)}`);
+  const value = raw?.tournaments ?? null;
+  keepPerks(server, raw?.perks ?? null);
+  keepSettings(server, value);
+  return value;
+}
+
+export async function saveSettings(client: Client, server: string, tournaments: TournamentSettings): Promise<TournamentSettings> {
+  const answer = await request<{ tournaments?: TournamentSettings | null } | undefined>(client, "PATCH", `/servers/${encodeURIComponent(server)}`, {}, { tournaments });
+  const value = answer && "tournaments" in answer && answer.tournaments ? answer.tournaments : tournaments;
+  keepSettings(server, value);
+  return value;
+}
+
