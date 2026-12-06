@@ -12,6 +12,7 @@ import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { openEvent } from "@/ui/events/EventCard";
+import { openMatch, openTournament } from "@/ui/tournaments/parts";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
 import { Icon, type IconName } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
@@ -21,6 +22,7 @@ import { openUserMenu, useOpenProfile } from "@/ui/profile/store";
 import { callDuration, callLine } from "./callMessage";
 import { glueEnd, isolate, lineDescent, lineFor, NBSP } from "./inlineRun";
 import { MessageContent } from "./MessageContent";
+import { type TournamentLine, tournamentLine } from "./tournamentLine";
 import { usePollEndedText } from "./rich";
 import { radius } from "@/theme/tokens";
 
@@ -196,6 +198,15 @@ export function systemMark(type: string, server: boolean, missed = false): { ico
       return { icon: "list-checks", tone: "accent" };
     case "automod_alert":
       return { icon: "shield-check", tone: "warning" };
+    case "tournament_registration_open":
+      return { icon: "game-controller", tone: "accent" };
+    case "tournament_started":
+    case "tournament_match_ready":
+      return { icon: "game-controller", tone: "live" };
+    case "tournament_match_result":
+      return { icon: "flag", tone: "accent" };
+    case "tournament_champion":
+      return { icon: "crown", tone: "warning" };
     case "text":
       return { icon: "chat-circle", tone: "muted" };
     default:
@@ -259,6 +270,48 @@ function RaidAlert(props: { joins: number; minutes: number; serverId?: string })
   );
 }
 
+/** A tournament's announcement: the tournament's name is a link to it (a match line: to the match) */
+function TournamentSentence({ line, serverId }: { line: TournamentLine; serverId: string }) {
+  const { palette } = useTheme();
+  const { i18n } = useLingui();
+  const bold = { fontFamily: fontFamily(i18n.locale, "bold") };
+  const name = (
+    <Text testID="system-tournament-link" style={{ color: palette.link }} accessibilityRole="link" onPress={() => openTournament(serverId, line.id)}>
+      {isolate(line.name)}
+    </Text>
+  );
+  const matchLink = (label: React.ReactNode) =>
+    line.matchId ? (
+      <Text style={{ color: palette.link }} accessibilityRole="link" onPress={() => openMatch(serverId, line.id, line.matchId as string)}>
+        {label}
+      </Text>
+    ) : (
+      label
+    );
+  switch (line.type) {
+    case "tournament_registration_open":
+      return <Trans>Registration for {name} is open.</Trans>;
+    case "tournament_started":
+      return <Trans>{name} has started. Good luck to everyone!</Trans>;
+    case "tournament_match_ready": {
+      const here = matchLink(<Trans>Your match</Trans>);
+      return <Trans>{here} in {name} is ready. Say you are here on the match page.</Trans>;
+    }
+    case "tournament_match_result": {
+      const winner = <Text style={bold}>{isolate(line.winner ?? "…")}</Text>;
+      const loser = <Text style={bold}>{isolate(line.loser ?? "…")}</Text>;
+      const score = matchLink(`${line.scoreWinner ?? 0}–${line.scoreLoser ?? 0}`);
+      return <Trans>{winner} beat {loser} {score} in {name}.</Trans>;
+    }
+    case "tournament_champion": {
+      const champion = <Text style={bold}>{isolate(line.champion ?? "…")}</Text>;
+      return <Trans>{champion} won {name}!</Trans>;
+    }
+    default:
+      return name;
+  }
+}
+
 type SysUser = { displayName?: string; username?: string; avatarURL?: string; bot?: unknown };
 
 type SysFields = {
@@ -316,10 +369,13 @@ export function SystemLine({ message, selfId, serverId, onJump }: { message: Mes
             )
           : undefined;
       const flagged = s?.type === "automod_alert" && s.channelId ? client.channels.get(s.channelId) : undefined;
+      // tournament lines are newer than the SDK (it turns them into text): read the API's own object
+      const tournament = typeof raw?.type === "string" && raw.type.startsWith("tournament_") ? tournamentLine(raw) : undefined;
       return {
         server: !!m.channel?.serverId,
         serverId: m.channel?.serverId,
-        type: s?.type ?? "text",
+        type: tournament?.type ?? s?.type ?? "text",
+        tournament,
         user: who(s?.user),
         userId: s?.userId,
         userAvatar: s?.user?.avatarURL,
@@ -477,6 +533,13 @@ export function SystemLine({ message, selfId, serverId, onJump }: { message: Mes
     }
     case "poll_ended":
       line = <PollEndedText question={fields.question} winners={fields.winners} votes={fields.votes} total={fields.total} />;
+      break;
+    case "tournament_registration_open":
+    case "tournament_started":
+    case "tournament_match_result":
+    case "tournament_champion":
+    case "tournament_match_ready":
+      if (fields.tournament && sid) line = <TournamentSentence line={fields.tournament} serverId={sid} />;
       break;
     case "raid_alert":
       block = <RaidAlert joins={fields.joins} minutes={fields.minutes} serverId={sid} />;
