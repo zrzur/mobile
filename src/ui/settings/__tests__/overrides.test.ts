@@ -256,9 +256,10 @@ describe("channel form", () => {
     expect(channelChanges(initial, { ...initial, slowmode: 5 }, { voice: true, roomMaker: false })).toEqual({ remove: [] });
   });
 
-  it("clamps the user limit to 0–50", () => {
+  it("clamps the user limit to 0–99, the server's cap", () => {
     expect(clampUserLimit(-3)).toBe(0);
-    expect(clampUserLimit(99)).toBe(50);
+    expect(clampUserLimit(99)).toBe(99);
+    expect(clampUserLimit(150)).toBe(99);
     expect(clampUserLimit(7.4)).toBe(7);
     expect(clampUserLimit(NaN)).toBe(0);
   });

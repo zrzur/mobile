@@ -125,6 +125,11 @@ msgstr "{0}条新的提及消息"
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, other {已有 # 人使用过这个设计。}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, other {# 人}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "已选择 {0} / {1}"
 msgid "{0} of {1} waiting."
 msgstr "{1} 个中有 {0} 个待处理。"
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} 人"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "{0} 人在这里"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "{1} 分钟内有 {0} 人加入，这可能是一次突袭。"
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} 人"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -454,17 +449,13 @@ msgstr "剩余 {min} 分钟"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, other {# 天}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, other {# 人}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, other {最近 # 条消息}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} 人"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} 人"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -2926,6 +2917,7 @@ msgid "Call ended"
 msgstr "通话已结束"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "通话"
 
@@ -4228,7 +4220,7 @@ msgstr "持续性：频道依赖一次爆火的上传，而非持续创作。"
 
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Contact"
-msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
+msgstr "联系我们"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -5345,6 +5337,7 @@ msgid "Discard recording"
 msgstr "放弃录音"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
@@ -15401,7 +15394,7 @@ msgstr "甜蜜冲刺"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Suggest a feature or send feedback"
-msgstr {"es": "Sugerir una función o enviar comentarios", "fr": "Suggérer une fonctionnalité ou envoyer un avis", "ru": "Предложить функцию или оставить отзыв", "zh-Hans": "建议功能或发送反馈"}
+msgstr "es\": \"Sugerir una función o enviar comentarios\", \"fr\": \"Suggérer une fonctionnalité ou envoyer un avis\", \"ru\": \"Предложить функцию или оставить отзыв\", \"zh-Hans\": \"建议功能或发送反馈"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -18962,7 +18955,7 @@ msgstr "联系客服"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
-msgstr {"es": "Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.", "fr": "Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.", "ru": "Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».", "zh-Hans": "写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"}
+msgstr "es\": \"Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.\", \"fr\": \"Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.\", \"ru\": \"Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».\", \"zh-Hans\": \"写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

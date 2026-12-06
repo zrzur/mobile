@@ -340,8 +340,9 @@ export function accessErrorKind(type: string | undefined): AccessErrorKind | und
 /** Slowmode values offered (seconds) */
 export const SLOWMODE = [0, 5, 10, 30, 60, 300, 600, 1800, 3600, 7200, 21600];
 
-/** Highest user limit of a voice channel (0 = no limit) */
-export const USER_LIMIT_MAX = 50;
+/** Highest user limit of a voice channel (0 = no limit): the server's cap,
+ * as `ROOM_LIMIT_MAX` in voice/logic.ts */
+export const USER_LIMIT_MAX = 99;
 
 export function clampUserLimit(n: number): number {
   if (!Number.isFinite(n)) return 0;

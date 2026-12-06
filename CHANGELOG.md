@@ -4,6 +4,11 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+
+- Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
+- The "Contact" entry in Settings shows one word in your language instead of a list of all languages.
+
 ## [26.3.12] - 2026-12-04
 
 ### Added

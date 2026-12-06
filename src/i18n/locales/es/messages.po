@@ -125,6 +125,11 @@ msgstr "{0, plural, one {# nueva mención} other {# nuevas menciones}}"
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, one {# persona ha usado este diseño.} other {# personas han usado este diseño.}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, one {# persona} other {# personas}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "{0} de {1} seleccionados"
 msgid "{0} of {1} waiting."
 msgstr "{0} de {1} pendientes."
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} personas"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "{0} personas están aquí"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "{0} personas se unieron en {1} min. Podría ser un ataque de raid."
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} persona"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -454,17 +449,13 @@ msgstr "Quedan {min} min"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, one {# día} other {# días}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, one {# persona} other {# personas}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, one {Último # mensaje} other {Últimos # mensajes}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} personas"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} persona"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -2926,6 +2917,7 @@ msgid "Call ended"
 msgstr "Llamada finalizada"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "Llamadas"
 
@@ -4228,7 +4220,7 @@ msgstr "Constancia: el canal depende de un único vídeo viral y no de un trabaj
 
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Contact"
-msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
+msgstr "Contacto"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -5345,6 +5337,7 @@ msgid "Discard recording"
 msgstr "Descartar grabación"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
@@ -15401,7 +15394,7 @@ msgstr "Subidón de azúcar"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Suggest a feature or send feedback"
-msgstr {"es": "Sugerir una función o enviar comentarios", "fr": "Suggérer une fonctionnalité ou envoyer un avis", "ru": "Предложить функцию или оставить отзыв", "zh-Hans": "建议功能或发送反馈"}
+msgstr "es\": \"Sugerir una función o enviar comentarios\", \"fr\": \"Suggérer une fonctionnalité ou envoyer un avis\", \"ru\": \"Предложить функцию или оставить отзыв\", \"zh-Hans\": \"建议功能或发送反馈"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -18962,7 +18955,7 @@ msgstr "Escribir a soporte"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
-msgstr {"es": "Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.", "fr": "Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.", "ru": "Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».", "zh-Hans": "写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"}
+msgstr "es\": \"Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.\", \"fr\": \"Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.\", \"ru\": \"Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».\", \"zh-Hans\": \"写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."

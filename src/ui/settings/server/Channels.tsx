@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { plural } from "@lingui/core/macro";
 import type { Channel, Server } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
@@ -25,7 +26,8 @@ import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
 
 const SLOWMODE = [0, 5, 10, 30, 60, 300, 600, 1800, 3600, 7200, 21600];
-const ROOM = [0, 2, 3, 4, 5, 8, 10, 15, 20, 25];
+/** room sizes offered; the current one is added when it is not here */
+const ROOM = [0, 2, 3, 4, 5, 8, 10, 15, 20, 25, 50, 75, 99];
 
 function duration(seconds: number, locale: string) {
   const unit = seconds >= 3600 ? "hour" : seconds >= 60 ? "minute" : "second";
@@ -56,9 +58,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
   const choice = f.voice
     ? f.max === 0
       ? t`No limit`
-      : f.max === 1
-        ? t`${f.max} person`
-        : t`${f.max} people`
+      : t`${plural(f.max, { one: "# person", other: "# people" })}`
     : f.slowmode === 0
       ? t`Slow mode off`
       : t`Slow mode: ${duration(f.slowmode, i18n.locale)}`;
@@ -92,8 +92,12 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
           title={t`Room size of ${channelName}`}
           value={f.max}
           onClose={() => setPicker(false)}
-          onPick={(v) => void channel.edit({ voice: { max_users: v || null } } as never).catch(() => {})}
-          options={ROOM.map((n) => ({ value: n, label: n === 0 ? t`No limit` : n === 1 ? t`${n} person` : t`${n} people` }))}
+          // 0 takes the limit away (null would mean "no change")
+          onPick={(v) => void channel.edit({ voice: { max_users: v } } as never).catch(() => {})}
+          options={(ROOM.includes(f.max) ? ROOM : [...ROOM, f.max].sort((a, b) => a - b)).map((n) => ({
+            value: n,
+            label: n === 0 ? t`No limit` : t`${plural(n, { one: "# person", other: "# people" })}`,
+          }))}
         />
       ) : (
         <PickerSheet

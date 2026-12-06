@@ -125,6 +125,11 @@ msgstr "{0, plural, one {# new mention} other {# new mentions}}"
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, one {# person} other {# people}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "{0} of {1} selected"
 msgid "{0} of {1} waiting."
 msgstr "{0} of {1} waiting."
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} people"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "{0} people are here"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "{0} people joined within {1} min. This can be a raid."
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} person"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -454,17 +449,13 @@ msgstr "{min} min left"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, one {# day} other {# days}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, one {# person} other {# people}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, one {Last # message} other {Last # messages}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} people"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} person"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -2926,6 +2917,7 @@ msgid "Call ended"
 msgstr "Call ended"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "Calls"
 
@@ -5345,6 +5337,7 @@ msgid "Discard recording"
 msgstr "Discard recording"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"

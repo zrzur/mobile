@@ -125,6 +125,11 @@ msgstr "{0, plural, zero {لا إشارات جديدة} one {إشارة جديد
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, zero {لم يستخدم أحد هذا التصميم.} one {استخدم شخص واحد هذا التصميم.} two {استخدم شخصان هذا التصميم.} few {استخدم # أشخاص هذا التصميم.} many {استخدم # شخصًا هذا التصميم.} other {استخدم # شخص هذا التصميم.}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "تم اختيار {0} من {1}"
 msgid "{0} of {1} waiting."
 msgstr "{0} من {1} بالانتظار."
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} أشخاص"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "عدد الموجودين: {0}"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "انضم {0} أشخاص خلال {1} دقيقة. قد يكون هذا هجومًا منسَّقًا."
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} شخص"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -454,17 +449,13 @@ msgstr "متبقٍ {min} دقيقة"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, zero {# أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, zero {آخر # رسالة} one {آخر رسالة} two {آخر رسالتين} few {آخر # رسائل} many {آخر # رسالة} other {آخر # رسالة}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} أشخاص"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} شخص"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -2926,6 +2917,7 @@ msgid "Call ended"
 msgstr "انتهت المكالمة"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "المكالمات"
 
@@ -4228,7 +4220,7 @@ msgstr "الاستمرارية: تعتمد القناة على عمل واحد �
 
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Contact"
-msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
+msgstr "التواصل"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -5345,6 +5337,7 @@ msgid "Discard recording"
 msgstr "حذف التسجيل"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
