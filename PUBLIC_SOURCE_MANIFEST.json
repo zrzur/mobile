@@ -1054,8 +1054,8 @@
     },
     {
       "path": "src/auth/__tests__/errorText-applications.test.ts",
-      "sha256": "e04fb3166967b52bac14ccf418f53902ad049d3b5c21e369718d7e438cc63023",
-      "bytes": 2069,
+      "sha256": "a81bba5b22c1913e3b6bc7e1a4011b355583ff0302eba5aaf2b2f5399f3b8c75",
+      "bytes": 2076,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -2956,8 +2956,8 @@
     },
     {
       "path": "src/ui/applications/__tests__/api.test.ts",
-      "sha256": "cbb495fbd70822568cc70459e4581b32203188cb397202c2058692208e5bb4e9",
-      "bytes": 6301,
+      "sha256": "247f8a0f49891d1876e84f3b5a8883fd38c521d5fcf6a5db544eff240b9099ca",
+      "bytes": 7548,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -2974,8 +2974,8 @@
     },
     {
       "path": "src/ui/applications/api.ts",
-      "sha256": "1faf9fb70c5bc8654948606d77e73a050c3faed32b68388f8983aa97cce21bb6",
-      "bytes": 10756,
+      "sha256": "2676b283143b2d3412505e62bb298158988a691afe2540f86c24870ba3576b3b",
+      "bytes": 10906,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5146,8 +5146,8 @@
     },
     {
       "path": "src/ui/settings/server/Apps.tsx",
-      "sha256": "8fd0e2272dec3a88573e4d9f1f3a6be302d98a8438972b4e1ae22159e1da093c",
-      "bytes": 30260,
+      "sha256": "be94dcf8c16d59457064df10722ecd079b54473282b920a37d7ecf5aa54e7e9f",
+      "bytes": 28858,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5271,6 +5271,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": "src/ui/settings/server/__tests__/appsApi.test.ts",
+      "sha256": "8019760f1cf0c55f81f96709d4b080c1ff8f21a75abb568ac8ac91f97a974c7d",
+      "bytes": 1171,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "src/ui/settings/server/__tests__/channelOrderLogic.test.ts",
       "sha256": "92b120b7bb14c41531753a936ab27a3824d7658689401c6ae8e2752e073acf59",
       "bytes": 2236,
@@ -5281,6 +5287,12 @@
       "sha256": "5657213f43716ffc90ed8a161eacfd3ab57dc01cf0edcb75809bad3087162ecc",
       "bytes": 728,
       "category": "synthetic-test-source-or-fixture"
+    },
+    {
+      "path": "src/ui/settings/server/appsApi.ts",
+      "sha256": "e26f740d549f0b08223f9d166445657050b4b38a216980cbbd970cde167c4667",
+      "bytes": 1674,
+      "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/ui/settings/server/assistantApi.ts",
