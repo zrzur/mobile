@@ -256,6 +256,12 @@ msgstr "{0} 位成员"
 msgid "{0} members"
 msgstr "{0} 位成员"
 
+#. placeholder {0}: teams.length
+#. placeholder {1}: FREE.teamsPerUser
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
 #. placeholder {1}: number(game.achievements_total ?? 0)
@@ -366,6 +372,11 @@ msgstr "{count, plural, other {# 条规则}}"
 #: src/app/(app)/channel/[id].tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
 msgstr "{count, plural, other {已选 #}}"
+
+#. placeholder {0}: memberCap(team)
+#: src/ui/teams/TeamScreen.tsx
+msgid "{count} of {0} members"
+msgstr "{count}/{0} 名成员"
 
 #: src/chat/JumpToPresent.tsx
 #: src/ui/app/ConversationList.tsx
@@ -1040,6 +1051,19 @@ msgstr "先选一张方形图片，再输入由小写字母、数字和下划线
 msgid "A staff thread and direct messages"
 msgstr "一个员工子区和私信"
 
+#: src/ui/teams/labels.ts
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "标签由 2 到 4 个字母（A–Z 或阿拉伯字母）或数字组成。"
+
+#: src/ui/teams/labels.ts
+msgid "A team lists at most 5 games."
+msgstr "每个队伍最多列出 5 款游戏。"
+
+#: src/ui/teams/labels.ts
+msgid "A team name has 2 to 32 characters."
+msgstr "队伍名称为 2 到 32 个字符。"
+
 #: src/ui/events/EventCard.tsx
 msgid "A text channel"
 msgstr "文字频道"
@@ -1114,6 +1138,11 @@ msgstr "关于"
 #: src/ui/settings/user/Profile.tsx
 msgid "About me"
 msgstr "关于我"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "About the team"
+msgstr "关于队伍"
 
 #: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/BotSections.tsx
@@ -1302,6 +1331,7 @@ msgstr "广告"
 #: src/app/(app)/new-group.tsx
 #: src/chat/Composer.tsx
 #: src/ui/settings/server/Soundboard.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add"
 msgstr "添加"
 
@@ -1335,6 +1365,10 @@ msgstr "向“{label}”添加文件。"
 #: src/ui/home/HomePage.tsx
 msgid "Add a friend"
 msgstr "添加好友"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Add a game"
+msgstr "添加游戏"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Add a helper"
@@ -1759,6 +1793,11 @@ msgstr "以上全部,并且在此服务器中满 10 分钟。"
 msgid "All permissions are in place"
 msgstr "所有权限均已就位"
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "All regions"
+msgstr "所有地区"
+
 #: src/ui/settings/server/Members.tsx
 msgid "All roles"
 msgstr "所有角色"
@@ -1960,6 +1999,10 @@ msgstr "其他平台"
 msgid "Another reason, written below."
 msgstr "其他原因，见下文。"
 
+#: src/auth/teamErrors.ts
+msgid "Another team already has this name or tag."
+msgstr "已有其他队伍使用此名称或标签。"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answer"
 msgstr "回答"
@@ -2018,6 +2061,15 @@ msgstr "对新成员最常问问题的回答。"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Anti-spam, anti-raid or account-security measures are missing."
 msgstr "缺少反垃圾信息、防突袭或账号安全措施。"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Any language"
+msgstr "任何语言"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Any region"
+msgstr "任何地区"
 
 #: src/chat/DeleteRecentSheet.tsx
 msgid "Anyone"
@@ -2107,6 +2159,14 @@ msgstr "外观"
 msgid "Application"
 msgstr "申请"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Application sent"
+msgstr "申请已发送"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Applications sent"
+msgstr "已发送的申请"
+
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/profile-look.tsx
 msgid "Apply"
@@ -2121,6 +2181,15 @@ msgstr "可于 {0} 起重新申请"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Apply for {0}"
 msgstr "申请{0}"
+
+#. placeholder {0}: team.name
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to {0}"
+msgstr "申请加入 {0}"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to join"
+msgstr "申请加入"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Applying…"
@@ -2598,6 +2667,10 @@ msgstr "未达到最低年龄：你的账号受到限制，可能会被审核。
 msgid "Below the threshold, others hear silence."
 msgstr "低于阈值时,其他人听到的是静音。"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Beside your name:"
+msgstr "显示在你的名字旁："
+
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Beta"
@@ -3058,6 +3131,7 @@ msgstr "无法查看此频道"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -3148,6 +3222,11 @@ msgstr "无法编辑这条消息。"
 msgid "Capricorn"
 msgstr "摩羯座"
 
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Captain"
+msgstr "队长"
+
 #: src/ui/designs/packLabels.ts
 msgid "Caravan"
 msgstr "商队"
@@ -3212,6 +3291,10 @@ msgstr "分类名称"
 #: src/ui/settings/server/Channels.tsx
 msgid "Category settings"
 msgstr "分类设置"
+
+#: src/ui/teams/labels.ts
+msgid "Champion"
+msgstr "冠军"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/user/Account.tsx
@@ -3895,6 +3978,11 @@ msgstr "云朵耳机"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clouds"
 msgstr "云朵"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "副队长"
 
 #: src/ui/designs/packLabels.ts
 msgid "Coast Cruise"
@@ -4599,6 +4687,11 @@ msgstr "创建新分类"
 msgid "Create a new group"
 msgstr "创建新群组"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create a team"
+msgstr "创建队伍"
+
 #: src/app/(auth)/signup.tsx
 #: src/ui/auth/AuthPage.tsx
 msgid "Create account"
@@ -4674,6 +4767,10 @@ msgstr "创建角色"
 #: src/ui/settings/permissions.ts
 msgid "Create server emoji"
 msgstr "创建服务器表情"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create team"
+msgstr "创建队伍"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -4908,6 +5005,8 @@ msgstr "决定于 {0}"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "拒绝"
@@ -5202,6 +5301,7 @@ msgstr "请用不超过 500 个字符描述你的直播时间表。"
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Overview.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Description"
 msgstr "描述"
 
@@ -5494,6 +5594,10 @@ msgstr "还没有账号？"
 msgid "Don't notify others that you've left"
 msgstr "不通知他人你已离开"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Don't show a tag"
+msgstr "不显示标签"
+
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -5580,6 +5684,11 @@ msgstr "时长"
 #: src/ui/settings/server/Safety.tsx
 msgid "Duration: {label}"
 msgstr "时长:{label}"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "例如：EA SPORTS FC、Valorant、国际象棋"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "e.g. she/her, they/them"
@@ -5767,6 +5876,11 @@ msgstr "特效"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Effort: the works show little real effort, for example repetitive content made to collect views."
 msgstr "投入程度：作品缺乏真正的投入，例如为赚取浏览量而制作的重复内容。"
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Egypt"
+msgstr "埃及"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Eight Years on Zrzur"
@@ -6270,6 +6384,10 @@ msgstr "收藏"
 msgid "Feathers"
 msgstr "Feathers"
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Featured"
+msgstr "精选"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Features"
 msgstr "功能"
@@ -6398,6 +6516,10 @@ msgstr "查找成员"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member of this server"
 msgstr "查找此服务器的成员"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Find a team"
+msgstr "寻找队伍"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -6846,6 +6968,7 @@ msgstr "游戏架"
 #: src/ui/discover/labels.ts
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Games"
 msgstr "游戏"
 
@@ -7195,6 +7318,11 @@ msgstr "成员分组及其可执行的操作。"
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Guidelines"
 msgstr "准则"
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Gulf"
+msgstr "海湾地区"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Hacking"
@@ -7847,6 +7975,11 @@ msgstr "邀请他人按钮"
 msgid "Invited"
 msgstr "已邀请"
 
+#. placeholder {0}: nameOf(r.by)
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Invited by {0}"
+msgstr "由 {0} 邀请"
+
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventEditor.tsx
 msgid "Invited only"
@@ -7871,6 +8004,10 @@ msgstr "邀请已暂停 1 小时。"
 #: src/ui/settings/server/Members.tsx
 msgid "Invites couldn't be loaded"
 msgstr "无法加载邀请"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Invites, applications and roles are managed on the web for now."
+msgstr "目前邀请、申请和角色需在网页版中管理。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Involves a minor"
@@ -7963,6 +8100,8 @@ msgid "Jasmine Ring"
 msgstr "茉莉花环"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Join"
 msgstr "加入"
 
@@ -8222,6 +8361,8 @@ msgstr "语言、时间以及谁算作管理人员。"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Languages"
 msgstr "语言"
 
@@ -8325,6 +8466,10 @@ msgstr "离开群组"
 msgid "Leave server"
 msgstr "离开服务器"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Leave team"
+msgstr "退出队伍"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Leave the beta"
 msgstr "退出测试版"
@@ -8394,6 +8539,11 @@ msgstr "允许机器人修改服务器或移除成员。"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Letters, numbers and single hyphens. 3–32 characters."
 msgstr "字母、数字和单个连字符。3–32 个字符。"
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Levant"
+msgstr "黎凡特"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Level"
@@ -8607,6 +8757,7 @@ msgid "Load file ({0})"
 msgstr "加载文件（{0}）"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Load more"
 msgstr "加载更多"
 
@@ -8686,6 +8837,7 @@ msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能�
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Loading…"
 msgstr "加载中…"
 
@@ -8846,6 +8998,11 @@ msgstr "由用户创建"
 msgid "Made for the late shift."
 msgstr "为深夜场次而生。"
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "马格里布"
+
 #: src/ui/designs/packLabels.ts
 msgid "Magma Flow"
 msgstr "岩浆流"
@@ -8903,6 +9060,10 @@ msgstr "打造你的风格"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Make new address"
 msgstr "创建新地址"
+
+#: src/auth/teamErrors.ts
+msgid "Make someone else captain before you leave."
+msgstr "离开前请先将队长移交给他人。"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Make the lobby yours. Everything here shows in the lobby after saving."
@@ -9071,6 +9232,14 @@ msgstr "大师名牌"
 msgid "Master Rank"
 msgstr "大师段位"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches lost"
+msgstr "败场"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches won"
+msgstr "胜场"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Mature channels are paused: nobody can open mature content until Zrzur offers an age check."
 msgstr "成人频道已暂停：在 Zrzur 提供年龄验证之前，任何人都无法打开成人内容。"
@@ -9123,6 +9292,11 @@ msgstr "旋律"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/server/Overview.tsx
+msgid "Member"
+msgstr "成员"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
 msgid "Member"
 msgstr "成员"
 
@@ -9185,6 +9359,7 @@ msgstr "自 {0} 起为成员"
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/serverSections.ts
+#: src/ui/teams/TeamScreen.tsx
 msgid "Members"
 msgstr "成员"
 
@@ -9345,6 +9520,10 @@ msgstr "从屏幕底部打开的菜单和面板。"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Message"
 msgstr "消息"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Message (optional)"
+msgstr "留言（可选）"
 
 #. placeholder {0}: fields.name
 #. placeholder {0}: head ? head.name : ""
@@ -9808,6 +9987,11 @@ msgstr "我的问题已解决"
 msgid "My reports"
 msgstr "我的举报"
 
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "My teams"
+msgstr "我的队伍"
+
 #: src/ui/designs/labels.ts
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/RailFolders.tsx
@@ -9824,6 +10008,10 @@ msgstr "名称"
 #: src/ui/settings/server/Members.tsx
 msgid "Name A–Z"
 msgstr "名称 A–Z"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Name and tag"
+msgstr "名称和标签"
 
 #: src/ui/events/EventShare.tsx
 msgid "Name in the link"
@@ -10311,6 +10499,10 @@ msgstr "没有匹配的成员"
 msgid "No members found."
 msgstr "未找到成员。"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "No members yet."
+msgstr "暂无成员。"
+
 #: src/ui/search/MessageSearch.tsx
 msgid "No messages in this channel match your search."
 msgstr "此频道中没有符合搜索的消息。"
@@ -10455,6 +10647,14 @@ msgstr "没有匹配的建议。你仍然可以输入一个值。"
 msgid "No tags yet."
 msgstr "还没有标签。"
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team is recruiting right now."
+msgstr "目前没有队伍在招募。"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team matches these filters."
+msgstr "没有符合这些筛选条件的队伍。"
+
 #: src/ui/threads/ThreadsList.tsx
 msgid "No threads yet"
 msgstr "暂无子区"
@@ -10462,6 +10662,10 @@ msgstr "暂无子区"
 #: src/voice/ui/StagePanel.tsx
 msgid "No topic yet"
 msgstr "暂无主题"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "No trophies yet."
+msgstr "暂无奖杯。"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -11048,6 +11252,14 @@ msgstr "只有部分人可以使用。"
 #: src/ui/events/EventScreen.tsx
 msgid "Only some roles see it"
 msgstr "仅部分角色可见"
+
+#: src/auth/teamErrors.ts
+msgid "Only the captain can do this."
+msgstr "只有队长可以执行此操作。"
+
+#: src/auth/teamErrors.ts
+msgid "Only the captain or a co-captain can do this."
+msgstr "只有队长或副队长可以执行此操作。"
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Only the first 64 characters are searched."
@@ -11971,6 +12183,10 @@ msgstr "像素山谷"
 msgid "Place"
 msgstr "放置"
 
+#: src/ui/teams/labels.ts
+msgid "Place {place}"
+msgstr "第 {place} 名"
+
 #: src/ui/events/EventsScreen.tsx
 msgid "Plan a game night, a tournament or a meetup. Members answer once and keep their place."
 msgstr "策划游戏之夜、比赛或聚会。成员只需回复一次即可保留位置。"
@@ -12160,6 +12376,10 @@ msgstr "权限很大：只授予你信任的人。"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Presets"
 msgstr "预设"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Press again to confirm"
+msgstr "再按一次以确认"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Press again to remove"
@@ -12621,6 +12841,11 @@ msgstr "正在重新连接…"
 msgid "Record"
 msgstr "录制"
 
+#: src/ui/teams/TeamScreen.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "战绩"
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Record a voice message"
 msgstr "录制语音消息"
@@ -12645,6 +12870,14 @@ msgstr "恢复码"
 #: src/ui/settings/user/Account.tsx
 msgid "Recovery codes"
 msgstr "恢复代码"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Recruiting"
+msgstr "招募中"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Recruiting now"
+msgstr "正在招募"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Reduce"
@@ -12676,6 +12909,11 @@ msgstr "参考"
 #: src/ui/settings/user/Feather.tsx
 msgid "Refresh"
 msgstr "刷新"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Region"
+msgstr "地区"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
@@ -13598,6 +13836,10 @@ msgstr "由 Zrzur 团队运营。"
 msgid "Rune Circle"
 msgstr "符文法阵"
 
+#: src/ui/teams/labels.ts
+msgid "Runner-up"
+msgstr "亚军"
+
 #: src/ui/designs/packLabels.ts
 msgid "Sadu Ring"
 msgstr "萨杜织纹环"
@@ -13814,6 +14056,10 @@ msgstr "在 #{name} 打个招呼"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Say hi"
 msgstr "打个招呼"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Say who you are and what you play."
+msgstr "介绍一下你自己和你玩的游戏。"
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Scale"
@@ -14683,6 +14929,10 @@ msgstr "显示提醒"
 msgid "Show results"
 msgstr "显示结果"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Show tag"
+msgstr "显示标签"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "证明该频道属于你"
@@ -15021,6 +15271,7 @@ msgid "Something went wrong. Try again."
 msgstr "出错了。请重试。"
 
 #: src/auth/errorText.ts
+#: src/auth/teamErrors.ts
 msgid "Something you entered isn't valid. Check it and try again."
 msgstr "你输入的内容无效。请检查后重试。"
 
@@ -15621,6 +15872,10 @@ msgstr "系统消息"
 msgid "Table of Damascus"
 msgstr "大马士革餐桌"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag"
+msgstr "标签"
+
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Tag name"
 msgstr "标签名称"
@@ -15710,6 +15965,37 @@ msgstr "针对我或其他人"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Taurus"
 msgstr "金牛座"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Team chat"
+msgstr "队伍聊天"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Team invite"
+msgstr "队伍邀请"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team name"
+msgstr "队伍名称"
+
+#. placeholder {0}: shown.tag
+#: src/ui/teams/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "队伍标签 {0}"
+
+#: src/app/(app)/discover.tsx
+#: src/ui/teams/ProfileTeams.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Teams"
+msgstr "队伍"
+
+#: src/auth/teamErrors.ts
+msgid "Teams are off at the moment."
+msgstr "队伍功能暂时关闭。"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "正在寻找玩家的队伍。打开一个即可申请。"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -16011,6 +16297,10 @@ msgstr "当前地址会立即失效。所有使用它发帖的服务都需要换
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The date you entered is under 16"
 msgstr "你输入的日期未满 16 岁"
+
+#: src/ui/teams/labels.ts
+msgid "The description is too long."
+msgstr "描述太长。"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
@@ -16351,6 +16641,10 @@ msgstr "开始时间已过,请选择更晚的时间。"
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "最粗俗的脏话；轻微的粗口不受影响。"
 
+#: src/auth/teamErrors.ts
+msgid "The team chat couldn't be changed."
+msgstr "无法更改队伍聊天。"
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
 msgstr "团队无法确认该服务器正式代表该实体。"
@@ -16427,6 +16721,10 @@ msgstr "他们的作品"
 msgid "Theme"
 msgstr "主题"
 
+#: src/auth/teamErrors.ts
+msgid "There are too many of these."
+msgstr "数量过多。"
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "There are unresolved serious safety violations."
 msgstr "存在未解决的严重安全违规。"
@@ -16442,6 +16740,10 @@ msgstr "没有你可以管理 Webhook 的频道。"
 #: src/chat/DeleteRecentSheet.tsx
 msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
 msgstr "没有可删除的内容：只有最近 7 天内的消息才能一起删除。"
+
+#: src/auth/teamErrors.ts
+msgid "There's already a request waiting."
+msgstr "已有一个待处理的请求。"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
@@ -16546,6 +16848,10 @@ msgstr "该机器人是私有的，只有创建者可以添加。"
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "此机器人未上架“发现”。"
+
+#: src/auth/teamErrors.ts
+msgid "This can't be done right now."
+msgstr "目前无法执行此操作。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
@@ -16682,6 +16988,10 @@ msgstr "此群组太大，最多可有 {max} 名用户。"
 msgid "This has already been sent."
 msgstr "这已经发送过了。"
 
+#: src/auth/teamErrors.ts
+msgid "This has characters a team can't use."
+msgstr "包含队伍无法使用的字符。"
+
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
 msgstr "这已过期。"
@@ -16746,6 +17056,10 @@ msgstr "这里是您对话的开始。"
 #: src/app/(app)/channel/[id].tsx
 msgid "This is the start of your notes."
 msgstr "这里是您笔记的开始。"
+
+#: src/auth/teamErrors.ts
+msgid "This is too long or too short."
+msgstr "太长或太短。"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This is what will be built"
@@ -16814,6 +17128,14 @@ msgstr "此模块的数据将于 {0} 删除。"
 msgid "This morning"
 msgstr "今天早上"
 
+#: src/auth/teamErrors.ts
+msgid "This name or tag can't be used. Choose another one."
+msgstr "此名称或标签无法使用，请换一个。"
+
+#: src/auth/teamErrors.ts
+msgid "This needs the captain's Feather."
+msgstr "这需要队长拥有 Feather。"
+
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This page couldn't be loaded right now."
@@ -16831,6 +17153,10 @@ msgstr "此密码曾出现在安全泄露事件中，请使用其他密码。"
 msgid "This person is no longer in the server."
 msgstr "此人已不在服务器中。"
 
+#: src/auth/teamErrors.ts
+msgid "This person isn't in the team."
+msgstr "此人不在队伍中。"
+
 #: src/auth/errorText.ts
 msgid "This person's privacy settings don't let you add them to group chats."
 msgstr "此人的隐私设置不允许你将其加入群聊。"
@@ -16846,6 +17172,14 @@ msgstr "此人的隐私设置不允许你向其发送好友请求。"
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "无法打开此个人资料,该账号可能已不存在。"
+
+#: src/auth/teamErrors.ts
+msgid "This request has expired."
+msgstr "此请求已过期。"
+
+#: src/auth/teamErrors.ts
+msgid "This request was already answered."
+msgstr "此请求已被处理。"
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -16979,6 +17313,22 @@ msgstr "此 Steam 账号或其游戏详情为私密。请在 Steam 上设为公�
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "此标签"
+
+#: src/auth/teamErrors.ts
+msgid "This team is full: it has {max} members."
+msgstr "此队伍已满：共有 {max} 名成员。"
+
+#: src/auth/teamErrors.ts
+msgid "This team is full."
+msgstr "此队伍已满。"
+
+#: src/auth/teamErrors.ts
+msgid "This team isn't looking for players right now."
+msgstr "此队伍目前不招募玩家。"
+
+#: src/auth/teamErrors.ts
+msgid "This team said no recently. Try again later."
+msgstr "该队伍最近拒绝过你，请稍后再试。"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This template has no channels or roles to copy."
@@ -17302,7 +17652,16 @@ msgid "Topic"
 msgstr "主题"
 
 #: src/ui/events/EventEditor.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Tournament"
+msgstr "锦标赛"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournament wins"
+msgstr "锦标赛冠军"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournaments"
 msgstr "锦标赛"
 
 #: src/ui/profile/ReportFlow.tsx
@@ -17336,6 +17695,10 @@ msgstr "已分类"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Tries Zrzur features before everyone else."
 msgstr "比所有人更早体验 Zrzur 新功能。"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Trophies"
+msgstr "奖杯"
 
 #: src/ui/designs/packLabels.ts
 msgid "Tropical Leaves"
@@ -17373,6 +17736,9 @@ msgstr "换个词试试，或浏览分类。"
 #: src/ui/settings/server/Tickets.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
 #: src/voice/ui/CallHero.tsx
@@ -17478,6 +17844,10 @@ msgstr "类型"
 #: src/ui/settings/server/Overview.tsx
 msgid "Type a name"
 msgstr "输入名称"
+
+#: src/auth/teamErrors.ts
+msgid "Type the team's name to confirm."
+msgstr "输入队伍名称以确认。"
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Type words, or choose filters with the button beside the field."
@@ -17689,6 +18059,11 @@ msgstr "不想要的性内容，或任何涉及未成年人的内容"
 #: src/ui/home/FirstScreen.tsx
 msgid "Up late, {name}?"
 msgstr "还没睡吗，{name}？"
+
+#. placeholder {0}: LIMITS.games
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} games."
+msgstr "最多 {0} 款游戏。"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
@@ -18286,6 +18661,11 @@ msgstr "投票将对所有人结束,结果成为最终结果。此操作无法�
 msgid "Waiting"
 msgstr "等候中"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "等待中"
+
 #: src/app/(app)/discover/[id].tsx
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Waiting for approval"
@@ -18742,6 +19122,10 @@ msgstr "你们的共同点"
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
 msgstr "你在那里玩的内容或发布的内容可能会透露你的信仰、健康状况或性取向。"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "你们玩什么、什么时候玩，以及在寻找什么样的队友。"
+
 #: src/ui/notices/ChangelogSheet.tsx
 msgid "What's new"
 msgstr "新功能"
@@ -19050,6 +19434,8 @@ msgid "With kinds, a member chooses one when opening a ticket, and each kind can
 msgstr "设置类型后，成员创建工单时选择一种，每种类型可以交给各自的身份组。不设置则只有一种工单。"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Withdraw"
 msgstr "撤回"
 
@@ -19265,6 +19651,11 @@ msgstr "你在候补名单中"
 msgid "You are timed out and can't send messages right now."
 msgstr "你已被禁言，目前无法发送消息。"
 
+#. placeholder {0}: FREE.teamsPerUser
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "你将成为队长。每人最多可加入 {0} 个队伍。"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "你也可以将此事提交给你选择的经认证的庭外争议解决机构（《数字服务法》第 21 条）。这不影响你向法院起诉的权利。"
@@ -19286,6 +19677,10 @@ msgstr "你可以从 {0} 起重新申请。"
 #: src/ui/settings/user/MyData.tsx
 msgid "You can ask again in {h} h {m} min."
 msgstr "你可以在 {h} 小时 {m} 分钟后再次申请。"
+
+#: src/auth/teamErrors.ts
+msgid "You can be in up to {max} teams."
+msgstr "你最多可加入 {max} 个队伍。"
 
 #: src/voice/ui/text.ts
 msgid "You can call once they accept your message."
@@ -19627,6 +20022,10 @@ msgstr "管理员批准后，你会立即加入。"
 msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "管理者批准后你就会加入此服务器。"
 
+#: src/auth/teamErrors.ts
+msgid "You're already in this team."
+msgstr "你已在此队伍中。"
+
 #: src/auth/errorText.ts
 msgid "You're already part of this group."
 msgstr "你已经是此群组的成员。"
@@ -19634,6 +20033,14 @@ msgstr "你已经是此群组的成员。"
 #: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "你已经是此服务器的成员。"
+
+#: src/auth/teamErrors.ts
+msgid "You're in as many teams as you can be."
+msgstr "你加入的队伍已达上限。"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "你还没有加入队伍。创建一个，或寻找正在招募的队伍。"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "You're not in any servers yet"
@@ -19978,6 +20385,10 @@ msgstr "你的 Steam 名称和链接、游戏数量、游戏时长、你游玩�
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
 msgstr "你的 Steam 名称、游戏和成就。"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Your teams"
+msgstr "你的队伍"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."
