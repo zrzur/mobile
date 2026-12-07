@@ -4,6 +4,10 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- Teams (proposal 0008): a team's tag shows before a person's name in chats, member lists and the profile, and reads left to right inside Arabic. A team's page has its logo, name, tag, region, members with their roles, record and trophies, with Join or Decline for an invite, Apply (with the team's questions), Withdraw, Team chat, Show tag and Leave. My teams lists invites, your teams and the applications you sent; Create a team takes the name, tag, description, games, region and languages. Profiles list a person's teams and Discover has a Teams tab ("Recruiting now", by game, region and language). Managing members, invites and applications, and the Feather-only looks, are on the web for now.
+
 ## [26.4.0] - 2026-12-06
 
 ### Added
