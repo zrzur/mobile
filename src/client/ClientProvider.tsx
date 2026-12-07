@@ -15,6 +15,7 @@ import { attachIgnored, forgetIgnored } from "./ignored";
 import { attachStartSnapshot } from "./startSnapshot";
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground, networkCameBack } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
+import { attachTeams } from "@/ui/teams/store";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
 
@@ -48,6 +49,8 @@ function newClient(session: Session): Client {
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
+  // the team tag beside names (shown_team) and the team events, proposal 0008
+  attachTeams(client);
   // the people this account ignores: none of the last account's, read on every Ready
   forgetIgnored();
   attachIgnored(client);
