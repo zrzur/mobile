@@ -319,6 +319,8 @@ export default function Discover() {
   const { width: windowWidth } = useWindowDimensions();
   const columns = discoverColumns(windowWidth);
   const gutter = columns > 1 ? 24 : 16;
+  /** a phone of 375 pt or less: the tabs sit closer */
+  const narrow = windowWidth <= 375;
   const heroHeight = columns > 1 ? HERO_HEIGHT_WIDE : HERO_HEIGHT;
   const grid = useMemo(() => inColumns(rows, columns), [rows, columns]);
 
@@ -380,7 +382,16 @@ export default function Discover() {
         </>
       ) : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
-        <View accessibilityRole="tablist" accessibilityLabel={t`Discover`} style={{ flexDirection: "row", alignSelf: "stretch", gap: 4, flex: 1 }}>
+        {/* three tabs do not fit a narrow phone (320–375 pt): the row scrolls, like Friends' filters */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          accessibilityRole="tablist"
+          accessibilityLabel={t`Discover`}
+          testID="discover-tabs"
+          style={{ flex: 1, alignSelf: "stretch" }}
+          contentContainerStyle={{ flexDirection: "row", gap: narrow ? 0 : 4 }}
+        >
           {tabs.map((tab) => {
             const on = tab.id === "tournaments" ? onTournaments : !onTournaments && kind === tab.id;
             return (
@@ -391,18 +402,18 @@ export default function Discover() {
                 accessibilityState={{ selected: on }}
                 aria-selected={on}
                 onPress={() => (tab.id === "tournaments" ? setTournamentsTab(true) : switchTab(tab.id))}
-                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
+                style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: narrow ? 8 : 12, flexDirection: "row", alignItems: "center", gap: narrow ? 6 : 8, opacity: pressed ? 0.7 : 1 })}
               >
                 <Icon name={tab.icon} size="lg" color={on ? palette.header : palette.muted} />
                 <AText variant="body" weight="semibold" color={on ? palette.header : palette.muted} numberOfLines={1}>
                   {tab.label}
                 </AText>
                 {/* the open tab: a short underline in the accent */}
-                <View style={{ position: "absolute", start: 12, end: 12, bottom: 0, height: 3, borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs, backgroundColor: on ? palette.accent : "transparent" }} />
+                <View style={{ position: "absolute", start: narrow ? 8 : 12, end: narrow ? 8 : 12, bottom: 0, height: 3, borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs, backgroundColor: on ? palette.accent : "transparent" }} />
               </Pressable>
             );
           })}
-        </View>
+        </ScrollView>
         {onTournaments ? null : (
         <HeaderButton
           icon={searchOpen ? "x" : "magnifying-glass"}
