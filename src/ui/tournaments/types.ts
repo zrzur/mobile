@@ -51,6 +51,21 @@ export type Tournament = {
   /** the commentary voice channel, while it exists */
   commentary_channel?: string | null;
   ended_at?: string | null;
+  /** asked when registering (up to 5) */
+  questions?: TournamentQuestion[];
+  /** registering needs "I accept the rules" */
+  rules_acceptance?: boolean;
+  /** map veto before each match */
+  veto?: TournamentVeto | null;
+  /** league and group play: days per round (1–14) */
+  round_days?: number | null;
+  /** the next edition is made a week later (Level 3) */
+  repeat_weekly?: boolean;
+  copied_from?: string | null;
+  next_edition?: string | null;
+  /** most valuable player as voted (a user id) */
+  mvp?: string | null;
+  mvp_closed?: boolean;
   created_at: string;
   updated_at?: string;
   /** Discover adds the server's name and icon (DiscoverTournament) */
@@ -76,6 +91,22 @@ export type DiscoverTournament = { tournament: Tournament; server_name: string; 
  */
 export type Commentary = { enabled: boolean; commentators: string[]; match?: string | null };
 
+/** A registration question (id 1–32, label 1–48 characters) */
+export type TournamentQuestion = { id: string; label: string; required: boolean };
+/** An answer (up to 100 characters) */
+export type TournamentAnswer = { question: string; value: string };
+
+/** Captains ban in turn (side a first), then pick as many maps as the series has games; the last map left is the decider */
+export type TournamentVeto = { maps: string[]; bans: number };
+export type VetoAction = "Ban" | "Pick" | "Decider";
+export type VetoStep = { slot?: "a" | "b" | null; action: VetoAction; map: string };
+
+/** A match time one side proposed */
+export type MatchProposal = { at: string; slot: "a" | "b" };
+
+/** GET and POST /<t>/mvp */
+export type TournamentMvp = { counts: { user: string; votes: number }[]; mine?: string | null; closes_at: string; mvp?: string | null };
+
 export type ParticipantStatus = "Pending" | "Registered" | "Waitlisted" | "CheckedIn" | "Eliminated" | "Disqualified" | "Withdrawn";
 
 export type Participant = {
@@ -95,6 +126,11 @@ export type Participant = {
   /** group (groups → knockout, 0-based), once it started */
   group?: number | null;
   dq_reason?: string | null;
+  /** seen by the captain, organisers and referees */
+  answers?: TournamentAnswer[];
+  rules_accepted_at?: string | null;
+  /** up to 2 substitutes of a team (user ids) */
+  substitutes?: string[];
   created_at: string;
 };
 
@@ -133,6 +169,10 @@ export type Match = {
   text_channel?: string | null;
   voice_channel?: string | null;
   stream_url?: string | null;
+  veto?: VetoStep[];
+  /** league and group play: the agreed time */
+  scheduled_at?: string | null;
+  proposal?: MatchProposal | null;
   updated_at?: string;
 };
 
@@ -142,7 +182,7 @@ export type TournamentLogEntry = { _id: string; tournament: string; actor: strin
 export type StateChange = "open" | "checkin" | "start" | "finish" | "cancel";
 
 /** Fields PATCH can remove (`remove: [...]`) */
-export type TournamentField = "GameIcon" | "Prize" | "AnnounceChannel" | "ParticipantRole" | "ChampionRole" | "Groups" | "Commentary";
+export type TournamentField = "GameIcon" | "Prize" | "AnnounceChannel" | "ParticipantRole" | "ChampionRole" | "Groups" | "Commentary" | "Veto" | "RoundDays";
 
 /** What POST and PATCH take: every field of the contract a person sets */
 export type TournamentChanges = {
@@ -170,6 +210,11 @@ export type TournamentChanges = {
   no_show_minutes?: number;
   referees?: string[];
   commentary?: { enabled: boolean; commentators: string[]; match?: string };
+  questions?: TournamentQuestion[];
+  rules_acceptance?: boolean;
+  veto?: TournamentVeto;
+  round_days?: number;
+  repeat_weekly?: boolean;
   /** PATCH only: fields to remove */
   remove?: TournamentField[];
 };
@@ -178,7 +223,7 @@ export type TournamentChanges = {
 export type DiscoverSummary = { starting_today: number; open_registration: number; live_now: number };
 
 /** One tournament someone took part in (GET /users/<user>/tournaments) */
-export type ProfileEntry = { tournament: Tournament; participant: Participant; champion: boolean };
+export type ProfileEntry = { tournament: Tournament; participant: Participant; champion: boolean; mvp?: boolean };
 
 /** Newest first; trophies are the tournaments won (also among `entries` when on the page) */
 export type ProfileTournaments = { entries: ProfileEntry[]; trophies: ProfileEntry[] };

@@ -31,8 +31,10 @@ import type {
   ProfileTournaments,
   StateChange,
   Tournament,
+  TournamentAnswer,
   TournamentChanges,
   TournamentLogEntry,
+  TournamentMvp,
   TournamentRegion,
   TournamentSettings,
   TournamentStatus,
@@ -186,10 +188,81 @@ export async function fetchLog(client: Client, server: string, id: string): Prom
 
 // ----- taking part -----------------------------------------------------------
 
-/** Sign up alone, or with `teamName` as the captain of a new team */
-export async function register(client: Client, server: string, id: string, teamName?: string): Promise<Participant | undefined> {
+export type RegisterExtras = { answers?: TournamentAnswer[]; acceptRules?: boolean };
+
+/** Sign up alone, or with `teamName` as the captain of a new team; with the answers to the questions and "I accept the rules" */
+export async function register(client: Client, server: string, id: string, teamName?: string, extras: RegisterExtras = {}): Promise<Participant | undefined> {
   const name = teamName?.trim();
-  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/register`, {}, name ? { team_name: name } : undefined));
+  const answers = (extras.answers ?? []).map((a) => ({ question: a.question, value: a.value.trim() })).filter((a) => a.value);
+  const body: Record<string, unknown> = {};
+  if (name) body.team_name = name;
+  if (answers.length) body.answers = answers;
+  if (extras.acceptRules) body.accept_rules = true;
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/register`, {}, Object.keys(body).length ? body : undefined));
+}
+
+// ----- substitutes -------------------------------------------------------------
+
+const teamPath = (server: string, id: string, team: string) => `${one(server, id)}/teams/${encodeURIComponent(team)}`;
+
+/** A captain names a substitute (a member of the server, up to 2) */
+export async function addSubstitute(client: Client, server: string, id: string, team: string, user: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${teamPath(server, id, team)}/substitutes`, {}, { user }));
+}
+
+export async function removeSubstitute(client: Client, server: string, id: string, team: string, user: string) {
+  return keptParticipant(client, server, id, await request(client, "DELETE", `${teamPath(server, id, team)}/substitutes/${encodeURIComponent(user)}`));
+}
+
+/** A player sits out and a substitute plays (the captain stays) */
+export async function swapPlayer(client: Client, server: string, id: string, team: string, out: string, into: string) {
+  return keptParticipant(client, server, id, await request(client, "POST", `${teamPath(server, id, team)}/swap`, {}, { out, in: into }));
+}
+
+// ----- after the tournament ------------------------------------------------------
+
+/** Run again: a new draft with the same settings (default start: a week later) */
+export async function cloneTournament(client: Client, server: string, id: string, startsAt?: Date): Promise<Tournament> {
+  const t = tournamentOf(await request(client, "POST", `${one(server, id)}/clone`, {}, startsAt ? { starts_at: startsAt.toISOString() } : {}));
+  if (!t) throw new ApiError(500, "POST", `${one(server, id)}/clone`, { type: "Unknown" });
+  keepTournament(t);
+  return t;
+}
+
+function mvpOf(answer: unknown): TournamentMvp {
+  const a = (answer && typeof answer === "object" ? answer : {}) as Partial<TournamentMvp>;
+  return {
+    counts: Array.isArray(a.counts) ? a.counts.filter((c) => c && typeof c.user === "string").map((c) => ({ user: c.user, votes: Number(c.votes) || 0 })) : [],
+    mine: a.mine ?? null,
+    closes_at: typeof a.closes_at === "string" ? a.closes_at : "",
+    mvp: a.mvp ?? null,
+  };
+}
+
+/** Where the MVP vote stands */
+export async function fetchMvp(client: Client, server: string, id: string): Promise<TournamentMvp> {
+  return mvpOf(await request(client, "GET", `${one(server, id)}/mvp`));
+}
+
+/** Vote for the most valuable player (anyone who played, not yourself; a new vote replaces yours) */
+export async function voteMvp(client: Client, server: string, id: string, user: string): Promise<TournamentMvp> {
+  return mvpOf(await request(client, "POST", `${one(server, id)}/mvp`, {}, { user }));
+}
+
+/** "Add to calendar": the address of the tournament's iCalendar file */
+export function calendarUrl(client: Client, server: string, id: string): string {
+  return `${(client.api as unknown as RawApi).baseURL}${one(server, id)}/calendar.ics`;
+}
+
+/**
+ * The calendar file's text: it needs your session (your own matches are in
+ * it), so it is fetched here and handed to the system as a file.
+ */
+export async function fetchCalendar(client: Client, server: string, id: string): Promise<string> {
+  const api = client.api as unknown as RawApi;
+  const response = await fetch(calendarUrl(client, server, id), { headers: { ...(api.config.headers ?? {}) } });
+  if (!response.ok) throw new ApiError(response.status, "GET", `${one(server, id)}/calendar.ics`, { type: response.status === 404 ? "NotFound" : "Unknown" });
+  return response.text();
 }
 
 /** Withdraw your entry (a captain withdraws the team) */
@@ -282,6 +355,16 @@ export async function resolveMatch(client: Client, server: string, id: string, m
 
 export async function setStream(client: Client, server: string, id: string, match: string, url: string) {
   return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/stream`, {}, { url: url.trim() }));
+}
+
+/** The captain whose turn it is bans or picks a map */
+export async function vetoStep(client: Client, server: string, id: string, match: string, map: string) {
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/veto`, {}, { map }));
+}
+
+/** League and group play: a captain proposes (the same time from the other captain agrees it); a referee sets it */
+export async function scheduleMatch(client: Client, server: string, id: string, match: string, at: Date) {
+  return keptMatch(client, server, id, await request(client, "POST", `${matchPath(server, id, match)}/schedule`, {}, { at: at.toISOString() }));
 }
 
 // ----- Discover and profiles ---------------------------------------------------

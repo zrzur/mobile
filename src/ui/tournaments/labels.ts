@@ -102,6 +102,14 @@ export function useTournamentLabels() {
         const most = caps.commentators ?? 2;
         return t`Name 1 to ${most} commentators, or turn the commentary off.`;
       }
+      case "questions":
+        return t`Each question needs a text of up to 48 characters.`;
+      case "rules-acceptance":
+        return t`Write the rules first: players accept them when they register.`;
+      case "veto":
+        return t`List 2 to 15 different maps, one per line: enough for the bans and the longest series.`;
+      case "round-days":
+        return t`A round lasts 1 to 14 days.`;
     }
   };
   /** "Sat, 12 Dec, 18:00" in the person's language */

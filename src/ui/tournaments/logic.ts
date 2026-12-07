@@ -5,7 +5,7 @@
  */
 import { Permission } from "@/sdk/permissions";
 
-import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentField, TournamentFormat, TournamentRegion, TournamentStatus } from "./types";
+import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentField, TournamentFormat, TournamentQuestion, TournamentRegion, TournamentStatus } from "./types";
 
 // ----- the contract's limits -------------------------------------------------
 
@@ -24,6 +24,14 @@ export const LIMITS = {
   dqReason: 500,
   teamName: 64,
   commentators: 2,
+  questions: 5,
+  questionLabel: 48,
+  answer: 100,
+  vetoMaps: [2, 15],
+  vetoMap: 32,
+  vetoBans: [0, 6],
+  roundDays: [1, 14],
+  substitutes: 2,
 } as const;
 
 export const FORMATS: TournamentFormat[] = ["SingleElimination", "DoubleElimination", "RoundRobin", "GroupsKnockout"];
@@ -198,6 +206,15 @@ export type Draft = {
   noShow: string;
   commentary: boolean;
   commentators: string[];
+  questions: TournamentQuestion[];
+  rulesAcceptance: boolean;
+  veto: boolean;
+  /** one map per line */
+  vetoMaps: string;
+  vetoBans: string;
+  /** league and group play; "" = no rounds by days */
+  roundDays: string;
+  repeatWeekly: boolean;
 };
 
 export type DraftProblem =
@@ -216,7 +233,11 @@ export type DraftProblem =
   | "prize"
   | "account-age"
   | "no-show"
-  | "commentators";
+  | "commentators"
+  | "questions"
+  | "rules-acceptance"
+  | "veto"
+  | "round-days";
 
 const int = (text: string) => (/^\d{1,5}$/.test(text.trim()) ? Number(text.trim()) : NaN);
 const within = (n: number, [lo, hi]: readonly [number, number]) => Number.isInteger(n) && n >= lo && n <= hi;
@@ -253,6 +274,13 @@ export function blankDraft(now = new Date()): Draft {
     noShow: "10",
     commentary: false,
     commentators: [],
+    questions: [],
+    rulesAcceptance: false,
+    veto: false,
+    vetoMaps: "",
+    vetoBans: "2",
+    roundDays: "",
+    repeatWeekly: false,
   };
 }
 
@@ -287,8 +315,33 @@ export function draftOf(t: Tournament): Draft {
     noShow: String(t.no_show_minutes),
     commentary: !!t.commentary?.enabled,
     commentators: [...(t.commentary?.commentators ?? [])],
+    questions: (t.questions ?? []).map((q) => ({ ...q })),
+    rulesAcceptance: !!t.rules_acceptance,
+    veto: !!t.veto,
+    vetoMaps: (t.veto?.maps ?? []).join("\n"),
+    vetoBans: String(t.veto?.bans ?? 2),
+    roundDays: t.round_days ? String(t.round_days) : "",
+    repeatWeekly: !!t.repeat_weekly,
   };
 }
+
+/** The maps of the veto field: one per line, trimmed, empty lines left out */
+export function vetoMapsOf(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((m) => m.trim())
+    .filter(Boolean);
+}
+
+/** A question id not taken yet (`q1`, `q2`…) */
+export function newQuestionId(questions: TournamentQuestion[]): string {
+  let n = 1;
+  while (questions.some((q) => q.id === `q${n}`)) n++;
+  return `q${n}`;
+}
+
+/** Days per round apply to league and group play only */
+export const roundsByDays = (format: TournamentFormat) => format === "RoundRobin" || format === "GroupsKnockout";
 
 /**
  * The first thing in the way of saving, in the form's order; undefined when
@@ -325,6 +378,16 @@ export function draftProblem(d: Draft, now: Date, startChanged = true, caps: Cap
   if (!within(int(d.accountAge), LIMITS.accountAge)) return "account-age";
   if (!within(int(d.noShow), LIMITS.noShow)) return "no-show";
   if (d.commentary && (!d.commentators.length || d.commentators.length > (caps.commentators ?? LIMITS.commentators))) return "commentators";
+  if (d.questions.length > LIMITS.questions || d.questions.some((q) => !q.label.trim() || [...q.label.trim()].length > LIMITS.questionLabel)) return "questions";
+  if (d.rulesAcceptance && !d.rules.trim()) return "rules-acceptance";
+  if (d.veto) {
+    const maps = vetoMapsOf(d.vetoMaps);
+    const bans = int(d.vetoBans);
+    const longest = Math.max(d.bestOf, d.finalBestOf || 0);
+    const unique = new Set(maps.map((m) => m.toLowerCase())).size === maps.length;
+    if (!within(maps.length, LIMITS.vetoMaps) || !unique || maps.some((m) => [...m].length > LIMITS.vetoMap) || !within(bans, LIMITS.vetoBans) || maps.length < bans + longest) return "veto";
+  }
+  if (roundsByDays(d.format) && d.roundDays.trim() && !within(int(d.roundDays), LIMITS.roundDays)) return "round-days";
   return undefined;
 }
 
@@ -355,6 +418,11 @@ export function createBody(d: Draft): TournamentChanges {
   if (d.announceChannel) body.announce_channel = d.announceChannel;
   if (d.participantRole) body.participant_role = d.participantRole;
   if (d.championRole) body.champion_role = d.championRole;
+  if (d.questions.length) body.questions = d.questions.map((q) => ({ id: q.id, label: q.label.trim(), required: q.required }));
+  if (d.rulesAcceptance) body.rules_acceptance = true;
+  if (d.veto) body.veto = { maps: vetoMapsOf(d.vetoMaps), bans: int(d.vetoBans) };
+  if (roundsByDays(d.format) && d.roundDays.trim()) body.round_days = int(d.roundDays);
+  if (d.repeatWeekly) body.repeat_weekly = true;
   return body;
 }
 
@@ -375,8 +443,14 @@ export function editBody(before: Draft, d: Draft): TournamentChanges {
     ["champion_role", "ChampionRole"],
     ["groups", "Groups"],
     ["commentary", "Commentary"],
+    ["veto", "Veto"],
+    ["round_days", "RoundDays"],
   ];
   for (const [key, field] of removable) if (old[key] !== undefined && all[key] === undefined) remove.push(field);
+  // lists and switches are sent empty or off rather than removed
+  if (old.questions && !all.questions) out.questions = [];
+  if (old.rules_acceptance && !all.rules_acceptance) out.rules_acceptance = false;
+  if (old.repeat_weekly && !all.repeat_weekly) out.repeat_weekly = false;
   if (remove.length) out.remove = remove;
   return out as TournamentChanges;
 }

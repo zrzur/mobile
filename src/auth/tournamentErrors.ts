@@ -53,6 +53,16 @@ const INVALID: Record<string, MessageDescriptor> = {
   team_name: msg`Give the team a name (up to 32 characters).`,
   accept_rules: msg`Accept the rules to enter.`,
   answers: msg`Answer the organiser's questions.`,
+  "answers:too_long": msg`An answer can be up to 100 characters.`,
+  "answers:unknown": msg`The questions changed in the meantime. Open the tournament again.`,
+  questions: msg`Each question needs a text of up to 48 characters, and there can be up to 5.`,
+  rules_acceptance: msg`Write the rules first: players accept them when they register.`,
+  veto: msg`List 2 to 15 different maps: enough for the bans and the longest series.`,
+  round_days: msg`A round lasts 1 to 14 days, in league and group play only.`,
+  map: msg`That map is no longer in the choice.`,
+  "at:past": msg`Choose a time in the future.`,
+  "at:out_of_round": msg`Choose a time inside this round's days.`,
+  "match:not_league": msg`Only league and group matches get a time agreed.`,
 };
 
 export function tournamentErrorText(type: string, body: Record<string, unknown>): MessageDescriptor | undefined {
@@ -65,7 +75,7 @@ export function tournamentErrorText(type: string, body: Record<string, unknown>)
       return INELIGIBLE[reason] ?? msg`You can't enter this tournament.`;
     case "TournamentInvalid": {
       const field = typeof body.field === "string" ? body.field : "";
-      return INVALID[field] ?? msg`Something in the form isn't right. Check the fields and try again.`;
+      return INVALID[`${field}:${reason}`] ?? INVALID[field] ?? msg`Something in the form isn't right. Check the fields and try again.`;
     }
     case "CommentaryRoomFull":
       return max !== undefined ? msg`The commentary room is full (${max} listeners). Try again in a moment.` : msg`The commentary room is full. Try again in a moment.`;

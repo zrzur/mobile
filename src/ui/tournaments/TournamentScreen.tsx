@@ -14,6 +14,7 @@ import { TextField } from "@/ui/auth/parts";
 import { useNow } from "@/ui/events/useNow";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
+import { Checkbox } from "@/ui/kit/Checkbox";
 import { Card } from "@/ui/kit/Layout";
 import { Pill } from "@/ui/kit/Pill";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
@@ -206,6 +207,8 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   const entry = myEntry(participants, me);
   const invites = myInvitations(participants, me);
   const [teamName, setTeamName] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [accepted, setAccepted] = useState(false);
   const [busy, setBusy] = useState<string>();
   const [error, setError] = useState<string>();
   const [confirm, setConfirm] = useState<"withdraw" | "leave">();
@@ -232,6 +235,13 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   const byId = new Map(participants.map((p) => [p._id, p.name]));
   const startsIn = Date.parse(tt.starts_at) - now;
   const finished = tt.status === "Finished" || tt.status === "Cancelled";
+  const questions = tt.questions ?? [];
+  const ready = (!team || !!teamName.trim()) && questions.every((q) => !q.required || !!answers[q.id]?.trim()) && (!tt.rules_acceptance || accepted);
+  const send = () => {
+    const name = team ? teamName : undefined;
+    if (!questions.length && !tt.rules_acceptance) return name ? register(client, tt.server, tt._id, name) : register(client, tt.server, tt._id);
+    return register(client, tt.server, tt._id, name, { answers: questions.map((q) => ({ question: q.id, value: answers[q.id] ?? "" })), acceptRules: accepted });
+  };
 
   let body: React.ReactNode = null;
   if (!entry) {
@@ -255,14 +265,28 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             <Button label={t`See the server`} icon="users-three" testID="register-join-server" onPress={() => router.push({ pathname: "/discover/[id]", params: { id: tt.server } })} />
           </View>
         ) : open ? (
-          team ? (
-            <View style={{ gap: 8 }}>
-              <TextField testID="register-team-name" label={t`Team name`} value={teamName} onChangeText={setTeamName} maxLength={LIMITS.teamName} helper={t`You become the captain and invite the others (${tt.team_size} per team).`} />
-              <Button label={t`Register team`} disabled={!teamName.trim()} status={busy === "register" ? "submitting" : "ready"} testID="register" onPress={() => void act("register", () => register(client, tt.server, tt._id, teamName))} />
-            </View>
-          ) : (
-            <Button label={t({ message: "Register", context: "tournament" })} status={busy === "register" ? "submitting" : "ready"} testID="register" onPress={() => void act("register", () => register(client, tt.server, tt._id))} />
-          )
+          <View style={{ gap: 8 }}>
+            {team ? <TextField testID="register-team-name" label={t`Team name`} value={teamName} onChangeText={setTeamName} maxLength={LIMITS.teamName} helper={t`You become the captain and invite the others (${tt.team_size} per team).`} /> : null}
+            {questions.map((q) => (
+              <TextField
+                key={q.id}
+                testID={`register-answer-${q.id}`}
+                label={q.required ? q.label : t`${q.label} (optional)`}
+                value={answers[q.id] ?? ""}
+                onChangeText={(v) => setAnswers((now) => ({ ...now, [q.id]: v }))}
+                maxLength={LIMITS.answer}
+              />
+            ))}
+            {questions.length ? <AText variant="small" color={palette.fg2}>{t`Only you, the organisers and the referees see your answers.`}</AText> : null}
+            {tt.rules_acceptance ? (
+              <Checkbox compact checked={accepted} onChange={setAccepted} label={t`I accept the rules`} testID="register-accept-rules">
+                <AText variant="smallLoose" color={palette.fg}>
+                  {t`I have read the rules and accept them.`}
+                </AText>
+              </Checkbox>
+            ) : null}
+            <Button label={team ? t`Register team` : t({ message: "Register", context: "tournament" })} disabled={!ready} status={busy === "register" ? "submitting" : "ready"} testID="register" onPress={() => void act("register", send)} />
+          </View>
         ) : tt.status === "Registration" || tt.status === "Draft" ? (
           <AText variant="label" color={palette.fg2}>
             {tt.status === "Draft" ? t`Registration has not opened yet.` : t`Registration opens ${labels.when(tt.registration_opens_at)}.`}

@@ -4,6 +4,7 @@ import { act, fireEvent, render } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 
 import { MatchScreen } from "../MatchScreen";
+import { PlayersTab } from "../PlayersTab";
 import { keepMatch, keepParticipant, keepParticipants, keepServerList, keepTournament, resetTournamentStore } from "../store";
 import { TournamentEditor } from "../TournamentEditor";
 import { TournamentScreen } from "../TournamentScreen";
@@ -55,6 +56,10 @@ jest.mock("expo-router", () => ({ router: { push: jest.fn(), back: jest.fn(), re
 jest.mock("@/chat/MessageContent", () => ({ MessageContent: () => null }));
 jest.mock("@/ui/settings/channel/MemberPickerSheet", () => ({ MemberPickerSheet: () => null }));
 jest.mock("@/ui/events/DateTimeField", () => ({ DateTimeField: () => null }));
+jest.mock("@/ui/kit/Sheet", () => {
+  const { View } = jest.requireActual("react-native");
+  return { ...jest.requireActual("@/ui/kit/Sheet"), Sheet: ({ visible, children, testID }: { visible: boolean; children: ReactNode; testID?: string }) => (visible ? <View testID={testID}>{children}</View> : null) };
+});
 jest.mock("@/voice/call", () => ({ call: { join: jest.fn() }, callStore: { get: () => ({}), subscribe: () => () => undefined } }));
 jest.mock("react-native-safe-area-context", () => {
   const { View } = jest.requireActual("react-native");
@@ -172,6 +177,37 @@ describe("taking part", () => {
     await fireEvent.changeText(view.getByTestId("register-team-name"), "Falcons");
     await fireEvent.press(view.getByTestId("register"));
     expect(mockApi.register).toHaveBeenCalledWith(mockClient, "S1", "T1", "Falcons");
+  });
+
+  it("asks the organiser's questions and for the rules before registering", async () => {
+    keepTournament(T({ rules: "Be kind", rules_acceptance: true, questions: [{ id: "ign", label: "In-game name", required: true }, { id: "rank", label: "Rank", required: false }] }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      keepParticipant(P("X"));
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("register")).toBeDisabled();
+    await fireEvent.changeText(view.getByTestId("register-answer-ign"), "Falcon#1");
+    expect(view.getByTestId("register")).toBeDisabled();
+    await fireEvent.press(view.getByTestId("register-accept-rules"));
+    await fireEvent.press(view.getByTestId("register"));
+    expect(mockApi.register).toHaveBeenCalledWith(mockClient, "S1", "T1", undefined, {
+      answers: [
+        { question: "ign", value: "Falcon#1" },
+        { question: "rank", value: "" },
+      ],
+      acceptRules: true,
+    });
+  });
+
+  it("shows organisers the answers in a player's sheet", async () => {
+    const tt = T({ questions: [{ id: "ign", label: "In-game name", required: true }] });
+    keepParticipants("T1", [P("X", { answers: [{ question: "ign", value: "Falcon#1" }] })], true);
+    const view = await render(wrap(<PlayersTab tournament={tt} organiser referee />));
+    await fireEvent.press(view.getByTestId("player-X"));
+    expect(view.getByTestId("player-answers")).toHaveTextContent(/In-game name.*Falcon#1/);
   });
 
   it("sends someone from Discover to the server first", async () => {

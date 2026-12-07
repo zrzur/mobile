@@ -26,6 +26,8 @@ export type ServerPerks = {
   tournament_formats?: string[];
   tournament_match_rooms?: boolean;
   tournament_featured?: boolean;
+  /** "Repeat weekly" (proposal 0006, "What Discord communities ask for") */
+  tournament_repeat?: boolean;
   ticket_panels?: number;
   ticket_types?: number;
   ticket_forms?: boolean;
@@ -131,7 +133,7 @@ export function perkLimit(p: ServerPerks | null | undefined, key: NumberPerk, fa
 }
 
 /** A yes/no perk: missing means allowed (the server refuses if not) */
-export function perkOn(p: ServerPerks | null | undefined, key: "tournament_match_rooms" | "tournament_featured" | "tournament_commentary" | "ticket_forms" | "ticket_custom_messages" | "ticket_bot" | "ticket_archive"): boolean {
+export function perkOn(p: ServerPerks | null | undefined, key: "tournament_match_rooms" | "tournament_featured" | "tournament_repeat" | "tournament_commentary" | "ticket_forms" | "ticket_custom_messages" | "ticket_bot" | "ticket_archive"): boolean {
   const v = p?.[key];
   return typeof v === "boolean" ? v : true;
 }

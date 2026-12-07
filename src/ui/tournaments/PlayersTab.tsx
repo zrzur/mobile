@@ -83,7 +83,7 @@ function PlayerSheet({ tournament: tt, participant: p, organiser, onClose }: { t
   const [dq, setDq] = useState(false);
   const [busy, setBusy] = useState<string>();
   const [error, setError] = useState<string>();
-  useLoadUsers(p ? p.members : []);
+  useLoadUsers(p ? [...p.members, ...(p.substitutes ?? [])] : []);
   const close = () => {
     setReason("");
     setDq(false);
@@ -112,6 +112,30 @@ function PlayerSheet({ tournament: tt, participant: p, organiser, onClose }: { t
           {tt.team_size > 1 ? (
             <AText variant="label" color={palette.fg2}>
               {p.members.map((id) => (id === p.captain ? t`${nameOf(id, tt.server)} (captain)` : nameOf(id, tt.server))).join(", ")}
+            </AText>
+          ) : null}
+          {p.substitutes?.length ? (
+            <AText variant="label" color={palette.fg2} testID="player-substitutes">
+              {t`Substitutes: ${p.substitutes.map((id) => nameOf(id, tt.server)).join(", ")}`}
+            </AText>
+          ) : null}
+          {p.answers?.length ? (
+            <View style={{ gap: 8 }} testID="player-answers" accessibilityLabel={t`Answers`}>
+              {p.answers.map((a) => (
+                <View key={a.question} style={{ gap: 2 }}>
+                  <AText variant="caption" weight="semibold" color={palette.fg2}>
+                    {tt.questions?.find((q) => q.id === a.question)?.label ?? a.question}
+                  </AText>
+                  <AText autoDir variant="label" color={palette.fg} selectable>
+                    {a.value}
+                  </AText>
+                </View>
+              ))}
+            </View>
+          ) : null}
+          {tt.rules_acceptance && p.rules_accepted_at ? (
+            <AText variant="small" color={palette.fg2} testID="player-rules-accepted">
+              {t`Accepted the rules ${labels.when(p.rules_accepted_at)}`}
             </AText>
           ) : null}
           {organiser && p.status === "Pending" ? (

@@ -25,7 +25,7 @@ import { ControlRow, Toggle } from "@/ui/settings/parts";
 import { createTournament, editTournament, fetchTournament } from "./api";
 import { useCanManage } from "./hooks";
 import { useTournamentLabels } from "./labels";
-import { BEST_OF, blankDraft, type Caps, createBody, type Draft, type DraftProblem, draftOf, draftProblem, editBody, FORMATS, LIMITS, REGIONS } from "./logic";
+import { BEST_OF, blankDraft, type Caps, createBody, type Draft, type DraftProblem, draftOf, draftProblem, editBody, FORMATS, LIMITS, newQuestionId, REGIONS, roundsByDays, vetoMapsOf } from "./logic";
 import { Block, FieldCaption, openTournament } from "./parts";
 import { PeopleField } from "./PeopleField";
 import { getSettings, useTournament } from "./store";
@@ -103,6 +103,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
     [perks, editing, first.format],
   );
   const commentaryOn = perkOn(perks, "tournament_commentary");
+  const repeatOn = perkOn(perks, "tournament_repeat");
 
   const info = useFields(server, (s) => ({
     text: s.channels.filter((c) => !c.isVoice && c.havePermission("ViewChannel")).map((c) => ({ id: c.id, name: c.name })),
@@ -242,10 +243,67 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
             </RowGroup>
             {d.checkin ? <TextField testID="tournament-checkin-minutes" label={t`Check-in opens, minutes before the start`} keyboardType="number-pad" maxLength={3} value={d.checkinMinutes} onChangeText={(v) => set("checkinMinutes", numeric(v))} error={bad("checkin")} /> : null}
             <TextField testID="tournament-no-show" label={t`No-show after (minutes)`} helper={t`A side not ready this long after its match opens loses it.`} keyboardType="number-pad" maxLength={2} value={d.noShow} onChangeText={(v) => set("noShow", numeric(v))} error={bad("no-show")} />
+            {roundsByDays(d.format) ? (
+              <TextField testID="tournament-round-days" label={t`Days per round (optional)`} helper={t`The captains agree a time for each match inside its round. Empty: matches are played when they open.`} keyboardType="number-pad" maxLength={2} value={d.roundDays} onChangeText={(v) => set("roundDays", numeric(v))} error={bad("round-days")} />
+            ) : null}
+            <RowGroup>
+              <ControlRow
+                first
+                title={t`Repeat weekly`}
+                description={t`When it finishes, the next edition is made for a week later.`}
+                control={<Toggle label={t`Repeat weekly`} value={d.repeatWeekly} disabled={!repeatOn && !d.repeatWeekly} onChange={(v) => set("repeatWeekly", v)} testID="tournament-repeat" />}
+              />
+            </RowGroup>
+            {!repeatOn && lock ? <LevelBadge testID="tournament-repeat-lock" /> : null}
           </Block>
 
           <Block title={t`Rules`}>
-            <TextField testID="tournament-rules" label={t`Rules (optional)`} helper={t`Markdown works here. ${d.rules.length}/${LIMITS.rules}`} value={d.rules} onChangeText={(v) => set("rules", v)} maxLength={LIMITS.rules} multiline error={bad("rules")} />
+            <TextField testID="tournament-rules" label={t`Rules (optional)`} helper={t`Markdown works here. ${d.rules.length}/${LIMITS.rules}`} value={d.rules} onChangeText={(v) => set("rules", v)} maxLength={LIMITS.rules} multiline error={bad(["rules", "rules-acceptance"])} />
+            <RowGroup>
+              <ControlRow first title={t`Players accept the rules`} description={t`Registering needs "I accept the rules".`} control={<Toggle label={t`Players accept the rules`} value={d.rulesAcceptance} onChange={(v) => set("rulesAcceptance", v)} testID="tournament-rules-acceptance" />} />
+            </RowGroup>
+          </Block>
+
+          <Block title={t`Registration questions`}>
+            <FieldCaption hint={t`Asked when registering. Captains, organisers and referees see the answers.`}>{t`Up to ${LIMITS.questions} questions`}</FieldCaption>
+            {d.questions.map((q, i) => (
+              <View key={q.id} testID={`tournament-question-${i}`} style={{ gap: 8 }}>
+                <TextField
+                  testID={`tournament-question-${i}-label`}
+                  label={t`Question ${i + 1}`}
+                  placeholder={t`In-game name, rank, platform…`}
+                  value={q.label}
+                  maxLength={LIMITS.questionLabel}
+                  onChangeText={(v) => set("questions", d.questions.map((x) => (x.id === q.id ? { ...x, label: v } : x)))}
+                  error={problem === "questions" && !q.label.trim() ? problemText : undefined}
+                />
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <View style={{ flex: 1 }}>
+                    <RowGroup>
+                      <ControlRow first title={t`Answer needed`} control={<Toggle label={t`Answer needed`} value={q.required} onChange={(v) => set("questions", d.questions.map((x) => (x.id === q.id ? { ...x, required: v } : x)))} testID={`tournament-question-${i}-required`} />} />
+                    </RowGroup>
+                  </View>
+                  <Button size="sm" variant="text" icon="trash" label={t`Remove`} accessibilityLabel={t`Remove question ${i + 1}`} testID={`tournament-question-${i}-remove`} onPress={() => set("questions", d.questions.filter((x) => x.id !== q.id))} />
+                </View>
+              </View>
+            ))}
+            {d.questions.length < LIMITS.questions ? (
+              <View style={{ flexDirection: "row" }}>
+                <Button size="sm" variant="tonal" icon="plus" label={t`Add a question`} testID="tournament-question-add" onPress={() => set("questions", [...d.questions, { id: newQuestionId(d.questions), label: "", required: true }])} />
+              </View>
+            ) : null}
+          </Block>
+
+          <Block title={t`Map veto`}>
+            <RowGroup>
+              <ControlRow first title={t`Map veto`} description={t`Before each match the captains ban maps in turn, then pick one per game; the last map left is the decider.`} control={<Toggle label={t`Map veto`} value={d.veto} onChange={(v) => set("veto", v)} testID="tournament-veto" />} />
+            </RowGroup>
+            {d.veto ? (
+              <>
+                <TextField testID="tournament-veto-maps" label={t`Maps, one per line`} helper={t`${vetoMapsOf(d.vetoMaps).length} of 2–15`} value={d.vetoMaps} onChangeText={(v) => set("vetoMaps", v)} multiline error={bad("veto")} />
+                <TextField testID="tournament-veto-bans" label={t`Bans before the picks`} helper={t`0 to 6, side A first.`} keyboardType="number-pad" maxLength={1} value={d.vetoBans} onChangeText={(v) => set("vetoBans", numeric(v))} />
+              </>
+            ) : null}
           </Block>
 
           <Block title={t`In the server`}>
@@ -284,7 +342,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
             </Block>
           ) : null}
 
-          {problem && !["format", "dates-order", "starts-past", "commentators"].includes(problem) ? <NoteBox tone="danger" testID="tournament-problem">{problemText ?? ""}</NoteBox> : null}
+          {problem && !["format", "dates-order", "starts-past", "commentators", "questions"].includes(problem) ? <NoteBox tone="danger" testID="tournament-problem">{problemText ?? ""}</NoteBox> : null}
           {error ? <NoteBox tone="danger" testID="tournament-error">{error}</NoteBox> : null}
         </KeyboardScrollView>
         <Footer>
