@@ -31,6 +31,8 @@ import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 import { mix } from "@/theme/presets";
+import { DiscoverTournaments } from "@/ui/tournaments/DiscoverTournaments";
+import { useTournamentsAvailable } from "@/ui/tournaments/hooks";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row =
@@ -94,6 +96,10 @@ export default function Discover() {
   const pane = usePaneWidth();
 
   const [kind, setKind] = useState<DiscoverKind>("servers");
+  // proposal 0006: a third tab, the public tournaments (when this node has them)
+  const tournamentsHere = useTournamentsAvailable();
+  const [tournamentsTab, setTournamentsTab] = useState(false);
+  const onTournaments = tournamentsHere && tournamentsTab;
   const [filters, setFilters] = useState<Filters>({ sort: "popular" });
   const [typed, setTyped] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -216,6 +222,7 @@ export default function Discover() {
   const page = useMemo(() => browsePage({ popular, featured, fresh, topRow }), [popular, featured, fresh, topRow]);
 
   const switchTab = (next: DiscoverKind) => {
+    setTournamentsTab(false);
     if (next === kind) return;
     setKind(next);
     setTyped("");
@@ -329,8 +336,11 @@ export default function Discover() {
       groups={[
         {
           rows: [
-            { id: "servers", icon: "users-three", label: t`Servers`, selected: kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
-            { id: "bots", icon: "robot", label: t`Bots`, selected: kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+            { id: "servers", icon: "users-three", label: t`Servers`, selected: !onTournaments && kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
+            { id: "bots", icon: "robot", label: t`Bots`, selected: !onTournaments && kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+            ...(tournamentsHere
+              ? [{ id: "tournaments", icon: "game-controller" as IconName, label: t`Tournaments`, selected: onTournaments, onPress: () => setTournamentsTab(true), testID: "discover-menu-tournaments" }]
+              : []),
           ],
         },
         {
@@ -352,11 +362,12 @@ export default function Discover() {
     { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
   );
 
-  const tabs = [
+  const tabs: { id: DiscoverKind | "tournaments"; icon: IconName; label: string }[] = [
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
-  ] as const;
-  const hero = !showResults;
+    ...(tournamentsHere ? [{ id: "tournaments" as const, icon: "game-controller" as IconName, label: t`Tournaments` }] : []),
+  ];
+  const hero = !showResults && !onTournaments;
 
   // the one bar (Servers and Bots, the search at its end) and, without a
   // search or a filter, the sky of birds with the title on its lower part
@@ -371,7 +382,7 @@ export default function Discover() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
         <View accessibilityRole="tablist" accessibilityLabel={t`Discover`} style={{ flexDirection: "row", alignSelf: "stretch", gap: 4, flex: 1 }}>
           {tabs.map((tab) => {
-            const on = kind === tab.id;
+            const on = tab.id === "tournaments" ? onTournaments : !onTournaments && kind === tab.id;
             return (
               <Pressable
                 key={tab.id}
@@ -379,7 +390,7 @@ export default function Discover() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: on }}
                 aria-selected={on}
-                onPress={() => switchTab(tab.id)}
+                onPress={() => (tab.id === "tournaments" ? setTournamentsTab(true) : switchTab(tab.id))}
                 style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
               >
                 <Icon name={tab.icon} size="lg" color={on ? palette.header : palette.muted} />
@@ -392,6 +403,7 @@ export default function Discover() {
             );
           })}
         </View>
+        {onTournaments ? null : (
         <HeaderButton
           icon={searchOpen ? "x" : "magnifying-glass"}
           label={searchLabel}
@@ -401,8 +413,9 @@ export default function Discover() {
             setSearchOpen((v) => !v);
           }}
         />
+        )}
       </View>
-      {searchOpen ? (
+      {searchOpen && !onTournaments ? (
         <View style={{ flexDirection: "row", paddingBottom: 8 }}>
           <SearchField value={typed} onChange={setTyped} placeholder={searchLabel} testID="search-discover" />
         </View>
@@ -588,7 +601,7 @@ export default function Discover() {
         onScroll={pull.onScroll}
         scrollEventThrottle={16}
         {...keyboardScrollProps}
-        data={grid}
+        data={onTournaments ? [] : grid}
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
         // phones: room under the last cards for the floating tab bar (as the conversation list)
@@ -596,9 +609,9 @@ export default function Discover() {
         // outside the list's padding and lost it
         contentContainerStyle={{ paddingBottom: columns > 1 ? 24 : 96 }}
         ListHeaderComponent={<View style={{ paddingHorizontal: gutter }}>{header}</View>}
-        ListFooterComponent={<View style={{ paddingHorizontal: gutter }}>{footer}</View>}
+        ListFooterComponent={<View style={{ paddingHorizontal: gutter }}>{onTournaments ? <DiscoverTournaments /> : footer}</View>}
         // the topics stay at the top while the page scrolls (web Words, sticky on a phone)
-        stickyHeaderIndices={columns > 1 ? undefined : [0]}
+        stickyHeaderIndices={columns > 1 || onTournaments ? undefined : [0]}
         renderItem={({ item: row }) => (
           <View style={{ paddingHorizontal: gutter, backgroundColor: row.kind === "words" ? palette.frame : undefined }}>
           {row.kind === "words" ? (

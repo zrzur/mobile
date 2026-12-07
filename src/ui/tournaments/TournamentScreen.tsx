@@ -131,7 +131,8 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
   const labels = useTournamentLabels();
   const participants = useParticipants(tt._id);
   const matches = useMatches(tt._id);
-  const taken = placesTaken(participants);
+  // the list follows the gateway; the server's count stands in until it is loaded
+  const taken = participants.length ? placesTaken(participants) : (tt.participant_count ?? 0);
   const champion = tt.champion ? participants.find((p) => p._id === tt.champion) : undefined;
   const eligibility = [
     tt.eligibility.members_only ? t`Members of this server` : t`Anyone who can see it`,
@@ -245,7 +246,15 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             <Button size="sm" label={t`Join team`} status={busy === `accept-${p._id}` ? "submitting" : "ready"} testID={`invite-accept-${p._id}`} onPress={() => void act(`accept-${p._id}`, () => acceptInvite(client, tt.server, tt._id, p._id))} />
           </View>
         ))}
-        {open ? (
+        {open && !server ? (
+          // a public tournament seen from Discover: entering needs the server first
+          <View style={{ gap: 8 }}>
+            <AText variant="label" color={palette.fg2}>
+              {t`Join the server to enter this tournament.`}
+            </AText>
+            <Button label={t`See the server`} icon="users-three" testID="register-join-server" onPress={() => router.push({ pathname: "/discover/[id]", params: { id: tt.server } })} />
+          </View>
+        ) : open ? (
           team ? (
             <View style={{ gap: 8 }}>
               <TextField testID="register-team-name" label={t`Team name`} value={teamName} onChangeText={setTeamName} maxLength={LIMITS.teamName} helper={t`You become the captain and invite the others (${tt.team_size} per team).`} />

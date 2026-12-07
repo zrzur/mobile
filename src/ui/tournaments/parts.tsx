@@ -43,7 +43,7 @@ export function GameMark({ size = 40 }: { size?: number }) {
  * One tournament in a list (server list, Discover, a profile): the game,
  * the name, the format and the start, the status at the end.
  */
-export function TournamentRow({ tournament: t, first, server, onPress, testID }: { tournament: Tournament; first?: boolean; server?: string; onPress?: () => void; testID?: string }) {
+export function TournamentRow({ tournament: t, first, server, badge, onPress, testID }: { tournament: Tournament; first?: boolean; server?: string; badge?: ReactNode; onPress?: () => void; testID?: string }) {
   const labels = useTournamentLabels();
   const parts = [t.game?.name, labels.format(t.format), labels.when(t.starts_at)].filter(Boolean);
   if (server) parts.unshift(server);
@@ -55,6 +55,7 @@ export function TournamentRow({ tournament: t, first, server, onPress, testID }:
       title={t.name}
       autoDir
       titleLines={1}
+      titleEnd={badge}
       description={parts.join(" · ")}
       end={<StatusPill status={t.status} />}
       onPress={onPress ?? (() => openTournament(t.server, t._id))}

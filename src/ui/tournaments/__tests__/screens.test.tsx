@@ -29,6 +29,8 @@ jest.mock("../api", () => new Proxy({}, { get: (_, key: string) => (mockApi as R
 
 let mockManage = false;
 let mockMe = "me";
+let mockMember = true;
+const mockServer = { id: "S1", channels: [], orderedRoles: [], havePermission: () => false };
 let mockPerks: Record<string, unknown> | null = null;
 jest.mock("../hooks", () => ({
   useTournamentsOn: () => true,
@@ -42,7 +44,7 @@ const mockClient = { users: { get: () => undefined, fetch: async () => undefined
 jest.mock("@/client/ClientProvider", () => ({ useClient: () => mockClient }));
 jest.mock("@/client/hooks", () => ({
   useSelfId: () => mockMe,
-  useServer: () => undefined,
+  useServer: (id?: string) => (id === "S1" && mockMember ? mockServer : undefined),
   useFields: (target: unknown, pick: (t: unknown) => unknown) => (target ? pick(target) : undefined),
 }));
 jest.mock("@/theme/ThemeProvider", () => ({ useTheme: () => ({ palette: new Proxy({}, { get: () => "#000000" }), appearance: {} }) }));
@@ -114,6 +116,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockManage = false;
   mockMe = "me";
+  mockMember = true;
   mockPerks = null;
 });
 
@@ -169,6 +172,19 @@ describe("taking part", () => {
     await fireEvent.changeText(view.getByTestId("register-team-name"), "Falcons");
     await fireEvent.press(view.getByTestId("register"));
     expect(mockApi.register).toHaveBeenCalledWith(mockClient, "S1", "T1", "Falcons");
+  });
+
+  it("sends someone from Discover to the server first", async () => {
+    mockMember = false;
+    keepTournament(T({ public: true }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.queryByTestId("register")).toBeNull();
+    expect(view.getByTestId("register-join-server")).toBeTruthy();
   });
 
   it("counts down and checks in during check-in", async () => {
