@@ -29,6 +29,7 @@ import { CommentaryCard } from "./Commentary";
 import { useRoles } from "./hooks";
 import { useTournamentLabels } from "./labels";
 import { bracketOf, canReport, memberSide, mySide, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
+import { MatchVeto } from "./MatchVeto";
 import { Block } from "./parts";
 import { usePersonName } from "./PeopleField";
 import { useMatch, useMatches, useParticipants, useTournament } from "./store";
@@ -175,6 +176,8 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
           onPress={() => void act("ready", () => markReady(client, tt.server, tt._id, m._id), t`Marked as here. A side not here in ${tt.no_show_minutes} minutes loses the match.`)}
         />
       ) : null}
+
+      <MatchVeto tournament={tt} match={m} side={side} names={[name(m.a), name(m.b)]} />
 
       {m.text_channel || m.voice_channel ? (
         <Block title={t`Match rooms`}>

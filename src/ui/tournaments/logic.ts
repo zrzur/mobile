@@ -5,7 +5,7 @@
  */
 import { Permission } from "@/sdk/permissions";
 
-import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentField, TournamentFormat, TournamentQuestion, TournamentRegion, TournamentStatus } from "./types";
+import type { BestOf, Match, MatchBracket, Participant, Tournament, TournamentChanges, TournamentField, TournamentFormat, TournamentQuestion, TournamentRegion, TournamentStatus, TournamentVeto } from "./types";
 
 // ----- the contract's limits -------------------------------------------------
 
@@ -667,4 +667,40 @@ export function streamUrlOk(text: string): boolean {
   } catch {
     return false;
   }
+}
+
+// ----- map veto (backend: core/database/src/models/tournaments/veto.rs) ----------
+
+/** Maps not banned or picked yet, in the tournament's order */
+export function vetoRemaining(veto: TournamentVeto, m: Pick<Match, "veto">): string[] {
+  return veto.maps.filter((map) => !(m.veto ?? []).some((s) => s.map === map));
+}
+
+/** Whose turn it is and what they do (sides take turns, side a first); undefined when the veto is over */
+export function vetoTurn(veto: TournamentVeto, m: Pick<Match, "veto" | "best_of">): { slot: "a" | "b"; action: "Ban" | "Pick" } | undefined {
+  const steps = m.veto ?? [];
+  const picked = steps.filter((s) => s.action !== "Ban").length;
+  if (picked >= m.best_of || !vetoRemaining(veto, m).length) return undefined;
+  return { slot: steps.length % 2 === 0 ? "a" : "b", action: steps.length < veto.bans ? "Ban" : "Pick" };
+}
+
+/** The maps of the series, in play order */
+export function vetoMaps(m: Pick<Match, "veto">): string[] {
+  return (m.veto ?? []).filter((s) => s.action !== "Ban").map((s) => s.map);
+}
+
+// ----- league match times ------------------------------------------------------
+
+/** The days a league or group match is played in (`round_days` from the start), if the tournament sets them */
+export function roundWindow(t: Pick<Tournament, "round_days" | "starts_at">, m: Pick<Match, "round">): { from: Date; until: Date } | undefined {
+  if (!t.round_days) return undefined;
+  const day = 24 * 60 * 60_000;
+  const from = Date.parse(t.starts_at) + t.round_days * day * (Math.max(1, m.round) - 1);
+  return { from: new Date(from), until: new Date(from + t.round_days * day) };
+}
+
+/** A match whose time is agreed between the captains (league and group play) */
+export function schedulable(m: Pick<Match, "bracket">): boolean {
+  const part = bracketOf(m.bracket);
+  return part.kind === "League" || part.kind === "Group";
 }

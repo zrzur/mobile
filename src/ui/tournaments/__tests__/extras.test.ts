@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 
 import { addSubstitute, cloneTournament, fetchMvp, register, removeSubstitute, scheduleMatch, swapPlayer, vetoStep, voteMvp } from "../api";
-import { blankDraft, createBody, draftOf, draftProblem, editBody, newQuestionId, vetoMapsOf } from "../logic";
+import { blankDraft, createBody, draftOf, draftProblem, editBody, newQuestionId, roundWindow, schedulable, vetoMaps, vetoMapsOf, vetoRemaining, vetoTurn } from "../logic";
 import { getMatches, getParticipants, getTournament, resetTournamentStore } from "../store";
 import type { Tournament } from "../types";
 
@@ -90,6 +90,44 @@ describe("map veto and days per round (editor)", () => {
     expect(editBody(d, { ...d, veto: false, roundDays: "", repeatWeekly: false })).toEqual({ remove: ["Veto", "RoundDays"], repeat_weekly: false });
     const t = { ...createBody(d), game: { name: "Valorant" }, best_of: { default: 1 }, eligibility: { members_only: true, min_account_age_days: 0, approval_required: false } } as unknown as Tournament;
     expect(draftOf(t)).toMatchObject({ veto: true, vetoMaps: "Ascent\nBind\nHaven", vetoBans: "1", roundDays: "2", repeatWeekly: true });
+  });
+});
+
+describe("the veto's turns (like the server's veto.rs)", () => {
+  const veto = { maps: ["Ascent", "Bind", "Haven", "Lotus", "Split"], bans: 2 };
+  const m = (steps: { slot?: "a" | "b"; action: "Ban" | "Pick" | "Decider"; map: string }[], best_of: 1 | 3 = 3) => ({ best_of, veto: steps });
+
+  it("bans first, side a first, then picks in turn", () => {
+    expect(vetoTurn(veto, m([]))).toEqual({ slot: "a", action: "Ban" });
+    expect(vetoTurn(veto, m([{ slot: "a", action: "Ban", map: "Bind" }]))).toEqual({ slot: "b", action: "Ban" });
+    const twoBans = [
+      { slot: "a" as const, action: "Ban" as const, map: "Bind" },
+      { slot: "b" as const, action: "Ban" as const, map: "Split" },
+    ];
+    expect(vetoTurn(veto, m(twoBans))).toEqual({ slot: "a", action: "Pick" });
+    expect(vetoRemaining(veto, m(twoBans))).toEqual(["Ascent", "Haven", "Lotus"]);
+  });
+
+  it("ends when every game has a map, the decider included", () => {
+    const done = [
+      { slot: "a" as const, action: "Ban" as const, map: "Bind" },
+      { slot: "b" as const, action: "Ban" as const, map: "Split" },
+      { slot: "a" as const, action: "Pick" as const, map: "Ascent" },
+      { slot: "b" as const, action: "Pick" as const, map: "Haven" },
+      { action: "Decider" as const, map: "Lotus" },
+    ];
+    expect(vetoTurn(veto, m(done))).toBeUndefined();
+    expect(vetoMaps(m(done))).toEqual(["Ascent", "Haven", "Lotus"]);
+  });
+});
+
+describe("league match times", () => {
+  it("knows which matches get a time and the days of their round", () => {
+    expect(schedulable({ bracket: "League" })).toBe(true);
+    expect(schedulable({ bracket: { Group: { index: 1 } } })).toBe(true);
+    expect(schedulable({ bracket: "Winners" })).toBe(false);
+    expect(roundWindow({ round_days: 3, starts_at: "2026-12-10T18:00:00Z" }, { round: 2 })).toEqual({ from: new Date("2026-12-13T18:00:00Z"), until: new Date("2026-12-16T18:00:00Z") });
+    expect(roundWindow({ round_days: null, starts_at: "2026-12-10T18:00:00Z" }, { round: 2 })).toBeUndefined();
   });
 });
 

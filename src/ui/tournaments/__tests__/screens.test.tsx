@@ -25,6 +25,15 @@ const mockApi = {
   resolveMatch: jest.fn(async () => undefined),
   createTournament: jest.fn(async () => ({ _id: "NEW" })),
   editTournament: jest.fn(async () => undefined),
+  vetoStep: jest.fn(async () => undefined),
+  scheduleMatch: jest.fn(async () => undefined),
+  fetchMvp: jest.fn(async () => ({ counts: [], mine: null, closes_at: "", mvp: null })),
+  voteMvp: jest.fn(async () => ({ counts: [], mine: null, closes_at: "", mvp: null })),
+  addSubstitute: jest.fn(async () => undefined),
+  removeSubstitute: jest.fn(async () => undefined),
+  swapPlayer: jest.fn(async () => undefined),
+  cloneTournament: jest.fn(async () => ({ _id: "T2" })),
+  fetchCalendar: jest.fn(async () => "BEGIN:VCALENDAR"),
 };
 jest.mock("../api", () => new Proxy({}, { get: (_, key: string) => (mockApi as Record<string, unknown>)[key] ?? jest.fn(async () => undefined) }));
 
@@ -301,6 +310,45 @@ describe("a match", () => {
     await fireEvent.press(view.getByTestId("resolve-send"));
     await act(async () => undefined);
     expect(mockApi.resolveMatch).toHaveBeenCalledWith(mockClient, "S1", "T1", "M1", { score_a: 2, score_b: 0, winner: "A", reason: "Screenshot shows 2-0" });
+  });
+
+  const veto = { maps: ["Ascent", "Bind", "Haven"], bans: 1 };
+
+  it("lets the captain whose turn it is ban a map", async () => {
+    keepTournament(T({ status: "Running", veto }));
+    keepParticipant(P("A", { captain: "me", members: ["me"] }));
+    keepParticipant(P("B"));
+    keepMatch(M({ best_of: 1, status: "Ready" }));
+    const view = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(view.getByTestId("veto-your-turn")).toHaveTextContent("Your turn: ban a map.");
+    expect(view.getByTestId("veto-send")).toBeDisabled();
+    await fireEvent.press(view.getByTestId("veto-map-Bind"));
+    await fireEvent.press(view.getByTestId("veto-send"));
+    await act(async () => undefined);
+    expect(mockApi.vetoStep).toHaveBeenCalledWith(mockClient, "S1", "T1", "M1", "Bind");
+  });
+
+  it("shows the other side's turn and then the maps in play order", async () => {
+    keepTournament(T({ status: "Running", veto }));
+    keepParticipant(P("A", { captain: "me", members: ["me"] }));
+    keepParticipant(P("B"));
+    keepMatch(M({ best_of: 1, status: "Ready", veto: [{ slot: "a", action: "Ban", map: "Bind" }] }));
+    const view = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(view.getByTestId("veto-waiting")).toHaveTextContent("Player B picks a map.");
+    expect(view.queryByTestId("veto-send")).toBeNull();
+    await act(async () =>
+      keepMatch(
+        M({
+          best_of: 1,
+          status: "Ready",
+          veto: [
+            { slot: "a", action: "Ban", map: "Bind" },
+            { slot: "b", action: "Pick", map: "Haven" },
+          ],
+        }),
+      ),
+    );
+    expect(view.getByTestId("veto-series")).toHaveTextContent("Maps in play order: Haven");
   });
 });
 
