@@ -153,16 +153,24 @@ function RoundList({ rounds, names, onOpen, live }: { rounds: Round[]; names: Na
 
 /**
  * An archived tournament (proposal 0007, "Server cost"): its matches are no
- * longer kept, only the final table the server sends (league and group play)
+ * longer kept, only the final tables the server sends (a league's, or one
+ * per group in group order)
  */
-export function FinalStandings({ rows, participants, highlight }: { rows: StandingRow[]; participants: Participant[]; highlight?: string }) {
+export function FinalStandings({ tables, participants, highlight }: { tables: StandingRow[][]; participants: Participant[]; highlight?: string }) {
   const { t } = useLingui();
   const byId = new Map(participants.map((p) => [p._id, p.name]));
-  if (!rows.length) return null;
+  const names: Names = (id) => (id ? (byId.get(id) ?? "…") : "…");
+  if (!tables.some((rows) => rows.length)) return null;
   return (
-    <Block title={t`Table`} testID="final-standings">
-      <Table rows={rows} names={(id) => (id ? (byId.get(id) ?? "…") : "…")} highlight={highlight} />
-    </Block>
+    <View testID="final-standings" style={{ gap: 32 }}>
+      {tables.map((rows, i) =>
+        rows.length ? (
+          <Block key={i} title={tables.length > 1 ? t`Group ${String.fromCharCode(65 + (i % 26))}` : t`Table`} testID={`final-standings-${i}`}>
+            <Table rows={rows} names={names} highlight={highlight} />
+          </Block>
+        ) : null,
+      )}
+    </View>
   );
 }
 

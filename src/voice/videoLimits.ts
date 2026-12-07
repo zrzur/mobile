@@ -44,16 +44,13 @@ export function screenQualityOf(answer: unknown): ScreenQuality | undefined {
 }
 
 /**
- * The capture and encoding of a capped screen share. The size never goes
- * past the voice server's own pixel limit (`limit`), which removes whoever
- * publishes more; the frame rate and bitrate follow the quality.
+ * The capture and encoding of a capped screen share. voice-ingress lets a
+ * commentator publish up to this size (1920 × 1080 at Level 3), past the
+ * usual video limit; a larger track is still refused.
  */
-export function screenShareSpec(quality: ScreenQuality, limit: number) {
+export function screenShareSpec(quality: ScreenQuality) {
   const q = SCREEN_QUALITY[quality];
-  const fit = Math.min(1, Math.sqrt(limit / (q.width * q.height)));
-  const width = Math.floor((q.width * fit) / 2) * 2;
-  const height = Math.floor((q.height * fit) / 2) * 2;
-  return { pixels: width * height, resolution: { width, height, frameRate: q.fps }, encoding: { maxBitrate: q.maxBitrate, maxFramerate: q.fps } };
+  return { pixels: q.width * q.height, resolution: { width: q.width, height: q.height, frameRate: q.fps }, encoding: { maxBitrate: q.maxBitrate, maxFramerate: q.fps } };
 }
 
 /**

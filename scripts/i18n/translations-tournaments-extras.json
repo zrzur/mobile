@@ -806,5 +806,13 @@
     "fr": "Ce tournoi s'est terminé il y a plus de {days} jours. Seuls le résumé, le classement et les trophées sont conservés.",
     "ru": "Этот турнир закончился больше {days} дней назад. Сохранены только сводка, таблица и трофеи.",
     "zh-Hans": "该锦标赛已结束超过 {days} 天，仅保留概要、排名和奖杯。"
+  },
+  "The commentary room isn't there right now.": {
+    "ar": "غرفة التعليق غير موجودة الآن.",
+    "de": "Den Kommentarraum gibt es gerade nicht.",
+    "es": "La sala de comentarios no existe ahora mismo.",
+    "fr": "Le salon de commentaires n'existe pas pour le moment.",
+    "ru": "Комнаты комментариев сейчас нет.",
+    "zh-Hans": "解说房间目前不存在。"
   }
 }

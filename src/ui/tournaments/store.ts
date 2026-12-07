@@ -24,8 +24,8 @@ const loadedParticipants = new Set<string>();
 const loadedMatches = new Set<string>();
 /** each server's tournament settings (null: never set, so off) */
 const settings = new Map<string, TournamentSettings | null>();
-/** the final table the server sent with the matches (league and group play; kept when archived) */
-const standingRows = new Map<string, StandingRow[]>();
+/** the final tables the server sent with the matches (a league's, or one per group; kept when archived) */
+const standingRows = new Map<string, StandingRow[][]>();
 /** when a free broadcast closes, from TournamentCommentaryClosing (ms) */
 const closing = new Map<string, number>();
 
@@ -140,28 +140,37 @@ export function keepMatches(tournament: string, list: Match[]) {
   emit();
 }
 
-/** The server's final table of a tournament (rows it cannot read are left out) */
+/** The server's final tables of a tournament (rows it cannot read are left out) */
 export function keepStandings(tournament: string, raw: unknown) {
-  const rows = standingsOf(raw);
-  if (!rows.length && !standingRows.has(tournament)) return;
-  standingRows.set(tournament, rows);
+  const tables = standingsOf(raw);
+  if (!tables.length && !standingRows.has(tournament)) return;
+  standingRows.set(tournament, tables);
   emit();
 }
 
-/** `[{ participant, played, wins, losses, diff }]`, read defensively */
-export function standingsOf(raw: unknown): StandingRow[] {
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+
+/** One row: `{ participant, played, wins, losses, score_for, score_against }` (older names as a fallback) */
+function standingRowOf(item: unknown): StandingRow | undefined {
+  const o = obj(item);
+  const participant = str(o?.participant) ?? str(o?._id) ?? str(o?.id);
+  if (!o || !participant) return undefined;
+  const scored = num(o.score_for) ?? num(o.scored);
+  const conceded = num(o.score_against) ?? num(o.conceded);
+  const diff = scored !== undefined && conceded !== undefined ? scored - conceded : (num(o.diff) ?? 0);
+  return { participant, played: num(o.played) ?? 0, wins: num(o.wins) ?? 0, losses: num(o.losses) ?? 0, diff };
+}
+
+/**
+ * `standings` of GET /<t>/matches: a list of tables, one for a league and
+ * one per group (index = group). A flat list of rows reads as one table.
+ */
+export function standingsOf(raw: unknown): StandingRow[][] {
   if (!Array.isArray(raw)) return [];
-  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
-  const out: StandingRow[] = [];
-  for (const item of raw) {
-    const o = obj(item);
-    const participant = str(o?.participant) ?? str(o?._id) ?? str(o?.id);
-    if (!o || !participant) continue;
-    const scored = num(o.scored) ?? num(o.score_for);
-    const conceded = num(o.conceded) ?? num(o.score_against);
-    out.push({ participant, played: num(o.played) ?? 0, wins: num(o.wins) ?? 0, losses: num(o.losses) ?? 0, diff: num(o.diff) ?? (scored !== undefined && conceded !== undefined ? scored - conceded : 0) });
-  }
-  return out;
+  const rows = (list: unknown[]) => list.map(standingRowOf).filter((r): r is StandingRow => !!r);
+  if (raw.some((t) => Array.isArray(t))) return raw.map((t) => (Array.isArray(t) ? rows(t) : []));
+  const one = rows(raw);
+  return one.length ? [one] : [];
 }
 
 /** A free broadcast will close at `at` (TournamentCommentaryClosing) */
@@ -257,8 +266,8 @@ export function useMatch(tournament: string | undefined, id: string | undefined)
   return useStore(() => (tournament && id ? matches.get(tournament)?.get(id) : undefined));
 }
 
-/** The server's final table (empty when it sent none) */
-export function useStandings(tournament: string | undefined): StandingRow[] {
+/** The server's final tables (empty when it sent none) */
+export function useStandings(tournament: string | undefined): StandingRow[][] {
   return useStore(() => (tournament ? (standingRows.get(tournament) ?? NONE_S) : NONE_S));
 }
 
@@ -267,7 +276,7 @@ export function useCommentaryClosing(tournament: string | undefined): number | u
   return useStore(() => (tournament ? closing.get(tournament) : undefined));
 }
 
-const NONE_S: StandingRow[] = [];
+const NONE_S: StandingRow[][] = [];
 const NONE_P: Participant[] = [];
 const NONE_M: Match[] = [];
 

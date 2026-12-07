@@ -124,13 +124,13 @@ function BracketTab({ tournament }: { tournament: Tournament }) {
   const me = useSelfId();
   const matches = useMatches(tournament._id);
   const participants = useParticipants(tournament._id);
-  const rows = useStandings(tournament._id);
+  const tables = useStandings(tournament._id);
   const entry = myEntry(participants, me);
   if (tournament.archived) {
     return (
       <View style={{ gap: 16 }} testID="bracket-archived">
         <ArchivedNote tournament={tournament} testID="bracket-archived-note" />
-        <FinalStandings rows={rows} participants={participants} highlight={entry?._id} />
+        <FinalStandings tables={tables} participants={participants} highlight={entry?._id} />
       </View>
     );
   }

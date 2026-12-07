@@ -248,10 +248,20 @@ describe("listeners (server cost)", () => {
 describe("an archived tournament (server cost)", () => {
   const archived = (extra: Partial<Tournament> = {}) => T({ status: "Finished", archived: true, champion: "A", ...extra });
 
-  it("reads the server's final table", () => {
-    expect(standingsOf([{ participant: "A", played: 3, wins: 3, losses: 0, diff: 5 }, { _id: "B", scored: 1, conceded: 4 }, { nothing: true }, 3])).toEqual([
-      { participant: "A", played: 3, wins: 3, losses: 0, diff: 5 },
-      { participant: "B", played: 0, wins: 0, losses: 0, diff: -3 },
+  it("reads the server's final tables", () => {
+    // a list of tables (one per group); the difference is score_for − score_against
+    expect(
+      standingsOf([
+        [{ participant: "A", played: 3, wins: 3, losses: 0, score_for: 7, score_against: 2 }, { nothing: true }],
+        [{ participant: "B", played: 3, wins: 1, losses: 2, score_for: 3, score_against: 6 }],
+      ]),
+    ).toEqual([[{ participant: "A", played: 3, wins: 3, losses: 0, diff: 5 }], [{ participant: "B", played: 3, wins: 1, losses: 2, diff: -3 }]]);
+    // older names as a fallback; a flat list is one table
+    expect(standingsOf([{ _id: "C", scored: 1, conceded: 4 }, { participant: "D", diff: 2 }, 3])).toEqual([
+      [
+        { participant: "C", played: 0, wins: 0, losses: 0, diff: -3 },
+        { participant: "D", played: 0, wins: 0, losses: 0, diff: 2 },
+      ],
     ]);
     expect(standingsOf(undefined)).toEqual([]);
   });
@@ -264,7 +274,7 @@ describe("an archived tournament (server cost)", () => {
       return [];
     });
     mockApi.fetchMatches.mockImplementation(async () => {
-      keepStandings("T1", [{ participant: "A", played: 1, wins: 1, losses: 0, diff: 2 }, { participant: "B", played: 1, wins: 0, losses: 1, diff: -2 }]);
+      keepStandings("T1", [[{ participant: "A", played: 1, wins: 1, losses: 0, score_for: 3, score_against: 1 }], [{ participant: "B", played: 1, wins: 0, losses: 1, score_for: 1, score_against: 3 }]]);
       throw new Error("gone");
     });
     const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
@@ -277,6 +287,8 @@ describe("an archived tournament (server cost)", () => {
     expect(view.queryByTestId("bracket-empty")).toBeNull();
     expect(view.getByTestId("bracket-archived-note")).toBeTruthy();
     expect(view.getByTestId("table-row-A")).toBeTruthy();
+    expect(view.getByText("Group B")).toBeTruthy();
+    expect(view.getByTestId("table-row-B")).toBeTruthy();
     // a failed matches request of an archived tournament is no error
     expect(view.queryByText("gone")).toBeNull();
   });

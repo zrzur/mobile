@@ -39,14 +39,7 @@ describe("a commentator's screen quality (server cost)", () => {
   });
 
   it("caps 720 at 720p/30 and 1080 at 1080p/60", () => {
-    const big = 1920 * 1080;
-    expect(screenShareSpec(720, big)).toEqual({ pixels: 1280 * 720, resolution: { width: 1280, height: 720, frameRate: 30 }, encoding: { maxBitrate: 2_000_000, maxFramerate: 30 } });
-    expect(screenShareSpec(1080, big)).toEqual({ pixels: big, resolution: { width: 1920, height: 1080, frameRate: 60 }, encoding: { maxBitrate: 6_000_000, maxFramerate: 60 } });
-  });
-
-  it("never goes past the voice server's own pixel limit", () => {
-    const spec = screenShareSpec(1080, 1280 * 720);
-    expect(spec.pixels).toBeLessThanOrEqual(1280 * 720);
-    expect(spec.resolution.frameRate).toBe(60);
+    expect(screenShareSpec(720)).toEqual({ pixels: 1280 * 720, resolution: { width: 1280, height: 720, frameRate: 30 }, encoding: { maxBitrate: 2_000_000, maxFramerate: 30 } });
+    expect(screenShareSpec(1080)).toEqual({ pixels: 1920 * 1080, resolution: { width: 1920, height: 1080, frameRate: 60 }, encoding: { maxBitrate: 6_000_000, maxFramerate: 60 } });
   });
 });

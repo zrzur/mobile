@@ -803,10 +803,10 @@ class CallController {
   /** the commentator's screen quality the join answered (undefined: not capped by a tournament) */
   #screenQuality: ScreenQuality | undefined;
 
-  /** The capped screen share for this call, within the voice server's own limit */
+  /** The capped screen share for this call (the commentary room's own size) */
   #screenSpec() {
     const quality = this.#screenQuality;
-    return quality ? screenShareSpec(quality, videoPixelLimit(this.#client?.configuration?.features)) : undefined;
+    return quality ? screenShareSpec(quality) : undefined;
   }
 
   async #askMicrophone(): Promise<boolean> {

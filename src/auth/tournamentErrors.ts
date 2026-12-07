@@ -24,6 +24,7 @@ const CONFLICT: Record<string, MessageDescriptor> = {
   no_checkin: msg`Check-in is not open.`,
   has_entries: msg`People have already entered: this can't be changed any more.`,
   commentary_off: msg`Commentary is off for this tournament.`,
+  no_room: msg`The commentary room isn't there right now.`,
   busy: msg`Someone changed this at the same moment. Try again.`,
   not_your_turn: msg`It's the other side's turn.`,
   veto_over: msg`The map choice is already over.`,

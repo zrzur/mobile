@@ -7853,6 +7853,7 @@ msgid "Group"
 msgstr "Grupo"
 
 #. placeholder {0}: String.fromCharCode(65 + (g.index % 26))
+#. placeholder {0}: String.fromCharCode(65 + (i % 26))
 #: src/ui/tournaments/BracketView.tsx
 msgid "Group {0}"
 msgstr "Grupo {0}"
@@ -17584,6 +17585,10 @@ msgstr "La sala de comentarios está llena ({max} oyentes). Prueba otra vez en u
 #: src/auth/tournamentErrors.ts
 msgid "The commentary room is full. Try again in a moment."
 msgstr "La sala de comentarios está llena. Prueba otra vez en un momento."
+
+#: src/auth/tournamentErrors.ts
+msgid "The commentary room isn't there right now."
+msgstr "La sala de comentarios no existe ahora mismo."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "The current address stops working at once. Anything that posts with it needs the new one."

@@ -272,7 +272,7 @@ describe("call controller", () => {
     const screenSound = { source: "screen_share_audio", mediaStreamTrack: live, stop: jest.fn() };
     old.localParticipant.trackPublications.set("s", { track: screen });
     old.localParticipant.trackPublications.set("sa", { track: screenSound });
-    // a Level 3 commentator: 1080p at 60 fps, within the server's 1280 × 720 default
+    // a Level 3 commentator: 1080p at 60 fps (voice-ingress allows the commentary size)
     client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2", screen_quality: 1080 } as never);
 
     old.emit("Reconnecting");

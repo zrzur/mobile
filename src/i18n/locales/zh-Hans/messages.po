@@ -7853,6 +7853,7 @@ msgid "Group"
 msgstr "群组"
 
 #. placeholder {0}: String.fromCharCode(65 + (g.index % 26))
+#. placeholder {0}: String.fromCharCode(65 + (i % 26))
 #: src/ui/tournaments/BracketView.tsx
 msgid "Group {0}"
 msgstr "{0} 组"
@@ -17584,6 +17585,10 @@ msgstr "解说房间已满（{max} 名听众）。请稍后再试。"
 #: src/auth/tournamentErrors.ts
 msgid "The commentary room is full. Try again in a moment."
 msgstr "解说房间已满。请稍后再试。"
+
+#: src/auth/tournamentErrors.ts
+msgid "The commentary room isn't there right now."
+msgstr "解说房间目前不存在。"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "The current address stops working at once. Anything that posts with it needs the new one."

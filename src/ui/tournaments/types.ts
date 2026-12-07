@@ -105,7 +105,7 @@ export type Commentary = {
   closed_at?: string | null;
 };
 
-/** A final table row as GET /<t>/matches sends it (`standings`) */
+/** A table row of GET /<t>/matches `standings` (the difference is score_for − score_against) */
 export type StandingRow = { participant: string; played: number; wins: number; losses: number; diff: number };
 
 /** A registration question (id 1–32, label 1–48 characters) */

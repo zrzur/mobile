@@ -13,6 +13,8 @@ const err = (type: string, body: Record<string, unknown> = {}) => new AuthError(
 describe("tournament errors (proposal 0006)", () => {
   it.each([
     ["TournamentConflict", { reason: "team_full" }, "This team is already full."],
+    ["TournamentConflict", { reason: "no_room" }, "The commentary room isn't there right now."],
+    ["CommentaryRoomFull", { max: 25 }, "The commentary room is full (25 listeners). Try again in a moment."],
     ["TournamentConflict", { reason: "something_new" }, "That can't be done right now. The tournament may have moved on in the meantime."],
     ["TournamentIneligible", { reason: "account_age" }, "Your account is too new to enter this tournament."],
     ["TournamentInvalid", { field: "url", reason: "not_https" }, "Use an https:// link."],
