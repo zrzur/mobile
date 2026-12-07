@@ -62,6 +62,7 @@ import { RollingCount } from "./reactions/RollingCount";
 import { ShieldedMedia } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
 import { usePaneWidth } from "@/ui/kit/usePaneWidth";
+import { TeamTag } from "@/ui/teams/TeamTag";
 
 type Attachment = { id: string; url?: string; name?: string; kind: ViewerItem["kind"]; width?: number; height?: number; size?: string; bytes?: number; textUrl?: string };
 
@@ -613,6 +614,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
     style: m.masquerade || m.webhook ? undefined : userStyleOf(m.author),
     avatar: m.avatarURL,
     authorId: m.webhook ? undefined : m.authorId,
+    // the team tag before the name: the person's own, never under a masquerade (proposal 0008)
+    teamUser: m.masquerade || m.webhook ? undefined : m.authorId,
     bot: !!m.author?.bot || !!m.webhook,
     // a bot under another name says it is a bot first; else the member's role icon (web Message info)
     maskedBot: !!m.masquerade && !!m.author?.bot,
@@ -801,6 +804,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 <AText variant="caption" color={palette.muted}>
                   {clock(new Date(f.at), i18n.locale)}
                 </AText>
+                {f.teamUser ? <TeamTag userId={f.teamUser} /> : null}
                 {name}
                 {mark}
                 {edited ? (
@@ -839,6 +843,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
             <View style={{ flex: 1, paddingEnd: 4 }}>
               {!flat ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20, flexWrap: "wrap" }}>
+                  {f.teamUser ? <TeamTag userId={f.teamUser} /> : null}
                   {name}
                   {mark}
                   {f.pronouns ? (

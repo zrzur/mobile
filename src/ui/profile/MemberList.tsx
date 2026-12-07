@@ -26,6 +26,8 @@ import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
 import { PlateMeasurer } from "./plateMeasure";
+import { TeamTag } from "@/ui/teams/TeamTag";
+
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { customStatusEmoji, StatusText } from "./StatusText";
 import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
@@ -128,6 +130,8 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+            {/* the team tag before the name (proposal 0008); the row itself opens the profile */}
+            <TeamTag userId={p.id} inert />
             <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), nameHalo]}>
               {p.name}
             </AText>

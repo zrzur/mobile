@@ -163,7 +163,7 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
         <ScrollView style={{ flexGrow: 0 }} bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <CardHeader user={user} member={member} f={f} bannerURL={locked ? undefined : profile.data?.bannerURL} userId={userId} serverId={serverId} />
           <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: INSET, paddingBottom: INSET }}>
-            <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} card onOpenFull={openFull} />
+            <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} card onOpenFull={openFull} teamUser={locked ? undefined : userId} />
             {/* a bot's main action, under the name (web Profile.Actions compact) */}
             {publicBot ? <Button testID="profile-add-bot" size="md" label={t`Add bot`} icon="plus" fill onPress={addBot} /> : null}
             <ProfileBody card user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={closeProfile} onRetry={profile.reload} />

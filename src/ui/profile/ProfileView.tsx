@@ -36,6 +36,7 @@ import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
 import { InkName } from "@/ui/designs/parts";
+import { TeamTag } from "@/ui/teams/TeamTag";
 
 const RING = 92;
 const AVATAR = 84;
@@ -261,7 +262,7 @@ function Header({ user, member, f, bannerURL, width, bannerHeight, onLeave, onMo
  * username#tag to copy • pronouns. The card's name is 18 px and a tap on it
  * opens the full profile (web UserCard).
  */
-export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { f: Facts; memberName?: string; memberPronouns?: string; card?: boolean; onOpenFull?: () => void }) {
+export function Identity({ f, memberName, memberPronouns, card, onOpenFull, teamUser }: { f: Facts; memberName?: string; memberPronouns?: string; card?: boolean; onOpenFull?: () => void; teamUser?: string }) {
   const { t } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
@@ -284,6 +285,8 @@ export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { 
       {/* the badges sit on the name's line at its far end; a long name sends them to the next line (web ProfileIdentity NameRow) */}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", rowGap: 4, columnGap: 8, minWidth: 0, paddingBottom: badges.length ? 8 : 0 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 6, minWidth: 0, flexShrink: 1 }}>
+          {/* the team tag before the name (proposal 0008); not on a private profile */}
+          {teamUser ? <TeamTag userId={teamUser} /> : null}
           {onOpenFull ? (
             <Pressable testID="profile-name-open" accessibilityRole="button" accessibilityLabel={name} accessibilityHint={t`View full profile`} onPress={onOpenFull} hitSlop={{ top: 10, bottom: 10 }} style={{ flexShrink: 1, minWidth: 0 }}>
               <InkName gradient={look.colours} autoDir testID="profile-name" variant={card ? "subheadingTight" : "titleTight"} weight="bold" color={look.color} numberOfLines={1} accessibilityRole="header" style={[{ letterSpacing: -0.2 }, nameFontStyle(f.font), look.effect]}>
@@ -626,7 +629,7 @@ export function ProfileView({
     <>
       <Header user={user} member={member} f={f} bannerURL={locked ? undefined : profile.data?.bannerURL} width={card} bannerHeight={bannerHeight} onLeave={onLeave} onMore={() => openLayer(userId, serverId, "menu")} onEdit={edit} />
       <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: 16, paddingBottom: 12 }}>
-        <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} />
+        <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} teamUser={locked ? undefined : userId} />
         <ProfileBody user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={onLeave} onRetry={profile.reload} />
       </View>
       <View testID="profile-full-foot" style={{ gap: 8, paddingTop: 12, paddingHorizontal: 16, paddingBottom: 16, borderTopWidth: 1, borderTopColor: ink.line }}>
