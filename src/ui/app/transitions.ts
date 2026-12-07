@@ -66,6 +66,7 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   saved: "modal",
   reminders: "modal",
   find: "modal",
+  "application-form/[serverId]": "modal",
 };
 
 /**

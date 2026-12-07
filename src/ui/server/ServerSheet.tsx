@@ -36,6 +36,7 @@ import { openChannel, OpenTicketSheet } from "./tickets/OpenTicketSheet";
 import type { ServerTickets } from "./tickets/ticketLogic";
 import { cachedServerTickets, openTicket, serverTickets } from "./tickets/ticketStore";
 import { radius } from "@/theme/tokens";
+import { ApplicationMenuRows } from "@/ui/applications/MenuRows";
 
 type Page = "menu" | "mute" | "folder" | "notifications";
 type Panel = null | "identity" | "create-channel" | "create-category" | "interests" | "report" | "leave" | "ticket";
@@ -277,6 +278,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
           <GroupRow first icon="ticket" label={tickets.label || t`Open a ticket`} testID="ticket-entry" onPress={startTicket} />
         </RowGroup>
       ) : null}
+      <ApplicationMenuRows serverId={serverId} visible={visible} go={go} />
       {f.identity || f.manageChannels ? (
         <RowGroup>
           {f.identity ? <GroupRow first icon="identification-card" label={t`Edit your identity`} testID="server-identity" onPress={() => openPanel("identity")} /> : null}

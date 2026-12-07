@@ -30,6 +30,8 @@ import { CallKeepAlive } from "@/voice/keepAlive";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { prefetchLatest } from "@/chat/useHistory";
 import { onChatOpening } from "@/ui/kit/navGuard";
+import { ApplyHost } from "@/ui/applications/ApplyHost";
+import { useApplicationsGateway } from "@/ui/applications/hooks";
 
 /** A chat page asked for: its newest messages start loading while it slides in */
 function useChatHeadStart() {
@@ -55,7 +57,7 @@ function useCurrentServer(): string | undefined {
       // pages whose id is the server
       if (page === "server" || page === "lobby" || page === "server-info" || page === "server-settings" || page === "server-section") return id;
       // pages that name the server in another parameter
-      if (page === "members" || page === "events" || page === "invite" || page === "event") return serverParam;
+      if (page === "members" || page === "events" || page === "invite" || page === "event" || page === "applications" || page === "application" || page === "application-form") return serverParam;
       // pages whose id is a channel (threads and forum posts belong to the parent's server)
       if (
         (page === "channel" || page === "channel-details" || page === "channel-pins" || page === "channel-settings" || page === "thread" || page === "forum" || page === "search" || page === "voice") &&
@@ -80,6 +82,8 @@ function Pages() {
   const screenInsets = useSafeAreaInsets();
   const serverId = useCurrentServer();
   useChatHeadStart();
+  // applications: the gateway's application events and the servers' settings (proposal 0011)
+  useApplicationsGateway();
   // a full page whose own menu fills the list slot is laid out like any other page
   const hasPageMenu = useHasSideMenuSlot();
   const fullPage = useFullPage() && !hasPageMenu;
@@ -181,6 +185,8 @@ export default function AppLayout() {
       {/* Expo Go on Android has no push and throws when it is used (local testing only) */}
       {pushAvailable ? <NotificationsController /> : null}
       <ProfileSheetHost />
+      {/* an application form opened from a panel message's Apply button (proposal 0011) */}
+      <ApplyHost />
       <CallOverlay />
       {/* Android: the call goes on in the background, with its "in a call" notification */}
       <CallKeepAlive />
