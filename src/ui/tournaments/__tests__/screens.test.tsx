@@ -328,6 +328,21 @@ describe("a match", () => {
     expect(mockApi.vetoStep).toHaveBeenCalledWith(mockClient, "S1", "T1", "M1", "Bind");
   });
 
+  it("lets the other captain accept a proposed league time", async () => {
+    keepTournament(T({ status: "Running", format: "RoundRobin" }));
+    keepParticipant(P("A"));
+    keepParticipant(P("B", { captain: "me", members: ["me"] }));
+    keepMatch(M({ bracket: "League", round: 1, status: "Pending", proposal: { at: "2099-12-11T18:00:00.000Z", slot: "a" } }));
+    const view = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(view.getByTestId("schedule-proposal")).toHaveTextContent(/Player A proposes/);
+    await fireEvent.press(view.getByTestId("schedule-accept"));
+    await act(async () => undefined);
+    expect(mockApi.scheduleMatch).toHaveBeenCalledWith(mockClient, "S1", "T1", "M1", new Date("2099-12-11T18:00:00.000Z"));
+    // knockout matches have no agreed time
+    await act(async () => keepMatch(M({ status: "Pending" })));
+    expect(view.queryByTestId("match-schedule")).toBeNull();
+  });
+
   it("shows the other side's turn and then the maps in play order", async () => {
     keepTournament(T({ status: "Running", veto }));
     keepParticipant(P("A", { captain: "me", members: ["me"] }));

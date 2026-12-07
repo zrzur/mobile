@@ -29,6 +29,7 @@ import { CommentaryCard } from "./Commentary";
 import { useRoles } from "./hooks";
 import { useTournamentLabels } from "./labels";
 import { bracketOf, canReport, memberSide, mySide, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
+import { MatchSchedule } from "./MatchSchedule";
 import { MatchVeto } from "./MatchVeto";
 import { Block } from "./parts";
 import { usePersonName } from "./PeopleField";
@@ -177,6 +178,7 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
         />
       ) : null}
 
+      <MatchSchedule tournament={tt} match={m} side={side} referee={roles.referee} names={[name(m.a), name(m.b)]} />
       <MatchVeto tournament={tt} match={m} side={side} names={[name(m.a), name(m.b)]} />
 
       {m.text_channel || m.voice_channel ? (
