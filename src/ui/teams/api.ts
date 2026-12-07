@@ -100,3 +100,31 @@ export async function setShownTeam(client: Client, me: string, team: Team | null
   await request(client, "PATCH", "/users/@me", team ? { shown_team: team._id } : { remove: ["ShownTeam"] });
   noteShownTeam(me, team ? { id: team._id, tag: team.tag } : null);
 }
+
+/** The captain's changes: base fields, looks, recruiting and `remove` */
+export const editTeam = async (client: Client, team: string, changes: Record<string, unknown>) => keep(await request(client, "PATCH", `/teams/${team}`, changes));
+
+/** Disband: the name must be typed again (the server compares it case-blind) */
+export const disbandTeam = (client: Client, team: string, name: string) => request(client, "DELETE", `/teams/${team}`, { name });
+
+export const setRole = (client: Client, team: string, user: string, role: Exclude<TeamRole, "Captain">) => request(client, "PATCH", `/teams/${team}/members/${user}`, { role });
+
+/** Hand the team over; the old captain becomes a co-captain */
+export const handOver = (client: Client, team: string, user: string) => request(client, "POST", `/teams/${team}/captain`, { user });
+
+export const invite = (client: Client, team: string, user: string, message?: string) =>
+  request<TeamRequest>(client, "POST", `/teams/${team}/invites`, { user, message: message?.trim() || undefined });
+
+/** The team's open invites and applications, with the people in them (leaders only) */
+export async function teamRequests(client: Client, team: string): Promise<{ requests: TeamRequest[]; users: TeamUser[] }> {
+  const answer = await request<unknown>(client, "GET", `/teams/${team}/requests`, undefined, { status: "Pending" });
+  return { requests: listOf<TeamRequest>(answer, "requests"), users: listOf<TeamUser>(answer, "users") };
+}
+
+export const acceptApplication = (client: Client, team: string, request_: string) => request(client, "POST", `/teams/${team}/requests/${request_}/accept`);
+export const refuseApplication = (client: Client, team: string, request_: string, reason?: string) =>
+  request(client, "POST", `/teams/${team}/requests/${request_}/refuse`, { reason: reason?.trim() || undefined });
+
+/** Upload a picked picture with the client's own helper; returns the file id */
+export const uploadTeamFile = (client: Client, tag: "icons" | "banners", file: { uri: string; name: string; type: string }) =>
+  client.uploadFile(tag, file as unknown as File);

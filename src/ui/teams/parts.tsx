@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 
@@ -5,6 +6,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
+import { Button } from "@/ui/kit/Button";
 import { ListRow } from "@/ui/kit/ListRow";
 import { AText } from "@/ui/kit/Text";
 
@@ -70,6 +72,18 @@ export function Tile({ value, label, testID }: { value: string; label: string; t
       <AText variant="small" color={palette.fg2} numberOfLines={2}>
         {label}
       </AText>
+    </View>
+  );
+}
+
+/**
+ * What the captain's Feather adds, as a small text button that opens
+ * Feather in your settings (the web app's Feather hint)
+ */
+export function FeatherHint({ label, testID }: { label: string; testID?: string }) {
+  return (
+    <View style={{ alignItems: "flex-start" }}>
+      <Button size="sm" variant="text" label={label} testID={testID} onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "plus" } })} />
     </View>
   );
 }

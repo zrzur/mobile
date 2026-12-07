@@ -1,8 +1,13 @@
-import type { Team, TeamDraft, TeamDraftProblem, TeamMember, TeamRole } from "./types";
+import type { Team, TeamDraft, TeamDraftProblem, TeamLookDraft, TeamMember, TeamRole } from "./types";
 
 /** The proposal's free values; the server's `perks` win when it sends them */
 export const FREE = { members: 10, cocaptains: 1, questions: 1, teamsPerUser: 3 };
-export const LIMITS = { name: 32, description: 500, games: 5, game: 64, message: 500, answer: 500 };
+/** What the captain's Feather raises them to (the proposal's Plus values) */
+export const PLUS = { members: 50, cocaptains: 5, questions: 3 };
+export const LIMITS = { name: 32, description: 500, games: 5, game: 64, message: 300, answer: 300, note: 200, question: 100, reason: 200 };
+
+/** Colours offered for a tag (as a role's) */
+export const TAG_COLOURS = ["#E0195F", "#FF7AA8", "#C2337A", "#F27488", "#F5B84B", "#55DCC8", "#3FB37F", "#64A9FF", "#8E8CF8", "#B5B6BD"];
 
 // the regions of tournaments (proposal 0006), as the web app
 export const REGIONS = ["Gulf", "Levant", "Egypt", "Maghreb"] as const;
@@ -82,4 +87,63 @@ export function listOf<T>(answer: unknown, name: string): T[] {
   if (Array.isArray(answer)) return answer as T[];
   const inner = answer && typeof answer === "object" ? (answer as Record<string, unknown>)[name] : undefined;
   return Array.isArray(inner) ? (inner as T[]) : [];
+}
+
+/** The edit form's looks and recruiting, from the team as it is */
+export function lookDraftOf(team?: Team): TeamLookDraft {
+  return {
+    tagColour: team?.tag_colour ?? "",
+    open: !!team?.recruiting.open,
+    note: team?.recruiting.note ?? "",
+    questions: [...(team?.recruiting.questions ?? [])],
+  };
+}
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** PATCH /teams/<t>: only what changed, and `remove` for what was cleared */
+export function editChanges(team: Team, draft: TeamDraft, look: TeamLookDraft, uploads: { logo?: string; banner?: string }): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  const remove: string[] = [];
+  const name = draft.name.trim();
+  if (name !== team.name) out.name = name;
+  if (draft.tag !== team.tag) out.tag = draft.tag;
+  const description = draft.description.trim();
+  if (description !== (team.description ?? "")) {
+    if (description) out.description = description;
+    else remove.push("Description");
+  }
+  const games = draft.games.map((g) => g.trim()).filter(Boolean);
+  if (!same(games, team.games)) out.games = games;
+  if ((draft.region ?? "") !== (team.region ?? "")) {
+    if (draft.region) out.region = draft.region;
+    else remove.push("Region");
+  }
+  if (!same(draft.languages, team.languages)) out.languages = draft.languages;
+  if (uploads.logo) out.logo = uploads.logo;
+  else if (look.logo === "remove") remove.push("Logo");
+  if (uploads.banner) out.banner = uploads.banner;
+  else if (look.banner === "remove") remove.push("Banner");
+  if (look.tagColour !== (team.tag_colour ?? "")) {
+    if (look.tagColour) out.tag_colour = look.tagColour;
+    else remove.push("TagColour");
+  }
+  const questions = look.questions.map((q) => q.trim()).filter(Boolean);
+  const note = look.note.trim();
+  if (look.open !== team.recruiting.open || note !== (team.recruiting.note ?? "") || !same(questions, team.recruiting.questions)) {
+    out.recruiting = { open: look.open, note, questions };
+  }
+  if (remove.length) out.remove = remove;
+  return out;
+}
+
+/** What a leader may do to a member (proposal 0008, Roles) */
+export function memberActions(me: TeamRole | undefined, them: TeamRole) {
+  const captain = me === "Captain";
+  return {
+    promote: captain && them === "Member",
+    demote: captain && them === "CoCaptain",
+    handOver: captain && them !== "Captain",
+    remove: them !== "Captain" && (captain || (me === "CoCaptain" && them === "Member")),
+  };
 }
