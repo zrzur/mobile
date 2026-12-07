@@ -21649,6 +21649,10 @@ msgstr "لا يمكن تغيير عمرك بهذه الطريقة. إذا كان
 msgid "Your answer"
 msgstr "إجابتك"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "إجاباتك"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "اعتراضك"

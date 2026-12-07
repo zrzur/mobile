@@ -21649,6 +21649,10 @@ msgstr "Tu edad no se puede cambiar de esta forma. Si es incorrecta, escribe a p
 msgid "Your answer"
 msgstr "Tu respuesta"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "Tus respuestas"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "Tu apelación"

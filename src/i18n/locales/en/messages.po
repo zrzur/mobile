@@ -21649,6 +21649,10 @@ msgstr "Your age can't be changed this way. If it is wrong, write to privacy@zrz
 msgid "Your answer"
 msgstr "Your answer"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "Your answers"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "Your appeal"

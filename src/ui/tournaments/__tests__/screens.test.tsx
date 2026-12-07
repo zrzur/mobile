@@ -214,6 +214,20 @@ describe("taking part", () => {
     });
   });
 
+  it("shows your own answers on your entry, and no one else's", async () => {
+    keepTournament(T({ questions: [{ id: "ign", label: "In-game name", required: true }] }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      keepParticipant(P("ME", { captain: "me", members: ["me"], answers: [{ question: "ign", value: "Falcon#1" }] }));
+      keepParticipant(P("X", { answers: [{ question: "ign", value: "Hawk#2" }] }));
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("entry-answers")).toHaveTextContent(/In-game name.*Falcon#1/);
+    expect(view.queryByText("Hawk#2")).toBeNull();
+  });
+
   it("shows organisers the answers in a player's sheet", async () => {
     const tt = T({ questions: [{ id: "ign", label: "In-game name", required: true }] });
     keepParticipants("T1", [P("X", { answers: [{ question: "ign", value: "Falcon#1" }] })], true);

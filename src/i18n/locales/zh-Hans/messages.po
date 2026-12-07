@@ -21649,6 +21649,10 @@ msgstr "无法通过此方式更改你的年龄。如果有误，请写信到 pr
 msgid "Your answer"
 msgstr "你的回答"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "你的回答"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "你的申诉"

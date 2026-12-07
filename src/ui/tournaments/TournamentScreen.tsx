@@ -421,6 +421,24 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
           </View>
         ) : null}
         {team ? <Substitutes tournament={tt} entry={entry} /> : null}
+        {entry.answers?.length ? (
+          // your own answers, read-only (the server sends them to the captain, organisers and referees only)
+          <View style={{ gap: 8 }} testID="entry-answers">
+            <AText variant="caption" weight="semibold" color={palette.fg2}>
+              {t`Your answers`}
+            </AText>
+            {entry.answers.map((a) => (
+              <View key={a.question} style={{ gap: 2 }}>
+                <AText variant="small" color={palette.fg2}>
+                  {tt.questions?.find((q) => q.id === a.question)?.label ?? a.question}
+                </AText>
+                <AText autoDir variant="label" color={palette.fg} selectable>
+                  {a.value}
+                </AText>
+              </View>
+            ))}
+          </View>
+        ) : null}
         {tt.status === "CheckIn" && (entry.status === "Registered" || entry.status === "CheckedIn") ? (
           <View style={{ gap: 8 }} testID="entry-checkin">
             <CountdownLine label={entry.status === "CheckedIn" ? t`Starts in` : t`Check-in closes in`} value={countdown(startsIn)} testID="checkin-countdown" />

@@ -21649,6 +21649,10 @@ msgstr "Возраст нельзя изменить таким образом. 
 msgid "Your answer"
 msgstr "Ваш ответ"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "Ваши ответы"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "Ваша апелляция"

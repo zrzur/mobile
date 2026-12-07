@@ -21649,6 +21649,10 @@ msgstr "Dein Alter kann so nicht geändert werden. Wenn es falsch ist, schreib a
 msgid "Your answer"
 msgstr "Deine Antwort"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Your answers"
+msgstr "Deine Antworten"
+
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
 msgstr "Dein Einspruch"
