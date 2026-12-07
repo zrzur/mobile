@@ -580,8 +580,8 @@
     },
     {
       "path": "scripts/i18n/translations-tournaments-extras.json",
-      "sha256": "35b35ebae618c149b6206cde9612d278155271b36d1935f9ba5a3612157e107c",
-      "bytes": 30030,
+      "sha256": "1cb1d55f4b469d0bd7b19eff7f0bfc7ec8e8776cf97c32168bfe1d0131ac77e4",
+      "bytes": 32546,
       "category": "reviewed-build-and-ci"
     },
     {
@@ -706,8 +706,8 @@
     },
     {
       "path": "src/app/(app)/discover.tsx",
-      "sha256": "0ac49db3a3237f0a1f5a73f2df3bb3d50f1edf573d2ac0e5ed049bd82e4253db",
-      "bytes": 32833,
+      "sha256": "f255f66001592930e17109e7803021d4ac0768afa81bb6b1abc249d772b3785a",
+      "bytes": 33290,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2206,86 +2206,86 @@
     },
     {
       "path": "src/i18n/locales/ar/messages.po",
-      "sha256": "c6159a7a354ccf42c36b150e532046d8f92742675f6e3221b04bff59e511793e",
-      "bytes": 740509,
+      "sha256": "1a051fc9bc342169115a49bcf080fb6293ca632a4ecb213a9fade458b2b8f8e2",
+      "bytes": 740598,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/ar/messages.ts",
-      "sha256": "b3818ccf03d7eb90dbf348df82d3b87221ede152ecffadf5cfdc139344cc2260",
-      "bytes": 335732,
+      "sha256": "8433c07f31937d391f3a67c6ec47adcd4b43634db96f819e1555dd148fe5fb62",
+      "bytes": 335764,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/de/messages.po",
-      "sha256": "30830b73c47a59d710312e52859bc87cf06aa35c154d61b0f3e2f359b67420f2",
-      "bytes": 679598,
+      "sha256": "b83e3af4f4daa9c68859ab8fc75f5117b7c9f4004beb271704dce0c3a6afeda2",
+      "bytes": 679688,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/de/messages.ts",
-      "sha256": "9e90afcf42448a66b1ea15bd76db7b9cb360cc8af5fa57da14680b4f735028ed",
-      "bytes": 273751,
+      "sha256": "3b968f57a6374a845b6a73d852b175ee46f3f1087bd795b726b02f9d14d25cf0",
+      "bytes": 273784,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/en/messages.po",
-      "sha256": "a17f2e13f1fcede6dbd2f195494704418e0a05c1e6a8e4c1f474c8331657420b",
-      "bytes": 650286,
+      "sha256": "09373133e908a5fc9a4a6189807ee7350cb7fac47510dc60039cb9811acde12c",
+      "bytes": 650373,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/en/messages.ts",
-      "sha256": "c25cb745bc89d76c23f2b640f3fe4d2c09e72e79ba6c8c979e0bfcadeb462744",
-      "bytes": 244327,
+      "sha256": "da96e246cd1982c53f25462760b18c865b8323d5a83ee4b10f70fc919a292a47",
+      "bytes": 244357,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/es/messages.po",
-      "sha256": "da12b21653f5e436d7a1dcaf266b3123d614ea328f045b6d0656fdb5452c8f9a",
-      "bytes": 676251,
+      "sha256": "02dd3dbd34c0ef09fa0605486d0cf29d71cc7707af8f4b6917daaece948b9954",
+      "bytes": 676340,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/es/messages.ts",
-      "sha256": "f027523ecee76077136702ebd2c5bd728d148384f4de5ab2ca0ae5d02c44c197",
-      "bytes": 270273,
+      "sha256": "92846716c0345f56e6aec8185dc070ae5c82ef75d7ca426e9ff41a517b47cd46",
+      "bytes": 270305,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/fr/messages.po",
-      "sha256": "48fd025c7f94d2de263d89c9421ad778e5be8c5d9b54e8a7dea418d2238d05d6",
-      "bytes": 687572,
+      "sha256": "fa237b8c5a247697da2ec4532fc1e8de5aa6f7193766cc33d05e1a6bb53aac50",
+      "bytes": 687660,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/fr/messages.ts",
-      "sha256": "724fe12fbecd05a3b1dab96c59a04334c114bc81a7ed648770b18348c6fc65eb",
-      "bytes": 281565,
+      "sha256": "da5ad42a757e60d3ecbff9827772df2b280f4c9a58eaf7f5ec4e8d4a4bdef2a6",
+      "bytes": 281596,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/ru/messages.po",
-      "sha256": "ad29f0a432c8f6e984db909a9abe112fcc1a8782e0ab4ebe41dc78f413b0067d",
-      "bytes": 800635,
+      "sha256": "fcd3c53e2d1011b6868d3bb459a6d6c2dae9a4ee922eb66375637d4c01b194c8",
+      "bytes": 800707,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/ru/messages.ts",
-      "sha256": "137f549d405b0aa2569b06a59f5730218e2b4e691f1fddbe254e6b699551e1e9",
-      "bytes": 395541,
+      "sha256": "c056726c55d1af25d57cd21bb3ff91550f6e5813b930cea632153523cc26a3bf",
+      "bytes": 395556,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/zh-Hans/messages.po",
-      "sha256": "fd71df59558d5aaa4674a40982842a7ab7e1b956bfd93d7ebeed010c35799e37",
-      "bytes": 650203,
+      "sha256": "379b847b18d7c3b0ae8fa7dd73b01f17d7c7851a668ad2ac7851e84f49ad54fd",
+      "bytes": 650290,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/i18n/locales/zh-Hans/messages.ts",
-      "sha256": "f0a86a0a113a31a8018f8f92442ac7c2a5eb0afa307ba14e1e03d463fc8ff370",
-      "bytes": 244020,
+      "sha256": "b699ebb037682a8b375e8483030acb252868ddc46c2241d7503d8c6978489b54",
+      "bytes": 244050,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5806,8 +5806,8 @@
     },
     {
       "path": "src/ui/tournaments/TournamentScreen.tsx",
-      "sha256": "7b7786b0b074cb6cb21caa38d58da0134056ee276e6d4d450bcc6e8cd8819819",
-      "bytes": 25996,
+      "sha256": "016f2016d654d9d717b14baef0c82f639a28c3e025df899f19e5f73c93524813",
+      "bytes": 26804,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -5854,8 +5854,8 @@
     },
     {
       "path": "src/ui/tournaments/__tests__/screens.test.tsx",
-      "sha256": "8a5859462bb484d3b2224a1a546d341c4a74eb7dc860de587e4026868bfe7263",
-      "bytes": 25122,
+      "sha256": "2053efae0f7531e19e52de103e6f3a0fbe71776c72ed16c1332eea1de885aa67",
+      "bytes": 25904,
       "category": "synthetic-test-source-or-fixture"
     },
     {
