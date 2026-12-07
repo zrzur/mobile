@@ -27,7 +27,7 @@ import { AText } from "@/ui/kit/Text";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
-import { acceptInvite, checkIn, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
+import { acceptInvite, checkIn, cloneTournament, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
 import { BracketView, MatchCard } from "./BracketView";
 import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
@@ -35,7 +35,7 @@ import { useTournamentLabels } from "./labels";
 import { checkinOpen, countdown, LIMITS, myEntry, myInvitations, nextMatchOf, placesTaken, registrationOpen, waitlistPosition } from "./logic";
 import { MvpCard } from "./MvpCard";
 import { OrganiseTab } from "./OrganiseTab";
-import { Block, CountdownLine, Fact, openMatch, StatusPill } from "./parts";
+import { Block, CountdownLine, Fact, openMatch, openTournament, StatusPill } from "./parts";
 import { usePersonName, useLoadUsers } from "./PeopleField";
 import { PlayersTab } from "./PlayersTab";
 import { useMatches, useParticipants, useParticipantsLoaded, useTournament } from "./store";
@@ -167,6 +167,7 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
         </Card>
       ) : null}
       {tt.status === "Cancelled" ? <NoteBox tone="warning">{t`This tournament was cancelled.`}</NoteBox> : null}
+      {tt.status === "Finished" || tt.status === "Cancelled" ? <NextEdition tournament={tt} /> : null}
       <MvpCard tournament={tt} participants={participants} />
       <CommentaryCard tournament={tt} />
       <EntryCard tournament={tt} participants={participants} matches={matches} onBracket={onBracket} />
@@ -195,6 +196,43 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
           </Card>
         </Block>
       ) : null}
+    </View>
+  );
+}
+
+/**
+ * After the end: the next edition when there is one (weekly repeats), and
+ * for organisers "Run again", a new draft with the same settings a week
+ * later, opened in the editor.
+ */
+function NextEdition({ tournament: tt }: { tournament: Tournament }) {
+  const { t } = useLingui();
+  const client = useClient();
+  const roles = useRoles(tt);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  if (!tt.next_edition && !roles.organiser) return null;
+  const again = async () => {
+    setBusy(true);
+    setError(undefined);
+    try {
+      const made = await cloneTournament(client, tt.server, tt._id);
+      openTournament(tt.server, made._id);
+      router.push({ pathname: "/tournament-edit/[serverId]", params: { serverId: tt.server, id: made._id } });
+    } catch (err) {
+      setError(describeError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <View style={{ gap: 8 }}>
+      {tt.next_edition ? (
+        <Button variant="tonal" icon="arrows-clockwise" label={t`See the next edition`} testID="tournament-next-edition" onPress={() => openTournament(tt.server, tt.next_edition!)} />
+      ) : (
+        <Button variant="tonal" icon="arrows-clockwise" label={t`Run again`} status={busy ? "submitting" : "ready"} testID="tournament-run-again" onPress={() => void again()} />
+      )}
+      {error ? <NoteBox tone="danger" inline>{error}</NoteBox> : null}
     </View>
   );
 }

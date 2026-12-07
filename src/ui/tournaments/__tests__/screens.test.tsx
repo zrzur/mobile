@@ -308,6 +308,20 @@ describe("taking part", () => {
     expect(mockApi.removeSubstitute).toHaveBeenCalledWith(mockClient, "S1", "T1", "X", "me");
   });
 
+  it("lets an organiser run a finished tournament again", async () => {
+    mockManage = true;
+    keepTournament(T({ status: "Finished" }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    await fireEvent.press(view.getByTestId("tournament-run-again"));
+    await act(async () => undefined);
+    expect(mockApi.cloneTournament).toHaveBeenCalledWith(mockClient, "S1", "T1");
+  });
+
   it("sends someone from Discover to the server first", async () => {
     mockMember = false;
     keepTournament(T({ public: true }));
