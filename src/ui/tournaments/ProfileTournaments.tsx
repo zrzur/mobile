@@ -53,7 +53,13 @@ export function ProfileTournaments({ data, first }: { data: Data; first: boolean
       {data.trophies.length ? (
         <View testID="profile-trophies" accessibilityLabel={t`Trophies`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {data.trophies.map((e) => (
-            <Chip key={e.tournament._id} testID={`profile-trophy-${e.tournament._id}`} label={t`Champion of ${e.tournament.name}`} leading={<Icon name="crown" size="sm" color={ink.ink} />} onPress={() => openTournament(e.tournament.server, e.tournament._id)}>
+            <Chip
+              key={e.tournament._id}
+              testID={`profile-trophy-${e.tournament._id}`}
+              label={e.champion || !e.mvp ? t`Champion of ${e.tournament.name}` : t`Most valuable player of ${e.tournament.name}`}
+              leading={<Icon name={e.champion || !e.mvp ? "crown" : "medal"} size="sm" color={ink.ink} />}
+              onPress={() => openTournament(e.tournament.server, e.tournament._id)}
+            >
               <ChipText strong>{e.tournament.name}</ChipText>
             </Chip>
           ))}

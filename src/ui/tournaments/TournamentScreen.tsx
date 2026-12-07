@@ -33,6 +33,7 @@ import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
 import { useTournamentLabels } from "./labels";
 import { checkinOpen, countdown, LIMITS, myEntry, myInvitations, nextMatchOf, placesTaken, registrationOpen, waitlistPosition } from "./logic";
+import { MvpCard } from "./MvpCard";
 import { OrganiseTab } from "./OrganiseTab";
 import { Block, CountdownLine, Fact, openMatch, StatusPill } from "./parts";
 import { usePersonName, useLoadUsers } from "./PeopleField";
@@ -165,6 +166,7 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
         </Card>
       ) : null}
       {tt.status === "Cancelled" ? <NoteBox tone="warning">{t`This tournament was cancelled.`}</NoteBox> : null}
+      <MvpCard tournament={tt} participants={participants} />
       <CommentaryCard tournament={tt} />
       <EntryCard tournament={tt} participants={participants} matches={matches} onBracket={onBracket} />
       <Block title={t`About`}>

@@ -9,7 +9,7 @@ import { keepMatch, keepParticipant, keepParticipants, keepServerList, keepTourn
 import { TournamentEditor } from "../TournamentEditor";
 import { TournamentScreen } from "../TournamentScreen";
 import { TournamentsScreen } from "../TournamentsScreen";
-import type { Match, Participant, Tournament } from "../types";
+import type { Match, Participant, Tournament, TournamentMvp } from "../types";
 
 const mockApi = {
   fetchServerTournaments: jest.fn(async () => []),
@@ -27,8 +27,8 @@ const mockApi = {
   editTournament: jest.fn(async () => undefined),
   vetoStep: jest.fn(async () => undefined),
   scheduleMatch: jest.fn(async () => undefined),
-  fetchMvp: jest.fn(async () => ({ counts: [], mine: null, closes_at: "", mvp: null })),
-  voteMvp: jest.fn(async () => ({ counts: [], mine: null, closes_at: "", mvp: null })),
+  fetchMvp: jest.fn(async (): Promise<TournamentMvp> => ({ counts: [], mine: null, closes_at: "", mvp: null })),
+  voteMvp: jest.fn(async (): Promise<TournamentMvp> => ({ counts: [], mine: null, closes_at: "", mvp: null })),
   addSubstitute: jest.fn(async () => undefined),
   removeSubstitute: jest.fn(async () => undefined),
   swapPlayer: jest.fn(async () => undefined),
@@ -234,6 +234,41 @@ describe("taking part", () => {
     await act(async () => undefined);
     expect(mockApi.fetchCalendar).toHaveBeenCalledWith(mockClient, "S1", "T1");
     expect(mockShare).toHaveBeenCalledWith("BEGIN:VCALENDAR", "Spring-cup.ics", "text/calendar", "public.calendar-event");
+  });
+
+  it("lets a player vote for another player's MVP after the final", async () => {
+    keepTournament(T({ status: "Finished", ended_at: "2026-12-01T00:00:00Z" }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      keepParticipant(P("ME", { captain: "me", members: ["me"], status: "Eliminated" }));
+      keepParticipant(P("X", { status: "Registered" }));
+      return [];
+    });
+    mockApi.fetchMvp.mockResolvedValueOnce({ counts: [{ user: "uX", votes: 2 }], mine: null, closes_at: "2099-01-01T00:00:00Z", mvp: null });
+    mockApi.voteMvp.mockResolvedValueOnce({ counts: [{ user: "uX", votes: 3 }], mine: "uX", closes_at: "2099-01-01T00:00:00Z", mvp: null });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("mvp-count-uX")).toHaveTextContent(/2 votes/);
+    await fireEvent.press(view.getByTestId("mvp-vote"));
+    expect(view.queryByTestId("mvp-candidate-me")).toBeNull();
+    await fireEvent.press(view.getByTestId("mvp-candidate-uX"));
+    await act(async () => undefined);
+    expect(mockApi.voteMvp).toHaveBeenCalledWith(mockClient, "S1", "T1", "uX");
+    expect(view.getByTestId("mvp-count-uX")).toHaveTextContent(/3 votes/);
+    expect(view.getByTestId("mvp-vote")).toHaveTextContent("Change your vote");
+  });
+
+  it("shows the MVP once the vote is over", async () => {
+    keepTournament(T({ status: "Finished", mvp: "uX", mvp_closed: true }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      return [];
+    });
+    mockApi.fetchMvp.mockResolvedValueOnce({ counts: [{ user: "uX", votes: 4 }], mine: null, closes_at: "2026-12-04T00:00:00Z", mvp: "uX" });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("mvp-winner")).toBeTruthy();
+    expect(view.queryByTestId("mvp-vote")).toBeNull();
   });
 
   it("sends someone from Discover to the server first", async () => {
