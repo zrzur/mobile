@@ -271,6 +271,43 @@ describe("taking part", () => {
     expect(view.queryByTestId("mvp-vote")).toBeNull();
   });
 
+  it("lets a captain swap a substitute in for a player", async () => {
+    keepTournament(T({ team_size: 2, status: "Running" }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      keepParticipant(P("ME", { captain: "me", members: ["me", "u2"], substitutes: ["u3"] }));
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("entry-substitutes")).toHaveTextContent(/Substitutes \(1 of 2\)/);
+    await fireEvent.press(view.getByTestId("substitute-swap-u3"));
+    // the captain never sits out
+    expect(view.queryByTestId("substitute-out-me")).toBeNull();
+    await fireEvent.press(view.getByTestId("substitute-out-u2"));
+    await fireEvent.press(view.getByTestId("substitute-swap-send"));
+    await act(async () => undefined);
+    expect(mockApi.swapPlayer).toHaveBeenCalledWith(mockClient, "S1", "T1", "ME", "u2", "u3");
+    expect(view.getByTestId("substitute-add")).toBeTruthy();
+  });
+
+  it("shows a substitute their team and lets them step down", async () => {
+    keepTournament(T({ team_size: 2 }));
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      keepParticipant(P("X", { name: "Falcons", members: ["uX", "u2"], substitutes: ["me"] }));
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("entry-benched")).toHaveTextContent("You are a substitute for Falcons.");
+    expect(view.queryByTestId("register")).toBeNull();
+    expect(view.queryByTestId("substitute-add")).toBeNull();
+    await fireEvent.press(view.getByTestId("substitute-remove-me"));
+    await act(async () => undefined);
+    expect(mockApi.removeSubstitute).toHaveBeenCalledWith(mockClient, "S1", "T1", "X", "me");
+  });
+
   it("sends someone from Discover to the server first", async () => {
     mockMember = false;
     keepTournament(T({ public: true }));

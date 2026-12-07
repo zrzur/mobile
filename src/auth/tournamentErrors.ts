@@ -28,6 +28,7 @@ const CONFLICT: Record<string, MessageDescriptor> = {
   not_your_turn: msg`It's the other side's turn.`,
   veto_over: msg`The map choice is already over.`,
   no_veto: msg`This match has no map choice.`,
+  match_in_play: msg`Your team is in a match right now. Swap players between matches.`,
 };
 
 const INELIGIBLE: Record<string, MessageDescriptor> = {
@@ -63,6 +64,10 @@ const INVALID: Record<string, MessageDescriptor> = {
   "at:past": msg`Choose a time in the future.`,
   "at:out_of_round": msg`Choose a time inside this round's days.`,
   "match:not_league": msg`Only league and group matches get a time agreed.`,
+  "user:yourself": msg`You can't vote for yourself.`,
+  "user:not_a_player": msg`Only players of this tournament can be chosen.`,
+  out: msg`Only a player of the team other than the captain can sit out.`,
+  in: msg`Only one of the team's substitutes can come in.`,
 };
 
 export function tournamentErrorText(type: string, body: Record<string, unknown>): MessageDescriptor | undefined {

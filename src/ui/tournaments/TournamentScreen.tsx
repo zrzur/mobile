@@ -39,6 +39,7 @@ import { Block, CountdownLine, Fact, openMatch, StatusPill } from "./parts";
 import { usePersonName, useLoadUsers } from "./PeopleField";
 import { PlayersTab } from "./PlayersTab";
 import { useMatches, useParticipants, useParticipantsLoaded, useTournament } from "./store";
+import { Substitutes } from "./Substitutes";
 import type { Match, Participant, Tournament } from "./types";
 
 type Tab = "overview" | "bracket" | "players" | "organise";
@@ -276,6 +277,20 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   };
 
   let body: React.ReactNode = null;
+  const benched = !entry && me ? participants.find((p) => p.substitutes?.includes(me)) : undefined;
+  if (benched) {
+    // a substitute: the team they may come in for
+    return (
+      <Block title={t`Your team`} testID="entry-card">
+        <Card gap={12}>
+          <AText autoDir variant="label" color={palette.fg} testID="entry-benched">
+            {t`You are a substitute for ${benched.name}.`}
+          </AText>
+          <Substitutes tournament={tt} entry={benched} />
+        </Card>
+      </Block>
+    );
+  }
   if (!entry) {
     if (finished || tt.status === "Running") return null;
     body = (
@@ -367,6 +382,7 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             </AText>
           </View>
         ) : null}
+        {team ? <Substitutes tournament={tt} entry={entry} /> : null}
         {tt.status === "CheckIn" && (entry.status === "Registered" || entry.status === "CheckedIn") ? (
           <View style={{ gap: 8 }} testID="entry-checkin">
             <CountdownLine label={entry.status === "CheckedIn" ? t`Starts in` : t`Check-in closes in`} value={countdown(startsIn)} testID="checkin-countdown" />
