@@ -99,8 +99,13 @@ export type Commentary = {
   enabled: boolean;
   commentators: string[];
   match?: string | null;
-  /** when the current broadcast started (perk `tournament_commentary_hours` counts from it) */
+  /** when the current broadcast started */
   on_air_since?: string | null;
+  /**
+   * when the room closes, while on air on a limited server: the free time
+   * (`tournament_commentary_hours`) is per server per day (UTC)
+   */
+  closes_at?: string | null;
   /** set when the time limit closed the room; cleared when it is opened again */
   closed_at?: string | null;
 };

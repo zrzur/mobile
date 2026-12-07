@@ -25,6 +25,8 @@ const CONFLICT: Record<string, MessageDescriptor> = {
   has_entries: msg`People have already entered: this can't be changed any more.`,
   commentary_off: msg`Commentary is off for this tournament.`,
   no_room: msg`The commentary room isn't there right now.`,
+  daily_limit: msg`The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.`,
+  instance_busy: msg`Zrzur is busy right now. Try again later.`,
   busy: msg`Someone changed this at the same moment. Try again.`,
   not_your_turn: msg`It's the other side's turn.`,
   veto_over: msg`The map choice is already over.`,
@@ -84,6 +86,8 @@ export function tournamentErrorText(type: string, body: Record<string, unknown>)
       return INVALID[`${field}:${reason}`] ?? INVALID[field] ?? msg`Something in the form isn't right. Check the fields and try again.`;
     }
     case "CommentaryRoomFull":
+      // every live room of the instance is in use: a higher level does not help
+      if (body.instance === true) return msg`Zrzur's live rooms are full right now. Try again later.`;
       return max !== undefined ? msg`The commentary room is full (${max} listeners). Try again in a moment.` : msg`The commentary room is full. Try again in a moment.`;
     case "TooManyTournaments":
       return max !== undefined ? msg`${plural(max, { one: "This server already runs # tournament at once, the most it can.", other: "This server already runs # tournaments at once, the most it can." })} Finish or cancel one first.` : msg`This server already runs as many tournaments as it can.`;

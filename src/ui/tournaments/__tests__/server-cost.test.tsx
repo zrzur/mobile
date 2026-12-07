@@ -157,6 +157,12 @@ describe("time on air (server cost)", () => {
     // nothing sent: as before
     expect(onAirState({ enabled: true, commentators: [] }, 3, undefined, now)).toEqual({ since: undefined, closesAt: undefined, ended: false, closing: false });
   });
+  it("takes the server's closes_at first (the free time is per server per day)", () => {
+    const since = now - 10 * MIN;
+    // earlier broadcasts today used most of the time: the server's close time, not since + 3 h
+    const air = onAirState({ enabled: true, commentators: [], on_air_since: iso(since), closes_at: iso(now + 6 * MIN) }, 3, now + 30 * MIN, now);
+    expect(air).toEqual({ since, closesAt: now + 6 * MIN, ended: false, closing: true });
+  });
   it("takes the gateway's close time, but not one from before a reopen", () => {
     const since = now - HOUR;
     expect(onAirState({ enabled: true, commentators: [], on_air_since: iso(since) }, 3, now + 5 * MIN, now).closesAt).toBe(now + 5 * MIN);
@@ -179,7 +185,7 @@ describe("the commentary card (server cost)", () => {
     mockPerks = { level: 0, tournament_commentary_hours: 3, tournament_listeners: 25 };
     keepTournament(live({}, { on_air_since: iso(Date.now() - HOUR) }));
     const view = await render(wrap(<CommentaryCard tournament={live({}, { on_air_since: iso(Date.now() - HOUR) })} />));
-    expect(view.getByTestId("commentary-card-on-air").props.children).toMatch(/^On air 1:00:0\d · 1:59:5\d left$/);
+    expect(view.getByTestId("commentary-card-on-air").props.children).toMatch(/^On air 1:00:0\d · 1:59:5\d left today$/);
     expect(view.queryByTestId("commentary-card-closing")).toBeNull();
   });
 
@@ -193,13 +199,20 @@ describe("the commentary card (server cost)", () => {
     mockPerks = { level: 0, tournament_commentary_hours: 3 };
     const view = await render(wrap(<CommentaryCard tournament={live({}, { on_air_since: iso(Date.now() - 3 * HOUR + 8 * MIN) })} />));
     expect(view.getByTestId("commentary-card-closing")).toBeTruthy();
-    expect(view.getByText("The broadcast closes in 8 minutes. On a Level 3 server it has no time limit.")).toBeTruthy();
+    expect(view.getByText("Today's broadcast time ends in 8 minutes. Level 3 has no limit.")).toBeTruthy();
+  });
+
+  it("counts down to the server's closes_at, left today", async () => {
+    mockPerks = { level: 0, tournament_commentary_hours: 3 };
+    const view = await render(wrap(<CommentaryCard tournament={live({}, { on_air_since: iso(Date.now() - 5 * MIN), closes_at: iso(Date.now() + 20 * MIN) })} />));
+    expect(view.getByTestId("commentary-card-on-air").props.children).toMatch(/^On air 05:0\d · (19:5\d|20:00) left today$/);
+    expect(view.queryByTestId("commentary-card-closing")).toBeNull();
   });
 
   it("warns from the gateway's event when the perks are not known", async () => {
     keepCommentaryClosing("T1", Date.now() + 4 * MIN + 30_000);
     const view = await render(wrap(<CommentaryCard tournament={live()} />));
-    expect(view.getByText("The broadcast closes in 5 minutes. On a Level 3 server it has no time limit.")).toBeTruthy();
+    expect(view.getByText("Today's broadcast time ends in 5 minutes. Level 3 has no limit.")).toBeTruthy();
   });
 
   it("says the broadcast ended; a commentator can open it again", async () => {
@@ -208,7 +221,9 @@ describe("the commentary card (server cost)", () => {
     const ended = live({}, { on_air_since: iso(Date.now() - 3 * HOUR), closed_at: iso(Date.now()) });
     const view = await render(wrap(<CommentaryCard tournament={ended} />));
     expect(view.getByText("The broadcast ended")).toBeTruthy();
+    expect(view.getByText("The broadcast time for today is used up; it opens again tomorrow.")).toBeTruthy();
     expect(view.getByTestId("commentary-card-ended-level")).toBeTruthy();
+    expect(view.getByText("Level 3 has no limit.")).toBeTruthy();
     expect(view.queryByTestId("commentary-card-listen")).toBeNull();
     await fireEvent.press(view.getByTestId("commentary-card-reopen"));
     await settle();

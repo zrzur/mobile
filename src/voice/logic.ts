@@ -49,6 +49,8 @@ export type VoiceErrorKind =
   | "deviceAccess"
   | "noDevice"
   | "notFriends"
+  | "commentaryFull"
+  | "liveRoomsFull"
   | "failed";
 
 export function voiceErrorKind(error: unknown): VoiceErrorKind {
@@ -83,9 +85,19 @@ export function voiceErrorKind(error: unknown): VoiceErrorKind {
     // calling someone who has not accepted your message yet (web 41857468)
     case "NotFriends":
       return "notFriends";
+    // a tournament's commentary room (proposal 0006): this room, or every live room of the instance
+    case "CommentaryRoomFull":
+      return commentaryFullOfInstance(error) ? "liveRoomsFull" : "commentaryFull";
     default:
       return "failed";
   }
+}
+
+/** CommentaryRoomFull `{ instance: true }`, wherever the error carries its body */
+function commentaryFullOfInstance(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const e = error as { instance?: unknown; body?: { instance?: unknown }; response?: { data?: { instance?: unknown } } };
+  return (e.instance ?? e.body?.instance ?? e.response?.data?.instance) === true;
 }
 
 /** Whether a failed rejoin may be tried again (a server refusal is final) */

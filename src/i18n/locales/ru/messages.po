@@ -551,8 +551,8 @@ msgid "{min} min left"
 msgstr "Осталось {min} мин"
 
 #: src/ui/tournaments/Commentary.tsx
-msgid "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}"
-msgstr "{minutes, plural, one {Трансляция закончится через # минуту. На сервере 3-го уровня у неё нет ограничения по времени.} few {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.} many {Трансляция закончится через # минут. На сервере 3-го уровня у неё нет ограничения по времени.} other {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.}}"
+msgid "{minutes, plural, one {Today's broadcast time ends in # minute. Level 3 has no limit.} other {Today's broadcast time ends in # minutes. Level 3 has no limit.}}"
+msgstr "{minutes, plural, one {Время трансляций на сегодня закончится через # минуту. На 3-м уровне ограничения нет.} few {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.} many {Время трансляций на сегодня закончится через # минут. На 3-м уровне ограничения нет.} other {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.}}"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
@@ -1063,10 +1063,6 @@ msgstr "В форуме может быть не больше {MAX_TAGS} тег�
 #: src/ui/settings/user/Profile.tsx
 msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
 msgstr "Рамка вокруг аватара от авторов Zrzur. Все бесплатные."
-
-#: src/ui/tournaments/Commentary.tsx
-msgid "A free broadcast closes after its time on air. On a Level 3 server it has no time limit."
-msgstr "Бесплатная трансляция закрывается, когда истекает её эфирное время. На сервере 3-го уровня у неё нет ограничения по времени."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -9167,6 +9163,10 @@ msgstr "Уровень {level}"
 msgid "Level {lv}"
 msgstr "Уровень {lv}"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "Level 3 has no limit."
+msgstr "На 3-м уровне ограничения нет."
+
 #: src/ui/designs/packLabels.ts
 msgid "Level Rise"
 msgstr "Рост уровня"
@@ -11891,8 +11891,8 @@ msgstr "В эфире {0}"
 #. placeholder {0}: countdown(now - air.since)
 #. placeholder {1}: countdown(air.closesAt - now)
 #: src/ui/tournaments/Commentary.tsx
-msgid "On air {0} · {1} left"
-msgstr "В эфире {0} · осталось {1}"
+msgid "On air {0} · {1} left today"
+msgstr "В эфире {0} · сегодня осталось {1}"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17520,6 +17520,14 @@ msgstr "Сетка формируется при старте"
 msgid "The broadcast ended"
 msgstr "Трансляция завершена"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow."
+msgstr "Время трансляций на сегодня исчерпано; завтра снова можно."
+
+#: src/auth/tournamentErrors.ts
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "Время трансляций на сегодня исчерпано; завтра снова можно. На 3-м уровне ограничения нет."
+
 #: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "The camera could not be opened. Check that Zrzur may use it and that no other app holds it."
 msgstr "Не удалось открыть камеру. Проверьте, что Zrzur может её использовать и что её не занимает другое приложение."
@@ -17583,6 +17591,7 @@ msgid "The commentary room is full ({max} listeners). Try again in a moment."
 msgstr "Комната комментариев заполнена (слушателей: {max}). Попробуйте чуть позже."
 
 #: src/auth/tournamentErrors.ts
+#: src/voice/ui/text.ts
 msgid "The commentary room is full. Try again in a moment."
 msgstr "Комната комментариев заполнена. Попробуйте чуть позже."
 
@@ -17865,10 +17874,6 @@ msgstr "Роли, которые видят тикеты и отвечают н�
 #: src/ui/events/EventEditor.tsx
 msgid "The roles you choose, and the organisers."
 msgstr "Выбранные тобой роли и организаторы."
-
-#: src/ui/tournaments/Commentary.tsx
-msgid "The room closed after its time on air."
-msgstr "Комната закрылась, когда истекло эфирное время."
 
 #: src/ui/tournaments/Commentary.tsx
 msgid "The room is full ({max} listeners). Try again in a moment."
@@ -22098,6 +22103,10 @@ msgstr "Основатель Zrzur"
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."
 msgstr "Zrzur создают волонтёры. Проверка проходит, когда есть свободный волонтёр; сроки мы не обещаем."
 
+#: src/auth/tournamentErrors.ts
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur сейчас перегружен. Попробуйте позже."
+
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Zrzur is only for people aged 16 and older. If you continue, a new account is removed. An account that already exists is limited and our team reviews it; entering an older age afterwards does not lift the limit. If you made a mistake, go back."
@@ -22178,6 +22187,11 @@ msgstr "Команда Zrzur"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "Zrzur verified who runs this bot."
 msgstr "Zrzur проверил, кто управляет этим ботом."
+
+#: src/auth/tournamentErrors.ts
+#: src/voice/ui/text.ts
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Все эфирные комнаты Zrzur сейчас заняты. Попробуйте позже."
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Zrzur's rules for server owners"

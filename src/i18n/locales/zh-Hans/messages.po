@@ -551,8 +551,8 @@ msgid "{min} min left"
 msgstr "剩余 {min} 分钟"
 
 #: src/ui/tournaments/Commentary.tsx
-msgid "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}"
-msgstr "{minutes, plural, other {直播将在 # 分钟后结束。3 级服务器的直播没有时间限制。}}"
+msgid "{minutes, plural, one {Today's broadcast time ends in # minute. Level 3 has no limit.} other {Today's broadcast time ends in # minutes. Level 3 has no limit.}}"
+msgstr "{minutes, plural, other {今天的直播时长将在 # 分钟后用完。3 级没有限制。}}"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
@@ -1063,10 +1063,6 @@ msgstr "论坛最多可设置 {MAX_TAGS} 个标签。"
 #: src/ui/settings/user/Profile.tsx
 msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
 msgstr "由 Zrzur 创作者制作的头像框。全部免费。"
-
-#: src/ui/tournaments/Commentary.tsx
-msgid "A free broadcast closes after its time on air. On a Level 3 server it has no time limit."
-msgstr "免费直播在播出时长用完后关闭。3 级服务器的直播没有时间限制。"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
@@ -9167,6 +9163,10 @@ msgstr "等级 {level}"
 msgid "Level {lv}"
 msgstr "等级 {lv}"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "Level 3 has no limit."
+msgstr "3 级没有限制。"
+
 #: src/ui/designs/packLabels.ts
 msgid "Level Rise"
 msgstr "等级攀升"
@@ -11891,8 +11891,8 @@ msgstr "已直播 {0}"
 #. placeholder {0}: countdown(now - air.since)
 #. placeholder {1}: countdown(air.closesAt - now)
 #: src/ui/tournaments/Commentary.tsx
-msgid "On air {0} · {1} left"
-msgstr "已直播 {0} · 剩余 {1}"
+msgid "On air {0} · {1} left today"
+msgstr "已直播 {0} · 今天剩余 {1}"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17520,6 +17520,14 @@ msgstr "对阵图在开赛时生成"
 msgid "The broadcast ended"
 msgstr "直播已结束"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "The broadcast time for today is used up; it opens again tomorrow."
+msgstr "今天的直播时长已用完，明天会重新开放。"
+
+#: src/auth/tournamentErrors.ts
+msgid "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit."
+msgstr "今天的直播时长已用完，明天会重新开放。3 级没有限制。"
+
 #: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "The camera could not be opened. Check that Zrzur may use it and that no other app holds it."
 msgstr "无法打开摄像头。请检查 Zrzur 是否有权使用它，以及是否有其他应用正在占用。"
@@ -17583,6 +17591,7 @@ msgid "The commentary room is full ({max} listeners). Try again in a moment."
 msgstr "解说房间已满（{max} 名听众）。请稍后再试。"
 
 #: src/auth/tournamentErrors.ts
+#: src/voice/ui/text.ts
 msgid "The commentary room is full. Try again in a moment."
 msgstr "解说房间已满。请稍后再试。"
 
@@ -17865,10 +17874,6 @@ msgstr "可以查看并回复工单的身份组。"
 #: src/ui/events/EventEditor.tsx
 msgid "The roles you choose, and the organisers."
 msgstr "你选择的身份组和组织者。"
-
-#: src/ui/tournaments/Commentary.tsx
-msgid "The room closed after its time on air."
-msgstr "播出时长用完后，房间已关闭。"
 
 #: src/ui/tournaments/Commentary.tsx
 msgid "The room is full ({max} listeners). Try again in a moment."
@@ -22098,6 +22103,10 @@ msgstr "Zrzur Founder"
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."
 msgstr "Zrzur 由志愿者打造。审核在有志愿者空闲时进行，我们不承诺审核时间。"
 
+#: src/auth/tournamentErrors.ts
+msgid "Zrzur is busy right now. Try again later."
+msgstr "Zrzur 目前繁忙，请稍后再试。"
+
 #: src/app/(setup)/age.tsx
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Zrzur is only for people aged 16 and older. If you continue, a new account is removed. An account that already exists is limited and our team reviews it; entering an older age afterwards does not lift the limit. If you made a mistake, go back."
@@ -22178,6 +22187,11 @@ msgstr "Zrzur 团队"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "Zrzur verified who runs this bot."
 msgstr "Zrzur 已核实此机器人的运营者。"
+
+#: src/auth/tournamentErrors.ts
+#: src/voice/ui/text.ts
+msgid "Zrzur's live rooms are full right now. Try again later."
+msgstr "Zrzur 的直播房间目前已满，请稍后再试。"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Zrzur's rules for server owners"

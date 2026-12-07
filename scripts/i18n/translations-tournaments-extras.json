@@ -719,22 +719,6 @@
     "ru": "Ваши ответы",
     "zh-Hans": "你的回答"
   },
-  "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}": {
-    "ar": "{minutes, plural, one {ينتهي البث خلال دقيقة واحدة. على سيرفر من المستوى 3 لا حدّ لمدته.} two {ينتهي البث خلال دقيقتين. على سيرفر من المستوى 3 لا حدّ لمدته.} few {ينتهي البث خلال # دقائق. على سيرفر من المستوى 3 لا حدّ لمدته.} many {ينتهي البث خلال # دقيقة. على سيرفر من المستوى 3 لا حدّ لمدته.} other {ينتهي البث خلال # دقيقة. على سيرفر من المستوى 3 لا حدّ لمدته.}}",
-    "de": "{minutes, plural, one {Die Übertragung endet in # Minute. Auf einem Level-3-Server hat sie kein Zeitlimit.} other {Die Übertragung endet in # Minuten. Auf einem Level-3-Server hat sie kein Zeitlimit.}}",
-    "es": "{minutes, plural, one {La emisión termina en # minuto. En un servidor de nivel 3 no tiene límite de tiempo.} other {La emisión termina en # minutos. En un servidor de nivel 3 no tiene límite de tiempo.}}",
-    "fr": "{minutes, plural, one {La diffusion se termine dans # minute. Sur un serveur de niveau 3, elle n'a pas de limite de durée.} other {La diffusion se termine dans # minutes. Sur un serveur de niveau 3, elle n'a pas de limite de durée.}}",
-    "ru": "{minutes, plural, one {Трансляция закончится через # минуту. На сервере 3-го уровня у неё нет ограничения по времени.} few {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.} many {Трансляция закончится через # минут. На сервере 3-го уровня у неё нет ограничения по времени.} other {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.}}",
-    "zh-Hans": "{minutes, plural, other {直播将在 # 分钟后结束。3 级服务器的直播没有时间限制。}}"
-  },
-  "A free broadcast closes after its time on air. On a Level 3 server it has no time limit.": {
-    "ar": "يُغلق البث المجاني بعد انتهاء مدته على الهواء. على سيرفر من المستوى 3 لا حدّ لمدته.",
-    "de": "Eine kostenlose Übertragung endet nach ihrer Sendezeit. Auf einem Level-3-Server hat sie kein Zeitlimit.",
-    "es": "Una emisión gratuita se cierra al acabar su tiempo en directo. En un servidor de nivel 3 no tiene límite de tiempo.",
-    "fr": "Une diffusion gratuite se ferme à la fin de son temps d'antenne. Sur un serveur de niveau 3, elle n'a pas de limite de durée.",
-    "ru": "Бесплатная трансляция закрывается, когда истекает её эфирное время. На сервере 3-го уровня у неё нет ограничения по времени.",
-    "zh-Hans": "免费直播在播出时长用完后关闭。3 级服务器的直播没有时间限制。"
-  },
   "A Level 3 server keeps the whole history: matches, log and votes.": {
     "ar": "يحتفظ سيرفر المستوى 3 بالسجل الكامل: المباريات والسجل والتصويتات.",
     "de": "Ein Level-3-Server behält den ganzen Verlauf: Spiele, Protokoll und Abstimmungen.",
@@ -758,14 +742,6 @@
     "fr": "À l'antenne {0}",
     "ru": "В эфире {0}",
     "zh-Hans": "已直播 {0}"
-  },
-  "On air {0} · {1} left": {
-    "ar": "على الهواء {0} · متبقٍّ {1}",
-    "de": "Auf Sendung {0} · noch {1}",
-    "es": "En directo {0} · quedan {1}",
-    "fr": "À l'antenne {0} · encore {1}",
-    "ru": "В эфире {0} · осталось {1}",
-    "zh-Hans": "已直播 {0} · 剩余 {1}"
   },
   "Only the summary, standings and trophies of this tournament are kept.": {
     "ar": "لم يبقَ من هذه البطولة إلا الملخص والترتيب والكؤوس.",
@@ -791,14 +767,6 @@
     "ru": "Трансляция завершена",
     "zh-Hans": "直播已结束"
   },
-  "The room closed after its time on air.": {
-    "ar": "أُغلقت الغرفة بعد انتهاء مدتها على الهواء.",
-    "de": "Der Raum wurde nach seiner Sendezeit geschlossen.",
-    "es": "La sala se cerró al acabar su tiempo en directo.",
-    "fr": "Le salon s'est fermé à la fin de son temps d'antenne.",
-    "ru": "Комната закрылась, когда истекло эфирное время.",
-    "zh-Hans": "播出时长用完后，房间已关闭。"
-  },
   "This tournament ended more than {days} days ago. Only its summary, standings and trophies are kept.": {
     "ar": "انتهت هذه البطولة منذ أكثر من {days} يومًا. لم يبقَ منها إلا الملخص والترتيب والكؤوس.",
     "de": "Dieses Turnier endete vor mehr als {days} Tagen. Nur die Übersicht, die Tabelle und die Trophäen bleiben.",
@@ -814,5 +782,61 @@
     "fr": "Le salon de commentaires n'existe pas pour le moment.",
     "ru": "Комнаты комментариев сейчас нет.",
     "zh-Hans": "解说房间目前不存在。"
+  },
+  "{minutes, plural, one {Today's broadcast time ends in # minute. Level 3 has no limit.} other {Today's broadcast time ends in # minutes. Level 3 has no limit.}}": {
+    "ar": "{minutes, plural, one {ينتهي وقت البث لهذا اليوم خلال دقيقة واحدة. لا حدّ في المستوى 3.} two {ينتهي وقت البث لهذا اليوم خلال دقيقتين. لا حدّ في المستوى 3.} few {ينتهي وقت البث لهذا اليوم خلال # دقائق. لا حدّ في المستوى 3.} many {ينتهي وقت البث لهذا اليوم خلال # دقيقة. لا حدّ في المستوى 3.} other {ينتهي وقت البث لهذا اليوم خلال # دقيقة. لا حدّ في المستوى 3.}}",
+    "de": "{minutes, plural, one {Die Sendezeit für heute endet in # Minute. Level 3 hat kein Limit.} other {Die Sendezeit für heute endet in # Minuten. Level 3 hat kein Limit.}}",
+    "es": "{minutes, plural, one {El tiempo de emisión de hoy termina en # minuto. El nivel 3 no tiene límite.} other {El tiempo de emisión de hoy termina en # minutos. El nivel 3 no tiene límite.}}",
+    "fr": "{minutes, plural, one {Le temps de diffusion d'aujourd'hui se termine dans # minute. Le niveau 3 n'a pas de limite.} other {Le temps de diffusion d'aujourd'hui se termine dans # minutes. Le niveau 3 n'a pas de limite.}}",
+    "ru": "{minutes, plural, one {Время трансляций на сегодня закончится через # минуту. На 3-м уровне ограничения нет.} few {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.} many {Время трансляций на сегодня закончится через # минут. На 3-м уровне ограничения нет.} other {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.}}",
+    "zh-Hans": "{minutes, plural, other {今天的直播时长将在 # 分钟后用完。3 级没有限制。}}"
+  },
+  "Level 3 has no limit.": {
+    "ar": "لا حدّ في المستوى 3.",
+    "de": "Level 3 hat kein Limit.",
+    "es": "El nivel 3 no tiene límite.",
+    "fr": "Le niveau 3 n'a pas de limite.",
+    "ru": "На 3-м уровне ограничения нет.",
+    "zh-Hans": "3 级没有限制。"
+  },
+  "On air {0} · {1} left today": {
+    "ar": "على الهواء {0} · متبقٍّ اليوم {1}",
+    "de": "Auf Sendung {0} · heute noch {1}",
+    "es": "En directo {0} · quedan {1} hoy",
+    "fr": "À l'antenne {0} · encore {1} aujourd'hui",
+    "ru": "В эфире {0} · сегодня осталось {1}",
+    "zh-Hans": "已直播 {0} · 今天剩余 {1}"
+  },
+  "The broadcast time for today is used up; it opens again tomorrow.": {
+    "ar": "استُنفد وقت البث لهذا اليوم؛ يُفتح من جديد غدًا.",
+    "de": "Die Sendezeit für heute ist aufgebraucht; morgen geht es wieder.",
+    "es": "El tiempo de emisión de hoy se ha agotado; vuelve a abrirse mañana.",
+    "fr": "Le temps de diffusion d'aujourd'hui est épuisé ; il rouvre demain.",
+    "ru": "Время трансляций на сегодня исчерпано; завтра снова можно.",
+    "zh-Hans": "今天的直播时长已用完，明天会重新开放。"
+  },
+  "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.": {
+    "ar": "استُنفد وقت البث لهذا اليوم؛ يُفتح من جديد غدًا. لا حدّ في المستوى 3.",
+    "de": "Die Sendezeit für heute ist aufgebraucht; morgen geht es wieder. Level 3 hat kein Limit.",
+    "es": "El tiempo de emisión de hoy se ha agotado; vuelve a abrirse mañana. El nivel 3 no tiene límite.",
+    "fr": "Le temps de diffusion d'aujourd'hui est épuisé ; il rouvre demain. Le niveau 3 n'a pas de limite.",
+    "ru": "Время трансляций на сегодня исчерпано; завтра снова можно. На 3-м уровне ограничения нет.",
+    "zh-Hans": "今天的直播时长已用完，明天会重新开放。3 级没有限制。"
+  },
+  "Zrzur is busy right now. Try again later.": {
+    "ar": "زرزور مشغول الآن. حاول مرة أخرى لاحقًا.",
+    "de": "Zrzur ist gerade ausgelastet. Versuch es später noch einmal.",
+    "es": "Zrzur está ocupado ahora mismo. Inténtalo más tarde.",
+    "fr": "Zrzur est très sollicité en ce moment. Réessaie plus tard.",
+    "ru": "Zrzur сейчас перегружен. Попробуйте позже.",
+    "zh-Hans": "Zrzur 目前繁忙，请稍后再试。"
+  },
+  "Zrzur's live rooms are full right now. Try again later.": {
+    "ar": "غرف البث المباشر في زرزور ممتلئة الآن. حاول مرة أخرى لاحقًا.",
+    "de": "Die Live-Räume von Zrzur sind gerade voll. Versuch es später noch einmal.",
+    "es": "Las salas en directo de Zrzur están llenas ahora mismo. Inténtalo más tarde.",
+    "fr": "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus tard.",
+    "ru": "Все эфирные комнаты Zrzur сейчас заняты. Попробуйте позже.",
+    "zh-Hans": "Zrzur 的直播房间目前已满，请稍后再试。"
   }
 }

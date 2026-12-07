@@ -61,7 +61,9 @@ const ms = (iso: string | null | undefined) => {
  * The broadcast's time on air (proposal 0007, "Server cost"): `hours` from
  * the perk `tournament_commentary_hours` (undefined: no limit or not sent),
  * `closingAt` from TournamentCommentaryClosing when it belongs to this
- * broadcast. Without `on_air_since` and without the event nothing is timed.
+ * broadcast. The free time is per server per day (UTC), so the server's own
+ * `closes_at` wins; the event, then `on_air_since` + hours, are fallbacks.
+ * Without any of them nothing is timed.
  */
 export function onAirState(c: Commentary | null | undefined, hours: number | undefined, closingAt: number | undefined, now: number): OnAir {
   const since = ms(c?.on_air_since);
@@ -69,7 +71,7 @@ export function onAirState(c: Commentary | null | undefined, hours: number | und
   const byHours = since !== undefined && hours ? since + hours * 3_600_000 : undefined;
   // an event from an earlier broadcast (before a reopen) does not count
   const event = closingAt !== undefined && (since === undefined || closingAt > since) ? closingAt : undefined;
-  const closesAt = event ?? byHours;
+  const closesAt = ms(c?.closes_at) ?? event ?? byHours;
   const closing = !ended && closesAt !== undefined && closesAt - now <= CLOSING_NOTICE_MS;
   return { since, closesAt, ended, closing };
 }
@@ -122,7 +124,7 @@ export function CommentaryCard({ tournament: t, match, testID = "commentary-card
     air.ended || air.since === undefined
       ? undefined
       : air.closesAt !== undefined
-        ? tr`On air ${countdown(now - air.since)} · ${countdown(air.closesAt - now)} left`
+        ? tr`On air ${countdown(now - air.since)} · ${countdown(air.closesAt - now)} left today`
         : tr`On air ${countdown(now - air.since)}`;
 
   const reopen = async () => {
@@ -158,7 +160,7 @@ export function CommentaryCard({ tournament: t, match, testID = "commentary-card
           </View>
           <AText variant="small" color={palette.fg2} numberOfLines={2}>
             {air.ended
-              ? tr`The room closed after its time on air.`
+              ? tr`The broadcast time for today is used up; it opens again tomorrow.`
               : full
                 ? tr`The room is full (${max} listeners). Try again in a moment.`
                 : names.length
@@ -189,12 +191,12 @@ export function CommentaryCard({ tournament: t, match, testID = "commentary-card
         <LevelNote
           testID={`${testID}-closing`}
           text={plural(minutes, {
-            one: "The broadcast closes in # minute. On a Level 3 server it has no time limit.",
-            other: "The broadcast closes in # minutes. On a Level 3 server it has no time limit.",
+            one: "Today's broadcast time ends in # minute. Level 3 has no limit.",
+            other: "Today's broadcast time ends in # minutes. Level 3 has no limit.",
           })}
         />
       ) : air.ended && lockedByLevel(perks) ? (
-        <LevelNote testID={`${testID}-ended-level`} text={tr`A free broadcast closes after its time on air. On a Level 3 server it has no time limit.`} />
+        <LevelNote testID={`${testID}-ended-level`} text={tr`Level 3 has no limit.`} />
       ) : fullHint ? (
         <LevelNote testID={`${testID}-full-level`} text={tr`On a Level 3 server up to ${most} people can listen at once.`} />
       ) : null}

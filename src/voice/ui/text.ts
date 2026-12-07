@@ -22,6 +22,10 @@ export function useVoiceText() {
         return t`The server could not apply this voice change. Check the participant state before retrying.`;
       case "full":
         return t`This voice channel is full.`;
+      case "commentaryFull":
+        return t`The commentary room is full. Try again in a moment.`;
+      case "liveRoomsFull":
+        return t`Zrzur's live rooms are full right now. Try again later.`;
       case "permission":
         return t`You don't have permission.`;
       case "notElevated":
