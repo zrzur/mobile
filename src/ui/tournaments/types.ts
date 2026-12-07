@@ -108,9 +108,18 @@ export type Commentary = {
    * (`tournament_commentary_hours`) is per server per day (UTC)
    */
   closes_at?: string | null;
-  /** set when the time limit closed the room; cleared when it is opened again */
+  /** set when the room closed; cleared when it is opened again */
   closed_at?: string | null;
+  /** why it closed (with `closed_at`) */
+  closed_reason?: CommentaryClosedReason | null;
 };
+
+/**
+ * Why a commentary room closed: the server's hours for the UTC day are used
+ * up, the instance had too many rooms on air, an organiser switched it off,
+ * or the tournament is over
+ */
+export type CommentaryClosedReason = "DailyLimit" | "InstanceBusy" | "Organiser" | "TournamentOver";
 
 /** A table row of GET /<t>/matches `standings` (the difference is score_for − score_against) */
 export type StandingRow = { participant: string; played: number; wins: number; losses: number; diff: number };
@@ -155,6 +164,11 @@ export type Participant = {
   rules_accepted_at?: string | null;
   /** up to 2 substitutes of a team (user ids) */
   substitutes?: string[];
+  /**
+   * people asked to be a substitute who have not answered yet (they count
+   * toward the 2); seen by the team, organisers, referees and the invited
+   */
+  invited_substitutes?: string[];
   created_at: string;
 };
 

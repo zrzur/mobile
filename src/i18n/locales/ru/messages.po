@@ -214,6 +214,7 @@ msgid "{0} (captain)"
 msgstr "{0} (капитан)"
 
 #. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "{0} (invited)"
 msgstr "{0} (приглашён)"
@@ -228,6 +229,11 @@ msgstr "{0} (необязательно)"
 #: src/ui/events/EventStats.tsx
 msgid "{0} answers, {1} going"
 msgstr "Ответов: {0}, идут: {1}"
+
+#. placeholder {0}: isolate(p.name)
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "{0} asked you to be their substitute."
+msgstr "{0} приглашает вас в запасные."
 
 #. placeholder {0}: sideName(turn.slot)
 #: src/ui/tournaments/MatchVeto.tsx
@@ -1403,6 +1409,7 @@ msgstr "Акцентный цвет"
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "Принять"
@@ -1672,10 +1679,6 @@ msgstr "Добавить звук"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Add a stream link"
 msgstr "Добавить ссылку на трансляцию"
-
-#: src/ui/tournaments/Substitutes.tsx
-msgid "Add a substitute"
-msgstr "Добавить запасного"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Add a tag"
@@ -2210,6 +2213,10 @@ msgstr "У события может быть не больше 10 ссылок-
 msgid "An idea for Zrzur"
 msgstr "Идея для Zrzur"
 
+#: src/ui/tournaments/Substitutes.tsx
+msgid "An invited substitute joins once they accept on the tournament's page."
+msgstr "Приглашённый запасной присоединится, когда примет приглашение на странице турнира."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "An MP3, OGG or WAV file of up to {kb} KB, then a name. WAV files are big: longer sounds fit as MP3 or OGG."
 msgstr "Файл MP3, OGG или WAV до {kb} КБ, затем название. Файлы WAV большие: более длинные звуки поместятся в MP3 или OGG."
@@ -2225,6 +2232,10 @@ msgstr "Необязательный список, блокирующий рас
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "An organiser looks at your entry. You get a place once it is approved."
 msgstr "Организатор рассматривает вашу заявку. Вы получите место после одобрения."
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "An organiser switched the commentary off."
+msgstr "Организатор выключил комментарий."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
@@ -3762,6 +3773,14 @@ msgstr "Изменить эмодзи: {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "Измените пароль, которым вы входите."
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result"
+msgstr "Изменить результат"
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result as referee"
+msgstr "Изменить результат как судья"
 
 #: src/app/(app)/settings-status.tsx
 msgid "Change the status emoji"
@@ -5506,6 +5525,7 @@ msgstr "Решающая"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "Отклонить"
@@ -8658,6 +8678,10 @@ msgstr "Пригласить"
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Invite a player"
 msgstr "Пригласить игрока"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Invite a substitute"
+msgstr "Пригласить запасного"
 
 #: src/app/(auth)/signup.tsx
 msgid "Invite code"
@@ -17171,7 +17195,7 @@ msgstr "Отправить в Discover"
 msgid "Subscriptions"
 msgstr "Подписки"
 
-#. placeholder {0}: subs.length
+#. placeholder {0}: substituteSeats(entry)
 #. placeholder {1}: LIMITS.substitutes
 #: src/ui/tournaments/Substitutes.tsx
 msgid "Substitutes ({0} of {1})"
@@ -17900,6 +17924,10 @@ msgstr "Ссылка сразу перестанет работать."
 msgid "The map choice is already over."
 msgstr "Выбор карты уже завершён."
 
+#: src/auth/tournamentErrors.ts
+msgid "The match rooms for this many places would not fit in the server's channel limit. Choose fewer places."
+msgstr "Комнаты матчей для такого числа мест не поместятся в лимит каналов сервера. Выберите меньше мест."
+
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"
 msgstr "Участник"
@@ -17943,6 +17971,10 @@ msgstr "Название, картинка и описание, которые �
 #: src/ui/events/EventScreen.tsx
 msgid "The names were removed 12 months after the event. The numbers stay."
 msgstr "Имена удалены через 12 месяцев после события. Числа остаются."
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "The new result replaces the old one and is logged. The next matches are filled again, as long as none of them has started."
+msgstr "Новый результат заменяет старый и записывается в журнал. Следующие матчи заполняются заново, пока ни один из них не начался."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
@@ -18219,6 +18251,10 @@ msgstr "Проверка качества командой: оригинальн
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "The time to show up is over: Zrzur decides the no-show shortly."
 msgstr "Время явки вышло: Zrzur скоро засчитает неявку."
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "The tournament is over, so the commentary room has closed."
+msgstr "Турнир окончен, поэтому комната комментария закрыта."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The user appears to be too young for Zrzur"
@@ -18667,10 +18703,6 @@ msgstr "Не удалось загрузить этот список"
 msgid "This match has no map choice."
 msgstr "В этом матче нет выбора карты."
 
-#: src/auth/tournamentErrors.ts
-msgid "This match is already decided."
-msgstr "Этот матч уже решён."
-
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
 msgstr "Это сообщение уже закреплено."
@@ -18732,6 +18764,10 @@ msgstr "Настройки приватности этого человека н
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "Не удалось открыть этот профиль. Возможно, аккаунта больше нет."
+
+#: src/auth/tournamentErrors.ts
+msgid "This result can't be changed any more: a match it leads to has already started or been decided."
+msgstr "Этот результат больше нельзя изменить: матч, к которому он ведёт, уже начался или решён."
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -18885,6 +18921,10 @@ msgstr "Этот аккаунт Steam или данные об играх скр
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "этот тег"
+
+#: src/auth/tournamentErrors.ts
+msgid "This team has too many open invitations. Withdraw one first."
+msgstr "У команды слишком много открытых приглашений. Сначала отзовите одно."
 
 #: src/auth/tournamentErrors.ts
 msgid "This team is already full."
@@ -21153,6 +21193,7 @@ msgid "With kinds, a member chooses one when opening a ticket, and each kind can
 msgstr "С видами участник выбирает один при открытии тикета, и каждый вид может идти своим ролям. Без видов есть один вид тикета."
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw"
 msgstr "Отозвать"
@@ -21164,6 +21205,12 @@ msgstr "Выйти из турнира?"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw the application"
 msgstr "Отозвать заявку"
+
+#. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "Отозвать приглашение для {0}"
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw the team"
@@ -21732,6 +21779,10 @@ msgstr "Вы открыли ссылку на {0}."
 #: src/auth/errorText.ts
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
 msgstr "Вам принадлежит серверов: {max}, больше одному человеку нельзя. Сначала удалите один или передайте его кому-то другому."
+
+#: src/auth/tournamentErrors.ts
+msgid "You play in this match, so another referee has to decide it."
+msgstr "Вы играете в этом матче, поэтому решать должен другой судья."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."

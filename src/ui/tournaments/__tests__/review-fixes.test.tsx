@@ -37,6 +37,7 @@ const mockApi = {
   voteMvp: jest.fn(async (): Promise<TournamentMvp> => ({ counts: [], mine: null, closes_at: "", mvp: null })),
   addSubstitute: jest.fn(async () => undefined),
   removeSubstitute: jest.fn(async () => undefined),
+  withdrawInvite: jest.fn(async () => undefined),
   swapPlayer: jest.fn(async () => undefined),
   cloneTournament: jest.fn(async () => ({ _id: "T2" })),
   fetchCalendar: jest.fn(async () => "BEGIN:VCALENDAR"),
@@ -274,12 +275,20 @@ describe("review: a match", () => {
     keepMatch(match);
   };
 
-  it("lets a referee settle only a running tournament's open match", async () => {
+  it("lets a referee settle a running tournament's match, and change a decided one while what it fed is undecided", async () => {
     mockManage = true;
-    setup(M({ status: "Done", result: { score_a: 2, score_b: 0, winner: "A", decided: "Agreed" } }));
-    const done = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
-    expect(done.queryByTestId("resolve-open")).toBeNull();
-    await done.unmount();
+    const done = { status: "Done" as const, result: { score_a: 2, score_b: 0, winner: "A", decided: "Agreed" as const }, next_win: { match: "M2", slot: "a" } };
+    setup(M(done));
+    keepMatch(M({ _id: "M2", status: "Pending", a: "A", b: null }));
+    const open = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(open.getByTestId("resolve-open")).toHaveTextContent("Change the result as referee");
+    await open.unmount();
+    resetTournamentStore();
+    setup(M(done));
+    keepMatch(M({ _id: "M2", status: "Done", result: { score_a: 2, score_b: 1, winner: "A", decided: "Agreed" } }));
+    const fedDone = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(fedDone.queryByTestId("resolve-open")).toBeNull();
+    await fedDone.unmount();
     resetTournamentStore();
     setup(M({ status: "Disputed" }), { status: "Finished" });
     const finished = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
@@ -287,8 +296,8 @@ describe("review: a match", () => {
     await finished.unmount();
     resetTournamentStore();
     setup(M({ status: "Disputed" }));
-    const open = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
-    expect(open.getByTestId("resolve-form")).toBeTruthy();
+    const disputed = await render(wrap(<MatchScreen serverId="S1" tournamentId="T1" matchId="M1" />));
+    expect(disputed.getByTestId("resolve-form")).toBeTruthy();
   });
 
   it("gives commentators no stream editor", async () => {
@@ -436,3 +445,87 @@ describe("review: the bracket", () => {
   });
 });
 
+
+// ----- the backend's review pass (invitations, closed rooms) --------------------
+
+describe("review pass: invitations", () => {
+  it("lets a captain withdraw a team invitation", async () => {
+    keepTournament(T({ team_size: 3 }));
+    fill([P("ME", { captain: "me", members: ["me"], invited: ["u2"], status: "Pending" })]);
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    await fireEvent.press(view.getByTestId("team-uninvite-u2"));
+    await act(async () => undefined);
+    expect(mockApi.withdrawInvite).toHaveBeenCalledWith(mockClient, "S1", "T1", "ME", "u2");
+  });
+
+  it("hides Invite once the team has the free places and two spare invited", async () => {
+    keepTournament(T({ team_size: 2 }));
+    fill([P("ME", { captain: "me", members: ["me"], invited: ["u2", "u3", "u4"], status: "Pending" })]);
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.queryByTestId("team-invite")).toBeNull();
+  });
+
+  it("lets the invited decline a team invitation", async () => {
+    keepTournament(T({ team_size: 2 }));
+    fill([P("X", { name: "Falcons", members: ["uX"], invited: ["me"] })]);
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    await fireEvent.press(view.getByTestId("invite-decline-X"));
+    await act(async () => undefined);
+    expect(mockApi.withdrawInvite).toHaveBeenCalledWith(mockClient, "S1", "T1", "X", "me");
+  });
+
+  it("asks a substitute invitee to accept the rules while the tournament runs, and lets them decline", async () => {
+    keepTournament(T({ team_size: 2, status: "Running", rules: "Be fair", rules_acceptance: true }));
+    fill([P("X", { name: "Falcons", members: ["uX", "u2"], invited_substitutes: ["me"] })]);
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByText("⁨Falcons⁩ asked you to be their substitute.")).toBeTruthy();
+    expect(view.queryByTestId("register")).toBeNull();
+    expect(view.getByTestId("sub-invite-accept-X")).toBeDisabled();
+    await fireEvent.press(view.getByTestId("invite-accept-rules"));
+    await fireEvent.press(view.getByTestId("sub-invite-accept-X"));
+    await act(async () => undefined);
+    expect(mockApi.acceptInvite).toHaveBeenCalledWith(mockClient, "S1", "T1", "X");
+    await fireEvent.press(view.getByTestId("sub-invite-decline-X"));
+    await act(async () => undefined);
+    expect(mockApi.removeSubstitute).toHaveBeenCalledWith(mockClient, "S1", "T1", "X", "me");
+  });
+
+  it("shows a captain the pending substitutes, counted toward the two, with Withdraw", async () => {
+    keepTournament(T({ team_size: 2 }));
+    fill([P("ME", { captain: "me", members: ["me", "u2"], substitutes: ["u3"], invited_substitutes: ["u4"] })]);
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    expect(view.getByTestId("entry-substitutes")).toHaveTextContent(/Substitutes \(2 of 2\)/);
+    expect(view.getByTestId("substitute-invited-u4")).toHaveTextContent(/\(invited\)/);
+    expect(view.queryByTestId("substitute-add")).toBeNull();
+    expect(view.queryByTestId("substitute-swap-u4")).toBeNull();
+    await fireEvent.press(view.getByTestId("substitute-withdraw-u4"));
+    await act(async () => undefined);
+    expect(mockApi.removeSubstitute).toHaveBeenCalledWith(mockClient, "S1", "T1", "ME", "u4");
+  });
+});
+
+describe("review pass: a closed commentary room", () => {
+  const closed = (reason?: string) =>
+    T({ status: "Running", commentary_channel: "CH", commentary: { enabled: true, commentators: ["caster"], closed_at: new Date().toISOString(), closed_reason: reason as never } });
+  it("says the server's reason instead of guessing it", async () => {
+    mockMe = "caster";
+    mockPerks = { level: 3, tournament_commentary_hours: 0 };
+    const daily = await render(wrap(<CommentaryCard tournament={closed("DailyLimit")} />));
+    expect(daily.getByText("The broadcast time for today is used up; it opens again tomorrow.")).toBeTruthy();
+    await daily.unmount();
+    mockPerks = { level: 0, tournament_commentary_hours: 3 };
+    const busy = await render(wrap(<CommentaryCard tournament={closed("InstanceBusy")} />));
+    expect(busy.getByText("Zrzur's live rooms are all in use right now. Try opening it again in a while.")).toBeTruthy();
+    expect(busy.queryByTestId("commentary-card-ended-level")).toBeNull();
+    expect(busy.getByTestId("commentary-card-reopen")).toBeTruthy();
+    await busy.unmount();
+    const off = await render(wrap(<CommentaryCard tournament={closed("Organiser")} />));
+    expect(off.getByText("An organiser switched the commentary off.")).toBeTruthy();
+    expect(off.queryByTestId("commentary-card-reopen")).toBeNull();
+  });
+});

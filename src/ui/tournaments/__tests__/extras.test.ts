@@ -1,6 +1,6 @@
 import { i18n } from "@lingui/core";
 
-import { addSubstitute, cloneTournament, fetchMvp, register, removeSubstitute, scheduleMatch, swapPlayer, vetoStep, voteMvp } from "../api";
+import { addSubstitute, cloneTournament, fetchMvp, register, removeSubstitute, scheduleMatch, swapPlayer, vetoStep, voteMvp, withdrawInvite } from "../api";
 import { blankDraft, createBody, draftOf, draftProblem, editBody, newQuestionId, roundWindow, schedulable, vetoMaps, vetoMapsOf, vetoRemaining, vetoTurn } from "../logic";
 import { getMatches, getParticipants, getTournament, keepMatch, keepParticipant, resetTournamentStore } from "../store";
 import type { Tournament } from "../types";
@@ -185,5 +185,16 @@ describe("extras routes", () => {
     expect(await fetchMvp(client, "S1", "T1")).toEqual({ counts: [{ user: "u2", votes: 3 }], mine: null, closes_at: "2026-12-12T00:00:00Z", mvp: null });
     expect((await voteMvp(client, "S1", "T1", "u2")).mine).toBe("u2");
     expect(calls[2].body).toEqual({ user: "u2" });
+  });
+});
+
+describe("the review pass: invitations", () => {
+  it("withdraws or declines an invitation (204) and takes the person off the team's lists", async () => {
+    keepParticipant({ _id: "P1", tournament: "T1", server: "S1", name: "Falcons", captain: "me", members: ["me"], invited: ["u2"], invited_substitutes: ["u3"], substitutes: [], status: "Pending", created_at: "2026-12-01T00:00:00Z" });
+    answers.push({ status: 204 }, { status: 204 });
+    await withdrawInvite(client, "S1", "T1", "P1", "u2");
+    await removeSubstitute(client, "S1", "T1", "P1", "u3");
+    expect(calls.map((c) => `${c.method} ${c.url.replace("https://api.test/servers/S1/tournaments/T1", "")}`)).toEqual(["DELETE /teams/P1/invites/u2", "DELETE /teams/P1/substitutes/u3"]);
+    expect(getParticipants("T1")[0]).toMatchObject({ invited: [], invited_substitutes: [] });
   });
 });

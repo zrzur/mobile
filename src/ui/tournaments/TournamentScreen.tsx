@@ -29,12 +29,12 @@ import { isolate } from "@/ui/kit/bidi";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
-import { acceptInvite, checkIn, cloneTournament, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
+import { acceptInvite, checkIn, cloneTournament, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, removeSubstitute, withdraw, withdrawInvite } from "./api";
 import { BracketView, FinalStandings, MatchCard } from "./BracketView";
 import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
 import { useTournamentLabels } from "./labels";
-import { checkinOpen, LIMITS, myEntry, myInvitations, nextMatchOf, pendingReason, placesTaken, registrationOpen, waitlistCount, waitlistPosition } from "./logic";
+import { checkinOpen, invitesAllowed, LIMITS, myEntry, myInvitations, mySubstituteInvitations, nextMatchOf, pendingReason, placesTaken, registrationOpen, waitlistCount, waitlistPosition } from "./logic";
 import { MvpCard } from "./MvpCard";
 import { OrganiseTab } from "./OrganiseTab";
 import { ArchivedNote, Block, Fact, openMatch, openTournament, StatusPill, TickingCountdown } from "./parts";
@@ -383,10 +383,15 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
     );
   }
   if (!entry) {
-    if (finished || tt.status === "Running") return null;
+    // asked to be a substitute: open until the tournament is over
+    const subInvites = finished || !me ? [] : mySubstituteInvitations(participants, me);
+    if (finished || (tt.status === "Running" && !subInvites.length)) return null;
     // joining a team is entering: only while registration is open
     const shownInvites = open ? invites : [];
     const needsRules = !!tt.rules_acceptance && !inviteRules;
+    const decline = (key: string, action: () => Promise<unknown>) => (
+      <Button size="sm" variant="ghost" label={t`Decline`} status={busy === key ? "submitting" : "ready"} testID={key} onPress={() => void act(key, action)} />
+    );
     body = (
       <View style={{ gap: 12 }}>
         {shownInvites.map((p) => (
@@ -394,17 +399,27 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
               {t`${isolate(p.name)} invited you to their team.`}
             </AText>
+            {decline(`invite-decline-${p._id}`, () => withdrawInvite(client, tt.server, tt._id, p._id, me!))}
             <Button size="sm" label={t`Join team`} disabled={needsRules} status={busy === `accept-${p._id}` ? "submitting" : "ready"} testID={`invite-accept-${p._id}`} onPress={() => void act(`accept-${p._id}`, () => acceptInvite(client, tt.server, tt._id, p._id))} />
           </View>
         ))}
-        {shownInvites.length && tt.rules_acceptance ? (
+        {subInvites.map((p) => (
+          <View key={`sub-${p._id}`} testID={`sub-invite-${p._id}`} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
+              {t`${isolate(p.name)} asked you to be their substitute.`}
+            </AText>
+            {decline(`sub-invite-decline-${p._id}`, () => removeSubstitute(client, tt.server, tt._id, p._id, me!))}
+            <Button size="sm" label={t`Accept`} disabled={needsRules} status={busy === `sub-accept-${p._id}` ? "submitting" : "ready"} testID={`sub-invite-accept-${p._id}`} onPress={() => void act(`sub-accept-${p._id}`, () => acceptInvite(client, tt.server, tt._id, p._id))} />
+          </View>
+        ))}
+        {(shownInvites.length || subInvites.length) && tt.rules_acceptance ? (
           <Checkbox compact checked={inviteRules} onChange={setInviteRules} label={t`I accept the rules`} testID="invite-accept-rules">
             <AText variant="smallLoose" color={palette.fg}>
               {t`I have read the rules and accept them.`}
             </AText>
           </Checkbox>
         ) : null}
-        {open && !server && tt.eligibility.members_only ? (
+        {tt.status === "Running" ? null : open && !server && tt.eligibility.members_only ? (
           // a members-only tournament seen from Discover: entering needs the server first
           <View style={{ gap: 8 }}>
             <AText variant="label" color={palette.fg2}>
@@ -491,6 +506,18 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
                 <AText autoDir variant="label" color={palette.muted} style={{ flex: 1 }}>
                   {t`${nameOf(id, tt.server)} (invited)`}
                 </AText>
+                {captain && !finished ? (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    icon="x"
+                    label={t`Withdraw`}
+                    accessibilityLabel={t`Withdraw the invitation to ${nameOf(id, tt.server)}`}
+                    status={busy === `uninvite-${id}` ? "submitting" : "ready"}
+                    testID={`team-uninvite-${id}`}
+                    onPress={() => void act(`uninvite-${id}`, () => withdrawInvite(client, tt.server, tt._id, entry._id, id))}
+                  />
+                ) : null}
               </View>
             ))}
             <AText variant="small" color={palette.fg2}>
@@ -551,7 +578,7 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
         ) : null}
         {!finished && tt.status !== "Running" ? (
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-            {team && captain && entry.members.length + entry.invited.length < tt.team_size ? <Button size="sm" variant="tonal" icon="user-plus" label={t`Invite a player`} testID="team-invite" onPress={() => setInviting(true)} /> : null}
+            {team && captain && entry.members.length < tt.team_size && entry.invited.length < invitesAllowed(tt.team_size, entry.members.length) ? <Button size="sm" variant="tonal" icon="user-plus" label={t`Invite a player`} testID="team-invite" onPress={() => setInviting(true)} /> : null}
             {team && !captain ? <Button size="sm" variant="outline" danger label={t`Leave team`} testID="team-leave" onPress={() => setConfirm("leave")} /> : null}
             {captain || !team ? <Button size="sm" variant="outline" danger label={team ? t`Withdraw the team` : t`Withdraw`} testID="withdraw" onPress={() => setConfirm("withdraw")} /> : null}
           </View>

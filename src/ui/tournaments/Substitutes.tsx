@@ -14,15 +14,17 @@ import { AText } from "@/ui/kit/Text";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
 import { addSubstitute, removeSubstitute, swapPlayer } from "./api";
-import { LIMITS } from "./logic";
+import { LIMITS, substituteSeats } from "./logic";
 import { useLoadUsers, usePersonName } from "./PeopleField";
 import type { Participant, Tournament } from "./types";
 
 /**
  * A team's substitutes (proposal 0006, "What Discord communities ask
- * for"): the captain names up to two, takes one off, or swaps one in for a
- * player between matches (the player becomes the substitute). A substitute
- * can step down. Everyone in the team sees them.
+ * for"): the captain invites up to two (invitations count), withdraws an
+ * invitation, takes one off, or swaps one in for a player between matches
+ * (the player becomes the substitute). An invitation shows as pending until
+ * the person accepts it on the tournament's page. A substitute can step
+ * down. Everyone in the team sees them.
  */
 export function Substitutes({ tournament: tt, entry }: { tournament: Tournament; entry: Participant }) {
   const { t } = useLingui();
@@ -37,10 +39,11 @@ export function Substitutes({ tournament: tt, entry }: { tournament: Tournament;
   const [busy, setBusy] = useState<string>();
   const [error, setError] = useState<string>();
   const subs = entry.substitutes ?? [];
-  useLoadUsers(subs);
+  const pending = entry.invited_substitutes ?? [];
+  useLoadUsers([...subs, ...pending]);
   const captain = entry.captain === me;
   const open = tt.status !== "Finished" && tt.status !== "Cancelled";
-  if (tt.team_size < 2 || (!subs.length && !(captain && open))) return null;
+  if (tt.team_size < 2 || (!subs.length && !pending.length && !(captain && open))) return null;
   const players = entry.members.filter((id) => id !== entry.captain);
 
   const act = async (key: string, action: () => Promise<unknown>) => {
@@ -61,7 +64,7 @@ export function Substitutes({ tournament: tt, entry }: { tournament: Tournament;
   return (
     <View style={{ gap: 8 }} testID="entry-substitutes">
       <AText variant="caption" weight="semibold" color={palette.fg2}>
-        {t`Substitutes (${subs.length} of ${LIMITS.substitutes})`}
+        {t`Substitutes (${substituteSeats(entry)} of ${LIMITS.substitutes})`}
       </AText>
       {subs.map((id) => (
         <View key={id} style={{ gap: 8 }}>
@@ -105,9 +108,34 @@ export function Substitutes({ tournament: tt, entry }: { tournament: Tournament;
           ) : null}
         </View>
       ))}
-      {captain && open && subs.length < LIMITS.substitutes && server ? (
+      {pending.map((id) => (
+        <View key={id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 32 }} testID={`substitute-invited-${id}`}>
+          <Icon name="envelope" size="sm" color={palette.muted} />
+          <AText autoDir variant="label" color={palette.muted} style={{ flex: 1 }} numberOfLines={1}>
+            {t`${nameOf(id, tt.server)} (invited)`}
+          </AText>
+          {captain ? (
+            <Button
+              size="sm"
+              variant="ghost"
+              icon="x"
+              label={t`Withdraw`}
+              accessibilityLabel={t`Withdraw the invitation to ${nameOf(id, tt.server)}`}
+              status={busy === `remove-${id}` ? "submitting" : "ready"}
+              testID={`substitute-withdraw-${id}`}
+              onPress={() => void act(`remove-${id}`, () => removeSubstitute(client, tt.server, tt._id, entry._id, id))}
+            />
+          ) : null}
+        </View>
+      ))}
+      {captain && pending.length ? (
+        <AText variant="small" color={palette.fg2}>
+          {t`An invited substitute joins once they accept on the tournament's page.`}
+        </AText>
+      ) : null}
+      {captain && open && substituteSeats(entry) < LIMITS.substitutes && server ? (
         <View style={{ flexDirection: "row" }}>
-          <Button size="sm" variant="tonal" icon="user-plus" label={t`Add a substitute`} testID="substitute-add" onPress={() => setPicking(true)} />
+          <Button size="sm" variant="tonal" icon="user-plus" label={t`Invite a substitute`} testID="substitute-add" onPress={() => setPicking(true)} />
         </View>
       ) : null}
       {error ? <NoteBox tone="danger" inline>{error}</NoteBox> : null}
@@ -115,8 +143,8 @@ export function Substitutes({ tournament: tt, entry }: { tournament: Tournament;
         <MemberPickerSheet
           server={server}
           visible={picking}
-          title={t`Add a substitute`}
-          exclude={[...entry.members, ...entry.invited, ...subs]}
+          title={t`Invite a substitute`}
+          exclude={[...entry.members, ...entry.invited, ...subs, ...pending]}
           busy={busy?.startsWith("add-") ? busy.slice(4) : undefined}
           error={error}
           onPick={(member) => void act(`add-${member.id.user}`, () => addSubstitute(client, tt.server, tt._id, entry._id, member.id.user))}

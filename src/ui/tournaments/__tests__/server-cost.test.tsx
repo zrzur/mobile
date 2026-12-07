@@ -6,7 +6,7 @@ import { I18nProvider } from "@lingui/react";
 import { act, fireEvent, render } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 
-import { CommentaryCard, commentaryOnAir, onAirState } from "../Commentary";
+import { CommentaryCard, commentaryLive, commentaryOnAir, endedReason, onAirState } from "../Commentary";
 import { MatchScreen } from "../MatchScreen";
 import { OrganiseTab } from "../OrganiseTab";
 import { applyTournamentEvent, keepCommentaryClosing, keepParticipants, keepStandings, keepTournament, readTournamentEvent, resetTournamentStore, standingsOf } from "../store";
@@ -350,5 +350,22 @@ describe("an archived tournament (server cost)", () => {
     keepTournament(T({ status: "Finished" }));
     applyTournamentEvent({ kind: "tournament", id: "T1", data: { mvp: "u1" } });
     expect(readTournamentEvent({ type: "TournamentUpdate", id: "T1", data: {} })).toEqual({ kind: "tournament", id: "T1", data: {}, clear: [] });
+  });
+});
+
+describe("the review pass: closed rooms", () => {
+  it("reads the server's closed_reason, the reopen's answer first, and guesses only without one", () => {
+    expect(endedReason("Organiser", undefined, true)).toBe("organiser");
+    expect(endedReason("TournamentOver", undefined, true)).toBe("tournament_over");
+    expect(endedReason("DailyLimit", undefined, false)).toBe("daily_limit");
+    expect(endedReason("DailyLimit", "instance_busy", true)).toBe("instance_busy");
+    expect(endedReason(undefined, undefined, true)).toBe("daily_limit");
+    expect(endedReason(null, undefined, false)).toBe("instance_busy");
+  });
+  it("keeps a finished tournament's room live while it is still on air (the hour after the finish)", () => {
+    const base = { _id: "T", server: "S", status: "Finished", commentary: { enabled: true, commentators: [], on_air_since: "2026-12-07T10:00:00Z" } } as never;
+    expect(commentaryLive(base)).toBe(true);
+    const over = { ...(base as object), commentary: { enabled: true, commentators: [], closed_at: "2026-12-07T11:00:00Z", closed_reason: "TournamentOver" } } as never;
+    expect(commentaryLive(over)).toBe(false);
   });
 });

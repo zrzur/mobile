@@ -118,9 +118,9 @@ export function keepParticipant(p: Participant, quiet = false) {
   if (!map) participants.set(p.tournament, (map = new Map()));
   const old = map.get(p._id);
   // a whole entry replaces the old one, so a cleared field drops; empty lists are left out
-  // (no substitutes means none any more); answers are left out of gateway events (only
+  // (no substitutes or invitations means none any more); answers are left out of gateway events (only
   // lists for organisers carry them), so they are the one thing that stays
-  map.set(p._id, { ...p, substitutes: p.substitutes ?? [], answers: p.answers ?? old?.answers });
+  map.set(p._id, { ...p, substitutes: p.substitutes ?? [], invited_substitutes: p.invited_substitutes ?? [], answers: p.answers ?? old?.answers });
   if (!quiet) emit();
 }
 

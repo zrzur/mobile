@@ -31,7 +31,7 @@ import { fetchMatches, fetchParticipants, fetchTournament, markReady, reportScor
 import { CommentaryCard } from "./Commentary";
 import { useRoles } from "./hooks";
 import { useTournamentLabels } from "./labels";
-import { bracketOf, canReport, memberSide, mySide, noShowAt, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
+import { bracketOf, canReport, canSetResult, memberSide, mySide, noShowAt, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
 import { MatchSchedule } from "./MatchSchedule";
 import { MatchVeto } from "./MatchVeto";
 import { ArchivedNote, Block, TickingCountdown } from "./parts";
@@ -259,7 +259,8 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
       ) : null}
 
       {side && canReport(m) && !done ? <ReportForm tournament={tt} match={m} side={side} names={[name(m.a), name(m.b)]} /> : null}
-      {roles.referee && tt.status === "Running" && m.status !== "Done" && m.a && m.b && m.status !== "Pending" ? <ResolveForm tournament={tt} match={m} names={[name(m.a), name(m.b)]} /> : null}
+      {/* a decided match too, while what it fed is undecided (as on the web) */}
+      {roles.referee && tt.status === "Running" && m.a && m.b && canSetResult(m, matches) ? <ResolveForm tournament={tt} match={m} names={[name(m.a), name(m.b)]} /> : null}
     </ScrollView>
   );
 }
@@ -420,7 +421,8 @@ function ResolveForm({ tournament: tt, match: m, names }: { tournament: Tourname
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  if (!open) return <Button variant="outline" icon="gavel" label={t`Set the result as referee`} testID="resolve-open" onPress={() => setOpen(true)} />;
+  const correcting = m.status === "Done";
+  if (!open) return <Button variant="outline" icon="gavel" label={correcting ? t`Change the result as referee` : t`Set the result as referee`} testID="resolve-open" onPress={() => setOpen(true)} />;
   const send = async () => {
     const sa = scoreNumber(a);
     const sb = scoreNumber(b);
@@ -439,9 +441,11 @@ function ResolveForm({ tournament: tt, match: m, names }: { tournament: Tourname
     }
   };
   return (
-    <Block title={t`Set the result`} testID="resolve-form">
+    <Block title={correcting ? t`Change the result` : t`Set the result`} testID="resolve-form">
       <AText variant="small" color={palette.fg2}>
-        {t`Your decision replaces both reports and is logged. Use it for disputes, no-shows and mistakes.`}
+        {correcting
+          ? t`The new result replaces the old one and is logged. The next matches are filled again, as long as none of them has started.`
+          : t`Your decision replaces both reports and is logged. Use it for disputes, no-shows and mistakes.`}
       </AText>
       <ScoreFields names={names} a={a} b={b} onA={setA} onB={setB} />
       <Segmented label={t`Winner`} value={winner} onChange={setWinner} options={[{ value: "a", label: names[0] }, { value: "b", label: names[1] }]} testID="resolve-winner" />
@@ -449,7 +453,7 @@ function ResolveForm({ tournament: tt, match: m, names }: { tournament: Tourname
       {error ? <NoteBox tone="danger" inline>{error}</NoteBox> : null}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Button variant="ghost" label={t`Cancel`} onPress={() => setOpen(false)} />
-        <Button grow label={t`Set the result`} status={busy ? "submitting" : "ready"} testID="resolve-send" onPress={() => void send()} />
+        <Button grow label={correcting ? t`Change the result` : t`Set the result`} status={busy ? "submitting" : "ready"} testID="resolve-send" onPress={() => void send()} />
       </View>
     </Block>
   );

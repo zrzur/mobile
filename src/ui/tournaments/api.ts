@@ -237,13 +237,36 @@ export async function register(client: Client, server: string, id: string, teamN
 
 const teamPath = (server: string, id: string, team: string) => `${one(server, id)}/teams/${encodeURIComponent(team)}`;
 
-/** A captain names a substitute (a member of the server, up to 2) */
+/**
+ * A captain asks someone to be a substitute (up to 2, invitations
+ * included): they show in `invited_substitutes` until they accept with
+ * `acceptInvite` (the rules with it) or say no
+ */
 export async function addSubstitute(client: Client, server: string, id: string, team: string, user: string) {
   return keptParticipant(client, server, id, await request(client, "POST", `${teamPath(server, id, team)}/substitutes`, {}, { user }));
 }
 
+/** The answer is empty (204): the person goes from the team's lists here, the gateway's update follows */
+function dropFromTeam(tournament: string, team: string, user: string) {
+  const p = getParticipants(tournament).find((x) => x._id === team);
+  if (!p) return;
+  const out = (list: string[] | undefined) => (list ?? []).filter((u) => u !== user);
+  patchParticipant(tournament, team, { invited: out(p.invited), substitutes: out(p.substitutes), invited_substitutes: out(p.invited_substitutes) });
+}
+
+/**
+ * The captain takes a substitute off, or withdraws an invitation to be one;
+ * a substitute steps down, or the invited person says no
+ */
 export async function removeSubstitute(client: Client, server: string, id: string, team: string, user: string) {
-  return keptParticipant(client, server, id, await request(client, "DELETE", `${teamPath(server, id, team)}/substitutes/${encodeURIComponent(user)}`));
+  await request(client, "DELETE", `${teamPath(server, id, team)}/substitutes/${encodeURIComponent(user)}`);
+  dropFromTeam(id, team, user);
+}
+
+/** The captain withdraws an invitation to the team, or the invited person declines it */
+export async function withdrawInvite(client: Client, server: string, id: string, team: string, user: string) {
+  await request(client, "DELETE", `${teamPath(server, id, team)}/invites/${encodeURIComponent(user)}`);
+  dropFromTeam(id, team, user);
 }
 
 /** A player sits out and a substitute plays (the captain stays) */
@@ -311,7 +334,10 @@ export async function inviteToTeam(client: Client, server: string, id: string, t
   return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/invite`, {}, { user }));
 }
 
-/** Join a team you were invited to, accepting the rules with it (the screen shows them next to Join) */
+/**
+ * Join a team you were invited to, as a player or as a substitute, accepting
+ * the rules with it (the screen shows them next to Join)
+ */
 export async function acceptInvite(client: Client, server: string, id: string, team: string) {
   return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/accept`, {}, { accept_rules: true }));
 }

@@ -214,6 +214,7 @@ msgid "{0} (captain)"
 msgstr "{0}（队长）"
 
 #. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "{0} (invited)"
 msgstr "{0}（已邀请）"
@@ -228,6 +229,11 @@ msgstr "{0}（可选）"
 #: src/ui/events/EventStats.tsx
 msgid "{0} answers, {1} going"
 msgstr "{0} 个回答，{1} 人参加"
+
+#. placeholder {0}: isolate(p.name)
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "{0} asked you to be their substitute."
+msgstr "{0} 邀请你担任替补。"
 
 #. placeholder {0}: sideName(turn.slot)
 #: src/ui/tournaments/MatchVeto.tsx
@@ -1403,6 +1409,7 @@ msgstr "强调色"
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "接受"
@@ -1672,10 +1679,6 @@ msgstr "添加声音"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Add a stream link"
 msgstr "添加直播链接"
-
-#: src/ui/tournaments/Substitutes.tsx
-msgid "Add a substitute"
-msgstr "添加替补"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Add a tag"
@@ -2210,6 +2213,10 @@ msgstr "每个活动最多有 10 个邀请链接。"
 msgid "An idea for Zrzur"
 msgstr "给 Zrzur 的一个创意"
 
+#: src/ui/tournaments/Substitutes.tsx
+msgid "An invited substitute joins once they accept on the tournament's page."
+msgstr "受邀替补在赛事页面接受后即加入。"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "An MP3, OGG or WAV file of up to {kb} KB, then a name. WAV files are big: longer sounds fit as MP3 or OGG."
 msgstr "不超过 {kb} KB 的 MP3、OGG 或 WAV 文件,然后输入名称。WAV 文件较大:较长的声音请用 MP3 或 OGG。"
@@ -2225,6 +2232,10 @@ msgstr "可选列表,用于拦截常见的阿拉伯语辱骂词。开启后会�
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "An organiser looks at your entry. You get a place once it is approved."
 msgstr "组织者正在审核你的报名，批准后你将获得名额。"
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "An organiser switched the commentary off."
+msgstr "组织者已关闭解说。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
@@ -3762,6 +3773,14 @@ msgstr "更改 {0} 的表情"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "更改你登录时使用的密码。"
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result"
+msgstr "更改结果"
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result as referee"
+msgstr "以裁判身份更改结果"
 
 #: src/app/(app)/settings-status.tsx
 msgid "Change the status emoji"
@@ -5506,6 +5525,7 @@ msgstr "决胜图"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "拒绝"
@@ -8658,6 +8678,10 @@ msgstr "邀请"
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Invite a player"
 msgstr "邀请玩家"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Invite a substitute"
+msgstr "邀请替补"
 
 #: src/app/(auth)/signup.tsx
 msgid "Invite code"
@@ -17171,7 +17195,7 @@ msgstr "提交到“发现”"
 msgid "Subscriptions"
 msgstr "订阅"
 
-#. placeholder {0}: subs.length
+#. placeholder {0}: substituteSeats(entry)
 #. placeholder {1}: LIMITS.substitutes
 #: src/ui/tournaments/Substitutes.tsx
 msgid "Substitutes ({0} of {1})"
@@ -17900,6 +17924,10 @@ msgstr "链接将立即失效。"
 msgid "The map choice is already over."
 msgstr "地图选择已经结束。"
 
+#: src/auth/tournamentErrors.ts
+msgid "The match rooms for this many places would not fit in the server's channel limit. Choose fewer places."
+msgstr "这么多名额所需的比赛房间超出了服务器的频道上限。请减少名额。"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"
 msgstr "成员"
@@ -17943,6 +17971,10 @@ msgstr "大家看到的名称、图片和简介。"
 #: src/ui/events/EventScreen.tsx
 msgid "The names were removed 12 months after the event. The numbers stay."
 msgstr "活动结束 12 个月后名单已删除,数字会保留。"
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "The new result replaces the old one and is logged. The next matches are filled again, as long as none of them has started."
+msgstr "新结果将替换旧结果并记入日志。只要后续比赛都尚未开始，它们会重新排定。"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
@@ -18219,6 +18251,10 @@ msgstr "团队的质量审核：原创性、投入程度、持续性、真实性
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "The time to show up is over: Zrzur decides the no-show shortly."
 msgstr "到场时间已过：Zrzur 将很快判定未到场。"
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "The tournament is over, so the commentary room has closed."
+msgstr "赛事已结束，解说房间已关闭。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The user appears to be too young for Zrzur"
@@ -18667,10 +18703,6 @@ msgstr "无法加载此列表"
 msgid "This match has no map choice."
 msgstr "此场比赛无需选择地图。"
 
-#: src/auth/tournamentErrors.ts
-msgid "This match is already decided."
-msgstr "此场比赛已有结果。"
-
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
 msgstr "此消息已被置顶。"
@@ -18732,6 +18764,10 @@ msgstr "此人的隐私设置不允许你向其发送好友请求。"
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "无法打开此个人资料,该账号可能已不存在。"
+
+#: src/auth/tournamentErrors.ts
+msgid "This result can't be changed any more: a match it leads to has already started or been decided."
+msgstr "此结果已无法更改：其后续的比赛已经开始或已有结果。"
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -18885,6 +18921,10 @@ msgstr "此 Steam 账号或其游戏详情为私密。请在 Steam 上设为公�
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "此标签"
+
+#: src/auth/tournamentErrors.ts
+msgid "This team has too many open invitations. Withdraw one first."
+msgstr "该队伍的待处理邀请过多。请先撤回一个。"
 
 #: src/auth/tournamentErrors.ts
 msgid "This team is already full."
@@ -21153,6 +21193,7 @@ msgid "With kinds, a member chooses one when opening a ticket, and each kind can
 msgstr "设置类型后，成员创建工单时选择一种，每种类型可以交给各自的身份组。不设置则只有一种工单。"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw"
 msgstr "撤回"
@@ -21164,6 +21205,12 @@ msgstr "退出锦标赛？"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw the application"
 msgstr "撤回申请"
+
+#. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "撤回对 {0} 的邀请"
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw the team"
@@ -21732,6 +21779,10 @@ msgstr "你打开了指向 {0} 的链接。"
 #: src/auth/errorText.ts
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
 msgstr "你拥有 {max} 个服务器，已达到个人上限。请先删除一个或转让给他人。"
+
+#: src/auth/tournamentErrors.ts
+msgid "You play in this match, so another referee has to decide it."
+msgstr "你参与了这场比赛，因此须由其他裁判裁定。"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."

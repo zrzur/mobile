@@ -25,7 +25,7 @@ import { openCommentary } from "./api";
 import { useRoles } from "./hooks";
 import { countdown } from "./logic";
 import { useCommentaryClosing } from "./store";
-import type { Commentary, Tournament } from "./types";
+import type { Commentary, CommentaryClosedReason, Tournament } from "./types";
 
 /** No app-side cap on listeners: the perks say how many (free 25, Level 3 500 per room) */
 const NO_CAP = Number.POSITIVE_INFINITY;
@@ -38,11 +38,40 @@ function conflictReason(err: unknown): string | undefined {
   return b.type === "TournamentConflict" && typeof b.reason === "string" ? b.reason : undefined;
 }
 
-/** Whether the commentary is live now (on, a room made, and on this match when one is named) */
+/**
+ * Whether the commentary is live now (on, a room made, and on this match
+ * when one is named). A finished tournament's room stays on air for an hour
+ * after the finish.
+ */
 export function commentaryLive(t: Tournament | undefined, match?: string): boolean {
   const c = t?.commentary;
-  if (!c?.enabled || t?.status !== "Running") return false;
+  if (!c?.enabled) return false;
+  if (t?.status !== "Running" && !(t?.status === "Finished" && !!c.on_air_since && !c.closed_at)) return false;
   return match ? c.match === match : true;
+}
+
+/** Why a room closed, in the app's words */
+export type EndedReason = "daily_limit" | "instance_busy" | "organiser" | "tournament_over";
+
+/**
+ * Why the commentary room is closed: the last "Open again" when it was
+ * refused for the day's time or a busy instance; else what the server
+ * recorded (`closed_reason`); else (an older server) a server with a daily
+ * limit used its time up, and one without (Level 3) found the live rooms full
+ */
+export function endedReason(recorded: CommentaryClosedReason | null | undefined, lastRefusal: string | undefined, limited: boolean): EndedReason {
+  if (lastRefusal === "instance_busy" || lastRefusal === "daily_limit") return lastRefusal;
+  switch (recorded) {
+    case "DailyLimit":
+      return "daily_limit";
+    case "InstanceBusy":
+      return "instance_busy";
+    case "Organiser":
+      return "organiser";
+    case "TournamentOver":
+      return "tournament_over";
+  }
+  return limited ? "daily_limit" : "instance_busy";
 }
 
 /** Live and on air: not closed by the time limit (Discover's badge, the bracket's mark) */
@@ -122,8 +151,8 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
   const now = useNow(1000);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  // the last "Open again" found Zrzur's live rooms all in use (not the day's time)
-  const [busyInstance, setBusyInstance] = useState(false);
+  // why the last "Open again" was refused (the day's time, or Zrzur's live rooms all in use)
+  const [refusal, setRefusal] = useState<string>();
   if (!c) return null;
   const commentator = !!me && c.commentators.includes(me);
   const max = perkLimit(perks, "tournament_listeners", NO_CAP);
@@ -132,12 +161,13 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
   const air = onAirState(c, closingAt, now);
   // commentators, organisers and referees always get in (the backend lets them)
   const full = !air.ended && !commentator && !roles.organiser && !roles.referee && !here && listeners >= max;
-  // closed without a daily limit (Level 3), or the reopen said so: the instance had no room, not the day's time
-  const instanceClosed = air.ended && (busyInstance || (!!perks && perkSpan(perks, "tournament_commentary_hours") === undefined));
+  // the server says why it closed; the reopen's answer is newer
+  const reason = air.ended ? endedReason(c.closed_reason, refusal, !perks || perkSpan(perks, "tournament_commentary_hours") !== undefined) : undefined;
   // the free room is full: Level 3 lets more listen (the route's `top`; no number, no hint)
   const most = perkTop(perks, "tournament_listeners", 0);
   const fullHint = full && lockedByLevel(perks) && max < most;
-  const canReopen = air.ended && (commentator || roles.organiser || roles.referee);
+  // switched off or over: there is nothing to open again
+  const canReopen = (reason === "daily_limit" || reason === "instance_busy") && (commentator || roles.organiser || roles.referee);
   const minutes = air.closesAt !== undefined ? Math.max(1, Math.ceil((air.closesAt - now) / 60_000)) : 0;
   const timing =
     air.ended || air.since === undefined
@@ -151,9 +181,9 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
     setError(undefined);
     try {
       await openCommentary(client, t.server, t._id);
-      setBusyInstance(false);
+      setRefusal(undefined);
     } catch (err) {
-      setBusyInstance(conflictReason(err) === "instance_busy");
+      setRefusal(conflictReason(err));
       setError(describeError(err));
     } finally {
       setBusy(false);
@@ -180,11 +210,15 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
             </AText>
           </View>
           <AText variant="small" color={palette.fg2} numberOfLines={2}>
-            {air.ended
-              ? instanceClosed
-                ? tr`Zrzur's live rooms are all in use right now. Try opening it again in a while.`
-                : tr`The broadcast time for today is used up; it opens again tomorrow.`
-              : full
+            {reason === "instance_busy"
+              ? tr`Zrzur's live rooms are all in use right now. Try opening it again in a while.`
+              : reason === "organiser"
+                ? tr`An organiser switched the commentary off.`
+                : reason === "tournament_over"
+                  ? tr`The tournament is over, so the commentary room has closed.`
+                  : reason === "daily_limit"
+                    ? tr`The broadcast time for today is used up; it opens again tomorrow.`
+                    : full
                 ? plural(max, { one: "The room is full (# listener). Try again in a moment.", other: "The room is full (# listeners). Try again in a moment." })
                 : names.length
                   ? tr`With ${names.map(isolate).join(" · ")} · ${plural(listeners, { one: "# listening", other: "# listening" })}`
@@ -218,7 +252,7 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
             other: "Today's broadcast time ends in # minutes. Level 3 has no limit.",
           })}
         />
-      ) : air.ended && !instanceClosed && lockedByLevel(perks) ? (
+      ) : reason === "daily_limit" && lockedByLevel(perks) ? (
         <LevelNote testID={`${testID}-ended-level`} text={tr`Level 3 has no limit.`} />
       ) : fullHint ? (
         <LevelNote testID={`${testID}-full-level`} text={tr`On a Level 3 server up to ${most} people can listen at once.`} />

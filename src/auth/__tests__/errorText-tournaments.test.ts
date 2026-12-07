@@ -13,6 +13,10 @@ const err = (type: string, body: Record<string, unknown> = {}) => new AuthError(
 describe("tournament errors (proposal 0006)", () => {
   it.each([
     ["TournamentConflict", { reason: "team_full" }, "This team is already full."],
+    ["TournamentConflict", { reason: "decided" }, "This result can't be changed any more: a match it leads to has already started or been decided."],
+    ["TournamentConflict", { reason: "own_match" }, "You play in this match, so another referee has to decide it."],
+    ["TournamentConflict", { reason: "too_many_invites" }, "This team has too many open invitations. Withdraw one first."],
+    ["TournamentInvalid", { field: "max_participants", reason: "channel_budget" }, "The match rooms for this many places would not fit in the server's channel limit. Choose fewer places."],
     ["TournamentConflict", { reason: "no_room" }, "The commentary room isn't there right now."],
     ["CommentaryRoomFull", { max: 25 }, "The commentary room is full (25 listeners). Try again in a moment."],
     ["CommentaryRoomFull", { max: 25, instance: true }, "Zrzur's live rooms are full right now. Try again later."],

@@ -214,6 +214,7 @@ msgid "{0} (captain)"
 msgstr "{0} (capitaine)"
 
 #. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "{0} (invited)"
 msgstr "{0} (invité)"
@@ -228,6 +229,11 @@ msgstr "{0} (facultatif)"
 #: src/ui/events/EventStats.tsx
 msgid "{0} answers, {1} going"
 msgstr "{0} réponses, {1} participent"
+
+#. placeholder {0}: isolate(p.name)
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "{0} asked you to be their substitute."
+msgstr "{0} vous a demandé d'être son remplaçant."
 
 #. placeholder {0}: sideName(turn.slot)
 #: src/ui/tournaments/MatchVeto.tsx
@@ -1403,6 +1409,7 @@ msgstr "Couleur d'accent"
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "Accepter"
@@ -1672,10 +1679,6 @@ msgstr "Ajouter un son"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Add a stream link"
 msgstr "Ajouter un lien de stream"
-
-#: src/ui/tournaments/Substitutes.tsx
-msgid "Add a substitute"
-msgstr "Ajouter un remplaçant"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Add a tag"
@@ -2210,6 +2213,10 @@ msgstr "Un événement a au maximum 10 liens d'invitation."
 msgid "An idea for Zrzur"
 msgstr "Une idée pour Zrzur"
 
+#: src/ui/tournaments/Substitutes.tsx
+msgid "An invited substitute joins once they accept on the tournament's page."
+msgstr "Un remplaçant invité rejoint l'équipe dès qu'il accepte sur la page du tournoi."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "An MP3, OGG or WAV file of up to {kb} KB, then a name. WAV files are big: longer sounds fit as MP3 or OGG."
 msgstr "Un fichier MP3, OGG ou WAV de {kb} Ko maximum, puis un nom. Les WAV sont lourds : les sons plus longs tiennent en MP3 ou OGG."
@@ -2225,6 +2232,10 @@ msgstr "Une liste facultative qui bloque les insultes arabes courantes. Active-l
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "An organiser looks at your entry. You get a place once it is approved."
 msgstr "Un organisateur examine ton inscription. Tu obtiens une place une fois qu'elle est approuvée."
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "An organiser switched the commentary off."
+msgstr "Un organisateur a désactivé les commentaires."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "An outstanding Zrzur Designs creator, chosen by the team."
@@ -3762,6 +3773,14 @@ msgstr "Changer l’émoji de {0}"
 #: src/ui/settings/user/Account.tsx
 msgid "Change the password you use to sign in."
 msgstr "Modifie le mot de passe avec lequel tu te connectes."
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result"
+msgstr "Modifier le résultat"
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "Change the result as referee"
+msgstr "Modifier le résultat en tant qu'arbitre"
 
 #: src/app/(app)/settings-status.tsx
 msgid "Change the status emoji"
@@ -5506,6 +5525,7 @@ msgstr "Décisive"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "Refuser"
@@ -8658,6 +8678,10 @@ msgstr "Inviter"
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Invite a player"
 msgstr "Inviter un joueur"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Invite a substitute"
+msgstr "Inviter un remplaçant"
 
 #: src/app/(auth)/signup.tsx
 msgid "Invite code"
@@ -17171,7 +17195,7 @@ msgstr "Soumettre à Découverte"
 msgid "Subscriptions"
 msgstr "Abonnements"
 
-#. placeholder {0}: subs.length
+#. placeholder {0}: substituteSeats(entry)
 #. placeholder {1}: LIMITS.substitutes
 #: src/ui/tournaments/Substitutes.tsx
 msgid "Substitutes ({0} of {1})"
@@ -17900,6 +17924,10 @@ msgstr "Le lien cesse de fonctionner immédiatement."
 msgid "The map choice is already over."
 msgstr "Le choix de la carte est déjà terminé."
 
+#: src/auth/tournamentErrors.ts
+msgid "The match rooms for this many places would not fit in the server's channel limit. Choose fewer places."
+msgstr "Les salons de match pour autant de places dépasseraient la limite de salons du serveur. Choisissez moins de places."
+
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"
 msgstr "Le membre"
@@ -17943,6 +17971,10 @@ msgstr "Le nom, l'image et la description que les gens voient."
 #: src/ui/events/EventScreen.tsx
 msgid "The names were removed 12 months after the event. The numbers stay."
 msgstr "Les noms ont été supprimés 12 mois après l'événement. Les chiffres restent."
+
+#: src/ui/tournaments/MatchScreen.tsx
+msgid "The new result replaces the old one and is logged. The next matches are filled again, as long as none of them has started."
+msgstr "Le nouveau résultat remplace l'ancien et est consigné. Les matchs suivants sont réattribués tant qu'aucun n'a commencé."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The newest message of your announcements."
@@ -18219,6 +18251,10 @@ msgstr "Examen de qualité de l'équipe : originalité, effort, régularité, au
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "The time to show up is over: Zrzur decides the no-show shortly."
 msgstr "Le temps pour se présenter est écoulé : Zrzur tranche l'absence sous peu."
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "The tournament is over, so the commentary room has closed."
+msgstr "Le tournoi est terminé, le salon de commentaires est donc fermé."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The user appears to be too young for Zrzur"
@@ -18667,10 +18703,6 @@ msgstr "Impossible de charger cette liste"
 msgid "This match has no map choice."
 msgstr "Ce match n'a pas de choix de carte."
 
-#: src/auth/tournamentErrors.ts
-msgid "This match is already decided."
-msgstr "Ce match est déjà tranché."
-
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
 msgstr "Ce message est déjà épinglé."
@@ -18732,6 +18764,10 @@ msgstr "Les paramètres de confidentialité de cette personne ne te permettent p
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "Impossible d'ouvrir ce profil. Le compte n'existe peut-être plus."
+
+#: src/auth/tournamentErrors.ts
+msgid "This result can't be changed any more: a match it leads to has already started or been decided."
+msgstr "Ce résultat ne peut plus être modifié : un match auquel il mène a déjà commencé ou est décidé."
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -18885,6 +18921,10 @@ msgstr "Ce compte Steam ou les détails de ses jeux sont privés. Rends-les publ
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "ce tag"
+
+#: src/auth/tournamentErrors.ts
+msgid "This team has too many open invitations. Withdraw one first."
+msgstr "Cette équipe a trop d'invitations en attente. Retirez-en une d'abord."
 
 #: src/auth/tournamentErrors.ts
 msgid "This team is already full."
@@ -21153,6 +21193,7 @@ msgid "With kinds, a member chooses one when opening a ticket, and each kind can
 msgstr "Avec des types, un membre en choisit un à l’ouverture, et chaque type peut aller à ses propres rôles. Sans type, il n’y a qu’un seul genre de ticket."
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/tournaments/Substitutes.tsx
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw"
 msgstr "Retirer"
@@ -21164,6 +21205,12 @@ msgstr "Se retirer du tournoi ?"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw the application"
 msgstr "Retirer la candidature"
+
+#. placeholder {0}: nameOf(id, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Withdraw the invitation to {0}"
+msgstr "Retirer l'invitation de {0}"
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Withdraw the team"
@@ -21732,6 +21779,10 @@ msgstr "Tu as ouvert un lien vers {0}."
 #: src/auth/errorText.ts
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
 msgstr "Tu possèdes {max} serveurs, le maximum pour une personne. Supprimes-en un ou transfère-le à quelqu'un d'autre d'abord."
+
+#: src/auth/tournamentErrors.ts
+msgid "You play in this match, so another referee has to decide it."
+msgstr "Vous jouez dans ce match, un autre arbitre doit donc le trancher."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."

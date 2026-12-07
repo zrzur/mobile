@@ -3,6 +3,10 @@ import { Permission } from "@/sdk/permissions";
 import {
   blankDraft,
   bracketOf,
+  canSetResult,
+  invitesAllowed,
+  mySubstituteInvitations,
+  substituteSeats,
   countdown,
   createBody,
   draftOf,
@@ -320,5 +324,24 @@ describe("review fixes (logic)", () => {
     const league = { ...t, round_days: 2 };
     expect(noShowAt(league, { ready_at: "2026-12-10T18:00:00Z", scheduled_at: null, bracket: "League", round: 1 } as never)).toBe(Date.parse("2026-12-12T18:10:00Z"));
     expect(noShowAt(t, { ...(m as object), ready_at: null } as never)).toBeUndefined();
+  });
+});
+
+describe("the review pass (logic)", () => {
+  const m = (id: string, extra: Partial<Match> = {}): Match => ({ _id: id, tournament: "T1", bracket: "Winners", round: 0, position: 0, best_of: 1, a: "A", b: "B", status: "Done", reports: {}, ...extra });
+  it("lets a decided match be set again only while what it fed is undecided", () => {
+    const done = m("M1", { next_win: { match: "M2", slot: "a" }, next_lose: { match: "M3", slot: "a" } });
+    expect(canSetResult(m("M0", { status: "Disputed" }), [])).toBe(true);
+    expect(canSetResult(done, [m("M2", { status: "Pending" }), m("M3", { status: "Ready" })])).toBe(true);
+    expect(canSetResult(done, [m("M2", { status: "Pending" }), m("M3")])).toBe(false);
+  });
+  it("counts invitations as the server does", () => {
+    expect(invitesAllowed(5, 1)).toBe(6);
+    expect(invitesAllowed(2, 2)).toBe(2);
+    expect(invitesAllowed(20, 1)).toBe(10);
+    const p = { _id: "P", tournament: "T1", server: "S1", name: "F", captain: "c", members: ["c"], invited: [], substitutes: ["s1"], invited_substitutes: ["me"], status: "Registered", created_at: "" } as Participant;
+    expect(substituteSeats(p)).toBe(2);
+    expect(mySubstituteInvitations([p, { ...p, _id: "Q", status: "Withdrawn" }], "me").map((x) => x._id)).toEqual(["P"]);
+    expect(mySubstituteInvitations([p], undefined)).toEqual([]);
   });
 });

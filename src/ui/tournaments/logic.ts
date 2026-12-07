@@ -103,6 +103,37 @@ export function myInvitations(participants: Participant[], me: string | undefine
   return participants.filter((p) => !GONE.includes(p.status) && p.invited.includes(me) && !p.members.includes(me));
 }
 
+/** Teams that asked you to be their substitute (while the tournament is not over) */
+export function mySubstituteInvitations(participants: Participant[], me: string | undefined): Participant[] {
+  if (!me) return [];
+  return participants.filter((p) => !GONE.includes(p.status) && p.status !== "Disqualified" && !!p.invited_substitutes?.includes(me));
+}
+
+/**
+ * Pending invitations a team may have (as the server counts): the free
+ * places and two spare, for someone who does not answer, at most 10
+ */
+export function invitesAllowed(teamSize: number, members: number): number {
+  return Math.min(Math.max(0, teamSize - members) + 2, 10);
+}
+
+/** Substitutes and invitations to be one: together at most `LIMITS.substitutes` */
+export function substituteSeats(p: Participant): number {
+  return (p.substitutes?.length ?? 0) + (p.invited_substitutes?.length ?? 0);
+}
+
+/**
+ * Whether a referee may still set a match's result (as the web app does): a
+ * match not decided yet always; a decided one only while the matches it fed
+ * (its winner's and its loser's next) are not decided. The server says
+ * `decided` when one of them has started or been reported in the meantime.
+ */
+export function canSetResult(match: Match, matches: Match[]): boolean {
+  if (match.status !== "Done") return true;
+  const fed = [match.next_win?.match, match.next_lose?.match].filter((id): id is string => !!id);
+  return fed.every((id) => matches.find((m) => m._id === id)?.status !== "Done");
+}
+
 /** Your place on the waiting list (1 = next in), by the time each entry joined it */
 export function waitlistPosition(participants: Participant[], id: string): number | undefined {
   const waiting = participants
