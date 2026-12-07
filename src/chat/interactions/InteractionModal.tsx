@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import * as DocumentPicker from "expo-document-picker";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
@@ -28,7 +28,7 @@ import {
 } from "./logic";
 import { isSelect, menuOptions } from "./SelectSheet";
 import { closeModal, submitModal, uploadOptionFile, useInteractionState } from "./store";
-import type { Modal } from "./types";
+import type { Modal, ModalFieldValue } from "./types";
 
 /**
  * The form a bot opened (web: InteractionModal + InteractionModalForm): a
@@ -40,7 +40,22 @@ import type { Modal } from "./types";
 export function InteractionModalHost({ channelId }: { channelId: string }) {
   const modal = useInteractionState((s) => s.modal);
   if (!modal || modal.channelId !== channelId) return null;
-  return <ModalForm key={modal.id} id={modal.id} channelId={modal.channelId} modal={modal.modal} />;
+  return <BotModalForm key={modal.id} id={modal.id} channelId={modal.channelId} modal={modal.modal} />;
+}
+
+/** A bot's form: the answers go to that bot only */
+function BotModalForm({ id, channelId, modal }: { id: string; channelId: string; modal: Modal }) {
+  const { t } = useLingui();
+  const client = useClient();
+  return (
+    <ModalFormSheet
+      modal={modal}
+      serverId={client.channels.get(channelId)?.serverId || undefined}
+      onClose={closeModal}
+      send={(fields) => submitModal(client, id, channelId, modal.custom_id, fields)}
+      failText={(err) => ((err as { type?: string } | null)?.type === "InteractionExpired" ? t`This form has expired.` : t`The form could not be sent.`)}
+    />
+  );
 }
 
 function useProblemText() {
@@ -64,14 +79,38 @@ function useProblemText() {
   };
 }
 
-function ModalForm({ id, channelId, modal }: { id: string; channelId: string; modal: Modal }) {
+/**
+ * A form as a tall sheet: its title, its text lines and fields, Cancel and
+ * Submit. Bots open it (above), and a server's application forms use the
+ * same model (proposal 0011), so both are filled in here. `send` gets the
+ * checked answers; a failure stays in the sheet with `failText`'s sentence.
+ */
+export function ModalFormSheet({
+  modal,
+  serverId,
+  onClose,
+  send,
+  failText,
+  intro,
+  submitLabel,
+  testID = "interaction-modal",
+}: {
+  modal: Modal;
+  serverId?: string;
+  onClose: () => void;
+  send: (fields: ModalFieldValue[]) => Promise<unknown>;
+  failText: (err: unknown) => string;
+  /** drawn above the fields (an application form's description and rules) */
+  intro?: ReactNode;
+  submitLabel?: string;
+  testID?: string;
+}) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const problemText = useProblemText();
   const items = useMemo(() => modalItems(modal.components), [modal.components]);
   const fields = useMemo(() => items.flatMap((i) => (i.kind === "field" ? [i] : [])), [items]);
-  const serverId = client.channels.get(channelId)?.serverId || undefined;
   const [values, setValues] = useState<Record<string, ModalValue>>(() => Object.fromEntries(fields.map((f) => [f.component.custom_id, initialModalValue(f.component)])));
   const [files, setFiles] = useState<Record<string, { id: string; name: string }[]>>({});
   const [uploading, setUploading] = useState(0);
@@ -131,11 +170,11 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
     }
     setSending(true);
     try {
-      await submitModal(client, id, channelId, modal.custom_id, modalAnswers(fields, values, fileIds));
-      closeModal();
+      await send(modalAnswers(fields, values, fileIds));
+      onClose();
     } catch (err) {
       setSending(false);
-      setError((err as { type?: string } | null)?.type === "InteractionExpired" ? t`This form has expired.` : t`The form could not be sent.`);
+      setError(failText(err));
     }
   }
 
@@ -241,13 +280,14 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
   };
 
   return (
-    <SheetModal visible onClose={closeModal} dismissible={false} grabber handleOnly testID="interaction-modal" detents={[0.92]}>
+    <SheetModal visible onClose={onClose} dismissible={false} grabber handleOnly testID={testID} detents={[0.92]}>
       <View style={{ flex: 1 }}>
         <AText autoDir variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12 }}>
           {modal.title}
         </AText>
         {/* keyboard props per platform; the focused field scrolls into view above the keyboard */}
         <KeyboardScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 16 }}>
+          {intro}
           {items.map((item, i) =>
             item.kind === "text" ? (
               <MessageContent key={`t${i}`} content={item.content} serverId={serverId} />
@@ -258,8 +298,8 @@ function ModalForm({ id, channelId, modal }: { id: string; channelId: string; mo
           <InlineError message={bad ? undefined : error} />
         </KeyboardScrollView>
         <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
-          <Button variant="ghost" label={t`Cancel`} onPress={closeModal} testID="interaction-modal-cancel" />
-          <Button label={uploading ? t`Uploading…` : t`Submit`} status={sending ? "submitting" : "ready"} disabled={!!uploading} onPress={() => void submit()} testID="interaction-modal-submit" />
+          <Button variant="ghost" label={t`Cancel`} onPress={onClose} testID="interaction-modal-cancel" />
+          <Button label={uploading ? t`Uploading…` : (submitLabel ?? t`Submit`)} status={sending ? "submitting" : "ready"} disabled={!!uploading} onPress={() => void submit()} testID="interaction-modal-submit" />
         </View>
       </View>
     </SheetModal>
