@@ -6,6 +6,7 @@ import { useClient } from "@/client/ClientProvider";
 import { Chip, ChipText, Section } from "@/ui/profile/parts";
 
 import { userTeams } from "./api";
+import { useTeamsAvailable } from "./hooks";
 import { useTeamLabels } from "./labels";
 import { TeamLogo } from "./parts";
 import { TeamTag, openTeam } from "./TeamTag";
@@ -19,9 +20,10 @@ type Entry = { team: Team; role: TeamRole };
  */
 export function useProfileTeams(userId: string, wanted: boolean): Entry[] | undefined {
   const client = useClient();
+  const available = useTeamsAvailable();
   const [data, setData] = useState<{ for: string; value: Entry[] }>();
   useEffect(() => {
-    if (!wanted) return;
+    if (!wanted || !available) return;
     let live = true;
     userTeams(client, userId).then(
       (value) => live && setData({ for: userId, value }),
@@ -30,7 +32,7 @@ export function useProfileTeams(userId: string, wanted: boolean): Entry[] | unde
     return () => {
       live = false;
     };
-  }, [client, userId, wanted]);
+  }, [client, userId, wanted, available]);
   const value = data?.for === userId ? data.value : undefined;
   return value?.length ? value : undefined;
 }

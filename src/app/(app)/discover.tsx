@@ -32,6 +32,7 @@ import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
 import { mix } from "@/theme/presets";
 import { DiscoverTeams } from "@/ui/teams/DiscoverTeams";
+import { useTeamsAvailable } from "@/ui/teams/hooks";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row =
@@ -96,7 +97,9 @@ export default function Discover() {
 
   const [kind, setKind] = useState<DiscoverKind>("servers");
   // proposal 0008: a third tab, the teams that are recruiting
-  const [teamsTab, setTeamsTab] = useState(false);
+  const teamsHere = useTeamsAvailable();
+  const [teamsPicked, setTeamsTab] = useState(false);
+  const teamsTab = teamsHere && teamsPicked;
   const [filters, setFilters] = useState<Filters>({ sort: "popular" });
   const [typed, setTyped] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -335,7 +338,7 @@ export default function Discover() {
           rows: [
             { id: "servers", icon: "users-three", label: t`Servers`, selected: !teamsTab && kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
             { id: "bots", icon: "robot", label: t`Bots`, selected: !teamsTab && kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
-            { id: "teams", icon: "users" as IconName, label: t`Teams`, selected: teamsTab, onPress: () => setTeamsTab(true), testID: "discover-menu-teams" },
+            ...(teamsHere ? [{ id: "teams", icon: "users" as IconName, label: t`Teams`, selected: teamsTab, onPress: () => setTeamsTab(true), testID: "discover-menu-teams" }] : []),
           ],
         },
         {
@@ -360,7 +363,7 @@ export default function Discover() {
   const tabs: { id: DiscoverKind | "teams"; icon: IconName; label: string }[] = [
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
-    { id: "teams", icon: "users", label: t`Teams` },
+    ...(teamsHere ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }] : []),
   ];
   const hero = !showResults && !teamsTab;
 

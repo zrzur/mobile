@@ -33,6 +33,8 @@ export type TeamTrophy = {
   at?: string | number;
   /** the tournament's name, when the server sends it */
   name?: string;
+  tournament_name?: string;
+  server_name?: string;
 };
 
 export type Team = {
@@ -88,3 +90,16 @@ export type TeamDraft = {
 };
 
 export type TeamDraftProblem = "name" | "tag" | "description" | "games";
+
+/** A picture picked from the library, or "remove" to clear the one there */
+export type PickedPicture = { uri: string; name: string; type: string } | "remove";
+
+/** The edit form's looks and recruiting */
+export type TeamLookDraft = {
+  logo?: PickedPicture;
+  banner?: PickedPicture;
+  tagColour: string;
+  open: boolean;
+  note: string;
+  questions: string[];
+};
