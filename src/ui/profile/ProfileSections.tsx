@@ -24,6 +24,7 @@ import { Logo } from "@/ui/Logo";
 import type { FullProfile, ProfileConnection, ProfileGames } from "./data";
 import { type Mutual, interestsAt, linkDomain, linkName, mutualFor, safeProfileLinks, serviceUrl, visibleSections } from "./logic";
 import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
+import { ProfileTournaments, useProfileTournaments } from "@/ui/tournaments/ProfileTournaments";
 import { BotAbout, BotCommands } from "./BotSections";
 import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
 import { ProfileActivity, useActivities } from "./ProfileActivity";
@@ -871,6 +872,8 @@ export function ProfileBody({
   const { t } = useLingui();
   const ink = useInk();
   const activities = useActivities(user);
+  // proposal 0006: trophies and tournaments played (the full profile, people only)
+  const tournaments = useProfileTournaments(user.id, !card && !user.bot && state === "ready");
   if (state === "loading") return <ProfileSkeleton />;
   const sections = visibleSections(profile?.sections);
   const interests = interestsAt(sections);
@@ -905,6 +908,7 @@ export function ProfileBody({
     else if (id === "wearing" && profile?.creator) parts.push({ key: id, draw: (first) => <ProfileWearing user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
+  if (tournaments) parts.push({ key: "tournaments", draw: (first) => <ProfileTournaments data={tournaments} first={first} /> });
   if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
   if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} card={card} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
