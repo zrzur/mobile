@@ -2,7 +2,7 @@ import { i18n } from "@lingui/core";
 
 import { addSubstitute, cloneTournament, fetchMvp, register, removeSubstitute, scheduleMatch, swapPlayer, vetoStep, voteMvp } from "../api";
 import { blankDraft, createBody, draftOf, draftProblem, editBody, newQuestionId, roundWindow, schedulable, vetoMaps, vetoMapsOf, vetoRemaining, vetoTurn } from "../logic";
-import { getMatches, getParticipants, getTournament, resetTournamentStore } from "../store";
+import { getMatches, getParticipants, getTournament, keepMatch, keepParticipant, resetTournamentStore } from "../store";
 import type { Tournament } from "../types";
 
 jest.mock("@/client/ClientProvider", () => ({ useClient: () => ({}) }));
@@ -128,6 +128,20 @@ describe("league match times", () => {
     expect(schedulable({ bracket: "Winners" })).toBe(false);
     expect(roundWindow({ round_days: 3, starts_at: "2026-12-10T18:00:00Z" }, { round: 2 })).toEqual({ from: new Date("2026-12-13T18:00:00Z"), until: new Date("2026-12-16T18:00:00Z") });
     expect(roundWindow({ round_days: null, starts_at: "2026-12-10T18:00:00Z" }, { round: 2 })).toBeUndefined();
+  });
+});
+
+describe("whole objects from events", () => {
+  it("clears a left-out proposal and substitutes, and keeps answers events never carry", () => {
+    const P = { _id: "P1", tournament: "T1", server: "S1", name: "Falcons", captain: "me", members: ["me"], invited: [], status: "Registered" as const, created_at: "" };
+    keepParticipant({ ...P, substitutes: ["u3"], answers: [{ question: "ign", value: "F#1" }] });
+    keepParticipant(P);
+    expect(getParticipants("T1")[0].substitutes).toEqual([]);
+    expect(getParticipants("T1")[0].answers).toEqual([{ question: "ign", value: "F#1" }]);
+    const M = { _id: "M1", tournament: "T1", bracket: "League", round: 1, position: 0, best_of: 1 as const, status: "Ready" as const, reports: {} };
+    keepMatch({ ...M, proposal: { at: "2026-12-10T18:00:00Z", slot: "a" } });
+    keepMatch({ ...M, scheduled_at: "2026-12-10T18:00:00Z" });
+    expect(getMatches("T1")[0]).toMatchObject({ proposal: null, scheduled_at: "2026-12-10T18:00:00Z" });
   });
 });
 

@@ -89,7 +89,10 @@ export function forgetTournament(id: string) {
 export function keepParticipant(p: Participant, quiet = false) {
   let map = participants.get(p.tournament);
   if (!map) participants.set(p.tournament, (map = new Map()));
-  map.set(p._id, { ...map.get(p._id), ...p });
+  const old = map.get(p._id);
+  // answers and events leave empty lists out: no substitutes means none any more;
+  // answers are left out of gateway events (only lists for organisers carry them), so they stay
+  map.set(p._id, { ...old, ...p, substitutes: p.substitutes ?? [], answers: p.answers ?? old?.answers });
   if (!quiet) emit();
 }
 
@@ -110,7 +113,8 @@ export function keepParticipants(tournament: string, list: Participant[], whole:
 export function keepMatch(m: Match, quiet = false) {
   let map = matches.get(m.tournament);
   if (!map) matches.set(m.tournament, (map = new Map()));
-  map.set(m._id, { ...map.get(m._id), ...m });
+  // a whole match: a field it leaves out is cleared (an accepted proposal, a new veto)
+  map.set(m._id, { ...map.get(m._id), ...m, veto: m.veto ?? [], proposal: m.proposal ?? null, scheduled_at: m.scheduled_at ?? null });
   matchTournament.set(m._id, m.tournament);
   if (!quiet) emit();
 }
