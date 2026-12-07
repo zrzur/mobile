@@ -1,6 +1,7 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { Pressable, ScrollView, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import { memo, useCallback, useMemo, useState } from "react";
+import { type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -10,7 +11,7 @@ import { EmptyState } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
 
 import { useTournamentLabels } from "./labels";
-import { groupMembers, type Round, roundName, sectionsOf, standings, treeLayout, treeLines } from "./logic";
+import { groupLetter, groupMembers, type Round, roundName, sectionsOf, standings, treeLayout, treeLines } from "./logic";
 import { Block } from "./parts";
 import type { Match, Participant, StandingRow, Tournament } from "./types";
 
@@ -19,6 +20,10 @@ export const CARD_HEIGHT = 60;
 const CARD_WIDTH = 188;
 const CARD_GAP = 12;
 const SPACING = 28;
+/** A column's width with the lines after it */
+const STEP = CARD_WIDTH + SPACING;
+/** Columns drawn beyond the visible ones on each side (a tree of 1024 has 10 rounds) */
+const OVERSCAN = 1;
 
 type Names = (id: string | null | undefined) => string;
 
@@ -28,14 +33,20 @@ type Names = (id: string | null | undefined) => string;
  * league is a table and its rounds; groups show each table, then the
  * knockout tree. Every match opens its page.
  */
-export function BracketView({ tournament, matches, participants, onOpen, highlight }: { tournament: Tournament; matches: Match[]; participants: Participant[]; onOpen: (m: Match) => void; highlight?: string }) {
+export function BracketView({ tournament, matches, participants, tables, onOpen, highlight }: { tournament: Tournament; matches: Match[]; participants: Participant[]; tables?: StandingRow[][]; onOpen: (m: Match) => void; highlight?: string }) {
   const { t } = useLingui();
-  const byId = new Map(participants.map((p) => [p._id, p.name]));
-  const names: Names = (id) => (id ? (byId.get(id) ?? "…") : t({ message: "To be decided", context: "tournament bracket" }));
+  const tbd = t({ message: "To be decided", context: "tournament bracket" });
+  // one names function while the entries stay the same: the memoised cards keep it
+  const names: Names = useMemo(() => {
+    const byId = new Map(participants.map((p) => [p._id, p.name]));
+    return (id) => (id ? (byId.get(id) ?? "…") : tbd);
+  }, [participants, tbd]);
+  const s = useMemo(() => sectionsOf(matches), [matches]);
+  // the server's tables (every status), else worked out here from the results
+  const server = (i: number) => (tables?.[i]?.length ? tables[i] : undefined);
   if (!matches.length) {
     return <EmptyState icon="list-numbers" title={t`The bracket is drawn at the start`} text={t`Once the tournament starts, the matches show here and update live.`} testID="bracket-empty" />;
   }
-  const s = sectionsOf(matches);
   // the match being commented on, while the broadcast is on air
   const lead = tournament.commentary?.enabled && !tournament.commentary.closed_at ? (tournament.commentary.match ?? undefined) : undefined;
   return (
@@ -43,8 +54,8 @@ export function BracketView({ tournament, matches, participants, onOpen, highlig
       {s.groups.length ? (
         <>
           {s.groups.map((g) => (
-            <Block key={g.index} title={t`Group ${String.fromCharCode(65 + (g.index % 26))}`} testID={`bracket-group-${g.index}`}>
-              <Table rows={standings(groupMembers(g.matches), g.matches)} names={names} highlight={highlight} />
+            <Block key={g.index} title={t`Group ${groupLetter(g.index)}`} testID={`bracket-group-${g.index}`}>
+              <Table rows={server(g.index) ?? standings(groupMembers(g.matches), g.matches)} names={names} highlight={highlight} />
               <RoundList rounds={g.rounds} names={names} onOpen={onOpen} live={lead} />
             </Block>
           ))}
@@ -57,7 +68,7 @@ export function BracketView({ tournament, matches, participants, onOpen, highlig
       ) : s.league.length ? (
         <>
           <Block title={t`Table`}>
-            <Table rows={standings(participants.filter((p) => p.status !== "Withdrawn" && p.status !== "Pending" && p.status !== "Waitlisted").map((p) => p._id), matches)} names={names} highlight={highlight} />
+            <Table rows={server(0) ?? standings(participants.filter((p) => p.status !== "Withdrawn" && p.status !== "Pending" && p.status !== "Waitlisted").map((p) => p._id), matches)} names={names} highlight={highlight} />
           </Block>
           <Block title={t`Matches`}>
             <RoundList rounds={s.league} names={names} onOpen={onOpen} live={lead} />
@@ -88,16 +99,47 @@ export function BracketView({ tournament, matches, participants, onOpen, highlig
   );
 }
 
-/** One elimination tree, a column per round, scrolled sideways */
-function Tree({ rounds, names, onOpen, live, losers, highlight }: { rounds: Round[]; names: Names; onOpen: (m: Match) => void; live?: string; losers?: boolean; highlight?: string }) {
+/** Which columns of `count` are on screen (with OVERSCAN), from the scroll offset and the view's width */
+export function visibleColumns(count: number, offset: number, width: number, rtl: boolean): [number, number] {
+  // before the first layout: the first few columns
+  if (!width) return [0, Math.min(count, 3) - 1];
+  // RTL lays the columns out from the right: count the offset from there
+  const fromStart = rtl ? Math.max(0, count * STEP - offset - width) : offset;
+  const first = Math.max(0, Math.floor(fromStart / STEP) - OVERSCAN);
+  const last = Math.min(count - 1, Math.ceil((fromStart + width) / STEP) + OVERSCAN);
+  return [first, last];
+}
+
+/**
+ * One elimination tree, a column per round, scrolled sideways. Only the
+ * columns on screen are drawn (a tree of 1024 entries has 512 cards in its
+ * first round); the others keep their width. Each card draws its own line
+ * to the next round.
+ */
+const Tree = memo(function Tree({ rounds, names, onOpen, live, losers, highlight }: { rounds: Round[]; names: Names; onOpen: (m: Match) => void; live?: string; losers?: boolean; highlight?: string }) {
   const { palette } = useTheme();
   const labels = useTournamentLabels();
-  const { columns, height } = treeLayout(rounds, CARD_HEIGHT, CARD_GAP);
-  // with width 0 and spacing 1, a line's x1 is its column's index
-  const lines = treeLines(columns, CARD_HEIGHT, 0, 1);
+  const { columns, height } = useMemo(() => treeLayout(rounds, CARD_HEIGHT, CARD_GAP), [rounds]);
+  // with width 0 and spacing 1, a line's x1 is its column's index; one line per card, by its top
+  const lineOf = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const [x1, y1, , y2] of treeLines(columns, CARD_HEIGHT, 0, 1)) map.set(`${x1}:${y1}`, y2);
+    return map;
+  }, [columns]);
   const rtl = isRTL();
+  const [view, setView] = useState({ offset: 0, width: 0 });
+  const onLayout = useCallback((e: LayoutChangeEvent) => {
+    const width = e.nativeEvent.layout.width;
+    setView((v) => (v.width === width ? v : { ...v, width }));
+  }, []);
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offset = e.nativeEvent.contentOffset.x;
+    // a new column every STEP: only then is anything drawn again
+    setView((v) => (Math.floor(v.offset / STEP) === Math.floor(offset / STEP) ? v : { ...v, offset }));
+  }, []);
+  const [first, last] = visibleColumns(columns.length, view.offset, view.width, rtl);
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} testID={losers ? "bracket-losers" : "bracket-tree"} contentContainerStyle={{ paddingBottom: 4 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} testID={losers ? "bracket-losers" : "bracket-tree"} contentContainerStyle={{ paddingBottom: 4 }} onLayout={onLayout} onScroll={onScroll} scrollEventThrottle={64}>
       <View style={{ flexDirection: "row" }}>
         {columns.map((col, c) => (
           <View key={col.round} style={{ flexDirection: "row" }}>
@@ -105,34 +147,47 @@ function Tree({ rounds, names, onOpen, live, losers, highlight }: { rounds: Roun
               <AText variant="caption" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header">
                 {labels.round(roundName(c, columns.length, losers))}
               </AText>
-              <View style={{ height }}>
-                {col.items.map(({ match, top }) => (
-                  <View key={match._id} style={{ position: "absolute", top, start: 0, end: 0 }}>
-                    <MatchCard match={match} names={names} onOpen={onOpen} live={live === match._id} highlight={highlight} />
-                  </View>
-                ))}
+              <View style={{ height }} testID={c >= first && c <= last ? `bracket-column-${c}` : undefined}>
+                {c >= first && c <= last
+                  ? col.items.map(({ match, top }) => (
+                      <TreeCard key={match._id} match={match} top={top} to={c < columns.length - 1 ? lineOf.get(`${c}:${top + CARD_HEIGHT / 2}`) : undefined} names={names} onOpen={onOpen} live={live === match._id} highlight={highlight} />
+                    ))
+                  : null}
               </View>
             </View>
-            {c < columns.length - 1 ? (
-              <View style={{ width: SPACING, paddingTop: 28 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-                <Svg width={SPACING} height={height} style={rtl ? { transform: [{ scaleX: -1 }] } : undefined}>
-                  {lines
-                    .filter(([x1]) => x1 === c)
-                    .map(([, y1, , y2], i) => (
-                      <Path key={i} d={`M0 ${y1} H${SPACING / 2} V${y2} H${SPACING}`} stroke={palette.borderStrong} strokeWidth={1.5} fill="none" />
-                    ))}
-                </Svg>
-              </View>
-            ) : null}
+            {c < columns.length - 1 ? <View style={{ width: SPACING }} /> : null}
           </View>
         ))}
       </View>
     </ScrollView>
   );
-}
+});
+
+/** A card in the tree and its line to the next round (`to`: the y of the next card's middle) */
+const TreeCard = memo(function TreeCard({ match, top, to, names, onOpen, live, highlight }: { match: Match; top: number; to?: number; names: Names; onOpen: (m: Match) => void; live: boolean; highlight?: string }) {
+  const { palette } = useTheme();
+  const mid = top + CARD_HEIGHT / 2;
+  const half = SPACING / 2;
+  const line = { position: "absolute" as const, backgroundColor: palette.borderStrong };
+  return (
+    <>
+      <View style={{ position: "absolute", top, start: 0, end: 0 }}>
+        <MatchCard match={match} names={names} onOpen={onOpen} live={live} highlight={highlight} />
+      </View>
+      {to !== undefined ? (
+        // out of the card, along to the middle of the gap, then up or down and into the next card
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden pointerEvents="none" style={{ position: "absolute", top: Math.min(mid, to), start: CARD_WIDTH, width: SPACING, height: Math.abs(to - mid) + 1.5 }}>
+          <View style={[line, { top: mid <= to ? 0 : Math.abs(to - mid), start: 0, width: half, height: 1.5 }]} />
+          <View style={[line, { top: 0, start: half, width: 1.5, height: Math.abs(to - mid) + 1.5 }]} />
+          <View style={[line, { top: mid <= to ? Math.abs(to - mid) : 0, start: half, width: half, height: 1.5 }]} />
+        </View>
+      ) : null}
+    </>
+  );
+});
 
 /** A league's or group's rounds as plain lists of match cards */
-function RoundList({ rounds, names, onOpen, live }: { rounds: Round[]; names: Names; onOpen: (m: Match) => void; live?: string }) {
+const RoundList = memo(function RoundList({ rounds, names, onOpen, live }: { rounds: Round[]; names: Names; onOpen: (m: Match) => void; live?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   return (
@@ -149,7 +204,7 @@ function RoundList({ rounds, names, onOpen, live }: { rounds: Round[]; names: Na
       ))}
     </View>
   );
-}
+});
 
 /**
  * An archived tournament (proposal 0007, "Server cost"): its matches are no
@@ -165,7 +220,7 @@ export function FinalStandings({ tables, participants, highlight }: { tables: St
     <View testID="final-standings" style={{ gap: 32 }}>
       {tables.map((rows, i) =>
         rows.length ? (
-          <Block key={i} title={tables.length > 1 ? t`Group ${String.fromCharCode(65 + (i % 26))}` : t`Table`} testID={`final-standings-${i}`}>
+          <Block key={i} title={tables.length > 1 ? t`Group ${groupLetter(i)}` : t`Table`} testID={`final-standings-${i}`}>
             <Table rows={rows} names={names} highlight={highlight} />
           </Block>
         ) : null,
@@ -203,7 +258,7 @@ function Table({ rows, names, highlight }: { rows: StandingRow[]; names: Names; 
           <View
             key={r.participant}
             testID={`table-row-${r.participant}`}
-            accessibilityLabel={t`${i + 1}. ${names(r.participant)}: ${r.wins} wins, ${r.losses} losses, difference ${r.diff}`}
+            accessibilityLabel={t`${i + 1}. ${names(r.participant)}: ${plural(r.wins, { one: "# win", other: "# wins" })}, ${plural(r.losses, { one: "# loss", other: "# losses" })}, difference ${r.diff}`}
             style={{ flexDirection: "row", alignItems: "center", paddingHorizontal: 12, minHeight: 40, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle, backgroundColor: mine ? palette.tonal : undefined }}
           >
             <AText variant="label" color={palette.fg2} style={{ width: 24 }}>
@@ -227,8 +282,8 @@ function Table({ rows, names, highlight }: { rows: StandingRow[]; names: Names; 
   );
 }
 
-/** One match: both sides with their scores; the winner in bold; live and disputed marked */
-export function MatchCard({ match: m, names, onOpen, live, highlight }: { match: Match; names: Names; onOpen: (m: Match) => void; live?: boolean; highlight?: string }) {
+/** One match: both sides with their scores; the winner in bold; live and disputed marked (drawn again only when its props change) */
+export const MatchCard = memo(function MatchCard({ match: m, names, onOpen, live, highlight }: { match: Match; names: Names; onOpen: (m: Match) => void; live?: boolean; highlight?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const done = m.status === "Done" && m.result;
@@ -266,4 +321,4 @@ export function MatchCard({ match: m, names, onOpen, live, highlight }: { match:
       ) : null}
     </Pressable>
   );
-}
+});

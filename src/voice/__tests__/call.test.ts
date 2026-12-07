@@ -389,4 +389,17 @@ describe("call controller", () => {
     expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "t2", { autoSubscribe: true });
     expect(callStore.get().channelId).toBe("ch2");
   });
+
+  it("a move keeps what the room's join gave: sound only stays sound only", async () => {
+    const target = fakeChannel("VoiceChannel", { id: "ch2" });
+    (client.channels as unknown as { get: (id: string) => unknown }).get = (id: string) => (id === "ch2" ? target : undefined);
+    await call.join(fakeChannel("VoiceChannel", { joinCall: jest.fn(async () => ({ url: "wss://voice.example", token: "tok", video: false, screen_quality: 720 })) }) as never);
+    expect(callStore.get().voiceOnly).toBe(true);
+    client.emit("userMoveVoiceChannel", { node: "n1", from: "ch1", to: "ch2", token: "t2" });
+    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "t2", { autoSubscribe: false });
+    expect(callStore.get().voiceOnly).toBe(true);
+    call.leave();
+  });
 });

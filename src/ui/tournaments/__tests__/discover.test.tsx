@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 import { DiscoverTournaments } from "../DiscoverTournaments";
 
-const mockList = jest.fn(async (_c: unknown, _q: unknown) => [] as unknown[]);
+const mockList = jest.fn(async (_c: unknown, _q: unknown) => ({ list: [] as unknown[], next: undefined as string | undefined }));
 jest.mock("../api", () => ({
   discoverSummary: async () => ({ starting_today: 2, open_registration: 5, live_now: 1 }),
   discoverTournaments: (c: unknown, q: unknown) => mockList(c, q),
@@ -43,7 +43,7 @@ beforeEach(() => mockList.mockClear());
 
 describe("Discover › Tournaments", () => {
   it("shows the summary and the public tournaments, marking live commentary", async () => {
-    mockList.mockImplementation(async () => [T("A"), T("B", { status: "Running", commentary: { enabled: true, commentators: ["u"] } })]);
+    mockList.mockImplementation(async () => ({ list: [T("A"), T("B", { status: "Running", commentary: { enabled: true, commentators: ["u"] } })], next: undefined }));
     const view = await render(wrap(<DiscoverTournaments />));
     await act(async () => undefined);
     expect(view.getByTestId("discover-tournaments-open")).toHaveTextContent("5");
@@ -53,7 +53,7 @@ describe("Discover › Tournaments", () => {
   });
 
   it("filters by status and region", async () => {
-    mockList.mockImplementation(async () => []);
+    mockList.mockImplementation(async () => ({ list: [], next: undefined }));
     const view = await render(wrap(<DiscoverTournaments />));
     await act(async () => undefined);
     expect(view.getByTestId("discover-tournaments-empty")).toBeTruthy();
@@ -61,5 +61,20 @@ describe("Discover › Tournaments", () => {
     await fireEvent.press(view.getByTestId("discover-tournaments-region-Gulf"));
     await act(async () => undefined);
     expect(mockList).toHaveBeenLastCalledWith({}, { status: "Running", region: "Gulf" });
+  });
+
+  it("pages with next and keeps featured cards at the top of the whole list, with the counts", async () => {
+    mockList.mockImplementationOnce(async () => ({ list: [T("A", { featured: true }), T("B", { participant_count: 3, max_participants: 8 })], next: "C1" }));
+    mockList.mockImplementationOnce(async () => ({ list: [T("C", { featured: true }), T("D")], next: undefined }));
+    const view = await render(wrap(<DiscoverTournaments />));
+    await act(async () => undefined);
+    expect(view.getByTestId("discover-tournament-B")).toHaveTextContent(/3 of 8 places/);
+    await fireEvent.press(view.getByTestId("discover-tournaments-more"));
+    await act(async () => undefined);
+    expect(mockList).toHaveBeenLastCalledWith({}, { after: "C1" });
+    const order = view.getAllByTestId(/^discover-tournament-[A-D]$/).map((n) => n.props.testID);
+    expect(order).toEqual(["discover-tournament-A", "discover-tournament-C", "discover-tournament-B", "discover-tournament-D"]);
+    // no next: the last page
+    expect(view.queryByTestId("discover-tournaments-more")).toBeNull();
   });
 });

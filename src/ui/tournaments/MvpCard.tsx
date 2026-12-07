@@ -18,6 +18,7 @@ import { ListRow } from "@/ui/kit/ListRow";
 import { Sheet } from "@/ui/kit/Sheet";
 import { NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
+import { isolate } from "@/ui/kit/bidi";
 
 import { fetchMvp, voteMvp } from "./api";
 import { useTournamentLabels } from "./labels";
@@ -37,7 +38,13 @@ const TOP = 5;
  * the vote closes a few days later and the winner gets a trophy on their
  * profile. Shows the result once there is one.
  */
-export function MvpCard({ tournament: tt, participants }: { tournament: Tournament; participants: Participant[] }) {
+export function MvpCard(props: { tournament: Tournament; participants: Participant[] }) {
+  // the vote is only after the end: before it, no card and no clock
+  if (props.tournament.status !== "Finished") return null;
+  return <FinishedMvp {...props} />;
+}
+
+function FinishedMvp({ tournament: tt, participants }: { tournament: Tournament; participants: Participant[] }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -94,9 +101,16 @@ export function MvpCard({ tournament: tt, participants }: { tournament: Tourname
             </AText>
           </View>
         ))}
-        {canVote ? <Button variant={state?.mine ? "tonal" : "primary"} icon="medal" label={state?.mine ? t`Change your vote` : t`Vote`} testID="mvp-vote" onPress={() => setPicking(true)} /> : null}
+        {canVote && state?.mine ? (
+          // one vote, kept: the backend refuses a second one (already_voted)
+          <AText autoDir variant="label" color={palette.fg2} testID="mvp-voted">
+            {t`You voted for ${isolate(nameOf(state.mine, tt.server))}.`}
+          </AText>
+        ) : canVote ? (
+          <Button variant="primary" icon="medal" label={t`Vote`} testID="mvp-vote" onPress={() => setPicking(true)} />
+        ) : null}
       </Card>
-      {canVote ? (
+      {canVote && !state?.mine ? (
         <VoteSheet
           visible={picking}
           tournament={tt}

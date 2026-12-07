@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
@@ -21,8 +21,6 @@ import { REGIONS } from "./logic";
 import { TournamentRow } from "./parts";
 import type { DiscoverSummary, Tournament, TournamentRegion, TournamentStatus } from "./types";
 
-/** The server sends 50 at a time: a full page may have more after it */
-const PAGE = 50;
 const STATUSES: (TournamentStatus | "All")[] = ["All", "Registration", "CheckIn", "Running"];
 
 /**
@@ -39,7 +37,8 @@ export function DiscoverTournaments() {
   const [game, setGame] = useState("");
   const [query, setQuery] = useState<DiscoverTournamentQuery>({});
   const [list, setList] = useState<Tournament[]>();
-  const [more, setMore] = useState(false);
+  // the cursor of the next page (`next`); none: the last page came
+  const [next, setNext] = useState<string>();
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
@@ -61,8 +60,8 @@ export function DiscoverTournaments() {
       (found) => {
         if (mine !== token.current) return;
         setError(undefined);
-        setList(found);
-        setMore(found.length >= PAGE);
+        setList(found.list);
+        setNext(found.next);
       },
       (err) => {
         if (mine !== token.current) return;
@@ -73,13 +72,15 @@ export function DiscoverTournaments() {
   }, [client, query, attempt]);
 
   const loadMore = async () => {
-    const last = list?.[list.length - 1]?._id;
-    if (!last || loadingMore) return;
+    if (!next || loadingMore) return;
+    const mine = token.current;
     setLoadingMore(true);
     try {
-      const found = await discoverTournaments(client, { ...query, after: last });
-      setList((old) => [...(old ?? []), ...found.filter((x) => !old?.some((o) => o._id === x._id))]);
-      setMore(found.length >= PAGE);
+      const found = await discoverTournaments(client, { ...query, after: next });
+      // the filters changed meanwhile: this page belongs to the old list
+      if (mine !== token.current) return;
+      setList((old) => [...(old ?? []), ...found.list.filter((x) => !old?.some((o) => o._id === x._id))]);
+      setNext(found.next);
     } catch (err) {
       setError(describeError(err));
     } finally {
@@ -100,8 +101,11 @@ export function DiscoverTournaments() {
     </View>
   );
   const filtered = !!query.game || !!query.region || !!query.status;
-  // the server puts featured ones first on each page
-  const shown = list ?? [];
+  // the server puts featured ones first on each page: across pages they stay at the top (in their order)
+  const shown = useMemo(() => {
+    const all = list ?? [];
+    return [...all.filter((x) => x.featured), ...all.filter((x) => !x.featured)];
+  }, [list]);
 
   return (
     <View testID="discover-tournaments" style={{ gap: 16, paddingTop: 8 }}>
@@ -163,7 +167,7 @@ export function DiscoverTournaments() {
           testID="discover-tournaments-empty"
         />
       ) : null}
-      {more ? <Button variant="tonal" label={loadingMore ? t`Loading…` : t`Load more`} status={loadingMore ? "submitting" : "ready"} onPress={() => void loadMore()} testID="discover-tournaments-more" /> : null}
+      {next ? <Button variant="tonal" label={loadingMore ? t`Loading…` : t`Load more`} status={loadingMore ? "submitting" : "ready"} onPress={() => void loadMore()} testID="discover-tournaments-more" /> : null}
     </View>
   );
 }

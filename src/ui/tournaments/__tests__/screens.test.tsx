@@ -269,7 +269,9 @@ describe("taking part", () => {
     await act(async () => undefined);
     expect(mockApi.voteMvp).toHaveBeenCalledWith(mockClient, "S1", "T1", "uX");
     expect(view.getByTestId("mvp-count-uX")).toHaveTextContent(/3 votes/);
-    expect(view.getByTestId("mvp-vote")).toHaveTextContent("Change your vote");
+    // one vote, kept: it says whom, with no way to change it
+    expect(view.getByTestId("mvp-voted")).toHaveTextContent(/^You voted for ⁨.+⁩\.$/);
+    expect(view.queryByTestId("mvp-vote")).toBeNull();
   });
 
   it("shows the MVP once the vote is over", async () => {
@@ -314,7 +316,7 @@ describe("taking part", () => {
     });
     const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
     await act(async () => undefined);
-    expect(view.getByTestId("entry-benched")).toHaveTextContent("You are a substitute for Falcons.");
+    expect(view.getByTestId("entry-benched")).toHaveTextContent("You are a substitute for ⁨Falcons⁩.");
     expect(view.queryByTestId("register")).toBeNull();
     expect(view.queryByTestId("substitute-add")).toBeNull();
     await fireEvent.press(view.getByTestId("substitute-remove-me"));

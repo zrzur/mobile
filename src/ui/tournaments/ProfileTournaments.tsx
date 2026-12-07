@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
@@ -8,7 +8,7 @@ import { Icon } from "@/ui/Icon";
 import { AText } from "@/ui/kit/Text";
 import { Chip, ChipText, Section, useInk } from "@/ui/profile/parts";
 
-import { profileTournaments } from "./api";
+import { PAGE, profileTournaments } from "./api";
 import { useTournamentsAvailable } from "./hooks";
 import { useTournamentLabels } from "./labels";
 import { openTournament } from "./parts";
@@ -17,37 +17,67 @@ import type { ProfileTournaments as Data } from "./types";
 /** At most this many tournaments under the trophies */
 const SHOWN = 5;
 
+/** A profile's tournaments; `more` reads the next page (30 at a time) while there may be one */
+export type ProfileData = Data & { more?: () => void };
+
 /**
  * A person's tournaments for their profile (GET /users/<id>/tournaments,
  * which keeps to the profile's privacy): undefined while unknown or when
  * there is nothing to show.
  */
-export function useProfileTournaments(userId: string, wanted: boolean): Data | undefined {
+export function useProfileTournaments(userId: string, wanted: boolean): ProfileData | undefined {
   const client = useClient();
   const available = useTournamentsAvailable();
-  const [data, setData] = useState<{ for: string; value: Data | null }>();
+  const [data, setData] = useState<{ for: string; value: Data | null; full: boolean }>();
+  const busy = useRef(false);
   useEffect(() => {
     if (!wanted || !available) return;
     let live = true;
     profileTournaments(client, userId).then(
-      (value) => live && setData({ for: userId, value }),
-      () => live && setData({ for: userId, value: null }),
+      (value) => live && setData({ for: userId, value, full: value.entries.length >= PAGE.profile }),
+      () => live && setData({ for: userId, value: null, full: false }),
     );
     return () => {
       live = false;
     };
   }, [client, userId, wanted, available]);
   const value = data?.for === userId ? data.value : null;
-  return value && (value.entries.length || value.trophies.length) ? value : undefined;
+  const after = value?.entries[value.entries.length - 1]?.participant._id;
+  const more = useCallback(() => {
+    if (busy.current || !after) return;
+    busy.current = true;
+    profileTournaments(client, userId, after)
+      .then(
+        (page) =>
+          setData((old) =>
+            old?.for === userId && old.value
+              ? { for: userId, value: { entries: [...old.value.entries, ...page.entries.filter((e) => !old.value!.entries.some((o) => o.participant._id === e.participant._id))], trophies: old.value.trophies }, full: page.entries.length >= PAGE.profile }
+              : old,
+          ),
+        () => undefined,
+      )
+      .finally(() => {
+        busy.current = false;
+      });
+  }, [client, userId, after]);
+  if (!value || (!value.entries.length && !value.trophies.length)) return undefined;
+  return data?.full ? { ...value, more } : value;
 }
 
 /** Tournaments on the profile: the trophies first, then the latest tournaments played */
-export function ProfileTournaments({ data, first }: { data: Data; first: boolean }) {
+export function ProfileTournaments({ data, first }: { data: ProfileData; first: boolean }) {
   const { t } = useLingui();
   const ink = useInk();
   const labels = useTournamentLabels();
+  const [shown, setShown] = useState(SHOWN);
   const won = new Set(data.trophies.map((e) => e.tournament._id));
-  const played = data.entries.filter((e) => !won.has(e.tournament._id)).slice(0, SHOWN);
+  const all = data.entries.filter((e) => !won.has(e.tournament._id));
+  const played = all.slice(0, shown);
+  const showMore = () => {
+    setShown((n) => n + SHOWN);
+    // past what is loaded: the next page
+    if (shown + SHOWN > all.length) data.more?.();
+  };
   return (
     <Section first={first} title={t`Tournaments`}>
       {data.trophies.length ? (
@@ -86,6 +116,11 @@ export function ProfileTournaments({ data, first }: { data: Data; first: boolean
               </View>
             </Pressable>
           ))}
+          {all.length > shown || data.more ? (
+            <Chip testID="profile-tournaments-more" label={t`Show more tournaments`} onPress={showMore}>
+              <ChipText>{t`Show more`}</ChipText>
+            </Chip>
+          ) : null}
         </View>
       ) : null}
     </Section>

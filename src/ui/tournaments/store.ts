@@ -8,7 +8,8 @@
  */
 import { useSyncExternalStore } from "react";
 
-import { readPerksEvent } from "@/ui/server/perks";
+import { onSignOut } from "@/lib/signOut";
+import { readPerksEvent, resetPerks } from "@/ui/server/perks";
 
 import type { Match, Participant, StandingRow, Tournament, TournamentSettings } from "./types";
 
@@ -19,6 +20,14 @@ const matches = new Map<string, Map<string, Match>>();
 const matchTournament = new Map<string, string>();
 /** servers whose list was fetched once */
 const loadedServers = new Set<string>();
+/** tournaments a server list brought (only those a newer list may drop; one opened by a link stays) */
+const listed = new Set<string>();
+/** tournaments the gateway said were deleted (an open page leaves) */
+const deleted = new Set<string>();
+/** servers whose settings were asked for once (hooks.ts) */
+export const askedSettings = new Set<string>();
+/** goes up on the gateway's Ready and when the app comes back: screens fetch what they show again */
+let refreshTick = 0;
 /** tournaments whose participants / matches were fetched once */
 const loadedParticipants = new Set<string>();
 const loadedMatches = new Set<string>();
@@ -51,20 +60,30 @@ export function keepTournament(t: Tournament, quiet = false) {
   // only what answers add beside it (counts, Discover's server) carries over
   const old = tournaments.get(t._id);
   const extra: Partial<Tournament> = {};
-  for (const key of ["participant_count", "waitlist_count", "server_name", "server_icon", "featured"] as const) {
+  for (const key of ["participant_count", "waitlist_count", "server_name", "server_icon", "featured", "viewer"] as const) {
     if (t[key] === undefined && old?.[key] !== undefined) (extra as Record<string, unknown>)[key] = old[key];
   }
   tournaments.set(t._id, { ...t, ...extra });
   if (!quiet) emit();
 }
 
-/** A server's list as fetched: what it no longer lists (of those statuses) goes */
+/**
+ * A server's whole list as fetched (every page): what a list brought before
+ * and this one no longer has (of those statuses) goes; a tournament opened
+ * by a link that no list brought stays.
+ */
 export function keepServerList(serverId: string, list: Tournament[], statuses?: Tournament["status"][]) {
-  const listed = new Set(list.map((t) => t._id));
+  const now = new Set(list.map((t) => t._id));
   for (const [id, t] of tournaments) {
-    if (t.server === serverId && !listed.has(id) && (!statuses || statuses.includes(t.status))) tournaments.delete(id);
+    if (t.server === serverId && listed.has(id) && !now.has(id) && (!statuses || statuses.includes(t.status))) {
+      tournaments.delete(id);
+      listed.delete(id);
+    }
   }
-  for (const t of list) keepTournament(t, true);
+  for (const t of list) {
+    keepTournament(t, true);
+    listed.add(t._id);
+  }
   loadedServers.add(serverId);
   emit();
 }
@@ -83,8 +102,10 @@ function clearKey(key: string): string {
   return /^[A-Z]/.test(key) ? key.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase() : key;
 }
 
-export function forgetTournament(id: string) {
+export function forgetTournament(id: string, wasDeleted = false) {
+  if (wasDeleted && tournaments.has(id)) deleted.add(id);
   tournaments.delete(id);
+  listed.delete(id);
   standingRows.delete(id);
   closing.delete(id);
   participants.delete(id);
@@ -96,9 +117,10 @@ export function keepParticipant(p: Participant, quiet = false) {
   let map = participants.get(p.tournament);
   if (!map) participants.set(p.tournament, (map = new Map()));
   const old = map.get(p._id);
-  // answers and events leave empty lists out: no substitutes means none any more;
-  // answers are left out of gateway events (only lists for organisers carry them), so they stay
-  map.set(p._id, { ...old, ...p, substitutes: p.substitutes ?? [], answers: p.answers ?? old?.answers });
+  // a whole entry replaces the old one, so a cleared field drops; empty lists are left out
+  // (no substitutes means none any more); answers are left out of gateway events (only
+  // lists for organisers carry them), so they are the one thing that stays
+  map.set(p._id, { ...p, substitutes: p.substitutes ?? [], answers: p.answers ?? old?.answers });
   if (!quiet) emit();
 }
 
@@ -119,8 +141,11 @@ export function keepParticipants(tournament: string, list: Participant[], whole:
 export function keepMatch(m: Match, quiet = false) {
   let map = matches.get(m.tournament);
   if (!map) matches.set(m.tournament, (map = new Map()));
-  // a whole match: a field it leaves out is cleared (an accepted proposal, a new veto)
-  map.set(m._id, { ...map.get(m._id), ...m, veto: m.veto ?? [], proposal: m.proposal ?? null, scheduled_at: m.scheduled_at ?? null });
+  // a new result makes the server's table old: the one worked out here stands in until the next fetch
+  const before = map.get(m._id);
+  if (m.status === "Done" && JSON.stringify(before?.result ?? null) !== JSON.stringify(m.result ?? null)) standingRows.delete(m.tournament);
+  // a whole match replaces the old one: a field it leaves out is cleared (an accepted proposal, a new veto)
+  map.set(m._id, { ...m, veto: m.veto ?? [], proposal: m.proposal ?? null, scheduled_at: m.scheduled_at ?? null });
   matchTournament.set(m._id, m.tournament);
   if (!quiet) emit();
 }
@@ -187,8 +212,25 @@ export function keepSettings(serverId: string, value: TournamentSettings | null)
 
 export const getSettings = (serverId: string) => settings.get(serverId);
 
+/** The gateway's Ready or the app coming back: lists are fetched again, open screens refetch */
+export function refreshTournaments() {
+  loadedServers.clear();
+  refreshTick++;
+  emit();
+}
+
+/** Sign-out: forget everything, the settings asked for and the servers' perks */
+export function forgetTournamentData() {
+  resetTournamentStore();
+  askedSettings.clear();
+  resetPerks();
+}
+onSignOut(forgetTournamentData);
+
 /** For tests and sign-out: forget everything */
 export function resetTournamentStore() {
+  listed.clear();
+  deleted.clear();
   settings.clear();
   standingRows.clear();
   closing.clear();
@@ -240,6 +282,16 @@ export function useTournament(id: string | undefined): Tournament | undefined {
 /** A server's tournaments (every status) */
 export function useServerTournaments(serverId: string): Tournament[] {
   return useStore(() => stable(`server:${serverId}`, () => [...tournaments.values()].filter((t) => t.server === serverId)));
+}
+
+/** Goes up when what is on screen should be fetched again (Ready, app resumed) */
+export function useRefreshTick(): number {
+  return useStore(() => refreshTick);
+}
+
+/** The gateway said this tournament was deleted */
+export function useTournamentDeleted(id: string | undefined): boolean {
+  return useStore(() => !!id && deleted.has(id));
 }
 
 export function useServerLoaded(serverId: string): boolean {
@@ -362,7 +414,7 @@ export function readTournamentEvent(raw: unknown): TournamentEvent | undefined {
 export function applyTournamentEvent(event: TournamentEvent) {
   switch (event.kind) {
     case "delete":
-      forgetTournament(event.id);
+      forgetTournament(event.id, true);
       break;
     case "tournament":
       if (event.full) keepTournament(event.full);
@@ -390,6 +442,8 @@ export function attachTournaments(client: object) {
   attached.add(client);
   const events = (client as { events?: { on: (name: "event", listener: (event: unknown) => void) => void } }).events;
   events?.on("event", (raw) => {
+    // a new session (or a reconnect): what was missed while away is fetched again
+    if ((raw as { type?: unknown } | undefined)?.type === "Ready") refreshTournaments();
     readServerSettings(raw);
     readPerksEvent(raw);
     const event = readTournamentEvent(raw);

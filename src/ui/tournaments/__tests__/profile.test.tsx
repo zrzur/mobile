@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { ProfileTournaments, useProfileTournaments } from "../ProfileTournaments";
 
 const mockProfile = jest.fn();
-jest.mock("../api", () => ({ profileTournaments: (...args: unknown[]) => mockProfile(...args) }));
+jest.mock("../api", () => ({ PAGE: { profile: 30 }, profileTournaments: (...args: unknown[]) => mockProfile(...args) }));
 jest.mock("../hooks", () => ({ useTournamentsAvailable: () => true }));
 const mockClient = {};
 jest.mock("@/client/ClientProvider", () => ({ useClient: () => mockClient }));

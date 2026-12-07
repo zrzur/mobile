@@ -2,6 +2,7 @@
  * The words of tournaments in the person's language: formats, regions,
  * statuses, decisions, round names and the editor's problems.
  */
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 
 import type { PillTone } from "@/ui/kit/Pill";
@@ -63,7 +64,7 @@ export function useTournamentLabels() {
   const round = (r: RoundName) =>
     r.kind === "final" ? t`Final` : r.kind === "semi" ? t`Semi-finals` : r.kind === "quarter" ? t`Quarter-finals` : t`Round ${r.n}`;
   const bestOf = (n: number) => (n === 1 ? t`One game` : t`Best of ${n}`);
-  const teamSize = (n: number) => (n === 1 ? t`Solo` : t`Teams of ${n}`);
+  const teamSize = (n: number) => (n === 1 ? t`Solo` : plural(n, { one: "Teams of #", other: "Teams of #" }));
   const problem = (p: DraftProblem, caps: { participants: number; teamSize: number; commentators?: number }): string => {
     const max = caps.participants;
     const team = caps.teamSize;
@@ -89,7 +90,7 @@ export function useTournamentLabels() {
       case "advance":
         return t`From each group, 1 to 4 go on to the knockout.`;
       case "groups-too-many":
-        return t`Too many groups for the places: each group needs more players than it sends on.`;
+        return t`Too many groups for the places: each group needs at least two players.`;
       case "rules":
         return t`The rules can be up to 4000 characters.`;
       case "prize":
@@ -112,14 +113,43 @@ export function useTournamentLabels() {
         return t`A round lasts 1 to 14 days.`;
     }
   };
-  /** "Sat, 12 Dec, 18:00" in the person's language */
+  /** "Sat, 12 Dec, 18:00" in the person's language; another year than this one shows it ("12 Dec 2027, 18:00") */
   const when = (iso: string | undefined | null) => {
     if (!iso) return "";
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleString(i18n.locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const thisYear = d.getFullYear() === new Date().getFullYear();
+    return d.toLocaleString(i18n.locale, thisYear ? { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
   };
-  return { format, formatText, region, status, participant, decision, round, bestOf, teamSize, problem, when };
+  /** A decision of the log (TournamentLogAction) in words */
+  const logAction = (action: string) =>
+    (
+      {
+        Create: t({ message: "Created the tournament", context: "tournament log" }),
+        Edit: t({ message: "Edited the tournament", context: "tournament log" }),
+        Open: t({ message: "Opened registration", context: "tournament log" }),
+        CheckIn: t({ message: "Opened check-in", context: "tournament log" }),
+        Start: t({ message: "Started the tournament", context: "tournament log" }),
+        Finish: t({ message: "Finished the tournament", context: "tournament log" }),
+        Cancel: t({ message: "Cancelled the tournament", context: "tournament log" }),
+        Referees: t({ message: "Changed the referees", context: "tournament log" }),
+        Approve: t({ message: "Approved an entry", context: "tournament log" }),
+        Reject: t({ message: "Turned down an entry", context: "tournament log" }),
+        Disqualify: t({ message: "Disqualified an entry", context: "tournament log" }),
+        Seeds: t({ message: "Set the seeding", context: "tournament log" }),
+        Resolve: t({ message: "Set a match result", context: "tournament log" }),
+        NoShow: t({ message: "Decided a no-show", context: "tournament log" }),
+        Promote: t({ message: "Moved an entry up from the waiting list", context: "tournament log" }),
+        Stream: t({ message: "Set a stream link", context: "tournament log" }),
+        Commentary: t({ message: "Changed the commentary", context: "tournament log" }),
+        Veto: t({ message: "Took a map veto step", context: "tournament log" }),
+        Schedule: t({ message: "Agreed a match time", context: "tournament log" }),
+        Clone: t({ message: "Made the next edition", context: "tournament log" }),
+        Mvp: t({ message: "Named the MVP", context: "tournament log" }),
+        Substitute: t({ message: "Changed a team's substitutes", context: "tournament log" }),
+      } as Record<string, string>
+    )[action] ?? t({ message: "Made a change", context: "tournament log" });
+  return { format, formatText, region, status, participant, decision, round, bestOf, teamSize, problem, when, logAction };
 }
 
 export type TournamentLabels = ReturnType<typeof useTournamentLabels>;

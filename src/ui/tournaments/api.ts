@@ -101,6 +101,7 @@ function tournamentOf(answer: unknown): Tournament | undefined {
     ...t,
     ...(typeof view.registered === "number" ? { participant_count: view.registered } : {}),
     ...(typeof view.waitlisted === "number" ? { waitlist_count: view.waitlisted } : {}),
+    ...(typeof view.organiser === "boolean" || typeof view.referee === "boolean" ? { viewer: { organiser: !!view.organiser, referee: !!view.referee } } : {}),
   };
 }
 
@@ -137,10 +138,34 @@ async function keptMatch(client: Client, server: string, tournament: string, ans
 
 // ----- tournaments -----------------------------------------------------------
 
-/** A server's tournaments (`status`: one list; `before`: older pages) */
+/** Page sizes the backend allows (its own caps) */
+export const PAGE = { server: 50, participants: 100, log: 100, discover: 50, profile: 30 } as const;
+/** At most this many pages in one go (a guard against a server that keeps answering) */
+const MOST_PAGES = 40;
+
+/** Read pages until an empty one: `cursor` gives the next page's cursor from a page */
+async function allPages<T>(page: (cursor: string | undefined) => Promise<T[]>, cursor: (list: T[]) => string | undefined): Promise<T[]> {
+  const all: T[] = [];
+  let at: string | undefined;
+  for (let n = 0; n < MOST_PAGES; n++) {
+    const list = await page(at);
+    if (!list.length) break;
+    all.push(...list);
+    const next = cursor(list);
+    if (!next || next === at) break;
+    at = next;
+  }
+  return all;
+}
+
+/** A server's tournaments, every page (`status`: one list; `before`: from an older page on) */
 export async function fetchServerTournaments(client: Client, server: string, query: { status?: TournamentStatus; before?: string } = {}): Promise<Tournament[]> {
-  const list = listOf<Tournament>(await request(client, "GET", base(server), query), "tournaments");
-  if (query.before) for (const t of list) keepTournament(t);
+  const first = query.before;
+  const list = await allPages(
+    async (before) => listOf<Tournament>(await request(client, "GET", base(server), { ...query, before: before ?? first, limit: PAGE.server }), "tournaments"),
+    (page) => page[page.length - 1]?._id,
+  );
+  if (first) for (const t of list) keepTournament(t);
   else keepServerList(server, list, query.status ? [query.status] : undefined);
   return list;
 }
@@ -188,8 +213,9 @@ export async function openCommentary(client: Client, server: string, id: string)
   return keptTournament(client, server, id, await request(client, "POST", `${one(server, id)}/commentary/open`));
 }
 
-export async function fetchLog(client: Client, server: string, id: string): Promise<TournamentLogEntry[]> {
-  return listOf<TournamentLogEntry>(await request(client, "GET", `${one(server, id)}/log`), "log");
+/** One page of the log, newest first (`before`: the oldest entry shown so far) */
+export async function fetchLog(client: Client, server: string, id: string, before?: string): Promise<TournamentLogEntry[]> {
+  return listOf<TournamentLogEntry>(await request(client, "GET", `${one(server, id)}/log`, { before, limit: PAGE.log }), "log");
 }
 
 // ----- taking part -----------------------------------------------------------
@@ -204,7 +230,7 @@ export async function register(client: Client, server: string, id: string, teamN
   if (name) body.team_name = name;
   if (answers.length) body.answers = answers;
   if (extras.acceptRules) body.accept_rules = true;
-  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/register`, {}, Object.keys(body).length ? body : undefined));
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/register`, {}, body));
 }
 
 // ----- substitutes -------------------------------------------------------------
@@ -285,8 +311,9 @@ export async function inviteToTeam(client: Client, server: string, id: string, t
   return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/invite`, {}, { user }));
 }
 
+/** Join a team you were invited to, accepting the rules with it (the screen shows them next to Join) */
 export async function acceptInvite(client: Client, server: string, id: string, team: string) {
-  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/accept`));
+  return keptParticipant(client, server, id, await request(client, "POST", `${one(server, id)}/teams/${encodeURIComponent(team)}/accept`, {}, { accept_rules: true }));
 }
 
 export async function leaveTeam(client: Client, server: string, id: string, team: string) {
@@ -299,17 +326,11 @@ export async function checkIn(client: Client, server: string, id: string) {
 
 /** Every participant, page by page (`after` the last one) */
 export async function fetchParticipants(client: Client, server: string, id: string, status?: Participant["status"]): Promise<Participant[]> {
-  const all: Participant[] = [];
-  let after: string | undefined;
-  for (let page = 0; page < 30; page++) {
-    const list = listOf<Participant>(await request(client, "GET", `${one(server, id)}/participants`, { status, after }), "participants");
-    all.push(...list);
-    const last = list[list.length - 1]?._id;
-    if (!list.length || !last || last === after) break;
-    after = last;
-    // a short page is the last one (the server sends 100 at a time)
-    if (list.length < 100) break;
-  }
+  // until an empty page: a short page is not proof of the end
+  const all = await allPages(
+    async (after) => listOf<Participant>(await request(client, "GET", `${one(server, id)}/participants`, { status, after, limit: PAGE.participants }), "participants"),
+    (page) => page[page.length - 1]?._id,
+  );
   keepParticipants(id, all, !status);
   return all;
 }
@@ -380,15 +401,31 @@ export async function scheduleMatch(client: Client, server: string, id: string, 
 
 export type DiscoverTournamentQuery = { game?: string; region?: TournamentRegion; status?: TournamentStatus; after?: string };
 
-/** Public tournaments on Discover, each with its server's name and icon and the count of places taken */
-export async function discoverTournaments(client: Client, query: DiscoverTournamentQuery = {}): Promise<Tournament[]> {
-  const rows = listOf<DiscoverTournament | Tournament>(await request(client, "GET", "/discover/tournaments", { ...query, region: query.region === "All" ? undefined : query.region }), "tournaments");
+export type DiscoverPage = { list: Tournament[]; next?: string };
+
+/**
+ * One page of public tournaments on Discover (`{tournaments, next?}`), each
+ * with its server's name and icon and the counts. Public cards are stripped
+ * (no creator, referees, commentators, MVP, channels or questions), so they
+ * stay out of the store: the full tournament is fetched when it opens.
+ */
+export async function discoverTournaments(client: Client, query: DiscoverTournamentQuery = {}): Promise<DiscoverPage> {
+  const answer = await request<unknown>(client, "GET", "/discover/tournaments", { ...query, region: query.region === "All" ? undefined : query.region, limit: PAGE.discover });
+  const rows = listOf<DiscoverTournament | Tournament>(answer, "tournaments");
   const list = rows.map((row): Tournament => {
-    if (!("tournament" in row) || !row.tournament || typeof row.tournament !== "object") return row as Tournament;
-    return { ...row.tournament, server_name: row.server_name, server_icon: row.server_icon ?? null, participant_count: row.registered, featured: !!row.featured };
+    if (!("tournament" in row) || !row.tournament || typeof row.tournament !== "object") return { ...(row as Tournament), referees: (row as Tournament).referees ?? [] };
+    return {
+      ...row.tournament,
+      referees: row.tournament.referees ?? [],
+      server_name: row.server_name,
+      server_icon: row.server_icon ?? null,
+      participant_count: row.registered,
+      ...(typeof row.waitlisted === "number" ? { waitlist_count: row.waitlisted } : {}),
+      featured: !!row.featured,
+    };
   });
-  for (const t of list) keepTournament(t, true);
-  return list;
+  const next = answer && typeof answer === "object" && !Array.isArray(answer) ? (answer as { next?: unknown }).next : undefined;
+  return { list, next: typeof next === "string" && next ? next : undefined };
 }
 
 export async function discoverSummary(client: Client): Promise<DiscoverSummary> {
@@ -396,8 +433,9 @@ export async function discoverSummary(client: Client): Promise<DiscoverSummary> 
   return { starting_today: Number(s?.starting_today ?? 0), open_registration: Number(s?.open_registration ?? 0), live_now: Number(s?.live_now ?? 0) };
 }
 
+/** A user's entries and trophies, 30 a page (`after`: the last entry's id) */
 export async function profileTournaments(client: Client, user: string, after?: string): Promise<ProfileTournaments> {
-  const answer = await request<unknown>(client, "GET", `/users/${encodeURIComponent(user)}/tournaments`, { after });
+  const answer = await request<unknown>(client, "GET", `/users/${encodeURIComponent(user)}/tournaments`, { after, limit: PAGE.profile });
   const ok = (e: ProfileEntry) => !!e && typeof e === "object" && !!e.tournament && typeof e.tournament._id === "string";
   return { entries: listOf<ProfileEntry>(answer, "entries").filter(ok), trophies: listOf<ProfileEntry>(answer, "trophies").filter(ok) };
 }

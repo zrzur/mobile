@@ -23,7 +23,7 @@ import { fetchServerTournaments } from "./api";
 import { useCanManage, useTournamentsAvailable, useTournamentsOn } from "./hooks";
 import { compareTournaments, type ListTab, listTab, visibleTo } from "./logic";
 import { TournamentRow } from "./parts";
-import { useServerLoaded, useServerTournaments } from "./store";
+import { useRefreshTick, useServerLoaded, useServerTournaments } from "./store";
 
 /** Most tournaments not finished at once (the contract has no cap: a high one) */
 const MOST_ACTIVE = 1000;
@@ -46,6 +46,8 @@ export function TournamentsScreen({ serverId }: { serverId: string }) {
   const [tab, setTab] = useState<ListTab>("upcoming");
   const [error, setError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  // the gateway's Ready or the app coming back: the list is fetched again
+  const tick = useRefreshTick();
 
   useEffect(() => {
     if (!on) return;
@@ -57,7 +59,7 @@ export function TournamentsScreen({ serverId }: { serverId: string }) {
     return () => {
       live = false;
     };
-  }, [client, serverId, on, attempt]);
+  }, [client, serverId, on, attempt, tick]);
 
   const pull = usePullRefresh(async () => {
     await fetchServerTournaments(client, serverId);
@@ -93,14 +95,15 @@ export function TournamentsScreen({ serverId }: { serverId: string }) {
         </Card>
       );
     }
-    if (error && !loaded)
+    if (error && !loaded && !all.length)
       return (
         <View style={{ gap: 12, alignItems: "flex-start" }}>
           <NoteBox tone="danger" title={t`Couldn't load the tournaments.`}>{error}</NoteBox>
           <Button size="sm" variant="tonal" label={t`Try again`} testID="tournaments-retry" onPress={() => setAttempt((n) => n + 1)} />
         </View>
       );
-    if (!loaded) return <SkeletonRows count={4} />;
+    // a refetch keeps the list it has on screen
+    if (!loaded && !all.length) return <SkeletonRows count={4} />;
     return (
       <View style={{ gap: 16 }}>
         {error ? <NoteBox tone="danger">{error}</NoteBox> : null}

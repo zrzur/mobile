@@ -22,7 +22,7 @@ export const LIMITS = {
   accountAge: [0, 3650],
   noShow: [5, 60],
   dqReason: 500,
-  teamName: 64,
+  teamName: 32,
   commentators: 2,
   questions: 5,
   questionLabel: 48,
@@ -69,18 +69,24 @@ export function visibleTo(t: Tournament, organiser: boolean): boolean {
 
 // ----- who you are -----------------------------------------------------------
 
-/** Whether a server permission value holds Manage tournaments (or Administrator) */
+/** Whether a server permission value makes an organiser: Manage tournaments, Manage server or Administrator (as the backend) */
 export function hasManageTournaments(permission: bigint | number | undefined | null): boolean {
   if (permission === undefined || permission === null) return false;
   const bits = BigInt(permission);
-  return (bits & Permission.ManageTournaments) === Permission.ManageTournaments || (bits & Permission.Administrator) === Permission.Administrator;
+  const has = (bit: bigint) => (bits & bit) === bit;
+  return has(Permission.ManageTournaments) || has(Permission.ManageServer) || has(Permission.Administrator);
 }
 
 export type Roles = { organiser: boolean; referee: boolean };
 
+/**
+ * Organiser and referee: the server's own word (TournamentView's flags, kept
+ * on the tournament) or the permission; a referee by the list too. Creating
+ * a tournament gives no lasting right of its own (the backend's rule).
+ */
 export function rolesOf(t: Tournament, me: string | undefined, canManage: boolean): Roles {
-  const organiser = canManage || (!!me && t.creator === me);
-  return { organiser, referee: organiser || (!!me && t.referees.includes(me)) };
+  const organiser = canManage || !!t.viewer?.organiser;
+  return { organiser, referee: organiser || !!t.viewer?.referee || (!!me && (t.referees ?? []).includes(me)) };
 }
 
 const GONE: Participant["status"][] = ["Withdrawn"];
@@ -111,9 +117,35 @@ export function activeEntries(participants: Participant[]): Participant[] {
   return participants.filter((p) => p.status !== "Withdrawn");
 }
 
-/** Places taken: registered, checked in, and the ones playing or out */
-export function placesTaken(participants: Participant[]): number {
-  return participants.filter((p) => p.status === "Registered" || p.status === "CheckedIn" || p.status === "Eliminated" || p.status === "Disqualified").length;
+/**
+ * Places taken: registered, checked in, and the ones out of the bracket. An
+ * entry disqualified before the start freed its place (as the backend
+ * counts): only a seeded one, once it started, still holds it.
+ */
+export function placesTaken(participants: Participant[], started = false): number {
+  return participants.filter((p) => p.status === "Registered" || p.status === "CheckedIn" || p.status === "Eliminated" || (p.status === "Disqualified" && started && p.seed != null)).length;
+}
+
+/** Entries on the waiting list */
+export function waitlistCount(participants: Participant[]): number {
+  return participants.filter((p) => p.status === "Waitlisted").length;
+}
+
+/** Why an entry is pending: a team still short of players, or waiting for an organiser */
+export function pendingReason(p: Participant, teamSize: number): "incomplete" | "approval" | undefined {
+  if (p.status !== "Pending") return undefined;
+  return teamSize > 1 && p.members.length < teamSize ? "incomplete" : "approval";
+}
+
+/** A group's letter: A … Z, then AA, AB … */
+export function groupLetter(index: number): string {
+  let n = Math.max(0, Math.floor(index));
+  let out = "";
+  do {
+    out = String.fromCharCode(65 + (n % 26)) + out;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return out;
 }
 
 /** The side of a match you play on, as captain (or the solo player) */
@@ -370,8 +402,8 @@ export function draftProblem(d: Draft, now: Date, startChanged = true, caps: Cap
     const advance = int(d.groupAdvance);
     if (!within(count, LIMITS.groups)) return "groups";
     if (!within(advance, LIMITS.advance)) return "advance";
-    // every group needs more players than it sends on
-    if (count * (advance + 1) > max) return "groups-too-many";
+    // every group needs at least two players (the backend's rule)
+    if (count * 2 > max) return "groups-too-many";
   }
   if (d.rules.length > LIMITS.rules) return "rules";
   if (d.prize.trim().length > LIMITS.prize) return "prize";
@@ -663,7 +695,7 @@ export function moved<T>(list: T[], from: number, to: number): T[] {
 export function streamUrlOk(text: string): boolean {
   try {
     const url = new URL(text.trim());
-    return url.protocol === "https:" || url.protocol === "http:";
+    return url.protocol === "https:";
   } catch {
     return false;
   }
@@ -703,4 +735,23 @@ export function roundWindow(t: Pick<Tournament, "round_days" | "starts_at">, m: 
 export function schedulable(m: Pick<Match, "bracket">): boolean {
   const part = bracketOf(m.bracket);
   return part.kind === "League" || part.kind === "Group";
+}
+
+/**
+ * When a side not here loses a ready match (the backend's no-show pass):
+ * the wait starts when the match became ready, at the agreed time if later,
+ * and for a league or group match with round days and no agreed time at the
+ * end of its round; then `no_show_minutes`. Undefined: not ready yet.
+ */
+export function noShowAt(t: Pick<Tournament, "round_days" | "starts_at" | "no_show_minutes">, m: Pick<Match, "ready_at" | "scheduled_at" | "bracket" | "round">): number | undefined {
+  const ready = m.ready_at ? Date.parse(m.ready_at) : Number.NaN;
+  if (Number.isNaN(ready)) return undefined;
+  let from = ready;
+  const agreed = m.scheduled_at ? Date.parse(m.scheduled_at) : Number.NaN;
+  if (!Number.isNaN(agreed)) from = Math.max(agreed, ready);
+  else if (schedulable(m)) {
+    const window = roundWindow(t, m);
+    if (window && t.round_days) from = Math.max(window.until.getTime(), ready + t.round_days * 24 * 60 * 60_000);
+  }
+  return from + t.no_show_minutes * 60_000;
 }

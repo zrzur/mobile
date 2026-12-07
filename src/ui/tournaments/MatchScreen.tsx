@@ -7,12 +7,14 @@ import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
+import { showToast } from "@/chat/overlays";
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { ScreenHeader } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
+import { useNow } from "@/ui/events/useNow";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
 import { Icon } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
@@ -23,17 +25,18 @@ import { Pill } from "@/ui/kit/Pill";
 import { Loading, NoteBox } from "@/ui/kit/States";
 import { Segmented } from "@/ui/kit/Tabs";
 import { AText } from "@/ui/kit/Text";
+import { isolate } from "@/ui/kit/bidi";
 
 import { fetchMatches, fetchParticipants, fetchTournament, markReady, reportScore, resolveMatch, setCommentaryMatch, setStream } from "./api";
 import { CommentaryCard } from "./Commentary";
 import { useRoles } from "./hooks";
 import { useTournamentLabels } from "./labels";
-import { bracketOf, canReport, memberSide, mySide, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
+import { bracketOf, canReport, memberSide, mySide, noShowAt, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
 import { MatchSchedule } from "./MatchSchedule";
 import { MatchVeto } from "./MatchVeto";
-import { ArchivedNote, Block } from "./parts";
+import { ArchivedNote, Block, TickingCountdown } from "./parts";
 import { usePersonName } from "./PeopleField";
-import { getTournament, useMatch, useMatches, useParticipants, useTournament } from "./store";
+import { getTournament, useMatch, useMatches, useParticipants, useRefreshTick, useTournament, useTournamentDeleted } from "./store";
 import type { Match, MatchReport, Tournament } from "./types";
 
 /**
@@ -48,9 +51,18 @@ export function MatchScreen({ serverId, tournamentId, matchId }: { serverId: str
   const tournament = useTournament(tournamentId);
   const match = useMatch(tournamentId, matchId);
   const [loadError, setLoadError] = useState<string>();
+  const tick = useRefreshTick();
+  const deleted = useTournamentDeleted(tournamentId);
+  // a copy without what the server says you are here (a gateway update, a list) is fetched whole
+  const whole = !!tournament?.viewer;
+  useEffect(() => {
+    if (!deleted) return;
+    showToast(t`This tournament was deleted.`);
+    if (router.canGoBack()) router.back();
+  }, [deleted, t]);
   useEffect(() => {
     let live = true;
-    Promise.all([tournament ? undefined : fetchTournament(client, serverId, tournamentId), fetchMatches(client, serverId, tournamentId), fetchParticipants(client, serverId, tournamentId)]).catch(
+    Promise.all([whole ? undefined : fetchTournament(client, serverId, tournamentId), fetchMatches(client, serverId, tournamentId), fetchParticipants(client, serverId, tournamentId)]).catch(
       // an archived tournament keeps no matches: its note shows instead of an error
       (err) => live && !getTournament(tournamentId)?.archived && setLoadError(describeError(err)),
     );
@@ -58,7 +70,7 @@ export function MatchScreen({ serverId, tournamentId, matchId }: { serverId: str
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [client, serverId, tournamentId, matchId]);
+  }, [client, serverId, tournamentId, matchId, tick]);
 
   return (
     <SafeAreaView testID="match-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
@@ -101,6 +113,9 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
   const member = memberSide(m, participants, me);
   const done = m.status === "Done" && m.result;
   const commentator = !!me && !!tt.commentary?.commentators.includes(me);
+  const noShow = noShowAt(tt, m);
+  // whether the no-show time is past: to the quarter minute (the countdown itself ticks on its own)
+  const now = useNow(15_000);
 
   // which round this is, as the bracket names it
   const part = bracketOf(m.bracket);
@@ -172,14 +187,44 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
       {notice ? <NoteBox tone="info">{notice}</NoteBox> : null}
       {error ? <NoteBox tone="danger" testID="match-error">{error}</NoteBox> : null}
 
-      {member && (m.status === "Ready" || m.status === "Running") ? (
+      {m.status === "Ready" && m.a && m.b ? (
+        <Card gap={8} testID="match-here">
+          {(["a", "b"] as const).map((s) => {
+            const here = s === "a" ? !!m.ready_a : !!m.ready_b;
+            return (
+              <View key={s} style={{ flexDirection: "row", alignItems: "center", gap: 8 }} testID={`match-here-${s}`}>
+                <Icon name={here ? "check-circle" : "hourglass"} size="md" color={here ? palette.onlineText : palette.fg2} />
+                <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
+                  {here ? t`${isolate(name(m[s]))} is here` : t`Waiting for ${isolate(name(m[s]))}`}
+                </AText>
+              </View>
+            );
+          })}
+          {noShow !== undefined && !(m.ready_a && m.ready_b) ? (
+            noShow > now ? (
+              <TickingCountdown label={t`A side not here loses in`} until={noShow} testID="match-no-show" />
+            ) : (
+              <AText variant="small" color={palette.fg2} testID="match-no-show-due">
+                {t`The time to show up is over: Zrzur decides the no-show shortly.`}
+              </AText>
+            )
+          ) : null}
+        </Card>
+      ) : null}
+      {member && (m.status === "Ready" || m.status === "Running") && !(member === "a" ? m.ready_a : m.ready_b) ? (
         <Button
           variant="tonal"
           icon="hand-waving"
           label={t`We're here`}
           status={busy === "ready" ? "submitting" : "ready"}
           testID="match-ready"
-          onPress={() => void act("ready", () => markReady(client, tt.server, tt._id, m._id), t`Marked as here. A side not here in ${tt.no_show_minutes} minutes loses the match.`)}
+          onPress={() =>
+            void act(
+              "ready",
+              () => markReady(client, tt.server, tt._id, m._id),
+              noShow !== undefined && noShow > Date.now() ? t`Marked as here. A side that is not here by ${labels.when(new Date(noShow).toISOString())} loses the match.` : t`Marked as here.`,
+            )
+          }
         />
       ) : null}
 
@@ -195,7 +240,8 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
         </Block>
       ) : null}
 
-      <StreamBlock tournament={tt} match={m} canSet={!!member || roles.referee || commentator} />
+      {/* the stream link is the players' and referees' (commentators talk in the commentary room) */}
+      <StreamBlock tournament={tt} match={m} canSet={!!member || roles.referee} />
 
       {roles.organiser || commentator ? (
         tt.commentary?.enabled && tt.status === "Running" && tt.commentary.match !== m._id && m.status !== "Done" ? (
@@ -213,7 +259,7 @@ function Detail({ tournament: tt, match: m }: { tournament: Tournament; match: M
       ) : null}
 
       {side && canReport(m) && !done ? <ReportForm tournament={tt} match={m} side={side} names={[name(m.a), name(m.b)]} /> : null}
-      {roles.referee && m.a && m.b && m.status !== "Pending" ? <ResolveForm tournament={tt} match={m} names={[name(m.a), name(m.b)]} /> : null}
+      {roles.referee && tt.status === "Running" && m.status !== "Done" && m.a && m.b && m.status !== "Pending" ? <ResolveForm tournament={tt} match={m} names={[name(m.a), name(m.b)]} /> : null}
     </ScrollView>
   );
 }
@@ -268,10 +314,10 @@ function ReportCard({ report: r, sideName, by, names }: { report: MatchReport; s
   return (
     <Card gap={8} testID="match-report">
       <AText variant="label" color={palette.fg2}>
-        {t`${sideName}, reported by ${by}`}
+        {t`${isolate(sideName)}, reported by ${isolate(by)}`}
       </AText>
       <AText autoDir variant="bodyTight" weight="semibold" color={palette.fg}>
-        {`${names[0]} ${r.score_a} – ${r.score_b} ${names[1]}`}
+        {`${isolate(names[0])} ${r.score_a} – ${r.score_b} ${isolate(names[1])}`}
       </AText>
       {r.evidence.length && cdn ? (
         <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>

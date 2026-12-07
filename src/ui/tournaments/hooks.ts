@@ -6,6 +6,7 @@
  */
 import type { Client, Server } from "@zrzur/sdk/solid";
 import { useCallback, useEffect } from "react";
+import { AppState } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
@@ -13,7 +14,7 @@ import { useSolid } from "@/sdk/bridge";
 
 import { fetchSettings } from "./api";
 import { hasManageTournaments, rolesOf } from "./logic";
-import { attachTournaments, getSettings, useSettings } from "./store";
+import { askedSettings as asked, attachTournaments, getSettings, refreshTournaments, useSettings } from "./store";
 import type { Tournament } from "./types";
 
 /** This node has tournaments (self-hosters can switch the whole feature off) */
@@ -30,7 +31,6 @@ export function useTournamentsAvailable(): boolean {
   );
 }
 
-const asked = new Set<string>();
 
 /** Fetch a server's settings once when the gateway has not told them */
 function useEnsureSettings(serverId: string | undefined, available: boolean) {
@@ -61,15 +61,23 @@ export function useCanManage(serverId: string | undefined): boolean {
   return useFields(server, (s: Server) => hasManageTournaments(s.permission) || (!!me && s.ownerId === me), [me]) ?? false;
 }
 
-/** Organiser (Manage tournaments or its creator) and referee */
+/** Organiser (Manage tournaments or Manage server, or as the server said) and referee */
 export function useRoles(t: Tournament | undefined) {
   const me = useSelfId();
   const manage = useCanManage(t?.server);
   return t ? rolesOf(t, me, manage) : { organiser: manage, referee: manage };
 }
 
-/** Listen to the gateway's tournament events (mounted once, in the app layout) */
+/** Listen to the gateway's tournament events (mounted once, in the app layout); the app coming back refetches */
 export function useTournamentsGateway() {
   const client = useClient();
   useEffect(() => attachTournaments(client), [client]);
+  useEffect(() => {
+    let state = AppState.currentState;
+    const sub = AppState.addEventListener("change", (next) => {
+      if (state !== "active" && next === "active") refreshTournaments();
+      state = next;
+    });
+    return () => sub.remove();
+  }, []);
 }

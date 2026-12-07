@@ -45,11 +45,11 @@ describe("a commentator's screen quality (server cost)", () => {
     expect(screenShareSpec(720, 1_500_000).encoding).toEqual({ maxBitrate: 1_500_000, maxFramerate: 30 });
     expect(screenShareSpec(1080, 3_000_000).encoding).toEqual({ maxBitrate: 3_000_000, maxFramerate: 60 });
     // never above the quality's own
-    expect(screenShareSpec(720, 9_000_000).encoding.maxBitrate).toBe(2_000_000);
+    expect(screenShareSpec(720, 9_000_000).encoding.maxBitrate).toBe(1_500_000);
   });
 
   it("caps 720 at 720p/30 and 1080 at 1080p/60", () => {
-    expect(screenShareSpec(720)).toEqual({ pixels: 1280 * 720, resolution: { width: 1280, height: 720, frameRate: 30 }, encoding: { maxBitrate: 2_000_000, maxFramerate: 30 } });
-    expect(screenShareSpec(1080)).toEqual({ pixels: 1920 * 1080, resolution: { width: 1920, height: 1080, frameRate: 60 }, encoding: { maxBitrate: 6_000_000, maxFramerate: 60 } });
+    expect(screenShareSpec(720)).toEqual({ pixels: 1280 * 720, resolution: { width: 1280, height: 720, frameRate: 30 }, encoding: { maxBitrate: 1_500_000, maxFramerate: 30 } });
+    expect(screenShareSpec(1080)).toEqual({ pixels: 1920 * 1080, resolution: { width: 1920, height: 1080, frameRate: 60 }, encoding: { maxBitrate: 3_000_000, maxFramerate: 60 } });
   });
 });

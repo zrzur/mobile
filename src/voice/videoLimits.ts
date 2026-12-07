@@ -32,8 +32,9 @@ export function videoPixelLimit(features: unknown): number {
 export type ScreenQuality = 720 | 1080;
 
 export const SCREEN_QUALITY: Record<ScreenQuality, { width: number; height: number; fps: number; maxBitrate: number }> = {
-  720: { width: 1280, height: 720, fps: 30, maxBitrate: 2_000_000 },
-  1080: { width: 1920, height: 1080, fps: 60, maxBitrate: 6_000_000 },
+  // the backend's own caps when it sends no `screen_max_bitrate` (0007: 1.5 Mbit/s per viewer at 720p, 3 at 1080p)
+  720: { width: 1280, height: 720, fps: 30, maxBitrate: 1_500_000 },
+  1080: { width: 1920, height: 1080, fps: 60, maxBitrate: 3_000_000 },
 };
 
 /** `screen_max_bitrate` of a join answer (bps; the voice node's traffic is limited), if sent */

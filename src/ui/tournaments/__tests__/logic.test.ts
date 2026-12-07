@@ -9,7 +9,14 @@ import {
   draftProblem,
   editBody,
   groupMembers,
+  groupLetter,
   hasManageTournaments,
+  LIMITS,
+  noShowAt,
+  pendingReason,
+  placesTaken,
+  rolesOf,
+  waitlistCount,
   listTab,
   myEntry,
   myInvitations,
@@ -65,6 +72,8 @@ describe("lists and people", () => {
   it("reads Manage tournaments, and Administrator as having it", () => {
     expect(hasManageTournaments(Permission.ManageTournaments)).toBe(true);
     expect(hasManageTournaments(Permission.Administrator)).toBe(true);
+    // Manage server makes an organiser too (the backend's rule)
+    expect(hasManageTournaments(Permission.ManageServer)).toBe(true);
     expect(hasManageTournaments(Permission.ManageEvents)).toBe(false);
     expect(hasManageTournaments(undefined)).toBe(false);
   });
@@ -118,6 +127,7 @@ describe("scores", () => {
 
   it("reads the stream link as http(s) only", () => {
     expect(streamUrlOk("https://twitch.tv/x")).toBe(true);
+    expect(streamUrlOk("http://twitch.tv/x")).toBe(false);
     expect(streamUrlOk("javascript:alert(1)")).toBe(false);
     expect(streamUrlOk("not a link")).toBe(false);
   });
@@ -149,7 +159,9 @@ describe("the editor", () => {
     expect(draftProblem({ ...good(), checkin: false, checkinMinutes: "4" }, NOW)).toBeUndefined();
     expect(draftProblem({ ...good(), format: "GroupsKnockout", groupCount: "33" }, NOW)).toBe("groups");
     expect(draftProblem({ ...good(), format: "GroupsKnockout", groupAdvance: "5" }, NOW)).toBe("advance");
-    expect(draftProblem({ ...good(), format: "GroupsKnockout", groupCount: "8", groupAdvance: "2", maxParticipants: "16" }, NOW)).toBe("groups-too-many");
+    // the backend's rule: at least two players per group (count * 2 <= places)
+    expect(draftProblem({ ...good(), format: "GroupsKnockout", groupCount: "8", groupAdvance: "2", maxParticipants: "16" }, NOW)).toBeUndefined();
+    expect(draftProblem({ ...good(), format: "GroupsKnockout", groupCount: "9", groupAdvance: "1", maxParticipants: "16" }, NOW)).toBe("groups-too-many");
     expect(draftProblem({ ...good(), rules: "x".repeat(4001) }, NOW)).toBe("rules");
     expect(draftProblem({ ...good(), prize: "x".repeat(201) }, NOW)).toBe("prize");
     expect(draftProblem({ ...good(), accountAge: "3651" }, NOW)).toBe("account-age");
@@ -267,5 +279,46 @@ describe("the editor within a server's perks", () => {
     expect(draftProblem({ ...good(), teamSize: "6" }, NOW, true, caps)).toBe("team-size");
     expect(draftProblem({ ...good(), format: "DoubleElimination" }, NOW, true, caps)).toBe("format");
     expect(draftProblem({ ...good(), maxParticipants: "64", teamSize: "5" }, NOW, true, caps)).toBeUndefined();
+  });
+});
+
+describe("review fixes (logic)", () => {
+  const p = (id: string, status: string, extra: Record<string, unknown> = {}) => ({ _id: id, tournament: "T", server: "S", name: id, captain: id, members: [id], invited: [], status, created_at: "2026-12-01T00:00:00Z", ...extra }) as never;
+  it("roles come from the permission or the server's flags, not from creating it", () => {
+    const t = { _id: "T", server: "S", creator: "me", referees: ["ref"] } as unknown as Tournament;
+    expect(rolesOf(t, "me", false)).toEqual({ organiser: false, referee: false });
+    expect(rolesOf(t, "ref", false)).toEqual({ organiser: false, referee: true });
+    expect(rolesOf({ ...t, viewer: { organiser: true, referee: true } }, "me", false)).toEqual({ organiser: true, referee: true });
+    expect(rolesOf({ ...t, viewer: { organiser: false, referee: true } }, "x", false)).toEqual({ organiser: false, referee: true });
+    expect(rolesOf(t, "x", true)).toEqual({ organiser: true, referee: true });
+  });
+  it("an entry disqualified before the start frees its place", () => {
+    const list = [p("a", "Registered"), p("b", "CheckedIn"), p("c", "Disqualified"), p("d", "Disqualified", { seed: 4 }), p("e", "Eliminated"), p("w", "Waitlisted")];
+    expect(placesTaken(list)).toBe(3);
+    expect(placesTaken(list, true)).toBe(4);
+    expect(waitlistCount(list)).toBe(1);
+  });
+  it("tells an incomplete team from one waiting for approval", () => {
+    expect(pendingReason(p("a", "Pending", { members: ["a"] }), 3)).toBe("incomplete");
+    expect(pendingReason(p("a", "Pending", { members: ["a", "b", "c"] }), 3)).toBe("approval");
+    expect(pendingReason(p("a", "Pending"), 1)).toBe("approval");
+    expect(pendingReason(p("a", "Registered"), 3)).toBeUndefined();
+  });
+  it("names groups past Z as AA, AB …", () => {
+    expect([0, 1, 25, 26, 27, 51, 52, 701, 702].map(groupLetter)).toEqual(["A", "B", "Z", "AA", "AB", "AZ", "BA", "ZZ", "AAA"]);
+  });
+  it("a team name is up to 32 characters", () => {
+    expect(LIMITS.teamName).toBe(32);
+  });
+  it("works out the no-show time as the backend does", () => {
+    const t = { starts_at: "2026-12-10T18:00:00Z", round_days: null, no_show_minutes: 10 };
+    const m = { ready_at: "2026-12-10T18:05:00Z", scheduled_at: null, bracket: "Winners", round: 1 } as never;
+    expect(noShowAt(t, m)).toBe(Date.parse("2026-12-10T18:15:00Z"));
+    // an agreed time later than ready: the wait starts then
+    expect(noShowAt(t, { ...(m as object), scheduled_at: "2026-12-11T20:00:00Z" } as never)).toBe(Date.parse("2026-12-11T20:10:00Z"));
+    // league with round days and no agreed time: the end of the round
+    const league = { ...t, round_days: 2 };
+    expect(noShowAt(league, { ready_at: "2026-12-10T18:00:00Z", scheduled_at: null, bracket: "League", round: 1 } as never)).toBe(Date.parse("2026-12-12T18:10:00Z"));
+    expect(noShowAt(t, { ...(m as object), ready_at: null } as never)).toBeUndefined();
   });
 });

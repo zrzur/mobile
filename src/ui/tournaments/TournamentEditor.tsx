@@ -18,7 +18,7 @@ import { ListRow } from "@/ui/kit/ListRow";
 import { Select } from "@/ui/kit/Select";
 import { Loading, NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
-import { LevelBadge } from "@/ui/server/LevelLock";
+import { LevelBadge, LevelNote } from "@/ui/server/LevelLock";
 import { formatAllowed, limitLocked, lockedByLevel, perkLimit, perkOn, usePerks } from "@/ui/server/perks";
 import { ControlRow, Toggle } from "@/ui/settings/parts";
 
@@ -29,6 +29,7 @@ import { BEST_OF, blankDraft, type Caps, createBody, type Draft, type DraftProbl
 import { Block, FieldCaption, openTournament } from "./parts";
 import { PeopleField } from "./PeopleField";
 import { getSettings, useTournament } from "./store";
+import type { Tournament } from "./types";
 
 const NONE = "";
 
@@ -62,10 +63,20 @@ export function TournamentEditor({ serverId, tournamentId }: { serverId: string;
       </SafeAreaView>
     );
   }
-  return <Form serverId={serverId} initial={existing ? draftOf(existing) : undefined} tournamentId={tournamentId} startsAt={existing?.starts_at} />;
+  return <Form serverId={serverId} initial={existing ? draftOf(existing) : undefined} tournamentId={tournamentId} startsAt={existing?.starts_at} status={existing?.status} />;
 }
 
-function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string; initial?: Draft; tournamentId?: string; startsAt?: string }) {
+/** Fields the backend no longer changes once a tournament runs: shown, not editable */
+function Fixed({ on, children }: { on: boolean; children: ReactNode }) {
+  if (!on) return <>{children}</>;
+  return (
+    <View pointerEvents="none" accessibilityState={{ disabled: true }} style={{ opacity: 0.5, gap: 12 }}>
+      {children}
+    </View>
+  );
+}
+
+function Form({ serverId, initial, tournamentId, startsAt, status }: { serverId: string; initial?: Draft; tournamentId?: string; startsAt?: string; status?: Tournament["status"] }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
@@ -75,6 +86,8 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
   const manage = useCanManage(serverId);
   const perks = usePerks(serverId);
   const editing = !!tournamentId;
+  // after the start the format, places, dates, questions and veto stay as they were (the backend's rule)
+  const fixed = editing && !!status && status !== "Draft" && status !== "Registration" && status !== "CheckIn";
   // a new tournament starts from the server's defaults (Server settings › Tournaments)
   const [first] = useState<Draft>(() => {
     if (initial) return initial;
@@ -167,6 +180,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
       </ScreenHeader>
       <KeyboardSafeScreen inset={insets.bottom}>
         <KeyboardScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 32 }}>
+          {fixed ? <NoteBox tone="info" testID="tournament-fixed">{t`It has started: the format, players, dates, questions and map veto stay as they are.`}</NoteBox> : null}
           <Block title={t`Basics`}>
             <TextField testID="tournament-name" label={t`Name`} value={d.name} onChangeText={(v) => set("name", v)} maxLength={LIMITS.name} error={bad("name")} />
             <TextField testID="tournament-game" label={t`Game`} placeholder={t`EA Sports FC, Valorant, chess…`} value={d.game} onChangeText={(v) => set("game", v)} maxLength={LIMITS.game} error={bad("game")} />
@@ -175,7 +189,8 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
             <TextField testID="tournament-prize" label={t`Prize (optional)`} helper={t`Text only: a title, a role, bragging rights. No money.`} value={d.prize} onChangeText={(v) => set("prize", v)} maxLength={LIMITS.prize} error={bad("prize")} />
           </Block>
 
-          <Block title={t`Format`}>
+          <Fixed on={fixed}>
+<Block title={t`Format`}>
             <RowGroup>
               {FORMATS.map((f, i) => {
                 const allowed = caps.formats?.includes(f) ?? true;
@@ -214,9 +229,11 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
               </View>
             </View>
           </Block>
+</Fixed>
 
           <Block title={t`Players`}>
-            <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
+            <Fixed on={fixed}>
+<View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
               <View style={{ flex: 1, gap: 4 }}>
                 <TextField testID="tournament-team-size" label={t`Players per team`} helper={t`1 = solo. Up to ${caps.teamSize}.`} keyboardType="number-pad" maxLength={2} value={d.teamSize} onChangeText={(v) => set("teamSize", numeric(v))} error={bad("team-size")} />
                 {limitLocked(perks, "tournament_team_size", LIMITS.teamSize[1]) ? <LevelBadge testID="tournament-team-size-lock" /> : null}
@@ -226,6 +243,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
                 {limitLocked(perks, "tournament_participants", LIMITS.participants[1]) ? <LevelBadge testID="tournament-places-lock" /> : null}
               </View>
             </View>
+</Fixed>
             <RowGroup>
               <ControlRow first title={t`Members of this server only`} control={<Toggle label={t`Members of this server only`} value={d.membersOnly} onChange={(v) => set("membersOnly", v)} testID="tournament-members-only" />} />
               <ControlRow title={t`Approve each entry`} description={t`Entries wait until an organiser approves them.`} control={<Toggle label={t`Approve each entry`} value={d.approval} onChange={(v) => set("approval", v)} testID="tournament-approval" />} />
@@ -234,7 +252,8 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
           </Block>
 
           <Block title={t`Dates`}>
-            <DateTimeField label={t`Registration opens`} value={d.opensAt} onChange={(v) => set("opensAt", v)} testID="tournament-opens" />
+            <Fixed on={fixed}>
+<DateTimeField label={t`Registration opens`} value={d.opensAt} onChange={(v) => set("opensAt", v)} testID="tournament-opens" />
             <DateTimeField label={t`Registration closes`} value={d.closesAt} min={d.opensAt} onChange={(v) => set("closesAt", v)} testID="tournament-closes" />
             <DateTimeField label={t`Starts`} value={d.startsAt} min={d.closesAt} onChange={(v) => set("startsAt", v)} testID="tournament-starts" />
             {bad(["dates-order", "starts-past"]) ? <NoteBox tone="danger">{problemText ?? ""}</NoteBox> : null}
@@ -242,10 +261,13 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
               <ControlRow first title={t`Check-in`} description={t`Players confirm they are here before the start; those who don't lose their place.`} control={<Toggle label={t`Check-in`} value={d.checkin} onChange={(v) => set("checkin", v)} testID="tournament-checkin" />} />
             </RowGroup>
             {d.checkin ? <TextField testID="tournament-checkin-minutes" label={t`Check-in opens, minutes before the start`} keyboardType="number-pad" maxLength={3} value={d.checkinMinutes} onChangeText={(v) => set("checkinMinutes", numeric(v))} error={bad("checkin")} /> : null}
+</Fixed>
             <TextField testID="tournament-no-show" label={t`No-show after (minutes)`} helper={t`A side not ready this long after its match opens loses it.`} keyboardType="number-pad" maxLength={2} value={d.noShow} onChangeText={(v) => set("noShow", numeric(v))} error={bad("no-show")} />
-            {roundsByDays(d.format) ? (
+            <Fixed on={fixed}>
+{roundsByDays(d.format) ? (
               <TextField testID="tournament-round-days" label={t`Days per round (optional)`} helper={t`The captains agree a time for each match inside its round. Empty: matches are played when they open.`} keyboardType="number-pad" maxLength={2} value={d.roundDays} onChangeText={(v) => set("roundDays", numeric(v))} error={bad("round-days")} />
             ) : null}
+</Fixed>
             <RowGroup>
               <ControlRow
                 first
@@ -264,7 +286,8 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
             </RowGroup>
           </Block>
 
-          <Block title={t`Registration questions`}>
+          <Fixed on={fixed}>
+<Block title={t`Registration questions`}>
             <FieldCaption hint={t`Asked when registering. Captains, organisers and referees see the answers.`}>{t`Up to ${LIMITS.questions} questions`}</FieldCaption>
             {d.questions.map((q, i) => (
               <View key={q.id} testID={`tournament-question-${i}`} style={{ gap: 8 }}>
@@ -293,8 +316,10 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
               </View>
             ) : null}
           </Block>
+</Fixed>
 
-          <Block title={t`Map veto`}>
+          <Fixed on={fixed}>
+<Block title={t`Map veto`}>
             <RowGroup>
               <ControlRow first title={t`Map veto`} description={t`Before each match the captains ban maps in turn, then pick one per game; the last map left is the decider.`} control={<Toggle label={t`Map veto`} value={d.veto} onChange={(v) => set("veto", v)} testID="tournament-veto" />} />
             </RowGroup>
@@ -305,6 +330,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
               </>
             ) : null}
           </Block>
+</Fixed>
 
           <Block title={t`In the server`}>
             <FieldCaption hint={t`Registration, the start, results and the champion are posted here.`}>{t`Announcements`}</FieldCaption>
@@ -318,7 +344,7 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
             </RowGroup>
           </Block>
 
-          {commentaryOn ? (
+          {commentaryOn || first.commentary ? (
             <Block title={t`Live commentary`}>
               <RowGroup>
                 <ControlRow
@@ -326,10 +352,11 @@ function Form({ serverId, initial, tournamentId, startsAt }: { serverId: string;
                   icon="microphone"
                   title={t`Commentary room`}
                   description={t`Commentators talk in a voice room; everyone else listens and writes in its chat.`}
-                  control={<Toggle label={t`Commentary room`} value={d.commentary} onChange={(v) => set("commentary", v)} testID="tournament-commentary" />}
+                  control={<Toggle label={t`Commentary room`} value={d.commentary} disabled={!commentaryOn && !d.commentary} onChange={(v) => set("commentary", v)} testID="tournament-commentary" />}
                 />
               </RowGroup>
-              {d.commentary ? (
+              {!commentaryOn ? <LevelNote testID="tournament-commentary-level" text={t`This server's level no longer has the commentary room: you can only switch it off. Level 3 has it.`} /> : null}
+              {d.commentary && commentaryOn ? (
                 <View style={{ gap: 8 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <FieldCaption hint={t`Up to ${caps.commentators ?? 2}.`}>{t`Commentators`}</FieldCaption>

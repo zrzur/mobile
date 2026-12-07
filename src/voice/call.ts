@@ -187,7 +187,9 @@ class CallController {
         this.leave();
         return;
       }
-      void this.join(channel, { auth: { url: node.public_url, token: move.token }, listenOnly: this.#listenOnly });
+      // a move keeps what the room's join gave: the screen cap and sound-only (the move's token carries no answer of its own)
+      const auth = { url: node.public_url, token: move.token, screen_quality: this.#screenQuality, screen_max_bitrate: this.#screenMaxBitrate, video: !this.#voiceOnly };
+      void this.join(channel, { auth, listenOnly: this.#listenOnly });
       this.onRoomMade?.(channel);
     };
     const onLeave = (channelId: string, userId: string) => {

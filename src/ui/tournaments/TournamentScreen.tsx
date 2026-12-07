@@ -1,6 +1,7 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -24,6 +25,7 @@ import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { Loading, NoteBox } from "@/ui/kit/States";
 import { Tabs } from "@/ui/kit/Tabs";
 import { AText } from "@/ui/kit/Text";
+import { isolate } from "@/ui/kit/bidi";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
@@ -32,13 +34,13 @@ import { BracketView, FinalStandings, MatchCard } from "./BracketView";
 import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
 import { useTournamentLabels } from "./labels";
-import { checkinOpen, countdown, LIMITS, myEntry, myInvitations, nextMatchOf, placesTaken, registrationOpen, waitlistPosition } from "./logic";
+import { checkinOpen, LIMITS, myEntry, myInvitations, nextMatchOf, pendingReason, placesTaken, registrationOpen, waitlistCount, waitlistPosition } from "./logic";
 import { MvpCard } from "./MvpCard";
 import { OrganiseTab } from "./OrganiseTab";
-import { ArchivedNote, Block, CountdownLine, Fact, openMatch, openTournament, StatusPill } from "./parts";
+import { ArchivedNote, Block, Fact, openMatch, openTournament, StatusPill, TickingCountdown } from "./parts";
 import { usePersonName, useLoadUsers } from "./PeopleField";
 import { PlayersTab } from "./PlayersTab";
-import { getTournament, useMatches, useParticipants, useParticipantsLoaded, useStandings, useTournament } from "./store";
+import { getTournament, useMatches, useParticipants, useParticipantsLoaded, useRefreshTick, useStandings, useTournament, useTournamentDeleted } from "./store";
 import { Substitutes } from "./Substitutes";
 import type { Match, Participant, Tournament } from "./types";
 
@@ -58,6 +60,17 @@ export function TournamentScreen({ serverId, tournamentId }: { serverId: string;
   const [loadError, setLoadError] = useState<string>();
   const [tab, setTab] = useState<Tab>("overview");
   const roles = useRoles(tournament);
+  const tick = useRefreshTick();
+  const deleted = useTournamentDeleted(tournamentId);
+
+  // deleted (its server was deleted): say so and leave the page
+  const left = useRef(false);
+  useEffect(() => {
+    if (!deleted || left.current) return;
+    left.current = true;
+    showToast(t`This tournament was deleted.`);
+    if (router.canGoBack()) router.back();
+  }, [deleted, t]);
 
   const load = async () => {
     await fetchTournament(client, serverId, tournamentId);
@@ -75,7 +88,7 @@ export function TournamentScreen({ serverId, tournamentId }: { serverId: string;
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [client, serverId, tournamentId]);
+  }, [client, serverId, tournamentId, tick]);
   const pull = usePullRefresh(load);
 
   const tabs: { id: Tab; title: string }[] = [
@@ -107,13 +120,25 @@ export function TournamentScreen({ serverId, tournamentId }: { serverId: string;
           <View style={{ paddingHorizontal: 16 }}>
             <Tabs label={t`Tournament`} value={tab} tabs={tabs} onChange={setTab} />
           </View>
-          <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 24 }} refreshControl={pull.control} onScroll={pull.onScroll} scrollEventThrottle={16}>
-            {loadError ? <NoteBox tone="danger">{loadError}</NoteBox> : null}
-            {tab === "overview" ? <Overview tournament={tournament} onBracket={() => setTab("bracket")} /> : null}
-            {tab === "bracket" ? <BracketTab tournament={tournament} /> : null}
-            {tab === "players" ? <PlayersTab tournament={tournament} organiser={roles.organiser} referee={roles.referee} /> : null}
-            {tab === "organise" && roles.referee ? <OrganiseTab tournament={tournament} organiser={roles.organiser} /> : null}
-          </ScrollView>
+          {tab === "players" ? (
+            // the players are the page's own list (drawn as they scroll into view)
+            <PlayersTab
+              tournament={tournament}
+              organiser={roles.organiser}
+              referee={roles.referee}
+              header={loadError ? <NoteBox tone="danger">{loadError}</NoteBox> : null}
+              refreshControl={pull.control}
+              onScroll={pull.onScroll}
+              contentContainerStyle={{ padding: 16, paddingBottom: 96 }}
+            />
+          ) : (
+            <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 24 }} refreshControl={pull.control} onScroll={pull.onScroll} scrollEventThrottle={16}>
+              {loadError ? <NoteBox tone="danger">{loadError}</NoteBox> : null}
+              {tab === "overview" ? <Overview tournament={tournament} onBracket={() => setTab("bracket")} /> : null}
+              {tab === "bracket" ? <BracketTab tournament={tournament} /> : null}
+              {tab === "organise" && roles.referee ? <OrganiseTab tournament={tournament} organiser={roles.organiser} /> : null}
+            </ScrollView>
+          )}
         </>
       )}
     </SafeAreaView>
@@ -126,6 +151,10 @@ function BracketTab({ tournament }: { tournament: Tournament }) {
   const participants = useParticipants(tournament._id);
   const tables = useStandings(tournament._id);
   const entry = myEntry(participants, me);
+  const server = tournament.server;
+  const id = tournament._id;
+  // one function for the whole bracket, so the cards (memoised) are not drawn again for nothing
+  const open = useCallback((m: Match) => openMatch(server, id, m._id), [server, id]);
   if (tournament.archived) {
     return (
       <View style={{ gap: 16 }} testID="bracket-archived">
@@ -137,7 +166,7 @@ function BracketTab({ tournament }: { tournament: Tournament }) {
   return (
     <View style={{ gap: 16 }}>
       <CommentaryCard tournament={tournament} testID="bracket-commentary" />
-      <BracketView tournament={tournament} matches={matches} participants={participants} highlight={entry?._id} onOpen={(m) => openMatch(tournament.server, tournament._id, m._id)} />
+      <BracketView tournament={tournament} matches={matches} participants={participants} tables={tables} highlight={entry?._id} onOpen={open} />
     </View>
   );
 }
@@ -148,12 +177,14 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
   const labels = useTournamentLabels();
   const participants = useParticipants(tt._id);
   const matches = useMatches(tt._id);
-  // the list follows the gateway; the server's count stands in until it is loaded
-  const taken = participants.length ? placesTaken(participants) : (tt.participant_count ?? 0);
+  // the list follows the gateway; the server's counts stand in until it is loaded
+  const started = tt.status === "Running" || tt.status === "Finished";
+  const taken = participants.length ? placesTaken(participants, started) : (tt.participant_count ?? 0);
+  const waiting = participants.length ? waitlistCount(participants) : (tt.waitlist_count ?? 0);
   const champion = tt.champion ? participants.find((p) => p._id === tt.champion) : undefined;
   const eligibility = [
     tt.eligibility.members_only ? t`Members of this server` : t`Anyone who can see it`,
-    tt.eligibility.min_account_age_days ? t`Accounts older than ${tt.eligibility.min_account_age_days} days` : "",
+    tt.eligibility.min_account_age_days ? plural(tt.eligibility.min_account_age_days, { one: "Accounts older than # day", other: "Accounts older than # days" }) : "",
     tt.eligibility.approval_required ? t`Entries are approved by hand` : "",
   ].filter(Boolean);
   return (
@@ -186,17 +217,24 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
       <Block title={t`About`}>
         <Card gap={4}>
           <Fact icon="list-numbers" label={t`Format`} value={labels.format(tt.format)} />
-          <Fact icon="users-three" label={t`Players`} value={`${labels.teamSize(tt.team_size)} · ${t`${taken} of ${tt.max_participants} places`}`} testID="tournament-places-taken" />
+          <Fact
+            icon="users-three"
+            label={t`Players`}
+            value={[labels.teamSize(tt.team_size), plural(tt.max_participants, { one: `${taken} of # place`, other: `${taken} of # places` }), waiting ? plural(waiting, { one: "# on the waiting list", other: "# on the waiting list" }) : ""].filter(Boolean).join(" · ")}
+            testID="tournament-places-taken"
+          />
           <Fact icon="calendar" label={t`Starts`} value={labels.when(tt.starts_at)} />
           <Fact icon="sign-in" label={t`Registration`} value={`${labels.when(tt.registration_opens_at)} – ${labels.when(tt.registration_closes_at)}`} />
-          {tt.checkin_minutes ? <Fact icon="check-circle" label={t`Check-in`} value={t`${tt.checkin_minutes} minutes before the start`} /> : null}
+          {tt.checkin_minutes ? <Fact icon="check-circle" label={t`Check-in`} value={plural(tt.checkin_minutes, { one: "# minute before the start", other: "# minutes before the start" })} /> : null}
           <Fact icon="timer" label={t`Matches`} value={tt.best_of.final && tt.best_of.final !== tt.best_of.default ? t`${labels.bestOf(tt.best_of.default)}, final: ${labels.bestOf(tt.best_of.final)}` : labels.bestOf(tt.best_of.default)} />
-          {tt.groups && tt.format === "GroupsKnockout" ? <Fact icon="squares-four" label={t`Groups`} value={t`${tt.groups.count} groups, top ${tt.groups.advance} go on`} /> : null}
+          {tt.groups && tt.format === "GroupsKnockout" ? (
+            <Fact icon="squares-four" label={t`Groups`} value={`${plural(tt.groups.count, { one: "# group", other: "# groups" })}, ${plural(tt.groups.advance, { one: "the top # goes on", other: "the top # go on" })}`} />
+          ) : null}
           <Fact icon="globe" label={t`Region`} value={labels.region(tt.region)} />
           {tt.prize ? <Fact icon="medal" label={t`Prize`} value={tt.prize} /> : null}
           <Fact icon="shield-check" label={t`Who can enter`} value={eligibility.join(" · ")} />
           {tt.veto ? <Fact icon="prohibit" label={t`Map veto`} value={tt.veto.maps.join(", ")} /> : null}
-          {tt.round_days ? <Fact icon="clock" label={t`Each round`} value={t`${tt.round_days} days; the captains agree a time`} /> : null}
+          {tt.round_days ? <Fact icon="clock" label={t`Each round`} value={plural(tt.round_days, { one: "# day; the captains agree a time", other: "# days; the captains agree a time" })} /> : null}
           {tt.repeat_weekly ? <Fact icon="arrows-clockwise" label={t`Repeats`} value={t`Every week`} /> : null}
         </Card>
         {tt.status !== "Finished" && tt.status !== "Cancelled" && tt.status !== "Draft" ? <CalendarButton tournament={tt} /> : null}
@@ -285,13 +323,16 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   const server = useServer(tt.server);
   const labels = useTournamentLabels();
   const nameOf = usePersonName();
-  const now = useNow(1000);
+  // open / closed is enough to the half minute: the countdowns tick on their own
+  const now = useNow(30_000);
   const loaded = useParticipantsLoaded(tt._id);
   const entry = myEntry(participants, me);
   const invites = myInvitations(participants, me);
   const [teamName, setTeamName] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [accepted, setAccepted] = useState(false);
+  // "I accept the rules" for joining a team you were invited to
+  const [inviteRules, setInviteRules] = useState(false);
   const [busy, setBusy] = useState<string>();
   const [error, setError] = useState<string>();
   const [confirm, setConfirm] = useState<"withdraw" | "leave">();
@@ -316,7 +357,7 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   const captain = !!entry && entry.captain === me;
   const next = entry ? nextMatchOf(matches, entry._id) : undefined;
   const byId = new Map(participants.map((p) => [p._id, p.name]));
-  const startsIn = Date.parse(tt.starts_at) - now;
+  const startsAt = Date.parse(tt.starts_at);
   const finished = tt.status === "Finished" || tt.status === "Cancelled";
   const questions = tt.questions ?? [];
   const ready = (!team || !!teamName.trim()) && questions.every((q) => !q.required || !!answers[q.id]?.trim()) && (!tt.rules_acceptance || accepted);
@@ -334,7 +375,7 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
       <Block title={t`Your team`} testID="entry-card">
         <Card gap={12}>
           <AText autoDir variant="label" color={palette.fg} testID="entry-benched">
-            {t`You are a substitute for ${benched.name}.`}
+            {t`You are a substitute for ${isolate(benched.name)}.`}
           </AText>
           <Substitutes tournament={tt} entry={benched} />
         </Card>
@@ -343,18 +384,28 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
   }
   if (!entry) {
     if (finished || tt.status === "Running") return null;
+    // joining a team is entering: only while registration is open
+    const shownInvites = open ? invites : [];
+    const needsRules = !!tt.rules_acceptance && !inviteRules;
     body = (
       <View style={{ gap: 12 }}>
-        {invites.map((p) => (
+        {shownInvites.map((p) => (
           <View key={p._id} testID={`invite-${p._id}`} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <AText variant="label" color={palette.fg} style={{ flex: 1 }}>
-              {t`${p.name} invited you to their team.`}
+              {t`${isolate(p.name)} invited you to their team.`}
             </AText>
-            <Button size="sm" label={t`Join team`} status={busy === `accept-${p._id}` ? "submitting" : "ready"} testID={`invite-accept-${p._id}`} onPress={() => void act(`accept-${p._id}`, () => acceptInvite(client, tt.server, tt._id, p._id))} />
+            <Button size="sm" label={t`Join team`} disabled={needsRules} status={busy === `accept-${p._id}` ? "submitting" : "ready"} testID={`invite-accept-${p._id}`} onPress={() => void act(`accept-${p._id}`, () => acceptInvite(client, tt.server, tt._id, p._id))} />
           </View>
         ))}
-        {open && !server ? (
-          // a public tournament seen from Discover: entering needs the server first
+        {shownInvites.length && tt.rules_acceptance ? (
+          <Checkbox compact checked={inviteRules} onChange={setInviteRules} label={t`I accept the rules`} testID="invite-accept-rules">
+            <AText variant="smallLoose" color={palette.fg}>
+              {t`I have read the rules and accept them.`}
+            </AText>
+          </Checkbox>
+        ) : null}
+        {open && !server && tt.eligibility.members_only ? (
+          // a members-only tournament seen from Discover: entering needs the server first
           <View style={{ gap: 8 }}>
             <AText variant="label" color={palette.fg2}>
               {t`Join the server to enter this tournament.`}
@@ -393,12 +444,13 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             {t`Registration is closed.`}
           </AText>
         )}
-        {placesTaken(participants) >= tt.max_participants && open ? <AText variant="small" color={palette.fg2}>{t`All places are taken: new entries join the waiting list.`}</AText> : null}
+        {placesTaken(participants, false) >= tt.max_participants && open ? <AText variant="small" color={palette.fg2}>{t`All places are taken: new entries join the waiting list.`}</AText> : null}
       </View>
     );
   } else {
     const status = labels.participant(entry.status);
     const position = entry.status === "Waitlisted" ? waitlistPosition(participants, entry._id) : undefined;
+    const joined = entry.members.length;
     body = (
       <View style={{ gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -407,7 +459,21 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
           </AText>
           <Pill label={status.label} tone={status.tone} testID="entry-status" />
         </View>
-        {position ? <AText variant="label" color={palette.fg2} testID="entry-waitlist">{t`Number ${position} on the waiting list. You move in when a place frees up.`}</AText> : null}
+        {position ? (
+          <AText variant="label" color={palette.fg2} testID="entry-waitlist">
+            {plural(position, { one: "Number # on the waiting list. You move in when a place frees up.", other: "Number # on the waiting list. You move in when a place frees up." })}
+          </AText>
+        ) : null}
+        {entry.status === "Pending" ? (
+          <AText variant="label" color={palette.fg2} testID="entry-pending">
+            {pendingReason(entry, tt.team_size) === "incomplete"
+              ? plural(tt.team_size - entry.members.length, {
+                  one: "Your team is not complete yet: # more player has to join. Then it takes a place.",
+                  other: "Your team is not complete yet: # more players have to join. Then it takes a place.",
+                })
+              : t`An organiser looks at your entry. You get a place once it is approved.`}
+          </AText>
+        ) : null}
         {entry.status === "Disqualified" && entry.dq_reason ? <NoteBox tone="danger" title={t`Disqualified`}>{entry.dq_reason}</NoteBox> : null}
         {team ? (
           <View style={{ gap: 4 }} testID="entry-team">
@@ -428,7 +494,7 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
               </View>
             ))}
             <AText variant="small" color={palette.fg2}>
-              {t`${entry.members.length} of ${tt.team_size} players`}
+              {plural(tt.team_size, { one: `${joined} of # player`, other: `${joined} of # players` })}
             </AText>
           </View>
         ) : null}
@@ -451,23 +517,28 @@ function EntryCard({ tournament: tt, participants, matches, onBracket }: { tourn
             ))}
           </View>
         ) : null}
-        {tt.status === "CheckIn" && (entry.status === "Registered" || entry.status === "CheckedIn") ? (
+        {tt.status === "CheckIn" && (entry.status === "Registered" || entry.status === "CheckedIn" || entry.status === "Waitlisted") ? (
           <View style={{ gap: 8 }} testID="entry-checkin">
-            <CountdownLine label={entry.status === "CheckedIn" ? t`Starts in` : t`Check-in closes in`} value={countdown(startsIn)} testID="checkin-countdown" />
-            {entry.status === "Registered" && checkinOpen(tt, now) && (captain || !team) ? (
+            <TickingCountdown label={entry.status === "CheckedIn" ? t`Starts in` : t`Check-in closes in`} until={startsAt} testID="checkin-countdown" />
+            {entry.status === "Waitlisted" ? (
+              <AText variant="small" color={palette.fg2} testID="checkin-waitlisted">
+                {entry.checked_in_at ? t`You are checked in on the waiting list: if a place frees up at the start, you can move up.` : t`Check in on the waiting list too: it keeps you ready to move up if a place frees up at the start.`}
+              </AText>
+            ) : null}
+            {(entry.status === "Registered" || (entry.status === "Waitlisted" && !entry.checked_in_at)) && checkinOpen(tt, now) && (captain || !team) ? (
               <Button label={t`Check in`} icon="check-circle" status={busy === "checkin" ? "submitting" : "ready"} testID="checkin" onPress={() => void act("checkin", () => checkIn(client, tt.server, tt._id))} />
             ) : entry.status === "CheckedIn" ? (
               <AText variant="label" color={palette.onlineText}>
                 {t`You are checked in. Good luck!`}
               </AText>
-            ) : (
+            ) : team && !captain && !entry.checked_in_at ? (
               <AText variant="label" color={palette.fg2}>
                 {t`Your captain checks the team in.`}
               </AText>
-            )}
+            ) : null}
           </View>
         ) : null}
-        {tt.status === "Registration" && entry.status !== "Disqualified" ? <CountdownLine label={t`Starts in`} value={countdown(startsIn)} /> : null}
+        {tt.status === "Registration" && entry.status !== "Disqualified" ? <TickingCountdown label={t`Starts in`} until={startsAt} /> : null}
         {next ? (
           <View style={{ gap: 8 }} testID="entry-next-match">
             <AText variant="caption" weight="semibold" color={palette.fg2}>

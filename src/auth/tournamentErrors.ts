@@ -32,6 +32,7 @@ const CONFLICT: Record<string, MessageDescriptor> = {
   veto_over: msg`The map choice is already over.`,
   no_veto: msg`This match has no map choice.`,
   match_in_play: msg`Your team is in a match right now. Swap players between matches.`,
+  already_voted: msg`You have already voted for the MVP. The vote can't be changed.`,
 };
 
 const INELIGIBLE: Record<string, MessageDescriptor> = {
@@ -52,7 +53,10 @@ const INVALID: Record<string, MessageDescriptor> = {
   score: msg`That score can't end this match.`,
   user: msg`That person is not a member of this server.`,
   referees: msg`Too many referees for this server's level.`,
+  "referees:not_a_member": msg`Every referee has to be a member of this server.`,
+  "referees:duplicate": msg`A referee is on the list twice.`,
   commentators: msg`Choose one or two commentators.`,
+  "commentators:not_a_member": msg`Every commentator has to be a member of this server.`,
   reason: msg`Write a reason.`,
   team_name: msg`Give the team a name (up to 32 characters).`,
   accept_rules: msg`Accept the rules to enter.`,
@@ -69,6 +73,7 @@ const INVALID: Record<string, MessageDescriptor> = {
   "match:not_league": msg`Only league and group matches get a time agreed.`,
   "user:yourself": msg`You can't vote for yourself.`,
   "user:not_a_player": msg`Only players of this tournament can be chosen.`,
+  "user:already_voted": msg`You have already voted for the MVP. The vote can't be changed.`,
   out: msg`Only a player of the team other than the captain can sit out.`,
   in: msg`Only one of the team's substitutes can come in.`,
 };
@@ -88,7 +93,7 @@ export function tournamentErrorText(type: string, body: Record<string, unknown>)
     case "CommentaryRoomFull":
       // every live room of the instance is in use: a higher level does not help
       if (body.instance === true) return msg`Zrzur's live rooms are full right now. Try again later.`;
-      return max !== undefined ? msg`The commentary room is full (${max} listeners). Try again in a moment.` : msg`The commentary room is full. Try again in a moment.`;
+      return max !== undefined ? msg`${plural(max, { one: "The commentary room is full (# listener). Try again in a moment.", other: "The commentary room is full (# listeners). Try again in a moment." })}` : msg`The commentary room is full. Try again in a moment.`;
     case "TooManyTournaments":
       return max !== undefined ? msg`${plural(max, { one: "This server already runs # tournament at once, the most it can.", other: "This server already runs # tournaments at once, the most it can." })} Finish or cancel one first.` : msg`This server already runs as many tournaments as it can.`;
     default:

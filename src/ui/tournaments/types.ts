@@ -83,13 +83,15 @@ export type Tournament = {
   waitlist_count?: number;
   /** Discover: the server's level features it (shown first) */
   featured?: boolean;
+  /** what GET /<t> said you are here (TournamentView's flags; kept across gateway updates) */
+  viewer?: { organiser: boolean; referee: boolean };
 };
 
 /** GET /<t>, POST and PATCH answer a tournament with what you may do there */
 export type TournamentView = { tournament: Tournament; registered: number; waitlisted: number; entry?: Participant | null; organiser: boolean; referee: boolean };
 
 /** One row of GET /discover/tournaments */
-export type DiscoverTournament = { tournament: Tournament; server_name: string; server_icon?: TournamentFile | null; registered: number; featured?: boolean };
+export type DiscoverTournament = { tournament: Tournament; server_name: string; server_icon?: TournamentFile | null; registered: number; waitlisted?: number; featured?: boolean };
 
 /**
  * One or two commentators talk in a voice channel, the audience listens and

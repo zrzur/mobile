@@ -11,11 +11,13 @@ import {
   discoverSummary,
   discoverTournaments,
   disqualify,
+  fetchLog,
   fetchMatches,
   fetchParticipants,
   fetchServerTournaments,
   fetchSettings,
   inviteToTeam,
+  profileTournaments,
   register,
   reportScore,
   resolveMatch,
@@ -25,7 +27,7 @@ import {
   setStream,
   withdraw,
 } from "../api";
-import { getMatches, getParticipants, getSettings, getTournament, keepParticipant, resetTournamentStore } from "../store";
+import { getMatches, getParticipants, getSettings, getTournament, keepParticipant, keepTournament, resetTournamentStore } from "../store";
 import { getPerks, resetPerks } from "@/ui/server/perks";
 
 jest.mock("@/client/ClientProvider", () => ({ useClient: () => ({}) }));
@@ -59,11 +61,28 @@ const P = { _id: "P1", tournament: "T1", server: "S1", name: "Falcons", captain:
 const M = { _id: "M1", tournament: "T1", bracket: "Winners", round: 0, position: 0, best_of: 3, status: "Ready", reports: {} };
 
 describe("tournament routes", () => {
-  it("lists a server's tournaments with the query, and keeps them", async () => {
+  it("lists a server's tournaments with the query, 50 a page until an empty page, and keeps them", async () => {
     answers.push({ body: [T] });
     await fetchServerTournaments(client, "S1", { status: "Registration" });
-    expect(calls[0]).toMatchObject({ url: "https://api.test/servers/S1/tournaments?status=Registration", method: "GET" });
+    expect(calls[0]).toMatchObject({ url: "https://api.test/servers/S1/tournaments?status=Registration&limit=50", method: "GET" });
+    expect(calls[1].url).toBe("https://api.test/servers/S1/tournaments?status=Registration&before=T1&limit=50");
+    expect(calls).toHaveLength(2);
     expect(getTournament("T1")?.name).toBe("Cup");
+  });
+
+  it("reads every page of a long list; a newer list drops only what a list brought", async () => {
+    const page = (from: number, n: number) => Array.from({ length: n }, (_, i) => ({ ...T, _id: `T${from + i}` }));
+    answers.push({ body: page(0, 50) }, { body: page(50, 50) }, { body: page(100, 3) }, { body: [] });
+    const all = await fetchServerTournaments(client, "S1");
+    expect(all).toHaveLength(103);
+    expect(calls.map((c) => new URL(c.url).searchParams.get("before"))).toEqual([null, "T49", "T99", "T102"]);
+    // a tournament opened by a link stays when a list does not have it; one the list brought and lost goes
+    keepTournament({ ...T, _id: "linked" } as never);
+    answers.push({ body: page(0, 1) }, { body: [] });
+    await fetchServerTournaments(client, "S1");
+    expect(getTournament("linked")).toBeDefined();
+    expect(getTournament("T5")).toBeUndefined();
+    expect(getTournament("T0")).toBeDefined();
   });
 
   it("also reads a list wrapped in its name", async () => {
@@ -106,11 +125,12 @@ describe("tournament routes", () => {
     expect(calls[0].body).toEqual({ referees: ["u1"] });
   });
 
-  it("registers solo without a body and a team with its name", async () => {
+  it("registers solo with an empty body and a team with its name", async () => {
     answers.push({ body: P }, { body: P });
     await register(client, "S1", "T1");
     await register(client, "S1", "T1", "  Falcons ");
-    expect(calls[0].body).toBeUndefined();
+    // the backend reads a JSON body on every registration: {} when nothing is asked
+    expect(calls[0].body).toEqual({});
     expect(calls[1].body).toEqual({ team_name: "Falcons" });
     expect(getParticipants("T1")[0].name).toBe("Falcons");
   });
@@ -119,7 +139,7 @@ describe("tournament routes", () => {
     keepParticipant(P as never);
     answers.push({}, { body: [] });
     await withdraw(client, "S1", "T1", "P1");
-    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual(["DELETE https://api.test/servers/S1/tournaments/T1/register", "GET https://api.test/servers/S1/tournaments/T1/participants"]);
+    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual(["DELETE https://api.test/servers/S1/tournaments/T1/register", "GET https://api.test/servers/S1/tournaments/T1/participants?limit=100"]);
   });
 
   it("uses the team, check-in and organiser routes", async () => {
@@ -137,17 +157,27 @@ describe("tournament routes", () => {
       "PUT /seeds",
     ]);
     expect(calls[0].body).toEqual({ user: "u2" });
+    // joining a team accepts the rules (shown next to Join)
+    expect(calls[1].body).toEqual({ accept_rules: true });
     expect(calls[3].body).toEqual({ reason: "Cheating" });
     expect(calls[4].body).toEqual({ order: ["P1"] });
     expect(getParticipants("T1")[0]).toMatchObject({ status: "Disqualified", seed: 1 });
   });
 
-  it("pages through participants with after", async () => {
+  it("pages through participants with after until an empty page (a short page is not the end)", async () => {
     const page = Array.from({ length: 100 }, (_, i) => ({ ...P, _id: `P${i}` }));
-    answers.push({ body: page }, { body: [{ ...P, _id: "last" }] });
+    answers.push({ body: page }, { body: [{ ...P, _id: "short" }] }, { body: [{ ...P, _id: "last" }] }, { body: [] });
     const all = await fetchParticipants(client, "S1", "T1");
-    expect(all).toHaveLength(101);
-    expect(calls[1].url).toBe("https://api.test/servers/S1/tournaments/T1/participants?after=P99");
+    expect(all).toHaveLength(102);
+    expect(calls.map((c) => c.url.replace("https://api.test/servers/S1/tournaments/T1/participants", ""))).toEqual(["?limit=100", "?after=P99&limit=100", "?after=short&limit=100", "?after=last&limit=100"]);
+  });
+
+  it("pages the log with before, 100 at a time, and a profile 30 at a time", async () => {
+    answers.push({ body: [] }, { body: { entries: [], trophies: [] } });
+    await fetchLog(client, "S1", "T1", "L9");
+    await profileTournaments(client, "U1", "P3");
+    expect(calls[0].url).toBe("https://api.test/servers/S1/tournaments/T1/log?before=L9&limit=100");
+    expect(calls[1].url).toBe("https://api.test/users/U1/tournaments?after=P3&limit=30");
   });
 
   it("reports, resolves and links a stream", async () => {
@@ -173,13 +203,19 @@ describe("tournament routes", () => {
 });
 
 describe("Discover and settings", () => {
-  it("leaves out the All region, unwraps the rows and reads the summary", async () => {
-    answers.push({ body: [{ tournament: T, server_name: "Falcon House", registered: 9, featured: true }] }, { body: { starting_today: 2, open_registration: 5, live_now: 1 } });
-    await discoverTournaments(client, { region: "All", game: "Chess" });
+  it("leaves out the All region, unwraps {tournaments, next} and reads the summary; the cards stay out of the store", async () => {
+    answers.push({ body: { tournaments: [{ tournament: T, server_name: "Falcon House", registered: 9, waitlisted: 2, featured: true }], next: "C1" } }, { body: { starting_today: 2, open_registration: 5, live_now: 1 } }, { body: { tournaments: [] } });
+    const page = await discoverTournaments(client, { region: "All", game: "Chess" });
     const summary = await discoverSummary(client);
-    expect(calls[0].url).toBe("https://api.test/discover/tournaments?game=Chess");
+    expect(calls[0].url).toBe("https://api.test/discover/tournaments?game=Chess&limit=50");
     expect(summary).toEqual({ starting_today: 2, open_registration: 5, live_now: 1 });
-    expect(getTournament("T1")).toMatchObject({ name: "Cup", server_name: "Falcon House", participant_count: 9, featured: true });
+    expect(page.next).toBe("C1");
+    expect(page.list[0]).toMatchObject({ name: "Cup", server_name: "Falcon House", participant_count: 9, waitlist_count: 2, featured: true, referees: [] });
+    // a stripped public card never replaces the full tournament
+    expect(getTournament("T1")).toBeUndefined();
+    const last = await discoverTournaments(client, { after: "C1" });
+    expect(calls[2].url).toBe("https://api.test/discover/tournaments?after=C1&limit=50");
+    expect(last).toEqual({ list: [], next: undefined });
   });
 
   it("reads and saves a server's settings and keeps its perks", async () => {

@@ -17,7 +17,9 @@ import { LevelBadge } from "@/ui/server/LevelLock";
 import { limitLocked, perkLimit, usePerks } from "@/ui/server/perks";
 import { ConfirmDialog } from "@/ui/settings/parts";
 
-import { changeState, fetchLog, setReferees, setSeeds } from "./api";
+import { isolate } from "@/ui/kit/bidi";
+
+import { changeState, fetchLog, PAGE, setReferees, setSeeds } from "./api";
 import { useTournamentLabels } from "./labels";
 import { moved, seedOrder } from "./logic";
 import { Block, FieldCaption } from "./parts";
@@ -39,7 +41,8 @@ export function nextSteps(t: Pick<Tournament, "status" | "checkin_minutes">): St
     case "CheckIn":
       return ["start", "cancel"];
     case "Running":
-      return ["finish", "cancel"];
+      // it finishes on its own with the last result: by hand it can only be cancelled
+      return ["cancel"];
     default:
       return [];
   }
@@ -66,6 +69,8 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
   const [busy, setBusy] = useState<string>();
   const [error, setError] = useState<string>();
   const [log, setLog] = useState<TournamentLogEntry[] | null>(null);
+  const [logMore, setLogMore] = useState(false);
+  const [logBusy, setLogBusy] = useState(false);
   const [logError, setLogError] = useState<string>();
 
   const seeds = useMemo(() => seedOrder(participants), [participants]);
@@ -89,16 +94,31 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
     open: { label: t`Open registration`, title: t`Open registration now?`, text: t`Members can enter at once. It is announced in the announcement channel.`, danger: false },
     checkin: { label: t`Open check-in`, title: t`Open check-in now?`, text: t`Players confirm they are here. Those who don't before the start lose their place.`, danger: false },
     start: { label: t`Start the tournament`, title: t`Start now?`, text: t`Unchecked entries are dropped, the waiting list fills free places, the bracket is drawn and the first matches open.`, danger: false },
-    finish: { label: t`Finish`, title: t`Finish the tournament?`, text: t`Matches still open stay as they are. The champion is named from the results.`, danger: false },
+    finish: { label: t`Finish`, title: t`Finish the tournament?`, text: t`Every match has to be decided first. The champion is named from the results.`, danger: false },
     cancel: { label: t`Cancel the tournament`, title: t`Cancel the tournament?`, text: t`It stops for everyone and can't be started again. This is logged.`, danger: true },
   };
   const steps = organiser ? nextSteps(tt) : [];
   const canSeed = organiser && (tt.status === "Draft" || tt.status === "Registration" || tt.status === "CheckIn") && seeds.length > 1;
 
-  const loadLog = () => {
+  // newest first, a page at a time: "Show older" asks for the entries before the oldest one shown
+  const loadLog = async (older = false) => {
+    const before = older ? log?.[log.length - 1]?._id : undefined;
+    setLogBusy(true);
     setLogError(undefined);
-    fetchLog(client, tt.server, tt._id).then(setLog, (err) => setLogError(describeError(err)));
+    try {
+      const page = await fetchLog(client, tt.server, tt._id, before);
+      setLog((old) => (older && old ? [...old, ...page.filter((e) => !old.some((o) => o._id === e._id))] : page));
+      setLogMore(page.length >= PAGE.log);
+    } catch (err) {
+      setLogError(describeError(err));
+    } finally {
+      setLogBusy(false);
+    }
   };
+  /** Who decided: a person, or Zrzur itself (empty: on schedule) */
+  const actorName = (actor: string) => (actor ? nameOf(actor, tt.server) : "Zrzur");
+  /** What it was about, in words: an entry's name (a match or an unknown id is left out) */
+  const targetName = (target?: string | null) => (target ? byId.get(target)?.name : undefined);
 
   return (
     <View style={{ gap: 32 }} testID="organise">
@@ -117,8 +137,8 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
               <Button key={step} variant={stepText[step].danger ? "outline" : step === steps[0] ? "primary" : "tonal"} danger={stepText[step].danger} label={stepText[step].label} testID={`state-${step}`} onPress={() => setConfirm(step)} />
             ))}
           </View>
-          <AText variant="small" color={palette.muted}>
-            {t`These steps also happen on their own at the times set in the tournament.`}
+          <AText variant="small" color={palette.muted} testID="organise-steps-note">
+            {tt.status === "Running" ? t`It finishes on its own once the last match is decided.` : t`These steps also happen on their own at the times set in the tournament.`}
           </AText>
         </Block>
       ) : null}
@@ -179,17 +199,22 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
         <Block title={t`Log`}>
           {log ? (
             log.length ? (
+              <View style={{ gap: 8 }}>
               <RowGroup>
                 {log.map((entry, i) => (
                   <ListRow
                     key={entry._id}
                     first={i === 0}
                     icon="clock-counter-clockwise"
-                    title={`${nameOf(entry.actor, tt.server)} · ${entry.action}`}
-                    description={[labels.when(entry.at), entry.reason ?? ""].filter(Boolean).join(" · ")}
+                    title={labels.logAction(entry.action)}
+                    description={[isolate(actorName(entry.actor)), targetName(entry.target) ? isolate(targetName(entry.target)!) : "", labels.when(entry.at), entry.reason ? isolate(entry.reason) : ""].filter(Boolean).join(" · ")}
+                    testID={`log-${entry._id}`}
                   />
                 ))}
               </RowGroup>
+              {logMore ? <Button size="sm" variant="tonal" label={t`Show older`} status={logBusy ? "submitting" : "ready"} testID="log-older" onPress={() => void loadLog(true)} /> : null}
+              {logError ? <NoteBox tone="danger">{logError}</NoteBox> : null}
+              </View>
             ) : (
               <Card>
                 <AText variant="label" color={palette.fg2}>
@@ -202,7 +227,7 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
               <AText variant="small" color={palette.fg2}>
                 {t`Every decision of organisers and referees is kept here.`}
               </AText>
-              <Button size="sm" variant="tonal" icon="list" label={t`Show the log`} testID="log-show" onPress={loadLog} />
+              <Button size="sm" variant="tonal" icon="list" label={t`Show the log`} status={logBusy ? "submitting" : "ready"} testID="log-show" onPress={() => void loadLog()} />
               {logError ? <NoteBox tone="danger">{logError}</NoteBox> : null}
             </View>
           )}

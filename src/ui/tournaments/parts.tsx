@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
@@ -13,7 +14,10 @@ import { AText } from "@/ui/kit/Text";
 import { LevelNote } from "@/ui/server/LevelLock";
 import { lockedByLevel, perkSpan, usePerks } from "@/ui/server/perks";
 
+import { useNow } from "@/ui/events/useNow";
+
 import { useTournamentLabels } from "./labels";
+import { countdown } from "./logic";
 import type { Tournament } from "./types";
 
 /** Open a tournament's page */
@@ -48,7 +52,11 @@ export function GameMark({ size = 40 }: { size?: number }) {
  */
 export function TournamentRow({ tournament: t, first, server, badge, onPress, testID }: { tournament: Tournament; first?: boolean; server?: string; badge?: ReactNode; onPress?: () => void; testID?: string }) {
   const labels = useTournamentLabels();
-  const parts = [t.game?.name, labels.format(t.format), labels.when(t.starts_at)].filter(Boolean);
+  // Discover's answer counts the entries: places taken, and the waiting list
+  const taken = t.participant_count;
+  const places = typeof taken === "number" ? plural(t.max_participants, { one: `${taken} of # place`, other: `${taken} of # places` }) : "";
+  const waiting = t.waitlist_count ? plural(t.waitlist_count, { one: "# on the waiting list", other: "# on the waiting list" }) : "";
+  const parts = [t.game?.name, labels.format(t.format), labels.when(t.starts_at), places, waiting].filter(Boolean);
   if (server) parts.unshift(server);
   return (
     <ListRow
@@ -79,7 +87,14 @@ export function ArchivedNote({ tournament: tt, testID = "tournament-archived" }:
   const days = perkSpan(perks, "tournament_history_days");
   return (
     <View testID={testID} style={{ gap: 8 }}>
-      <NoteBox tone="info">{days ? t`This tournament ended more than ${days} days ago. Only its summary, standings and trophies are kept.` : t`Only the summary, standings and trophies of this tournament are kept.`}</NoteBox>
+      <NoteBox tone="info">
+        {days
+          ? plural(days, {
+              one: "This tournament ended more than # day ago. Only its summary, standings and trophies are kept.",
+              other: "This tournament ended more than # days ago. Only its summary, standings and trophies are kept.",
+            })
+          : t`Only the summary, standings and trophies of this tournament are kept.`}
+      </NoteBox>
       {lockedByLevel(perks) ? <LevelNote testID={`${testID}-level`} text={t`A Level 3 server keeps the whole history: matches, log and votes.`} /> : null}
     </View>
   );
@@ -136,6 +151,12 @@ export function FieldCaption({ children, hint }: { children: string; hint?: stri
 }
 
 /** "Starts in 01:02:03": the live countdown line */
+/** A countdown to `until` that ticks by itself (only this line draws again each second) */
+export function TickingCountdown({ label, until, testID }: { label: string; until: number; testID?: string }) {
+  const now = useNow(1000);
+  return <CountdownLine label={label} value={countdown(until - now)} testID={testID} />;
+}
+
 export function CountdownLine({ label, value, testID }: { label: string; value: string; testID?: string }) {
   const { palette } = useTheme();
   const { t } = useLingui();
