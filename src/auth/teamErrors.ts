@@ -1,6 +1,8 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import { humanFileSize } from "@/chat/limits";
+
 /**
  * Team errors (proposal 0008; backend revolt_result::ErrorType): the same
  * sentences as the web app's i18n/errors.tsx. Anything not named here falls
@@ -40,6 +42,11 @@ export function teamErrorText(type: string, body: Record<string, unknown>): Mess
       return msg`Another team already has this name or tag.`;
     case "TooManyTeams":
       return max ? msg`You can be in up to ${max} teams.` : msg`You're in as many teams as you can be.`;
+    case "TeamLogoTooLarge": {
+      // the backend names the free cap in bytes (team_logo_size)
+      const size = max ? humanFileSize(max) : undefined;
+      return size ? msg`This logo is too large. A team logo can be at most ${size}.` : msg`This logo is too large.`;
+    }
     case "TeamFull":
       return max ? msg`This team is full: it has ${max} members.` : msg`This team is full.`;
     case "TeamRoleRequired":

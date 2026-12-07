@@ -21,6 +21,19 @@ export const normaliseTag = (value: string) => value.replace(/\s+/g, "").toUpper
 /** How many members the team may have now */
 export const memberCap = (team?: Pick<Team, "perks">) => team?.perks?.team_members ?? FREE.members;
 
+/**
+ * The largest logo the team may upload, in bytes, from `perks.team_logo_size`
+ * (free 1 MB). Undefined when the server does not say, or says 0 (no limit
+ * beyond the upload limit): then only the server decides, as before.
+ */
+export function logoSizeCap(team?: Pick<Team, "perks">): number | undefined {
+  const max = team?.perks?.team_logo_size;
+  return typeof max === "number" && Number.isFinite(max) && max > 0 ? max : undefined;
+}
+
+/** Whether a picked logo is over the cap (an unknown size passes; the server checks it) */
+export const logoTooLarge = (size: number | undefined, cap: number | undefined) => cap !== undefined && size !== undefined && size > cap;
+
 /** Whether the captain's Plus counts for the team now */
 export const teamHasPlus = (team?: Pick<Team, "perks">) => !!team?.perks?.plus;
 

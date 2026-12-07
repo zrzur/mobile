@@ -8447,6 +8447,10 @@ msgstr "Laternen"
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "Große Bilder warten auf ein Tippen. Kleine laden wie gewohnt."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "Größere Logos mit Feather"
+
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
 msgstr "Laserflug"
@@ -17278,6 +17282,18 @@ msgstr "Dieser Link funktioniert nicht mehr"
 #: src/ui/search/PinsList.tsx
 msgid "This list couldn't be loaded"
 msgstr "Diese Liste konnte nicht geladen werden"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "Dieses Logo ist {size} groß. Ein Teamlogo darf höchstens {max} groß sein."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "Dieses Logo ist zu groß."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "Dieses Logo ist zu groß. Ein Teamlogo darf höchstens {size} groß sein."
 
 #: src/auth/errorText.ts
 msgid "This message is already pinned."

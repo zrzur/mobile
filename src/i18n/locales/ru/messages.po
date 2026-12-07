@@ -8447,6 +8447,10 @@ msgstr "Фонарики"
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "Большие изображения ждут нажатия. Маленькие загружаются как обычно."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "Логотипы побольше с Feather"
+
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
 msgstr "Лазерный забег"
@@ -17278,6 +17282,18 @@ msgstr "Эта ссылка больше не работает"
 #: src/ui/search/PinsList.tsx
 msgid "This list couldn't be loaded"
 msgstr "Не удалось загрузить этот список"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "Этот логотип весит {size}. Логотип команды может весить не больше {max}."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "Этот логотип слишком большой."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "Этот логотип слишком большой. Логотип команды может весить не больше {size}."
 
 #: src/auth/errorText.ts
 msgid "This message is already pinned."

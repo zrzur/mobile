@@ -4,7 +4,10 @@ import { act, fireEvent, render } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 
 import { DiscoverTeams, recruitingOrder } from "../DiscoverTeams";
-import { createBody, draftProblem, editChanges, lookDraftOf, memberActions, normaliseTag, sortMembers, TAG_PATTERN, teamOf } from "../logic";
+import { AuthError } from "@/auth/flow";
+import { teamErrorText } from "@/auth/teamErrors";
+
+import { createBody, draftProblem, editChanges, logoSizeCap, logoTooLarge, lookDraftOf, memberActions, normaliseTag, sortMembers, TAG_PATTERN, teamOf } from "../logic";
 import { MyTeamsScreen } from "../MyTeamsScreen";
 import { attachTeams, noteUser, readTeamEvent, resetTeams, shownTeamOf } from "../store";
 import { TeamCreateScreen, TeamEditScreen } from "../TeamCreateScreen";
@@ -54,7 +57,9 @@ jest.mock("@/ui/profile/ReportFlow", () => {
   const { Text } = jest.requireActual("react-native");
   return { ReportSheet: (p: { spec: unknown }) => (p.spec ? <Text>report-open</Text> : null) };
 });
-jest.mock("expo-image-picker", () => ({ launchImageLibraryAsync: jest.fn(async () => ({ canceled: true })) }));
+jest.mock("expo-image-picker", () => ({ launchImageLibraryAsync: jest.fn(async (): Promise<unknown> => ({ canceled: true })) }));
+const mockPicker = jest.requireMock<{ launchImageLibraryAsync: jest.Mock }>("expo-image-picker").launchImageLibraryAsync;
+const picked = (fileSize?: number) => ({ canceled: false, assets: [{ uri: "file:///logo.png", fileName: "logo.png", mimeType: "image/png", fileSize }] });
 jest.mock("@/ui/settings/parts", () => {
   const { Pressable, Text, View } = jest.requireActual("react-native");
   return {
@@ -478,6 +483,84 @@ describe("editing a team", () => {
       tag_colour: "#55DCC8",
       recruiting: { open: true, note: "Need a keeper", questions: ["Which position?", "Your rank?"] },
     });
+  });
+});
+
+describe("the logo size (server cost)", () => {
+  const MB = 1024 * 1024;
+  it("reads team_logo_size defensively: missing or 0 leaves it to the server", () => {
+    expect(logoSizeCap(TEAM({ perks: { plus: false, team_logo_size: MB } }))).toBe(MB);
+    expect(logoSizeCap(TEAM({ perks: { plus: false } }))).toBeUndefined();
+    expect(logoSizeCap(TEAM({ perks: { plus: true, team_logo_size: 0 } }))).toBeUndefined();
+    expect(logoSizeCap(undefined)).toBeUndefined();
+    expect(logoTooLarge(MB + 1, MB)).toBe(true);
+    expect(logoTooLarge(MB, MB)).toBe(false);
+    expect(logoTooLarge(undefined, MB)).toBe(false);
+    expect(logoTooLarge(50 * MB, undefined)).toBe(false);
+  });
+
+  it("names the limit in the server's error", () => {
+    const text = teamErrorText("TeamLogoTooLarge", { max: MB, plus_max: 8 * MB });
+    expect(text && i18n._(text)).toBe("This logo is too large. A team logo can be at most 1 MB.");
+    const bare = teamErrorText("TeamLogoTooLarge", {});
+    expect(bare && i18n._(bare)).toBe("This logo is too large.");
+  });
+
+  it("refuses a logo over the cap before it uploads, with the Feather hint", async () => {
+    mockApi.fetchTeam.mockImplementation(async () => TEAM({ perks: { plus: false, team_logo_size: MB } }));
+    mockPicker.mockResolvedValueOnce(picked(3 * MB));
+    const view = await render(wrap(<TeamEditScreen teamId="T1" />));
+    await settle();
+    await fireEvent.press(view.getByTestId("team-edit-logo"));
+    await settle();
+    expect(view.getByText("This logo is 3 MB. A team logo can be at most 1 MB.")).toBeTruthy();
+    expect(view.getByTestId("team-edit-logo-feather-hint")).toBeTruthy();
+    await fireEvent.press(view.getByTestId("team-edit-save"));
+    await settle();
+    expect(mockApi.uploadTeamFile).not.toHaveBeenCalled();
+  });
+
+  it("uploads a logo under the cap, without the size it read", async () => {
+    mockApi.fetchTeam.mockImplementation(async () => TEAM({ perks: { plus: false, team_logo_size: MB } }));
+    mockPicker.mockResolvedValueOnce(picked(200 * 1024));
+    const view = await render(wrap(<TeamEditScreen teamId="T1" />));
+    await settle();
+    await fireEvent.press(view.getByTestId("team-edit-logo"));
+    await settle();
+    expect(view.queryByTestId("team-edit-logo-refused")).toBeNull();
+    await fireEvent.press(view.getByTestId("team-edit-save"));
+    await settle();
+    expect(mockApi.uploadTeamFile).toHaveBeenCalledWith(mockClient, "icons", { uri: "file:///logo.png", name: "logo.png", type: "image/png" });
+    expect(mockApi.editTeam).toHaveBeenCalledWith(mockClient, "T1", { logo: "FILE" });
+  });
+
+  it("without team_logo_size, behaves as before and shows the server's refusal", async () => {
+    mockPicker.mockResolvedValueOnce(picked(3 * MB));
+    mockApi.editTeam.mockImplementationOnce(async () => {
+      throw new AuthError("Unknown", "too large", { type: "TeamLogoTooLarge", body: { type: "TeamLogoTooLarge", max: MB, plus_max: 8 * MB } });
+    });
+    const view = await render(wrap(<TeamEditScreen teamId="T1" />));
+    await settle();
+    await fireEvent.press(view.getByTestId("team-edit-logo"));
+    await settle();
+    expect(view.queryByTestId("team-edit-logo-refused")).toBeNull();
+    await fireEvent.press(view.getByTestId("team-edit-save"));
+    await settle();
+    expect(mockApi.uploadTeamFile).toHaveBeenCalled();
+    expect(view.getByText("This logo is too large. A team logo can be at most 1 MB.")).toBeTruthy();
+    expect(view.getByTestId("team-edit-logo-feather-hint")).toBeTruthy();
+    expect(mockRouter.back).not.toHaveBeenCalled();
+  });
+
+  it("a captain with Feather sees no Feather hint", async () => {
+    mockApi.fetchTeam.mockImplementation(async () => TEAM({ perks: { plus: true, team_banner: true, team_logo_size: 8 * MB } }));
+    mockPicker.mockResolvedValueOnce(picked(9 * MB));
+    const view = await render(wrap(<TeamEditScreen teamId="T1" />));
+    await settle();
+    await fireEvent.press(view.getByTestId("team-edit-logo"));
+    await settle();
+    expect(view.getByText("This logo is 9 MB. A team logo can be at most 8 MB.")).toBeTruthy();
+    expect(view.queryByTestId("team-edit-logo-feather-hint")).toBeNull();
   });
 });
 

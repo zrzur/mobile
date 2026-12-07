@@ -118,5 +118,37 @@
     "fr": "Aucune invitation en attente.",
     "ru": "Нет ожидающих приглашений.",
     "zh-Hans": "没有待处理的邀请。"
+  },
+  "This logo is too large. A team logo can be at most {size}.": {
+    "ar": "هذا الشعار كبير جدًا. يمكن أن يكون حجم شعار الفريق {size} على الأكثر.",
+    "de": "Dieses Logo ist zu groß. Ein Teamlogo darf höchstens {size} groß sein.",
+    "es": "Este logo es demasiado grande. El logo de un equipo puede ocupar como máximo {size}.",
+    "fr": "Ce logo est trop lourd. Le logo d'une équipe peut faire au plus {size}.",
+    "ru": "Этот логотип слишком большой. Логотип команды может весить не больше {size}.",
+    "zh-Hans": "此标志过大。队伍标志最大为 {size}。"
+  },
+  "This logo is too large.": {
+    "ar": "هذا الشعار كبير جدًا.",
+    "de": "Dieses Logo ist zu groß.",
+    "es": "Este logo es demasiado grande.",
+    "fr": "Ce logo est trop lourd.",
+    "ru": "Этот логотип слишком большой.",
+    "zh-Hans": "此标志过大。"
+  },
+  "This logo is {size}. A team logo can be at most {max}.": {
+    "ar": "حجم هذا الشعار {size}. يمكن أن يكون حجم شعار الفريق {max} على الأكثر.",
+    "de": "Dieses Logo ist {size} groß. Ein Teamlogo darf höchstens {max} groß sein.",
+    "es": "Este logo ocupa {size}. El logo de un equipo puede ocupar como máximo {max}.",
+    "fr": "Ce logo fait {size}. Le logo d'une équipe peut faire au plus {max}.",
+    "ru": "Этот логотип весит {size}. Логотип команды может весить не больше {max}.",
+    "zh-Hans": "此标志大小为 {size}。队伍标志最大为 {max}。"
+  },
+  "Larger logos with Feather": {
+    "ar": "شعارات أكبر مع ريشة",
+    "de": "Größere Logos mit Feather",
+    "es": "Logos más grandes con Feather",
+    "fr": "Logos plus lourds avec Feather",
+    "ru": "Логотипы побольше с Feather",
+    "zh-Hans": "使用 Feather 可上传更大的标志"
   }
 }

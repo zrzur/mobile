@@ -8447,6 +8447,10 @@ msgstr "فوانيس"
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "الصور الكبيرة تنتظر ضغطة منك. الصور الصغيرة تُحمَّل كالمعتاد."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "شعارات أكبر مع ريشة"
+
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
 msgstr "سباق الليزر"
@@ -17278,6 +17282,18 @@ msgstr "هذا الرابط لم يعد يعمل"
 #: src/ui/search/PinsList.tsx
 msgid "This list couldn't be loaded"
 msgstr "تعذّر تحميل هذه القائمة"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "حجم هذا الشعار {size}. يمكن أن يكون حجم شعار الفريق {max} على الأكثر."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "هذا الشعار كبير جدًا."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "هذا الشعار كبير جدًا. يمكن أن يكون حجم شعار الفريق {size} على الأكثر."
 
 #: src/auth/errorText.ts
 msgid "This message is already pinned."

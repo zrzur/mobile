@@ -8447,6 +8447,10 @@ msgstr "灯笼"
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "大图需点按后才会加载，小图照常加载。"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "使用 Feather 可上传更大的标志"
+
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
 msgstr "激光冲刺"
@@ -17278,6 +17282,18 @@ msgstr "此链接已失效"
 #: src/ui/search/PinsList.tsx
 msgid "This list couldn't be loaded"
 msgstr "无法加载此列表"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "此标志大小为 {size}。队伍标志最大为 {max}。"
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "此标志过大。"
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "此标志过大。队伍标志最大为 {size}。"
 
 #: src/auth/errorText.ts
 msgid "This message is already pinned."

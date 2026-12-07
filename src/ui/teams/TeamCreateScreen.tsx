@@ -7,6 +7,8 @@ import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
+import { toAuthError } from "@/auth/flow";
+import { humanFileSize } from "@/chat/limits";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -23,20 +25,23 @@ import { ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { createTeam, editTeam, fetchTeam, uploadTeamFile } from "./api";
 import { useTeamLabels } from "./labels";
-import { FREE, LANGUAGES, LIMITS, PLUS, REGIONS, TAG_COLOURS, draftProblem, editChanges, fileUrl, lookDraftOf, normaliseTag } from "./logic";
+import { FREE, LANGUAGES, LIMITS, PLUS, REGIONS, TAG_COLOURS, draftProblem, editChanges, fileUrl, logoSizeCap, logoTooLarge, lookDraftOf, normaliseTag, teamHasPlus } from "./logic";
 import { Block, FeatherHint } from "./parts";
 import { TeamTag } from "./TeamTag";
 import type { Team, TeamDraft, TeamDraftProblem, TeamLookDraft } from "./types";
 
-type Picked = { uri: string; name: string; type: string };
+type Picked = { uri: string; name: string; type: string; size?: number };
 
 /** A picture from the library, cropped as the server's own (Overview) */
 async function pick(aspect: [number, number]): Promise<Picked | undefined> {
   const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], allowsEditing: true, aspect, quality: 0.92 });
   if (result.canceled) return undefined;
   const a = result.assets[0];
-  return { uri: a.uri, name: a.fileName ?? "image.jpg", type: a.mimeType ?? "image/jpeg" };
+  return { uri: a.uri, name: a.fileName ?? "image.jpg", type: a.mimeType ?? "image/jpeg", size: a.fileSize };
 }
+
+/** What uploads: the picked file without the size we read */
+const fileOf = ({ uri, name, type }: Picked) => ({ uri, name, type });
 
 /** A caption over chips */
 function Caption({ children, hint }: { children: string; hint?: string }) {
@@ -118,6 +123,8 @@ function Fields({ team, media, inset }: { team?: Team; media?: string; inset: nu
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
+  // a logo refused for its size (before upload, or by the server), and whether Feather allows a larger one
+  const [logoRefused, setLogoRefused] = useState<{ text: string; feather: boolean }>();
   const set = <K extends keyof TeamDraft>(key: K, value: TeamDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const setL = <K extends keyof TeamLookDraft>(key: K, value: TeamLookDraft[K]) => setLook((d) => ({ ...d, [key]: value }));
   const problem = draftProblem(draft);
@@ -125,6 +132,20 @@ function Fields({ team, media, inset }: { team?: Team; media?: string; inset: nu
   // the captain's Feather raises these; the server's perks say what holds now
   const paidLooks = !!team?.perks?.team_banner;
   const maxQuestions = team?.perks?.team_questions ?? FREE.questions;
+  const logoCap = logoSizeCap(team);
+
+  const pickLogo = async () => {
+    const picked = await pick([1, 1]);
+    if (!picked) return;
+    if (logoCap !== undefined && logoTooLarge(picked.size, logoCap)) {
+      const size = humanFileSize(picked.size ?? 0);
+      const max = humanFileSize(logoCap);
+      setLogoRefused({ text: t`This logo is ${size}. A team logo can be at most ${max}.`, feather: !teamHasPlus(team) });
+      return;
+    }
+    setLogoRefused(undefined);
+    setL("logo", picked);
+  };
 
   const addGame = () => {
     const name = game.trim().slice(0, LIMITS.game);
@@ -138,6 +159,7 @@ function Fields({ team, media, inset }: { team?: Team; media?: string; inset: nu
     if (problem) return;
     setBusy(true);
     setError(undefined);
+    setLogoRefused(undefined);
     try {
       if (!team) {
         const made = await createTeam(client, draft);
@@ -145,12 +167,18 @@ function Fields({ team, media, inset }: { team?: Team; media?: string; inset: nu
         return;
       }
       const uploads: { logo?: string; banner?: string } = {};
-      if (look.logo && look.logo !== "remove") uploads.logo = await uploadTeamFile(client, "icons", look.logo);
-      if (look.banner && look.banner !== "remove") uploads.banner = await uploadTeamFile(client, "banners", look.banner);
+      if (look.logo && look.logo !== "remove") uploads.logo = await uploadTeamFile(client, "icons", fileOf(look.logo));
+      if (look.banner && look.banner !== "remove") uploads.banner = await uploadTeamFile(client, "banners", fileOf(look.banner));
       await editTeam(client, team._id, editChanges(team, draft, look, uploads));
       router.back();
     } catch (err) {
-      setError(describeError(err));
+      const failed = toAuthError(err);
+      if (failed.type === "TeamLogoTooLarge") {
+        // the server refused the logo for its size: drop it and say why next to it
+        const plusMax = failed.body.plus_max;
+        setLogoRefused({ text: describeError(err), feather: typeof plusMax === "number" && !teamHasPlus(team) });
+        setL("logo", undefined);
+      } else setError(describeError(err));
     } finally {
       setBusy(false);
     }
@@ -189,9 +217,15 @@ function Fields({ team, media, inset }: { team?: Team; media?: string; inset: nu
           <Block title={t`Pictures`} testID="team-edit-pictures">
             <View style={{ flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
               <Avatar url={logoUrl} name={draft.name} size={56} square />
-              <Button size="sm" variant="tonal" icon="image" label={t`Upload logo`} testID="team-edit-logo" onPress={() => void pick([1, 1]).then((p) => p && setL("logo", p))} />
+              <Button size="sm" variant="tonal" icon="image" label={t`Upload logo`} testID="team-edit-logo" onPress={() => void pickLogo()} />
               {logoUrl ? <Button size="sm" variant="text" label={t`Remove`} testID="team-edit-logo-remove" onPress={() => setL("logo", "remove")} /> : null}
             </View>
+            {logoRefused ? (
+              <View style={{ gap: 4 }} testID="team-edit-logo-refused">
+                <NoteBox tone="danger">{logoRefused.text}</NoteBox>
+                {logoRefused.feather ? <FeatherHint label={t`Larger logos with Feather`} testID="team-edit-logo-feather-hint" /> : null}
+              </View>
+            ) : null}
             <Caption hint={paidLooks ? t`A still picture.` : undefined}>{t`Team banner`}</Caption>
             {paidLooks ? (
               <View style={{ gap: 8 }}>

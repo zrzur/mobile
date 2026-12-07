@@ -14,6 +14,8 @@ export type TeamPerks = {
   team_cocaptains?: number;
   team_banner?: boolean;
   team_animated_logo?: boolean;
+  /** The largest logo in bytes (0 = only the upload limit) */
+  team_logo_size?: number;
   team_questions?: number;
   team_featured?: boolean;
   teams_per_user?: number;
@@ -92,7 +94,7 @@ export type TeamDraft = {
 export type TeamDraftProblem = "name" | "tag" | "description" | "games";
 
 /** A picture picked from the library, or "remove" to clear the one there */
-export type PickedPicture = { uri: string; name: string; type: string } | "remove";
+export type PickedPicture = { uri: string; name: string; type: string; size?: number } | "remove";
 
 /** The edit form's looks and recruiting */
 export type TeamLookDraft = {
