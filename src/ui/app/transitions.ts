@@ -66,6 +66,7 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   saved: "modal",
   reminders: "modal",
   "team-new": "modal",
+  "team-edit/[id]": "modal",
   find: "modal",
 };
 
