@@ -19097,7 +19097,7 @@ msgstr "Попробуйте другое слово или откройте к�
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"
-msgstr "Время ожидания истекло"
+msgstr "Повторить"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Try again later, or look at similar communities."
