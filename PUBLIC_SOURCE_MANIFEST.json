@@ -5836,8 +5836,8 @@
     },
     {
       "path": "src/ui/tournaments/__tests__/extras.test.ts",
-      "sha256": "1aee3b9bbc3461b535e345536cc0550e6829856ae9f12986763ee26e6431c5f1",
-      "bytes": 10838,
+      "sha256": "e6d132000aae0a08b8106cb989307043c9c74392a21e3e98ebf30bf18e5a2330",
+      "bytes": 11860,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -5896,8 +5896,8 @@
     },
     {
       "path": "src/ui/tournaments/store.ts",
-      "sha256": "7d09503fea9e409d56448a0393ede14185cc128011a286c3f6a78576ce70c22d",
-      "bytes": 14226,
+      "sha256": "13a33685a42e3193ae5bfd70efde0bd470323c37408360f4040f903a3390ddcb",
+      "bytes": 14671,
       "category": "product-source-or-build-manifest"
     },
     {
