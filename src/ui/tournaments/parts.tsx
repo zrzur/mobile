@@ -8,7 +8,10 @@ import { radius } from "@/theme/tokens";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ListRow } from "@/ui/kit/ListRow";
 import { Pill } from "@/ui/kit/Pill";
+import { NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
+import { LevelNote } from "@/ui/server/LevelLock";
+import { lockedByLevel, perkSpan, usePerks } from "@/ui/server/perks";
 
 import { useTournamentLabels } from "./labels";
 import type { Tournament } from "./types";
@@ -65,6 +68,23 @@ export function TournamentRow({ tournament: t, first, server, badge, onPress, te
 }
 
 /** A titled block of a tournament page */
+/**
+ * An archived tournament (`archived`, proposal 0007 "Server cost"): past the
+ * server's history days only its summary, standings and trophies are kept.
+ * A server below Level 3 sees what keeps the whole history.
+ */
+export function ArchivedNote({ tournament: tt, testID = "tournament-archived" }: { tournament: Tournament; testID?: string }) {
+  const { t } = useLingui();
+  const perks = usePerks(tt.server);
+  const days = perkSpan(perks, "tournament_history_days");
+  return (
+    <View testID={testID} style={{ gap: 8 }}>
+      <NoteBox tone="info">{days ? t`This tournament ended more than ${days} days ago. Only its summary, standings and trophies are kept.` : t`Only the summary, standings and trophies of this tournament are kept.`}</NoteBox>
+      {lockedByLevel(perks) ? <LevelNote testID={`${testID}-level`} text={t`A Level 3 server keeps the whole history: matches, log and votes.`} /> : null}
+    </View>
+  );
+}
+
 export function Block({ title, aside, children, testID }: { title?: string; aside?: ReactNode; children: ReactNode; testID?: string }) {
   const { palette } = useTheme();
   return (

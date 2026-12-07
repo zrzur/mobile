@@ -15,7 +15,7 @@ import { EmptyState, NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
 
 import { discoverSummary, discoverTournaments, type DiscoverTournamentQuery } from "./api";
-import { commentaryLive } from "./Commentary";
+import { commentaryOnAir } from "./Commentary";
 import { useTournamentLabels } from "./labels";
 import { REGIONS } from "./logic";
 import { TournamentRow } from "./parts";
@@ -150,7 +150,7 @@ export function DiscoverTournaments() {
               first={i === 0}
               tournament={x}
               server={x.server_name}
-              badge={commentaryLive(x) ? <Pill label={t`Live commentary`} tone="danger" testID={`discover-tournament-commentary-${x._id}`} /> : x.featured ? <Pill label={t`Featured`} tone="accent" dot={false} /> : undefined}
+              badge={commentaryOnAir(x) ? <Pill label={t`Live commentary`} tone="danger" testID={`discover-tournament-commentary-${x._id}`} /> : x.featured ? <Pill label={t`Featured`} tone="accent" dot={false} /> : undefined}
               testID={`discover-tournament-${x._id}`}
             />
           ))}

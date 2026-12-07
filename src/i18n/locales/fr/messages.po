@@ -550,6 +550,10 @@ msgstr "{mentions, plural, one {# mention} other {# mentions}}"
 msgid "{min} min left"
 msgstr "{min} min restantes"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}"
+msgstr "{minutes, plural, one {La diffusion se termine dans # minute. Sur un serveur de niveau 3, elle n'a pas de limite de durée.} other {La diffusion se termine dans # minutes. Sur un serveur de niveau 3, elle n'a pas de limite de durée.}}"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, one {# jour} other {# jours}}"
@@ -1060,6 +1064,10 @@ msgstr "Un forum peut avoir au maximum {MAX_TAGS} étiquettes."
 msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
 msgstr "Un cadre autour de ton avatar, créé par les créateurs de Zrzur. Tous sont gratuits."
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "A free broadcast closes after its time on air. On a Level 3 server it has no time limit."
+msgstr "Une diffusion gratuite se ferme à la fin de son temps d'antenne. Sur un serveur de niveau 3, elle n'a pas de limite de durée."
+
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
 msgstr "un ami"
@@ -1076,6 +1084,10 @@ msgstr "Une galaxie autour de toi."
 #: src/ui/settings/user/Profile.tsx
 msgid "A GIF or animated WebP plays."
 msgstr "Un GIF ou un WebP animé est lu."
+
+#: src/ui/tournaments/parts.tsx
+msgid "A Level 3 server keeps the whole history: matches, log and votes."
+msgstr "Un serveur de niveau 3 garde tout l'historique : matchs, journal et votes."
 
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "A match has a winner: the scores can't be equal."
@@ -11861,10 +11873,25 @@ msgstr "Activé"
 msgid "On a day"
 msgstr "Un jour précis"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "On a Level 3 server up to {most} people can listen at once."
+msgstr "Sur un serveur de niveau 3, jusqu'à {most} personnes peuvent écouter en même temps."
+
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/discover/BotDetail.tsx
 msgid "On a server the bot gets:"
 msgstr "Sur un serveur, le bot obtient :"
+
+#. placeholder {0}: countdown(now - air.since)
+#: src/ui/tournaments/Commentary.tsx
+msgid "On air {0}"
+msgstr "À l'antenne {0}"
+
+#. placeholder {0}: countdown(now - air.since)
+#. placeholder {1}: countdown(air.closesAt - now)
+#: src/ui/tournaments/Commentary.tsx
+msgid "On air {0} · {1} left"
+msgstr "À l'antenne {0} · encore {1}"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -12119,6 +12146,10 @@ msgstr "Seules les personnes que tu acceptes voient le salon."
 msgid "Only the roles you let in below can see it."
 msgstr "Seuls les rôles que tu autorises ci-dessous peuvent la voir."
 
+#: src/ui/tournaments/parts.tsx
+msgid "Only the summary, standings and trophies of this tournament are kept."
+msgstr "De ce tournoi, seuls le résumé, le classement et les trophées sont conservés."
+
 #: src/auth/tournamentErrors.ts
 msgid "Only the team's captain can do that."
 msgstr "Seul le capitaine de l'équipe peut faire ça."
@@ -12209,6 +12240,10 @@ msgstr "Ouvrir {0}"
 #: src/ui/settings/server/Tickets.tsx
 msgid "Open a ticket"
 msgstr "Ouvrir un ticket"
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "Open again"
+msgstr "Rouvrir"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ServerPanel.tsx
@@ -17480,6 +17515,10 @@ msgstr "Les bots de ce serveur."
 msgid "The bracket is drawn at the start"
 msgstr "L'arbre est tiré au sort au début"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "The broadcast ended"
+msgstr "La diffusion est terminée"
+
 #: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "The camera could not be opened. Check that Zrzur may use it and that no other app holds it."
 msgstr "Impossible d'ouvrir la caméra. Vérifie que Zrzur peut l'utiliser et qu'aucune autre app ne l'occupe."
@@ -17821,6 +17860,10 @@ msgstr "Les rôles qui voient les tickets et y répondent."
 #: src/ui/events/EventEditor.tsx
 msgid "The roles you choose, and the organisers."
 msgstr "Les rôles que tu choisis, et les organisateurs."
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "The room closed after its time on air."
+msgstr "Le salon s'est fermé à la fin de son temps d'antenne."
 
 #: src/ui/tournaments/Commentary.tsx
 msgid "The room is full ({max} listeners). Try again in a moment."
@@ -18683,6 +18726,10 @@ msgstr "Cela relie ton compte {name} à ton compte Zrzur."
 #: src/ui/settings/user/Connections.tsx
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "cela relie ton compte Steam à ton compte Zrzur. Les jours de déblocage montrent quand tu as joué."
+
+#: src/ui/tournaments/parts.tsx
+msgid "This tournament ended more than {days} days ago. Only its summary, standings and trophies are kept."
+msgstr "Ce tournoi s'est terminé il y a plus de {days} jours. Seuls le résumé, le classement et les trophées sont conservés."
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "This tournament is not there any more, or you can't see it."

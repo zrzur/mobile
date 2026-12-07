@@ -18,6 +18,7 @@ import {
   keepParticipants,
   keepServerList,
   keepSettings,
+  keepStandings,
   keepTournament,
   getParticipants,
   patchParticipant,
@@ -182,6 +183,11 @@ export async function setCommentaryMatch(client: Client, server: string, id: str
   return keptTournament(client, server, id, await request(client, "POST", `${one(server, id)}/commentary/match`, {}, { match }));
 }
 
+/** Open the commentary room again after the time limit closed it (organisers, referees, commentators) */
+export async function openCommentary(client: Client, server: string, id: string): Promise<Tournament> {
+  return keptTournament(client, server, id, await request(client, "POST", `${one(server, id)}/commentary/open`));
+}
+
 export async function fetchLog(client: Client, server: string, id: string): Promise<TournamentLogEntry[]> {
   return listOf<TournamentLogEntry>(await request(client, "GET", `${one(server, id)}/log`), "log");
 }
@@ -331,8 +337,11 @@ export async function setSeeds(client: Client, server: string, id: string, order
 // ----- matches -----------------------------------------------------------------
 
 export async function fetchMatches(client: Client, server: string, id: string): Promise<Match[]> {
-  const list = listOf<Match>(await request(client, "GET", `${one(server, id)}/matches`), "matches").map((m) => ({ ...m, tournament: m.tournament ?? id }));
+  const answer = await request<unknown>(client, "GET", `${one(server, id)}/matches`);
+  const list = listOf<Match>(answer, "matches").map((m) => ({ ...m, tournament: m.tournament ?? id }));
   keepMatches(id, list);
+  // the final table (league and group play), which an archived tournament keeps
+  if (answer && typeof answer === "object" && !Array.isArray(answer)) keepStandings(id, (answer as { standings?: unknown }).standings);
   return list;
 }
 

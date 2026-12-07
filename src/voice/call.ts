@@ -20,7 +20,7 @@ import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
 import { followScreenShare } from "@/ui/settings/user/localPrefs";
 
-import { screenScale, videoPixelLimit } from "./videoLimits";
+import { type ScreenQuality, screenQualityOf, screenScale, screenShareSpec, videoPixelLimit } from "./videoLimits";
 
 import {
   allowedVoiceUrl,
@@ -141,7 +141,8 @@ function patch(change: Partial<CallSnapshot>) {
   callStore.set((s) => ({ ...s, ...change }));
 }
 
-type Auth = { url: string; token: string };
+/** A join answer; `screen_quality` only for a tournament commentator in the commentary room */
+type Auth = { url: string; token: string; screen_quality?: unknown };
 
 /** Sounds of the server the call is in, for sounds others play */
 type SoundEntry = Pick<SoundboardSound, "_id" | "volume">;
@@ -343,6 +344,8 @@ class CallController {
       if (attempt !== this.#attempt) return;
       if (!auth.token || !auth.url) throw new Error("Missing voice connection token");
       if (!allowedVoiceUrl(auth.url, __DEV__)) throw new Error("Voice server address not allowed");
+      // a commentator's screen share is capped at what the server's level gives (none: as before)
+      this.#screenQuality = screenQualityOf(auth);
       await room.connect(auth.url, auth.token, { autoSubscribe: true });
       if (attempt !== this.#attempt) return;
       this.#connected();
@@ -555,7 +558,9 @@ class CallController {
     // streamer mode before the capture starts (web shareWithStreamerMode)
     if (!on) followScreenShare(true);
     try {
+      const capped = this.#screenSpec();
       if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
+      else if (!on && capped) await room.localParticipant.setScreenShareEnabled(true, { resolution: capped.resolution }, { screenShareEncoding: capped.encoding });
       else await room.localParticipant.setScreenShareEnabled(!on);
       patch({ screenshare: room.localParticipant.isScreenShareEnabled });
       this.#rebuild();
@@ -580,7 +585,8 @@ class CallController {
     if (!rt) return;
     const screen = Dimensions.get("screen");
     const ratio = PixelRatio.get();
-    const limit = videoPixelLimit(this.#client?.configuration?.features);
+    const capped = this.#screenSpec();
+    const limit = capped ? capped.pixels : videoPixelLimit(this.#client?.configuration?.features);
     const scale = screenScale(screen.width * ratio, screen.height * ratio, limit);
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const webrtc = require("@livekit/react-native-webrtc") as {
@@ -593,7 +599,7 @@ class CallController {
     track.source = rt.lk.Track.Source.ScreenShare;
     await room.localParticipant.publishTrack(track, {
       source: rt.lk.Track.Source.ScreenShare,
-      videoEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
+      videoEncoding: capped ? capped.encoding : rt.lk.ScreenSharePresets.h720fps15.encoding,
       simulcast: false,
     });
   }
@@ -608,7 +614,10 @@ class CallController {
   /** After a rejoin: the same screen, shared again in the new room */
   async #resumeShare(room: Room, carried: Carried<LocalTrack>) {
     try {
-      const shared = await resumeShare(carried, (track) => room.localParticipant.publishTrack(track, { source: track.source }));
+      const capped = this.#screenSpec();
+      const shared = await resumeShare(carried, (track) =>
+        room.localParticipant.publishTrack(track, capped && track.source === "screen_share" ? { source: track.source, videoEncoding: capped.encoding } : { source: track.source }),
+      );
       if (this.#room !== room) return;
       if (shared) {
         patch({ screenshare: room.localParticipant.isScreenShareEnabled });
@@ -791,6 +800,14 @@ class CallController {
    */
   /** The call was joined only to listen (no microphone, also after a rejoin) */
   #listenOnly = false;
+  /** the commentator's screen quality the join answered (undefined: not capped by a tournament) */
+  #screenQuality: ScreenQuality | undefined;
+
+  /** The capped screen share for this call, within the voice server's own limit */
+  #screenSpec() {
+    const quality = this.#screenQuality;
+    return quality ? screenShareSpec(quality, videoPixelLimit(this.#client?.configuration?.features)) : undefined;
+  }
 
   async #askMicrophone(): Promise<boolean> {
     let outcome: PermissionOutcome;

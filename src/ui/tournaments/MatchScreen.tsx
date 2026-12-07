@@ -31,9 +31,9 @@ import { useTournamentLabels } from "./labels";
 import { bracketOf, canReport, memberSide, mySide, roundName, scoreNumber, scoreProblem, sectionsOf, streamUrlOk } from "./logic";
 import { MatchSchedule } from "./MatchSchedule";
 import { MatchVeto } from "./MatchVeto";
-import { Block } from "./parts";
+import { ArchivedNote, Block } from "./parts";
 import { usePersonName } from "./PeopleField";
-import { useMatch, useMatches, useParticipants, useTournament } from "./store";
+import { getTournament, useMatch, useMatches, useParticipants, useTournament } from "./store";
 import type { Match, MatchReport, Tournament } from "./types";
 
 /**
@@ -51,7 +51,8 @@ export function MatchScreen({ serverId, tournamentId, matchId }: { serverId: str
   useEffect(() => {
     let live = true;
     Promise.all([tournament ? undefined : fetchTournament(client, serverId, tournamentId), fetchMatches(client, serverId, tournamentId), fetchParticipants(client, serverId, tournamentId)]).catch(
-      (err) => live && setLoadError(describeError(err)),
+      // an archived tournament keeps no matches: its note shows instead of an error
+      (err) => live && !getTournament(tournamentId)?.archived && setLoadError(describeError(err)),
     );
     return () => {
       live = false;
@@ -67,7 +68,11 @@ export function MatchScreen({ serverId, tournamentId, matchId }: { serverId: str
           {t({ message: "Match", context: "tournament" })}
         </AText>
       </ScreenHeader>
-      {tournament && match ? (
+      {tournament?.archived ? (
+        <View style={{ padding: 16 }}>
+          <ArchivedNote tournament={tournament} testID="match-archived" />
+        </View>
+      ) : tournament && match ? (
         <Detail tournament={tournament} match={match} />
       ) : (
         <View style={{ padding: 16 }}>{loadError ? <NoteBox tone="danger">{loadError}</NoteBox> : <Loading />}</View>

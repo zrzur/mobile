@@ -2,15 +2,15 @@
  * What the phone knows of tournaments: each tournament, its participants
  * and its matches, filled from the REST routes (api.ts) and kept current by
  * the gateway's TournamentUpdate, TournamentDelete,
- * TournamentParticipantUpdate and TournamentMatchUpdate (proposal 0006,
- * "Server integration"). The SDK on npm does not know these events: the
+ * TournamentParticipantUpdate, TournamentMatchUpdate and
+ * TournamentCommentaryClosing (proposal 0006, "Server integration"). The SDK on npm does not know these events: the
  * client's raw `event` stream is read here, as the interactions store does.
  */
 import { useSyncExternalStore } from "react";
 
 import { readPerksEvent } from "@/ui/server/perks";
 
-import type { Match, Participant, Tournament, TournamentSettings } from "./types";
+import type { Match, Participant, StandingRow, Tournament, TournamentSettings } from "./types";
 
 const tournaments = new Map<string, Tournament>();
 const participants = new Map<string, Map<string, Participant>>();
@@ -24,6 +24,10 @@ const loadedParticipants = new Set<string>();
 const loadedMatches = new Set<string>();
 /** each server's tournament settings (null: never set, so off) */
 const settings = new Map<string, TournamentSettings | null>();
+/** the final table the server sent with the matches (league and group play; kept when archived) */
+const standingRows = new Map<string, StandingRow[]>();
+/** when a free broadcast closes, from TournamentCommentaryClosing (ms) */
+const closing = new Map<string, number>();
 
 let version = 0;
 const listeners = new Set<() => void>();
@@ -81,6 +85,8 @@ function clearKey(key: string): string {
 
 export function forgetTournament(id: string) {
   tournaments.delete(id);
+  standingRows.delete(id);
+  closing.delete(id);
   participants.delete(id);
   matches.delete(id);
   emit();
@@ -134,6 +140,36 @@ export function keepMatches(tournament: string, list: Match[]) {
   emit();
 }
 
+/** The server's final table of a tournament (rows it cannot read are left out) */
+export function keepStandings(tournament: string, raw: unknown) {
+  const rows = standingsOf(raw);
+  if (!rows.length && !standingRows.has(tournament)) return;
+  standingRows.set(tournament, rows);
+  emit();
+}
+
+/** `[{ participant, played, wins, losses, diff }]`, read defensively */
+export function standingsOf(raw: unknown): StandingRow[] {
+  if (!Array.isArray(raw)) return [];
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+  const out: StandingRow[] = [];
+  for (const item of raw) {
+    const o = obj(item);
+    const participant = str(o?.participant) ?? str(o?._id) ?? str(o?.id);
+    if (!o || !participant) continue;
+    const scored = num(o.scored) ?? num(o.score_for);
+    const conceded = num(o.conceded) ?? num(o.score_against);
+    out.push({ participant, played: num(o.played) ?? 0, wins: num(o.wins) ?? 0, losses: num(o.losses) ?? 0, diff: num(o.diff) ?? (scored !== undefined && conceded !== undefined ? scored - conceded : 0) });
+  }
+  return out;
+}
+
+/** A free broadcast will close at `at` (TournamentCommentaryClosing) */
+export function keepCommentaryClosing(tournament: string, at: number) {
+  closing.set(tournament, at);
+  emit();
+}
+
 /** A server's settings as the API sent them (`undefined` in an answer: unchanged) */
 export function keepSettings(serverId: string, value: TournamentSettings | null) {
   settings.set(serverId, value ? { ...value, referees: value.referees ?? [] } : null);
@@ -145,6 +181,8 @@ export const getSettings = (serverId: string) => settings.get(serverId);
 /** For tests and sign-out: forget everything */
 export function resetTournamentStore() {
   settings.clear();
+  standingRows.clear();
+  closing.clear();
   tournaments.clear();
   participants.clear();
   matches.clear();
@@ -219,6 +257,17 @@ export function useMatch(tournament: string | undefined, id: string | undefined)
   return useStore(() => (tournament && id ? matches.get(tournament)?.get(id) : undefined));
 }
 
+/** The server's final table (empty when it sent none) */
+export function useStandings(tournament: string | undefined): StandingRow[] {
+  return useStore(() => (tournament ? (standingRows.get(tournament) ?? NONE_S) : NONE_S));
+}
+
+/** When the gateway said this tournament's broadcast closes (ms), if it did */
+export function useCommentaryClosing(tournament: string | undefined): number | undefined {
+  return useStore(() => (tournament ? closing.get(tournament) : undefined));
+}
+
+const NONE_S: StandingRow[] = [];
 const NONE_P: Participant[] = [];
 const NONE_M: Match[] = [];
 
@@ -228,9 +277,20 @@ export type TournamentEvent =
   | { kind: "tournament"; id: string; full?: Tournament; data?: Partial<Tournament>; clear?: string[] }
   | { kind: "delete"; id: string }
   | { kind: "participant"; tournament?: string; id: string; full?: Participant; data?: Partial<Participant> }
-  | { kind: "match"; tournament?: string; id: string; full?: Match; data?: Partial<Match> };
+  | { kind: "match"; tournament?: string; id: string; full?: Match; data?: Partial<Match> }
+  | { kind: "closing"; id: string; closesAt: number };
 
-const TYPES = new Set(["TournamentUpdate", "TournamentDelete", "TournamentParticipantUpdate", "TournamentMatchUpdate"]);
+const TYPES = new Set(["TournamentUpdate", "TournamentDelete", "TournamentParticipantUpdate", "TournamentMatchUpdate", "TournamentCommentaryClosing"]);
+
+/** An ISO date or a number of ms (or seconds) as ms */
+function timeOf(v: unknown): number | undefined {
+  if (typeof v === "number" && Number.isFinite(v)) return v < 1e12 ? v * 1000 : v;
+  if (typeof v === "string") {
+    const at = Date.parse(v);
+    return Number.isFinite(at) ? at : undefined;
+  }
+  return undefined;
+}
 
 const obj = (v: unknown): Record<string, unknown> | undefined => (v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : undefined);
 const str = (v: unknown): string | undefined => (typeof v === "string" && v ? v : undefined);
@@ -274,6 +334,11 @@ export function readTournamentEvent(raw: unknown): TournamentEvent | undefined {
       const id = str(event.id) ?? str(event._id);
       return id ? { kind: "participant", tournament: str(event.tournament), id, data: (obj(event.data) ?? {}) as Partial<Participant> } : undefined;
     }
+    case "TournamentCommentaryClosing": {
+      const id = str(event.id) ?? str(event.tournament);
+      const closesAt = timeOf(event.closes_at);
+      return id && closesAt !== undefined ? { kind: "closing", id, closesAt } : undefined;
+    }
     case "TournamentMatchUpdate": {
       const full = carried(event, "match", (o) => o.round !== undefined && !!str(o.status));
       if (full) return { kind: "match", tournament: str(full.tournament) ?? str(event.tournament), id: full._id as string, full: full as unknown as Match };
@@ -301,6 +366,9 @@ export function applyTournamentEvent(event: TournamentEvent) {
     case "match":
       if (event.full && event.full.tournament) keepMatch(event.full);
       else patchMatch(event.tournament, event.id, event.data ?? event.full ?? {});
+      break;
+    case "closing":
+      keepCommentaryClosing(event.id, event.closesAt);
       break;
   }
 }

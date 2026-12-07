@@ -718,5 +718,93 @@
     "fr": "Vos réponses",
     "ru": "Ваши ответы",
     "zh-Hans": "你的回答"
+  },
+  "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}": {
+    "ar": "{minutes, plural, one {ينتهي البث خلال دقيقة واحدة. على سيرفر من المستوى 3 لا حدّ لمدته.} two {ينتهي البث خلال دقيقتين. على سيرفر من المستوى 3 لا حدّ لمدته.} few {ينتهي البث خلال # دقائق. على سيرفر من المستوى 3 لا حدّ لمدته.} many {ينتهي البث خلال # دقيقة. على سيرفر من المستوى 3 لا حدّ لمدته.} other {ينتهي البث خلال # دقيقة. على سيرفر من المستوى 3 لا حدّ لمدته.}}",
+    "de": "{minutes, plural, one {Die Übertragung endet in # Minute. Auf einem Level-3-Server hat sie kein Zeitlimit.} other {Die Übertragung endet in # Minuten. Auf einem Level-3-Server hat sie kein Zeitlimit.}}",
+    "es": "{minutes, plural, one {La emisión termina en # minuto. En un servidor de nivel 3 no tiene límite de tiempo.} other {La emisión termina en # minutos. En un servidor de nivel 3 no tiene límite de tiempo.}}",
+    "fr": "{minutes, plural, one {La diffusion se termine dans # minute. Sur un serveur de niveau 3, elle n'a pas de limite de durée.} other {La diffusion se termine dans # minutes. Sur un serveur de niveau 3, elle n'a pas de limite de durée.}}",
+    "ru": "{minutes, plural, one {Трансляция закончится через # минуту. На сервере 3-го уровня у неё нет ограничения по времени.} few {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.} many {Трансляция закончится через # минут. На сервере 3-го уровня у неё нет ограничения по времени.} other {Трансляция закончится через # минуты. На сервере 3-го уровня у неё нет ограничения по времени.}}",
+    "zh-Hans": "{minutes, plural, other {直播将在 # 分钟后结束。3 级服务器的直播没有时间限制。}}"
+  },
+  "A free broadcast closes after its time on air. On a Level 3 server it has no time limit.": {
+    "ar": "يُغلق البث المجاني بعد انتهاء مدته على الهواء. على سيرفر من المستوى 3 لا حدّ لمدته.",
+    "de": "Eine kostenlose Übertragung endet nach ihrer Sendezeit. Auf einem Level-3-Server hat sie kein Zeitlimit.",
+    "es": "Una emisión gratuita se cierra al acabar su tiempo en directo. En un servidor de nivel 3 no tiene límite de tiempo.",
+    "fr": "Une diffusion gratuite se ferme à la fin de son temps d'antenne. Sur un serveur de niveau 3, elle n'a pas de limite de durée.",
+    "ru": "Бесплатная трансляция закрывается, когда истекает её эфирное время. На сервере 3-го уровня у неё нет ограничения по времени.",
+    "zh-Hans": "免费直播在播出时长用完后关闭。3 级服务器的直播没有时间限制。"
+  },
+  "A Level 3 server keeps the whole history: matches, log and votes.": {
+    "ar": "يحتفظ سيرفر المستوى 3 بالسجل الكامل: المباريات والسجل والتصويتات.",
+    "de": "Ein Level-3-Server behält den ganzen Verlauf: Spiele, Protokoll und Abstimmungen.",
+    "es": "Un servidor de nivel 3 conserva todo el historial: partidas, registro y votos.",
+    "fr": "Un serveur de niveau 3 garde tout l'historique : matchs, journal et votes.",
+    "ru": "Сервер 3-го уровня хранит всю историю: матчи, журнал и голоса.",
+    "zh-Hans": "3 级服务器会保留完整记录：比赛、日志和投票。"
+  },
+  "On a Level 3 server up to {most} people can listen at once.": {
+    "ar": "على سيرفر من المستوى 3 يمكن أن يستمع حتى {most} شخص في وقت واحد.",
+    "de": "Auf einem Level-3-Server können bis zu {most} Personen gleichzeitig zuhören.",
+    "es": "En un servidor de nivel 3 pueden escuchar hasta {most} personas a la vez.",
+    "fr": "Sur un serveur de niveau 3, jusqu'à {most} personnes peuvent écouter en même temps.",
+    "ru": "На сервере 3-го уровня одновременно могут слушать до {most} человек.",
+    "zh-Hans": "3 级服务器最多可同时有 {most} 人收听。"
+  },
+  "On air {0}": {
+    "ar": "على الهواء {0}",
+    "de": "Auf Sendung {0}",
+    "es": "En directo {0}",
+    "fr": "À l'antenne {0}",
+    "ru": "В эфире {0}",
+    "zh-Hans": "已直播 {0}"
+  },
+  "On air {0} · {1} left": {
+    "ar": "على الهواء {0} · متبقٍّ {1}",
+    "de": "Auf Sendung {0} · noch {1}",
+    "es": "En directo {0} · quedan {1}",
+    "fr": "À l'antenne {0} · encore {1}",
+    "ru": "В эфире {0} · осталось {1}",
+    "zh-Hans": "已直播 {0} · 剩余 {1}"
+  },
+  "Only the summary, standings and trophies of this tournament are kept.": {
+    "ar": "لم يبقَ من هذه البطولة إلا الملخص والترتيب والكؤوس.",
+    "de": "Von diesem Turnier bleiben nur die Übersicht, die Tabelle und die Trophäen.",
+    "es": "De este torneo solo se conservan el resumen, la clasificación y los trofeos.",
+    "fr": "De ce tournoi, seuls le résumé, le classement et les trophées sont conservés.",
+    "ru": "От этого турнира сохранены только сводка, таблица и трофеи.",
+    "zh-Hans": "该锦标赛仅保留概要、排名和奖杯。"
+  },
+  "Open again": {
+    "ar": "افتح من جديد",
+    "de": "Wieder öffnen",
+    "es": "Abrir de nuevo",
+    "fr": "Rouvrir",
+    "ru": "Открыть снова",
+    "zh-Hans": "重新开启"
+  },
+  "The broadcast ended": {
+    "ar": "انتهى البث",
+    "de": "Die Übertragung ist beendet",
+    "es": "La emisión ha terminado",
+    "fr": "La diffusion est terminée",
+    "ru": "Трансляция завершена",
+    "zh-Hans": "直播已结束"
+  },
+  "The room closed after its time on air.": {
+    "ar": "أُغلقت الغرفة بعد انتهاء مدتها على الهواء.",
+    "de": "Der Raum wurde nach seiner Sendezeit geschlossen.",
+    "es": "La sala se cerró al acabar su tiempo en directo.",
+    "fr": "Le salon s'est fermé à la fin de son temps d'antenne.",
+    "ru": "Комната закрылась, когда истекло эфирное время.",
+    "zh-Hans": "播出时长用完后，房间已关闭。"
+  },
+  "This tournament ended more than {days} days ago. Only its summary, standings and trophies are kept.": {
+    "ar": "انتهت هذه البطولة منذ أكثر من {days} يومًا. لم يبقَ منها إلا الملخص والترتيب والكؤوس.",
+    "de": "Dieses Turnier endete vor mehr als {days} Tagen. Nur die Übersicht, die Tabelle und die Trophäen bleiben.",
+    "es": "Este torneo terminó hace más de {days} días. Solo se conservan el resumen, la clasificación y los trofeos.",
+    "fr": "Ce tournoi s'est terminé il y a plus de {days} jours. Seuls le résumé, le classement et les trophées sont conservés.",
+    "ru": "Этот турнир закончился больше {days} дней назад. Сохранены только сводка, таблица и трофеи.",
+    "zh-Hans": "该锦标赛已结束超过 {days} 天，仅保留概要、排名和奖杯。"
   }
 }

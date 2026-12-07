@@ -264,6 +264,28 @@ describe("call controller", () => {
     call.leave();
   });
 
+  it("caps a commentator's shared screen at the quality the join answered", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const old = FakeRoom.last!;
+    const live = { readyState: "live" };
+    const screen = { source: "screen_share", mediaStreamTrack: live, stop: jest.fn() };
+    const screenSound = { source: "screen_share_audio", mediaStreamTrack: live, stop: jest.fn() };
+    old.localParticipant.trackPublications.set("s", { track: screen });
+    old.localParticipant.trackPublications.set("sa", { track: screenSound });
+    // a Level 3 commentator: 1080p at 60 fps, within the server's 1280 × 720 default
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2", screen_quality: 1080 } as never);
+
+    old.emit("Reconnecting");
+    for (let i = 0; i < 30 && (FakeRoom.last === old || callStore.get().status !== "connected" || !callStore.get().screenshare); i++)
+      await new Promise((resolve) => setImmediate(resolve));
+
+    const fresh = FakeRoom.last!;
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(1, screen, { source: "screen_share", videoEncoding: { maxBitrate: 6_000_000, maxFramerate: 60 } });
+    // the screen's sound is not video: as before
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(2, screenSound, { source: "screen_share_audio" });
+    call.leave();
+  });
+
   it("turns the camera on and off", async () => {
     await call.join(fakeChannel("VoiceChannel") as never);
     await call.toggleCamera();

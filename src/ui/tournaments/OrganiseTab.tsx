@@ -175,37 +175,39 @@ export function OrganiseTab({ tournament: tt, organiser }: { tournament: Tournam
 
       {error ? <NoteBox tone="danger" testID="organise-error">{error}</NoteBox> : null}
 
-      <Block title={t`Log`}>
-        {log ? (
-          log.length ? (
-            <RowGroup>
-              {log.map((entry, i) => (
-                <ListRow
-                  key={entry._id}
-                  first={i === 0}
-                  icon="clock-counter-clockwise"
-                  title={`${nameOf(entry.actor, tt.server)} · ${entry.action}`}
-                  description={[labels.when(entry.at), entry.reason ?? ""].filter(Boolean).join(" · ")}
-                />
-              ))}
-            </RowGroup>
+      {tt.archived ? null : (
+        <Block title={t`Log`}>
+          {log ? (
+            log.length ? (
+              <RowGroup>
+                {log.map((entry, i) => (
+                  <ListRow
+                    key={entry._id}
+                    first={i === 0}
+                    icon="clock-counter-clockwise"
+                    title={`${nameOf(entry.actor, tt.server)} · ${entry.action}`}
+                    description={[labels.when(entry.at), entry.reason ?? ""].filter(Boolean).join(" · ")}
+                  />
+                ))}
+              </RowGroup>
+            ) : (
+              <Card>
+                <AText variant="label" color={palette.fg2}>
+                  {t`No decisions yet.`}
+                </AText>
+              </Card>
+            )
           ) : (
-            <Card>
-              <AText variant="label" color={palette.fg2}>
-                {t`No decisions yet.`}
+            <View style={{ alignItems: "flex-start", gap: 8 }}>
+              <AText variant="small" color={palette.fg2}>
+                {t`Every decision of organisers and referees is kept here.`}
               </AText>
-            </Card>
-          )
-        ) : (
-          <View style={{ alignItems: "flex-start", gap: 8 }}>
-            <AText variant="small" color={palette.fg2}>
-              {t`Every decision of organisers and referees is kept here.`}
-            </AText>
-            <Button size="sm" variant="tonal" icon="list" label={t`Show the log`} testID="log-show" onPress={loadLog} />
-            {logError ? <NoteBox tone="danger">{logError}</NoteBox> : null}
-          </View>
-        )}
-      </Block>
+              <Button size="sm" variant="tonal" icon="list" label={t`Show the log`} testID="log-show" onPress={loadLog} />
+              {logError ? <NoteBox tone="danger">{logError}</NoteBox> : null}
+            </View>
+          )}
+        </Block>
+      )}
 
       {confirm ? (
         <ConfirmDialog

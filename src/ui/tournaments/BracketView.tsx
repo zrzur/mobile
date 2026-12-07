@@ -12,7 +12,7 @@ import { AText } from "@/ui/kit/Text";
 import { useTournamentLabels } from "./labels";
 import { groupMembers, type Round, roundName, sectionsOf, standings, treeLayout, treeLines } from "./logic";
 import { Block } from "./parts";
-import type { Match, Participant, Tournament } from "./types";
+import type { Match, Participant, StandingRow, Tournament } from "./types";
 
 /** A match card's size in the tree (two 28 px lines, 44 px target with the gap) */
 export const CARD_HEIGHT = 60;
@@ -36,14 +36,15 @@ export function BracketView({ tournament, matches, participants, onOpen, highlig
     return <EmptyState icon="list-numbers" title={t`The bracket is drawn at the start`} text={t`Once the tournament starts, the matches show here and update live.`} testID="bracket-empty" />;
   }
   const s = sectionsOf(matches);
-  const lead = tournament.commentary?.enabled ? (tournament.commentary.match ?? undefined) : undefined;
+  // the match being commented on, while the broadcast is on air
+  const lead = tournament.commentary?.enabled && !tournament.commentary.closed_at ? (tournament.commentary.match ?? undefined) : undefined;
   return (
     <View testID="bracket" style={{ gap: 32 }}>
       {s.groups.length ? (
         <>
           {s.groups.map((g) => (
             <Block key={g.index} title={t`Group ${String.fromCharCode(65 + (g.index % 26))}`} testID={`bracket-group-${g.index}`}>
-              <Table ids={groupMembers(g.matches)} matches={g.matches} names={names} highlight={highlight} />
+              <Table rows={standings(groupMembers(g.matches), g.matches)} names={names} highlight={highlight} />
               <RoundList rounds={g.rounds} names={names} onOpen={onOpen} live={lead} />
             </Block>
           ))}
@@ -56,7 +57,7 @@ export function BracketView({ tournament, matches, participants, onOpen, highlig
       ) : s.league.length ? (
         <>
           <Block title={t`Table`}>
-            <Table ids={participants.filter((p) => p.status !== "Withdrawn" && p.status !== "Pending" && p.status !== "Waitlisted").map((p) => p._id)} matches={matches} names={names} highlight={highlight} />
+            <Table rows={standings(participants.filter((p) => p.status !== "Withdrawn" && p.status !== "Pending" && p.status !== "Waitlisted").map((p) => p._id), matches)} names={names} highlight={highlight} />
           </Block>
           <Block title={t`Matches`}>
             <RoundList rounds={s.league} names={names} onOpen={onOpen} live={lead} />
@@ -150,11 +151,25 @@ function RoundList({ rounds, names, onOpen, live }: { rounds: Round[]; names: Na
   );
 }
 
+/**
+ * An archived tournament (proposal 0007, "Server cost"): its matches are no
+ * longer kept, only the final table the server sends (league and group play)
+ */
+export function FinalStandings({ rows, participants, highlight }: { rows: StandingRow[]; participants: Participant[]; highlight?: string }) {
+  const { t } = useLingui();
+  const byId = new Map(participants.map((p) => [p._id, p.name]));
+  if (!rows.length) return null;
+  return (
+    <Block title={t`Table`} testID="final-standings">
+      <Table rows={rows} names={(id) => (id ? (byId.get(id) ?? "…") : "…")} highlight={highlight} />
+    </Block>
+  );
+}
+
 /** Wins, losses and score difference, best first */
-function Table({ ids, matches, names, highlight }: { ids: string[]; matches: Match[]; names: Names; highlight?: string }) {
+function Table({ rows, names, highlight }: { rows: StandingRow[]; names: Names; highlight?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const rows = standings(ids, matches);
   const head = (text: string, label: string) => (
     <AText variant="caption" weight="semibold" color={palette.muted} accessibilityLabel={label} style={{ width: 32, textAlign: "center" }}>
       {text}

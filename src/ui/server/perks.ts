@@ -15,6 +15,8 @@ import { useClient } from "@/client/ClientProvider";
 export type ServerPerks = {
   /** the server's level (0 = none); level-3 perks unlock at 3 */
   level?: number;
+  /** what Level 3 gives (the route's `top`), for the hints */
+  top?: Record<string, unknown>;
   tournaments_active?: number;
   tournament_participants?: number;
   tournament_team_size?: number;
@@ -23,6 +25,12 @@ export type ServerPerks = {
   tournament_commentary?: boolean;
   tournament_commentators?: number;
   tournament_listeners?: number;
+  /** the commentators' screen share: 720 (720p, 30 fps) or 1080 (1080p, 60 fps) */
+  tournament_screen_quality?: number;
+  /** hours a broadcast stays on air (0 = no limit) */
+  tournament_commentary_hours?: number;
+  /** days a finished tournament keeps its whole history (0 = kept) */
+  tournament_history_days?: number;
   tournament_formats?: string[];
   tournament_match_rooms?: boolean;
   tournament_featured?: boolean;
@@ -130,6 +138,22 @@ export type NumberPerk = "tournaments_active" | "tournament_participants" | "tou
 export function perkLimit(p: ServerPerks | null | undefined, key: NumberPerk, fallback: number): number {
   const v = p?.[key];
   return typeof v === "number" && v >= 0 ? Math.min(v, fallback) : fallback;
+}
+
+/**
+ * A "0 = no limit" number perk (`tournament_commentary_hours`,
+ * `tournament_history_days`): the number when it limits, else undefined
+ * (no limit, or not sent: the app limits nothing and the server decides).
+ */
+export function perkSpan(p: ServerPerks | null | undefined, key: "tournament_commentary_hours" | "tournament_history_days"): number | undefined {
+  const v = p?.[key];
+  return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : undefined;
+}
+
+/** A number Level 3 gives (the route's `top`), else the contract's own maximum */
+export function perkTop(p: ServerPerks | null | undefined, key: NumberPerk, fallback: number): number {
+  const v = p?.top?.[key];
+  return typeof v === "number" && v > 0 ? v : fallback;
 }
 
 /** A yes/no perk: missing means allowed (the server refuses if not) */

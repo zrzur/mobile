@@ -550,6 +550,10 @@ msgstr "{mentions, plural, other {# 条提及}}"
 msgid "{min} min left"
 msgstr "剩余 {min} 分钟"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "{minutes, plural, one {The broadcast closes in # minute. On a Level 3 server it has no time limit.} other {The broadcast closes in # minutes. On a Level 3 server it has no time limit.}}"
+msgstr "{minutes, plural, other {直播将在 # 分钟后结束。3 级服务器的直播没有时间限制。}}"
+
 #: src/ui/settings/server/Insights.tsx
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, other {# 天}}"
@@ -1060,6 +1064,10 @@ msgstr "论坛最多可设置 {MAX_TAGS} 个标签。"
 msgid "A frame around your avatar, made by Zrzur's creators. All of them are free."
 msgstr "由 Zrzur 创作者制作的头像框。全部免费。"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "A free broadcast closes after its time on air. On a Level 3 server it has no time limit."
+msgstr "免费直播在播出时长用完后关闭。3 级服务器的直播没有时间限制。"
+
 #: src/ui/settings/user/Feather.tsx
 msgid "a friend"
 msgstr "一位好友"
@@ -1076,6 +1084,10 @@ msgstr "环绕在你周围的银河。"
 #: src/ui/settings/user/Profile.tsx
 msgid "A GIF or animated WebP plays."
 msgstr "播放 GIF 或动态 WebP。"
+
+#: src/ui/tournaments/parts.tsx
+msgid "A Level 3 server keeps the whole history: matches, log and votes."
+msgstr "3 级服务器会保留完整记录：比赛、日志和投票。"
 
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "A match has a winner: the scores can't be equal."
@@ -11861,10 +11873,25 @@ msgstr "开"
 msgid "On a day"
 msgstr "在某天"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "On a Level 3 server up to {most} people can listen at once."
+msgstr "3 级服务器最多可同时有 {most} 人收听。"
+
 #: src/app/(app)/bot/[id].tsx
 #: src/ui/discover/BotDetail.tsx
 msgid "On a server the bot gets:"
 msgstr "在服务器上，机器人将获得："
+
+#. placeholder {0}: countdown(now - air.since)
+#: src/ui/tournaments/Commentary.tsx
+msgid "On air {0}"
+msgstr "已直播 {0}"
+
+#. placeholder {0}: countdown(now - air.since)
+#. placeholder {1}: countdown(air.closesAt - now)
+#: src/ui/tournaments/Commentary.tsx
+msgid "On air {0} · {1} left"
+msgstr "已直播 {0} · 剩余 {1}"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -12119,6 +12146,10 @@ msgstr "只有你允许的人才能看到这个房间。"
 msgid "Only the roles you let in below can see it."
 msgstr "只有你在下方放行的角色才能看到。"
 
+#: src/ui/tournaments/parts.tsx
+msgid "Only the summary, standings and trophies of this tournament are kept."
+msgstr "该锦标赛仅保留概要、排名和奖杯。"
+
 #: src/auth/tournamentErrors.ts
 msgid "Only the team's captain can do that."
 msgstr "只有队长可以执行此操作。"
@@ -12209,6 +12240,10 @@ msgstr "打开 {0}"
 #: src/ui/settings/server/Tickets.tsx
 msgid "Open a ticket"
 msgstr "创建工单"
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "Open again"
+msgstr "重新开启"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ServerPanel.tsx
@@ -17480,6 +17515,10 @@ msgstr "此服务器中的机器人。"
 msgid "The bracket is drawn at the start"
 msgstr "对阵图在开赛时生成"
 
+#: src/ui/tournaments/Commentary.tsx
+msgid "The broadcast ended"
+msgstr "直播已结束"
+
 #: src/ui/settings/user/VoiceCameraTest.tsx
 msgid "The camera could not be opened. Check that Zrzur may use it and that no other app holds it."
 msgstr "无法打开摄像头。请检查 Zrzur 是否有权使用它，以及是否有其他应用正在占用。"
@@ -17821,6 +17860,10 @@ msgstr "可以查看并回复工单的身份组。"
 #: src/ui/events/EventEditor.tsx
 msgid "The roles you choose, and the organisers."
 msgstr "你选择的身份组和组织者。"
+
+#: src/ui/tournaments/Commentary.tsx
+msgid "The room closed after its time on air."
+msgstr "播出时长用完后，房间已关闭。"
 
 #: src/ui/tournaments/Commentary.tsx
 msgid "The room is full ({max} listeners). Try again in a moment."
@@ -18683,6 +18726,10 @@ msgstr "这会将你的 {name} 账号与 Zrzur 账号关联。"
 #: src/ui/settings/user/Connections.tsx
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "这会将你的 Steam 账号与 Zrzur 账号关联。解锁日期显示你游玩的时间。"
+
+#: src/ui/tournaments/parts.tsx
+msgid "This tournament ended more than {days} days ago. Only its summary, standings and trophies are kept."
+msgstr "该锦标赛已结束超过 {days} 天，仅保留概要、排名和奖杯。"
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "This tournament is not there any more, or you can't see it."

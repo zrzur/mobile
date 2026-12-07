@@ -28,17 +28,17 @@ import { ConfirmDialog } from "@/ui/settings/parts";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
 import { acceptInvite, checkIn, cloneTournament, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
-import { BracketView, MatchCard } from "./BracketView";
+import { BracketView, FinalStandings, MatchCard } from "./BracketView";
 import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
 import { useTournamentLabels } from "./labels";
 import { checkinOpen, countdown, LIMITS, myEntry, myInvitations, nextMatchOf, placesTaken, registrationOpen, waitlistPosition } from "./logic";
 import { MvpCard } from "./MvpCard";
 import { OrganiseTab } from "./OrganiseTab";
-import { Block, CountdownLine, Fact, openMatch, openTournament, StatusPill } from "./parts";
+import { ArchivedNote, Block, CountdownLine, Fact, openMatch, openTournament, StatusPill } from "./parts";
 import { usePersonName, useLoadUsers } from "./PeopleField";
 import { PlayersTab } from "./PlayersTab";
-import { useMatches, useParticipants, useParticipantsLoaded, useTournament } from "./store";
+import { getTournament, useMatches, useParticipants, useParticipantsLoaded, useStandings, useTournament } from "./store";
 import { Substitutes } from "./Substitutes";
 import type { Match, Participant, Tournament } from "./types";
 
@@ -61,7 +61,9 @@ export function TournamentScreen({ serverId, tournamentId }: { serverId: string;
 
   const load = async () => {
     await fetchTournament(client, serverId, tournamentId);
-    await Promise.all([fetchParticipants(client, serverId, tournamentId), fetchMatches(client, serverId, tournamentId)]);
+    // an archived tournament has no matches any more: only its final table may come, and nothing else is an error
+    const matches = fetchMatches(client, serverId, tournamentId);
+    await Promise.all([fetchParticipants(client, serverId, tournamentId), getTournament(tournamentId)?.archived ? matches.catch(() => []) : matches]);
   };
   useEffect(() => {
     let live = true;
@@ -122,7 +124,16 @@ function BracketTab({ tournament }: { tournament: Tournament }) {
   const me = useSelfId();
   const matches = useMatches(tournament._id);
   const participants = useParticipants(tournament._id);
+  const rows = useStandings(tournament._id);
   const entry = myEntry(participants, me);
+  if (tournament.archived) {
+    return (
+      <View style={{ gap: 16 }} testID="bracket-archived">
+        <ArchivedNote tournament={tournament} testID="bracket-archived-note" />
+        <FinalStandings rows={rows} participants={participants} highlight={entry?._id} />
+      </View>
+    );
+  }
   return (
     <View style={{ gap: 16 }}>
       <CommentaryCard tournament={tournament} testID="bracket-commentary" />
@@ -167,6 +178,7 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
         </Card>
       ) : null}
       {tt.status === "Cancelled" ? <NoteBox tone="warning">{t`This tournament was cancelled.`}</NoteBox> : null}
+      {tt.archived ? <ArchivedNote tournament={tt} /> : null}
       {tt.status === "Finished" || tt.status === "Cancelled" ? <NextEdition tournament={tt} /> : null}
       <MvpCard tournament={tt} participants={participants} />
       <CommentaryCard tournament={tt} />

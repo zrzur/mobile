@@ -51,6 +51,12 @@ export type Tournament = {
   /** the commentary voice channel, while it exists */
   commentary_channel?: string | null;
   ended_at?: string | null;
+  /**
+   * Past the server's history days (perk `tournament_history_days`): only the
+   * summary, standings and trophies are kept, not the matches, log or votes.
+   * Sent only when true.
+   */
+  archived?: boolean;
   /** asked when registering (up to 5) */
   questions?: TournamentQuestion[];
   /** registering needs "I accept the rules" */
@@ -89,7 +95,18 @@ export type DiscoverTournament = { tournament: Tournament; server_name: string; 
  * One or two commentators talk in a voice channel, the audience listens and
  * writes in its chat. The channel is the tournament's `commentary_channel`.
  */
-export type Commentary = { enabled: boolean; commentators: string[]; match?: string | null };
+export type Commentary = {
+  enabled: boolean;
+  commentators: string[];
+  match?: string | null;
+  /** when the current broadcast started (perk `tournament_commentary_hours` counts from it) */
+  on_air_since?: string | null;
+  /** set when the time limit closed the room; cleared when it is opened again */
+  closed_at?: string | null;
+};
+
+/** A final table row as GET /<t>/matches sends it (`standings`) */
+export type StandingRow = { participant: string; played: number; wins: number; losses: number; diff: number };
 
 /** A registration question (id 1–32, label 1–48 characters) */
 export type TournamentQuestion = { id: string; label: string; required: boolean };
