@@ -5,7 +5,7 @@ import type { Server } from "@zrzur/sdk/solid";
 import type { IconName } from "@/ui/Icon";
 
 /** Server settings pages, grouped like the web (ServerSettings.tsx) */
-export type SectionId = "overview" | "insights" | "channels" | "emoji" | "soundboard" | "members" | "roles" | "bans" | "joining" | "safety" | "log" | "apps" | "wings";
+export type SectionId = "overview" | "insights" | "channels" | "emoji" | "soundboard" | "tournaments" | "members" | "roles" | "bans" | "joining" | "safety" | "log" | "apps" | "wings";
 
 export type Section = { id: SectionId; title: string; icon: IconName; category: string };
 
@@ -33,7 +33,8 @@ export function canOpenServerSettings(server: Server, selfId?: string) {
   return server.ownerId === selfId || server.orPermission(...ANY_ACCESS);
 }
 
-export function serverSections(i18n: I18n, server: Server, selfId?: string): Section[] {
+/** `tournaments`: this Zrzur node has them (root config `features.tournaments`) */
+export function serverSections(i18n: I18n, server: Server, selfId?: string, extras: { tournaments?: boolean } = {}): Section[] {
   const owner = server.ownerId === selfId;
   const any = owner || server.orPermission(...ANY_ACCESS);
   const manage = server.havePermission("ManageServer");
@@ -50,6 +51,8 @@ export function serverSections(i18n: I18n, server: Server, selfId?: string): Sec
     out.push({ id: "emoji", title: i18n._(msg`Emoji`), icon: "smiley", category: community });
     out.push({ id: "soundboard", title: i18n._(msg`Soundboard`), icon: "music-note", category: community });
   }
+  // proposal 0006: Manage server turns tournaments on and sets their defaults
+  if (manage && extras.tournaments) out.push({ id: "tournaments", title: i18n._(msg`Tournaments`), icon: "game-controller", category: community });
   if (manage) out.push({ id: "safety", title: i18n._(msg({ message: "Safety", context: "server-settings" })), icon: "shield-check", category: safety });
   if (server.havePermission("ViewAuditLogs")) out.push({ id: "log", title: i18n._(msg`Audit log`), icon: "clock-counter-clockwise", category: safety });
   if (any && (server.orPermission(...SEE_MEMBERS) || manage)) out.push({ id: "members", title: members, icon: "users", category: members });

@@ -11,6 +11,7 @@ import { SearchField } from "@/ui/app/parts";
 import { useSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
+import { useTournamentsAvailable } from "@/ui/tournaments/hooks";
 
 import { type Section, type SectionId, serverSections } from "../serverSections";
 import { SettingsShellProvider, leaveSettings, useSettingsShell } from "../shell";
@@ -27,6 +28,7 @@ import { OverviewPage } from "./Overview";
 import { RolesPage } from "./Roles";
 import { SafetyPage } from "./Safety";
 import { SoundboardPage } from "./Soundboard";
+import { TournamentsSettingsPage } from "./TournamentsSettings";
 import { WingsPage } from "./Wings";
 
 /** One server-settings page by its id */
@@ -54,6 +56,8 @@ export function ServerSectionContent({ server, section }: { server: Server; sect
       return <InsightsPage server={server} />;
     case "soundboard":
       return <SoundboardPage server={server} />;
+    case "tournaments":
+      return <TournamentsSettingsPage server={server} />;
     case "apps":
       return <AppsPage server={server} />;
     case "wings":
@@ -67,11 +71,12 @@ export function ServerSectionContent({ server, section }: { server: Server; sect
 export function useServerSections(server: Server | undefined): Section[] {
   const { i18n } = useLingui();
   const selfId = useSelfId();
+  const tournaments = useTournamentsAvailable();
   const permissionKey = useSolid(useCallback(() => (server ? `${server.permission}|${server.ownerId}` : ""), [server]));
   return useMemo(
-    () => (server ? serverSections(i18n, server, selfId) : []),
+    () => (server ? serverSections(i18n, server, selfId, { tournaments }) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [server, selfId, i18n.locale, permissionKey],
+    [server, selfId, i18n.locale, permissionKey, tournaments],
   );
 }
 
