@@ -19,12 +19,13 @@ import { Pill } from "@/ui/kit/Pill";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { EmptyState, NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
+import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 
-import { acceptInvite, apply, declineInvite, fetchMembers, fetchTeam, myRequests, removeMember, setShownTeam, withdraw } from "./api";
+import { acceptInvite, apply, declineInvite, fetchMembers, fetchTeam, myRequests, removeMember, withdraw } from "./api";
 import { useTeamLabels } from "./labels";
 import { LIMITS, canRecruit, fileId, memberCap, sortMembers } from "./logic";
 import { Block, TeamLogo, Tile } from "./parts";
-import { useShownTeam, useTeamsVersion } from "./store";
+import { useTeamsVersion } from "./store";
 import { TeamTag } from "./TeamTag";
 import type { Team, TeamMember, TeamRequest, TeamUser } from "./types";
 
@@ -54,7 +55,7 @@ export function TeamScreen({ teamId }: { teamId: string }) {
   const [answers, setAnswers] = useState<string[]>([]);
   const [leaving, setLeaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const shown = useShownTeam(me);
+  const [report, setReport] = useState<ReportSpec | null>(null);
 
   // the team, its roster and my open requests: fetched, then put in state
   const fetchAll = useCallback(
@@ -175,14 +176,20 @@ export function TeamScreen({ teamId }: { teamId: string }) {
           {myRole && team.chat ? (
             <Button size="sm" variant="tonal" icon="chat-circle" label={t`Team chat`} testID="team-chat" onPress={() => router.push({ pathname: "/channel/[id]", params: { id: team.chat! } })} />
           ) : null}
-          {myRole ? (
+          {myRole === "Captain" ? (
+            <Button size="sm" variant="tonal" icon="pencil-simple" label={t`Edit team`} testID="team-edit" onPress={() => router.push({ pathname: "/team-edit/[id]", params: { id: team._id } })} />
+          ) : null}
+          {canRecruit(myRole) ? (
+            <Button size="sm" variant="tonal" icon="users-three" label={t`Manage team`} testID="team-manage" onPress={() => router.push({ pathname: "/team-manage/[id]", params: { id: team._id } })} />
+          ) : null}
+          {!myRole ? (
             <Button
               size="sm"
-              variant="tonal"
-              label={shown?.id === team._id ? t`Don't show a tag` : t`Show tag`}
-              disabled={busy || !me}
-              testID="team-show-tag"
-              onPress={() => void run(() => setShownTeam(client, me!, shown?.id === team._id ? null : team))}
+              variant="text"
+              icon="flag"
+              label={t`Report team`}
+              testID="team-report"
+              onPress={() => setReport({ kind: "Team", id: team._id, label: team.name })}
             />
           ) : null}
           {myRole && myRole !== "Captain" ? (
@@ -238,11 +245,6 @@ export function TeamScreen({ teamId }: { teamId: string }) {
           </Card>
         ) : null}
 
-        {canRecruit(myRole) ? (
-          <NoteBox tone="info" testID="team-manage-web">
-            {t`Invites, applications and roles are managed on the web for now.`}
-          </NoteBox>
-        ) : null}
 
         <Block title={t`About the team`}>
           {team.description ? (
@@ -283,9 +285,9 @@ export function TeamScreen({ teamId }: { teamId: string }) {
                   key={`${trophy.tournament}-${i}`}
                   first={i === 0}
                   icon={trophy.placed === 1 ? "crown" : "medal"}
-                  title={trophy.name ?? t`Tournament`}
+                  title={trophy.tournament_name || trophy.name || t`Tournament`}
                   autoDir
-                  description={[labels.placed(trophy.placed), labels.date(trophy.at)].filter(Boolean).join(" · ")}
+                  description={[labels.placed(trophy.placed), trophy.server_name, labels.date(trophy.at)].filter(Boolean).join(" · ")}
                   testID={`team-trophy-${i}`}
                 />
               ))}
@@ -324,6 +326,7 @@ export function TeamScreen({ teamId }: { teamId: string }) {
     <SafeAreaView testID="team-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       {header}
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 24 }}>{body()}</ScrollView>
+      <ReportSheet spec={report} onClose={() => setReport(null)} />
     </SafeAreaView>
   );
 }

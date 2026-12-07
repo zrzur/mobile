@@ -20,7 +20,7 @@ import { Card, Loading, NoteBox } from "@/ui/kit";
 
 /** What is reported (web ReportTargetSpec) */
 export type ReportSpec = {
-  kind: "User" | "Bot" | "Message" | "Server" | "Channel" | "CommunityItem" | "Attachment" | "Invite" | "Webhook" | "Application" | "DiscoverServer" | "DiscoverBot";
+  kind: "User" | "Bot" | "Message" | "Server" | "Channel" | "CommunityItem" | "Attachment" | "Invite" | "Webhook" | "Application" | "DiscoverServer" | "DiscoverBot" | "Team";
   id: string;
   messageId?: string;
   serverId?: string;
@@ -108,6 +108,7 @@ function useSafetyLabels() {
     Webhook: t`Webhook`,
     DiscoverServer: t`Discover server listing`,
     DiscoverBot: t`Discover bot listing`,
+    Team: t`Team`,
   };
   const receipt: Record<string, string> = {
     Submitted: t`Received`,
@@ -215,6 +216,7 @@ export function ReportFlow({ spec, onClose, onStepChange }: { spec: ReportSpec; 
         Webhook: t`Report webhook`,
         DiscoverServer: t`Report Discover listing`,
         DiscoverBot: t`Report Discover listing`,
+        Team: t`Report team`,
       } as Record<string, string>
     )[spec.kind] ?? t`Report`;
 
