@@ -54,5 +54,69 @@
     "fr": "Tu peux être dans {max} équipes au maximum.",
     "ru": "Вы можете состоять не более чем в {max} командах.",
     "zh-Hans": "你最多可加入 {max} 个队伍。"
+  },
+  "{0} of {cap}": {
+    "ar": "{0} من {cap}",
+    "de": "{0} von {cap}",
+    "es": "{0} de {cap}",
+    "fr": "{0} sur {cap}",
+    "ru": "{0} из {cap}",
+    "zh-Hans": "{0}/{cap}"
+  },
+  "Asked when someone applies.": {
+    "ar": "تُطرح عند تقديم أي طلب انضمام.",
+    "de": "Wird bei jeder Bewerbung gefragt.",
+    "es": "Se pregunta cuando alguien se postula.",
+    "fr": "Posée lors de chaque candidature.",
+    "ru": "Задаётся при подаче заявки.",
+    "zh-Hans": "有人申请时会被问到。"
+  },
+  "Cancel invite": {
+    "ar": "إلغاء الدعوة",
+    "de": "Einladung zurückziehen",
+    "es": "Cancelar invitación",
+    "fr": "Annuler l'invitation",
+    "ru": "Отменить приглашение",
+    "zh-Hans": "取消邀请"
+  },
+  "Co-captains: {coCount} of {coCap}.": {
+    "ar": "نواب القائد: {coCount} من {coCap}.",
+    "de": "Co-Kapitäne: {coCount} von {coCap}.",
+    "es": "Cocapitanes: {coCount} de {coCap}.",
+    "fr": "Co-capitaines : {coCount} sur {coCap}.",
+    "ru": "Сокапитаны: {coCount} из {coCap}.",
+    "zh-Hans": "副队长：{coCount}/{coCap}。"
+  },
+  "Make co-captain": {
+    "ar": "تعيينه نائبًا للقائد",
+    "de": "Zum Co-Kapitän machen",
+    "es": "Hacer cocapitán",
+    "fr": "Nommer co-capitaine",
+    "ru": "Сделать сокапитаном",
+    "zh-Hans": "设为副队长"
+  },
+  "Make member": {
+    "ar": "إرجاعه عضوًا",
+    "de": "Zum Mitglied machen",
+    "es": "Hacer miembro",
+    "fr": "Repasser membre",
+    "ru": "Сделать участником",
+    "zh-Hans": "设为成员"
+  },
+  "Manage team": {
+    "ar": "إدارة الفريق",
+    "de": "Team verwalten",
+    "es": "Gestionar equipo",
+    "fr": "Gérer l'équipe",
+    "ru": "Управление командой",
+    "zh-Hans": "管理队伍"
+  },
+  "No invites are waiting.": {
+    "ar": "لا توجد دعوات بانتظار الرد.",
+    "de": "Keine offenen Einladungen.",
+    "es": "No hay invitaciones pendientes.",
+    "fr": "Aucune invitation en attente.",
+    "ru": "Нет ожидающих приглашений.",
+    "zh-Hans": "没有待处理的邀请。"
   }
 }

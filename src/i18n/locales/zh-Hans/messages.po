@@ -289,6 +289,11 @@ msgstr "已选择 {0} / {1}"
 msgid "{0} of {1} waiting."
 msgstr "{1} 个中有 {0} 个待处理。"
 
+#. placeholder {0}: members.length
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "{0} of {cap}"
+msgstr "{0}/{cap}"
+
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -1051,6 +1056,10 @@ msgstr "先选一张方形图片，再输入由小写字母、数字和下划线
 msgid "A staff thread and direct messages"
 msgstr "一个员工子区和私信"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A still picture."
+msgstr "静态图片。"
+
 #: src/ui/teams/labels.ts
 #: src/ui/teams/TeamCreateScreen.tsx
 msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
@@ -1178,6 +1187,7 @@ msgstr "强调色"
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "接受"
@@ -1395,6 +1405,7 @@ msgid "Add a profile picture"
 msgstr "添加头像"
 
 #: src/ui/settings/server/LobbyDesign.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add a question"
 msgstr "添加问题"
 
@@ -2163,6 +2174,10 @@ msgstr "申请"
 msgid "Application sent"
 msgstr "申请已发送"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Applications"
+msgstr "申请"
+
 #: src/ui/teams/MyTeamsScreen.tsx
 msgid "Applications sent"
 msgstr "已发送的申请"
@@ -2347,6 +2362,10 @@ msgstr "申请发言"
 #: src/ui/settings/server/Joining.tsx
 msgid "Asked {when}"
 msgstr "申请于 {when}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Asked when someone applies."
+msgstr "有人申请时会被问到。"
 
 #: src/chat/interactions/CommandBar.tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2620,6 +2639,10 @@ msgstr "被封禁的人在解除封禁前无法重新加入，即使有邀请也
 #: src/ui/settings/user/Profile.tsx
 msgid "Banner"
 msgstr "横幅"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "使用 Feather 可设置横幅和标签颜色"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Banner height"
@@ -3151,6 +3174,10 @@ msgstr "取消活动"
 #: src/ui/profile/UserMenu.tsx
 msgid "Cancel friend request"
 msgstr "取消好友请求"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Cancel invite"
+msgstr "取消邀请"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel or delete"
@@ -3983,6 +4010,10 @@ msgstr "云朵"
 msgctxt "team role"
 msgid "Co-captain"
 msgstr "副队长"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Co-captains: {coCount} of {coCap}."
+msgstr "副队长：{coCount}/{coCap}。"
 
 #: src/ui/designs/packLabels.ts
 msgid "Coast Cruise"
@@ -5050,6 +5081,10 @@ msgstr "默认"
 msgid "Default (inherit)"
 msgstr "默认（继承）"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Default colour"
+msgstr "默认颜色"
+
 #: src/ui/settings/user/Profile.tsx
 msgid "Default font"
 msgstr "默认字体"
@@ -5459,6 +5494,14 @@ msgstr "停用"
 msgid "Disable account"
 msgstr "停用账号"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband"
+msgstr "解散"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband the team"
+msgstr "解散队伍"
+
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
@@ -5594,7 +5637,7 @@ msgstr "还没有账号？"
 msgid "Don't notify others that you've left"
 msgstr "不通知他人你已离开"
 
-#: src/ui/teams/TeamScreen.tsx
+#: src/ui/teams/TeamTagSetting.tsx
 msgid "Don't show a tag"
 msgstr "不显示标签"
 
@@ -5698,6 +5741,10 @@ msgstr "例如：她、他"
 #: src/ui/settings/user/profile-identity.tsx
 msgid "e.g. they/them"
 msgstr "例如：they/them"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "例如：我们工作日晚上打比赛，需要一名守门员。"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
@@ -5817,6 +5864,11 @@ msgstr "编辑规则"
 #: src/ui/app/YouSheet.tsx
 msgid "Edit status"
 msgstr "编辑状态"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Edit team"
+msgstr "编辑队伍"
 
 #: src/ui/settings/permissions.ts
 msgid "Edit the server's information and settings"
@@ -7937,6 +7989,7 @@ msgstr "活动邀请"
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Invite"
 msgstr "邀请"
 
@@ -7970,6 +8023,10 @@ msgstr "邀请他人"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Invite people button"
 msgstr "邀请他人按钮"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invite players"
+msgstr "邀请玩家"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Invited"
@@ -8005,9 +8062,9 @@ msgstr "邀请已暂停 1 小时。"
 msgid "Invites couldn't be loaded"
 msgstr "无法加载邀请"
 
-#: src/ui/teams/TeamScreen.tsx
-msgid "Invites, applications and roles are managed on the web for now."
-msgstr "目前邀请、申请和角色需在网页版中管理。"
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invites sent"
+msgstr "已发送的邀请"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Involves a minor"
@@ -8130,6 +8187,10 @@ msgstr "加入通话"
 #: src/voice/ui/Lobby.tsx
 msgid "Join muted"
 msgstr "静音加入"
+
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "加入或创建队伍即可显示其标签。"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Join requests"
@@ -9053,9 +9114,23 @@ msgstr "创建分享链接"
 msgid "Make all follow"
 msgstr "全部沿用"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Make captain"
+msgstr "设为队长"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make co-captain"
+msgstr "设为副队长"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Make it yours"
 msgstr "打造你的风格"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make member"
+msgstr "设为成员"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Make new address"
@@ -9155,6 +9230,10 @@ msgstr "管理服务器"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Manage soundboard"
 msgstr "管理音效板"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Manage team"
+msgstr "管理队伍"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -9359,6 +9438,7 @@ msgstr "自 {0} 起为成员"
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/serverSections.ts
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/ui/teams/TeamScreen.tsx
 msgid "Members"
 msgstr "成员"
@@ -9521,6 +9601,7 @@ msgstr "从屏幕底部打开的菜单和面板。"
 msgid "Message"
 msgstr "消息"
 
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/ui/teams/TeamScreen.tsx
 msgid "Message (optional)"
 msgstr "留言（可选）"
@@ -10303,6 +10384,10 @@ msgstr "你的账号未受到任何处理。"
 msgid "No active invites"
 msgstr "没有有效的邀请"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No applications are waiting."
+msgstr "没有待处理的申请。"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "No apps are connected to your account."
 msgstr "你的账号未连接任何应用。"
@@ -10445,6 +10530,10 @@ msgstr "未找到 GIF"
 msgid "No history is kept"
 msgstr "不保留任何记录"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No invites are waiting."
+msgstr "没有待处理的邀请。"
+
 #: src/ui/settings/user/Language.tsx
 msgid "No language matches “{query}”."
 msgstr "没有与“{query}”匹配的语言。"
@@ -10522,6 +10611,10 @@ msgstr "暂无消息"
 #: src/ui/settings/user/Profile.tsx
 msgid "No nameplates match your search."
 msgstr "没有与你的搜索匹配的名牌。"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "未找到任何人。这里只能找到与你有共同服务器或聊天的人。"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "No one is banned"
@@ -10849,6 +10942,10 @@ msgstr "备注"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Note (optional)"
 msgstr "备注（可选）"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Note for players (optional)"
+msgstr "给玩家的说明（可选）"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Note from {giverName}"
@@ -11258,6 +11355,7 @@ msgid "Only the captain can do this."
 msgstr "只有队长可以执行此操作。"
 
 #: src/auth/teamErrors.ts
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Only the captain or a co-captain can do this."
 msgstr "只有队长或副队长可以执行此操作。"
 
@@ -11421,6 +11519,10 @@ msgstr "开放时长"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Open for {0}"
 msgstr "开放 {0}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Open for applications"
+msgstr "开放申请"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
@@ -12057,6 +12159,10 @@ msgstr "选择你的服务器是什么样的；对应的模块会随之开启。
 msgid "Picnic Ring"
 msgstr "野餐环"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Pictures"
+msgstr "图片"
+
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "此频道中发送的图片和视频会显示在这里。"
@@ -12377,6 +12483,7 @@ msgstr "权限很大：只授予你信任的人。"
 msgid "Presets"
 msgstr "预设"
 
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/ui/teams/TeamScreen.tsx
 msgid "Press again to confirm"
 msgstr "再按一次以确认"
@@ -12384,6 +12491,11 @@ msgstr "再按一次以确认"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Press again to remove"
 msgstr "再次点按以移除"
+
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "再按一次：{0} 将成为队长"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Pretending to be you, someone else or Zrzur"
@@ -12632,12 +12744,19 @@ msgstr "任务边框"
 msgid "Question"
 msgstr "问题"
 
+#. placeholder {0}: i + 1
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Question {0}"
+msgstr "问题 {0}"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Question {n}"
 msgstr "问题 {n}"
 
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Questions"
 msgstr "问题"
 
@@ -12796,6 +12915,7 @@ msgstr "原因"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Members.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Reason (optional)"
 msgstr "原因（可选）"
 
@@ -12871,6 +12991,7 @@ msgstr "恢复码"
 msgid "Recovery codes"
 msgstr "恢复代码"
 
+#: src/ui/teams/TeamCreateScreen.tsx
 #: src/ui/teams/TeamScreen.tsx
 msgid "Recruiting"
 msgstr "招募中"
@@ -12909,6 +13030,10 @@ msgstr "参考"
 #: src/ui/settings/user/Feather.tsx
 msgid "Refresh"
 msgstr "刷新"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Refuse"
+msgstr "拒绝"
 
 #: src/ui/teams/DiscoverTeams.tsx
 #: src/ui/teams/TeamCreateScreen.tsx
@@ -12999,6 +13124,7 @@ msgstr "此活动的提醒"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Remove"
 msgstr "移除"
 
@@ -13015,6 +13141,7 @@ msgstr "要移除“{0}”吗？"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/settings/server/Assistant.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Remove {0}"
 msgstr "移除 {0}"
 
@@ -13154,6 +13281,11 @@ msgstr "移除资料主题"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove question"
 msgstr "移除问题"
+
+#. placeholder {0}: i + 1
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Remove question {0}"
+msgstr "移除问题 {0}"
 
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove reaction"
@@ -13384,6 +13516,11 @@ msgstr "举报消息"
 #: src/ui/server/ServerSheet.tsx
 msgid "Report server"
 msgstr "举报服务器"
+
+#: src/ui/profile/ReportFlow.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Report team"
+msgstr "举报队伍"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -13644,6 +13781,11 @@ msgstr "授予的角色"
 #: src/ui/settings/server/Roles.tsx
 msgid "Role name"
 msgstr "角色名称"
+
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Role of {0}"
+msgstr "{0} 的角色"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
@@ -13908,6 +14050,7 @@ msgstr "萨拉"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Connections.tsx
 #: src/ui/settings/user/profile-identity.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Save"
@@ -14231,6 +14374,10 @@ msgstr "搜索设置"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Search sounds"
 msgstr "搜索音效"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Search your friends and people you know"
+msgstr "搜索你的好友和认识的人"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -14929,7 +15076,7 @@ msgstr "显示提醒"
 msgid "Show results"
 msgstr "显示结果"
 
-#: src/ui/teams/TeamScreen.tsx
+#: src/ui/teams/TeamTagSetting.tsx
 msgid "Show tag"
 msgstr "显示标签"
 
@@ -15876,6 +16023,10 @@ msgstr "大马士革餐桌"
 msgid "Tag"
 msgstr "标签"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag colour"
+msgstr "标签颜色"
+
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Tag name"
 msgstr "标签名称"
@@ -15966,6 +16117,14 @@ msgstr "针对我或其他人"
 msgid "Taurus"
 msgstr "金牛座"
 
+#: src/ui/profile/ReportFlow.tsx
+msgid "Team"
+msgstr "团队"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team banner"
+msgstr "队伍横幅"
+
 #: src/ui/teams/TeamScreen.tsx
 msgid "Team chat"
 msgstr "队伍聊天"
@@ -15978,6 +16137,10 @@ msgstr "队伍邀请"
 msgid "Team name"
 msgstr "队伍名称"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "队伍标签"
+
 #. placeholder {0}: shown.tag
 #: src/ui/teams/TeamTag.tsx
 msgid "Team tag {0}"
@@ -15985,6 +16148,7 @@ msgstr "队伍标签 {0}"
 
 #: src/app/(app)/discover.tsx
 #: src/ui/teams/ProfileTeams.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/ui/teams/TeamScreen.tsx
 msgid "Teams"
 msgstr "队伍"
@@ -16641,6 +16805,10 @@ msgstr "开始时间已过,请选择更晚的时间。"
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "最粗俗的脏话；轻微的粗口不受影响。"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "在聊天、成员列表和个人资料中，你的名字旁显示你某个队伍的标签。"
+
 #: src/auth/teamErrors.ts
 msgid "The team chat couldn't be changed."
 msgstr "无法更改队伍聊天。"
@@ -16669,6 +16837,10 @@ msgstr "团队发现了购买成员或虚假活动的迹象。"
 msgid "The team looks at the servers that count: your own never do, and one owner's count at most twice."
 msgstr "团队会审查计入的服务器：你自己的服务器从不计入，同一所有者的服务器最多计入两次。"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "队伍会出现在“发现”的“正在招募”中，玩家可以在其页面申请。"
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team took the badge away."
 msgstr "团队已收回该徽章。"
@@ -16680,6 +16852,10 @@ msgstr "团队已收回该标识。"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "The team will let you know when you are in."
 msgstr "加入后团队会通知你。"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "队伍、其标签和战绩将对所有人消失，且无法撤销。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
@@ -17845,6 +18021,10 @@ msgstr "类型"
 msgid "Type a name"
 msgstr "输入名称"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Type the team's name to confirm"
+msgstr "输入队伍名称以确认"
+
 #: src/auth/teamErrors.ts
 msgid "Type the team's name to confirm."
 msgstr "输入队伍名称以确认。"
@@ -18065,6 +18245,17 @@ msgstr "还没睡吗，{name}？"
 msgid "Up to {0} games."
 msgstr "最多 {0} 款游戏。"
 
+#. placeholder {0}: PLUS.members
+#. placeholder {1}: PLUS.cocaptains
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "使用 Feather 最多 {0} 名成员和 {1} 名副队长"
+
+#. placeholder {0}: PLUS.questions
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "使用 Feather 最多 {0} 个问题"
+
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
 msgstr "一次最多 {BULK_DELETE_MAX} 条消息。"
@@ -18156,6 +18347,10 @@ msgstr "上传图片"
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
 msgstr "上传你自己的图片,会裁剪为 16:9。没有图片时可使用现成封面。"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload banner"
+msgstr "上传横幅"
+
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload emoji"
 msgstr "上传表情"
@@ -18165,6 +18360,10 @@ msgstr "上传表情"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "Upload files"
 msgstr "上传文件"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload logo"
+msgstr "上传标志"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload one above to get started."
@@ -18662,6 +18861,7 @@ msgid "Waiting"
 msgstr "等候中"
 
 #: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgctxt "team request"
 msgid "Waiting"
 msgstr "等待中"
@@ -20387,6 +20587,7 @@ msgid "Your Steam name, games and achievements."
 msgstr "你的 Steam 名称、游戏和成就。"
 
 #: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamTagSetting.tsx
 msgid "Your teams"
 msgstr "你的队伍"
 
