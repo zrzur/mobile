@@ -4,6 +4,13 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- Tournaments, in servers that turn them on (Server settings → Tournaments). See a server's tournaments by upcoming, live and finished. Register alone or as a team's captain, invite players, check in with a countdown, and see your next match. Follow the live bracket (single and double elimination, round robin, groups then knockout) and the league tables. Match pages have "We're here", score reports with a screenshot, disputes and referee decisions. Organisers and referees can approve entries, disqualify with a reason, set the seeding and read the log, and the editor has every option. Limits come from the server's level, and options above it carry a "Level 3" lock.
+- Features communities asked for: registration questions and "I accept the rules", a map veto on the match page, agreed times for league and group matches, Add to my calendar, the most valuable player vote after the final, team substitutes, and Run again for organisers.
+- Live commentary: in a commentary room one or two commentators talk and everyone else listens. Joining to listen never asks for the microphone, and a full room says "Room full".
+- Discover › Tournaments: public tournaments by game, region and status, with today's numbers. Profiles show tournament trophies and the latest tournaments played. Tournament announcements in chat, and their notifications, open the tournament or the match.
+
 ## [26.4.0] - 2026-12-06
 
 ### Added
