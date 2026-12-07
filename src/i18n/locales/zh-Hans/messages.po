@@ -143,10 +143,11 @@ msgid "{0, plural, one {# seat left} other {# seats left}}"
 msgstr "{0, plural, other {剩余 # 个名额}}"
 
 #. placeholder {0}: answer.count ?? 0
+#. placeholder {0}: c.votes
 #. placeholder {0}: message.total
-#. placeholder {0}: pollTotal(poll)
 #: src/chat/rich/PollCard.tsx
 #: src/chat/rich/PollEnded.tsx
+#: src/ui/tournaments/MvpCard.tsx
 msgid "{0, plural, one {# vote} other {# votes}}"
 msgstr "{0, plural, other {# 票}}"
 
@@ -165,11 +166,21 @@ msgstr "{0}（队长）"
 msgid "{0} (invited)"
 msgstr "{0}（已邀请）"
 
+#. placeholder {0}: q.label
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "{0} (optional)"
+msgstr "{0}（可选）"
+
 #. placeholder {0}: day.total
 #. placeholder {1}: day.going
 #: src/ui/events/EventStats.tsx
 msgid "{0} answers, {1} going"
 msgstr "{0} 个回答，{1} 人参加"
+
+#. placeholder {0}: sideName(turn.slot)
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "{0} bans a map."
+msgstr "{0} 禁用一张地图。"
 
 #. placeholder {0}: picked.name
 #: src/ui/settings/server/Overview.tsx
@@ -192,6 +203,11 @@ msgstr "已就位 {0} 个分类、{1} 个频道和 {2} 个角色。"
 #: src/ui/designs/Wall.tsx
 msgid "{0} collection"
 msgstr "{0}合集"
+
+#. placeholder {0}: tt.round_days
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "{0} days; the captains agree a time"
+msgstr "{0} 天；由队长商定时间"
 
 #. placeholder {0}: voice.threshold
 #: src/ui/settings/user/Voice.tsx
@@ -315,6 +331,11 @@ msgstr "已选择 {0} / {1}"
 msgid "{0} of {1} waiting."
 msgstr "{1} 个中有 {0} 个待处理。"
 
+#. placeholder {0}: vetoMapsOf(d.vetoMaps).length
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "{0} of 2–15"
+msgstr "{0} / 2–15"
+
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -327,6 +348,22 @@ msgstr "{0} 人在这里"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "{1} 分钟内有 {0} 人加入，这可能是一次突袭。"
+
+#. placeholder {0}: sideName(turn.slot)
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "{0} picks a map."
+msgstr "{0} 选择一张地图。"
+
+#. placeholder {0}: nameOf(id, tt.server)
+#. placeholder {1}: nameOf(out, tt.server)
+#: src/ui/tournaments/Substitutes.tsx
+msgid "{0} plays for {1}"
+msgstr "{0} 替换 {1} 上场"
+
+#. placeholder {0}: sideName(m.proposal.slot)
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "{0} proposes"
+msgstr "{0} 提议"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -810,6 +847,10 @@ msgstr "<0>请注意！</0>这与显示的链接不一致："
 msgid "0 = any account."
 msgstr "0 = 任何账号。"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "0 to 6, side A first."
+msgstr "0 到 6，A 方先开始。"
+
 #. placeholder {0}: caps.teamSize
 #: src/ui/tournaments/TournamentEditor.tsx
 msgid "1 = solo. Up to {0}."
@@ -1124,6 +1165,14 @@ msgstr "审核员已在频道上找到你的代码"
 msgid "A role"
 msgstr "一个角色"
 
+#: src/auth/tournamentErrors.ts
+msgid "A round lasts 1 to 14 days, in league and group play only."
+msgstr "每轮持续 1 到 14 天，仅适用于联赛和小组赛。"
+
+#: src/ui/tournaments/labels.ts
+msgid "A round lasts 1 to 14 days."
+msgstr "每轮持续 1 到 14 天。"
+
 #: src/ui/settings/user/Notifications.tsx
 msgid "A seat came free for you"
 msgstr "有位置空出来给你了"
@@ -1311,6 +1360,10 @@ msgstr "接受规则后即可报名。"
 msgid "Accept the server rules to start writing here."
 msgstr "接受服务器规则后即可在此发言。"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Accept this time"
+msgstr "接受这个时间"
+
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept with video"
 msgstr "开启视频接听"
@@ -1322,6 +1375,11 @@ msgstr "已加入封闭测试，并遵守其规则和保密要求。"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Accepted into the Zrzur Designs creator program, with a first original, approved, published design."
 msgstr "已加入 Zrzur Designs 创作者计划，并有首个原创、获批且已发布的设计。"
+
+#. placeholder {0}: labels.when(p.rules_accepted_at)
+#: src/ui/tournaments/PlayersTab.tsx
+msgid "Accepted the rules {0}"
+msgstr "已于 {0} 接受规则"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Access"
@@ -1511,6 +1569,7 @@ msgid "Add a profile picture"
 msgstr "添加头像"
 
 #: src/ui/settings/server/LobbyDesign.tsx
+#: src/ui/tournaments/TournamentEditor.tsx
 msgid "Add a question"
 msgstr "添加问题"
 
@@ -1542,6 +1601,10 @@ msgstr "添加声音"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Add a stream link"
 msgstr "添加直播链接"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Add a substitute"
+msgstr "添加替补"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Add a tag"
@@ -1685,6 +1748,7 @@ msgid "Add to folder"
 msgstr "添加到文件夹"
 
 #: src/ui/events/EventScreen.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 msgid "Add to my calendar"
 msgstr "添加到我的日历"
 
@@ -1842,6 +1906,10 @@ msgstr "年龄限制频道仍保持年龄限制，并遵守 Zrzur 的年龄规�
 #: src/ui/server/ServerInfo.tsx
 msgid "Age-restricted server"
 msgstr "年龄限制服务器"
+
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Agreed time"
+msgstr "约定时间"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "alerts"
@@ -2033,6 +2101,10 @@ msgstr "AMOLED"
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "每个选项最多 {ANSWER_MAX} 个字符。"
 
+#: src/auth/tournamentErrors.ts
+msgid "An answer can be up to 100 characters."
+msgstr "回答最多 100 个字符。"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer with an emoji needs words too."
 msgstr "带表情的答案也需要文字。"
@@ -2169,6 +2241,10 @@ msgstr "由 {0} 回答。没有回答则不会有任何变化。"
 msgid "Answer Going or Maybe to an event in any of your servers and it is kept here."
 msgstr "在你的任一服务器中对活动回复“参加”或“也许”，它就会保留在这里。"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Answer needed"
+msgstr "必须回答"
+
 #: src/auth/tournamentErrors.ts
 msgid "Answer the organiser's questions."
 msgstr "回答主办方的问题。"
@@ -2190,6 +2266,7 @@ msgstr "由谁回复（未选：上面的身份组）"
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
+#: src/ui/tournaments/PlayersTab.tsx
 msgid "Answers"
 msgstr "回答"
 
@@ -2448,6 +2525,10 @@ msgstr "艺术与创意"
 msgid "As a new member sees it"
 msgstr "新成员看到的样子"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "As referee, the time you set counts at once."
+msgstr "作为裁判，你设定的时间立即生效。"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Ask a question and let people vote. Results update live."
 msgstr "提出问题，让大家投票。结果实时更新。"
@@ -2481,6 +2562,10 @@ msgstr "申请发言"
 #: src/ui/settings/server/Joining.tsx
 msgid "Asked {when}"
 msgstr "申请于 {when}"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Asked when registering. Captains, organisers and referees see the answers."
+msgstr "报名时提问。队长、组织者和裁判可以看到回答。"
 
 #: src/chat/interactions/CommandBar.tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2718,6 +2803,15 @@ msgstr "竹环"
 msgid "Ban"
 msgstr "封禁"
 
+#: src/ui/tournaments/MatchVeto.tsx
+msgctxt "map veto"
+msgid "Ban"
+msgstr "禁用"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Ban {chosen}"
+msgstr "禁用 {chosen}"
+
 #: src/ui/settings/permissions.ts
 msgid "Ban lower-ranking members from the server"
 msgstr "将较低等级的成员从服务器封禁"
@@ -2764,6 +2858,10 @@ msgstr "横幅高度"
 msgid "Bans"
 msgstr "封禁"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Bans before the picks"
+msgstr "选图前的禁用次数"
+
 #: src/ui/settings/server/Bans.tsx
 msgid "Bans couldn't be loaded"
 msgstr "无法加载封禁列表"
@@ -2796,6 +2894,10 @@ msgstr "熊耳朵"
 msgctxt "search filter"
 msgid "Before"
 msgstr "之前"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Before each match the captains ban maps in turn, then pick one per game; the last map left is the decider."
+msgstr "每场比赛前，队长轮流禁用地图，然后每局各选一张；最后剩下的地图为决胜图。"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Below the minimum age: your account is limited and may be reviewed."
@@ -3604,6 +3706,10 @@ msgstr "要更改你的登录邮箱吗？"
 msgid "Change your username"
 msgstr "更改你的用户名"
 
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Change your vote"
+msgstr "更改投票"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "changed"
 msgstr "更改了"
@@ -3895,6 +4001,14 @@ msgstr "为消息选择一个频道。"
 msgid "Choose a file"
 msgstr "选择文件"
 
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Choose a map to ban"
+msgstr "选择要禁用的地图"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Choose a map to pick"
+msgstr "选择一张地图"
+
 #: src/app/(auth)/reset/[token].tsx
 msgid "Choose a new password for your Zrzur account."
 msgstr "为你的 Zrzur 账号设置新密码。"
@@ -3924,6 +4038,14 @@ msgstr "选择子命令"
 #: src/chat/interactions/CommandForm.tsx
 msgid "Choose a sub-command first."
 msgstr "请先选择子命令。"
+
+#: src/auth/tournamentErrors.ts
+msgid "Choose a time in the future."
+msgstr "请选择将来的时间。"
+
+#: src/auth/tournamentErrors.ts
+msgid "Choose a time inside this round's days."
+msgstr "请选择本轮期间的时间。"
 
 #: src/app/(setup)/username.tsx
 msgid "Choose a username"
@@ -4032,6 +4154,10 @@ msgstr "选择开始时间。"
 #: src/ui/events/EventEditor.tsx
 msgid "Choose where it takes place."
 msgstr "选择举办地点。"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Choose who sits out"
+msgstr "选择谁下场"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Choose your username"
@@ -4883,6 +5009,7 @@ msgid "Couldn't load this profile."
 msgstr "无法加载此个人资料。"
 
 #: src/ui/events/EventScreen.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 msgid "Couldn't open the calendar file."
 msgstr "无法打开日历文件。"
 
@@ -5210,6 +5337,10 @@ msgstr "活跃天数：{value} / {needed}"
 msgid "Days in your time ({time_zone}). Updated every hour."
 msgstr "按你的时间({time_zone})计算的天数。每小时更新一次。"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Days per round (optional)"
+msgstr "每轮天数（可选）"
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Days since the bot was made: {value} of {needed}"
 msgstr "机器人创建以来的天数：{value} / {needed}"
@@ -5251,6 +5382,11 @@ msgstr "稍后决定"
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Decided {0}"
 msgstr "决定于 {0}"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgctxt "map veto"
+msgid "Decider"
+msgstr "决胜图"
 
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
@@ -5988,6 +6124,18 @@ msgstr "EA Sports FC、Valorant、国际象棋…"
 msgid "Each member can still choose their own setting."
 msgstr "每位成员仍可自行选择设置。"
 
+#: src/auth/tournamentErrors.ts
+msgid "Each question needs a text of up to 48 characters, and there can be up to 5."
+msgstr "每个问题需要不超过 48 个字符的文字，最多 5 个问题。"
+
+#: src/ui/tournaments/labels.ts
+msgid "Each question needs a text of up to 48 characters."
+msgstr "每个问题需要不超过 48 个字符的文字。"
+
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Each round"
+msgstr "每轮"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Each settings page as it opens."
 msgstr "每个设置页面打开时。"
@@ -6525,6 +6673,7 @@ msgstr "拥有所有频道（包括私密频道）中的全部权限，不受其
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
 msgid "Every week"
 msgstr "每周"
 
@@ -6582,6 +6731,11 @@ msgstr "所有报名者都会获得此角色。"
 #: src/ui/settings/server/Joining.tsx
 msgid "Everyone who joins would be able to manage or moderate"
 msgstr "所有加入的人都将能够管理或审核"
+
+#. placeholder {0}: labels.when(state!.closes_at)
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Everyone who played votes for another player until {0}."
+msgstr "所有参赛者可在 {0} 前投票给另一名玩家。"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Everyone who sees its place"
@@ -8068,6 +8222,10 @@ msgstr "如何申诉"
 msgid "I accept the <0>Terms of Service</0> and the <1>Community Guidelines</1> and have read the <2>Privacy Policy</2>."
 msgstr "我接受<0>服务条款</0>和<1>社区准则</1>，并已阅读<2>隐私政策</2>。"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "I accept the rules"
+msgstr "我接受规则"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with {name} in the United States."
 msgstr "我同意 Zrzur 复制这些内容并显示在我的个人资料中(包括其可能透露的关于我的任何信息),并与位于美国的 {name} 交换这些数据。"
@@ -8075,6 +8233,10 @@ msgstr "我同意 Zrzur 复制这些内容并显示在我的个人资料中(包�
 #: src/ui/invite/CreateServer.tsx
 msgid "I agree to <0>Zrzur's rules for server owners</0>"
 msgstr "我同意 <0>Zrzur 的服务器所有者规则</0>"
+
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "I have read the rules and accept them."
+msgstr "我已阅读并接受规则。"
 
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "I may represent this and everything I write is true."
@@ -8243,6 +8405,10 @@ msgstr "开始时在语音中"
 #: src/ui/discover/BotDetail.tsx
 msgid "In your chat"
 msgstr "在你的聊天中"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "In-game name, rank, platform…"
+msgstr "游戏内昵称、段位、平台……"
 
 #: src/ui/search/searchLabels.ts
 msgid "in: works in servers only."
@@ -9116,6 +9282,14 @@ msgstr "允许其他服务发帖的链接。"
 msgid "Links to at least 5 original works from the last 90 days, one per line"
 msgstr "至少 5 件过去 90 天内原创作品的链接，每行一个"
 
+#: src/ui/tournaments/labels.ts
+msgid "List 2 to 15 different maps, one per line: enough for the bans and the longest series."
+msgstr "列出 2 到 15 张不同的地图，每行一张：数量需足够禁用和最长的系列赛。"
+
+#: src/auth/tournamentErrors.ts
+msgid "List 2 to 15 different maps: enough for the bans and the longest series."
+msgstr "列出 2 到 15 张不同的地图：数量需足够禁用和最长的系列赛。"
+
 #: src/app/(app)/discover.tsx
 msgid "List it from Server settings → Discover."
 msgstr "请在 服务器设置 → 发现 中上架。"
@@ -9651,6 +9825,21 @@ msgstr "由应用管理。请在角色中更改它的权限。"
 msgid "Manager"
 msgstr "管理者"
 
+#: src/ui/tournaments/MatchVeto.tsx
+#: src/ui/tournaments/TournamentEditor.tsx
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Map veto"
+msgstr "地图禁选"
+
+#. placeholder {0}: series.join(", ")
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Maps in play order: {0}"
+msgstr "按比赛顺序的地图：{0}"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Maps, one per line"
+msgstr "地图，每行一张"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Mark as mature"
 msgstr "标记为成人内容"
@@ -9732,6 +9921,10 @@ msgstr "比赛"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Match rooms"
 msgstr "比赛房间"
+
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Match time"
+msgstr "比赛时间"
 
 #: src/ui/tournaments/BracketView.tsx
 #: src/ui/tournaments/TournamentEditor.tsx
@@ -10323,6 +10516,15 @@ msgstr "最常玩"
 #: src/ui/settings/user/Connections.tsx
 msgid "Most played games"
 msgstr "玩得最多的游戏"
+
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Most valuable player"
+msgstr "最有价值玩家"
+
+#. placeholder {0}: e.tournament.name
+#: src/ui/tournaments/ProfileTournaments.tsx
+msgid "Most valuable player of {0}"
+msgstr "{0} 最有价值玩家"
 
 #: src/chat/rich/PollCard.tsx
 msgid "Most votes"
@@ -11202,6 +11404,10 @@ msgstr "还没有标签。"
 msgid "No threads yet"
 msgstr "暂无子区"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "No time agreed yet."
+msgstr "尚未约定时间。"
+
 #: src/voice/ui/StagePanel.tsx
 msgid "No topic yet"
 msgstr "暂无主题"
@@ -11773,6 +11979,10 @@ msgstr "当前在线"
 msgid "Online status"
 msgstr "在线状态"
 
+#: src/auth/tournamentErrors.ts
+msgid "Only a player of the team other than the captain can sit out."
+msgstr "只有队长以外的队员可以下场。"
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Only copy a server you run or have permission to copy."
 msgstr "仅复制你管理的或有权复制的服务器。"
@@ -11794,6 +12004,10 @@ msgid "Only invites from people allowed to invite. No requests."
 msgstr "仅限有邀请权限的人发出的邀请。无需申请。"
 
 #: src/auth/tournamentErrors.ts
+msgid "Only league and group matches get a time agreed."
+msgstr "只有联赛和小组赛需要约定时间。"
+
+#: src/auth/tournamentErrors.ts
 msgid "Only members of this server can enter."
 msgstr "仅此服务器的成员可以报名。"
 
@@ -11813,6 +12027,10 @@ msgstr "仅在高性能设备上。此设备性能足够，因此动画会播放
 msgid "Only one mentions: filter is used, so \"{value}\" was left out."
 msgstr "只会使用一个 mentions: 筛选，因此“{value}”被忽略。"
 
+#: src/auth/tournamentErrors.ts
+msgid "Only one of the team's substitutes can come in."
+msgstr "只有该队的替补可以上场。"
+
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Only ordinary member roles can be offered: no managed roles and none with moderation or admin permissions."
 msgstr "只能提供普通成员身份组：不含托管身份组，也不含拥有管理或管理员权限的身份组。"
@@ -11828,6 +12046,10 @@ msgstr "只有管理服务器的人才能更改此项。"
 #: src/ui/search/searchLabels.ts
 msgid "Only pinned messages"
 msgstr "仅置顶消息"
+
+#: src/auth/tournamentErrors.ts
+msgid "Only players of this tournament can be chosen."
+msgstr "只能选择本赛事的玩家。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Only public repositories. Refresh reads GitHub again; it never runs by itself."
@@ -11951,6 +12173,10 @@ msgstr "只有你能看到你的笔记。"
 #: src/ui/inbox/SavedScreen.tsx
 msgid "Only you see this list."
 msgstr "只有你能看到此列表。"
+
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Only you, the organisers and the referees see your answers."
+msgstr "只有你、组织者和裁判能看到你的回答。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Only your friends see this, because you are under 18 or have not given your age."
@@ -12650,6 +12876,15 @@ msgstr "照片"
 msgid "Photos and videos"
 msgstr "照片和视频"
 
+#: src/ui/tournaments/MatchVeto.tsx
+msgctxt "map veto"
+msgid "Pick"
+msgstr "选择"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Pick {chosen}"
+msgstr "选择 {chosen}"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Pick {label}"
 msgstr "选择{label}"
@@ -12912,6 +13147,10 @@ msgstr "已赛"
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Players"
 msgstr "玩家"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Players accept the rules"
+msgstr "玩家需接受规则"
 
 #: src/ui/tournaments/TournamentEditor.tsx
 msgid "Players confirm they are here before the start; those who don't lose their place."
@@ -13231,6 +13470,14 @@ msgstr "推广中"
 msgid "Pronouns"
 msgstr "代词"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Propose a time"
+msgstr "提议时间"
+
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Propose this time"
+msgstr "提议这个时间"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Prove you control the official domain"
 msgstr "证明你控制官方域名"
@@ -13331,6 +13578,11 @@ msgstr "任务边框"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Question"
 msgstr "问题"
+
+#. placeholder {0}: i + 1
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Question {0}"
+msgstr "问题 {0}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
@@ -13642,6 +13894,10 @@ msgstr "已报名"
 msgid "Registered since <0/>"
 msgstr "注册于 <0/>"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Registering needs \"I accept the rules\"."
+msgstr "报名时需勾选“我接受规则”。"
+
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Registration"
 msgstr "报名"
@@ -13681,6 +13937,10 @@ msgstr "报名开始"
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "Registration opens {0}."
 msgstr "报名将于 {0} 开放。"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Registration questions"
+msgstr "报名问题"
 
 #: src/ui/settings/server/TournamentsSettings.tsx
 #: src/ui/tournaments/TournamentEditor.tsx
@@ -13766,6 +14026,8 @@ msgstr "此活动的提醒"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
+#: src/ui/tournaments/Substitutes.tsx
+#: src/ui/tournaments/TournamentEditor.tsx
 msgid "Remove"
 msgstr "移除"
 
@@ -13783,6 +14045,7 @@ msgstr "要移除“{0}”吗？"
 #: src/ui/events/EventScreen.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/tournaments/PeopleField.tsx
+#: src/ui/tournaments/Substitutes.tsx
 msgid "Remove {0}"
 msgstr "移除 {0}"
 
@@ -13922,6 +14185,11 @@ msgstr "移除资料主题"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove question"
 msgstr "移除问题"
+
+#. placeholder {0}: i + 1
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Remove question {0}"
+msgstr "删除问题 {0}"
 
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove reaction"
@@ -14079,10 +14347,18 @@ msgctxt "scheduled events"
 msgid "Repeat"
 msgstr "重复"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Repeat weekly"
+msgstr "每周重复"
+
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/Safety.tsx
 msgid "Repeated messages"
 msgstr "重复消息"
+
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Repeats"
+msgstr "重复"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Replaces your current codes"
@@ -14632,6 +14908,10 @@ msgstr "运行"
 msgid "Run a cup for your community: registration, check-in, bracket and results, all in Zrzur."
 msgstr "为你的社区举办杯赛：报名、签到、对阵图和结果，全部在 Zrzur 中完成。"
 
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "Run again"
+msgstr "再办一次"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Run by the Zrzur team."
 msgstr "由 Zrzur 团队运营。"
@@ -15029,6 +15309,10 @@ msgstr "搜索消息"
 msgid "Search nameplates"
 msgstr "搜索名牌"
 
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Search players"
+msgstr "搜索玩家"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Search questions"
 msgstr "搜索问题"
@@ -15130,6 +15414,10 @@ msgstr "查看拥有此角色的成员可用的频道和操作。仅改变你的
 #: src/ui/settings/user/oauthScopes.ts
 msgid "See the names and icons of your servers"
 msgstr "查看你的服务器的名称和图标"
+
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "See the next edition"
+msgstr "查看下一届"
 
 #: src/ui/tournaments/TournamentScreen.tsx
 msgid "See the server"
@@ -15531,6 +15819,10 @@ msgstr "服务器：{0}"
 msgid "Sessions"
 msgstr "登录会话"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Set a time"
+msgstr "设定时间"
+
 #: src/ui/events/EventEditor.tsx
 msgid "Set an end time"
 msgstr "设置结束时间"
@@ -15558,6 +15850,10 @@ msgstr "设定结果"
 #: src/ui/tournaments/MatchScreen.tsx
 msgid "Set the result as referee"
 msgstr "以裁判身份设定结果"
+
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "Set the time"
+msgstr "设定时间"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Set up"
@@ -16508,6 +16804,14 @@ msgstr "无法打开 Steam。"
 msgid "Steam is on too: a game you play on Steam shows even without the desktop app."
 msgstr "Steam 也已开启：即使没有桌面应用，你在 Steam 上玩的游戏也会显示。"
 
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Step down"
+msgstr "退出"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Step down as substitute"
+msgstr "不再担任替补"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Steps for new members that tick themselves off."
 msgstr "新成员的步骤，完成后自动打勾。"
@@ -16634,6 +16938,17 @@ msgstr "提交到“发现”"
 msgid "Subscriptions"
 msgstr "订阅"
 
+#. placeholder {0}: subs.length
+#. placeholder {1}: LIMITS.substitutes
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Substitutes ({0} of {1})"
+msgstr "替补（{0}/{1}）"
+
+#. placeholder {0}: p.substitutes.map((id) => nameOf(id, tt.server)).join(", ")
+#: src/ui/tournaments/PlayersTab.tsx
+msgid "Substitutes: {0}"
+msgstr "替补：{0}"
+
 #: src/ui/designs/packLabels.ts
 msgid "Sugar Rush"
 msgstr "甜蜜冲刺"
@@ -16740,6 +17055,10 @@ msgstr "给我惊喜"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Suspended"
 msgstr "已暂停"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Swap in"
+msgstr "换上"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Swaps movement and zoom for short fades."
@@ -17038,6 +17357,10 @@ msgstr "操作未成功。请稍后重试。"
 msgid "That file can't be read."
 msgstr "无法读取该文件。"
 
+#: src/auth/tournamentErrors.ts
+msgid "That map is no longer in the choice."
+msgstr "这张地图已不可选。"
+
 #: src/voice/ui/text.ts
 msgid "That member is not in a voice channel."
 msgstr "该成员不在语音频道中。"
@@ -17172,6 +17495,10 @@ msgstr "队长可以再次邀请你。"
 #: src/auth/tournamentErrors.ts
 msgid "The captain can't leave the team. Withdraw the team instead."
 msgstr "队长不能退出队伍，请改为让队伍退赛。"
+
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "The captains agree a time for each match inside its round. Empty: matches are played when they open."
+msgstr "队长在每轮期间为每场比赛商定时间。留空：比赛开放后即进行。"
 
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "The channel and all of its messages"
@@ -17400,6 +17727,10 @@ msgstr "Zrzur 的唯一创始人。无法通过申请、活动或命令获得。
 msgid "The organisers choose when they come."
 msgstr "组织者自行决定何时到场。"
 
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "The other captain accepts the same time. Both sides are reminded 10 minutes before."
+msgstr "另一方队长接受同一时间。双方会在开始前 10 分钟收到提醒。"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner and the roles you pick."
 msgstr "所有者和你选择的身份组。"
@@ -17470,6 +17801,10 @@ msgstr "奖品最多 200 个字符。"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The published criteria are met."
 msgstr "已满足公布的标准。"
+
+#: src/auth/tournamentErrors.ts
+msgid "The questions changed in the meantime. Open the tournament again."
+msgstr "问题已更改。请重新打开赛事。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "The reasons couldn't be loaded."
@@ -17642,6 +17977,10 @@ msgstr "团队的质量审核：原创性、投入程度、持续性、真实性
 #: src/ui/profile/ReportFlow.tsx
 msgid "The user appears to be too young for Zrzur"
 msgstr "该用户似乎未达到使用 Zrzur 的年龄"
+
+#: src/ui/tournaments/MvpCard.tsx
+msgid "The vote is closed."
+msgstr "投票已结束。"
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "The webhooks could not be loaded."
@@ -18159,6 +18498,10 @@ msgstr "你在房间里时它归你所有,所有人离开后会被删除。"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "This room's messages"
 msgstr "此房间的消息"
+
+#: src/ui/tournaments/MatchSchedule.tsx
+msgid "This round"
+msgstr "本轮"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."
@@ -19082,6 +19425,11 @@ msgstr "不想要的性内容，或任何涉及未成年人的内容"
 msgid "Up late, {name}?"
 msgstr "还没睡吗，{name}？"
 
+#. placeholder {0}: LIMITS.questions
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "Up to {0} questions"
+msgstr "最多 {0} 个问题"
+
 #. placeholder {0}: caps.commentators ?? 2
 #: src/ui/tournaments/TournamentEditor.tsx
 msgid "Up to {0}."
@@ -19679,6 +20027,14 @@ msgstr "语音状态已更新。"
 msgid "Volume"
 msgstr "音量"
 
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Vote"
+msgstr "投票"
+
+#: src/ui/tournaments/MvpCard.tsx
+msgid "Vote for the most valuable player"
+msgstr "投票选出最有价值玩家"
+
 #: src/chat/rich/PollVotersSheet.tsx
 msgid "Votes"
 msgstr "票数"
@@ -20209,6 +20565,10 @@ msgstr "申请被拒时，你会收到原因说明，并可在 30 天内从徽�
 msgid "When an organiser invites you to an event."
 msgstr "当组织者邀请你参加活动时。"
 
+#: src/ui/tournaments/TournamentEditor.tsx
+msgid "When it finishes, the next edition is made for a week later."
+msgstr "结束后会自动创建一周后的下一届。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "When it matches"
 msgstr "匹配时"
@@ -20413,6 +20773,10 @@ msgstr "谁能看到："
 #: src/ui/events/EventEditor.tsx
 msgid "Who sees the names of the people coming"
 msgstr "谁能看到参加者的名字"
+
+#: src/ui/tournaments/Substitutes.tsx
+msgid "Who sits out? They become a substitute."
+msgstr "谁下场？下场者成为替补。"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Who will gather here?"
@@ -20623,6 +20987,11 @@ msgstr "请输入平台名称（最多 40 个字符）。"
 msgid "Write the question."
 msgstr "请填写问题。"
 
+#: src/auth/tournamentErrors.ts
+#: src/ui/tournaments/labels.ts
+msgid "Write the rules first: players accept them when they register."
+msgstr "请先填写规则：玩家报名时需接受规则。"
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Write to support"
@@ -20701,6 +21070,11 @@ msgstr "你和 {name} 还不是好友。接受后此对话将移至你的私信�
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You are 16 or older"
 msgstr "你已年满 16 岁"
+
+#. placeholder {0}: benched.name
+#: src/ui/tournaments/TournamentScreen.tsx
+msgid "You are a substitute for {0}."
+msgstr "你是 {0} 的替补。"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -20912,6 +21286,10 @@ msgstr "你无法在此频道中开启子区。"
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You can't use Zrzur for a while."
 msgstr "你暂时无法使用 Zrzur。"
+
+#: src/auth/tournamentErrors.ts
+msgid "You can't vote for yourself."
+msgstr "不能投给自己。"
 
 #: src/chat/rich/PollCard.tsx
 msgid "You can't vote in this channel"
@@ -21531,6 +21909,10 @@ msgstr "你的 Steam 名称、游戏和成就。"
 msgid "Your team"
 msgstr "你的队伍"
 
+#: src/auth/tournamentErrors.ts
+msgid "Your team is in a match right now. Swap players between matches."
+msgstr "你的队伍正在比赛中。请在比赛之间换人。"
+
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."
 msgstr "你的工单已发送。回复会出现在设置中的“支持”里。"
@@ -21542,6 +21924,14 @@ msgstr "你的工单"
 #: src/ui/settings/user/Support.tsx
 msgid "Your tickets couldn't be loaded. Try again later."
 msgstr "无法加载你的工单。请稍后再试。"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Your turn: ban a map."
+msgstr "轮到你：禁用一张地图。"
+
+#: src/ui/tournaments/MatchVeto.tsx
+msgid "Your turn: pick a map."
+msgstr "轮到你：选择一张地图。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Twitch channel, and when you are live."
