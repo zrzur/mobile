@@ -26,10 +26,11 @@ import { Platform } from "react-native";
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { isIgnored } from "@/client/ignored";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
+import { rawSystem } from "@/sdk/rawSystem";
 import { attachShield, isRequestNow } from "@/ui/shield/store";
 
 import { badgeCount } from "./badge";
-import { ANDROID_CHANNELS, messageBody, messageTitle } from "./content";
+import { ANDROID_CHANNELS, messageBody, messageTitle, tournamentPushText } from "./content";
 import { type ChannelType, effectiveSuppress, mentionsForNotification, shouldNotify } from "./levels";
 import { pushTarget } from "./links";
 import { setInsideApp, takeLink } from "./pending";
@@ -235,7 +236,8 @@ export function NotificationsController() {
       systemAuthor: message.authorId === SYSTEM_USER,
     });
     if (!title) return;
-    const body = messageBody(i18n, { content: message.content ? message.contentPlain : undefined, attachments: message.attachments?.length ?? 0 });
+    // a tournament announcement says what happened (proposal 0006); other messages their text
+    const body = tournamentPushText(i18n, rawSystem(message.systemMessage)) ?? messageBody(i18n, { content: message.content ? message.contentPlain : undefined, attachments: message.attachments?.length ?? 0 });
     void Notifications.scheduleNotificationAsync({
       identifier: `channel-${channel.id}`,
       content: {
