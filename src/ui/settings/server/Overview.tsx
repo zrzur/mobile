@@ -22,6 +22,7 @@ import { Choices, ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSect
 import { Button } from "@/ui/kit";
 import { DiscoverySection, FeaturesSection, InvitesSharingSection } from "./OverviewExtras";
 import { TicketsSection } from "./Tickets";
+import { ApplicationsSection } from "./Applications";
 import { VerifiedServerSection } from "../programs/VerifiedServerSection";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
@@ -225,6 +226,8 @@ export function OverviewPage({ server }: { server: Server }) {
       </SettingsSection>
 
       <TicketsSection server={server} />
+
+      <ApplicationsSection server={server} />
 
       <SettingsSection title={t`Default notifications`} description={t`What members are notified about until they choose for themselves.`} readOnly={manage ? undefined : t`Manage server`}>
         <Choices
