@@ -25,7 +25,7 @@ describe("applications errors (proposal 0011)", () => {
   });
 
   it("shows the server's own sentence for an answer or question it did not take", () => {
-    const failed = new ApiError(400, "POST", "/servers/S/applications/forms/F/apply", { type: "FailedValidation", error: "“Age” needs an answer" });
+    const failed = new ApiError(400, "POST", "/servers/S/member_applications/forms/F/apply", { type: "FailedValidation", error: "“Age” needs an answer" });
     expect(describeFormError(failed)).toBe("The form was refused: “Age” needs an answer");
     const conflict = new ApiError(409, "POST", "/x", { type: "ApplicationConflict", reason: "already_pending" });
     expect(describeFormError(conflict)).toBe("You already have an application waiting for a decision.");

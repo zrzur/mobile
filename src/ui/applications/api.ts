@@ -59,7 +59,9 @@ function oneOf(answer: unknown, name: string): unknown {
   return inner && typeof inner === "object" && typeof (inner as { _id?: unknown })._id === "string" ? inner : undefined;
 }
 
-const base = (server: string) => `/servers/${encodeURIComponent(server)}/applications`;
+// `member_applications`: `/servers/<id>/applications` is the bot platform's
+// installed apps (settings/server/Apps.tsx), a different feature
+const base = (server: string) => `/servers/${encodeURIComponent(server)}/member_applications`;
 const formPath = (server: string, form: string) => `${base(server)}/forms/${encodeURIComponent(form)}`;
 const appPath = (server: string, id: string) => `${base(server)}/${encodeURIComponent(id)}`;
 
