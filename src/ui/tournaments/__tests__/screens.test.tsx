@@ -65,6 +65,9 @@ jest.mock("expo-router", () => ({ router: { push: jest.fn(), back: jest.fn(), re
 jest.mock("@/chat/MessageContent", () => ({ MessageContent: () => null }));
 jest.mock("@/ui/settings/channel/MemberPickerSheet", () => ({ MemberPickerSheet: () => null }));
 jest.mock("@/ui/events/DateTimeField", () => ({ DateTimeField: () => null }));
+const mockShare = jest.fn(async (..._args: unknown[]) => true);
+jest.mock("@/ui/kit/share", () => ({ shareTextFile: (...args: unknown[]) => mockShare(...args) }));
+jest.mock("@/chat/overlays", () => ({ showToast: jest.fn() }));
 jest.mock("@/ui/kit/Sheet", () => {
   const { View } = jest.requireActual("react-native");
   return { ...jest.requireActual("@/ui/kit/Sheet"), Sheet: ({ visible, children, testID }: { visible: boolean; children: ReactNode; testID?: string }) => (visible ? <View testID={testID}>{children}</View> : null) };
@@ -217,6 +220,20 @@ describe("taking part", () => {
     const view = await render(wrap(<PlayersTab tournament={tt} organiser referee />));
     await fireEvent.press(view.getByTestId("player-X"));
     expect(view.getByTestId("player-answers")).toHaveTextContent(/In-game name.*Falcon#1/);
+  });
+
+  it("adds the tournament to the calendar with the server's file", async () => {
+    keepTournament(T());
+    mockApi.fetchParticipants.mockImplementation(async () => {
+      keepParticipants("T1", [], false);
+      return [];
+    });
+    const view = await render(wrap(<TournamentScreen serverId="S1" tournamentId="T1" />));
+    await act(async () => undefined);
+    await fireEvent.press(view.getByTestId("tournament-calendar"));
+    await act(async () => undefined);
+    expect(mockApi.fetchCalendar).toHaveBeenCalledWith(mockClient, "S1", "T1");
+    expect(mockShare).toHaveBeenCalledWith("BEGIN:VCALENDAR", "Spring-cup.ics", "text/calendar", "public.calendar-event");
   });
 
   it("sends someone from Discover to the server first", async () => {

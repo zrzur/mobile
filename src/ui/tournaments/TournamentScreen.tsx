@@ -6,17 +6,20 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
 import { MessageContent } from "@/chat/MessageContent";
+import { showToast } from "@/chat/overlays";
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { HeaderButton, ScreenHeader } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
+import { icsFileName } from "@/ui/events/eventIcs";
 import { useNow } from "@/ui/events/useNow";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { Checkbox } from "@/ui/kit/Checkbox";
 import { Card } from "@/ui/kit/Layout";
 import { Pill } from "@/ui/kit/Pill";
+import { shareTextFile } from "@/ui/kit/share";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { Loading, NoteBox } from "@/ui/kit/States";
 import { Tabs } from "@/ui/kit/Tabs";
@@ -24,7 +27,7 @@ import { AText } from "@/ui/kit/Text";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { MemberPickerSheet } from "@/ui/settings/channel/MemberPickerSheet";
 
-import { acceptInvite, checkIn, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
+import { acceptInvite, checkIn, fetchCalendar, fetchMatches, fetchParticipants, fetchTournament, inviteToTeam, leaveTeam, register, withdraw } from "./api";
 import { BracketView, MatchCard } from "./BracketView";
 import { CommentaryCard } from "./Commentary";
 import { useRoles, useTournamentsOn } from "./hooks";
@@ -176,7 +179,11 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
           <Fact icon="globe" label={t`Region`} value={labels.region(tt.region)} />
           {tt.prize ? <Fact icon="medal" label={t`Prize`} value={tt.prize} /> : null}
           <Fact icon="shield-check" label={t`Who can enter`} value={eligibility.join(" · ")} />
+          {tt.veto ? <Fact icon="prohibit" label={t`Map veto`} value={tt.veto.maps.join(", ")} /> : null}
+          {tt.round_days ? <Fact icon="clock" label={t`Each round`} value={t`${tt.round_days} days; the captains agree a time`} /> : null}
+          {tt.repeat_weekly ? <Fact icon="arrows-clockwise" label={t`Repeats`} value={t`Every week`} /> : null}
         </Card>
+        {tt.status !== "Finished" && tt.status !== "Cancelled" && tt.status !== "Draft" ? <CalendarButton tournament={tt} /> : null}
       </Block>
       {tt.rules ? (
         <Block title={t`Rules`}>
@@ -187,6 +194,29 @@ function Overview({ tournament: tt, onBracket }: { tournament: Tournament; onBra
       ) : null}
     </View>
   );
+}
+
+/**
+ * "Add to calendar": the server's iCalendar file (the tournament and your
+ * own agreed match times; it needs your session, so it is fetched here)
+ * handed to the phone's calendar like an event's.
+ */
+function CalendarButton({ tournament: tt }: { tournament: Tournament }) {
+  const { t } = useLingui();
+  const client = useClient();
+  const [busy, setBusy] = useState(false);
+  const add = async () => {
+    setBusy(true);
+    try {
+      const text = await fetchCalendar(client, tt.server, tt._id);
+      if (!(await shareTextFile(text, icsFileName(tt.name), "text/calendar", "public.calendar-event"))) showToast(t`Couldn't open the calendar file.`);
+    } catch (err) {
+      showToast(describeError(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return <Button variant="tonal" icon="calendar" label={t`Add to my calendar`} status={busy ? "submitting" : "ready"} testID="tournament-calendar" onPress={() => void add()} />;
 }
 
 /**
