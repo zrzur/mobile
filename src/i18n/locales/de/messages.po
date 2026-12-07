@@ -22117,6 +22117,10 @@ msgstr "Zrzur ist nur für Menschen ab 16 Jahren. Wenn du fortfährst, wird ein 
 msgid "Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up."
 msgstr "Zrzur ist nur für Menschen ab 16 Jahren. Wir haben nichts aus deiner Anmeldung behalten."
 
+#: src/voice/ui/InCall.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Zrzur zeigt gerade nur den Ton: Es schauen zu viele Leute zu."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
 msgstr "Zrzur behält nur, was zu deinem Server wird. In Discord ändert sich nichts. Zrzur steht in keiner Verbindung zu Discord."

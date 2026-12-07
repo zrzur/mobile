@@ -22117,6 +22117,10 @@ msgstr "Zrzur 仅供 16 岁及以上的人使用。如果你继续，新账号�
 msgid "Zrzur is only for people aged 16 and older. We did not keep anything from your sign-up."
 msgstr "Zrzur 仅供 16 岁及以上的人使用。我们没有保留你注册时的任何信息。"
 
+#: src/voice/ui/InCall.tsx
+msgid "Zrzur is showing the voice only right now: too many people are watching."
+msgstr "Zrzur 目前只提供声音：观看的人太多了。"
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
 msgstr "Zrzur 只保留成为你服务器的内容。Discord 中不会有任何变化。Zrzur 与 Discord 无关联。"

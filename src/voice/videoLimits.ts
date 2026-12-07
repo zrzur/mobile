@@ -36,6 +36,12 @@ export const SCREEN_QUALITY: Record<ScreenQuality, { width: number; height: numb
   1080: { width: 1920, height: 1080, fps: 60, maxBitrate: 6_000_000 },
 };
 
+/** `screen_max_bitrate` of a join answer (bps; the voice node's traffic is limited), if sent */
+export function screenMaxBitrateOf(answer: unknown): number | undefined {
+  const v = (answer as { screen_max_bitrate?: unknown } | undefined)?.screen_max_bitrate;
+  return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : undefined;
+}
+
 /** `screen_quality` of a join answer (anything else: none, the share stays as before) */
 export function screenQualityOf(answer: unknown): ScreenQuality | undefined {
   const v = (answer as { screen_quality?: unknown } | undefined)?.screen_quality;
@@ -46,11 +52,13 @@ export function screenQualityOf(answer: unknown): ScreenQuality | undefined {
 /**
  * The capture and encoding of a capped screen share. voice-ingress lets a
  * commentator publish up to this size (1920 × 1080 at Level 3), past the
- * usual video limit; a larger track is still refused.
+ * usual video limit; a larger track is still refused. `maxBitrate` (the
+ * join's `screen_max_bitrate`) caps the encoding below the quality's own.
  */
-export function screenShareSpec(quality: ScreenQuality) {
+export function screenShareSpec(quality: ScreenQuality, maxBitrate?: number) {
   const q = SCREEN_QUALITY[quality];
-  return { pixels: q.width * q.height, resolution: { width: q.width, height: q.height, frameRate: q.fps }, encoding: { maxBitrate: q.maxBitrate, maxFramerate: q.fps } };
+  const bitrate = maxBitrate ? Math.min(maxBitrate, q.maxBitrate) : q.maxBitrate;
+  return { pixels: q.width * q.height, resolution: { width: q.width, height: q.height, frameRate: q.fps }, encoding: { maxBitrate: bitrate, maxFramerate: q.fps } };
 }
 
 /**

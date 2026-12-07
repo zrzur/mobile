@@ -838,5 +838,13 @@
     "fr": "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus tard.",
     "ru": "Все эфирные комнаты Zrzur сейчас заняты. Попробуйте позже.",
     "zh-Hans": "Zrzur 的直播房间目前已满，请稍后再试。"
+  },
+  "Zrzur is showing the voice only right now: too many people are watching.": {
+    "ar": "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا.",
+    "de": "Zrzur zeigt gerade nur den Ton: Es schauen zu viele Leute zu.",
+    "es": "Zrzur solo muestra el audio ahora mismo: hay demasiadas personas mirando.",
+    "fr": "Zrzur ne diffuse que le son pour le moment : trop de personnes regardent.",
+    "ru": "Сейчас Zrzur передаёт только звук: смотрят слишком много людей.",
+    "zh-Hans": "Zrzur 目前只提供声音：观看的人太多了。"
   }
 }

@@ -25,8 +25,8 @@ import { countdown } from "./logic";
 import { useCommentaryClosing } from "./store";
 import type { Commentary, Tournament } from "./types";
 
-/** The most listeners the contract allows (a server's perks may set fewer) */
-const MOST_LISTENERS = 1000;
+/** No app-side cap on listeners: the perks say how many (free 25, Level 3 500 per room) */
+const NO_CAP = Number.POSITIVE_INFINITY;
 
 /** Whether the commentary is live now (on, a room made, and on this match when one is named) */
 export function commentaryLive(t: Tournament | undefined, match?: string): boolean {
@@ -110,13 +110,13 @@ export function CommentaryCard({ tournament: t, match, testID = "commentary-card
   const [error, setError] = useState<string>();
   if (!c || !commentaryLive(t, match)) return null;
   const commentator = !!me && c.commentators.includes(me);
-  const max = perkLimit(perks, "tournament_listeners", MOST_LISTENERS);
+  const max = perkLimit(perks, "tournament_listeners", NO_CAP);
   const listeners = listenerCount(inCall, c.commentators);
   const here = !!channelId && current === channelId;
   const air = onAirState(c, perkSpan(perks, "tournament_commentary_hours"), closingAt, now);
   const full = !air.ended && !commentator && !here && listeners >= max;
-  // the free room is full: Level 3 lets more listen (the route's `top`, else the contract's most)
-  const most = perkTop(perks, "tournament_listeners", MOST_LISTENERS);
+  // the free room is full: Level 3 lets more listen (the route's `top`; no number, no hint)
+  const most = perkTop(perks, "tournament_listeners", 0);
   const fullHint = full && lockedByLevel(perks) && max < most;
   const canReopen = air.ended && (commentator || roles.organiser || roles.referee);
   const minutes = air.closesAt !== undefined ? Math.max(1, Math.ceil((air.closesAt - now) / 60_000)) : 0;

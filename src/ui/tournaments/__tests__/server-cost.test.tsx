@@ -244,18 +244,30 @@ describe("listeners (server cost)", () => {
   afterEach(() => {
     mockClient.channels.get = () => undefined;
   });
-  it("a full free room names 25 and the Level 3 hint names 1000", async () => {
-    mockPerks = { level: 0, tournament_listeners: 25, top: { tournament_listeners: 1000 } };
+  it("a full free room names 25 and the Level 3 hint names the route's top (500)", async () => {
+    mockPerks = { level: 0, tournament_listeners: 25, top: { tournament_listeners: 500 } };
     mockClient.channels.get = (() => channel(25)) as never;
     const view = await render(wrap(<CommentaryCard tournament={live()} />));
     expect(view.getByText("The room is full (25 listeners). Try again in a moment.")).toBeTruthy();
-    expect(view.getByText("On a Level 3 server up to 1000 people can listen at once.")).toBeTruthy();
+    expect(view.getByText("On a Level 3 server up to 500 people can listen at once.")).toBeTruthy();
   });
-  it("a Level 3 room is full at 1000, with no hint", async () => {
-    mockPerks = { level: 3, tournament_listeners: 1000 };
-    mockClient.channels.get = (() => channel(1000)) as never;
+  it("without the route's top there is no number to promise, so no hint", async () => {
+    mockPerks = { level: 0, tournament_listeners: 25 };
+    mockClient.channels.get = (() => channel(25)) as never;
     const view = await render(wrap(<CommentaryCard tournament={live()} />));
-    expect(view.getByText("The room is full (1000 listeners). Try again in a moment.")).toBeTruthy();
+    expect(view.getByText("The room is full (25 listeners). Try again in a moment.")).toBeTruthy();
+    expect(view.queryByTestId("commentary-card-full-level")).toBeNull();
+  });
+  it("without perks nothing is full on the phone (the server says so)", async () => {
+    mockClient.channels.get = (() => channel(2000)) as never;
+    const view = await render(wrap(<CommentaryCard tournament={live()} />));
+    expect(view.getByText("2000 listening")).toBeTruthy();
+  });
+  it("a Level 3 room is full at 500, with no hint", async () => {
+    mockPerks = { level: 3, tournament_listeners: 500, top: { tournament_listeners: 500 } };
+    mockClient.channels.get = (() => channel(500)) as never;
+    const view = await render(wrap(<CommentaryCard tournament={live()} />));
+    expect(view.getByText("The room is full (500 listeners). Try again in a moment.")).toBeTruthy();
     expect(view.queryByTestId("commentary-card-full-level")).toBeNull();
   });
 });

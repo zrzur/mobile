@@ -273,17 +273,55 @@ describe("call controller", () => {
     old.localParticipant.trackPublications.set("s", { track: screen });
     old.localParticipant.trackPublications.set("sa", { track: screenSound });
     // a Level 3 commentator: 1080p at 60 fps (voice-ingress allows the commentary size)
-    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2", screen_quality: 1080 } as never);
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2", screen_quality: 1080, screen_max_bitrate: 3_000_000 } as never);
 
     old.emit("Reconnecting");
     for (let i = 0; i < 30 && (FakeRoom.last === old || callStore.get().status !== "connected" || !callStore.get().screenshare); i++)
       await new Promise((resolve) => setImmediate(resolve));
 
     const fresh = FakeRoom.last!;
-    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(1, screen, { source: "screen_share", videoEncoding: { maxBitrate: 6_000_000, maxFramerate: 60 } });
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(1, screen, { source: "screen_share", videoEncoding: { maxBitrate: 3_000_000, maxFramerate: 60 } });
     // the screen's sound is not video: as before
     expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(2, screenSound, { source: "screen_share_audio" });
     call.leave();
+  });
+
+  it("a listener the room sends no video subscribes to sound only", async () => {
+    const remote = new FakeParticipant("caster");
+    const voice = { kind: "audio", setSubscribed: jest.fn() };
+    const screen = { kind: "video", setSubscribed: jest.fn() };
+    remote.trackPublications.set("v", voice as never);
+    remote.trackPublications.set("s", screen as never);
+    const channel = fakeChannel("VoiceChannel", { joinCall: jest.fn(async () => ({ url: "wss://voice.example", token: "tok", video: false })) });
+    // the caster is already in the room when this listener connects
+    runtime.lk.Room = class extends FakeRoom {
+      constructor(options: unknown) {
+        super(options);
+        this.remoteParticipants.set("caster", remote);
+      }
+    };
+    try {
+      await call.join(channel as never, { listenOnly: true });
+    } finally {
+      runtime.lk.Room = FakeRoom;
+    }
+    const room = FakeRoom.last!;
+    expect(room.connect).toHaveBeenCalledWith("wss://voice.example", "tok", { autoSubscribe: false });
+    expect(callStore.get().voiceOnly).toBe(true);
+    expect(voice.setSubscribed).toHaveBeenCalledWith(true);
+    expect(screen.setSubscribed).toHaveBeenCalledWith(false);
+    // a track published later: sound yes, video no
+    const later = { kind: "video", setSubscribed: jest.fn() };
+    room.emit("TrackPublished", later, remote);
+    expect(later.setSubscribed).toHaveBeenCalledWith(false);
+    call.leave();
+    expect(callStore.get().voiceOnly).toBe(false);
+  });
+
+  it("a join that says nothing about video subscribes as before", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "tok", { autoSubscribe: true });
+    expect(callStore.get().voiceOnly).toBe(false);
   });
 
   it("turns the camera on and off", async () => {
