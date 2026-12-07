@@ -1,3 +1,8 @@
+import { i18n } from "@lingui/core";
+import { ApiError } from "@zrzur/sdk";
+
+import { describeError } from "@/auth/errorText";
+
 import {
   acceptInvite,
   changeState,
@@ -30,6 +35,11 @@ const client = { api: { baseURL: "https://api.test", config: { headers: { "X-Ses
 type Call = { url: string; method: string; body?: unknown };
 let calls: Call[] = [];
 let answers: { status?: number; body?: unknown }[] = [];
+
+beforeAll(() => {
+  i18n.load("en", {});
+  i18n.activate("en");
+});
 
 beforeEach(() => {
   calls = [];
@@ -152,9 +162,13 @@ describe("tournament routes", () => {
     expect(getMatches("T1")[0].stream_url).toBe("https://x.tv");
   });
 
-  it("throws the server's error with its status", async () => {
-    answers.push({ status: 403, body: { type: "TournamentsDisabled" } });
-    await expect(fetchServerTournaments(client, "S1")).rejects.toEqual({ type: "TournamentsDisabled", status: 403 });
+  it("throws the SDK's ApiError, so the server's own sentence shows", async () => {
+    answers.push({ status: 403, body: { type: "TournamentsDisabled" } }, { status: 403, body: { type: "LevelRequired", level: 3, feature: "tournament_formats" } });
+    const off = await fetchServerTournaments(client, "S1").catch((err: unknown) => err);
+    expect(off).toBeInstanceOf(ApiError);
+    expect(describeError(off)).toBe("Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.");
+    const level = await createTournament(client, "S1", { name: "Cup" }).catch((err: unknown) => err);
+    expect(describeError(level)).toBe("This needs a Level 3 server. Wings on the website unlock it; everything saved stays as it is.");
   });
 });
 

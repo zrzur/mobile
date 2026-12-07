@@ -5,6 +5,7 @@
  * are). Every answer is kept in the store; a failure throws the server's
  * error body, which `describeError` reads like any other.
  */
+import { ApiError } from "@zrzur/sdk";
 import type { Client } from "@zrzur/sdk/solid";
 
 import { queryString } from "@/ui/discover/logic";
@@ -57,7 +58,10 @@ export async function request<T>(client: Client, method: Method, path: string, q
     } catch {
       // not JSON: the plain text stays the error
     }
-    throw typeof parsed === "object" && parsed ? { ...(parsed as object), status: response.status } : { type: response.status === 404 ? "NotFound" : "Unknown", status: response.status, error: text };
+    // the SDK's own error, so describeError reads the server's type and body like any other
+    const body = parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : { type: response.status === 404 ? "NotFound" : "Unknown", error: text };
+    const retry = Number(response.headers?.get?.("retry-after"));
+    throw new ApiError(response.status, method, path, body, Number.isFinite(retry) && retry > 0 ? retry * 1000 : undefined);
   }
   return (text ? JSON.parse(text) : undefined) as T;
 }
@@ -141,7 +145,7 @@ export async function fetchServerTournaments(client: Client, server: string, que
 export async function fetchTournament(client: Client, server: string, id: string): Promise<Tournament> {
   const answer = await request<unknown>(client, "GET", one(server, id));
   const t = tournamentOf(answer);
-  if (!t) throw { type: "NotFound" };
+  if (!t) throw new ApiError(404, "GET", one(server, id), { type: "NotFound" });
   keepTournament(t);
   // an answer may carry the lists too
   const ps = listOf<Participant>(answer, "participants");
@@ -153,7 +157,7 @@ export async function fetchTournament(client: Client, server: string, id: string
 
 export async function createTournament(client: Client, server: string, body: TournamentChanges): Promise<Tournament> {
   const t = tournamentOf(await request(client, "POST", base(server), {}, body));
-  if (!t) throw { type: "Unknown" };
+  if (!t) throw new ApiError(500, "POST", base(server), { type: "Unknown" });
   keepTournament(t);
   return t;
 }
