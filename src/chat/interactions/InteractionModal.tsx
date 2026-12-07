@@ -93,6 +93,7 @@ export function ModalFormSheet({
   failText,
   intro,
   submitLabel,
+  preview,
   testID = "interaction-modal",
 }: {
   modal: Modal;
@@ -103,6 +104,8 @@ export function ModalFormSheet({
   /** drawn above the fields (an application form's description and rules) */
   intro?: ReactNode;
   submitLabel?: string;
+  /** shown as people will see it, with nothing to send (an application form's editor) */
+  preview?: boolean;
   testID?: string;
 }) {
   const { t } = useLingui();
@@ -160,7 +163,7 @@ export function ModalFormSheet({
   }
 
   async function submit() {
-    if (sending || uploading) return;
+    if (preview || sending || uploading) return;
     const fileIds = Object.fromEntries(Object.entries(files).map(([k, list]) => [k, list.map((f) => f.id)]));
     const problem = modalProblem(fields, values, fileIds);
     if (problem) {
@@ -298,8 +301,14 @@ export function ModalFormSheet({
           <InlineError message={bad ? undefined : error} />
         </KeyboardScrollView>
         <View style={{ flexDirection: "row", justifyContent: "flex-end", gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderTopWidth: 1, borderTopColor: palette.divider }}>
-          <Button variant="ghost" label={t`Cancel`} onPress={onClose} testID="interaction-modal-cancel" />
-          <Button label={uploading ? t`Uploading…` : (submitLabel ?? t`Submit`)} status={sending ? "submitting" : "ready"} disabled={!!uploading} onPress={() => void submit()} testID="interaction-modal-submit" />
+          {preview ? (
+            <Button label={t`Close preview`} onPress={onClose} testID="interaction-modal-close" />
+          ) : (
+            <>
+              <Button variant="ghost" label={t`Cancel`} onPress={onClose} testID="interaction-modal-cancel" />
+              <Button label={uploading ? t`Uploading…` : (submitLabel ?? t`Submit`)} status={sending ? "submitting" : "ready"} disabled={!!uploading} onPress={() => void submit()} testID="interaction-modal-submit" />
+            </>
+          )}
         </View>
       </View>
     </SheetModal>

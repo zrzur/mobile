@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { describeError } from "@/auth/errorText";
+import { describeError, describeFormError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -22,7 +22,8 @@ import { usePerks } from "@/ui/server/perks";
 import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { createForm, deleteForm, editForm, fetchForms } from "./api";
-import { appLimit, blankQuestion, fieldCount, BOUNDS, draftProblem, formBody, formDraft, type FormDraft, limitHinted, moveItem, type QuestionDraft, type QuestionKind, sameDraft } from "./logic";
+import { ApplySheet } from "./ApplySheet";
+import { appLimit, blankQuestion, fieldCount, BOUNDS, draftProblem, formBody, formDraft, type FormDraft, limitHinted, moveItem, previewForm, type QuestionDraft, type QuestionKind, sameDraft } from "./logic";
 import { useDraftProblemText, useKindLabel } from "./parts";
 import { useForm } from "./store";
 import type { ApplicationForm } from "./types";
@@ -80,6 +81,7 @@ function EditorBody({ serverId, form }: { serverId: string; form?: ApplicationFo
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
   const [deleting, setDeleting] = useState(false);
+  const [previewing, setPreviewing] = useState(false);
 
   const maxQuestions = appLimit(perks, "application_questions");
   const maxRoles = appLimit(perks, "application_roles");
@@ -105,7 +107,7 @@ function EditorBody({ serverId, form }: { serverId: string; form?: ApplicationFo
       else await createForm(client, serverId, formBody(draft));
       router.back();
     } catch (err) {
-      setError(describeError(err));
+      setError(describeFormError(err));
     } finally {
       setSaving(false);
     }
@@ -241,13 +243,15 @@ function EditorBody({ serverId, form }: { serverId: string; form?: ApplicationFo
               )}
             </Card>
           ))}
-          {asked < maxQuestions ? (
-            <View style={{ alignItems: "flex-start" }}>
-              <Button size="md" variant="tonal" icon="plus" label={t`Add a question`} onPress={() => set({ questions: [...draft.questions, blankQuestion("short")] })} testID="question-add" />
-            </View>
-          ) : limitHinted(perks, "application_questions") ? (
+          {asked >= maxQuestions && limitHinted(perks, "application_questions") ? (
             <LevelNote testID="questions-level" text={t`Forms on this server ask up to ${maxQuestions} questions. Level 3 servers ask more.`} />
           ) : null}
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            {asked < maxQuestions ? (
+              <Button size="md" variant="tonal" icon="plus" label={t`Add a question`} onPress={() => set({ questions: [...draft.questions, blankQuestion("short")] })} testID="question-add" />
+            ) : null}
+            <Button size="md" variant="outline" icon="eye" label={t`Preview`} disabled={!draft.questions.length} onPress={() => setPreviewing(true)} testID="form-preview" />
+          </View>
         </View>
 
         <View style={{ gap: 8 }}>
@@ -292,6 +296,7 @@ function EditorBody({ serverId, form }: { serverId: string; form?: ApplicationFo
           </View>
         ) : null}
       </KeyboardScrollView>
+      {previewing ? <ApplySheet preview form={previewForm(serverId, draft, form)} onClose={() => setPreviewing(false)} /> : null}
       <ConfirmDialog
         visible={deleting}
         title={t`Delete this form?`}

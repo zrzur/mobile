@@ -10,6 +10,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId, useServer } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup, ScreenHeader } from "@/ui/app/parts";
+import { TextField } from "@/ui/auth/parts";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { Chip } from "@/ui/kit/Chip";
@@ -23,11 +24,12 @@ import { AText } from "@/ui/kit/Text";
 import { LevelNote } from "@/ui/server/LevelLock";
 import { useNow } from "@/ui/events/useNow";
 import { usePerks } from "@/ui/server/perks";
+import { ConfirmDialog } from "@/ui/settings/parts";
 
 import { fetchForms, fetchMine, fetchReview, postPanel } from "./api";
 import { ApplySheet } from "./ApplySheet";
 import { useApplicationsAvailable, useApplicationsOn, useReviews } from "./hooks";
-import { appLimit, blockers, limitHinted, openForms, questionCount, ulidTime } from "./logic";
+import { appLimit, BOUNDS, blockers, limitHinted, openForms, questionCount, ulidTime } from "./logic";
 import { ApplicationRow, useBlockerText } from "./parts";
 import { useFormsLoaded, useMineLoaded, useMyApplications, usePendingCount, useReviewList, useReviewLoaded, useServerForms } from "./store";
 import type { ApplicationForm, ApplicationStatus } from "./types";
@@ -315,7 +317,9 @@ function FormsTab({ serverId }: { serverId: string }) {
   const listed = useFields(server, (s) => s.channels.filter((c) => c.type === "TextChannel").map((c) => ({ id: c.id, name: c.name ?? "" })));
   const channels = useMemo(() => listed ?? [], [listed]);
   const [panelFor, setPanelFor] = useState<ApplicationForm>();
-  const [error, setError] = useState<string>();
+  /** the channel is chosen: the button's words, then post */
+  const [posting, setPosting] = useState<{ form: ApplicationForm; channel: string }>();
+  const [label, setLabel] = useState("");
   const max = appLimit(perks, "application_forms");
   const full = forms.length >= max;
   const create = () => router.push({ pathname: "/application-form/[serverId]", params: { serverId } });
@@ -323,7 +327,6 @@ function FormsTab({ serverId }: { serverId: string }) {
 
   return (
     <View style={{ gap: 16 }}>
-      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
       {forms.map((form, index) => (
         <Card key={form._id} testID={`manage-form-${form._id}`} gap={8}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -357,14 +360,32 @@ function FormsTab({ serverId }: { serverId: string }) {
         onPick={(channel) => {
           const form = panelFor;
           if (!form || !channel) return;
-          setError(undefined);
-          postPanel(client, serverId, form._id, channel).then(
-            () => undefined,
-            (err) => setError(describeError(err)),
-          );
+          setLabel("");
+          setPosting({ form, channel });
         }}
         onClose={() => setPanelFor(undefined)}
       />
+      <ConfirmDialog
+        visible={!!posting}
+        danger={false}
+        title={posting ? t`Post the panel in #${channelName[posting.channel] ?? "…"}` : ""}
+        text={t`Members tap its button to fill in “${posting?.form.title ?? ""}”. A panel posted before is removed.`}
+        confirm={t`Post panel`}
+        onClose={() => setPosting(undefined)}
+        onConfirm={async () => {
+          if (!posting) return;
+          await postPanel(client, serverId, posting.form._id, posting.channel, label.trim() || undefined);
+        }}
+      >
+        <TextField
+          label={t`Button label (optional)`}
+          value={label}
+          onChangeText={setLabel}
+          placeholder={t({ message: "Apply", context: "applications" })}
+          maxLength={BOUNDS.panelLabel}
+          testID="panel-label"
+        />
+      </ConfirmDialog>
     </View>
   );
 }

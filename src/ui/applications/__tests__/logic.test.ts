@@ -12,6 +12,7 @@ import {
   modalOf,
   moveItem,
   oldestFirst,
+  previewForm,
   questionCount,
   questionProblem,
   questionsOf,
@@ -144,6 +145,16 @@ describe("the form draft", () => {
     expect(draftProblem({ ...d, roles_on_accept: ["a", "b"] }, limits)).toEqual({ kind: "tooManyRoles", max: 1 });
     expect(draftProblem({ ...d, cooldown_days: "91" }, limits)).toEqual({ kind: "number", field: "cooldown_days", min: 0, max: 90 });
     expect(draftProblem({ ...d, max_pending: "0" }, limits)).toMatchObject({ field: "max_pending" });
+  });
+
+  it("previews the draft as an applicant sees it, and keeps the form model's title to 45 characters", () => {
+    const d = { ...formDraft(FORM), title: "T".repeat(60), description: " ", cooldown_days: "3" };
+    const preview = previewForm("S1", d, FORM);
+    expect(preview).toMatchObject({ _id: "F1", server: "S1", title: "T".repeat(60), cooldown_days: 3, open: true });
+    expect(preview.description).toBeUndefined();
+    expect(preview.form.title).toHaveLength(45);
+    expect(questionCount(preview.form)).toBe(5);
+    expect(previewForm("S1", formDraft(undefined))._id).toBe("preview");
   });
 
   it("reads numbers typed in Arabic-Indic digits", () => {

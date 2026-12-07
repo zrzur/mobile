@@ -997,6 +997,10 @@ msgstr "你提交申请后，团队成员会在你的频道上查找该代码。
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
 msgstr "这是预览：在你开启之前，资料中不会显示任何内容。取消勾选你不想公开的游戏。"
 
+#: src/ui/applications/ApplySheet.tsx
+msgid "A preview: this is how people see the form when they apply. Nothing is sent."
+msgstr "预览：这是申请者看到的表单样子。不会发送任何内容。"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "A private channel"
 msgstr "私密频道"
@@ -2981,6 +2985,10 @@ msgstr "忙碌"
 msgid "Butterflies"
 msgstr "蝴蝶"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Button label (optional)"
+msgstr "按钮文字（可选）"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "按钮"
@@ -3765,6 +3773,10 @@ msgstr "请至少选择一位要邀请的人。"
 msgid "Choose at least one role that sees this event."
 msgstr "请至少选择一个可看到此活动的角色。"
 
+#: src/auth/errorText.ts
+msgid "Choose at most 10 reviewer roles."
+msgstr "最多选择 10 个审核员角色。"
+
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "选择颜色"
@@ -3964,6 +3976,10 @@ msgstr "关闭"
 #: src/ui/app/ChannelMenu.tsx
 msgid "Close conversation with {recipient}?"
 msgstr "关闭与 {recipient} 的对话？"
+
+#: src/chat/interactions/InteractionModal.tsx
+msgid "Close preview"
+msgstr "关闭预览"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
@@ -9449,6 +9465,11 @@ msgstr "成员可与你的管理团队开启私密频道。"
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "成员为每个帖子最多选择五个标签，所有人都可以按标签筛选帖子。"
 
+#. placeholder {0}: posting?.form.title ?? ""
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Members tap its button to fill in “{0}”. A panel posted before is removed."
+msgstr "成员点击其按钮即可填写“{0}”。之前发布的面板会被移除。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "非好友的成员之间无法互发消息。"
@@ -11200,6 +11221,10 @@ msgstr "单选"
 msgid "One line under the server name. Empty: the server description."
 msgstr "服务器名称下方的一行文字。留空则显示服务器描述。"
 
+#: src/auth/errorText.ts
+msgid "One of the chosen roles is no longer on this server."
+msgstr "所选角色中有一个已不在此服务器上。"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One original, reproducible bug report with enough detail, confirmed by a reviewer."
 msgstr "一份原创、可复现且足够详细的错误报告，并经审核人员确认。"
@@ -12451,6 +12476,10 @@ msgstr "发布面板"
 msgid "Post a welcome message"
 msgstr "发送欢迎消息"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post panel"
+msgstr "发布面板"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Post poll"
 msgstr "发布投票"
@@ -12466,6 +12495,11 @@ msgstr "重新发布面板"
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "Post the panel in"
 msgstr "将面板发布到"
+
+#. placeholder {0}: channelName[posting.channel] ?? "…"
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel in #{0}"
+msgstr "将面板发布到 #{0}"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Posted by Zrzur in a channel you pick when someone joins. Nobody is notified."
@@ -12517,6 +12551,7 @@ msgid "Pretends to be Zrzur staff"
 msgstr "冒充 Zrzur 工作人员"
 
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
@@ -16550,6 +16585,10 @@ msgstr "所有持有该链接的人将立即无法使用它。"
 #: src/ui/events/EventShare.tsx
 msgid "The link stops working at once."
 msgstr "链接将立即失效。"
+
+#: src/auth/errorText.ts
+msgid "The log channel is no longer on this server."
+msgstr "日志频道已不在此服务器上。"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"

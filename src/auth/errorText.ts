@@ -137,6 +137,14 @@ function applicationConflict(i18n: I18n, reason: unknown): string {
   }
 }
 
+/** The server's applications settings it did not take (ApplicationInvalid { field, reason }) */
+function applicationInvalid(i18n: I18n, body: Record<string, unknown>): string {
+  if (body.reason === "too_many") return i18n._(msg`Choose at most 10 reviewer roles.`);
+  if (body.reason === "unknown_role") return i18n._(msg`One of the chosen roles is no longer on this server.`);
+  if (body.reason === "unknown_channel") return i18n._(msg`The log channel is no longer on this server.`);
+  return i18n._(msg`Something in the form is not right. Check it and try again.`);
+}
+
 /** The creation caps (web 11-28: i18n/errors.tsx), each with its own sentence */
 function capText(
   i18n: I18n,
@@ -236,10 +244,7 @@ export function errorText(i18n: I18n, error: AuthError): string {
   if (error.type === "ApplicationsDisabled") return i18n._(msg`Applications are off in this server.`);
   if (error.type === "ApplicationIneligible") return applicationIneligible(i18n, error.body);
   if (error.type === "ApplicationConflict") return applicationConflict(i18n, error.body.reason);
-  if (error.type === "ApplicationInvalid") {
-    const detail = typeof error.body.error === "string" ? error.body.error : "";
-    return detail ? i18n._(msg`The form was refused: ${detail}`) : i18n._(msg`Something in the form is not right. Check it and try again.`);
-  }
+  if (error.type === "ApplicationInvalid") return applicationInvalid(i18n, error.body);
   if (error.type === "TournamentsDisabled") return i18n._(msg`Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
@@ -266,4 +271,18 @@ export function errorDetails(error: AuthError): string | undefined {
 /** Plain words for any failure from the API, in the current language */
 export function describeError(err: unknown): string {
   return errorText(appI18n, toAuthError(err));
+}
+
+/**
+ * A failure while sending an application or saving a form: the server's
+ * own sentence for answers or questions it did not take (FailedValidation
+ * names the question), the plain words otherwise.
+ */
+export function describeFormError(err: unknown): string {
+  const error = toAuthError(err);
+  if (error.type === "FailedValidation" && typeof error.body.error === "string" && error.body.error.trim()) {
+    const detail = error.body.error.trim();
+    return appI18n._(msg`The form was refused: ${detail}`);
+  }
+  return errorText(appI18n, error);
 }

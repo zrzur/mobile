@@ -22,6 +22,8 @@ export const BOUNDS = {
   title: 64,
   description: 1000,
   label: 45,
+  /** the panel button's words (default "Apply") */
+  panelLabel: 40,
   hint: 100,
   option: 100,
   options: { min: 2, max: 10 },
@@ -175,7 +177,8 @@ export const questionCount = (modal: Modal | undefined) => (modal?.components ??
 export function modalOf(title: string, questions: QuestionDraft[]): Modal {
   return {
     custom_id: "za:form",
-    title: title.trim().slice(0, BOUNDS.title),
+    // the server sets the form model's title to the form's, at most 45 characters
+    title: title.trim().slice(0, BOUNDS.label),
     components: questions.map((q): ComponentBlock => {
       if (q.kind === "kept" && q.block) return q.block;
       const options = q.options.map((label, i) => ({ label: label.trim(), value: `o${i + 1}` }));
@@ -300,6 +303,24 @@ export function formBody(d: FormDraft): FormChanges {
     cooldown_days: wholeNumber(d.cooldown_days) ?? 0,
     max_pending: wholeNumber(d.max_pending) ?? BOUNDS.pending.default,
     open: d.open,
+  };
+}
+
+/** The draft as an applicant will see it (the editor's preview); nothing here is saved */
+export function previewForm(server: string, d: FormDraft, form?: ApplicationForm): ApplicationForm {
+  const body = formBody(d);
+  return {
+    _id: form?._id ?? "preview",
+    server,
+    title: body.title ?? "",
+    description: body.description || undefined,
+    form: body.form ?? modalOf(d.title, d.questions),
+    requirements: body.requirements,
+    cooldown_days: body.cooldown_days,
+    max_pending: body.max_pending ?? BOUNDS.pending.default,
+    open: true,
+    created_at: form?.created_at ?? "",
+    updated_at: form?.updated_at ?? "",
   };
 }
 

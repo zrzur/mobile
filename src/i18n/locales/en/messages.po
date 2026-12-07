@@ -997,6 +997,10 @@ msgstr "A person on the team looks for the code on your channel after you send t
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
 msgstr "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
 
+#: src/ui/applications/ApplySheet.tsx
+msgid "A preview: this is how people see the form when they apply. Nothing is sent."
+msgstr "A preview: this is how people see the form when they apply. Nothing is sent."
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "A private channel"
 msgstr "A private channel"
@@ -2981,6 +2985,10 @@ msgstr "Busy"
 msgid "Butterflies"
 msgstr "Butterflies"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Button label (optional)"
+msgstr "Button label (optional)"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "Buttons"
@@ -3765,6 +3773,10 @@ msgstr "Choose at least one person to invite."
 msgid "Choose at least one role that sees this event."
 msgstr "Choose at least one role that sees this event."
 
+#: src/auth/errorText.ts
+msgid "Choose at most 10 reviewer roles."
+msgstr "Choose at most 10 reviewer roles."
+
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "Choose colour"
@@ -3964,6 +3976,10 @@ msgstr "Close"
 #: src/ui/app/ChannelMenu.tsx
 msgid "Close conversation with {recipient}?"
 msgstr "Close conversation with {recipient}?"
+
+#: src/chat/interactions/InteractionModal.tsx
+msgid "Close preview"
+msgstr "Close preview"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
@@ -9449,6 +9465,11 @@ msgstr "Members open a private channel with your staff."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Members pick up to five tags for each post, and everyone can filter posts by tag."
 
+#. placeholder {0}: posting?.form.title ?? ""
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Members tap its button to fill in “{0}”. A panel posted before is removed."
+msgstr "Members tap its button to fill in “{0}”. A panel posted before is removed."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Members who aren't friends can't message each other."
@@ -11200,6 +11221,10 @@ msgstr "One choice"
 msgid "One line under the server name. Empty: the server description."
 msgstr "One line under the server name. Empty: the server description."
 
+#: src/auth/errorText.ts
+msgid "One of the chosen roles is no longer on this server."
+msgstr "One of the chosen roles is no longer on this server."
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One original, reproducible bug report with enough detail, confirmed by a reviewer."
 msgstr "One original, reproducible bug report with enough detail, confirmed by a reviewer."
@@ -12451,6 +12476,10 @@ msgstr "Post a panel"
 msgid "Post a welcome message"
 msgstr "Post a welcome message"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post panel"
+msgstr "Post panel"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Post poll"
 msgstr "Post poll"
@@ -12466,6 +12495,11 @@ msgstr "Post the panel again"
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "Post the panel in"
 msgstr "Post the panel in"
+
+#. placeholder {0}: channelName[posting.channel] ?? "…"
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel in #{0}"
+msgstr "Post the panel in #{0}"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Posted by Zrzur in a channel you pick when someone joins. Nobody is notified."
@@ -12517,6 +12551,7 @@ msgid "Pretends to be Zrzur staff"
 msgstr "Pretends to be Zrzur staff"
 
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
@@ -16550,6 +16585,10 @@ msgstr "The link stops working at once for everyone who has it."
 #: src/ui/events/EventShare.tsx
 msgid "The link stops working at once."
 msgstr "The link stops working at once."
+
+#: src/auth/errorText.ts
+msgid "The log channel is no longer on this server."
+msgstr "The log channel is no longer on this server."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"

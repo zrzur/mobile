@@ -997,6 +997,10 @@ msgstr "После отправки заявки сотрудник команд
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
 msgstr "Предпросмотр: в профиле ничего не появится, пока вы это не включите. Снимите отметку с игр, которые хотите оставить при себе."
 
+#: src/ui/applications/ApplySheet.tsx
+msgid "A preview: this is how people see the form when they apply. Nothing is sent."
+msgstr "Предпросмотр: так форму видят те, кто подаёт заявку. Ничего не отправляется."
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "A private channel"
 msgstr "Приватный канал"
@@ -2981,6 +2985,10 @@ msgstr "Занят"
 msgid "Butterflies"
 msgstr "Бабочки"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Button label (optional)"
+msgstr "Текст кнопки (необязательно)"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "Кнопки"
@@ -3765,6 +3773,10 @@ msgstr "Выберите хотя бы одного человека для пр
 msgid "Choose at least one role that sees this event."
 msgstr "Выбери хотя бы одну роль, которая видит это событие."
 
+#: src/auth/errorText.ts
+msgid "Choose at most 10 reviewer roles."
+msgstr "Выберите не более 10 ролей проверяющих."
+
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
 msgstr "Выбрать цвет"
@@ -3964,6 +3976,10 @@ msgstr "Закрыть"
 #: src/ui/app/ChannelMenu.tsx
 msgid "Close conversation with {recipient}?"
 msgstr "Закрыть беседу с {recipient}?"
+
+#: src/chat/interactions/InteractionModal.tsx
+msgid "Close preview"
+msgstr "Закрыть предпросмотр"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
@@ -9449,6 +9465,11 @@ msgstr "Участники открывают личный канал с ваш�
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Участники выбирают до пяти тегов для каждой публикации, а все могут фильтровать публикации по тегам."
 
+#. placeholder {0}: posting?.form.title ?? ""
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Members tap its button to fill in “{0}”. A panel posted before is removed."
+msgstr "Участники нажимают её кнопку, чтобы заполнить «{0}». Ранее опубликованная панель удаляется."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Участники, которые не друзья, не могут писать друг другу."
@@ -11200,6 +11221,10 @@ msgstr "Один вариант"
 msgid "One line under the server name. Empty: the server description."
 msgstr "Одна строка под названием сервера. Если пусто — описание сервера."
 
+#: src/auth/errorText.ts
+msgid "One of the chosen roles is no longer on this server."
+msgstr "Одной из выбранных ролей больше нет на этом сервере."
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One original, reproducible bug report with enough detail, confirmed by a reviewer."
 msgstr "Один оригинальный воспроизводимый баг-репорт с достаточными подробностями, подтверждённый проверяющим."
@@ -12451,6 +12476,10 @@ msgstr "Опубликовать панель"
 msgid "Post a welcome message"
 msgstr "Публиковать приветствие"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post panel"
+msgstr "Опубликовать панель"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Post poll"
 msgstr "Опубликовать опрос"
@@ -12466,6 +12495,11 @@ msgstr "Опубликовать панель снова"
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "Post the panel in"
 msgstr "Опубликовать панель в"
+
+#. placeholder {0}: channelName[posting.channel] ?? "…"
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel in #{0}"
+msgstr "Опубликовать панель в #{0}"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Posted by Zrzur in a channel you pick when someone joins. Nobody is notified."
@@ -12517,6 +12551,7 @@ msgid "Pretends to be Zrzur staff"
 msgstr "Выдаёт себя за сотрудника Zrzur"
 
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
@@ -16550,6 +16585,10 @@ msgstr "Ссылка сразу перестанет работать у все�
 #: src/ui/events/EventShare.tsx
 msgid "The link stops working at once."
 msgstr "Ссылка сразу перестанет работать."
+
+#: src/auth/errorText.ts
+msgid "The log channel is no longer on this server."
+msgstr "Канала журнала больше нет на этом сервере."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"

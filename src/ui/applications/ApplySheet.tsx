@@ -2,13 +2,14 @@ import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 
-import { describeError } from "@/auth/errorText";
+import { describeFormError } from "@/auth/errorText";
 import { ModalFormSheet } from "@/chat/interactions/InteractionModal";
 import { MessageContent } from "@/chat/MessageContent";
 import { showToast } from "@/chat/overlays";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
+import { NoteBox } from "@/ui/kit/States";
 import { AText } from "@/ui/kit/Text";
 
 import { apply } from "./api";
@@ -20,9 +21,10 @@ import type { ApplicationForm } from "./types";
  * description and rules above its questions, in the same sheet bots' forms
  * use, so every question kind (short and long text, one or several
  * choices, a check box) is drawn and checked the same way. Sent answers go
- * to the server's reviewers only.
+ * to the server's reviewers only. `preview`: the form editor shows the
+ * form as people will see it, with nothing to send.
  */
-export function ApplySheet({ form, onClose }: { form: ApplicationForm; onClose: () => void }) {
+export function ApplySheet({ form, onClose, preview }: { form: ApplicationForm; onClose: () => void; preview?: boolean }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -36,6 +38,7 @@ export function ApplySheet({ form, onClose }: { form: ApplicationForm; onClose: 
   ].filter(Boolean);
   const intro = (
     <View style={{ gap: 12 }} testID="apply-intro">
+      {preview ? <NoteBox tone="info" icon="eye">{t`A preview: this is how people see the form when they apply. Nothing is sent.`}</NoteBox> : null}
       {form.description ? <MessageContent content={form.description} serverId={form.server} /> : null}
       {rules.length ? (
         <View style={{ gap: 4 }}>
@@ -63,13 +66,14 @@ export function ApplySheet({ form, onClose }: { form: ApplicationForm; onClose: 
       serverId={form.server}
       intro={intro}
       submitLabel={t`Send application`}
-      testID="apply-sheet"
+      preview={preview}
+      testID={preview ? "apply-preview" : "apply-sheet"}
       onClose={onClose}
       send={async (fields) => {
         await apply(client, form.server, form._id, fields);
         showToast(t`Application sent. You'll hear back here.`);
       }}
-      failText={(err) => describeError(err)}
+      failText={(err) => describeFormError(err)}
     />
   );
 }
