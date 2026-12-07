@@ -6,7 +6,7 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ### Added
 
-- Applications (when the server turns them on): members apply to a server's forms (staff, a team, verification) from the server menu or a panel's Apply button, and follow their own applications. Reviewers see the waiting applications oldest first, filter by form and status, vote and leave private notes (Level 3), and accept or refuse with a reason; accepting gives the form's roles. People with Manage server make and edit forms (short and long answers, one or several choices, a check box), set who may apply, the wait after a refusal and how many may wait, and post the panel in a channel. Server settings has an Applications section (on/off, reviewer roles, log channel).
+- Applications (when the server turns them on): members apply to a server's forms (staff, a team, verification) from the server menu or a panel's Apply button, and follow their own applications. Reviewers see the waiting applications oldest first, filter by form and status, vote and leave private notes (Level 3), and accept or refuse with a reason; accepting gives the form's roles. People with Manage server make and edit forms (short and long answers, one or several choices, a check box) with a preview of what applicants see, set who may apply, the wait after a refusal and how many may wait, and post the panel in a channel with their own button words. Server settings has an Applications section (on/off, reviewer roles, log channel).
 - Server limits come from the server's level: where a Level 3 server allows more, the screen says so, and what is past the limit stays saved and paused.
 
 ## [26.4.0] - 2026-12-06
