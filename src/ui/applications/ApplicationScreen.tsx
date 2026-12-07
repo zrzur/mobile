@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
@@ -144,8 +145,8 @@ function Summary({ application: a, showUser }: { application: Application; showU
             </AText>
             <AText variant="small" color={palette.muted}>
               {[
-                created !== undefined ? t`Account ${daysBetween(created, now)} days old` : "",
-                joined !== undefined ? t`Member for ${daysBetween(joined, now)} days` : applicant ? t`No longer a member` : "",
+                created !== undefined ? t`Account ${plural(daysBetween(created, now), { one: "# day old", other: "# days old" })}` : "",
+                joined !== undefined ? t`Member for ${plural(daysBetween(joined, now), { one: "# day", other: "# days" })}` : applicant ? t`No longer a member` : "",
               ]
                 .filter(Boolean)
                 .join(" · ")}

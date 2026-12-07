@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { View } from "react-native";
 
@@ -28,10 +29,10 @@ export function ApplySheet({ form, onClose }: { form: ApplicationForm; onClose: 
   const roleNames = useRoleNames(form.server);
   const req = form.requirements ?? {};
   const rules = [
-    req.min_account_age_days ? t`Accounts at least ${req.min_account_age_days} days old` : "",
-    req.min_member_days ? t`Members for at least ${req.min_member_days} days` : "",
+    req.min_account_age_days ? t`Accounts at least ${plural(req.min_account_age_days, { one: "# day old", other: "# days old" })}` : "",
+    req.min_member_days ? t`Members for at least ${plural(req.min_member_days, { one: "# day", other: "# days" })}` : "",
     req.roles_any?.length ? t`With one of the roles: ${orList(roleNames(req.roles_any), i18n.locale)}` : "",
-    form.cooldown_days ? t`After a refusal, you can apply again after ${form.cooldown_days} days` : "",
+    form.cooldown_days ? t`After a refusal, you can apply again after ${plural(form.cooldown_days, { one: "# day", other: "# days" })}` : "",
   ].filter(Boolean);
   const intro = (
     <View style={{ gap: 12 }} testID="apply-intro">

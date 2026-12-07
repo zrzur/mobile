@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useCallback, useEffect } from "react";
 import { View } from "react-native";
@@ -88,12 +89,10 @@ export function useBlockerText(serverId: string | undefined) {
         return t`You can apply again on ${date}.`;
       }
       case "accountAge": {
-        const days = b.days;
-        return t`Your account needs to be at least ${days} days old.`;
+        return t`Your account needs to be at least ${plural(b.days, { one: "# day old", other: "# days old" })}.`;
       }
       case "memberAge": {
-        const days = b.days;
-        return t`You need to be a member for at least ${days} days.`;
+        return t`You need to be a member for at least ${plural(b.days, { one: "# day", other: "# days" })}.`;
       }
       case "roles": {
         const names = orList(roleNames(b.roles), i18n.locale);

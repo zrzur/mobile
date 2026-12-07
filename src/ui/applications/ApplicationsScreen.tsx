@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
@@ -332,7 +333,7 @@ function FormsTab({ serverId }: { serverId: string }) {
             <Pill label={form.open ? t({ message: "Open", context: "application form" }) : t({ message: "Closed", context: "application form" })} tone={form.open ? "success" : "neutral"} />
           </View>
           <AText variant="small" color={palette.muted}>
-            {[t`${questionCount(form.form)} questions`, form.panel ? t`Panel in #${channelName[form.panel.channel] ?? "…"}` : t`No panel posted`].join(" · ")}
+            {[t`${plural(questionCount(form.form), { one: "# question", other: "# questions" })}`, form.panel ? t`Panel in #${channelName[form.panel.channel] ?? "…"}` : t`No panel posted`].join(" · ")}
           </AText>
           {index >= max ? <LevelNote text={t`Past this server's limit: kept, but people cannot apply with it until the server is Level 3 again.`} /> : null}
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
