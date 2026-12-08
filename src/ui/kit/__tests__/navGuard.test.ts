@@ -30,6 +30,8 @@ describe("installNavGuard", () => {
     jest.isolateModules(() => {
       const router: Record<string, unknown> = { push: () => {}, replace: () => {} };
       jest.doMock("expo-router", () => ({ router }));
+      // isolateModules needs a fresh require after the mock
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { installNavGuard } = require("../navGuard") as typeof import("../navGuard");
       installNavGuard();
       const calls: unknown[] = [];

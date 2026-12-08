@@ -5401,7 +5401,7 @@ msgstr "Al desconectar se elimina de inmediato todo lo que Zrzur copió de Steam
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/ui/app/PhoneTabs.tsx
 msgid "Discover"
-msgstr "Discover"
+msgstr "Descubrir"
 
 #: src/ui/settings/server/Insights.tsx
 msgctxt "server insights"

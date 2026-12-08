@@ -6887,7 +6887,7 @@ msgstr "Gemini"
 
 #: src/ui/designs/Mirror.tsx
 msgid "general"
-msgstr "general"
+msgstr "综合"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx

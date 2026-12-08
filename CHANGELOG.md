@@ -4,7 +4,7 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-## [26.4.0] - 2026-12-06
+## [26.4.0] - 2026-12-09
 
 ### Added
 
@@ -33,6 +33,10 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 - The owner of a temporary voice room gets the room's owner controls again.
 - A poll can't be sent with an answer of emoji only or two answers that are the same, as on the web, and the app says why.
 - Error messages say what went wrong in the same words as the web (for example a full group, too many speakers or events, or a missing permission) instead of a general error.
+- Bug reports, security reports and feedback sent from the app are now accepted by the server, and your own security reports show the "Private" label.
+- Opening a direct message from the friend tiles or the home page's online friends, and changing your status, no longer fail silently when the request fails: the phone buzzes to say it did not work.
+- Texts that were out of date in some languages (for example the room-size "people" count) now show the current translation.
+- Spanish: the Discover tab is translated.
 
 ## [26.3.12] - 2026-12-04
 
