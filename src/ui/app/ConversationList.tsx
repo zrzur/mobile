@@ -39,6 +39,7 @@ import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
+import { haptics } from "@/ui/kit/haptics";
 
 /**
  * Arabic-aware match text (web: arabicFold foldText): case, accents,
@@ -61,10 +62,12 @@ const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
       accessibilityRole="button"
       accessibilityLabel={fields.name}
       scale={0.97}
-      onPress={async () => {
-        const dm = await user.openDM();
-        openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } });
-      }}
+      onPress={() =>
+        void user
+          .openDM()
+          .then((dm) => openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } }))
+          .catch(() => haptics.error())
+      }
       style={({ pressed }) => ({
         // 8 px inside the tile: the name never touches the tile's edge
         width: 76,

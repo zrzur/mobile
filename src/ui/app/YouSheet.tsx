@@ -40,6 +40,7 @@ import { glassInk } from "./glass";
 import { GroupRow, RowGroup } from "./parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
+import { haptics } from "@/ui/kit/haptics";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -326,9 +327,9 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                 key={p}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: me?.presence === p }}
-                onPress={async () => {
+                onPress={() => {
                   setStatusOpen(false);
-                  await self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never);
+                  void self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never).catch(() => haptics.error());
                 }}
                 // web inner rows: indented, the status dot in a 22 px slot, a plain check, no hairlines
                 style={({ pressed }) => ({
