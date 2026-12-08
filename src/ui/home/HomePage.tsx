@@ -456,7 +456,6 @@ function useWaiting() {
 export function HomePage() {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const client = useClient();
   const [paneWidth, setPaneWidth] = useState(0);
   const inner = Math.max(0, Math.min(paneWidth, MAX) - PAD * 2);
   const firstRun = useFirstRun();
@@ -466,7 +465,6 @@ export function HomePage() {
   const servers = useMemo(() => entries.flatMap((e) => (e.type === "server" ? [e.id] : e.servers)).slice(0, 12), [entries]);
   const grid = autoFill(inner, 104, 8);
   const waitingWidth = autoFill(inner, 240, 12).size;
-  const app = (client.configuration as { app?: string } | undefined)?.app;
 
   return (
     <View testID="home-page" style={{ flex: 1, backgroundColor: palette.frame }}>

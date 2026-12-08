@@ -2,6 +2,7 @@ import {
   allowedVoiceUrl,
   callDuration,
   canRetryRejoin,
+  canSendVideo,
   canSpeak,
   captureOptions,
   controlsRoom,
@@ -259,7 +260,6 @@ describe("layout", () => {
 });
 
 describe("sending video", () => {
-  const { canSendVideo, voiceErrorKind } = require("../logic") as typeof import("../logic");
   const base = { videoPermission: true, videoOn: true, serverMuted: false, stage: false, stageSpeaker: false };
   it("needs the permission, video on and no server mute", () => {
     expect(canSendVideo(base)).toBe(true);
