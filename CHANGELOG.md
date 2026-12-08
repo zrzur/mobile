@@ -8,6 +8,9 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 - Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
 - The "Contact" entry in Settings shows one word in your language instead of a list of all languages.
+- Bug reports, security reports and feedback sent from the app are now accepted by the server, and your own security reports show the "Private" label.
+- Opening a direct message from the friend tiles and changing your status no longer fail silently when the request fails.
+- Spanish: the Discover tab is translated.
 
 ## [26.3.12] - 2026-12-04
 
