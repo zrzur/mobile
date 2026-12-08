@@ -183,7 +183,8 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
           steps: steps.trim() || undefined,
           expected: expected.trim() || undefined,
           actual: actual.trim() || undefined,
-          platform: Platform.OS,
+          // The backend accepts only web, desktop-* and "other"; the OS is in `device`.
+          platform: "other",
           device: device.trim() || undefined,
           app_version: Constants.expoConfig?.version,
           feature: kind === "feedback" && feature ? feature : undefined,
@@ -280,7 +281,7 @@ export function BugReportSheet({ onClose, beta = [] }: { onClose: () => void; be
               {b.title}
             </AText>
             <Pill tone={b.status === "Fixed" ? "ok" : b.status === "NeedsInfo" ? "warn" : undefined}>{labels.bug[b.status] ?? b.status}</Pill>
-            {b.kind === "security" ? <Pill tone="accent">{t`Private`}</Pill> : null}
+            {b.kind.toLowerCase() === "security" ? <Pill tone="accent">{t`Private`}</Pill> : null}
           </View>
           <AText variant="caption" color={palette.muted}>
             {when(b.created_at, i18n.locale)}
