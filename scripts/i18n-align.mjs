@@ -8,42 +8,6 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-/** Unquote a PO string line */
-function unquote(line) {
-  return JSON.parse(line.trim());
-}
-
-/** Read a PO file into a map msgid -> msgstr (ignores contexts and plurals) */
-function parsePo(text) {
-  const map = new Map();
-  let id = null;
-  let str = null;
-  let field = null;
-  const flush = () => {
-    if (id !== null && str !== null) map.set(id, str);
-    id = str = field = null;
-  };
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (line.startsWith("msgid ")) {
-      flush();
-      id = unquote(line.slice(6));
-      field = "id";
-    } else if (line.startsWith("msgstr ")) {
-      str = unquote(line.slice(7));
-      field = "str";
-    } else if (line.startsWith('"') && field) {
-      if (field === "id") id += unquote(line);
-      else str += unquote(line);
-    } else if (line === "" || line.startsWith("#")) {
-      if (line === "") flush();
-      else field = null;
-    }
-  }
-  flush();
-  return map;
-}
-
 /** msgid (with "context\u0004" in front when it has one) -> msgstr, single-line entries */
 function parseWithContext(text) {
   const map = new Map();

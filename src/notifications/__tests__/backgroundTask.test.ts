@@ -1,3 +1,8 @@
+// babel-jest hoists the jest.mock calls above these imports
+import * as Notifications from "expo-notifications";
+
+import { handlePushData } from "../backgroundTask";
+
 const mockStore = new Map<string, string>();
 jest.mock("@/lib/secureStorage", () => ({
   secureStorage: {
@@ -14,10 +19,6 @@ jest.mock("expo-notifications", () => ({
   BackgroundNotificationTaskResult: {},
 }));
 jest.mock("../store", () => ({ loadCache: async () => ({ ts: 0, dirty: false, value: "", servers: {}, serverDefaults: {} }) }));
-
-import * as Notifications from "expo-notifications";
-
-import { handlePushData } from "../backgroundTask";
 
 const PUSH = { type: "push.message", channel: "01ARZ3NDEKTSV4RRFFQ69G5FAV", author_name: "dummy", body: "hello", author: "01ARZ3NDEKTSV4RRFFQ69G5FAW" };
 const SESSION = { id: "S", token: "t", userId: "U", apiUrl: "https://api.test" };
