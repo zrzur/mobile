@@ -57,3 +57,21 @@ describe("privacy refusals use the web's sentences", () => {
     expect(errorText(i18n, err(type))).toBe(text);
   });
 });
+
+describe("26.4.0 sentences from the web", () => {
+  it("names the refused right where the web does", () => {
+    expect(errorText(i18n, err("MissingPermission", { permission: "CreatePolls" }))).toBe("You can't start polls in this channel.");
+    expect(errorText(i18n, err("MissingPermission", { permission: "CreateThreads" }))).toBe("You can't start threads in this channel.");
+    expect(errorText(i18n, err("MissingPermission", { permission: "ManageServer" }))).toBe("You do not have permission to do this.");
+    expect(errorText(i18n, err("MissingPermission"))).toBe("You do not have permission to do this.");
+  });
+
+  it("has a sentence for the types it used to leave generic", () => {
+    expect(errorText(i18n, err("AlreadyPinned"))).toBe("This message is already pinned.");
+    expect(errorText(i18n, err("ThreadsDisabled"))).toBe("Threads are off in this server. Existing ones can only be read.");
+    expect(errorText(i18n, err("TooManySpeakers", { max: 5 }))).toBe("The stage has 5 speakers already. Send one back to the listeners first.");
+    expect(errorText(i18n, err("ServerEventOverCapacity", { capacity: 20 }))).toBe("All 20 seats are taken. Confirm to seat one more person.");
+    expect(errorText(i18n, err("FeatureDisabled", { feature: "server_events_server" }))).toBe("Events are off in this server.");
+    expect(errorText(i18n, err("FeatureDisabled"))).toBe("This feature is currently disabled.");
+  });
+});

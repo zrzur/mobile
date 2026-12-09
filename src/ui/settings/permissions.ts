@@ -1,6 +1,6 @@
 import type { I18n, MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
-import { Permission } from "@zrzur/sdk";
+import { Permission } from "@/sdk/permissions";
 
 /** Permission groups in the web's order (settings/server/permissions) */
 export type PermissionKey = keyof typeof Permission;
@@ -59,6 +59,7 @@ export function permissionGroups(i18n: I18n): PermissionGroup[] {
         item("UploadFiles", _(msg`Upload files`), _(msg`Send attachments to chat`)),
         item("Masquerade", _(msg`Masquerade`), _(msg`Allow members to change name and avatar per-message`)),
         item("React", _(msg`React`), _(msg`React to messages with emoji`)),
+        item("CreatePolls", _(msg`Create polls`), _(msg`Start a poll for others to vote on`)),
         item("UseExternalEmojis", _(msg`Use emojis from other servers`), _(msg`Send and react with custom emojis from other servers`)),
         item("BypassSlowmode", _(msg`Bypass slowmode`), _(msg`Bypasses slowmode in channels`)),
       ],

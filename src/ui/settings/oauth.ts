@@ -28,7 +28,8 @@ export function previewQuery(params: LinkParams) {
     state: value("state"),
     code_challenge: value("code_challenge"),
     code_challenge_method: value("code_challenge_method"),
-    permissions: permissions !== null ? Number(permissions) : undefined,
+    // an empty value is "not named", as in authorizeBody: the server gives the defaults
+    permissions: permissions !== null && permissions !== "" ? Number(permissions) : undefined,
   };
 }
 

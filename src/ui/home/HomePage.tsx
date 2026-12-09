@@ -30,6 +30,7 @@ import { useRailEntries } from "@/ui/server/RailFolders";
 
 import { useFirstRun, useGreeting } from "./FirstScreen";
 import { autoFill } from "./grid";
+import { haptics } from "@/ui/kit/haptics";
 
 /** web Content: 808 px at most, 24 px round it (32 under), 32 px between the sections */
 const MAX = 808;
@@ -299,10 +300,12 @@ const FriendChip = memo(function FriendChip({ user }: { user: User }) {
       accessibilityRole="button"
       accessibilityLabel={t`Message ${fields.name}`}
       scale={0.97}
-      onPress={async () => {
-        const dm = await user.openDM();
-        openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } });
-      }}
+      onPress={() =>
+        void user
+          .openDM()
+          .then((dm) => openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } }))
+          .catch(() => haptics.error())
+      }
       style={({ pressed, hovered }) => ({
         flexDirection: "row",
         alignItems: "center",
@@ -456,7 +459,6 @@ function useWaiting() {
 export function HomePage() {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const client = useClient();
   const [paneWidth, setPaneWidth] = useState(0);
   const inner = Math.max(0, Math.min(paneWidth, MAX) - PAD * 2);
   const firstRun = useFirstRun();
@@ -466,7 +468,6 @@ export function HomePage() {
   const servers = useMemo(() => entries.flatMap((e) => (e.type === "server" ? [e.id] : e.servers)).slice(0, 12), [entries]);
   const grid = autoFill(inner, 104, 8);
   const waitingWidth = autoFill(inner, 240, 12).size;
-  const app = (client.configuration as { app?: string } | undefined)?.app;
 
   return (
     <View testID="home-page" style={{ flex: 1, backgroundColor: palette.frame }}>

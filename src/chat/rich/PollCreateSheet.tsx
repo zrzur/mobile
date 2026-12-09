@@ -106,7 +106,11 @@ export function PollCreateSheet({
         ? t`Add at least two answers.`
         : problem === "answer"
           ? t`An answer can be at most ${ANSWER_MAX} characters.`
-          : undefined;
+          : problem === "emoji-only"
+            ? t`An answer with an emoji needs words too.`
+            : problem === "same"
+              ? t`Two answers say the same thing.`
+              : undefined;
 
   const update = (rowKey: string, change: Partial<DraftAnswer>) => setAnswers((list) => list.map((a) => (a.key === rowKey ? { ...a, ...change } : a)));
 

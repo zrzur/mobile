@@ -7,6 +7,7 @@ import {
   pollPercents,
   pollSummary,
   pollTotal,
+  pollWinners,
   pollsEnabled,
   relativeParts,
   removeAnswer,
@@ -85,5 +86,24 @@ describe("results", () => {
         answers: [{ text: "a", emoji: "01ARZ3NDEKTSV4RRFFQ69G5FAV" }, { text: "b", emoji: "🔥" }, { text: "c" }],
       }),
     ).toBe("📊 Q\n• :01ARZ3NDEKTSV4RRFFQ69G5FAV: a\n• 🔥 b\n• c");
+  });
+});
+
+describe("26.4.0 poll rules (web pollModel)", () => {
+  it("refuses an answer that is only an emoji", () => {
+    expect(draftProblem("q", [row("a"), row("", "🍕"), row("b")])).toBe("emoji-only");
+    expect(draftProblem("q", [row("a", "🍕"), row("b")])).toBeUndefined();
+  });
+
+  it("refuses two answers that say the same", () => {
+    expect(draftProblem("q", [row("Yes"), row(" yes ")])).toBe("same");
+    expect(draftProblem("q", [row("Yes"), row("No")])).toBeUndefined();
+  });
+
+  it("names the winners of a poll, ties included, none without votes", () => {
+    const answers = (counts: number[]) => ({ answers: counts.map((count, id) => ({ id, text: String(id), count })) });
+    expect(pollWinners(answers([1, 3, 2]))).toEqual([1]);
+    expect(pollWinners(answers([2, 2, 0]))).toEqual([0, 1]);
+    expect(pollWinners(answers([0, 0]))).toEqual([]);
   });
 });

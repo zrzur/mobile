@@ -16,7 +16,8 @@ import { IconButton } from "@/ui/kit/IconButton";
 
 import { channelChanges, clampUserLimit, formatDuration, formatMegabytes, type RawVoice, roomMakerOf, SLOWMODE, USER_LIMIT_MAX } from "../overrides";
 import { ConfirmDialog, ControlRow, InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
-import { PickerSheet, SelectField } from "@/ui/kit/Select";
+import { PickerSheet, Select, SelectField } from "@/ui/kit/Select";
+import { isChatCandidate } from "@/voice/roomChat";
 import type { ChannelData } from "./data";
 import { radius } from "@/theme/tokens";
 
@@ -95,8 +96,10 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
   const [matureDialog, setMatureDialog] = useState(false);
 
   // room maker fields are not kept by the SDK store: read them from the API
-  const [room, setRoom] = useState<{ maker: boolean; roomName: string; temporary: boolean } | null>(null);
+  const [room, setRoom] = useState<{ maker: boolean; roomName: string; temporary: boolean; chat: string } | null>(null);
   const [roomName, setRoomName] = useState("");
+  // the room's chat (voice.chat): "" is the room's own messages
+  const [chat, setChat] = useState("");
   const [roomBusy, setRoomBusy] = useState(false);
   const [roomError, setRoomError] = useState<string>();
   const [matureAccess, setMatureAccess] = useState<string>("age_unknown");
@@ -110,6 +113,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
         const r = roomMakerOf(raw);
         setRoom(r);
         setRoomName(r.roomName);
+        setChat(r.chat);
       })
       .catch(() => {});
     return () => {
@@ -130,9 +134,11 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
     };
   }, [client]);
 
-  const initial = { name: data.name, description: data.description, slowmode: data.slowmode, announcement: data.announcement, maxUsers: data.maxUsers, roomName: room?.roomName ?? "" };
-  const next = { name, description, slowmode, announcement, maxUsers, roomName };
-  const changes = channelChanges(initial, next, { voice: data.voice, roomMaker: !!room?.maker });
+  const initial = { name: data.name, description: data.description, slowmode: data.slowmode, announcement: data.announcement, maxUsers: data.maxUsers, roomName: room?.roomName ?? "", chat: room?.chat ?? "" };
+  const next = { name, description, slowmode, announcement, maxUsers, roomName, chat };
+  // a temporary room follows the chat of its room maker: no setting of its own (web hasChatSetting)
+  const chatSetting = data.type === "TextChannel" && data.voice && !!room && !room.temporary;
+  const changes = channelChanges(initial, next, { voice: data.voice, roomMaker: !!room?.maker, chat: chatSetting });
   const dirty = Object.keys(changes).length > 1 || (changes.remove as string[]).length > 0 || icon !== undefined;
 
   const reset = () => {
@@ -143,6 +149,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
     setAnnouncement(data.announcement);
     setMaxUsers(data.maxUsers);
     setRoomName(room?.roomName ?? "");
+    setChat(room?.chat ?? "");
     setError(undefined);
   };
 
@@ -155,7 +162,7 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
       if (icon === null) body.remove.push("Icon");
       else if (icon) (body as Record<string, unknown>).icon = await client.uploadFile("icons", icon as unknown as File);
       await channel.edit(body as never);
-      if (room && roomName.trim() !== room.roomName) setRoom({ ...room, roomName: roomName.trim() });
+      if (room && (roomName.trim() !== room.roomName || chat !== room.chat)) setRoom({ ...room, roomName: roomName.trim(), chat });
       setIcon(undefined);
     } catch (err) {
       setError(describeError(err));
@@ -193,6 +200,14 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
   // a group uses the web's group wording and has no Mature switch (server channels only)
   const isGroup = data.type === "Group";
   const token = NAME_TOKEN;
+  // the server's text channels the room can use as its chat, that this editor can see
+  const chatChoices = chatSetting ? (channel.server?.channels ?? []).filter((other) => isChatCandidate(channel, other) && other.havePermission("ViewChannel")) : [];
+  const chatOptions = [
+    { value: "", label: t`This room's messages` },
+    ...chatChoices.map((other) => ({ value: other.id, label: `#${other.name ?? ""}` })),
+    // a saved chat this editor can't see: kept, and named as such
+    ...(chat && !chatChoices.some((other) => other.id === chat) ? [{ value: chat, label: t`A channel you can't see` }] : []),
+  ];
 
   return (
     <SettingsPage title={t`Overview`} backLabel={data.name} onBack={onBack} testID="channel-overview" footer={<SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={save} />}>
@@ -264,6 +279,22 @@ export function ChannelOverview({ channel, data, onBack }: { channel: Channel; d
                 <AText variant="small" color={palette.muted}>
                   {t`${token} stands for the member. Empty: the room carries the member's name alone.`}
                 </AText>
+              </View>
+            ) : null}
+            {chatSetting ? (
+              <View style={{ gap: 8 }}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+                  {t`Chat in Zrzur Voice`}
+                </AText>
+                <Select testID="voice-room-chat" label={t`Chat in Zrzur Voice`} value={chat} options={chatOptions} onChange={setChat} disabled={!canManage} />
+                <AText variant="small" color={palette.muted}>
+                  {t`The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms.`}
+                </AText>
+                {room?.maker ? (
+                  <AText variant="small" color={palette.muted}>
+                    {t`Rooms made here use the same chat.`}
+                  </AText>
+                ) : null}
               </View>
             ) : null}
           </View>

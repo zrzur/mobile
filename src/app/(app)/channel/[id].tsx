@@ -10,6 +10,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
+import { IgnoredRow } from "@/chat/IgnoredRow";
 import { DeleteRecentSheet } from "@/chat/DeleteRecentSheet";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { countNewer } from "@/chat/history";
@@ -28,6 +29,7 @@ import { RichComposer } from "@/chat/RichComposer";
 import { BotStartBar, BotStopped, useBotStopped } from "@/ui/botdm/BotStart";
 import { markStarted } from "@/ui/botdm/botLinks";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
+import { useIgnoredFolding } from "@/client/ignored";
 import { BULK_DELETE_MAX, pickAll, splitByAge, toggleSelected, ulidTime } from "@/chat/selection";
 import { intlLocale, longDate } from "@/chat/time";
 import { prefetchLatest, useHistory } from "@/chat/useHistory";
@@ -248,6 +250,8 @@ export default function ChannelScreen() {
   const [lastRead, setLastRead] = useState<{ id?: string; known: boolean }>({ known: false });
   if (!lastRead.known && unreadNow !== null) setLastRead({ id: unreadNow || undefined, known: true });
 
+  // who is ignored and which of their runs are open: the rows are built again when it changes
+  const folding = useIgnoredFolding();
   const rows = useMemo(() => {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
@@ -262,15 +266,16 @@ export default function ChannelScreen() {
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
         blocked: m.author?.relationship === "Blocked",
+        ignored: !!m.authorId && folding.people.has(m.authorId),
       });
     }
-    const built: ListRow[] = buildRows(metas, atStart, lastRead.id && ids.length && ids[ids.length - 1] > lastRead.id ? lastRead.id : undefined);
+    const built: ListRow[] = buildRows(metas, atStart, lastRead.id && ids.length && ids[ids.length - 1] > lastRead.id ? lastRead.id : undefined, folding.shown);
     if (!atEnd) return built;
     // messages on their way and the bots' private answers come after the newest
     const last = metas[metas.length - 1];
     const pending = visibleEntries(outbox, new Set(ids));
     return [...built, ...extraRows(pending, interactions, last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
-  }, [ids, atStart, atEnd, client, lastRead.id, outbox, interactions, selfId]);
+  }, [folding, ids, atStart, atEnd, client, lastRead.id, outbox, interactions, selfId]);
 
   // the first frames after opening (the cached page, then the fresh one): the list settles at its
   // true end, so every row on screen is drawn at once (see ChatPin.settleAtEnd)
@@ -530,7 +535,7 @@ export default function ChannelScreen() {
                 onViewableItemsChanged={({ viewableItems }) =>
                   visibleRows.set(viewableItems.flatMap((v) => (v.item && v.item.kind === "message" ? [v.item.id] : [])))
                 }
-                keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
+                keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" || row.kind === "ignored" ? row.key : row.kind)}
                 getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
                 onLoad={() => {
                   if (pin.settleAtEnd()) {
@@ -609,6 +614,7 @@ export default function ChannelScreen() {
                     );
                   }
                   if (item.kind === "blocked") return <BlockedRow count={item.count} />;
+                  if (item.kind === "ignored") return <IgnoredRow count={item.count} ids={item.ids} shown={item.shown} />;
                   if (item.kind === "unread") return <UnreadDivider />;
                   if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                   if (item.kind === "interaction") return <InteractionRow entry={item.entry} serverId={head?.serverId || undefined} />;

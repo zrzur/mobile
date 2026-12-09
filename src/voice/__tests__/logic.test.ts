@@ -2,6 +2,7 @@ import {
   allowedVoiceUrl,
   callDuration,
   canRetryRejoin,
+  canSendVideo,
   canSpeak,
   captureOptions,
   controlsRoom,
@@ -86,12 +87,12 @@ describe("rooms", () => {
   });
 
   it("reads room fields from the raw channel", () => {
-    expect(roomInfoOf({ voice: { maker: true, temporary_for: "u1", locked: true } })).toEqual({ maker: true, temporaryFor: "u1", locked: true, hidden: false });
+    expect(roomInfoOf({ voice: { maker: true, temporary: "u1", locked: true } })).toEqual({ maker: true, temporaryFor: "u1", locked: true, hidden: false });
     expect(roomInfoOf(null)).toEqual({ maker: false, temporaryFor: undefined, locked: false, hidden: false });
   });
 
   it("gives room controls to the owner or a permission manager", () => {
-    const info = roomInfoOf({ voice: { temporary_for: "me" } });
+    const info = roomInfoOf({ voice: { temporary: "me" } });
     expect(controlsRoom(info, "me", false)).toBe(true);
     expect(controlsRoom(info, "other", false)).toBe(false);
     expect(controlsRoom(info, "other", true)).toBe(true);
@@ -259,7 +260,6 @@ describe("layout", () => {
 });
 
 describe("sending video", () => {
-  const { canSendVideo, voiceErrorKind } = require("../logic") as typeof import("../logic");
   const base = { videoPermission: true, videoOn: true, serverMuted: false, stage: false, stageSpeaker: false };
   it("needs the permission, video on and no server mute", () => {
     expect(canSendVideo(base)).toBe(true);

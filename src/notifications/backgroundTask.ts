@@ -15,6 +15,7 @@ import { AppState, Platform } from "react-native";
 
 import { activateLocale, i18n } from "@/i18n/i18n";
 import { pickLocale } from "@/i18n/locale";
+import { loadSession } from "@/auth/session";
 import { secureStorage } from "@/lib/secureStorage";
 
 import { endedCallId, fcmContent, taskData } from "./content";
@@ -42,6 +43,9 @@ export async function handlePushData(data: Record<string, unknown>) {
   }
   // the open, connected app shows its own notifications for these
   if (AppState.currentState === "active" && appPresence.connected) return;
+
+  // nobody signed in on this phone (signed out, or the session ended): nothing is shown
+  if (!(await loadSession(secureStorage).catch(() => null))) return;
 
   await activateLanguage();
   const content = fcmContent(i18n, data);

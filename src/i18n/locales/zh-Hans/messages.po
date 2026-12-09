@@ -125,6 +125,11 @@ msgstr "{0}条新的提及消息"
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, other {已有 # 人使用过这个设计。}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, other {# 人}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "已选择 {0} / {1}"
 msgid "{0} of {1} waiting."
 msgstr "{1} 个中有 {0} 个待处理。"
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} 人"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "{0} 人在这里"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "{1} 分钟内有 {0} 人加入，这可能是一次突袭。"
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} 人"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -345,6 +340,10 @@ msgstr "此范围内 {change}"
 #: src/chat/BlockedRow.tsx
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, other {# 条已屏蔽的消息}}"
+
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, other {# 条已忽略的消息}}"
 
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
@@ -454,17 +453,13 @@ msgstr "剩余 {min} 分钟"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, other {# 天}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, other {# 人}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, other {最近 # 条消息}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} 人"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} 人"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -871,6 +866,10 @@ msgstr "一个频道"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "频道会沿用分类的权限,直到你更改该频道自己的权限。"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "你看不到的频道"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
@@ -1709,6 +1708,10 @@ msgstr "全部"
 msgid "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
 msgstr "{0} 个座位已全部占满。活动将显示为超出上限，审计日志会以你的名义记录此操作。"
 
+#: src/auth/errorText.ts
+msgid "All {capacity} seats are taken. Confirm to seat one more person."
+msgstr "全部 {capacity} 个座位已满。确认后可再安排一人入座。"
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
 msgstr "所有操作"
@@ -1768,6 +1771,10 @@ msgstr "所有角色都有权限覆盖。"
 msgid "All seats are taken"
 msgstr "名额已满"
 
+#: src/auth/errorText.ts
+msgid "All seats are taken and there is no waiting list."
+msgstr "座位已满，且没有候补名单。"
+
 #: src/app/(app)/discover.tsx
 msgid "All servers"
 msgstr "所有服务器"
@@ -1825,6 +1832,10 @@ msgstr "高山湖"
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
 msgstr "已是漏洞猎人，且至少有 10 份确认的报告或 1 个经核实的严重安全漏洞；严重程度由审核人员判定。"
 
+#: src/auth/errorText.ts
+msgid "Already friends with this user."
+msgstr "已经与此用户成为好友。"
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
 msgstr "已有账号？"
@@ -1844,6 +1855,10 @@ msgstr "AMOLED"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "每个选项最多 {ANSWER_MAX} 个字符。"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "带表情的答案也需要文字。"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "An app that misrepresents what it does or where its links go"
@@ -2926,6 +2941,7 @@ msgid "Call ended"
 msgstr "通话已结束"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "通话"
 
@@ -3123,6 +3139,10 @@ msgstr "糖果"
 #: src/ui/settings/user/Account.tsx
 msgid "Cannot delete account until servers are deleted or transferred"
 msgstr "在服务器被删除或转移之前无法删除账户"
+
+#: src/auth/errorText.ts
+msgid "Cannot edit this message."
+msgstr "无法编辑这条消息。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Capricorn"
@@ -3473,6 +3493,10 @@ msgstr "频道：{0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "聊天"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "Zrzur Voice 中的聊天"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -4228,7 +4252,7 @@ msgstr "持续性：频道依赖一次爆火的上传，而非持续创作。"
 
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Contact"
-msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
+msgstr "联系我们"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -4637,6 +4661,10 @@ msgstr "创建或加入服务器"
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/chat/RichComposer.tsx
 msgid "Create poll"
+msgstr "创建投票"
+
+#: src/ui/settings/permissions.ts
+msgid "Create polls"
 msgstr "创建投票"
 
 #: src/ui/settings/server/Roles.tsx
@@ -5345,6 +5373,7 @@ msgid "Discard recording"
 msgstr "放弃录音"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
@@ -5866,6 +5895,7 @@ msgstr "结束投票"
 msgid "End poll now?"
 msgstr "现在结束投票？"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "已结束"
@@ -5997,6 +6027,7 @@ msgstr "活动"
 msgid "Events and lobby"
 msgstr "活动和大厅"
 
+#: src/auth/errorText.ts
 #: src/ui/events/EventsScreen.tsx
 msgid "Events are off in this server."
 msgstr "此服务器已关闭活动功能。"
@@ -6194,6 +6225,10 @@ msgstr "无法启用通知。Zrzur 没有通知权限。"
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable push notifications. Please try again later."
 msgstr "无法启用推送通知，请稍后再试。"
+
+#: src/auth/errorText.ts
+msgid "Failed to process the image you provided."
+msgstr "无法处理你提供的图片。"
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Failed to send"
@@ -6590,6 +6625,10 @@ msgstr "论坛"
 msgid "Forums"
 msgstr "论坛"
 
+#: src/auth/errorText.ts
+msgid "Forums are off in this server. Existing posts can only be read."
+msgstr "此服务器已关闭论坛。现有帖子只能阅读。"
+
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Forums are off in this server. This post can only be read."
 msgstr "此服务器已关闭论坛。此帖子只能阅读。"
@@ -6848,7 +6887,7 @@ msgstr "Gemini"
 
 #: src/ui/designs/Mirror.tsx
 msgid "general"
-msgstr "general"
+msgstr "综合"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
@@ -7191,6 +7230,7 @@ msgstr "一起聊聊"
 msgid "Hangout"
 msgstr "休闲聚会"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -7365,6 +7405,7 @@ msgstr "已隐藏"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "对所有人隐藏,下方允许的角色除外。能看到其中某个频道的人,以及管理频道或权限、查看审核日志的人,仍可看到它的名称。"
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "隐藏"
@@ -7553,9 +7594,14 @@ msgstr "如果你发送了很多消息"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "忽略"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "已忽略"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -8634,6 +8680,7 @@ msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能�
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -9589,6 +9636,10 @@ msgstr "最常玩"
 msgid "Most played games"
 msgstr "玩得最多的游戏"
 
+#: src/chat/rich/PollCard.tsx
+msgid "Most votes"
+msgstr "得票最多"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "已减少动态效果，因此预览只显示短暂的淡入淡出。"
@@ -9652,6 +9703,10 @@ msgstr "上移"
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
 msgstr "转移羽翼"
+
+#: src/auth/errorText.ts
+msgid "Multi-factor authentication is already enabled for this account."
+msgstr "此账号已启用多重验证。"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -11209,6 +11264,10 @@ msgstr "打开设置"
 msgid "Open Steam profile"
 msgstr "打开 Steam 个人资料"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "打开频道"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -12029,6 +12088,10 @@ msgstr "请选择一种方式验证您的请求。"
 msgid "Please wait…"
 msgstr "请稍候…"
 
+#: src/auth/errorText.ts
+msgid "Plugins aren't available on Zrzur right now."
+msgstr "Zrzur 目前不提供插件。"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Pop"
 msgstr "流行"
@@ -12168,6 +12231,7 @@ msgstr "私密账号"
 msgid "Private category"
 msgstr "私密分类"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -13439,6 +13503,10 @@ msgid "Room between cards and inside them."
 msgstr "卡片之间和卡片内部的间距。"
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "房间聊天"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "房间控制"
 
@@ -13453,6 +13521,10 @@ msgstr "房间名称"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "{channelName} 的房间人数上限"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "在此创建的房间使用同一个聊天。"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -14527,6 +14599,7 @@ msgstr "成员在语音通话中播放的短音效。"
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "切换标签、拨动开关、滑动行、打开菜单或发送消息时短暂振动。保存在此设备上。"
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15152,6 +15225,10 @@ msgstr "开始"
 msgid "Start a call"
 msgstr "发起通话"
 
+#: src/ui/settings/permissions.ts
+msgid "Start a poll for others to vote on"
+msgstr "发起供他人投票的投票"
+
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Start a thread"
 msgstr "发起子区"
@@ -15270,6 +15347,7 @@ msgstr "稳定"
 msgid "Steam account"
 msgstr "Steam 账号"
 
+#: src/auth/errorText.ts
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam can't be linked on this server yet."
 msgstr "此服务器暂时无法关联 Steam。"
@@ -15315,6 +15393,11 @@ msgstr "停止机器人"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "关闭摄像头"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "取消忽略"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -15401,7 +15484,7 @@ msgstr "甜蜜冲刺"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Suggest a feature or send feedback"
-msgstr {"es": "Sugerir una función o enviar comentarios", "fr": "Suggérer une fonctionnalité ou envoyer un avis", "ru": "Предложить функцию или оставить отзыв", "zh-Hans": "建议功能或发送反馈"}
+msgstr "es\": \"Sugerir una función o enviar comentarios\", \"fr\": \"Suggérer une fonctionnalité ou envoyer un avis\", \"ru\": \"Предложить функцию или оставить отзыв\", \"zh-Hans\": \"建议功能或发送反馈"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Suicide"
@@ -15713,9 +15796,7 @@ msgstr "文字"
 msgid "Text channel"
 msgstr "文字频道"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "文字频道"
 
@@ -15742,6 +15823,10 @@ msgstr "谢谢！你的举报已发送，审核人员会查看。"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Thanks. Your report was sent to Zrzur Trust & Safety."
 msgstr "谢谢。你的举报已提交给 Zrzur 信任与安全团队。"
+
+#: src/auth/errorText.ts
+msgid "That action had no effect."
+msgstr "该操作没有任何效果。"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "That change wasn't saved. Check it and try again."
@@ -15900,6 +15985,14 @@ msgstr "该频道针对所有人和身份组的专属权限将被移除，改用
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "频道及其分类。"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "通话中所有人看到的聊天：在 Zrzur Voice 中，以及此处房间旁边。选择一个文字频道，让多个房间共用一个聊天。"
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "无法向你显示与此房间关联的聊天。这里显示的是房间自己的消息。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16230,6 +16323,14 @@ msgstr "服务器专属表情。"
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "根据团队所见，该服务器的用途不明确。"
 
+#: src/auth/errorText.ts
+msgid "The sound library isn't ready yet. Try again in a minute."
+msgstr "音效库尚未就绪，请一分钟后再试。"
+
+#: src/auth/errorText.ts
+msgid "The soundboard has {max} sounds already. Remove one first."
+msgstr "音效板已有 {max} 个音效。请先移除一个。"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "音效板已满。请移除一个声音后再添加。"
@@ -16237,6 +16338,10 @@ msgstr "音效板已满。请移除一个声音后再添加。"
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "无法加载音效。请关闭后重新打开。"
+
+#: src/auth/errorText.ts
+msgid "The stage has {max} speakers already. Send one back to the listeners first."
+msgstr "舞台上已有 {max} 位发言人。请先让一位回到听众。"
 
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
@@ -16434,6 +16539,10 @@ msgstr "该机器人在此频道中不可用。"
 msgid "This bot is not verified by Zrzur."
 msgstr "此机器人未经 Zrzur 验证。"
 
+#: src/auth/errorText.ts
+msgid "This bot is private and can only be added by the creator."
+msgstr "该机器人是私有的，只有创建者可以添加。"
+
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "此机器人未上架“发现”。"
@@ -16457,6 +16566,10 @@ msgstr "此分类已不存在。"
 #: src/ui/search/SearchFilters.tsx
 msgid "This channel"
 msgstr "此频道"
+
+#: src/auth/errorText.ts
+msgid "This channel has as many webhooks as it can have ({max}). Delete one first."
+msgstr "此频道的 Webhook 数量已达上限（{max}）。请先删除一个。"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "This channel is about..."
@@ -16506,10 +16619,15 @@ msgstr "此设备保持登录状态。"
 msgid "This email address can't be used."
 msgstr "此邮箱地址无法使用。"
 
+#: src/auth/errorText.ts
+msgid "This event can't be saved like this. Check the fields and try again."
+msgstr "此活动无法按当前内容保存。请检查各字段后重试。"
+
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
 msgstr "此活动没有候补名单。"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "此活动已不存在,或你看不到举办地点。"
@@ -16519,9 +16637,18 @@ msgstr "此活动已不存在,或你看不到举办地点。"
 msgid "This event is over"
 msgstr "此活动已结束"
 
+#: src/auth/errorText.ts
+msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
+msgstr "此活动是私密的。请写明你为何需要其参与者名单；你的访问会记录在审计日志中。"
+
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "此活动已取消。"
+
+#: src/auth/errorText.ts
+msgid "This feature is currently disabled."
+msgstr "此功能目前已停用。"
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This field takes at most {max} files."
@@ -16539,9 +16666,21 @@ msgstr "无法播放此文件。请检查网络连接后重试。"
 msgid "This file is too big. Sounds can be up to {kb} KB."
 msgstr "此文件太大。音效最大为 {kb} KB。"
 
+#: src/auth/errorText.ts
+msgid "This file type is not allowed."
+msgstr "不允许此文件类型。"
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This form has expired."
 msgstr "此表单已过期。"
+
+#: src/auth/errorText.ts
+msgid "This group is too large, you can have up to {max} users."
+msgstr "此群组太大，最多可有 {max} 名用户。"
+
+#: src/auth/errorText.ts
+msgid "This has already been sent."
+msgstr "这已经发送过了。"
 
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
@@ -16650,6 +16789,14 @@ msgstr "此链接已失效"
 msgid "This list couldn't be loaded"
 msgstr "无法加载此列表"
 
+#: src/auth/errorText.ts
+msgid "This message is already pinned."
+msgstr "此消息已被置顶。"
+
+#: src/auth/errorText.ts
+msgid "This message is empty and has not been sent."
+msgstr "此消息为空，未发送。"
+
 #: src/ui/inbox/InboxEntry.tsx
 msgid "This message is no longer available."
 msgstr "此消息已不可用。"
@@ -16708,6 +16855,18 @@ msgstr "此房间已锁定。房主可以让你进入。"
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "你在房间里时它归你所有,所有人离开后会被删除。"
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "此房间的消息"
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} event drafts. Publish or delete one first."
+msgstr "此服务器已有 {max} 个活动草稿。请先发布或删除一个。"
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} upcoming events. Cancel or delete one first."
+msgstr "这个服务器已有 {max} 个即将举行的活动。请先取消或删除一个。"
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This server already has channels or roles. Copy the setup into a new server."
 msgstr "此服务器已有频道或角色。请将设置复制到新服务器。"
@@ -16727,6 +16886,10 @@ msgstr "此服务器已有 {limit} 个分类，已达上限。"
 #: src/auth/errorText.ts
 msgid "This server has {limit} invite links already. Delete an old one first."
 msgstr "此服务器已有 {limit} 个邀请链接。请先删除一个旧链接。"
+
+#: src/auth/errorText.ts
+msgid "This server has as many webhooks as it can have ({max}). Delete one first."
+msgstr "此服务器的 Webhook 数量已达上限（{max}）。请先删除一个。"
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -16797,6 +16960,10 @@ msgstr "此网站未使用安全连接（无 HTTPS）。同一网络中的其他
 msgid "This sound couldn't be played. Check your output device."
 msgstr "无法播放此声音。请检查你的输出设备。"
 
+#: src/auth/errorText.ts
+msgid "This sound is on the soundboard already."
+msgstr "这个音效已在音效板中。"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "This sound is too long. Sounds can be up to {max} seconds."
 msgstr "此音效太长。音效最长可达 {max} 秒。"
@@ -16857,6 +17024,10 @@ msgstr "这会将你的 {name} 账号与 Zrzur 账号关联。"
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "这会将你的 Steam 账号与 Zrzur 账号关联。解锁日期显示你游玩的时间。"
 
+#: src/auth/errorText.ts
+msgid "This user has blocked you."
+msgstr "此用户已屏蔽您。"
+
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
 msgstr "该用户不在服务器中，可能已被封禁"
@@ -16902,6 +17073,10 @@ msgstr "主题串"
 #: src/ui/settings/server/Overview.tsx
 msgid "Threads and forums"
 msgstr "主题串和论坛"
+
+#: src/auth/errorText.ts
+msgid "Threads are off in this server. Existing ones can only be read."
+msgstr "此服务器已关闭子区。已有的子区只能阅读。"
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Threads are off in this server. This thread can only be read."
@@ -17273,6 +17448,10 @@ msgstr "Twitch、GitHub 和 Battle.net 是其各自所有者的商标。Zrzur �
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
 msgstr "Twitter 表情"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Two answers say the same thing."
+msgstr "有两个答案相同。"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Two people on the team approve. Permanent."
@@ -17939,6 +18118,10 @@ msgstr "查看频道"
 msgid "View channels"
 msgstr "查看频道"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "查看活动"
+
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18028,10 +18211,6 @@ msgstr "语音频道"
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "Voice channel settings"
 msgstr "语音频道设置"
-
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "语音频道"
 
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
@@ -18349,6 +18528,10 @@ msgstr "Webhook"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Webhooks are switched off here."
 msgstr "此处已关闭 Webhook。"
+
+#: src/auth/errorText.ts
+msgid "Webhooks in a forum post into a thread, so name one when sending."
+msgstr "论坛中的 Webhook 会发布到子区，因此发送时请指定一个。"
 
 #: src/ui/events/EventCalendar.tsx
 msgctxt "calendar"
@@ -18891,7 +19074,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "未设置结束时间时,将在开始 12 小时后结束,或由管理员结束。"
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "无分类"
 
@@ -18962,7 +19144,7 @@ msgstr "联系客服"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Write to the Zrzur team. Your message is read by people and you get the answer in Contact support."
-msgstr {"es": "Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.", "fr": "Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.", "ru": "Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».", "zh-Hans": "写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"}
+msgstr "es\": \"Escribe al equipo de Zrzur. Tu mensaje lo leen personas y recibes la respuesta en Contactar con soporte.\", \"fr\": \"Écris à l’équipe Zrzur. Ton message est lu par des personnes et tu reçois la réponse dans Contacter le support.\", \"ru\": \"Напишите команде Zrzur. Ваше сообщение читают люди, а ответ придёт в разделе «Связаться с поддержкой».\", \"zh-Hans\": \"写信给 Zrzur 团队。你的消息由真人阅读，回复会出现在“联系支持”中。"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Write, schedule and edit messages for the bot to post."
@@ -19061,6 +19243,10 @@ msgstr "你正在管理 {0} 的房间。"
 #: src/chat/interactions/errorText.ts
 msgid "You are not allowed to do this."
 msgstr "你无权执行此操作。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "你没有忽略任何人。"
 
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
@@ -19194,14 +19380,28 @@ msgstr "你已无法打开此频道。"
 msgid "You can't report yourself or your own content."
 msgstr "你不能举报自己或自己的内容。"
 
+#: src/auth/errorText.ts
+msgid "You can't start polls in this channel."
+msgstr "你不能在此频道发起投票。"
+
+#: src/auth/errorText.ts
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "你无法在此论坛发布帖子。"
+
+#: src/auth/errorText.ts
+msgid "You can't start threads in this channel."
+msgstr "你无法在此频道中开启子区。"
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You can't use Zrzur for a while."
 msgstr "你暂时无法使用 Zrzur。"
 
+#: src/chat/rich/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "你不能在此频道投票"
+
+#: src/auth/errorText.ts
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
 msgstr "你无法在此子区发言。"
@@ -19209,6 +19409,26 @@ msgstr "你无法在此子区发言。"
 #: src/auth/errorText.ts
 msgid "You cannot give yourself missing permissions."
 msgstr "你不能给自己没有的权限。"
+
+#: src/auth/errorText.ts
+msgid "You cannot join this call."
+msgstr "您无法加入此语音通话。"
+
+#: src/auth/errorText.ts
+msgid "You cannot remove yourself."
+msgstr "您无法踢除自己。"
+
+#: src/auth/errorText.ts
+msgid "You cannot report yourself."
+msgstr "您无法举报自己。"
+
+#: src/auth/errorText.ts
+msgid "You cannot timeout yourself."
+msgstr "你不能禁言自己。"
+
+#: src/auth/errorText.ts
+msgid "You changed your username twice today. Try again tomorrow."
+msgstr "你今天已更改用户名两次。请明天再试。"
 
 #. placeholder {0}: display ?? ""
 #: src/chat/ChatOverlays.tsx
@@ -19238,6 +19458,10 @@ msgstr "你没有权限。"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "你没有管理任何可以添加它的服务器。"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "你不会收到被你忽略的人发来的通知、提及或通话，他们的消息会保持折叠。对方不会收到通知，仍然可以给你发消息。"
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
@@ -19278,6 +19502,10 @@ msgstr "你最近有多次违规记录。"
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
 msgstr "你拥有此角色。再次选择可移除。"
+
+#: src/auth/errorText.ts
+msgid "You have this user blocked."
+msgstr "你已屏蔽此用户。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You have three open applications. Finish or withdraw one first."
@@ -19400,6 +19628,10 @@ msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "管理者批准后你就会加入此服务器。"
 
 #: src/auth/errorText.ts
+msgid "You're already part of this group."
+msgstr "你已经是此群组的成员。"
+
+#: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "你已经是此服务器的成员。"
 
@@ -19410,6 +19642,10 @@ msgstr "你还没有加入任何服务器"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "你正穿戴着这个。所有人都会在你的资料上看到它。"
+
+#: src/auth/errorText.ts
+msgid "You've already sent a request to this user."
+msgstr "你已向此用户发送过请求。"
 
 #: src/ui/auth/InviteBanner.tsx
 msgid "You've been invited to join"
@@ -19431,9 +19667,17 @@ msgstr "你本周已创建 {max} 个服务器，已达到每周上限。你可�
 msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
 msgstr "你今天已创建 {max} 个服务器，已达到每日上限。请明天再试。"
 
+#: src/auth/errorText.ts
+msgid "You've reached your personal bot limit."
+msgstr "你已达到个人机器人数量上限。"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
 msgstr "你今天提交的举报过多。请明天再试；如果有人处于危险中，请选择紧急原因。"
+
+#: src/auth/errorText.ts
+msgid "You've sent too many friend requests, the maximum is {max}"
+msgstr "你发送的好友请求过多，上限为 {max}"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Youngest account allowed, in days"
@@ -19637,6 +19881,10 @@ msgstr "你的造型"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "你的消息"
+
+#: src/auth/errorText.ts
+msgid "Your message is too long, please remove some characters and try again."
+msgstr "你的消息太长，请删减一些字符后重试。"
 
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."

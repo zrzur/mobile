@@ -2,7 +2,7 @@
  * Who may do what in a member's temporary room, as the server decides it
  * (`crates/delta/src/routes/channels/voice_rooms.rs`; web roomAccess.ts):
  *
- * - its owner (`voice.temporary_for`, which moves with a hand-over) controls it
+ * - its owner (`voice.temporary`, which moves with a hand-over) controls it
  * - a moderator, someone who manages permissions in it, controls it too
  * - everyone else, also the people inside, controls nothing
  *

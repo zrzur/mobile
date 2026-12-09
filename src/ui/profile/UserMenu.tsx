@@ -8,6 +8,7 @@ import { SheetHeader } from "@/ui/kit/Layout";
 import { CheckBox } from "@/ui/kit/Checkbox";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
+import { toggleIgnore, useIgnored } from "@/client/ignored";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -90,6 +91,7 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
   const chat = useChatFacts(channelId, user.id);
   const client = useClient();
   const [error, setError] = useState<string>();
+  const ignored = useIgnored(user.id);
   if (!u) return null;
   const can = moderationActions({
     self: u.self,
@@ -190,6 +192,8 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
             onConfirm: () => run(() => user.removeFriend()),
           }),
       });
+    // quiet without blocking: they are not told and can still write (client/ignored)
+    safety.push({ key: ignored ? "unignore" : "ignore", icon: ignored ? "eye" : "eye-slash", label: ignored ? t`Stop ignoring` : t`Ignore`, onPress: () => run(() => toggleIgnore(client, user.id)) });
     if (u.relationship !== "Blocked")
       safety.push({
         key: "block",

@@ -4,6 +4,40 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [26.4.0] - 2026-12-09
+
+### Added
+
+- Ignore someone without blocking them, from their profile's menu: no notifications, pings or rings from them, their direct message stays quiet like a muted one, and their messages fold into "ignored messages" you can show or hide. They are not told and can still message you. The list is in Settings → Privacy.
+- Every voice room has its chat beside the call: the room's own messages, or the text channel the server links to the room. Server settings → a voice room's Overview has the "Chat in Zrzur Voice" choice. When you can't see the linked channel, the room's own messages are shown and the app says so.
+- An event link sent alone in a message shows the event (day, title, when, where and View event) instead of the website preview. Short event links (zrzur.cc/e/…) and links to a server's event open the event in the app.
+- The "Create polls" permission (server roles, channel overrides, groups and bots). Without it the poll button is gone.
+
+### Changed
+
+- A private profile shows others only the plain picture, the name and the username: no banner, decoration, pronouns or other details.
+- A private channel or voice room shows a lock in the channel list.
+- Channels outside a category sit at the top of the list without a "Text channels" heading, in the channel list and in Server settings → Channels.
+- Polls: the answers with the most votes are marked when the poll ends, and a poll in a channel where you can't vote says so.
+
+### Security
+
+- Signing out or being signed out elsewhere now also clears this phone's saved notification settings and recent places, stops notifications for that account, and a slow account check can no longer sign you back in or undo a sign-out.
+- The "Sign in with Zrzur" screen shows the same permissions that will be granted when the link leaves them empty.
+- The Android release key is only used for builds of the main branch and release tags, and a release is only built from a commit on main that passed its checks.
+
+### Fixed
+
+- Room size in Server settings → Channels: "No limit" removes the limit again, and rooms go up to 99 people, as on the web.
+- The "Contact" entry in Settings shows one word in your language instead of a list of all languages.
+- The owner of a temporary voice room gets the room's owner controls again.
+- A poll can't be sent with an answer of emoji only or two answers that are the same, as on the web, and the app says why.
+- Error messages say what went wrong in the same words as the web (for example a full group, too many speakers or events, or a missing permission) instead of a general error.
+- Bug reports, security reports and feedback sent from the app are now accepted by the server, and your own security reports show the "Private" label.
+- Opening a direct message from the friend tiles or the home page's online friends, and changing your status, no longer fail silently when the request fails: the phone buzzes to say it did not work.
+- Texts that were out of date in some languages (for example the room-size "people" count) now show the current translation.
+- Spanish: the Discover tab is translated.
+
 ## [26.3.12] - 2026-12-04
 
 ### Added
@@ -130,7 +164,8 @@ First release of the Zrzur phone app for Android, iPhone and iPad, built with Ex
 
 - LICENSE holds the official GNU AGPL-3.0 text; NOTICE names the parts that come from Stoat Frontend and credits Hugeicons. ([#1](https://github.com/zrzur/mobile/pull/1), [#3](https://github.com/zrzur/mobile/pull/3))
 
-[Unreleased]: https://github.com/zrzur/mobile/compare/v26.3.12...HEAD
+[Unreleased]: https://github.com/zrzur/mobile/compare/v26.4.0...HEAD
+[26.4.0]: https://github.com/zrzur/mobile/releases/tag/v26.4.0
 [26.3.12]: https://github.com/zrzur/mobile/releases/tag/v26.3.12
 [26.3.11]: https://github.com/zrzur/mobile/releases/tag/v26.3.11
 [26.3.10]: https://github.com/zrzur/mobile/releases/tag/v26.3.10

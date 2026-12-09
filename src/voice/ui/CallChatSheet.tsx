@@ -11,6 +11,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
+import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
 import { chatKeyboardDismissMode } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
@@ -23,6 +24,7 @@ import { showToast } from "@/chat/overlays";
 import { RichComposer } from "@/chat/RichComposer";
 import { longDate } from "@/chat/time";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
+import { useIgnoredFolding } from "@/client/ignored";
 import { useHistory } from "@/chat/useHistory";
 import { useClient } from "@/client/ClientProvider";
 import { useChannel, useFields, useSelfId } from "@/client/hooks";
@@ -54,7 +56,24 @@ const PHONE_SHARE = 0.86;
  * home-indicator space only; no KeyboardSafeScreen around it (that would
  * lift it twice).
  */
-export function CallChatSheet({ channelId, visible, onClose }: { channelId: string | undefined; visible: boolean; onClose: () => void }) {
+export function CallChatSheet({
+  channelId,
+  visible,
+  onClose,
+  linked = false,
+  fallback = false,
+  onOpenChannel,
+}: {
+  channelId: string | undefined;
+  visible: boolean;
+  onClose: () => void;
+  /** a voice room's linked text channel is shown: the header offers to open it */
+  linked?: boolean;
+  /** a voice room's linked chat can't be shown to this reader: its own messages, with a note */
+  fallback?: boolean;
+  onOpenChannel?: (channelId: string) => void;
+}) {
+  const { t } = useLingui();
   const { palette } = useTheme();
   const reduce = useReduceMotion();
   const insets = useSafeAreaInsets();
@@ -160,17 +179,25 @@ export function CallChatSheet({ channelId, visible, onClose }: { channelId: stri
       >
         <GestureDetector gesture={pan}>
           <View>
-            <SheetHead channelId={channelId} onClose={onClose} />
+            <SheetHead channelId={channelId} onClose={onClose} onOpen={linked && onOpenChannel ? () => onOpenChannel(channelId) : undefined} />
           </View>
         </GestureDetector>
-        <CallChat channelId={channelId} />
+        {fallback ? (
+          <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
+            <NoteBox tone="plain" icon="info" inline testID="call-chat-fallback">
+              {t`The chat linked to this room can't be shown to you. These are the room's own messages.`}
+            </NoteBox>
+          </View>
+        ) : null}
+        {/* keyed: another chat is a new list, not the old one refilled */}
+        <CallChat key={channelId} channelId={channelId} />
       </Animated.View>
     </View>
   );
 }
 
-/** Grabber, the conversation's name and the close X */
-function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => void }) {
+/** Grabber, the conversation's name, "Open the channel" for a linked room chat, and the close X */
+function SheetHead({ channelId, onClose, onOpen }: { channelId: string; onClose: () => void; onOpen?: () => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(channelId);
@@ -179,21 +206,35 @@ function SheetHead({ channelId, onClose }: { channelId: string; onClose: () => v
     <View style={{ paddingTop: 8, paddingBottom: 4, borderBottomWidth: 1, borderBottomColor: palette.divider }}>
       <View style={{ alignSelf: "center", width: 36, height: 4, borderRadius: radius.bar, backgroundColor: "transparent" }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingStart: 16, paddingEnd: 8, minHeight: 48 }}>
-        <Icon name="chat-circle" size="menu" color={palette.iconMuted} />
+        <Icon name={onOpen ? "hash" : "chat-circle"} size="menu" color={palette.iconMuted} />
         <View style={{ flex: 1 }}>
           <SheetHeader
             title={name}
             end={
-              <IconButton
-                testID="call-chat-close"
-                icon="x"
-                color={palette.fg}
-                label={t`Close`}
-                onPress={() => {
-                  haptics.selection();
-                  onClose();
-                }}
-              />
+              <View style={{ flexDirection: "row", alignItems: "center" }}>
+                {onOpen ? (
+                  <IconButton
+                    testID="call-chat-open"
+                    icon="arrow-square-out"
+                    color={palette.fg}
+                    label={t`Open the channel`}
+                    onPress={() => {
+                      haptics.selection();
+                      onOpen();
+                    }}
+                  />
+                ) : null}
+                <IconButton
+                  testID="call-chat-close"
+                  icon="x"
+                  color={palette.fg}
+                  label={t`Close`}
+                  onPress={() => {
+                    haptics.selection();
+                    onClose();
+                  }}
+                />
+              </View>
             }
           />
         </View>
@@ -230,6 +271,8 @@ function CallChat({ channelId }: { channelId: string }) {
   useOutboxFlush();
   const outbox = useOutbox(channelId);
 
+  // who is ignored and which of their runs are open: the rows are built again when it changes
+  const folding = useIgnoredFolding();
   const rows = useMemo(() => {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
@@ -244,13 +287,14 @@ function CallChat({ channelId }: { channelId: string }) {
         reply: !!m.replyIds?.length,
         interaction: !!m.interaction,
         blocked: m.author?.relationship === "Blocked",
+        ignored: !!m.authorId && folding.people.has(m.authorId),
       });
     }
-    const built: ListRow[] = buildRows(metas, atStart);
+    const built: ListRow[] = buildRows(metas, atStart, undefined, folding.shown);
     if (!atEnd) return built;
     const last = metas[metas.length - 1];
     return [...built, ...extraRows(visibleEntries(outbox, new Set(ids)), [], last ? { authorId: last.authorId, at: last.createdAt } : undefined, selfId)];
-  }, [ids, atStart, atEnd, client, outbox, selfId]);
+  }, [folding, ids, atStart, atEnd, client, outbox, selfId]);
 
   // read while it is on screen, as on the chat page
   const lastId = ids[ids.length - 1];
@@ -282,7 +326,7 @@ function CallChat({ channelId }: { channelId: string }) {
               testID="call-chat-list"
               data={rows}
               onViewableItemsChanged={({ viewableItems }) => visibleRows.set(viewableItems.flatMap((v) => (v.item && v.item.kind === "message" ? [v.item.id] : [])))}
-              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" ? row.key : row.kind)}
+              keyExtractor={(row) => (row.kind === "message" ? row.id : row.kind === "date" || row.kind === "outbox" || row.kind === "interaction" || row.kind === "blocked" || row.kind === "ignored" ? row.key : row.kind)}
               getItemType={(row) => (row.kind === "message" ? (row.tail ? "tail" : "head") : row.kind)}
               onLayout={() => {
                 if (pinned.current && atEnd) list.current?.scrollToEnd({ animated: false });
@@ -315,6 +359,7 @@ function CallChat({ channelId }: { channelId: string }) {
                   );
                 }
                 if (item.kind === "blocked") return <BlockedRow count={item.count} />;
+                if (item.kind === "ignored") return <IgnoredRow count={item.count} ids={item.ids} shown={item.shown} />;
                 if (item.kind === "unread") return null;
                 if (item.kind === "outbox") return channel ? <OutboxRow entry={item.entry} channel={channel} tail={item.tail} /> : null;
                 if (item.kind === "interaction") return null;

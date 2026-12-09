@@ -7,7 +7,9 @@ import { type PanGesture, GestureDetector, usePanGesture } from "react-native-ge
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
+import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
+import { attachRoomMarks, fetchRoomMarks, useRoomMark } from "@/ui/app/roomMarks";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/kit/Text";
 import { Button } from "@/ui/kit/Button";
@@ -22,6 +24,7 @@ import { controlsRoom, type RoomInfo } from "../logic";
 import { useStore, useStoreFields } from "../store";
 import { callView, closeCallView, minimiseCallView, setCallChat } from "../view";
 import { rings } from "../ringing";
+import { roomChat } from "../roomChat";
 import { CALL_PULL_START, phaseInCall, pullMinimises, pullOffset, waitingFor } from "../viewLogic";
 import { CallAlone } from "./CallAlone";
 import { CallPullable } from "./callPull";
@@ -73,7 +76,9 @@ export function leaveScreen() {
  *
  * Drag down anywhere above the bar (or the v) minimises it to the pill.
  * The DM's name and chat button open the conversation as a sheet over the
- * call; a server call's chat button goes to the server's text channel.
+ * call; a server call's chat button opens the room's chat the same way (web
+ * VoiceRoomChat): the room's own messages, or the text channel the server
+ * linked to the room (`voice.chat`), with a note when that can't be shown.
  *
  * @param mode "overlay": over the app (minimise = the pill); "page": the
  *   voice channel's page (minimise = back)
@@ -89,6 +94,14 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
   const name = useCallName(channel);
   const timer = useCallTimer(phaseInCall(phase));
   const s = useStoreFields(callStore, ["error", "deafen", "canListen"] as const);
+  const client = useClient();
+  // the room's linked chat (voice.chat): the SDK drops it, the raw channel has it
+  const linkedChat = useRoomMark(channel.id)?.chat;
+  useEffect(() => {
+    if (!channel.serverId || !channel.isVoice) return;
+    attachRoomMarks(client);
+    fetchRoomMarks(client, [channel.id]);
+  }, [client, channel]);
   const fields = useFields(channel, (c) => ({
     dm: c.type === "DirectMessage" || c.type === "Group",
     group: c.type === "Group",
@@ -96,11 +109,11 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
     serverId: c.serverId,
     stage: c.isStage,
     invite: !!c.serverId && c.havePermission("InviteOthers"),
-    chat: c.serverId ? (c.server?.channels.find((other) => !other.isVoice)?.id ?? null) : c.id,
+    chat: c.serverId ? roomChat(c, linkedChat, (id) => client.channels.get(id)) : { channelId: c.id, linked: false, fallback: false },
     soundboard: c.havePermission("UseSoundboard"),
     managesPermissions: c.havePermission("ManagePermissions"),
     members: [...c.recipientIds],
-  }));
+  }), [linkedChat]);
   const inCall = useStore(callStore, (st) => st.tiles.map((tile) => tile.id).join(","));
   const ringingKey = useStore(rings, (r) => (r.outgoing?.channelId === channel.id ? r.outgoing.ringing.join(",") : ""));
 
@@ -248,9 +261,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
                 onLongPress={() => setSheet("output")}
               />
               {fields.invite ? <TopButton icon="user-plus" label={t`Create invite`} testID="call-add-people" onPress={addPeople!} /> : null}
-              {fields.chat ? (
-                <TopButton icon="chat-circle" label={t`Text channels`} testID="call-chat" onPress={() => away(() => router.push({ pathname: "/channel/[id]", params: { id: fields.chat! } }))} />
-              ) : null}
+              {fields.chat ? <TopButton icon="chat-circle" label={t`Room chat`} testID="call-chat" onPress={() => setCallChat(!chat)} /> : null}
             </View>
           )}
 
@@ -304,7 +315,14 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
       {fields.server ? <SoundboardSheet channel={channel} visible={sheet === "soundboard"} onClose={close} /> : null}
       {mine && room ? <RoomControlsSheet channel={channel} info={room} visible={sheet === "room"} onClose={close} onChanged={() => onRoomChanged?.()} /> : null}
       <ParticipantSheet channel={channel} userId={typeof sheet === "object" ? sheet.participant : undefined} temporary={!!room?.temporaryFor} onClose={close} />
-      <CallChatSheet channelId={fields.chat ?? undefined} visible={chat && !!fields.chat} onClose={() => setCallChat(false)} />
+      <CallChatSheet
+        channelId={fields.chat?.channelId}
+        linked={!!fields.chat?.linked}
+        fallback={!!fields.chat?.fallback}
+        visible={chat && !!fields.chat}
+        onClose={() => setCallChat(false)}
+        onOpenChannel={(id) => away(() => router.push({ pathname: "/channel/[id]", params: { id } }))}
+      />
     </View>
   );
 }

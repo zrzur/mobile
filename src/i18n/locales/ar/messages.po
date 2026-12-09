@@ -125,6 +125,11 @@ msgstr "{0, plural, zero {لا إشارات جديدة} one {إشارة جديد
 msgid "{0, plural, one {# person has used this design.} other {# people have used this design.}}"
 msgstr "{0, plural, zero {لم يستخدم أحد هذا التصميم.} one {استخدم شخص واحد هذا التصميم.} two {استخدم شخصان هذا التصميم.} few {استخدم # أشخاص هذا التصميم.} many {استخدم # شخصًا هذا التصميم.} other {استخدم # شخص هذا التصميم.}}"
 
+#. placeholder {0}: f.max
+#: src/ui/settings/server/Channels.tsx
+msgid "{0, plural, one {# person} other {# people}}"
+msgstr "{0, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -278,11 +283,6 @@ msgstr "تم اختيار {0} من {1}"
 msgid "{0} of {1} waiting."
 msgstr "{0} من {1} بالانتظار."
 
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} people"
-msgstr "{0} أشخاص"
-
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
 #: src/ui/app/VoiceRoom.tsx
@@ -295,11 +295,6 @@ msgstr "عدد الموجودين: {0}"
 #: src/chat/SystemLine.tsx
 msgid "{0} people joined within {1} min. This can be a raid."
 msgstr "انضم {0} أشخاص خلال {1} دقيقة. قد يكون هذا هجومًا منسَّقًا."
-
-#. placeholder {0}: f.max
-#: src/ui/settings/server/Channels.tsx
-msgid "{0} person"
-msgstr "{0} شخص"
 
 #. placeholder {0}: number(account.repos?.length ?? 0)
 #: src/ui/settings/user/Connections.tsx
@@ -345,6 +340,10 @@ msgstr "{change} في هذا النطاق"
 #: src/chat/BlockedRow.tsx
 msgid "{count, plural, one {# blocked message} other {# blocked messages}}"
 msgstr "{count, plural, zero {# رسالة محظورة} one {رسالة محظورة واحدة} two {رسالتان محظورتان} few {# رسائل محظورة} many {# رسالة محظورة} other {# رسالة محظورة}}"
+
+#: src/chat/IgnoredRow.tsx
+msgid "{count, plural, one {# ignored message} other {# ignored messages}}"
+msgstr "{count, plural, zero {لا رسائل متجاهَلة} one {رسالة متجاهَلة واحدة} two {رسالتان متجاهَلتان} few {# رسائل متجاهَلة} many {# رسالة متجاهَلة} other {# رسالة متجاهَلة}}"
 
 #: src/chat/rich/TextPreview.tsx
 msgid "{count, plural, one {# line} other {# lines}}"
@@ -454,17 +453,13 @@ msgstr "متبقٍ {min} دقيقة"
 msgid "{n, plural, one {# day} other {# days}}"
 msgstr "{n, plural, zero {# أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
 
+#: src/ui/settings/server/Channels.tsx
+msgid "{n, plural, one {# person} other {# people}}"
+msgstr "{n, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, zero {آخر # رسالة} one {آخر رسالة} two {آخر رسالتين} few {آخر # رسائل} many {آخر # رسالة} other {آخر # رسالة}}"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} people"
-msgstr "{n} أشخاص"
-
-#: src/ui/settings/server/Channels.tsx
-msgid "{n} person"
-msgstr "{n} شخص"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "{n} users"
@@ -871,6 +866,10 @@ msgstr "قناة"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "A channel follows the category's permissions until you change permissions on the channel itself."
 msgstr "تتبع القناة صلاحيات الفئة إلى أن تغيّر الصلاحيات على القناة نفسها."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "A channel you can't see"
+msgstr "قناة لا يمكنك رؤيتها"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
@@ -1709,6 +1708,10 @@ msgstr "الكل"
 msgid "All {0} seats are taken. The event then shows as over its limit, and the audit log notes it under your name."
 msgstr "المقاعد كلها ({0}) مأخوذة. ستظهر الفعالية بعدها على أنها فوق حدّها، ويُكتب ذلك في سجل التدقيق باسمك."
 
+#: src/auth/errorText.ts
+msgid "All {capacity} seats are taken. Confirm to seat one more person."
+msgstr "المقاعد كلها ({capacity}) مأخوذة. أكِّد لإجلاس شخص إضافي."
+
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
 msgstr "كل الإجراءات"
@@ -1768,6 +1771,10 @@ msgstr "لكل الأدوار صلاحيات مخصصة."
 msgid "All seats are taken"
 msgstr "المقاعد ممتلئة"
 
+#: src/auth/errorText.ts
+msgid "All seats are taken and there is no waiting list."
+msgstr "المقاعد ممتلئة ولا توجد قائمة انتظار."
+
 #: src/app/(app)/discover.tsx
 msgid "All servers"
 msgstr "كل السيرفرات"
@@ -1825,6 +1832,10 @@ msgstr "بحيرة الألب"
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
 msgstr "صائد أخطاء لديه 10 بلاغات مؤكدة على الأقل أو ثغرة أمنية جسيمة موثّقة، ويحدد المراجع خطورتها."
 
+#: src/auth/errorText.ts
+msgid "Already friends with this user."
+msgstr "أنتما صديقان بالفعل."
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
 msgstr "عندك حساب؟"
@@ -1844,6 +1855,10 @@ msgstr "AMOLED"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "An answer can be at most {ANSWER_MAX} characters."
 msgstr "يمكن أن تتكون الإجابة من {ANSWER_MAX} حرفًا على الأكثر."
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "An answer with an emoji needs words too."
+msgstr "الإجابة التي فيها رمز تعبيري تحتاج إلى نص أيضاً."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "An app that misrepresents what it does or where its links go"
@@ -2926,6 +2941,7 @@ msgid "Call ended"
 msgstr "انتهت المكالمة"
 
 #: src/notifications/push.ts
+#: src/voice/keepAlive.tsx
 msgid "Calls"
 msgstr "المكالمات"
 
@@ -3123,6 +3139,10 @@ msgstr "حلوى"
 #: src/ui/settings/user/Account.tsx
 msgid "Cannot delete account until servers are deleted or transferred"
 msgstr "لا يمكن حذف الحساب قبل حذف سيرفراتك أو نقل ملكيتها"
+
+#: src/auth/errorText.ts
+msgid "Cannot edit this message."
+msgstr "لا يمكن تعديل هذه الرسالة."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Capricorn"
@@ -3473,6 +3493,10 @@ msgstr "القنوات: {0}"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Chat"
 msgstr "الدردشة"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Chat in Zrzur Voice"
+msgstr "الدردشة في Zrzur Voice"
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
@@ -4228,7 +4252,7 @@ msgstr "الاستمرارية: تعتمد القناة على عمل واحد �
 
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Contact"
-msgstr {"ar": "التواصل", "de": "Kontakt", "es": "Contacto", "fr": "Contact", "ru": "Контакты", "zh-Hans": "联系我们"}
+msgstr "التواصل"
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/settings/userSections.ts
@@ -4638,6 +4662,10 @@ msgstr "أنشئ سيرفرًا أو انضم إلى سيرفر"
 #: src/chat/RichComposer.tsx
 msgid "Create poll"
 msgstr "أنشئ استطلاعًا"
+
+#: src/ui/settings/permissions.ts
+msgid "Create polls"
+msgstr "إنشاء استطلاعات"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Create role"
@@ -5345,6 +5373,7 @@ msgid "Discard recording"
 msgstr "حذف التسجيل"
 
 #: src/ui/settings/user/Connections.tsx
+#: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
 msgid "Disconnect"
@@ -5866,6 +5895,7 @@ msgstr "أنهِ الاستطلاع"
 msgid "End poll now?"
 msgstr "هل تريد إنهاء الاستطلاع الآن؟"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Ended"
 msgstr "انتهى"
@@ -5997,6 +6027,7 @@ msgstr "الفعاليات"
 msgid "Events and lobby"
 msgstr "الفعاليات والردهة"
 
+#: src/auth/errorText.ts
 #: src/ui/events/EventsScreen.tsx
 msgid "Events are off in this server."
 msgstr "الفعاليات متوقفة في هذا السيرفر."
@@ -6194,6 +6225,10 @@ msgstr "تعذّر تفعيل الإشعارات، فزرزور لا يملك إ
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable push notifications. Please try again later."
 msgstr "تعذّر تفعيل الإشعارات الفورية. يرجى المحاولة لاحقًا."
+
+#: src/auth/errorText.ts
+msgid "Failed to process the image you provided."
+msgstr "تعذّرت معالجة الصورة التي اخترتها."
 
 #: src/chat/outbox/OutboxRow.tsx
 msgid "Failed to send"
@@ -6589,6 +6624,10 @@ msgstr "منتدى"
 #: src/ui/settings/server/Overview.tsx
 msgid "Forums"
 msgstr "المنتديات"
+
+#: src/auth/errorText.ts
+msgid "Forums are off in this server. Existing posts can only be read."
+msgstr "المنتديات متوقفة في هذا السيرفر. يمكن قراءة المنشورات الموجودة فقط."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Forums are off in this server. This post can only be read."
@@ -7191,6 +7230,7 @@ msgstr "الدردشة الصوتية"
 msgid "Hangout"
 msgstr "جلسة"
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/server/PinnedRows.tsx
@@ -7365,6 +7405,7 @@ msgstr "مخفي"
 msgid "Hidden from everyone except the roles you let in below. Its name stays visible to people who can see a channel inside it, and to those who manage channels or permissions or read the audit log."
 msgstr "مخفية عن الجميع ما عدا الأدوار التي تسمح لها أدناه. يبقى اسمها ظاهرًا لمن يرى قناة بداخلها، ولمن يدير القنوات أو الصلاحيات أو يقرأ سجل التدقيق."
 
+#: src/chat/IgnoredRow.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "Hide"
 msgstr "إخفاء"
@@ -7553,9 +7594,14 @@ msgstr "إذا أرسلت رسائل كثيرة"
 #: src/app/(app)/friends.tsx
 #: src/chat/SystemLine.tsx
 #: src/ui/profile/ProfileView.tsx
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "Ignore"
 msgstr "تجاهل"
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "Ignored"
+msgstr "المتجاهَلون"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -8634,6 +8680,7 @@ msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0}
 #: src/app/(app)/oauth2/authorize.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -9589,6 +9636,10 @@ msgstr "الأكثر لعبًا"
 msgid "Most played games"
 msgstr "الألعاب الأكثر لعبًا"
 
+#: src/chat/rich/PollCard.tsx
+msgid "Most votes"
+msgstr "الأكثر أصواتاً"
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Motion is reduced, so the preview shows a short fade."
 msgstr "الحركة مقلَّلة، لذا تعرض المعاينة تلاشيًا قصيرًا."
@@ -9652,6 +9703,10 @@ msgstr "نقل للأعلى"
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
 msgstr "نقل الجناح"
+
+#: src/auth/errorText.ts
+msgid "Multi-factor authentication is already enabled for this account."
+msgstr "المصادقة متعددة العوامل مفعّلة بالفعل لهذا الحساب."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -11209,6 +11264,10 @@ msgstr "افتح الإعدادات"
 msgid "Open Steam profile"
 msgstr "فتح الملف الشخصي في Steam"
 
+#: src/voice/ui/CallChatSheet.tsx
+msgid "Open the channel"
+msgstr "فتح القناة"
+
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/InCall.tsx
 msgid "Open the chat"
@@ -12029,6 +12088,10 @@ msgstr "يرجى اختيار طريقة لتأكيد طلبك."
 msgid "Please wait…"
 msgstr "يرجى الانتظار…"
 
+#: src/auth/errorText.ts
+msgid "Plugins aren't available on Zrzur right now."
+msgstr "الإضافات غير متاحة في زرزور حاليًا."
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Pop"
 msgstr "قفزة"
@@ -12168,6 +12231,7 @@ msgstr "الحساب الخاص"
 msgid "Private category"
 msgstr "فئة خاصة"
 
+#: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -13439,6 +13503,10 @@ msgid "Room between cards and inside them."
 msgstr "المسافة بين البطاقات وداخلها."
 
 #: src/voice/ui/InCall.tsx
+msgid "Room chat"
+msgstr "دردشة الغرفة"
+
+#: src/voice/ui/InCall.tsx
 msgid "Room controls"
 msgstr "التحكم بالغرفة"
 
@@ -13453,6 +13521,10 @@ msgstr "اسم الغرفة"
 #: src/ui/settings/server/Channels.tsx
 msgid "Room size of {channelName}"
 msgstr "حجم غرفة {channelName}"
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "Rooms made here use the same chat."
+msgstr "الغرف التي تُنشأ هنا تستخدم الدردشة نفسها."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Rose"
@@ -14527,6 +14599,7 @@ msgstr "أصوات قصيرة يشغلها الأعضاء في المكالما�
 msgid "Short vibrations when you switch tabs, flip a switch, swipe a row, open a menu or send a message. Kept on this device."
 msgstr "اهتزازات قصيرة عند تبديل التبويبات أو تشغيل مفتاح أو سحب صف أو فتح قائمة أو إرسال رسالة. يُحفظ على هذا الجهاز."
 
+#: src/chat/IgnoredRow.tsx
 #: src/chat/rich/media.tsx
 #: src/ui/shield/ShieldedMedia.tsx
 msgid "Show"
@@ -15152,6 +15225,10 @@ msgstr "ابدأ"
 msgid "Start a call"
 msgstr "بدء مكالمة"
 
+#: src/ui/settings/permissions.ts
+msgid "Start a poll for others to vote on"
+msgstr "بدء استطلاع يصوّت عليه الآخرون"
+
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Start a thread"
 msgstr "بدء خيط"
@@ -15270,6 +15347,7 @@ msgstr "ثابت"
 msgid "Steam account"
 msgstr "حساب Steam"
 
+#: src/auth/errorText.ts
 #: src/ui/settings/user/Connections.tsx
 msgid "Steam can't be linked on this server yet."
 msgstr "لا يمكن ربط Steam على هذا السيرفر بعد."
@@ -15315,6 +15393,11 @@ msgstr "أوقف البوت"
 #: src/voice/ui/CallControls.tsx
 msgid "Stop camera"
 msgstr "إيقاف الكاميرا"
+
+#: src/ui/profile/UserMenu.tsx
+#: src/ui/settings/user/Privacy.tsx
+msgid "Stop ignoring"
+msgstr "إلغاء التجاهل"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stop mass deletions"
@@ -15713,9 +15796,7 @@ msgstr "نصية"
 msgid "Text channel"
 msgstr "قناة نصية"
 
-#: src/ui/app/ServerPanel.tsx
 #: src/ui/settings/server/Channels.tsx
-#: src/voice/ui/InCall.tsx
 msgid "Text channels"
 msgstr "القنوات النصية"
 
@@ -15742,6 +15823,10 @@ msgstr "شكرًا! تم إرسال بلاغك وسيراجعه الفريق."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Thanks. Your report was sent to Zrzur Trust & Safety."
 msgstr "شكرًا. تم إرسال بلاغك إلى فريق الثقة والأمان في زرزور."
+
+#: src/auth/errorText.ts
+msgid "That action had no effect."
+msgstr "لم يكن لهذا الإجراء أي تأثير."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "That change wasn't saved. Check it and try again."
@@ -15900,6 +15985,14 @@ msgstr "تُحذف صلاحيات القناة الخاصة بالجميع وب�
 #: src/ui/settings/server/Channels.tsx
 msgid "The channels and their categories."
 msgstr "القنوات وفئاتها."
+
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "The chat everyone in the call sees: in Zrzur Voice and beside the room here. Pick a text channel to share one chat between several rooms."
+msgstr "الدردشة التي يراها كل من في المكالمة: في Zrzur Voice وبجانب الغرفة هنا. اختر قناة نصية لتشترك عدة غرف في دردشة واحدة."
+
+#: src/voice/ui/CallChatSheet.tsx
+msgid "The chat linked to this room can't be shown to you. These are the room's own messages."
+msgstr "لا يمكن أن تُعرض لك الدردشة المرتبطة بهذه الغرفة. هذه رسائل الغرفة نفسها."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The code was not found yet. DNS changes can take a while; try again later."
@@ -16230,6 +16323,14 @@ msgstr "الإيموجي الخاصة بالسيرفر."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "هدف السيرفر غير واضح مما اطّلع عليه الفريق."
 
+#: src/auth/errorText.ts
+msgid "The sound library isn't ready yet. Try again in a minute."
+msgstr "مكتبة الأصوات ليست جاهزة بعد. حاول مجددًا بعد دقيقة."
+
+#: src/auth/errorText.ts
+msgid "The soundboard has {max} sounds already. Remove one first."
+msgstr "بلغ عدد الأصوات في لوحة الأصوات الحد الأقصى ({max}). أزل صوتًا أولًا."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "The soundboard is full. Remove a sound to add another."
 msgstr "لوحة الأصوات ممتلئة. احذف صوتًا لإضافة آخر."
@@ -16237,6 +16338,10 @@ msgstr "لوحة الأصوات ممتلئة. احذف صوتًا لإضافة �
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "The sounds could not load. Close them and open them again."
 msgstr "تعذّر تحميل الأصوات. أغلقها ثم افتحها مرة أخرى."
+
+#: src/auth/errorText.ts
+msgid "The stage has {max} speakers already. Send one back to the listeners first."
+msgstr "بلغ عدد المتحدثين على المنصة الحد الأقصى ({max}). أعد أحدهم إلى المستمعين أولًا."
 
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
@@ -16434,6 +16539,10 @@ msgstr "هذا البوت غير متاح في هذه القناة."
 msgid "This bot is not verified by Zrzur."
 msgstr "هذا البوت غير موثّق من زرزور."
 
+#: src/auth/errorText.ts
+msgid "This bot is private and can only be added by the creator."
+msgstr "هذا البوت خاص، ولا يستطيع إضافته إلا من أنشأه."
+
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "هذا البوت غير موجود في الاستكشاف."
@@ -16457,6 +16566,10 @@ msgstr "هذه الفئة لم تعد موجودة."
 #: src/ui/search/SearchFilters.tsx
 msgid "This channel"
 msgstr "هذه القناة"
+
+#: src/auth/errorText.ts
+msgid "This channel has as many webhooks as it can have ({max}). Delete one first."
+msgstr "بلغت هذه القناة الحد الأقصى من الويب هوك ({max}). احذف واحدًا أولًا."
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "This channel is about..."
@@ -16506,10 +16619,15 @@ msgstr "يبقى هذا الجهاز مسجَّل الدخول."
 msgid "This email address can't be used."
 msgstr "لا يمكن استخدام عنوان البريد هذا."
 
+#: src/auth/errorText.ts
+msgid "This event can't be saved like this. Check the fields and try again."
+msgstr "لا يمكن حفظ الفعالية بهذا الشكل. راجع الحقول وحاول مجددًا."
+
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
 msgstr "لا قائمة انتظار لهذه الفعالية."
 
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 msgid "This event is not there any more, or you can't see where it takes place."
 msgstr "لم تعد هذه الفعالية موجودة، أو لا يمكنك رؤية مكان إقامتها."
@@ -16519,9 +16637,18 @@ msgstr "لم تعد هذه الفعالية موجودة، أو لا يمكنك 
 msgid "This event is over"
 msgstr "انتهت هذه الفعالية"
 
+#: src/auth/errorText.ts
+msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
+msgstr "هذه الفعالية خاصة. اكتب سبب حاجتك إلى قائمة أشخاصها؛ يُسجَّل اطّلاعك في سجل التدقيق."
+
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "This event was called off."
 msgstr "أُلغيت هذه الفعالية."
+
+#: src/auth/errorText.ts
+msgid "This feature is currently disabled."
+msgstr "هذه الميزة معطّلة حاليًا."
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This field takes at most {max} files."
@@ -16539,9 +16666,21 @@ msgstr "تعذّر تشغيل هذا الملف. تحقّق من اتصالك ث
 msgid "This file is too big. Sounds can be up to {kb} KB."
 msgstr "هذا الملف كبير جدًا. يصل حجم الأصوات إلى {kb} ك.ب."
 
+#: src/auth/errorText.ts
+msgid "This file type is not allowed."
+msgstr "نوع الملف هذا غير مسموح به."
+
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This form has expired."
 msgstr "انتهت صلاحية هذا النموذج."
+
+#: src/auth/errorText.ts
+msgid "This group is too large, you can have up to {max} users."
+msgstr "هذه المجموعة كبيرة جدًا، الحد الأقصى {max} مستخدم."
+
+#: src/auth/errorText.ts
+msgid "This has already been sent."
+msgstr "أُرسل هذا بالفعل."
 
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
@@ -16650,6 +16789,14 @@ msgstr "هذا الرابط لم يعد يعمل"
 msgid "This list couldn't be loaded"
 msgstr "تعذّر تحميل هذه القائمة"
 
+#: src/auth/errorText.ts
+msgid "This message is already pinned."
+msgstr "هذه الرسالة مثبتة بالفعل."
+
+#: src/auth/errorText.ts
+msgid "This message is empty and has not been sent."
+msgstr "هذه الرسالة فارغة ولم تُرسل."
+
 #: src/ui/inbox/InboxEntry.tsx
 msgid "This message is no longer available."
 msgstr "هذه الرسالة لم تعد متاحة."
@@ -16708,6 +16855,18 @@ msgstr "هذه الغرفة مقفلة. يستطيع صاحبها أن يسمح 
 msgid "This room is yours while you are in it. It is removed when everyone has left."
 msgstr "هذه الغرفة لك ما دمت فيها. تُحذف عندما يغادرها الجميع."
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "This room's messages"
+msgstr "رسائل هذه الغرفة"
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} event drafts. Publish or delete one first."
+msgstr "في هذا السيرفر {max} مسودة فعالية بالفعل. انشر واحدة أو احذفها أولًا."
+
+#: src/auth/errorText.ts
+msgid "This server already has {max} upcoming events. Cancel or delete one first."
+msgstr "في هذا السيرفر {max} فعالية قادمة بالفعل. ألغِ إحداها أو احذفها أولًا."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This server already has channels or roles. Copy the setup into a new server."
 msgstr "في هذا السيرفر قنوات أو أدوار بالفعل. انسخ الإعداد إلى سيرفر جديد."
@@ -16727,6 +16886,10 @@ msgstr "في هذا السيرفر {limit} فئة بالفعل، وهو الحد
 #: src/auth/errorText.ts
 msgid "This server has {limit} invite links already. Delete an old one first."
 msgstr "في هذا السيرفر {limit} رابط دعوة بالفعل. احذف رابطاً قديماً أولاً."
+
+#: src/auth/errorText.ts
+msgid "This server has as many webhooks as it can have ({max}). Delete one first."
+msgstr "بلغ هذا السيرفر الحد الأقصى من الويب هوك ({max}). احذف واحدًا أولًا."
 
 #: src/ui/app/ServerPanel.tsx
 msgid "This server has no channels yet"
@@ -16797,6 +16960,10 @@ msgstr "هذا الموقع لا يستخدم اتصالًا آمنًا (بدو�
 msgid "This sound couldn't be played. Check your output device."
 msgstr "تعذّر تشغيل هذا الصوت. تحقق من جهاز الإخراج."
 
+#: src/auth/errorText.ts
+msgid "This sound is on the soundboard already."
+msgstr "هذا الصوت موجود في لوحة الأصوات مسبقًا."
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "This sound is too long. Sounds can be up to {max} seconds."
 msgstr "هذا الصوت طويل جدًا. يمكن أن تصل الأصوات إلى {max} ثانية."
@@ -16857,6 +17024,10 @@ msgstr "هذا يربط حساب {name} بحساب زرزور الخاص بك."
 msgid "this ties your Steam account to your Zrzur account. The unlock days show when you played."
 msgstr "هذا يربط حسابك على Steam بحسابك في زرزور. أيام تحقيق الإنجازات تُظهر متى كنت تلعب."
 
+#: src/auth/errorText.ts
+msgid "This user has blocked you."
+msgstr "حجبك هذا المستخدم."
+
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
 msgstr "هذا المستخدم ليس عضوًا في السيرفر، وقد يكون محظورًا بالفعل"
@@ -16902,6 +17073,10 @@ msgstr "الخيوط"
 #: src/ui/settings/server/Overview.tsx
 msgid "Threads and forums"
 msgstr "الخيوط والمنتديات"
+
+#: src/auth/errorText.ts
+msgid "Threads are off in this server. Existing ones can only be read."
+msgstr "الخيوط متوقفة في هذا السيرفر. يمكن قراءة الخيوط الموجودة فقط."
 
 #: src/ui/threads/ThreadScreen.tsx
 msgid "Threads are off in this server. This thread can only be read."
@@ -17273,6 +17448,10 @@ msgstr "Twitch وGitHub وBattle.net علامات تجارية لأصحابها.
 #: src/ui/settings/user/Appearance.tsx
 msgid "Twitter emoji"
 msgstr "إيموجي تويتر"
+
+#: src/chat/rich/PollCreateSheet.tsx
+msgid "Two answers say the same thing."
+msgstr "هناك إجابتان متطابقتان."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Two people on the team approve. Permanent."
@@ -17939,6 +18118,10 @@ msgstr "عرض القناة"
 msgid "View channels"
 msgstr "عرض القنوات"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "View event"
+msgstr "عرض الفعالية"
+
 #: src/ui/profile/ProfileCard.tsx
 #: src/ui/profile/ProfileView.tsx
 msgid "View full profile"
@@ -18028,10 +18211,6 @@ msgstr "قناة صوتية"
 #: src/ui/settings/channel/ChannelSettings.tsx
 msgid "Voice channel settings"
 msgstr "إعدادات القناة الصوتية"
-
-#: src/ui/app/ServerPanel.tsx
-msgid "Voice channels"
-msgstr "القنوات الصوتية"
 
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
@@ -18349,6 +18528,10 @@ msgstr "الويب هوك"
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Webhooks are switched off here."
 msgstr "الويب هوك مُعطَّل هنا."
+
+#: src/auth/errorText.ts
+msgid "Webhooks in a forum post into a thread, so name one when sending."
+msgstr "تنشر الويب هوك في المنتدى داخل موضوع، فحدّد موضوعًا عند الإرسال."
 
 #: src/ui/events/EventCalendar.tsx
 msgctxt "calendar"
@@ -18891,7 +19074,6 @@ msgid "Without an end time it ends 12 hours after it starts, or when a manager e
 msgstr "دون وقت انتهاء، تنتهي الفعالية بعد 12 ساعة من بدئها أو حين ينهيها أحد المشرفين."
 
 #: src/ui/settings/server/ChannelOrder.tsx
-#: src/ui/settings/server/Channels.tsx
 msgid "Without category"
 msgstr "بلا فئة"
 
@@ -19062,6 +19244,10 @@ msgstr "أنت تدير غرفة {0}."
 msgid "You are not allowed to do this."
 msgstr "لا تملك صلاحية القيام بهذا."
 
+#: src/ui/settings/user/Privacy.tsx
+msgid "You are not ignoring anyone."
+msgstr "لا تتجاهل أحدًا."
+
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
 msgstr "لا تشارك في أي فعالية بعد"
@@ -19194,14 +19380,28 @@ msgstr "لم يعد بإمكانك فتح هذه القناة."
 msgid "You can't report yourself or your own content."
 msgstr "لا يمكنك الإبلاغ عن نفسك أو عن محتواك."
 
+#: src/auth/errorText.ts
+msgid "You can't start polls in this channel."
+msgstr "لا يمكنك بدء استطلاعات في هذه القناة."
+
+#: src/auth/errorText.ts
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
 msgstr "لا يمكنك بدء منشورات في هذا المنتدى."
+
+#: src/auth/errorText.ts
+msgid "You can't start threads in this channel."
+msgstr "لا يمكنك بدء خيوط في هذه القناة."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You can't use Zrzur for a while."
 msgstr "لا يمكنك استخدام زرزور لفترة."
 
+#: src/chat/rich/PollCard.tsx
+msgid "You can't vote in this channel"
+msgstr "لا يمكنك التصويت في هذه القناة"
+
+#: src/auth/errorText.ts
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
 msgstr "لا يمكنك الكتابة في هذا الخيط."
@@ -19209,6 +19409,26 @@ msgstr "لا يمكنك الكتابة في هذا الخيط."
 #: src/auth/errorText.ts
 msgid "You cannot give yourself missing permissions."
 msgstr "لا يمكنك منح نفسك صلاحيات لا تملكها."
+
+#: src/auth/errorText.ts
+msgid "You cannot join this call."
+msgstr "لا يمكنك الانضمام إلى هذه المكالمة."
+
+#: src/auth/errorText.ts
+msgid "You cannot remove yourself."
+msgstr "لا يمكنك إزالة نفسك."
+
+#: src/auth/errorText.ts
+msgid "You cannot report yourself."
+msgstr "لا يمكنك الإبلاغ عن نفسك."
+
+#: src/auth/errorText.ts
+msgid "You cannot timeout yourself."
+msgstr "لا يمكنك إيقاف نفسك مؤقتًا."
+
+#: src/auth/errorText.ts
+msgid "You changed your username twice today. Try again tomorrow."
+msgstr "غيّرت اسم المستخدم مرتين اليوم. حاول مجددًا غدًا."
 
 #. placeholder {0}: display ?? ""
 #: src/chat/ChatOverlays.tsx
@@ -19238,6 +19458,10 @@ msgstr "ليست لديك الصلاحية."
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
 msgstr "لا تدير أي سيرفر يمكن إضافته إليه."
+
+#: src/ui/settings/user/Privacy.tsx
+msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
+msgstr "لا تصلك إشعارات أو تنبيهات أو مكالمات ممن تتجاهلهم، وتبقى رسائلهم مطويّة. لا يُبلَّغون بذلك، ويظل بإمكانهم مراسلتك."
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
@@ -19278,6 +19502,10 @@ msgstr "لديك عدة مخالفات حديثة."
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
 msgstr "لديك هذا الدور. اختره مرة أخرى لإزالته."
+
+#: src/auth/errorText.ts
+msgid "You have this user blocked."
+msgstr "لقد حجبت هذا المستخدم."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You have three open applications. Finish or withdraw one first."
@@ -19400,6 +19628,10 @@ msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "ستنضم إلى هذا السيرفر حالما يوافق عليك أحد القائمين عليه."
 
 #: src/auth/errorText.ts
+msgid "You're already part of this group."
+msgstr "أنت عضو في هذه المجموعة بالفعل."
+
+#: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "أنت عضو في هذا السيرفر بالفعل."
 
@@ -19410,6 +19642,10 @@ msgstr "لست في أي سيرفر بعد"
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
 msgstr "أنت تستخدم هذا التصميم. يراه الجميع في ملفك الشخصي."
+
+#: src/auth/errorText.ts
+msgid "You've already sent a request to this user."
+msgstr "أرسلت طلبًا إلى هذا المستخدم بالفعل."
 
 #: src/ui/auth/InviteBanner.tsx
 msgid "You've been invited to join"
@@ -19431,9 +19667,17 @@ msgstr "أنشأت {max} سيرفرات هذا الأسبوع، وهذا أقص�
 msgid "You've made {max} servers today, the most for one day. Try again tomorrow."
 msgstr "أنشأت {max} سيرفرات اليوم، وهذا أقصى حد في اليوم. جرّب مرة أخرى غدًا."
 
+#: src/auth/errorText.ts
+msgid "You've reached your personal bot limit."
+msgstr "وصلت إلى الحد الأقصى لعدد بوتاتك."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
 msgstr "أرسلت بلاغات كثيرة اليوم. حاول مجددًا غدًا، أو اختر سببًا عاجلًا إذا كان أحد في خطر."
+
+#: src/auth/errorText.ts
+msgid "You've sent too many friend requests, the maximum is {max}"
+msgstr "أرسلت طلبات صداقة كثيرة جدًا، الحد الأقصى {max}"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Youngest account allowed, in days"
@@ -19637,6 +19881,10 @@ msgstr "إطلالتك"
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
 msgstr "رسالتك"
+
+#: src/auth/errorText.ts
+msgid "Your message is too long, please remove some characters and try again."
+msgstr "رسالتك طويلة جدًا، احذف بعض الأحرف ثم حاول مجددًا."
 
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."

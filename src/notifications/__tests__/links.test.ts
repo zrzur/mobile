@@ -128,3 +128,21 @@ describe("pushTarget", () => {
     expect(pushTarget(null)).toBeUndefined();
   });
 });
+
+describe("event links (26.4.0)", () => {
+  it("opens short /e/ links from zrzur.cc", () => {
+    const link = parseDeepLink("https://zrzur.cc/e/game-night-k7m2p9qx");
+    expect(link).toEqual({ kind: "event", path: "game-night-k7m2p9qx" });
+    expect(linkHref(link!)).toBe("/e/game-night-k7m2p9qx");
+  });
+
+  it("opens an event's address on its page", () => {
+    const E = "01HEVENT00000000000000000D";
+    const link = parseDeepLink(`https://app.zrzur.com/server/${S}/events/${E}`);
+    expect(link).toEqual({ kind: "server-event", serverId: S, eventId: E });
+    expect(linkHref(link!)).toBe(`/event/${E}?server=${S}`);
+    expect(needsAccount(link!)).toBe(true);
+    // the events page of a server stays the server
+    expect(parseDeepLink(`https://app.zrzur.com/server/${S}/events`)).toEqual({ kind: "server", serverId: S });
+  });
+});
