@@ -3052,8 +3052,8 @@
     },
     {
       "path": "src/ui/designs/Feather.tsx",
-      "sha256": "bb12b41c5df95f13b1e967ee53909d009c6c60705e75700dbfeecaa636fa4a28",
-      "bytes": 3278,
+      "sha256": "8e9e676285c64e7b0f876300d9edc8c7e337172d56944967448fec77e08b10d1",
+      "bytes": 1598,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4390,8 +4390,8 @@
     },
     {
       "path": "src/ui/profile/parts.tsx",
-      "sha256": "7cd5a4bbabd4f4041448513f3c9c8b45c019bb539c7312d11e1b2b50d287ef24",
-      "bytes": 14065,
+      "sha256": "ce8d8a6bca0fe59ee167c79258c5dbcd1183f2f91b06a344422bd89fc33c6b40",
+      "bytes": 14208,
       "category": "product-source-or-build-manifest"
     },
     {
