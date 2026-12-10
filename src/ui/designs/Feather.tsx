@@ -5,6 +5,8 @@
  */
 import Svg, { Path } from "react-native-svg";
 
+import { BadgeMark } from "@/ui/profile/parts";
+
 import { iconSize } from "@/theme/tokens";
 
 /** the notches cut into the vane: a shade of black over the colour (web --z-feather-cut) */
@@ -27,4 +29,14 @@ export function Feather({ color, size = iconSize.lg }: { color: string; size?: n
       <Path d="M3.4 20.6 15.8 8.2" fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" opacity={0.95} />
     </Svg>
   );
+}
+
+/**
+ * The Feather in colour, as on the web (GoldFeather): our own drawn gold
+ * feather (the Plus badge `plus_24m`), the currency that raises servers and
+ * teams (owner, 2026-12-10: our ready-made feathers, not a lightning bolt).
+ * Cropped to the feather so it fills its box.
+ */
+export function GoldFeather({ size = iconSize.lg }: { size?: number; id?: string }) {
+  return <BadgeMark id="plus_24m" size={size} crop />;
 }

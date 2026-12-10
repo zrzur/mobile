@@ -452,15 +452,16 @@ const NO_FILTERS = (body: string) =>
  * A badge's art: the approved enamel pins (web BadgeGlyph, badge art v2).
  * An id this build has no art for draws its two colours round a medal.
  */
-export function BadgeMark({ id, size = 20 }: { id: string; size?: number }) {
+/** `crop`: fit the drawing itself to the box (the art leaves room around it) */
+export function BadgeMark({ id, size = 20, crop = false }: { id: string; size?: number; crop?: boolean }) {
   const { palette } = useTheme();
   const uid = `zb${useId().replace(/[^A-Za-z0-9]/g, "")}`;
   const body = BADGE_ART[id];
   const xml = useMemo(() => {
     if (!body) return null;
     const art = body.replaceAll("{{ID}}", uid);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" overflow="visible">${Platform.OS === "web" ? art : NO_FILTERS(art)}</svg>`;
-  }, [body, uid]);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${crop ? "7 5 35 35" : "0 0 48 48"}" overflow="visible">${Platform.OS === "web" ? art : NO_FILTERS(art)}</svg>`;
+  }, [body, uid, crop]);
   if (xml)
     return (
       <View

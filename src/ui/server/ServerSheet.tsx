@@ -1,4 +1,5 @@
 import { plural } from "@lingui/core/macro";
+import { GoldFeather } from "@/ui/designs/Feather";
 import { ServerBadges } from "./ServerBadges";
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
@@ -242,7 +243,7 @@ export function ServerSheet({ serverId, visible, onClose }: { serverId: string; 
       ) : null}
       {grant.item ? (
         <RowGroup>
-          <GroupRow first icon="lightning" label={t`Give Wings`} testID="server-give-feather" onPress={() => save(() => grant.place(serverId))} />
+          <GroupRow first leading={<GoldFeather size={20} id="giveFeather" />} label={t`Give Wings`} testID="server-give-feather" onPress={() => save(() => grant.place(serverId))} />
         </RowGroup>
       ) : null}
       <RowGroup>

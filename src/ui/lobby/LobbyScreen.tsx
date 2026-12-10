@@ -21,6 +21,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { ScreenHeader } from "@/ui/app/parts";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
+import { GoldFeather } from "@/ui/designs/Feather";
 import { Icon, type IconName } from "@/ui/Icon";
 import { useNow } from "@/ui/events/useNow";
 import { isRTL } from "@/ui/kit/direction";
@@ -702,7 +703,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
               {/* Wings is a subscription, kept to the website (owner, 2026-12-02) */}
               {SUBSCRIPTIONS_ON_PHONE && snap.wings ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Icon name="lightning" size="md" color={palette.warningText} />
+                  <GoldFeather size={16} id="lobbyFeather" />
                   <AText variant="small" weight="medium" color={palette.warningText}>
                     {t`Wings level ${snap.wings}`}
                   </AText>
