@@ -39,7 +39,15 @@ import { Avatar } from "@/ui/Avatar";
 import { DEFAULT_AVATARS } from "@/ui/defaultAvatars.generated";
 import { defaultAvatarIndex } from "@/ui/defaultAvatar";
 import { useCdn } from "@/ui/invite/media";
-import { AText, Button, EmptyState, type IconName, NoteBox, PressScale, Skeleton } from "@/ui/kit";
+import {
+  AText,
+  Button,
+  EmptyState,
+  type IconName,
+  NoteBox,
+  PressScale,
+  Skeleton,
+} from "@/ui/kit";
 import { Gradient } from "@/ui/profile/parts";
 import { FrameArt, useFrameUrl } from "@/ui/profile/ProfileFrame";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
@@ -232,6 +240,8 @@ export function Decorated({
       {children}
       {still && still !== art ? (
         <Image
+          // a fresh view per file: a recycled row kept the last one's art
+          key={still}
           source={{ uri: still }}
           accessibilityIgnoresInvertColors
           cachePolicy="memory-disk"
@@ -243,6 +253,7 @@ export function Decorated({
       ) : null}
       {art ? (
         <Image
+          key={art}
           source={{ uri: art }}
           accessibilityIgnoresInvertColors
           cachePolicy="memory-disk"
@@ -317,7 +328,12 @@ export function InkName({
   gradient?: string[];
   containerStyle?: StyleProp<ViewStyle>;
 }) {
-  const front = gradient && gradient.length >= 2 ? <GradientText colours={gradient} {...props} style={style} /> : <AText {...props} style={style} />;
+  const front =
+    gradient && gradient.length >= 2 ? (
+      <GradientText colours={gradient} {...props} style={style} />
+    ) : (
+      <AText {...props} style={style} />
+    );
   if (!under) return front;
   return (
     <View style={containerStyle ?? { flexShrink: 1, minWidth: 0 }}>
@@ -338,21 +354,39 @@ export function InkName({
 }
 
 /** The masked view's class typings predate React 19's; it takes these props */
-const MaskedView = MaskedViewBase as unknown as React.ComponentType<{ style?: StyleProp<ViewStyle>; maskElement: React.ReactElement; children?: React.ReactNode }>;
+const MaskedView = MaskedViewBase as unknown as React.ComponentType<{
+  style?: StyleProp<ViewStyle>;
+  maskElement: React.ReactElement;
+  children?: React.ReactNode;
+}>;
 
 /**
  * Text painted with a left-to-right gradient (web: a name's colours with
  * background-clip: text). The letters are a mask over the colours; a clear
  * copy under the mask gives the size and takes the touches.
  */
-export function GradientText({ colours, style, children, ...props }: React.ComponentProps<typeof AText> & { colours: string[] }) {
+export function GradientText({
+  colours,
+  style,
+  children,
+  ...props
+}: React.ComponentProps<typeof AText> & { colours: string[] }) {
   const id = `ink${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const rtl = I18nManager.isRTL;
   return (
     <MaskedView
       style={{ flexShrink: 1, minWidth: 0 }}
       maskElement={
-        <AText {...props} onPress={undefined} onLongPress={undefined} testID={undefined} style={[style, { textShadowRadius: 0, textShadowColor: "transparent" }]}>
+        <AText
+          {...props}
+          onPress={undefined}
+          onLongPress={undefined}
+          testID={undefined}
+          style={[
+            style,
+            { textShadowRadius: 0, textShadowColor: "transparent" },
+          ]}
+        >
           {children}
         </AText>
       }
@@ -360,11 +394,27 @@ export function GradientText({ colours, style, children, ...props }: React.Compo
       <AText {...props} style={[style, { opacity: 0 }]}>
         {children}
       </AText>
-      <Svg style={StyleSheet.absoluteFill} pointerEvents="none" width="100%" height="100%" preserveAspectRatio="none">
+      <Svg
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+        width="100%"
+        height="100%"
+        preserveAspectRatio="none"
+      >
         <Defs>
-          <LinearGradient id={id} x1={rtl ? "1" : "0"} y1="0" x2={rtl ? "0" : "1"} y2="0">
+          <LinearGradient
+            id={id}
+            x1={rtl ? "1" : "0"}
+            y1="0"
+            x2={rtl ? "0" : "1"}
+            y2="0"
+          >
             {colours.map((c, i) => (
-              <Stop key={i} offset={colours.length === 1 ? 0 : i / (colours.length - 1)} stopColor={c} />
+              <Stop
+                key={i}
+                offset={colours.length === 1 ? 0 : i / (colours.length - 1)}
+                stopColor={c}
+              />
             ))}
           </LinearGradient>
         </Defs>
@@ -379,7 +429,14 @@ export function GradientText({ colours, style, children, ...props }: React.Compo
  * padding inside): the text lands on the same place and the wide glow is
  * not cut at the edge of the name's box (web nameRoom).
  */
-const UNDER_LAYER = { position: "absolute", top: -8, bottom: -8, start: -8, end: -8, padding: 8 } as const;
+const UNDER_LAYER = {
+  position: "absolute",
+  top: -8,
+  bottom: -8,
+  start: -8,
+  end: -8,
+  padding: 8,
+} as const;
 
 /**
  * A display name in a style's font, colour and effect (web nameStyle). The
@@ -426,7 +483,10 @@ export function StyledName({
       weight={weight}
       color={ink.color}
       numberOfLines={numberOfLines}
-      style={[nameFontStyle(shown?.name_font), ink.effect ?? (shadow ? TEXT_SHADOW : null)]}
+      style={[
+        nameFontStyle(shown?.name_font),
+        ink.effect ?? (shadow ? TEXT_SHADOW : null),
+      ]}
     >
       {text}
     </InkName>
@@ -534,6 +594,7 @@ export function MemberRow({
         source={{ uri: plate }}
         contentFit="fill"
         cachePolicy="memory-disk"
+        key={plate}
         recyclingKey={plate}
         style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
         accessibilityIgnoresInvertColors
@@ -734,6 +795,7 @@ export function StyleCard({
               source={{ uri: plate }}
               contentFit="fill"
               cachePolicy="memory-disk"
+              key={plate}
               recyclingKey={plate}
               style={[StyleSheet.absoluteFill, PLATE_MIRROR]}
               accessibilityIgnoresInvertColors
@@ -742,7 +804,11 @@ export function StyleCard({
               pointerEvents="none"
               style={[
                 StyleSheet.absoluteFill,
-                { borderRadius: radius.row, borderWidth: 1, borderColor: ART.edge },
+                {
+                  borderRadius: radius.row,
+                  borderWidth: 1,
+                  borderColor: ART.edge,
+                },
               ]}
             />
             <Face
@@ -915,7 +981,11 @@ export function LoadError({ onRetry }: { onRetry?: () => void }) {
   const { t } = useLingui();
   return (
     <View testID="designs-load-error" style={{ paddingVertical: 16 }}>
-      <NoteBox testID="designs" title={t`Designs couldn't be loaded`} onRetry={onRetry}>
+      <NoteBox
+        testID="designs"
+        title={t`Designs couldn't be loaded`}
+        onRetry={onRetry}
+      >
         {t`Check your connection and try again in a moment.`}
       </NoteBox>
     </View>

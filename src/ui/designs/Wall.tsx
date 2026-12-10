@@ -288,12 +288,7 @@ function Caption({ tile, onOpen, onDesign }: { tile: Tile } & WallActions) {
         {tile.name}
       </AText>
       {tile.maker ? (
-        <AText
-          autoDir
-          variant="caption"
-          color={ART.inkMuted}
-          numberOfLines={1}
-        >
+        <AText autoDir variant="caption" color={ART.inkMuted} numberOfLines={1}>
           <Trans>
             by{" "}
             <AText variant="caption" color={ART.inkMuted}>
@@ -474,7 +469,10 @@ function TileArt({
       return (
         <View style={{ width: "100%" }}>
           {width && you ? (
-            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+            <WornProfile
+              style={{ ...(me?.style ?? {}), ...wear }}
+              width={width}
+            />
           ) : (
             <StyleCard style={wear} person={tile.person} compact />
           )}
@@ -508,7 +506,10 @@ function TileArt({
       if (width && you && !tile.sample)
         return (
           <View style={{ width: "100%" }}>
-            <WornProfile style={{ ...(me?.style ?? {}), ...wear }} width={width} />
+            <WornProfile
+              style={{ ...(me?.style ?? {}), ...wear }}
+              width={width}
+            />
           </View>
         );
       return (
@@ -563,6 +564,7 @@ function EffectStill({ tile }: { tile: Tile }) {
         source={{ uri: still }}
         contentFit="cover"
         cachePolicy="memory-disk"
+        key={still}
         recyclingKey={still}
         style={{ width: "100%", height: "100%" }}
         accessibilityIgnoresInvertColors
@@ -636,64 +638,64 @@ function PaintBand({ fill }: { fill?: boolean }) {
   const { palette } = useTheme();
   const tryOn = useTryOn();
   const stripes = THEME_PRESETS.map((preset) => {
-          const wear = { theme: [...preset.colours] };
-          const on = tryOn.wearing(wear);
-          return (
-            <Pressable
-              key={preset.id}
-              testID={`design-paint-${preset.id}`}
-              accessibilityRole="button"
-              accessibilityLabel={labels.theme(preset.id)}
-              accessibilityState={{ selected: on }}
-              aria-pressed={on}
-              onPress={() => tryOn.toggle(wear, labels.theme(preset.id))}
-              style={{
-                ...(fill
-                  ? { flex: on ? 3 : 1, minWidth: 0 }
-                  : { width: on ? 136 : 72 }),
-                alignItems: "center",
-                justifyContent: "flex-end",
-                paddingBottom: 8,
-              }}
+    const wear = { theme: [...preset.colours] };
+    const on = tryOn.wearing(wear);
+    return (
+      <Pressable
+        key={preset.id}
+        testID={`design-paint-${preset.id}`}
+        accessibilityRole="button"
+        accessibilityLabel={labels.theme(preset.id)}
+        accessibilityState={{ selected: on }}
+        aria-pressed={on}
+        onPress={() => tryOn.toggle(wear, labels.theme(preset.id))}
+        style={{
+          ...(fill
+            ? { flex: on ? 3 : 1, minWidth: 0 }
+            : { width: on ? 136 : 72 }),
+          alignItems: "center",
+          justifyContent: "flex-end",
+          paddingBottom: 8,
+        }}
+      >
+        <Gradient from={preset.colours[0]} to={preset.colours[1]} />
+        {on ? (
+          <View
+            style={{
+              maxWidth: "92%",
+              paddingHorizontal: 8,
+              paddingVertical: 2,
+              borderRadius: radius.sm,
+              backgroundColor: ART.ground,
+            }}
+          >
+            <AText
+              variant="captionLoose"
+              weight="semibold"
+              color={ART.ink}
+              numberOfLines={1}
             >
-              <Gradient from={preset.colours[0]} to={preset.colours[1]} />
-              {on ? (
-                <View
-                  style={{
-                    maxWidth: "92%",
-                    paddingHorizontal: 8,
-                    paddingVertical: 2,
-                    borderRadius: radius.sm,
-                    backgroundColor: ART.ground,
-                  }}
-                >
-                  <AText
-                    variant="captionLoose"
-                    weight="semibold"
-                    color={ART.ink}
-                    numberOfLines={1}
-                  >
-                    {labels.theme(preset.id)}
-                  </AText>
-                </View>
-              ) : null}
-              {on ? (
-                <View
-                  pointerEvents="none"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    bottom: 0,
-                    start: 0,
-                    end: 0,
-                    borderWidth: 4,
-                    borderColor: palette.focus,
-                  }}
-                />
-              ) : null}
-            </Pressable>
-          );
-        });
+              {labels.theme(preset.id)}
+            </AText>
+          </View>
+        ) : null}
+        {on ? (
+          <View
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              start: 0,
+              end: 0,
+              borderWidth: 4,
+              borderColor: palette.focus,
+            }}
+          />
+        ) : null}
+      </Pressable>
+    );
+  });
   return (
     <View style={{ flex: 1, borderRadius: radius.lg, overflow: "hidden" }}>
       {fill ? (
