@@ -5,7 +5,13 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
 import { isRTL } from "@/ui/kit/direction";
 
-import { MEMBER_ROW, fadeStart, fitRow, fitWhole, plateCoverStops } from "./plate";
+import {
+  MEMBER_ROW,
+  fadeStart,
+  fitRow,
+  fitWhole,
+  plateCoverStops,
+} from "./plate";
 import { usePlateDrawn } from "./plateMeasure";
 
 /**
@@ -25,7 +31,21 @@ import { usePlateDrawn } from "./plateMeasure";
  * pressed row keeps its plate, as the web keeps it over a hovered row
  * (owner, 2026-12-03); `top` places it in the row's painted box.
  */
-export function MemberPlate({ uri, ground, row = MEMBER_ROW, inset = 8, radius = 10, top = 0 }: { uri: string; ground: string; row?: number; inset?: number; radius?: number; top?: number }) {
+export function MemberPlate({
+  uri,
+  ground,
+  row = MEMBER_ROW,
+  inset = 8,
+  radius = 10,
+  top = 0,
+}: {
+  uri: string;
+  ground: string;
+  row?: number;
+  inset?: number;
+  radius?: number;
+  top?: number;
+}) {
   const rtl = isRTL();
   const id = `plate${useId().replace(/[^A-Za-z0-9]/g, "")}`;
   const drawn = usePlateDrawn(uri);
@@ -42,24 +62,63 @@ export function MemberPlate({ uri, ground, row = MEMBER_ROW, inset = 8, radius =
       importantForAccessibility="no-hide-descendants"
       // laid out as left to right and mirrored whole in right to left, art and fade together
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={{ position: "absolute", top, height: row, start: inset, end: inset, borderRadius: radius, overflow: "hidden", direction: "ltr", transform: [{ scaleX: rtl ? -1 : 1 }], opacity: width ? 1 : 0 }}
+      style={{
+        position: "absolute",
+        top,
+        height: row,
+        start: inset,
+        end: inset,
+        borderRadius: radius,
+        overflow: "hidden",
+        direction: "ltr",
+        transform: [{ scaleX: rtl ? -1 : 1 }],
+        opacity: width ? 1 : 0,
+      }}
     >
       <Image
         source={{ uri }}
+        key={uri}
         recyclingKey={uri}
         cachePolicy="memory-disk"
         contentFit="fill"
         accessibilityIgnoresInvertColors
-        style={{ position: "absolute", right: fit.end, top: fit.top, width: fit.width, height: fit.height }}
+        style={{
+          position: "absolute",
+          right: fit.end,
+          top: fit.top,
+          width: fit.width,
+          height: fit.height,
+        }}
       />
       {/* the ground before the drawing starts, then the fade from there to the middle of what is left */}
-      {from > 0 ? <View style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: from + 1, backgroundColor: ground }} /> : null}
+      {from > 0 ? (
+        <View
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            bottom: 0,
+            width: from + 1,
+            backgroundColor: ground,
+          }}
+        />
+      ) : null}
       {/* a pixel past each edge, so no column of the art peeks out beside the cover */}
-      <Svg width={Math.max(0, width - from) + 2} height={row + 2} preserveAspectRatio="none" style={{ position: "absolute", top: -1, left: from - 1 }}>
+      <Svg
+        width={Math.max(0, width - from) + 2}
+        height={row + 2}
+        preserveAspectRatio="none"
+        style={{ position: "absolute", top: -1, left: from - 1 }}
+      >
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
             {plateCoverStops(false).map((stop) => (
-              <Stop key={stop.offset} offset={stop.offset} stopColor={ground} stopOpacity={stop.opacity} />
+              <Stop
+                key={stop.offset}
+                offset={stop.offset}
+                stopColor={ground}
+                stopOpacity={stop.opacity}
+              />
             ))}
           </LinearGradient>
         </Defs>

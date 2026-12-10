@@ -3,7 +3,14 @@ import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
-import { type ReactElement, memo, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  type ReactElement,
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { View } from "react-native";
 
 import { useClient, useConnection } from "@/client/ClientProvider";
@@ -23,12 +30,25 @@ import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 
-import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
+import {
+  type ListMember,
+  type MemberListRow,
+  compareNames,
+  groupMembers,
+  statusLine,
+} from "./logic";
 import { MemberPlate } from "./MemberPlate";
 import { PlateMeasurer } from "./plateMeasure";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { customStatusEmoji, StatusText } from "./StatusText";
-import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
+import {
+  MEMBER_AVATAR,
+  MEMBER_ROW,
+  MEMBER_TITLE_ROW,
+  memberRowBox,
+  plateInk,
+  plateSource,
+} from "./plate";
 import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
 
@@ -68,17 +88,46 @@ type Person = {
  * name in role colour, status; their nameplate behind the row, fading in
  * from the start. The row is 56 px, its painted box 48.
  */
-function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
+function PersonRow({
+  p,
+  online,
+  canModerate,
+  boxed,
+  channelId,
+}: {
+  p: Person;
+  online: boolean;
+  canModerate: boolean;
+  boxed: boolean;
+  channelId?: string;
+}) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const box = memberRowBox(boxed);
-  const presenceText: Record<string, string> = { Online: t`Online`, Busy: t`Busy`, Focus: t`Focus`, Idle: t`Idle` };
+  const presenceText: Record<string, string> = {
+    Online: t`Online`,
+    Busy: t`Busy`,
+    Focus: t`Focus`,
+    Idle: t`Idle`,
+  };
   // a status of an emoji only shows the emoji alone
-  const status = p.status || (p.statusCustom ? "" : online && p.presence ? (presenceText[p.presence] ?? t`Offline`) : t`Offline`);
+  const status =
+    p.status ||
+    (p.statusCustom
+      ? ""
+      : online && p.presence
+        ? (presenceText[p.presence] ?? t`Offline`)
+        : t`Offline`);
   // web attention: active rows in the primary ink, offline ones muted with a faded picture
   const base = online ? palette.fg : palette.muted;
   const ink = p.plate ? plateInk(palette.dark, palette.fg) : undefined;
-  const halo = ink ? { textShadowColor: ink.halo, textShadowRadius: ink.radius, textShadowOffset: { width: 0, height: 1 } } : undefined;
+  const halo = ink
+    ? {
+        textShadowColor: ink.halo,
+        textShadowRadius: ink.radius,
+        textShadowOffset: { width: 0, height: 1 },
+      }
+    : undefined;
   // on a plate a role colour keeps its colour and the halo, an own colour
   // keeps its colour without one, anything else takes the plate's ink (web memberRowLook)
   const role = online && p.colour && HEX.test(p.colour) ? p.colour : undefined;
@@ -87,7 +136,13 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
   // their effect on each letter, in the colour the name is drawn in (a
   // role's own, never the plate's ink round it: web d1096efe, fb9b259f);
   // it takes the place of the plate's halo
-  const effect = online ? effectShadow(nameEffectOf({ name_effect: p.effect }), { glow: name, ring: own ? p.ownRing : undefined, light: !palette.dark }) : undefined;
+  const effect = online
+    ? effectShadow(nameEffectOf({ name_effect: p.effect }), {
+        glow: name,
+        ring: own ? p.ownRing : undefined,
+        light: !palette.dark,
+      })
+    : undefined;
   const nameHalo = effect ?? (own ? undefined : halo);
   const menu = () => openUserMenu(p.id, p.server, channelId);
   return (
@@ -103,7 +158,9 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         onLongPress={menu}
         delayLongPress={MENU_DELAY}
         accessibilityActions={[{ name: "longpress" }]}
-        onAccessibilityAction={(e) => e.nativeEvent.actionName === "longpress" && menu()}
+        onAccessibilityAction={(e) =>
+          e.nativeEvent.actionName === "longpress" && menu()
+        }
         // the 4 px above and under take the touch but are not painted
         hitSlop={{ top: box.inset, bottom: box.inset }}
         style={{
@@ -119,35 +176,90 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
         }}
       >
         {({ pressed }) => (
-        <>
-        {/* over the pressed highlight, under the words: a pressed row keeps its plate; the fade
+          <>
+            {/* over the pressed highlight, under the words: a pressed row keeps its plate; the fade
             at its start is drawn in the highlight's colour then */}
-        {p.plate ? <MemberPlate uri={p.plate} ground={pressed ? palette.navSelected : boxed ? palette.field : palette.frame} inset={0} top={-box.inset} radius={box.radius} /> : null}
-        <View style={{ opacity: p.timedOut && canModerate ? 0.5 : online ? 1 : 0.3 }}>
-          <ProfileAvatar url={p.avatar} name={p.name} size={MEMBER_AVATAR} decoration={p.decoration} decorationUri={p.decorationUri} presence={online ? p.presence : undefined} />
-        </View>
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-            <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), nameHalo]}>
-              {p.name}
-            </AText>
-            {p.bot ? <BotLabel official={p.officialBot} verified={p.verifiedBot} /> : null}
-            {p.owner ? (
-              <View accessible accessibilityRole="image" accessibilityLabel={t`Server owner`}>
-                <BadgeMark id="server_owner" size={16} />
-              </View>
+            {p.plate ? (
+              <MemberPlate
+                uri={p.plate}
+                ground={
+                  pressed
+                    ? palette.navSelected
+                    : boxed
+                      ? palette.field
+                      : palette.frame
+                }
+                inset={0}
+                top={-box.inset}
+                radius={box.radius}
+              />
             ) : null}
-            {p.timedOut && canModerate ? (
-              <View accessible accessibilityRole="image" accessibilityLabel={t`Timed out`}>
-                <Icon name="timer" size="sm" color={palette.muted} />
+            <View
+              style={{
+                opacity: p.timedOut && canModerate ? 0.5 : online ? 1 : 0.3,
+              }}
+            >
+              <ProfileAvatar
+                url={p.avatar}
+                name={p.name}
+                size={MEMBER_AVATAR}
+                decoration={p.decoration}
+                decorationUri={p.decorationUri}
+                presence={online ? p.presence : undefined}
+              />
+            </View>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
+              >
+                <AText
+                  autoDir
+                  variant="label"
+                  weight="medium"
+                  color={name}
+                  numberOfLines={1}
+                  style={[
+                    { flexShrink: 1, letterSpacing: 0.1 },
+                    nameFontStyle(p.font),
+                    nameHalo,
+                  ]}
+                >
+                  {p.name}
+                </AText>
+                {p.bot ? (
+                  <BotLabel official={p.officialBot} verified={p.verifiedBot} />
+                ) : null}
+                {p.owner ? (
+                  <View
+                    accessible
+                    accessibilityRole="image"
+                    accessibilityLabel={t`Server owner`}
+                  >
+                    <BadgeMark id="server_owner" size={16} />
+                  </View>
+                ) : null}
+                {p.timedOut && canModerate ? (
+                  <View
+                    accessible
+                    accessibilityRole="image"
+                    accessibilityLabel={t`Timed out`}
+                  >
+                    <Icon name="timer" size="sm" color={palette.muted} />
+                  </View>
+                ) : null}
               </View>
-            ) : null}
-          </View>
-          <StatusText custom={p.statusCustom} autoDir variant="caption" color={ink?.color ?? base} numberOfLines={1} style={halo}>
-            {status}
-          </StatusText>
-        </View>
-        </>
+              <StatusText
+                custom={p.statusCustom}
+                autoDir
+                variant="caption"
+                color={ink?.color ?? base}
+                numberOfLines={1}
+                style={halo}
+              >
+                {status}
+              </StatusText>
+            </View>
+          </>
         )}
       </PressableRow>
     </View>
@@ -155,7 +267,11 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
 }
 
 /** The parts of a user every row needs */
-function personOf(user: User | undefined, cdn: string | undefined, dark: boolean) {
+function personOf(
+  user: User | undefined,
+  cdn: string | undefined,
+  dark: boolean,
+) {
   const style = userStyleOf(user);
   const own = style.name_colour?.[0];
   return {
@@ -165,7 +281,10 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
     font: style.name_font,
     // a name in its own colours: its first colour on dark themes (light themes keep the ink, which always reads)
     ownColour: dark && own && HEX.test(own) ? own : undefined,
-    ownRing: dark && style.name_colour?.[1] && HEX.test(style.name_colour[1]) ? style.name_colour[1] : undefined,
+    ownRing:
+      dark && style.name_colour?.[1] && HEX.test(style.name_colour[1])
+        ? style.name_colour[1]
+        : undefined,
     effect: style.name_effect,
     presence: user?.presence as string | undefined,
     status: statusLine(user?.statusEmoji, user?.status?.text),
@@ -176,7 +295,17 @@ function personOf(user: User | undefined, cdn: string | undefined, dark: boolean
   };
 }
 
-const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModerate, boxed }: { member: ServerMember; online: boolean; canModerate: boolean; boxed: boolean }) {
+const ServerMemberRow = memo(function ServerMemberRow({
+  member,
+  online,
+  canModerate,
+  boxed,
+}: {
+  member: ServerMember;
+  online: boolean;
+  canModerate: boolean;
+  boxed: boolean;
+}) {
   const cdn = useCdn();
   const { palette } = useTheme();
   const { t } = useLingui();
@@ -196,14 +325,28 @@ const ServerMemberRow = memo(function ServerMemberRow({ member, online, canModer
     }),
     [cdn, palette.dark, unknown],
   );
-  return p ? <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
+  return p ? (
+    <PersonRow p={p} online={online} canModerate={canModerate} boxed={boxed} />
+  ) : (
+    <View style={{ height: MEMBER_ROW }} />
+  );
 });
 
-const GroupUserRow = memo(function GroupUserRow({ userId, boxed, channelId }: { userId: string; boxed: boolean; channelId: string }) {
+const GroupUserRow = memo(function GroupUserRow({
+  userId,
+  boxed,
+  channelId,
+}: {
+  userId: string;
+  boxed: boolean;
+  channelId: string;
+}) {
   const client = useClient();
   const cdn = useCdn();
   const { palette } = useTheme();
-  const user = useSolid(useCallback(() => client.users.get(userId), [client, userId]));
+  const user = useSolid(
+    useCallback(() => client.users.get(userId), [client, userId]),
+  );
   const p = useFields(
     user,
     (u): Person & { online: boolean } => ({
@@ -217,19 +360,69 @@ const GroupUserRow = memo(function GroupUserRow({ userId, boxed, channelId }: { 
     }),
     [cdn, palette.dark],
   );
-  return p ? <PersonRow p={p} online={p.online} canModerate={false} boxed={boxed} channelId={channelId} /> : <View style={{ height: MEMBER_ROW }} />;
+  return p ? (
+    <PersonRow
+      p={p}
+      online={p.online}
+      canModerate={false}
+      boxed={boxed}
+      channelId={channelId}
+    />
+  ) : (
+    <View style={{ height: MEMBER_ROW }} />
+  );
 });
 
 /** A group's title: "Online – 3" (web CategoryTitle), with the role's icon */
-function Title({ name, count, icon, boxed }: { name: string; count: number; icon?: string; boxed: boolean }) {
+function Title({
+  name,
+  count,
+  icon,
+  boxed,
+}: {
+  name: string;
+  count: number;
+  icon?: string;
+  boxed: boolean;
+}) {
   const { palette } = useTheme();
   return (
     <View
       accessibilityRole="header"
-      style={{ height: MEMBER_TITLE_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
+      style={{
+        height: MEMBER_TITLE_ROW,
+        flexDirection: "row",
+        alignItems: "flex-end",
+        gap: 4,
+        paddingBottom: 6,
+        paddingStart: boxed ? 14 : 16,
+        paddingEnd: boxed ? 14 : 8,
+      }}
     >
-      {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
-      <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
+      {icon ? (
+        <Image
+          source={{ uri: icon }}
+          key={icon}
+          recyclingKey={icon}
+          cachePolicy="memory-disk"
+          style={{
+            width: 16,
+            height: 16,
+            borderRadius: radius.xs,
+            marginBottom: 1,
+          }}
+          contentFit="cover"
+          accessibilityIgnoresInvertColors
+        />
+      ) : null}
+      <AText
+        autoDir
+        variant={boxed ? "small" : "caption"}
+        weight="semibold"
+        color={palette.muted}
+        numberOfLines={1}
+        style={{ flexShrink: 1 }}
+      >
         {`${name} – ${count}`}
       </AText>
     </View>
@@ -242,7 +435,17 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
  * person), 12 px in from the screen's sides. The box is drawn a row at a time
  * so the list stays virtual.
  */
-function BoxPart({ boxed, first, last, children }: { boxed: boolean; first: boolean; last: boolean; children: ReactElement }) {
+function BoxPart({
+  boxed,
+  first,
+  last,
+  children,
+}: {
+  boxed: boolean;
+  first: boolean;
+  last: boolean;
+  children: ReactElement;
+}) {
   const { palette } = useTheme();
   if (!boxed) return children;
   return (
@@ -276,7 +479,12 @@ type ListProps = {
  * who can see the channel when one is given. A tap opens the profile, a
  * long press the user menu.
  */
-export function MemberList({ serverId, channelId, header, boxed = false }: { serverId: string; channelId?: string } & ListProps) {
+export function MemberList({
+  serverId,
+  channelId,
+  header,
+  boxed = false,
+}: { serverId: string; channelId?: string } & ListProps) {
   const { t } = useLingui();
   const client = useClient();
   const server = useServer(serverId);
@@ -310,31 +518,79 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
       const channel = channelId ? client.channels.get(channelId) : undefined;
       const restricted = !!channel?.potentiallyRestrictedChannel;
       const members: ListMember[] = client.serverMembers
-        .filter((m) => m.id.server === serverId && (!restricted || m.hasPermission(channel!, "ViewChannel")))
-        .map((m) => ({ id: m.id.user, name: m.nickname ?? m.user?.displayName ?? "", online: !!m.user?.online, roles: m.roles }));
-      const roles = s.orderedRoles.map((r) => ({ id: r.id, name: r.name, hoist: r.hoist, icon: r.icon?.previewUrl }));
-      return JSON.stringify({ members, roles, mod: !!s.member?.hasPermission(s, "TimeoutMembers") });
+        .filter(
+          (m) =>
+            m.id.server === serverId &&
+            (!restricted || m.hasPermission(channel!, "ViewChannel")),
+        )
+        .map((m) => ({
+          id: m.id.user,
+          name: m.nickname ?? m.user?.displayName ?? "",
+          online: !!m.user?.online,
+          roles: m.roles,
+        }));
+      const roles = s.orderedRoles.map((r) => ({
+        id: r.id,
+        name: r.name,
+        hoist: r.hoist,
+        icon: r.icon?.previewUrl,
+      }));
+      return JSON.stringify({
+        members,
+        roles,
+        mod: !!s.member?.hasPermission(s, "TimeoutMembers"),
+      });
     }, [client, serverId, channelId]),
   );
   const { rows, mod } = useMemo(() => {
-    const data = JSON.parse(snapshot) as { members?: ListMember[]; roles?: { id: string; name: string; hoist: boolean; icon?: string }[]; mod?: boolean };
-    return { rows: groupMembers(data.members ?? [], data.roles ?? [], { online: t`Online`, offline: t`Offline` }), mod: !!data.mod };
+    const data = JSON.parse(snapshot) as {
+      members?: ListMember[];
+      roles?: { id: string; name: string; hoist: boolean; icon?: string }[];
+      mod?: boolean;
+    };
+    return {
+      rows: groupMembers(data.members ?? [], data.roles ?? [], {
+        online: t`Online`,
+        offline: t`Offline`,
+      }),
+      mod: !!data.mod,
+    };
   }, [snapshot, t]);
 
-  const empty = !server && everConnected ? (
-    <CenterNote icon="users">{t`This server isn't available.`}</CenterNote>
-  ) : state === "loading" ? (
-    <View style={{ paddingTop: 16 }} accessible accessibilityLabel={t`Loading members…`} accessibilityLiveRegion="polite">
-      <SkeletonRows count={10} avatar={32} gap={4} label={false} testID="member-list-loading" />
-    </View>
-  ) : state === "error" ? (
-    <View testID="member-list-error" style={{ alignItems: "center", paddingBottom: 24 }}>
-      <CenterNote icon="warning-circle">{t`Members couldn't be loaded`}</CenterNote>
-      <Button testID="member-list-retry" variant="tonal" label={t`Try again`} onPress={() => setTick((n) => n + 1)} />
-    </View>
-  ) : (
-    <CenterNote icon="users">{t`No member matches`}</CenterNote>
-  );
+  const empty =
+    !server && everConnected ? (
+      <CenterNote icon="users">{t`This server isn't available.`}</CenterNote>
+    ) : state === "loading" ? (
+      <View
+        style={{ paddingTop: 16 }}
+        accessible
+        accessibilityLabel={t`Loading members…`}
+        accessibilityLiveRegion="polite"
+      >
+        <SkeletonRows
+          count={10}
+          avatar={32}
+          gap={4}
+          label={false}
+          testID="member-list-loading"
+        />
+      </View>
+    ) : state === "error" ? (
+      <View
+        testID="member-list-error"
+        style={{ alignItems: "center", paddingBottom: 24 }}
+      >
+        <CenterNote icon="warning-circle">{t`Members couldn't be loaded`}</CenterNote>
+        <Button
+          testID="member-list-retry"
+          variant="tonal"
+          label={t`Try again`}
+          onPress={() => setTick((n) => n + 1)}
+        />
+      </View>
+    ) : (
+      <CenterNote icon="users">{t`No member matches`}</CenterNote>
+    );
   return (
     <>
       <FlashList<MemberListRow>
@@ -344,11 +600,26 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
         getItemType={(r) => r.kind}
         ListHeaderComponent={header}
         renderItem={({ item, index }) => (
-          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+          <BoxPart
+            boxed={boxed}
+            first={index === 0}
+            last={index === rows.length - 1}
+          >
             {item.kind === "title" ? (
-              <Title name={item.name} count={item.count} icon={item.icon} boxed={boxed} />
+              <Title
+                name={item.name}
+                count={item.count}
+                icon={item.icon}
+                boxed={boxed}
+              />
             ) : (
-              <MemberById serverId={serverId} userId={item.id} online={item.online} canModerate={mod} boxed={boxed} />
+              <MemberById
+                serverId={serverId}
+                userId={item.id}
+                online={item.online}
+                canModerate={mod}
+                boxed={boxed}
+              />
             )}
           </BoxPart>
         )}
@@ -365,20 +636,52 @@ export function MemberList({ serverId, channelId, header, boxed = false }: { ser
 }
 
 // memo: a presence change rebuilds the rows, and every row on screen was drawn again
-const MemberById = memo(function MemberById({ serverId, userId, online, canModerate, boxed }: { serverId: string; userId: string; online: boolean; canModerate: boolean; boxed: boolean }) {
+const MemberById = memo(function MemberById({
+  serverId,
+  userId,
+  online,
+  canModerate,
+  boxed,
+}: {
+  serverId: string;
+  userId: string;
+  online: boolean;
+  canModerate: boolean;
+  boxed: boolean;
+}) {
   const client = useClient();
-  const member = useSolid(useCallback(() => client.serverMembers.getByKey({ server: serverId, user: userId }), [client, serverId, userId]));
-  return member ? <ServerMemberRow member={member} online={online} canModerate={canModerate} boxed={boxed} /> : <View style={{ height: MEMBER_ROW }} />;
+  const member = useSolid(
+    useCallback(
+      () => client.serverMembers.getByKey({ server: serverId, user: userId }),
+      [client, serverId, userId],
+    ),
+  );
+  return member ? (
+    <ServerMemberRow
+      member={member}
+      online={online}
+      canModerate={canModerate}
+      boxed={boxed}
+    />
+  ) : (
+    <View style={{ height: MEMBER_ROW }} />
+  );
 });
 
-type GroupRow = { kind: "title"; key: string; count: number } | { kind: "person"; key: string; id: string };
+type GroupRow =
+  | { kind: "title"; key: string; count: number }
+  | { kind: "person"; key: string; id: string };
 
 /**
  * The people of a group (web GroupMemberSidebar): "3 members", then everyone
  * by name, each row like a server member's (nameplate, decoration,
  * presence). A tap opens the profile, a long press the user menu.
  */
-export function GroupMemberList({ channelId, header, boxed = false }: { channelId: string } & ListProps) {
+export function GroupMemberList({
+  channelId,
+  header,
+  boxed = false,
+}: { channelId: string } & ListProps) {
   const { t } = useLingui();
   const client = useClient();
   const { palette } = useTheme();
@@ -386,14 +689,24 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
     useCallback(() => {
       const channel = client.channels.get(channelId);
       if (!channel) return "";
-      return JSON.stringify((channel.recipients ?? []).map((u) => ({ id: u.id, name: u.displayName ?? u.username ?? "" })));
+      return JSON.stringify(
+        (channel.recipients ?? []).map((u) => ({
+          id: u.id,
+          name: u.displayName ?? u.username ?? "",
+        })),
+      );
     }, [client, channelId]),
   );
   const rows = useMemo<GroupRow[]>(() => {
     if (!snapshot) return [];
-    const people = (JSON.parse(snapshot) as { id: string; name: string }[]).sort((a, b) => compareNames(a.name, b.name));
+    const people = (
+      JSON.parse(snapshot) as { id: string; name: string }[]
+    ).sort((a, b) => compareNames(a.name, b.name));
     if (!people.length) return [];
-    return [{ kind: "title", key: "title", count: people.length }, ...people.map((p) => ({ kind: "person" as const, key: p.id, id: p.id }))];
+    return [
+      { kind: "title", key: "title", count: people.length },
+      ...people.map((p) => ({ kind: "person" as const, key: p.id, id: p.id })),
+    ];
   }, [snapshot]);
   return (
     <>
@@ -404,21 +717,41 @@ export function GroupMemberList({ channelId, header, boxed = false }: { channelI
         getItemType={(r) => r.kind}
         ListHeaderComponent={header}
         renderItem={({ item, index }) => (
-          <BoxPart boxed={boxed} first={index === 0} last={index === rows.length - 1}>
+          <BoxPart
+            boxed={boxed}
+            first={index === 0}
+            last={index === rows.length - 1}
+          >
             {item.kind === "title" ? (
               // web MemberTitle: 12 px above, 16 in, 13/600 muted
-              <View accessibilityRole="header" style={{ paddingTop: 12, paddingStart: 16, paddingEnd: 16, paddingBottom: 4 }}>
+              <View
+                accessibilityRole="header"
+                style={{
+                  paddingTop: 12,
+                  paddingStart: 16,
+                  paddingEnd: 16,
+                  paddingBottom: 4,
+                }}
+              >
                 <AText variant="small" weight="semibold" color={palette.muted}>
                   {t`${plural(item.count, { one: "# member", other: "# members" })}`}
                 </AText>
               </View>
             ) : (
-              <GroupUserRow userId={item.id} boxed={boxed} channelId={channelId} />
+              <GroupUserRow
+                userId={item.id}
+                boxed={boxed}
+                channelId={channelId}
+              />
             )}
           </BoxPart>
         )}
         contentContainerStyle={{ paddingBottom: 24 }}
-        ListEmptyComponent={snapshot ? <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote> : null}
+        ListEmptyComponent={
+          snapshot ? (
+            <CenterNote icon="users">{t`Nobody here yet.`}</CenterNote>
+          ) : null
+        }
       />
       {/* measures the nameplates' drawings, once each (web plateDrawn) */}
       <PlateMeasurer />

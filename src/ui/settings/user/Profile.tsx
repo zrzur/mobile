@@ -18,7 +18,14 @@ import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
 import { IconButton } from "@/ui/kit/IconButton";
 
-import { InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
+import {
+  InlineError,
+  SaveBar,
+  SettingsPage,
+  SettingsSection,
+  SmallButton,
+  Toggle,
+} from "../parts";
 import { DesignPickerSheet, useDesignName } from "./lookShelf";
 import { isCommunityRef } from "./profile-catalog";
 import { pickImage, ServerIdentitySheet } from "./profile-identity";
@@ -46,7 +53,15 @@ import {
 import { ProfilePreview } from "./profile-preview";
 import { userStyleOf } from "@/ui/designs/style";
 import { DecoratedAvatar, NameStyleSheet, ThemeEditor } from "./profile-look";
-import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
+import {
+  NavRow,
+  Note,
+  TabsBar,
+  TextButton,
+  Toast,
+  useLoad,
+  useToast,
+} from "./profile-parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
 
@@ -56,7 +71,11 @@ type Picked = { uri: string; name: string; type: string };
 /** Profile (web settings › Profile): tabs Profile | Badges */
 export function ProfilePage({ tab }: { tab: Tab }) {
   const [current, setCurrent] = useState<Tab>(tab);
-  return current === "badges" ? <BadgesPage onTab={setCurrent} /> : <ProfileTab onTab={setCurrent} />;
+  return current === "badges" ? (
+    <BadgesPage onTab={setCurrent} />
+  ) : (
+    <ProfileTab onTab={setCurrent} />
+  );
 }
 
 function Tabs({ value, onTab }: { value: Tab; onTab: (tab: Tab) => void }) {
@@ -84,12 +103,21 @@ function BadgesPage({ onTab }: { onTab: (tab: Tab) => void }) {
   );
 }
 
-type OwnProfile = { content: string; bannerURL?: string; links: string[]; sections?: string[]; hiddenSections: string[]; creator: boolean };
+type OwnProfile = {
+  content: string;
+  bannerURL?: string;
+  links: string[];
+  sections?: string[];
+  hiddenSections: string[];
+  creator: boolean;
+};
 
 /** The signed-in user, live */
 function useSelf(): User | undefined {
   const client = useClient();
-  return useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
+  return useSolid(
+    useCallback(() => (client.ready() ? client.user : undefined), [client]),
+  );
 }
 
 function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
@@ -106,13 +134,22 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     fallbackAvatar: u.avatarURL,
     discriminator: u.discriminator,
     bot: !!u.bot,
-    style: JSON.stringify(cleanStyle(u.style as Record<string, unknown> | undefined)),
+    style: JSON.stringify(
+      cleanStyle(u.style as Record<string, unknown> | undefined),
+    ),
     full: JSON.stringify(userStyleOf(u)),
   }));
   const fetchProfile = useCallback(async (): Promise<OwnProfile | null> => {
     if (!self) return null;
     const p = await self.fetchProfile();
-    return { content: p.content ?? "", bannerURL: p.animatedBannerURL ?? p.bannerURL, links: p.links ?? [], sections: p.sections, hiddenSections: p.hiddenSections ?? [], creator: !!p.creator };
+    return {
+      content: p.content ?? "",
+      bannerURL: p.animatedBannerURL ?? p.bannerURL,
+      links: p.links ?? [],
+      sections: p.sections,
+      hiddenSections: p.hiddenSections ?? [],
+      creator: !!p.creator,
+    };
   }, [self]);
   const loaded = useLoad(fetchProfile);
   const profile = loaded.data ?? null;
@@ -128,11 +165,14 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const [banner, setBanner] = useState<Picked | null | undefined>(undefined);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
-  const [sheet, setSheet] = useState<"decoration" | "name" | "nameplate" | "effect" | null>(null);
+  const [sheet, setSheet] = useState<
+    "decoration" | "name" | "nameplate" | "effect" | null
+  >(null);
   const [identity, setIdentity] = useState<Server | null>(null);
   const [toast, showToast] = useToast();
   // the names of the creators' designs worn in the look being edited (before the early return: hooks)
-  const named: LookStyle = style ?? (me ? (JSON.parse(me.style) as LookStyle) : {});
+  const named: LookStyle =
+    style ?? (me ? (JSON.parse(me.style) as LookStyle) : {});
   const decorationName = useDesignName(named.decoration);
   const nameplateName = useDesignName(named.nameplate);
   const effectName = useDesignName(named.effect);
@@ -140,7 +180,12 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   if (!me || !self) return null;
 
   const savedStyle: LookStyle = JSON.parse(me.style);
-  const original: ProfileOriginal = { displayName: me.displayName, pronouns: me.pronouns, bio: profile?.content ?? "", style: savedStyle };
+  const original: ProfileOriginal = {
+    displayName: me.displayName,
+    pronouns: me.pronouns,
+    bio: profile?.content ?? "",
+    style: savedStyle,
+  };
   const draft = {
     displayName: displayName ?? original.displayName,
     pronouns: pronouns ?? original.pronouns,
@@ -148,7 +193,11 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     style: style ?? savedStyle,
   };
   const look = draft.style;
-  const dirty = isDirty(original, { ...draft, avatar: avatar === undefined ? undefined : avatar === null ? null : "new", banner: banner === undefined ? undefined : banner === null ? null : "new" });
+  const dirty = isDirty(original, {
+    ...draft,
+    avatar: avatar === undefined ? undefined : avatar === null ? null : "new",
+    banner: banner === undefined ? undefined : banner === null ? null : "new",
+  });
 
   const reset = () => {
     setDisplayName(null);
@@ -164,11 +213,20 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     setSaving(true);
     setError(undefined);
     try {
-      const avatarId = avatar ? await client.uploadFile("avatars", avatar as unknown as File) : avatar;
-      const bannerId = banner ? await client.uploadFile("backgrounds", banner as unknown as File) : banner;
-      const body = buildUserEdit(original, { ...draft, avatar: avatarId, banner: bannerId });
+      const avatarId = avatar
+        ? await client.uploadFile("avatars", avatar as unknown as File)
+        : avatar;
+      const bannerId = banner
+        ? await client.uploadFile("backgrounds", banner as unknown as File)
+        : banner;
+      const body = buildUserEdit(original, {
+        ...draft,
+        avatar: avatarId,
+        banner: bannerId,
+      });
       // the style is one object on the server: keep what this page does not edit
-      if (body.style) body.style = mergeStyle(JSON.parse(me.full), savedStyle, draft.style);
+      if (body.style)
+        body.style = mergeStyle(JSON.parse(me.full), savedStyle, draft.style);
       if (Object.keys(body).length) await self.edit(body as never);
       reset();
       await loadProfile();
@@ -181,19 +239,29 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
 
   const setLook = (change: Partial<LookStyle>) => {
     const next = { ...look, ...change };
-    for (const key of Object.keys(change) as (keyof LookStyle)[]) if (change[key] === undefined) delete next[key];
+    for (const key of Object.keys(change) as (keyof LookStyle)[])
+      if (change[key] === undefined) delete next[key];
     setStyle(sameStyle(next, savedStyle) ? null : next);
   };
 
   const limits = client.limits?.file_upload_size_limits;
   const avatarSize = humanSize(limits?.avatars ?? 0);
   const bannerSize = humanSize(limits?.backgrounds ?? 0);
-  const avatarUrl = avatar === null ? undefined : avatar ? avatar.uri : me.avatar;
-  const bannerUrl = banner === null ? undefined : banner ? banner.uri : profile?.bannerURL;
+  const avatarUrl =
+    avatar === null ? undefined : avatar ? avatar.uri : me.avatar;
+  const bannerUrl =
+    banner === null ? undefined : banner ? banner.uri : profile?.bannerURL;
   const shownName = draft.displayName.trim() || me.username;
-  const fontLabel = !look.name_font ? t`Default font` : labels.font(look.name_font);
+  const fontLabel = !look.name_font
+    ? t`Default font`
+    : labels.font(look.name_font);
   const kind = colourKind(look.name_colour);
-  const colourLabel = kind === "gradient" ? t`Gradient` : kind === "solid" ? t`Solid colour` : t`No colour`;
+  const colourLabel =
+    kind === "gradient"
+      ? t`Gradient`
+      : kind === "solid"
+        ? t`Solid colour`
+        : t`No colour`;
   const handle = userHandle(me);
 
   const pickAvatar = async () => {
@@ -211,10 +279,29 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
     router.push(`/designs/${kind}` as never);
   };
   /** a design's name ("A creator's design" until it is known); an old built-in one counts as none */
-  const designLabel = (ref: string | undefined, name: string | undefined, none: string) => (isCommunityRef(ref) ? (name ?? t`A creator's design`) : none);
+  const designLabel = (
+    ref: string | undefined,
+    name: string | undefined,
+    none: string,
+  ) => (isCommunityRef(ref) ? (name ?? t`A creator's design`) : none);
 
   return (
-    <SettingsPage title={t`Profile`} testID="settings-profile" footer={<><SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={() => void save()} /><Toast text={toast} testID="profile-toast" /></>}>
+    <SettingsPage
+      title={t`Profile`}
+      testID="settings-profile"
+      footer={
+        <>
+          <SaveBar
+            dirty={dirty}
+            saving={saving}
+            error={error}
+            onReset={reset}
+            onSave={() => void save()}
+          />
+          <Toast text={toast} testID="profile-toast" />
+        </>
+      }
+    >
       <Tabs value="profile" onTab={onTab} />
 
       <SettingsSection title={t`Images`}>
@@ -224,14 +311,52 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
             first
             title={t`Avatar`}
             lines={[t`512 × 512 px · up to ${avatarSize}`]}
-            slot={<ImageSlot url={avatarUrl} round label={t`Change avatar`} onPress={() => void pickAvatar()} testID="profile-avatar-change" />}
-            remove={avatarUrl ? <HeaderButton icon="trash" size={18} label={t`Remove avatar`} onPress={() => setAvatar(null)} testID="profile-avatar-remove" /> : null}
+            slot={
+              <ImageSlot
+                url={avatarUrl}
+                round
+                label={t`Change avatar`}
+                onPress={() => void pickAvatar()}
+                testID="profile-avatar-change"
+              />
+            }
+            remove={
+              avatarUrl ? (
+                <HeaderButton
+                  icon="trash"
+                  size={18}
+                  label={t`Remove avatar`}
+                  onPress={() => setAvatar(null)}
+                  testID="profile-avatar-remove"
+                />
+              ) : null
+            }
           />
           <MediaRow
             title={t`Banner`}
-            lines={[t`680 × 240 px · up to ${bannerSize}`, t`A GIF or animated WebP plays.`]}
-            slot={<ImageSlot url={bannerUrl} label={t`Change banner`} onPress={() => void pickBanner()} testID="profile-banner-change" />}
-            remove={bannerUrl ? <HeaderButton icon="trash" size={18} label={t`Remove banner`} onPress={() => setBanner(null)} testID="profile-banner-remove" /> : null}
+            lines={[
+              t`680 × 240 px · up to ${bannerSize}`,
+              t`A GIF or animated WebP plays.`,
+            ]}
+            slot={
+              <ImageSlot
+                url={bannerUrl}
+                label={t`Change banner`}
+                onPress={() => void pickBanner()}
+                testID="profile-banner-change"
+              />
+            }
+            remove={
+              bannerUrl ? (
+                <HeaderButton
+                  icon="trash"
+                  size={18}
+                  label={t`Remove banner`}
+                  onPress={() => setBanner(null)}
+                  testID="profile-banner-remove"
+                />
+              ) : null
+            }
           />
         </RowGroup>
       </SettingsSection>
@@ -241,22 +366,55 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           <RowGroup>
             <NavRow
               first
-              leading={<DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={26} decoration={look.decoration} file={look.decoration_file} />}
+              leading={
+                <DecoratedAvatar
+                  url={avatarUrl ?? me.fallbackAvatar}
+                  name={shownName}
+                  size={26}
+                  decoration={look.decoration}
+                  file={look.decoration_file}
+                />
+              }
               title={t`Avatar decoration`}
-              description={designLabel(look.decoration, decorationName, t`None`)}
+              description={designLabel(
+                look.decoration,
+                decorationName,
+                t`None`,
+              )}
               onPress={() => setSheet("decoration")}
               testID="profile-decoration"
             />
-            <NavRow icon="text-aa" title={t`Name style`} description={`${fontLabel} · ${colourLabel}`} onPress={() => setSheet("name")} testID="profile-name-style" />
-            <NavRow icon="identification-card" title={t`Nameplate`} description={designLabel(look.nameplate, nameplateName, t`None`)} onPress={() => setSheet("nameplate")} testID="profile-nameplate" />
-            <NavRow icon="sparkle" title={t`Profile effect`} description={designLabel(look.effect, effectName, t`No effect`)} onPress={() => setSheet("effect")} testID="profile-effect" />
+            <NavRow
+              icon="text-aa"
+              title={t`Name style`}
+              description={`${fontLabel} · ${colourLabel}`}
+              onPress={() => setSheet("name")}
+              testID="profile-name-style"
+            />
+            <NavRow
+              icon="identification-card"
+              title={t`Nameplate`}
+              description={designLabel(look.nameplate, nameplateName, t`None`)}
+              onPress={() => setSheet("nameplate")}
+              testID="profile-nameplate"
+            />
+            <NavRow
+              icon="sparkle"
+              title={t`Profile effect`}
+              description={designLabel(look.effect, effectName, t`No effect`)}
+              onPress={() => setSheet("effect")}
+              testID="profile-effect"
+            />
           </RowGroup>
         </SettingsSection>
       ) : null}
 
       {!me.bot ? (
         <SettingsSection title={t`Profile theme`}>
-          <ThemeEditor value={look.theme} onChange={(theme) => setLook({ theme })} />
+          <ThemeEditor
+            value={look.theme}
+            onChange={(theme) => setLook({ theme })}
+          />
         </SettingsSection>
       ) : null}
 
@@ -271,7 +429,15 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
             helper={`${draft.displayName.length}/32 · ${t`Shown instead of your username. Leave empty to use your username.`}`}
             testID="profile-display-name"
           />
-          <TextField label={t`Pronouns`} value={draft.pronouns} onChangeText={setPronouns} placeholder={t`e.g. she/her, they/them`} maxLength={24} helper={`${draft.pronouns.length}/24`} testID="profile-pronouns" />
+          <TextField
+            label={t`Pronouns`}
+            value={draft.pronouns}
+            onChangeText={setPronouns}
+            placeholder={t`e.g. she/her, they/them`}
+            maxLength={24}
+            helper={`${draft.pronouns.length}/24`}
+            testID="profile-pronouns"
+          />
           <TextField
             label={t`Bio`}
             value={draft.bio}
@@ -296,7 +462,12 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
               const handleText = handle;
               return t`${handleText}. Change it in My Account.`;
             })()}
-            onPress={() => router.push({ pathname: "/user-settings/[section]", params: { section: "account" } })}
+            onPress={() =>
+              router.push({
+                pathname: "/user-settings/[section]",
+                params: { section: "account" },
+              })
+            }
             testID="profile-username"
           />
         </RowGroup>
@@ -314,9 +485,31 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
         bannerUrl={bannerUrl}
       />
 
-      {profileError ? <InlineError message={describeError(profileError)} /> : null}
-      {profile ? <SectionsBlock key={`s-${(profile.sections ?? []).join(",")}-${profile.hiddenSections.join(",")}`} self={self} profile={profile} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
-      {profile ? <LinksBlock key={`l-${profile.links.join(",")}`} self={self} links={profile.links} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
+      {profileError ? (
+        <InlineError message={describeError(profileError)} />
+      ) : null}
+      {profile ? (
+        <SectionsBlock
+          key={`s-${(profile.sections ?? []).join(",")}-${profile.hiddenSections.join(",")}`}
+          self={self}
+          profile={profile}
+          onSaved={(text) => {
+            showToast(text);
+            void loadProfile();
+          }}
+        />
+      ) : null}
+      {profile ? (
+        <LinksBlock
+          key={`l-${profile.links.join(",")}`}
+          self={self}
+          links={profile.links}
+          onSaved={(text) => {
+            showToast(text);
+            void loadProfile();
+          }}
+        />
+      ) : null}
 
       <ServerProfiles onOpen={setIdentity} />
 
@@ -390,22 +583,43 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           colours={look.name_colour}
           effect={look.name_effect}
           onApply={(font, colours, effect) => {
-            setLook({ name_font: font, name_colour: colours, name_effect: effect });
+            setLook({
+              name_font: font,
+              name_colour: colours,
+              name_effect: effect,
+            });
             setSheet(null);
           }}
           onClose={() => setSheet(null)}
         />
       ) : null}
-      {identity ? <ServerIdentitySheet server={identity} onClose={() => setIdentity(null)} /> : null}
+      {identity ? (
+        <ServerIdentitySheet
+          server={identity}
+          onClose={() => setIdentity(null)}
+        />
+      ) : null}
     </SettingsPage>
   );
 }
 
 /** Profile sections: what shows and in which order (own save) */
-function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnProfile; onSaved: (toast: string) => void }) {
+function SectionsBlock({
+  self,
+  profile,
+  onSaved,
+}: {
+  self: User;
+  profile: OwnProfile;
+  onSaved: (toast: string) => void;
+}) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const start = initialSections(profile.sections, profile.hiddenSections, profile.creator);
+  const start = initialSections(
+    profile.sections,
+    profile.hiddenSections,
+    profile.creator,
+  );
   const [rows, setRows] = useState<SectionRow[]>(start);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -434,7 +648,9 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
     setBusy(true);
     setError(undefined);
     try {
-      await self.edit({ profile: sectionsBody(rows, profile.hiddenSections) } as never);
+      await self.edit({
+        profile: sectionsBody(rows, profile.hiddenSections),
+      } as never);
       onSaved(t`Saved`);
     } catch (err) {
       setError(describeError(err));
@@ -444,33 +660,95 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
   };
 
   return (
-    <SettingsSection title={t`Profile sections`} description={t`Choose what shows on your profile and in what order. Hidden sections are not sent to anyone.`}>
+    <SettingsSection
+      title={t`Profile sections`}
+      description={t`Choose what shows on your profile and in what order. Hidden sections are not sent to anyone.`}
+    >
       <View style={{ gap: 8 }}>
         <RowGroup>
           {rows.map((row, i) => {
             const label = names[row.id];
             return (
               // web: the switch first, the name, then the move arrows
-              <View key={row.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52, paddingStart: 8, paddingEnd: 4, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
-                <Toggle label={label} value={row.shown} onChange={(shown) => setRows(rows.map((r) => (r.id === row.id ? { ...r, shown } : r)))} testID={`section-${row.id}`} />
-                <AText variant="label" weight="medium" color={row.shown ? palette.fg : palette.muted} style={{ flex: 1 }} numberOfLines={1}>
+              <View
+                key={row.id}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  minHeight: 52,
+                  paddingStart: 8,
+                  paddingEnd: 4,
+                  borderTopWidth: i ? 1 : 0,
+                  borderTopColor: palette.borderSubtle,
+                }}
+              >
+                <Toggle
+                  label={label}
+                  value={row.shown}
+                  onChange={(shown) =>
+                    setRows(
+                      rows.map((r) => (r.id === row.id ? { ...r, shown } : r)),
+                    )
+                  }
+                  testID={`section-${row.id}`}
+                />
+                <AText
+                  variant="label"
+                  weight="medium"
+                  color={row.shown ? palette.fg : palette.muted}
+                  style={{ flex: 1 }}
+                  numberOfLines={1}
+                >
                   {label}
                 </AText>
-                <IconButton icon="caret-up" size="menu" color={palette.fg2} label={t`Move ${label} up`} disabled={i === 0} onPress={() => move(i, -1)} />
-                <IconButton icon="caret-down" size="menu" color={palette.fg2} label={t`Move ${label} down`} disabled={i === rows.length - 1} onPress={() => move(i, 1)} />
+                <IconButton
+                  icon="caret-up"
+                  size="menu"
+                  color={palette.fg2}
+                  label={t`Move ${label} up`}
+                  disabled={i === 0}
+                  onPress={() => move(i, -1)}
+                />
+                <IconButton
+                  icon="caret-down"
+                  size="menu"
+                  color={palette.fg2}
+                  label={t`Move ${label} down`}
+                  disabled={i === rows.length - 1}
+                  onPress={() => move(i, 1)}
+                />
               </View>
             );
           })}
         </RowGroup>
-        <AText variant="tiny" color="transparent" accessibilityLiveRegion="polite" style={{ height: 1, opacity: 0 }}>
+        <AText
+          variant="tiny"
+          color="transparent"
+          accessibilityLiveRegion="polite"
+          style={{ height: 1, opacity: 0 }}
+        >
           {announce}
         </AText>
         <Note>{t`Roles, mutual servers and the message box keep their place.`}</Note>
         <InlineError message={error} />
         {dirty ? (
-          <View style={{ flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 8 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "flex-end",
+              alignItems: "center",
+              gap: 8,
+            }}
+          >
             <TextButton label={t`Reset`} onPress={() => setRows(start)} />
-            <Button label={t`Save changes`} size="sm" status={busy ? "submitting" : "ready"} onPress={() => void save()} testID="sections-save" />
+            <Button
+              label={t`Save changes`}
+              size="sm"
+              status={busy ? "submitting" : "ready"}
+              onPress={() => void save()}
+              testID="sections-save"
+            />
           </View>
         ) : null}
       </View>
@@ -479,13 +757,23 @@ function SectionsBlock({ self, profile, onSaved }: { self: User; profile: OwnPro
 }
 
 /** Links on the profile, up to five https:// addresses (own save) */
-function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onSaved: (toast: string) => void }) {
+function LinksBlock({
+  self,
+  links,
+  onSaved,
+}: {
+  self: User;
+  links: string[];
+  onSaved: (toast: string) => void;
+}) {
   const { t } = useLingui();
   const [list, setList] = useState<string[]>(links);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  const dirty = JSON.stringify(cleanLinks(list)) !== JSON.stringify(cleanLinks(links)) || list.length !== links.length;
+  const dirty =
+    JSON.stringify(cleanLinks(list)) !== JSON.stringify(cleanLinks(links)) ||
+    list.length !== links.length;
   const problems = list.map(linkProblem);
 
   const save = async () => {
@@ -514,12 +802,17 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
           const n = i + 1;
           const problem = tried ? problems[i] : undefined;
           return (
-            <View key={i} style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
+            <View
+              key={i}
+              style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}
+            >
               <View style={{ flex: 1 }}>
                 <TextField
                   label={t`Link ${n}`}
                   value={value}
-                  onChangeText={(v) => setList(list.map((l, j) => (j === i ? v : l)))}
+                  onChangeText={(v) =>
+                    setList(list.map((l, j) => (j === i ? v : l)))
+                  }
                   placeholder="https://"
                   keyboardType="url"
                   autoCapitalize="none"
@@ -527,20 +820,49 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
                   maxLength={256}
                   style={{ writingDirection: "ltr", textAlign: "left" }}
                   helper={problem ? undefined : linkHost(value)}
-                  error={problem === "https" ? t`Links must start with https://` : problem === "host" ? t`Use a real site address, such as https://example.com` : undefined}
+                  error={
+                    problem === "https"
+                      ? t`Links must start with https://`
+                      : problem === "host"
+                        ? t`Use a real site address, such as https://example.com`
+                        : undefined
+                  }
                   testID={`profile-link-${n}`}
                 />
               </View>
               <View style={{ marginTop: 28 }}>
-                <IconButton icon="trash" size="menu" label={t`Remove link ${n}`} onPress={() => setList(list.filter((_, j) => j !== i))} />
+                <IconButton
+                  icon="trash"
+                  size="menu"
+                  label={t`Remove link ${n}`}
+                  onPress={() => setList(list.filter((_, j) => j !== i))}
+                />
               </View>
             </View>
           );
         })}
-        <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-          {list.length < MAX_LINKS ? <SmallButton label={t`Add link`} onPress={() => setList([...list, ""])} testID="profile-link-add" /> : <View />}
+        <View
+          style={{
+            flexDirection: "row",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 8,
+          }}
+        >
+          {list.length < MAX_LINKS ? (
+            <SmallButton
+              label={t`Add link`}
+              onPress={() => setList([...list, ""])}
+              testID="profile-link-add"
+            />
+          ) : (
+            <View />
+          )}
           {dirty ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+            >
               <TextButton
                 label={t`Reset`}
                 onPress={() => {
@@ -548,7 +870,13 @@ function LinksBlock({ self, links, onSaved }: { self: User; links: string[]; onS
                   setTried(false);
                 }}
               />
-              <Button label={t`Save changes`} size="sm" status={busy ? "submitting" : "ready"} onPress={() => void save()} testID="links-save" />
+              <Button
+                label={t`Save changes`}
+                size="sm"
+                status={busy ? "submitting" : "ready"}
+                onPress={() => void save()}
+                testID="links-save"
+              />
             </View>
           ) : null}
         </View>
@@ -563,13 +891,21 @@ function ServerProfiles({ onOpen }: { onOpen: (server: Server) => void }) {
   const { t } = useLingui();
   const ids = useServerIds();
   return (
-    <SettingsSection title={t`Server profiles`} description={t`Use a different nickname or avatar in a specific server.`}>
+    <SettingsSection
+      title={t`Server profiles`}
+      description={t`Use a different nickname or avatar in a specific server.`}
+    >
       <RowGroup>
         {ids.length ? (
-          ids.map((id, i) => <ServerRow key={id} id={id} first={i === 0} onOpen={onOpen} />)
+          ids.map((id, i) => (
+            <ServerRow key={id} id={id} first={i === 0} onOpen={onOpen} />
+          ))
         ) : (
           <View style={{ padding: 16, gap: 2 }}>
-            <EmptyRowTitle title={t`You're not in any servers yet`} text={t`Server profiles appear here once you join one.`} />
+            <EmptyRowTitle
+              title={t`You're not in any servers yet`}
+              text={t`Server profiles appear here once you join one.`}
+            />
           </View>
         )}
       </RowGroup>
@@ -591,25 +927,79 @@ function EmptyRowTitle({ title, text }: { title: string; text: string }) {
   );
 }
 
-function ServerRow({ id, first, onOpen }: { id: string; first: boolean; onOpen: (server: Server) => void }) {
+function ServerRow({
+  id,
+  first,
+  onOpen,
+}: {
+  id: string;
+  first: boolean;
+  onOpen: (server: Server) => void;
+}) {
   const server = useServer(id);
   const s = useFields(server, (v) => ({ name: v.name, icon: v.iconURL }));
   if (!server || !s) return null;
-  return <NavRow first={first} leading={<Avatar url={s.icon} name={s.name} size={24} square />} title={s.name} onPress={() => onOpen(server)} testID={`server-profile-${id}`} />;
+  return (
+    <NavRow
+      first={first}
+      leading={<Avatar url={s.icon} name={s.name} size={24} square />}
+      title={s.name}
+      onPress={() => onOpen(server)}
+      testID={`server-profile-${id}`}
+    />
+  );
 }
 
-
 /** One picture row (web MediaRow): the picture and its bin, then what it should be */
-function MediaRow({ first, title, lines, slot, remove }: { first?: boolean; title: string; lines: string[]; slot: React.ReactNode; remove: React.ReactNode }) {
+function MediaRow({
+  first,
+  title,
+  lines,
+  slot,
+  remove,
+}: {
+  first?: boolean;
+  title: string;
+  lines: string[];
+  slot: React.ReactNode;
+  remove: React.ReactNode;
+}) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 16, padding: 14 }}>
-      {first ? null : <View style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} />}
+    <View
+      style={{
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: 16,
+        padding: 14,
+      }}
+    >
+      {first ? null : (
+        <View
+          style={{
+            position: "absolute",
+            top: 0,
+            start: 16,
+            end: 16,
+            height: 1,
+            backgroundColor: palette.borderSubtle,
+          }}
+        />
+      )}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {slot}
         {remove}
       </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 180, minWidth: 0, gap: 2 }}>
+      <View
+        style={{
+          flexGrow: 1,
+          flexShrink: 1,
+          flexBasis: 180,
+          minWidth: 0,
+          gap: 2,
+        }}
+      >
         <AText variant="label" weight="medium" color={palette.fg}>
           {title}
         </AText>
@@ -628,7 +1018,19 @@ function MediaRow({ first, title, lines, slot, remove }: { first?: boolean; titl
  * ImagePreview): the field's fill and a strong edge, dashed with an upload
  * mark while empty; a picture that fails to load shows the mark too.
  */
-function ImageSlot({ url, round, label, onPress, testID }: { url?: string; round?: boolean; label: string; onPress: () => void; testID: string }) {
+function ImageSlot({
+  url,
+  round,
+  label,
+  onPress,
+  testID,
+}: {
+  url?: string;
+  round?: boolean;
+  label: string;
+  onPress: () => void;
+  testID: string;
+}) {
   const { palette } = useTheme();
   const [failed, setFailed] = useState<string>();
   const shown = url && failed !== url ? url : undefined;
@@ -655,6 +1057,7 @@ function ImageSlot({ url, round, label, onPress, testID }: { url?: string; round
       {shown ? (
         <Image
           source={{ uri: shown }}
+          key={shown}
           recyclingKey={shown}
           cachePolicy="memory-disk"
           contentFit="cover"
