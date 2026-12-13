@@ -45,7 +45,7 @@ msgstr "(مُعدّلة)"
 #. js-lingui-explicit-id
 #: src/chat/time.ts
 msgid "[Last] dddd [at] LT"
-msgstr "dddd [الماضي الساعة] LT"
+msgstr "[يوم] dddd [الماضي الساعة] LT"
 
 #. js-lingui-explicit-id
 #: src/chat/time.ts

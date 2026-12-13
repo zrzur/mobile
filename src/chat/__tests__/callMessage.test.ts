@@ -97,6 +97,6 @@ describe("messageTime (dayjs calendar with the web's formats)", () => {
   });
 
   it("fills dddd with the weekday of the app's language (the Arabic format puts it first)", () => {
-    expect(dayjsFormat("dddd [الماضي الساعة] LT", at(-2), "ar")).toMatch(/^الاثنين الماضي الساعة /);
+    expect(dayjsFormat("[يوم] dddd [الماضي الساعة] LT", at(-2), "ar")).toMatch(/^يوم الاثنين الماضي الساعة /);
   });
 });

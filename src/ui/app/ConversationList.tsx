@@ -245,20 +245,23 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
             {time}
           </AText>
         </View>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
-              {secondLine}
-            </StatusText>
+        {/* nothing to say under the name (no message, no status, nothing unread): the name centres on the picture */}
+        {secondLine || (!fields.preview && fields.dm && fields.statusCustom) || fields.unread ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
+                {secondLine}
+              </StatusText>
+            </View>
+            {fields.unread ? (
+              fields.mentions > 0 ? (
+                <ConversationCount count={fields.mentions} />
+              ) : (
+                <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
+              )
+            ) : null}
           </View>
-          {fields.unread ? (
-            fields.mentions > 0 ? (
-              <ConversationCount count={fields.mentions} />
-            ) : (
-              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
-            )
-          ) : null}
-        </View>
+        ) : null}
       </View>
     </PressableRow>
     </SwipeRow>
