@@ -14309,7 +14309,6 @@ msgstr "مُذيّل"
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
 msgstr "سيرفر"
 
@@ -14420,6 +14419,10 @@ msgstr "إعدادات السيرفر"
 #: src/ui/server/ServerStats.tsx
 msgid "Server stats"
 msgstr "إحصاءات السيرفر"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Server version:"
+msgstr "إصدار السيرفر:"
 
 #: src/app/(app)/discover.tsx
 #: src/ui/app/PhoneTabs.tsx
@@ -18075,10 +18078,6 @@ msgstr "موثّق: {verified}"
 msgid "Verifying your account…"
 msgstr "جارٍ التحقق من حسابك…"
 
-#: src/ui/settings/UserSettingsList.tsx
-msgid "Version:"
-msgstr "الإصدار:"
-
 #: src/ui/settings/user/Feedback.tsx
 msgid "Very limited"
 msgstr "محدود جدًا"
@@ -20035,7 +20034,6 @@ msgid "Zaid"
 msgstr "زيد"
 
 #: src/ui/auth/AuthPage.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Zrzur"
 msgstr "زرزور"
 
@@ -20191,6 +20189,10 @@ msgstr "فريق زرزور"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "Zrzur verified who runs this bot."
 msgstr "تحقّق زرزور ممّن يدير هذا البوت."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Zrzur version:"
+msgstr "إصدار زرزور:"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Zrzur's rules for server owners"

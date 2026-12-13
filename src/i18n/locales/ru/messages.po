@@ -14309,7 +14309,6 @@ msgstr "С засечками"
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
 msgstr "Серверы"
 
@@ -14420,6 +14419,10 @@ msgstr "Настройки сервера"
 #: src/ui/server/ServerStats.tsx
 msgid "Server stats"
 msgstr "Статистика сервера"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Server version:"
+msgstr "Версия сервера:"
 
 #: src/app/(app)/discover.tsx
 #: src/ui/app/PhoneTabs.tsx
@@ -18075,10 +18078,6 @@ msgstr "Подтверждено: {verified}"
 msgid "Verifying your account…"
 msgstr "Проверка вашего аккаунта…"
 
-#: src/ui/settings/UserSettingsList.tsx
-msgid "Version:"
-msgstr "Версия:"
-
 #: src/ui/settings/user/Feedback.tsx
 msgid "Very limited"
 msgstr "Очень ограничено"
@@ -20035,7 +20034,6 @@ msgid "Zaid"
 msgstr "Зайд"
 
 #: src/ui/auth/AuthPage.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Zrzur"
 msgstr "Zrzur"
 
@@ -20191,6 +20189,10 @@ msgstr "Команда Zrzur"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "Zrzur verified who runs this bot."
 msgstr "Zrzur проверил, кто управляет этим ботом."
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Zrzur version:"
+msgstr "Версия Zrzur:"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Zrzur's rules for server owners"

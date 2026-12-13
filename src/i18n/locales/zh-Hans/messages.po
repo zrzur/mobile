@@ -14309,7 +14309,6 @@ msgstr "衬线体"
 #: src/ui/find/FindScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Server"
 msgstr "服务器"
 
@@ -14420,6 +14419,10 @@ msgstr "服务器设置"
 #: src/ui/server/ServerStats.tsx
 msgid "Server stats"
 msgstr "服务器统计"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Server version:"
+msgstr "服务器版本："
 
 #: src/app/(app)/discover.tsx
 #: src/ui/app/PhoneTabs.tsx
@@ -18075,10 +18078,6 @@ msgstr "已验证：{verified}"
 msgid "Verifying your account…"
 msgstr "验证您的账户…"
 
-#: src/ui/settings/UserSettingsList.tsx
-msgid "Version:"
-msgstr "版本："
-
 #: src/ui/settings/user/Feedback.tsx
 msgid "Very limited"
 msgstr "非常有限"
@@ -20035,7 +20034,6 @@ msgid "Zaid"
 msgstr "扎伊德"
 
 #: src/ui/auth/AuthPage.tsx
-#: src/ui/settings/UserSettingsList.tsx
 msgid "Zrzur"
 msgstr "Zrzur"
 
@@ -20191,6 +20189,10 @@ msgstr "Zrzur 团队"
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "Zrzur verified who runs this bot."
 msgstr "Zrzur 已核实此机器人的运营者。"
+
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Zrzur version:"
+msgstr "Zrzur 版本："
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Zrzur's rules for server owners"

@@ -163,7 +163,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 4 }}>
           <AText variant="caption" weight="medium" color={palette.fg2} selectable>
             <AText variant="caption" weight="bold" color={palette.fg2}>
-              {`${t`Zrzur`} ${t`Version:`}`}
+              {t`Zrzur version:`}
             </AText>{" "}
             <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
               {BUILD_COMMIT ? `${version} (${BUILD_COMMIT})` : version}
@@ -188,7 +188,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
           <Pressable accessibilityRole="link" testID="server-source-link" hitSlop={{ top: 6, bottom: 6 }} onPress={() => link(server.sourceUrl)} style={{ alignSelf: "flex-start" }}>
             <AText variant="caption" weight="medium" color={palette.fg2}>
               <AText variant="caption" weight="bold" color={palette.fg2}>
-                {`${t`Server`} ${t`Version:`}`}
+                {t`Server version:`}
               </AText>{" "}
               <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }}>
                 {server.commit ? `${server.version} (${server.commit.slice(0, 7)})` : server.version}
