@@ -114,7 +114,8 @@ function Hero({ firstRun, friendsOnline }: { firstRun: boolean; friendsOnline: b
         </Decorated>
         <View style={{ flex: 1, minWidth: 0 }}>
           <AText autoDir variant="headline" weight="bold" color={text} accessibilityRole="header">
-            {greeting}
+            {/* while connecting the name is not known yet: no "Good morning, " with nothing after it (the line keeps its height) */}
+            {me?.name ? greeting : " "}
           </AText>
           {/* full ink, not the secondary tint (web: anything less fell under 4.5:1 on a light profile colour) */}
           <AText variant="label" color={text} style={{ marginTop: 4 }}>
