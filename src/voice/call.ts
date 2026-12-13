@@ -14,7 +14,7 @@ import type { LocalTrack, LocalVideoTrack, Participant, RemoteParticipant, Remot
 import { Dimensions, PermissionsAndroid, PixelRatio, Platform } from "react-native";
 import { createComputed, createRoot } from "solid-js";
 
-import { explainPermission, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
+import { explainForCall, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
@@ -813,7 +813,7 @@ class CallController {
     } catch {
       return false;
     }
-    if (outcome !== "granted") explainPermission("microphone-call", outcome);
+    if (outcome !== "granted") explainForCall("microphone-call", outcome);
     if (Platform.OS === "android" && Number(Platform.Version) >= 31) {
       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT).catch(() => undefined);
     }
@@ -828,7 +828,7 @@ class CallController {
     } catch {
       return false;
     }
-    if (outcome === "blocked") explainPermission("camera-call", outcome);
+    if (outcome === "blocked") explainForCall("camera-call", outcome);
     return outcome === "granted";
   }
 

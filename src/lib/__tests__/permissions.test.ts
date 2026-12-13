@@ -1,6 +1,6 @@
 import { Alert, Linking } from "react-native";
 
-import { explainPermission, permissionOutcome } from "../permissions";
+import { explainForCall, explainPermission, permissionOutcome, resetCallExplanations } from "../permissions";
 
 jest.mock("@/i18n/i18n", () => ({
   i18n: { _: (m: { message?: string; id?: string } | string) => (typeof m === "string" ? m : (m.message ?? m.id ?? "")) },
@@ -26,5 +26,22 @@ describe("permission outcome", () => {
     // a call joined muted says so even after a plain "no"
     explainPermission("microphone-call", "denied");
     expect(alert.mock.calls[1][2]).toHaveLength(1);
+  });
+});
+
+describe("call permission notes", () => {
+  it("says Open settings once per run for a blocked microphone, not at every join", () => {
+    resetCallExplanations();
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
+    alert.mockClear();
+    explainForCall("microphone-call", "blocked");
+    explainForCall("microphone-call", "blocked");
+    expect(alert).toHaveBeenCalledTimes(1);
+    // a plain "no" just now is still answered each time (the person just chose it)
+    explainForCall("microphone-call", "denied");
+    expect(alert).toHaveBeenCalledTimes(2);
+    // the camera has its own note
+    explainForCall("camera-call", "blocked");
+    expect(alert).toHaveBeenCalledTimes(3);
   });
 });

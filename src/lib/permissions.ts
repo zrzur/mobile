@@ -64,3 +64,25 @@ export function explainPermission(use: PermissionUse, outcome: PermissionOutcome
     Alert.alert(title, body, [{ text: i18n._(msg`OK`) }]);
   }
 }
+
+/** Calls whose "blocked" note was shown in this run of the app */
+const explainedInCalls = new Set<PermissionUse>();
+
+/**
+ * A call's permission note. A refused microphone or camera that the phone
+ * will no longer ask about says "Open settings" once per run of the app;
+ * after that the call screen's own hint line says it, without a dialog at
+ * every join (someone who only listens is not asked again and again).
+ */
+export function explainForCall(use: PermissionUse, outcome: PermissionOutcome): void {
+  if (outcome === "blocked") {
+    if (explainedInCalls.has(use)) return;
+    explainedInCalls.add(use);
+  }
+  explainPermission(use, outcome);
+}
+
+/** Tests: forget which notes were shown */
+export function resetCallExplanations(): void {
+  explainedInCalls.clear();
+}
