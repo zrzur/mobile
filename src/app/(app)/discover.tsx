@@ -30,7 +30,6 @@ import { DesignsSky, Glow } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
-import { mix } from "@/theme/presets";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row =
@@ -532,8 +531,9 @@ export default function Discover() {
 
       {/* bot makers list their bots from the Developer Portal, a computer tool: servers only on the phone */}
       {!showResults && kind === "servers" ? (
-        // for owners: how to get listed (web Owners: the accent's tint, one column on a phone)
-        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: mix(palette.frame, palette.accent, 0.4), backgroundColor: mix(palette.frame, palette.accent, 0.12) }}>
+        // for owners: how to get listed (web Owners, one column on a phone). A plain box: a raspberry tint on
+        // the dark frame turns a muddy purple; the raspberry button is the one colour in it (Maher 2026-12-13)
+        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field }}>
           <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.header} />
           <View style={{ gap: 4 }}>
             <AText variant="subheading" weight="bold" color={palette.header}>
