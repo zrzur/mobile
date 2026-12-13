@@ -33,6 +33,7 @@ import { useFormScope } from "@/ui/kit/keyboard";
 import { IconButton } from "@/ui/kit/IconButton";
 import { copyToClipboard } from "@/ui/kit/share";
 import { openLayer, openProfile } from "./store";
+import { MAX_NOTE, loadNote, localNoteKey, saveNote, writeLocalNote } from "./noteSync";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
 import { radius } from "@/theme/tokens";
 
@@ -762,37 +763,70 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   );
 }
 
-const MAX_NOTE = 256;
+/** Pause in typing before the note is saved, in ms (web ProfileNote) */
+const SAVE_AFTER_MS = 700;
 
-/** A note about someone for your eyes only, kept on this device */
+/**
+ * A note about someone for your eyes only, kept with the account so it is the
+ * same on every device (Zrzur 26.5, `noteSync`); on a server without notes it
+ * stays on this phone, as the line under the field then says.
+ */
 function Note({ userId, first }: { userId: string; first: boolean }) {
   const { t, i18n } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
+  const client = useClient();
   const selfId = useSelfId();
-  const key = `zrzur.note.${selfId ?? "me"}.${userId}`;
+  const key = localNoteKey(selfId, userId);
   const [value, setValue] = useState<{ key: string; text: string } | null>(null);
+  const [synced, setSynced] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [focused, setFocused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** what the account has, to skip saving the same text twice */
+  const saved = useRef("");
+  /** the text waiting to be saved, for the save on close */
+  const pending = useRef<{ userId: string; text: string } | null>(null);
   // the profile sheet's scroll view (KeyboardScrollView) brings the field above the keyboard
   const field = useRef<TextInputInstance | null>(null);
   const reveal = useFormScope()?.reveal;
   useEffect(() => {
     let alive = true;
-    secureStorage
-      .get(key)
-      .then((text) => alive && setValue({ key, text: text ?? "" }))
-      .catch(() => alive && setValue({ key, text: "" }));
+    void loadNote(client.api, secureStorage, selfId, userId).then((answer) => {
+      if (!alive) return;
+      saved.current = answer.note;
+      setSynced(answer.synced);
+      setFailed(false);
+      setValue({ key, text: answer.note });
+    });
     return () => {
       alive = false;
     };
-  }, [key]);
+  }, [client, selfId, userId, key]);
+  const flush = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const next = pending.current;
+    pending.current = null;
+    if (!next || next.text.trim() === saved.current.trim()) return;
+    try {
+      saved.current = await saveNote(client.api, next.userId, next.text);
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }, [client]);
+  // closing the profile saves what was typed last
+  useEffect(() => () => void (pending.current ? flush() : undefined), [flush]);
   const write = (text: string) => {
     setValue({ key, text });
+    if (!synced) {
+      void writeLocalNote(secureStorage, key, text);
+      return;
+    }
+    pending.current = { userId, text };
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      void (text.trim() ? secureStorage.set(key, text) : secureStorage.remove(key)).catch(() => {});
-    }, 400);
+    timer.current = setTimeout(() => void flush(), SAVE_AFTER_MS);
   };
   const text = value?.key === key ? value.text : "";
   return (
@@ -813,7 +847,10 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           setFocused(true);
           reveal?.(field);
         }}
-        onBlur={() => setFocused(false)}
+        onBlur={() => {
+          setFocused(false);
+          void flush();
+        }}
         style={{
           minHeight: 64,
           paddingVertical: 8,
@@ -830,8 +867,12 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           ...inputDirStyle(text),
         }}
       />
-      <AText variant="caption" color={ink.muted}>
-        {t`Only you can see this. It stays on this device.`}
+      <AText variant="caption" color={failed ? palette.danger : ink.muted} accessibilityRole={failed ? "alert" : undefined}>
+        {failed
+          ? t`The note could not be saved. Try again in a moment.`
+          : synced
+            ? t`Only you can see this. It is kept with your account, on all your devices.`
+            : t`Only you can see this. It stays on this device.`}
       </AText>
     </Section>
   );

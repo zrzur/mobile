@@ -11293,6 +11293,10 @@ msgid "Only you can see this page. Publish it in the Creator Studio, and anyone 
 msgstr "只有你能看到此页面。在创作者工作室发布后，所有人都能使用。"
 
 #: src/ui/profile/ProfileSections.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "只有你能看到这个。它随你的账号保存，在你的所有设备上都一样。"
+
+#: src/ui/profile/ProfileSections.tsx
 msgid "Only you can see this. It stays on this device."
 msgstr "只有你能看到。内容保存在此设备上。"
 
@@ -16464,6 +16468,10 @@ msgstr "公告中最新的一条消息。"
 #: src/chat/Composer.tsx
 msgid "The next message is sent silently. Tap to send it with notifications."
 msgstr "下一条消息将静默发送。轻点可改为带通知发送。"
+
+#: src/ui/profile/ProfileSections.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "无法保存备注。请稍后再试。"
 
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."

@@ -11293,6 +11293,10 @@ msgid "Only you can see this page. Publish it in the Creator Studio, and anyone 
 msgstr "Only you can see this page. Publish it in the Creator Studio, and anyone can use it."
 
 #: src/ui/profile/ProfileSections.tsx
+msgid "Only you can see this. It is kept with your account, on all your devices."
+msgstr "Only you can see this. It is kept with your account, on all your devices."
+
+#: src/ui/profile/ProfileSections.tsx
 msgid "Only you can see this. It stays on this device."
 msgstr "Only you can see this. It stays on this device."
 
@@ -16464,6 +16468,10 @@ msgstr "The newest message of your announcements."
 #: src/chat/Composer.tsx
 msgid "The next message is sent silently. Tap to send it with notifications."
 msgstr "The next message is sent silently. Tap to send it with notifications."
+
+#: src/ui/profile/ProfileSections.tsx
+msgid "The note could not be saved. Try again in a moment."
+msgstr "The note could not be saved. Try again in a moment."
 
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
