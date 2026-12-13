@@ -119,9 +119,12 @@ const OVERLAY = {
  * as the web draws it on a phone (styles.css, ≤600 px, Maher 2026-11-17:
  * "the boxes and colours of server settings, everywhere"): the page is the
  * frame #0A0B12; every box, field and row is the text colour mixed into it
- * (box 5 %, sheet 2 %, chosen 11 %, secondary text 74 %). Lines, buttons and
- * mentions are the Night ones: indigo hairlines, raspberry as the one brand
- * colour. Every text level is 4.5:1 or more on every surface (palette.test).
+ * (box 5 %, sheet 2 %, chosen 11 %, secondary text 74 %). Everything else
+ * neutral is the same family, so no two greys fight (Maher 2026-12-13, "the
+ * colours don't go together"): muted text 60 %, offline 50 %, lines 9-15 %,
+ * secondary buttons 13 % (hover 18 %), hairlines the text colour at low
+ * alpha. Raspberry is the one brand colour. Every text level is 4.5:1 or more
+ * on every surface (palette.test).
  */
 export const DARK: Palette = {
   dark: true,
@@ -131,8 +134,8 @@ export const DARK: Palette = {
   fg: "#F0F1F8",
   header: "#F7F8FC",
   fg2: "#B4B5BC",
-  muted: "#979BB1",
-  iconMuted: "#989CB2",
+  muted: "#94959C",
+  iconMuted: "#94959C",
   accent: "#E0195F",
   accentHover: "#C8155A",
   accentPressed: "#B0124F",
@@ -141,14 +144,14 @@ export const DARK: Palette = {
   focus: "#F03C78",
   link: "#64A9FF",
   danger: "#F27488",
-  navHover: "rgba(160,170,255,0.07)",
+  navHover: "rgba(240,241,248,0.05)",
   navSelected: "#23242B",
-  outlineBorder: "rgba(160,170,255,0.16)",
-  fieldBorder: "rgba(160,170,255,0.09)",
-  fieldBorderHover: "rgba(160,170,255,0.16)",
-  borderStrong: "#2E3249",
-  borderSoft: "#22253A",
-  popoverBorder: "#212335",
+  outlineBorder: "rgba(240,241,248,0.14)",
+  fieldBorder: "rgba(240,241,248,0.08)",
+  fieldBorderHover: "rgba(240,241,248,0.14)",
+  borderStrong: "#2D2E35",
+  borderSoft: "#212229",
+  popoverBorder: "#1F2027",
   online: "#55DCC8",
   onlineText: "#55DCC8",
   warningText: "#F3B96B",
@@ -157,11 +160,11 @@ export const DARK: Palette = {
   dangerFillPressed: "#C4313A",
   onSuccess: "#0A0B12",
   onDanger: "#FFFFFF",
-  // secondary buttons: the Night dialog button, flat (no gradients, 2026-12-11)
-  tonal: "#20233A",
-  tonalHover: "#292D45",
-  tonalBorder: "rgba(160,170,255,0.12)",
-  scrim: "rgba(6,8,12,0.7)",
+  // secondary buttons: flat, a step of the same grey as the boxes (13 % text in the frame), not a navy
+  tonal: "#282930",
+  tonalHover: "#33343B",
+  tonalBorder: "rgba(240,241,248,0.10)",
+  scrim: "rgba(5,5,9,0.72)",
   mark: "#FFFFFF",
   barFill: "#1C1D24",
   pill: "#313239",
@@ -169,20 +172,20 @@ export const DARK: Palette = {
   mentionBg: "rgba(224,25,95,0.09)",
   mentionBar: "#E0195F",
   unread: "#F7F8FC",
-  borderSubtle: "rgba(160,170,255,0.08)",
-  divider: "#242739",
+  borderSubtle: "rgba(240,241,248,0.07)",
+  divider: "#212229",
   iconNeutral: "#B3B4BC",
   iconHover: "#E5E6EF",
   idle: "#F3B96B",
   busy: "#F27488",
   focusPresence: "#5B9BFF",
-  offline: "#7E8299",
-  sheetScrim: "rgba(6,8,12,0.6)",
+  offline: "#7D7E85",
+  sheetScrim: "rgba(5,5,9,0.6)",
   knob: "#FFFFFF",
-  toggleBorder: "rgba(160,170,255,0.14)",
+  toggleBorder: "rgba(240,241,248,0.12)",
   mentionPill: "rgba(255,122,168,0.20)",
   mentionText: "#FFC4DA",
-  codeBg: "#0D1117",
+  codeBg: "#0F1017",
   codeFg: "#C9D1D9",
   accentWash: "rgba(224,25,95,0.07)",
   shadow: "#000000",
