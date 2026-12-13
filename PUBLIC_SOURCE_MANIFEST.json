@@ -3700,8 +3700,8 @@
     },
     {
       "path": "src/ui/gift/GiftLinkCard.tsx",
-      "sha256": "8731a95c2edb53639c17f00c521e62b49569ff4d8f408cd0d0def331c98f062a",
-      "bytes": 4664,
+      "sha256": "ac3c45f1076d42fe61f2b0f61b9cfb40154d036ecbdb3575fc233ddc58f044ac",
+      "bytes": 4666,
       "category": "product-source-or-build-manifest"
     },
     {
