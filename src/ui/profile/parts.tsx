@@ -6,6 +6,7 @@ import {
   useContext,
   useId,
   useMemo,
+  useState,
 } from "react";
 import { ActivityIndicator, Platform, Pressable, View } from "react-native";
 import Svg, {
@@ -132,14 +133,17 @@ export function Gradient({
   diagonal?: boolean;
 }) {
   const id = `g${useId().replace(/[^A-Za-z0-9]/g, "")}`;
+  // a "100%" svg can size itself from a padded parent's inside and leave a band: give it the measured box
+  const [size, setSize] = useState({ w: 0, h: 0 });
   return (
     <View
       pointerEvents="none"
+      onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={{ position: "absolute", top: 0, start: 0, end: 0, bottom: 0 }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Svg width="100%" height="100%" preserveAspectRatio="none">
+      <Svg width={size.w} height={size.h}>
         <Defs>
           <LinearGradient
             id={id}
@@ -152,7 +156,7 @@ export function Gradient({
             <Stop offset="1" stopColor={to} />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect x="0" y="0" width={size.w} height={size.h} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
