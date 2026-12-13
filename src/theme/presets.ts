@@ -30,7 +30,7 @@ export type Preset = {
 };
 
 export const PRESETS: Preset[] = [
-  { id: "signature-dark", mode: "dark", swatches: ["#0D0E16", "#171925", "#171925", "#242638"], dots: ["#FF5BA8", "#64A9FF"], accent: "#E0195F" },
+  { id: "signature-dark", mode: "dark", swatches: ["#0A0B12", "#11121C", "#11121C", "#191B2A"], dots: ["#FF7AA8", "#64A9FF"], accent: "#E0195F" },
   {
     id: "graphite",
     mode: "dark",

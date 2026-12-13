@@ -127,7 +127,7 @@ function useLobbySnapshot(server: Server | undefined) {
 type Snap = NonNullable<ReturnType<typeof useLobbySnapshot>>;
 
 /** The tick on a done step: the web's fixed dark ink on the success fill */
-const DARK_INK = "#0D0E16";
+const DARK_INK = "#0A0B12";
 
 /**
  * No banner picture (web: BannerArt): a diagonal wash from the raised

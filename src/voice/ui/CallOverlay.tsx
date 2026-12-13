@@ -377,7 +377,7 @@ function IncomingCall() {
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-evenly", alignSelf: "stretch" }}>
         <RingButton testID="ring-decline" label={t`Decline`} icon="phone-disconnect" fill={palette.dangerFill} color={palette.onAccent} onPress={decline} />
         <RingButton testID="ring-video" label={t`Accept with video`} icon="video-camera" fill={palette.tonal} color={palette.fg} onPress={() => accept(true)} />
-        <RingButton testID="ring-accept" label={t`Accept`} icon="phone" fill={palette.online} color="#0D0E16" onPress={() => accept()} />
+        <RingButton testID="ring-accept" label={t`Accept`} icon="phone" fill={palette.online} color={palette.onSuccess} onPress={() => accept()} />
       </View>
     </View>
     </GestureRoot>
