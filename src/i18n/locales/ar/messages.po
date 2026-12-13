@@ -142,6 +142,11 @@ msgstr "{0, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصا
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, zero {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}"
 
+#. placeholder {0}: scheduledHere.length
+#: src/chat/Composer.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, zero {لا رسائل مجدولة} one {رسالة مجدولة واحدة} two {رسالتان مجدولتان} few {# رسائل مجدولة} many {# رسالة مجدولة} other {# رسالة مجدولة}}"
+
 #. placeholder {0}: seats.left ?? 0
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
@@ -555,6 +560,10 @@ msgstr "{sample} · ISO 8601"
 #: src/ui/settings/user/Language.tsx
 msgid "{sample} · Month first"
 msgstr "{sample} · الشهر أولًا"
+
+#: src/chat/Composer.tsx
+msgid "{scheduledFailed, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{scheduledFailed, plural, zero {لا رسائل مجدولة متعثرة} one {تعذّر إرسال رسالة مجدولة} two {تعذّر إرسال رسالتين مجدولتين} few {تعذّر إرسال # رسائل مجدولة} many {تعذّر إرسال # رسالة مجدولة} other {تعذّر إرسال # رسالة مجدولة}}"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "{secs} s"
@@ -3047,6 +3056,8 @@ msgstr "لا يرى هذه القناة"
 #: src/chat/interactions/InteractionModal.tsx
 #: src/chat/RemindSheet.tsx
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -3323,6 +3334,8 @@ msgid "Change the status emoji"
 msgstr "غيّر الرمز التعبيري للحالة"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "Change the time"
 msgstr "غيّر الوقت"
@@ -3837,6 +3850,7 @@ msgstr "مقاطع"
 #: src/chat/reactions/WhoReactedSheet.tsx
 #: src/chat/rich/EmojiPreviewSheet.tsx
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
@@ -7695,10 +7709,12 @@ msgid "in {server} since {joined}"
 msgstr "في {server} منذ {joined}"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 1 hour"
 msgstr "بعد ساعة"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 20 minutes"
 msgstr "بعد 20 دقيقة"
 
@@ -7921,6 +7937,10 @@ msgstr "يتصل بك"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Islamic or educational"
 msgstr "إسلامي أو تعليمي"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "It could not be sent."
+msgstr "تعذّر إرسالها."
 
 #: src/ui/settings/user/MyData.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
@@ -9430,6 +9450,11 @@ msgstr "طلب مراسلة"
 msgid "Message requests"
 msgstr "طلبات المراسلة"
 
+#. placeholder {0}: messageTime(i18n, time)
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Message scheduled for {0}."
+msgstr "جُدولت الرسالة: {0}."
+
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "أصوات الرسائل"
@@ -10758,6 +10783,10 @@ msgstr "لا شيء مخطط في سيرفراتك"
 msgid "Nothing is recorded or sent."
 msgstr "لا يُسجَّل شيء ولا يُرسل."
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Nothing is scheduled here."
+msgstr "لا شيء مجدول هنا."
+
 #: src/ui/forum/ForumScreen.tsx
 msgid "Nothing matches this filter."
 msgstr "لا شيء يطابق هذه التصفية."
@@ -11875,12 +11904,21 @@ msgid "Pick a server you're in."
 msgstr "اختر سيرفراً أنت عضو فيه."
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Pick a time"
 msgstr "اختر وقتًا"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "اختر وقتًا بعد دقيقة على الأقل."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time that is still ahead."
 msgstr "اختر وقتًا لم يحن بعد."
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time within the next {maxDays} days."
+msgstr "اختر وقتًا خلال الأيام الـ{maxDays} القادمة."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time within the next year."
@@ -13726,6 +13764,7 @@ msgstr "سارة"
 #: src/app/(app)/settings-status.tsx
 #: src/chat/Composer.tsx
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/designs/Dock.tsx
 #: src/ui/events/EventEditor.tsx
@@ -13913,6 +13952,19 @@ msgstr "احتيال أو نصب"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Scams"
 msgstr "الاحتيال"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule"
+msgstr "جدولة"
+
+#: src/chat/Composer.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule message"
+msgstr "جدولة الرسالة"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Scheduled messages"
+msgstr "الرسائل المجدولة"
 
 #: src/ui/designs/packLabels.ts
 msgid "School of Fish"
@@ -14244,6 +14296,10 @@ msgstr "أرسل الطلب"
 msgid "Send as a file"
 msgstr "أرسلها كملف"
 
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Send at"
+msgstr "الإرسال في"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "إرسال مرفقات في المحادثة"
@@ -14294,6 +14350,10 @@ msgstr "إرسال رسائل في القنوات"
 msgid "Send messages in threads"
 msgstr "إرسال رسائل في الخيوط"
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Send now"
+msgstr "إرسال الآن"
+
 #: src/notifications/PushSettings.tsx
 msgid "Send one to this device now."
 msgstr "أرسل إشعارًا إلى هذا الجهاز الآن."
@@ -14311,6 +14371,10 @@ msgstr "أرسل البلاغ"
 msgid "Send request"
 msgstr "إرسال الطلب"
 
+#: src/chat/Composer.tsx
+msgid "Send silently"
+msgstr "إرسال بصمت"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Send test"
 msgstr "إرسال تجربة"
@@ -14322,6 +14386,10 @@ msgstr "أرسل الرسالة مجددًا"
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Send voice message"
 msgstr "إرسال الرسالة الصوتية"
+
+#: src/chat/Composer.tsx
+msgid "Send with notifications"
+msgstr "إرسال مع إشعار"
 
 #: src/chat/interactions/EphemeralRows.tsx
 msgid "Sending command…"
@@ -14335,6 +14403,10 @@ msgstr "جارٍ الإرسال…"
 #: src/chat/interactions/CommandForm.tsx
 msgid "Sending…"
 msgstr "جارٍ الإرسال…"
+
+#: src/chat/Composer.tsx
+msgid "Sends silently"
+msgstr "تُرسل بصمت"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Sends spam DMs"
@@ -14379,6 +14451,10 @@ msgstr "سيُرسل في الرسالة التالية"
 #: src/chat/MessageRow.tsx
 msgid "Sent multiple attachments"
 msgstr "أرسل عدة مرفقات"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Sent silently"
+msgstr "تُرسل بصمت"
 
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Sent. A volunteer on the team reviews it when they can; you will get a message with the decision and its reasons."
@@ -14934,6 +15010,10 @@ msgstr "الوضع البطيء في {channelName}"
 #: src/ui/settings/server/Channels.tsx
 msgid "Slow mode off"
 msgstr "الوضع البطيء متوقف"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Slow mode was on at that moment."
+msgstr "كان الوضع البطيء مفعّلًا في تلك اللحظة."
 
 #. placeholder {0}: duration(f.slowmode, i18n.locale)
 #. placeholder {0}: duration(n, i18n.locale)
@@ -16261,6 +16341,10 @@ msgstr "حُذفت الأسماء بعد 12 شهرًا من الفعالية، �
 msgid "The newest message of your announcements."
 msgstr "أحدث رسالة في إعلاناتك."
 
+#: src/chat/Composer.tsx
+msgid "The next message is sent silently. Tap to send it with notifications."
+msgstr "الرسالة التالية تُرسل بصمت. اضغط لإرسالها مع إشعارات."
+
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
 msgstr "تعذّر عرض الإشعار. تأكّد من أن إشعارات Zrzur مفعّلة في إعدادات هاتفك."
@@ -16925,6 +17009,7 @@ msgid "This module's data will be deleted on {0}."
 msgstr "ستُحذف بيانات هذه الوحدة في {0}."
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "This morning"
 msgstr "هذا الصباح"
 
@@ -16940,6 +17025,10 @@ msgstr "تعذّر تحميل هذه الصفحة"
 #: src/auth/errorText.ts
 msgid "This password has previously appeared in security leaks, please use another password."
 msgstr "ظهرت كلمة المرور هذه في تسريبات أمنية سابقة، يرجى استخدام كلمة مرور أخرى."
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "This person can't receive your messages right now."
+msgstr "لا يستطيع هذا الشخص استلام رسائلك الآن."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "This person is no longer in the server."
@@ -17379,10 +17468,12 @@ msgid "Toggle colour theme"
 msgstr "تبديل الوضع اللوني"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "صباح الغد"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tonight"
 msgstr "الليلة"
 
@@ -18874,6 +18965,7 @@ msgid "Wheels of Time"
 msgstr "عجلات الوقت"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "When"
 msgstr "متى"
 
@@ -19220,6 +19312,10 @@ msgstr "صالح لمدة"
 msgid "Worldwide"
 msgstr "في جميع أنحاء العالم"
 
+#: src/chat/Composer.tsx
+msgid "Write a message first."
+msgstr "اكتب رسالة أولًا."
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Write a question."
 msgstr "اكتب سؤالًا."
@@ -19409,6 +19505,10 @@ msgstr "يمكنك متابعته من الإعدادات ← البلاغات �
 #: src/ui/settings/user/Account.tsx
 msgid "You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, write to privacy@zrzur.com."
 msgstr "يمكنك تصغير عمرك في أي وقت. ويمكنك تكبيره مرة واحدة فقط، وضمن الفئة العمرية نفسها. وفي أي حالة أخرى راسلنا على privacy@zrzur.com."
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "You can no longer send messages there."
+msgstr "لم يعد بإمكانك إرسال رسائل هناك."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

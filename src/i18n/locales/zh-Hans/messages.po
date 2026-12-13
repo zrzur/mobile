@@ -142,6 +142,11 @@ msgstr "{0, plural, other {# 人}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, other {# 条结果}}"
 
+#. placeholder {0}: scheduledHere.length
+#: src/chat/Composer.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, other {# 条定时消息}}"
+
 #. placeholder {0}: seats.left ?? 0
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
@@ -555,6 +560,10 @@ msgstr "{sample} · ISO 8601"
 #: src/ui/settings/user/Language.tsx
 msgid "{sample} · Month first"
 msgstr "{sample} · 月在前"
+
+#: src/chat/Composer.tsx
+msgid "{scheduledFailed, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{scheduledFailed, plural, other {# 条定时消息未能发送}}"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "{secs} s"
@@ -3047,6 +3056,8 @@ msgstr "无法查看此频道"
 #: src/chat/interactions/InteractionModal.tsx
 #: src/chat/RemindSheet.tsx
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -3323,6 +3334,8 @@ msgid "Change the status emoji"
 msgstr "更改状态表情"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "Change the time"
 msgstr "更改时间"
@@ -3837,6 +3850,7 @@ msgstr "短片"
 #: src/chat/reactions/WhoReactedSheet.tsx
 #: src/chat/rich/EmojiPreviewSheet.tsx
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
@@ -7695,10 +7709,12 @@ msgid "in {server} since {joined}"
 msgstr "自 {joined} 起在 {server}"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 1 hour"
 msgstr "1 小时后"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 20 minutes"
 msgstr "20 分钟后"
 
@@ -7921,6 +7937,10 @@ msgstr "正在呼叫你"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Islamic or educational"
 msgstr "伊斯兰或教育"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "It could not be sent."
+msgstr "无法发送。"
 
 #: src/ui/settings/user/MyData.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
@@ -9430,6 +9450,11 @@ msgstr "消息请求"
 msgid "Message requests"
 msgstr "消息请求"
 
+#. placeholder {0}: messageTime(i18n, time)
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Message scheduled for {0}."
+msgstr "消息已定时于 {0} 发送。"
+
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "消息提示音"
@@ -10758,6 +10783,10 @@ msgstr "你的服务器中暂无安排"
 msgid "Nothing is recorded or sent."
 msgstr "不会录制或发送任何内容。"
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Nothing is scheduled here."
+msgstr "这里没有定时消息。"
+
 #: src/ui/forum/ForumScreen.tsx
 msgid "Nothing matches this filter."
 msgstr "没有符合此筛选条件的内容。"
@@ -11875,12 +11904,21 @@ msgid "Pick a server you're in."
 msgstr "选择一个你已加入的服务器。"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Pick a time"
 msgstr "选择时间"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "请选择至少一分钟之后的时间。"
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time that is still ahead."
 msgstr "请选择一个尚未到来的时间。"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time within the next {maxDays} days."
+msgstr "请选择未来 {maxDays} 天内的时间。"
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time within the next year."
@@ -13726,6 +13764,7 @@ msgstr "萨拉"
 #: src/app/(app)/settings-status.tsx
 #: src/chat/Composer.tsx
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/designs/Dock.tsx
 #: src/ui/events/EventEditor.tsx
@@ -13913,6 +13952,19 @@ msgstr "诈骗或欺诈"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Scams"
 msgstr "诈骗"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule"
+msgstr "定时发送"
+
+#: src/chat/Composer.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule message"
+msgstr "定时发送"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Scheduled messages"
+msgstr "定时消息"
 
 #: src/ui/designs/packLabels.ts
 msgid "School of Fish"
@@ -14244,6 +14296,10 @@ msgstr "提交申请"
 msgid "Send as a file"
 msgstr "作为文件发送"
 
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Send at"
+msgstr "发送时间"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "在聊天中发送附件"
@@ -14294,6 +14350,10 @@ msgstr "在频道中发送消息"
 msgid "Send messages in threads"
 msgstr "在子区中发送消息"
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Send now"
+msgstr "立即发送"
+
 #: src/notifications/PushSettings.tsx
 msgid "Send one to this device now."
 msgstr "立即向此设备发送一条。"
@@ -14311,6 +14371,10 @@ msgstr "发送举报"
 msgid "Send request"
 msgstr "发送请求"
 
+#: src/chat/Composer.tsx
+msgid "Send silently"
+msgstr "静默发送"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Send test"
 msgstr "发送测试"
@@ -14322,6 +14386,10 @@ msgstr "重新发送邮件"
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Send voice message"
 msgstr "发送语音消息"
+
+#: src/chat/Composer.tsx
+msgid "Send with notifications"
+msgstr "发送并通知"
 
 #: src/chat/interactions/EphemeralRows.tsx
 msgid "Sending command…"
@@ -14335,6 +14403,10 @@ msgstr "正在发送..."
 #: src/chat/interactions/CommandForm.tsx
 msgid "Sending…"
 msgstr "正在发送…"
+
+#: src/chat/Composer.tsx
+msgid "Sends silently"
+msgstr "将静默发送"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Sends spam DMs"
@@ -14379,6 +14451,10 @@ msgstr "将在下一条消息中发送"
 #: src/chat/MessageRow.tsx
 msgid "Sent multiple attachments"
 msgstr "发送多个附件"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Sent silently"
+msgstr "静默发送"
 
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Sent. A volunteer on the team reviews it when they can; you will get a message with the decision and its reasons."
@@ -14934,6 +15010,10 @@ msgstr "{channelName} 的慢速模式"
 #: src/ui/settings/server/Channels.tsx
 msgid "Slow mode off"
 msgstr "慢速模式已关闭"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Slow mode was on at that moment."
+msgstr "当时开启了慢速模式。"
 
 #. placeholder {0}: duration(f.slowmode, i18n.locale)
 #. placeholder {0}: duration(n, i18n.locale)
@@ -16261,6 +16341,10 @@ msgstr "活动结束 12 个月后名单已删除,数字会保留。"
 msgid "The newest message of your announcements."
 msgstr "公告中最新的一条消息。"
 
+#: src/chat/Composer.tsx
+msgid "The next message is sent silently. Tap to send it with notifications."
+msgstr "下一条消息将静默发送。轻点可改为带通知发送。"
+
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
 msgstr "无法显示通知。请检查手机设置中是否已为 Zrzur 开启通知。"
@@ -16925,6 +17009,7 @@ msgid "This module's data will be deleted on {0}."
 msgstr "此模块的数据将于 {0} 删除。"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "This morning"
 msgstr "今天早上"
 
@@ -16940,6 +17025,10 @@ msgstr "此页面无法加载"
 #: src/auth/errorText.ts
 msgid "This password has previously appeared in security leaks, please use another password."
 msgstr "此密码曾出现在安全泄露事件中，请使用其他密码。"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "This person can't receive your messages right now."
+msgstr "此人目前无法接收你的消息。"
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "This person is no longer in the server."
@@ -17379,10 +17468,12 @@ msgid "Toggle colour theme"
 msgstr "切换颜色主题"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "明天早上"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tonight"
 msgstr "今晚"
 
@@ -18874,6 +18965,7 @@ msgid "Wheels of Time"
 msgstr "时光之轮"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "When"
 msgstr "时间"
 
@@ -19220,6 +19312,10 @@ msgstr "有效期"
 msgid "Worldwide"
 msgstr "全球"
 
+#: src/chat/Composer.tsx
+msgid "Write a message first."
+msgstr "请先写一条消息。"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Write a question."
 msgstr "请输入问题。"
@@ -19409,6 +19505,10 @@ msgstr "你可以在 设置 → 举报与账号状态 中查看进度。"
 #: src/ui/settings/user/Account.tsx
 msgid "You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, write to privacy@zrzur.com."
 msgstr "你可以随时把年龄改小。年龄只能改大一次，且只能在同一年龄段内。其他情况请写信至 privacy@zrzur.com。"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "You can no longer send messages there."
+msgstr "你已无法在那里发送消息。"
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

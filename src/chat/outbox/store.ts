@@ -3,6 +3,7 @@
  * a time in the order written. See rules.ts for the behaviour.
  */
 import { markEncryptedChat } from "../encryptedChats";
+import { SILENT_FLAG } from "../scheduled/silent";
 import type { Channel, Client } from "@zrzur/sdk/solid";
 import { File, Paths } from "expo-file-system";
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
@@ -128,6 +129,7 @@ async function attempt(client: Client, channel: Channel, entry: OutboxEntry): Pr
         content: entry.content || undefined,
         attachments: attachments.length ? attachments : undefined,
         replies: entry.replies?.length ? entry.replies : undefined,
+        flags: entry.silent ? SILENT_FLAG : undefined,
       } as never,
       entry.key,
     );
@@ -204,7 +206,7 @@ export async function flushOutbox(client: Client) {
   if (!failed) failures = 0;
 }
 
-export type OutgoingMessage = { content: string; replies?: OutboxReply[]; files?: OutboxFile[] };
+export type OutgoingMessage = { content: string; replies?: OutboxReply[]; files?: OutboxFile[]; silent?: boolean };
 
 /**
  * Put a message in the outbox and send it (waits when offline). The row
@@ -217,6 +219,7 @@ export function sendMessage(client: Client, channel: Channel, message: OutgoingM
     content: message.content,
     replies: message.replies?.length ? message.replies : undefined,
     files: message.files?.length ? message.files : undefined,
+    silent: message.silent || undefined,
     status: connected ? "sending" : "unsent",
     createdAt: Date.now(),
   };

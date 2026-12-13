@@ -24,6 +24,8 @@ export type OutboxEntry = {
   content: string;
   replies?: OutboxReply[];
   files?: OutboxFile[];
+  /** Sent without a push or desktop notification (`@silent`, "Send silently") */
+  silent?: boolean;
   status: OutboxStatus;
   /** API error type of the last refused attempt */
   error?: string;

@@ -711,6 +711,7 @@ export default function ChannelScreen() {
                   onEditLast={editLast}
                   pin={pin}
                   onToggleMention={() => setMode((m) => (m?.kind === "reply" ? { ...m, mention: !m.mention } : m))}
+                  onToast={showToast}
                   onSent={() => {
                     markStarted(id);
                     setLastRead({ known: true });

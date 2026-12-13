@@ -142,6 +142,11 @@ msgstr "{0, plural, one {# personne} other {# personnes}}"
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# résultat} other {# résultats}}"
 
+#. placeholder {0}: scheduledHere.length
+#: src/chat/Composer.tsx
+msgid "{0, plural, one {# scheduled message} other {# scheduled messages}}"
+msgstr "{0, plural, one {# message programmé} other {# messages programmés}}"
+
 #. placeholder {0}: seats.left ?? 0
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
@@ -555,6 +560,10 @@ msgstr "{sample} · ISO 8601"
 #: src/ui/settings/user/Language.tsx
 msgid "{sample} · Month first"
 msgstr "{sample} · Mois d'abord"
+
+#: src/chat/Composer.tsx
+msgid "{scheduledFailed, plural, one {# scheduled message could not be sent} other {# scheduled messages could not be sent}}"
+msgstr "{scheduledFailed, plural, one {# message programmé n’a pas pu être envoyé} other {# messages programmés n’ont pas pu être envoyés}}"
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "{secs} s"
@@ -3047,6 +3056,8 @@ msgstr "Ne peut pas voir ce salon"
 #: src/chat/interactions/InteractionModal.tsx
 #: src/chat/RemindSheet.tsx
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/lib/permissions.ts
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
@@ -3323,6 +3334,8 @@ msgid "Change the status emoji"
 msgstr "Changer l’émoji du statut"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "Change the time"
 msgstr "Changer l'heure"
@@ -3837,6 +3850,7 @@ msgstr "clips"
 #: src/chat/reactions/WhoReactedSheet.tsx
 #: src/chat/rich/EmojiPreviewSheet.tsx
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/chat/scheduled/ScheduledListSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
 #: src/ui/app/parts.tsx
@@ -7695,10 +7709,12 @@ msgid "in {server} since {joined}"
 msgstr "Dans {server} depuis {joined}"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 1 hour"
 msgstr "Dans 1 heure"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "In 20 minutes"
 msgstr "Dans 20 minutes"
 
@@ -7921,6 +7937,10 @@ msgstr "t'appelle"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Islamic or educational"
 msgstr "Islamique ou éducatif"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "It could not be sent."
+msgstr "Il n’a pas pu être envoyé."
 
 #: src/ui/settings/user/MyData.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
@@ -9430,6 +9450,11 @@ msgstr "Demande de message"
 msgid "Message requests"
 msgstr "Demandes de message"
 
+#. placeholder {0}: messageTime(i18n, time)
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Message scheduled for {0}."
+msgstr "Message programmé pour {0}."
+
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message sounds"
 msgstr "Sons des messages"
@@ -10758,6 +10783,10 @@ msgstr "Rien n'est prévu dans tes serveurs"
 msgid "Nothing is recorded or sent."
 msgstr "Rien n'est enregistré ni envoyé."
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Nothing is scheduled here."
+msgstr "Rien n’est programmé ici."
+
 #: src/ui/forum/ForumScreen.tsx
 msgid "Nothing matches this filter."
 msgstr "Rien ne correspond à ce filtre."
@@ -11875,12 +11904,21 @@ msgid "Pick a server you're in."
 msgstr "Choisis un serveur dont tu fais partie."
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Pick a time"
 msgstr "Choisir une heure"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time at least a minute ahead."
+msgstr "Choisissez une heure au moins une minute plus tard."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time that is still ahead."
 msgstr "Choisis une heure qui n'est pas encore passée."
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Pick a time within the next {maxDays} days."
+msgstr "Choisissez une heure dans les {maxDays} prochains jours."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time within the next year."
@@ -13726,6 +13764,7 @@ msgstr "Sara"
 #: src/app/(app)/settings-status.tsx
 #: src/chat/Composer.tsx
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/designs/Dock.tsx
 #: src/ui/events/EventEditor.tsx
@@ -13913,6 +13952,19 @@ msgstr "Arnaque ou fraude"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Scams"
 msgstr "Arnaques"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule"
+msgstr "Programmer"
+
+#: src/chat/Composer.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Schedule message"
+msgstr "Programmer le message"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Scheduled messages"
+msgstr "Messages programmés"
 
 #: src/ui/designs/packLabels.ts
 msgid "School of Fish"
@@ -14244,6 +14296,10 @@ msgstr "Envoyer la candidature"
 msgid "Send as a file"
 msgstr "Envoyer comme fichier"
 
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Send at"
+msgstr "Envoyer le"
+
 #: src/ui/settings/permissions.ts
 msgid "Send attachments to chat"
 msgstr "Envoyer des pièces jointes dans le chat"
@@ -14294,6 +14350,10 @@ msgstr "Envoyer des messages dans les salons"
 msgid "Send messages in threads"
 msgstr "Envoyer des messages dans les fils"
 
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Send now"
+msgstr "Envoyer maintenant"
+
 #: src/notifications/PushSettings.tsx
 msgid "Send one to this device now."
 msgstr "Envoyer une notification à cet appareil maintenant."
@@ -14311,6 +14371,10 @@ msgstr "Envoyer le signalement"
 msgid "Send request"
 msgstr "Envoyer la demande"
 
+#: src/chat/Composer.tsx
+msgid "Send silently"
+msgstr "Envoyer en silence"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Send test"
 msgstr "Envoyer un test"
@@ -14322,6 +14386,10 @@ msgstr "Renvoyer l'e-mail"
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Send voice message"
 msgstr "Envoyer un message vocal"
+
+#: src/chat/Composer.tsx
+msgid "Send with notifications"
+msgstr "Envoyer avec notification"
 
 #: src/chat/interactions/EphemeralRows.tsx
 msgid "Sending command…"
@@ -14335,6 +14403,10 @@ msgstr "Envoi..."
 #: src/chat/interactions/CommandForm.tsx
 msgid "Sending…"
 msgstr "Envoi…"
+
+#: src/chat/Composer.tsx
+msgid "Sends silently"
+msgstr "Envoi silencieux"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Sends spam DMs"
@@ -14379,6 +14451,10 @@ msgstr "Envoyé dans le message suivant"
 #: src/chat/MessageRow.tsx
 msgid "Sent multiple attachments"
 msgstr "A envoyé plusieurs pièces jointes"
+
+#: src/chat/scheduled/ScheduleSheet.tsx
+msgid "Sent silently"
+msgstr "Envoyé en silence"
 
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Sent. A volunteer on the team reviews it when they can; you will get a message with the decision and its reasons."
@@ -14934,6 +15010,10 @@ msgstr "Mode lent dans {channelName}"
 #: src/ui/settings/server/Channels.tsx
 msgid "Slow mode off"
 msgstr "Mode lent désactivé"
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "Slow mode was on at that moment."
+msgstr "Le mode lent était actif à ce moment-là."
 
 #. placeholder {0}: duration(f.slowmode, i18n.locale)
 #. placeholder {0}: duration(n, i18n.locale)
@@ -16261,6 +16341,10 @@ msgstr "Les noms ont été supprimés 12 mois après l'événement. Les chiffres
 msgid "The newest message of your announcements."
 msgstr "Le message le plus récent de tes annonces."
 
+#: src/chat/Composer.tsx
+msgid "The next message is sent silently. Tap to send it with notifications."
+msgstr "Le prochain message est envoyé en silence. Touchez pour l’envoyer avec des notifications."
+
 #: src/notifications/PushSettings.tsx
 msgid "The notification could not be shown. Check that notifications are on for Zrzur in your phone's settings."
 msgstr "La notification n'a pas pu s'afficher. Vérifie que les notifications sont activées pour Zrzur dans les réglages de ton téléphone."
@@ -16925,6 +17009,7 @@ msgid "This module's data will be deleted on {0}."
 msgstr "Les données de ce module seront supprimées le {0}."
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "This morning"
 msgstr "Ce matin"
 
@@ -16940,6 +17025,10 @@ msgstr "Cette page n'a pas pu se charger"
 #: src/auth/errorText.ts
 msgid "This password has previously appeared in security leaks, please use another password."
 msgstr "Ce mot de passe a déjà été compromis lors de failles de sécurité, veuillez utiliser un autre mot de passe."
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "This person can't receive your messages right now."
+msgstr "Cette personne ne peut pas recevoir vos messages pour le moment."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "This person is no longer in the server."
@@ -17379,10 +17468,12 @@ msgid "Toggle colour theme"
 msgstr "Basculer le thème de couleurs"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "Demain matin"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tonight"
 msgstr "Ce soir"
 
@@ -18874,6 +18965,7 @@ msgid "Wheels of Time"
 msgstr "Roues du temps"
 
 #: src/chat/RemindSheet.tsx
+#: src/chat/scheduled/ScheduleSheet.tsx
 msgid "When"
 msgstr "Quand"
 
@@ -19220,6 +19312,10 @@ msgstr "Valable"
 msgid "Worldwide"
 msgstr "Dans le monde entier"
 
+#: src/chat/Composer.tsx
+msgid "Write a message first."
+msgstr "Écrivez d’abord un message."
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Write a question."
 msgstr "Écris une question."
@@ -19409,6 +19505,10 @@ msgstr "Vous pouvez la suivre dans Réglages → Signalements et statut."
 #: src/ui/settings/user/Account.tsx
 msgid "You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, write to privacy@zrzur.com."
 msgstr "Vous pouvez vous rajeunir à tout moment. Vous ne pouvez vous vieillir qu'une seule fois, et uniquement dans la même tranche d'âge. Pour tout autre cas, écrivez à privacy@zrzur.com."
+
+#: src/chat/scheduled/ScheduledListSheet.tsx
+msgid "You can no longer send messages there."
+msgstr "Vous ne pouvez plus envoyer de messages là-bas."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
