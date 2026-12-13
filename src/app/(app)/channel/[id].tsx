@@ -603,7 +603,8 @@ export default function ChannelScreen() {
                       // web ConversationStart: margin 32 16 24 (the list pads 12), gap 4, no title for your notes
                       <View style={{ marginTop: 32, marginBottom: 24, marginHorizontal: 4, gap: 4 }}>
                         {head?.type === "SavedMessages" ? null : (
-                          <AText autoDir variant="title" weight="bold" color={palette.header}>
+                          // a heading keeps the interface's side (with the Arabic line under it); its letters keep their own direction
+                          <AText autoDir autoAlign={false} variant="title" weight="bold" color={palette.header}>
                             {title}
                           </AText>
                         )}

@@ -349,7 +349,7 @@ function CallChat({ channelId }: { channelId: string }) {
                 if (item.kind === "start") {
                   return (
                     <View style={{ paddingVertical: 24, gap: 8 }}>
-                      <AText autoDir variant="title" weight="bold" color={palette.header}>
+                      <AText autoDir autoAlign={false} variant="title" weight="bold" color={palette.header}>
                         {head?.name ?? ""}
                       </AText>
                       <AText variant="label" color={palette.muted}>
