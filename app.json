@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "zrzur",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#0D0E16",
+    "backgroundColor": "#0A0B12",
     "ios": {
       "bundleIdentifier": "cc.zrzur.app",
       "supportsTablet": true,
@@ -139,7 +139,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0D0E16",
+          "backgroundColor": "#0A0B12",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
