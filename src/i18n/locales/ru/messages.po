@@ -8233,6 +8233,10 @@ msgstr "Оставить как есть"
 msgid "Keep message text for this many days (90 at most)"
 msgstr "Хранить текст сообщений столько дней (не более 90)"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Сохранить аккаунт"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep the text of messages"
 msgstr "Хранить текст сообщений"
@@ -16820,6 +16824,11 @@ msgstr "Это закрытый аккаунт"
 msgid "This account no longer exists."
 msgstr "Этот аккаунт больше не существует."
 
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Этот аккаунт будет удалён ({0}). Сохраните его, и всё останется как было."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
 msgstr "Это действие нельзя обжаловать, или вы уже подали апелляцию."
@@ -19608,6 +19617,10 @@ msgstr "Ты в списке ожидания"
 msgid "You are timed out and can't send messages right now."
 msgstr "У вас тайм-аут. Самое время сделать перерыв от чата."
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Вы попросили нас удалить этот аккаунт. Сохраните его, и всё останется как было."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "Вы также можете обратиться в выбранный вами сертифицированный орган по внесудебному урегулированию споров (статья 21 Закона о цифровых услугах). Это не влияет на ваше право обратиться в суд."
@@ -20088,6 +20101,10 @@ msgstr "Ваш аккаунт приостановлен"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
 msgstr "Ваш аккаунт заблокирован."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Ваш аккаунт ожидает удаления"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."

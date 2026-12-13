@@ -4,7 +4,7 @@ beforeEach(() => resetPreviewQueue());
 
 it("asks each conversation once, two at a time", async () => {
   const pending: (() => void)[] = [];
-  const make = (id: string) => ({ id, lastMessageId: "M", fetchMessages: jest.fn(() => new Promise<void>((done) => pending.push(done))) });
+  const make = (id: string) => ({ id, lastMessageId: "M", fetchMessage: jest.fn(() => new Promise<void>((done) => pending.push(done))) });
   const a = make("a");
   const b = make("b");
   const c = make("c");
@@ -12,16 +12,16 @@ it("asks each conversation once, two at a time", async () => {
   requestPreview(a);
   requestPreview(b);
   requestPreview(c);
-  expect(a.fetchMessages).toHaveBeenCalledTimes(1);
-  expect(b.fetchMessages).toHaveBeenCalledTimes(1);
-  expect(c.fetchMessages).not.toHaveBeenCalled();
+  expect(a.fetchMessage).toHaveBeenCalledTimes(1);
+  expect(b.fetchMessage).toHaveBeenCalledTimes(1);
+  expect(c.fetchMessage).not.toHaveBeenCalled();
   pending.shift()!();
   await new Promise((r) => setTimeout(r, 0));
-  expect(c.fetchMessages).toHaveBeenCalledWith({ limit: 1 });
+  expect(c.fetchMessage).toHaveBeenCalledWith("M");
 });
 
 it("skips a conversation with no messages", () => {
-  const empty = { id: "e", fetchMessages: jest.fn(async () => undefined) };
+  const empty = { id: "e", fetchMessage: jest.fn(async () => undefined) };
   requestPreview(empty);
-  expect(empty.fetchMessages).not.toHaveBeenCalled();
+  expect(empty.fetchMessage).not.toHaveBeenCalled();
 });

@@ -33,6 +33,7 @@ import {
 import { forgetEncryptedChats } from "@/chat/encryptedChats";
 import { resetScheduled } from "@/chat/scheduled/store";
 import { resetServerTags } from "@/ui/tags/serverTags";
+import { resetPreviewQueue } from "@/ui/app/previewQueue";
 import { clearMessageCache } from "@/chat/messageCache";
 
 export type AuthState =
@@ -113,6 +114,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         forgetEncryptedChats();
         resetScheduled();
         resetServerTags();
+        // the last lines asked for belong to this account: the next one asks again
+        resetPreviewQueue();
         forgetRecentPlaces();
         setSessionEnded(true);
         setState({ status: "signedOut" });
@@ -200,6 +203,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         forgetEncryptedChats();
         resetScheduled();
         resetServerTags();
+        // the last lines asked for belong to this account: the next one asks again
+        resetPreviewQueue();
         forgetRecentPlaces();
         setMfa(null);
         setState({ status: "signedOut" });

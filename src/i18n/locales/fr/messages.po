@@ -8233,6 +8233,10 @@ msgstr "Le garder tel quel"
 msgid "Keep message text for this many days (90 at most)"
 msgstr "Conserver le texte des messages pendant ce nombre de jours (90 au maximum)"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep the text of messages"
 msgstr "Conserver le texte des messages"
@@ -16820,6 +16824,11 @@ msgstr "Ce compte est privé"
 msgid "This account no longer exists."
 msgstr "Ce compte n'existe plus."
 
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Ce compte sera supprimé le {0}. Garde-le, et tout restera comme avant."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
 msgstr "Cette mesure ne peut pas être contestée, ou tu l'as déjà contestée."
@@ -19608,6 +19617,10 @@ msgstr "Tu es sur la liste d'attente"
 msgid "You are timed out and can't send messages right now."
 msgstr "Vous êtes temporairement restreint et ne pouvez pas envoyer de messages pour le moment."
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Tu nous as demandé de supprimer ce compte. Garde-le, et tout restera comme avant."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "Vous pouvez aussi saisir un organe de règlement extrajudiciaire des litiges certifié de votre choix (article 21 du règlement sur les services numériques). Cela n'affecte pas votre droit d'agir en justice."
@@ -20088,6 +20101,10 @@ msgstr "Ton compte est suspendu"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
 msgstr "Votre compte est suspendu."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Votre compte est en attente de suppression"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."

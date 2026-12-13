@@ -8233,6 +8233,10 @@ msgstr "Keep it as it is"
 msgid "Keep message text for this many days (90 at most)"
 msgstr "Keep message text for this many days (90 at most)"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Keep my account"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep the text of messages"
 msgstr "Keep the text of messages"
@@ -16820,6 +16824,11 @@ msgstr "This account is private"
 msgid "This account no longer exists."
 msgstr "This account no longer exists."
 
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "This account will be deleted on {0}. Keep it, and everything stays as it was."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
 msgstr "This action can't be appealed, or you already appealed it."
@@ -19608,6 +19617,10 @@ msgstr "You are on the waiting list"
 msgid "You are timed out and can't send messages right now."
 msgstr "You are timed out and can't send messages right now."
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "You asked us to delete this account. Keep it, and everything stays as it was."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
@@ -20088,6 +20101,10 @@ msgstr "Your account is suspended"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
 msgstr "Your account is suspended."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Your account is waiting to be deleted"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."

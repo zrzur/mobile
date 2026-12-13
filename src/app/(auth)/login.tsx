@@ -42,6 +42,8 @@ export default function Login() {
   const passwordRef = useRef<TextInputInstance>(null);
   const emailRef = useRef<TextInputInstance>(null);
   const captchaRef = useRef<CaptchaHandle>(null);
+  // "Keep my account" was pressed: the sign-in again, and its code step, cancel the deletion
+  const keepAccount = useRef(false);
 
   if (sessionEnded) {
     return (
@@ -63,12 +65,32 @@ export default function Login() {
   if (restricted) {
     return (
       <AuthPage>
-        <FlowRestricted restriction={restricted.restriction} onBack={() => setRestricted(null)} />
+        <FlowRestricted
+          restriction={restricted.restriction}
+          onBack={() => {
+            keepAccount.current = false;
+            setRestricted(null);
+          }}
+          onKeep={keepIt}
+        />
       </AuthPage>
     );
   }
 
-  async function submit() {
+  /**
+   * "Keep my account" (Zrzur 26.5): the same sign-in again, now cancelling
+   * the deletion; the code is asked again if the account has one
+   */
+  async function keepIt() {
+    setRestricted(null);
+    await signIn(true);
+  }
+
+  /** The form's own sign-in: never cancels a deletion by itself */
+  const submit = () => signIn(false);
+
+  async function signIn(keep: boolean) {
+    keepAccount.current = keep;
     const next = { email: checkEmail(i18n, email), password: required(i18n, password) };
     setChecks(next);
     if (next.email) return emailRef.current?.focus();
@@ -80,6 +102,7 @@ export default function Login() {
           password,
           friendlyName: deviceName(i18n),
           captcha: captcha ?? undefined,
+          keepAccount: keepAccount.current,
         });
         const outcome = await acceptLogin(result);
         if (outcome === "disabled") setRestricted({ restriction: result.kind === "disabled" ? result.restriction : undefined });
@@ -106,6 +129,7 @@ export default function Login() {
         method,
         value,
         friendlyName: deviceName(i18n),
+        keepAccount: keepAccount.current,
       });
       const outcome = await acceptLogin(result);
       if (outcome === "disabled") setRestricted({ restriction: result.kind === "disabled" ? result.restriction : undefined });

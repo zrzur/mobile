@@ -150,7 +150,14 @@ function toResult(api: Api, response: LoginResponse): LoginResult {
 /** Sign in with email and password */
 export function login(
   api: Api,
-  input: { email: string; password: string; friendlyName: string; captcha?: string },
+  input: {
+    email: string;
+    password: string;
+    friendlyName: string;
+    captcha?: string;
+    /** "Keep my account": cancel the deletion the person asked for (Zrzur 26.5) */
+    keepAccount?: boolean;
+  },
 ): Promise<LoginResult> {
   return guard(async () => {
     const response = (await api.raw("post", "/auth/session/login", {
@@ -158,6 +165,7 @@ export function login(
       password: input.password,
       friendly_name: input.friendlyName,
       ...(input.captcha ? { captcha: input.captcha } : {}),
+      ...(input.keepAccount ? { keep_account: true } : {}),
     })) as LoginResponse;
     return toResult(api, response);
   });
@@ -171,6 +179,8 @@ export function submitMfa(
     method: MfaMethod;
     value: string;
     friendlyName: string;
+    /** "Keep my account" holds for the code step too: the server decides after the code */
+    keepAccount?: boolean;
   },
 ): Promise<LoginResult> {
   const value = input.value.trim();
@@ -185,6 +195,7 @@ export function submitMfa(
       mfa_ticket: input.ticket,
       mfa_response,
       friendly_name: input.friendlyName,
+      ...(input.keepAccount ? { keep_account: true } : {}),
     })) as LoginResponse;
     return toResult(api, response);
   }, "mfa");

@@ -8233,6 +8233,10 @@ msgstr "Dejarlo como está"
 msgid "Keep message text for this many days (90 at most)"
 msgstr "Conservar el texto de los mensajes durante este número de días (máximo 90)"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "Conservar mi cuenta"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep the text of messages"
 msgstr "Conservar el texto de los mensajes"
@@ -16820,6 +16824,11 @@ msgstr "Esta cuenta es privada"
 msgid "This account no longer exists."
 msgstr "Esta cuenta ya no existe."
 
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "Esta cuenta se eliminará el {0}. Consérvala y todo seguirá como estaba."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
 msgstr "Esta medida no se puede apelar, o ya la apelaste."
@@ -19608,6 +19617,10 @@ msgstr "Estás en la lista de espera"
 msgid "You are timed out and can't send messages right now."
 msgstr "Estás aislado y no puedes enviar mensajes ahora mismo."
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "Nos pediste eliminar esta cuenta. Consérvala y todo seguirá como estaba."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "También puedes llevar esto a un organismo certificado de resolución extrajudicial de litigios de tu elección (artículo 21 de la Ley de Servicios Digitales). Esto no afecta a tu derecho a acudir a los tribunales."
@@ -20088,6 +20101,10 @@ msgstr "Tu cuenta está suspendida"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
 msgstr "Tu cuenta está suspendida."
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "Tu cuenta está pendiente de eliminación"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."

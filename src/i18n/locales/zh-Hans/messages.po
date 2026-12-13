@@ -8233,6 +8233,10 @@ msgstr "保持原样"
 msgid "Keep message text for this many days (90 at most)"
 msgstr "消息文本保留的天数（最多 90 天）"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Keep my account"
+msgstr "保留我的账号"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Keep the text of messages"
 msgstr "保留消息文本"
@@ -16820,6 +16824,11 @@ msgstr "此账号是私密的"
 msgid "This account no longer exists."
 msgstr "此账号已不存在。"
 
+#. placeholder {0}: formatUntil()
+#: src/ui/auth/FlowRestricted.tsx
+msgid "This account will be deleted on {0}. Keep it, and everything stays as it was."
+msgstr "此账号将于 {0} 删除。保留它，一切都会保持原样。"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "This action can't be appealed, or you already appealed it."
 msgstr "此处置无法申诉，或你已经申诉过。"
@@ -19608,6 +19617,10 @@ msgstr "你在候补名单中"
 msgid "You are timed out and can't send messages right now."
 msgstr "你已被禁言，目前无法发送消息。"
 
+#: src/ui/auth/FlowRestricted.tsx
+msgid "You asked us to delete this account. Keep it, and everything stays as it was."
+msgstr "你要求我们删除此账号。保留它，一切都会保持原样。"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "你也可以将此事提交给你选择的经认证的庭外争议解决机构（《数字服务法》第 21 条）。这不影响你向法院起诉的权利。"
@@ -20088,6 +20101,10 @@ msgstr "你的账号已被暂停"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
 msgstr "你的账号已被暂停。"
+
+#: src/ui/auth/FlowRestricted.tsx
+msgid "Your account is waiting to be deleted"
+msgstr "你的账号正在等待删除"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."
