@@ -266,6 +266,11 @@ msgstr "{0} miembro"
 msgid "{0} members"
 msgstr "{0} miembros"
 
+#. placeholder {0}: item.months
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "{0} months"
+msgstr "{0} meses"
+
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
 #. placeholder {1}: number(game.achievements_total ?? 0)
@@ -332,6 +337,11 @@ msgstr "{0} estrellas"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "{0} was removed and can't come back until you let them in."
 msgstr "Se sacó a {0} y no podrá volver hasta que le dejes entrar."
+
+#. placeholder {0}: item.count
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "{0} Wings, {length}"
+msgstr "{0} alas, {length}"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: String(list.length)
@@ -753,6 +763,10 @@ msgstr "1 hora"
 msgid "1 minute"
 msgstr "1 minuto"
 
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "1 month"
+msgstr "1 mes"
+
 #: src/ui/app/VoiceRoom.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "1 person is here"
@@ -763,6 +777,14 @@ msgstr "1 persona está aquí"
 #: src/ui/settings/server/Members.tsx
 msgid "1 week"
 msgstr "1 semana"
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "1 Wing, {length}"
+msgstr "1 ala, {length}"
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "1 year"
+msgstr "1 año"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -949,6 +971,10 @@ msgstr "Una galaxia a tu alrededor."
 #: src/ui/settings/user/Profile.tsx
 msgid "A GIF or animated WebP plays."
 msgstr "Se reproduce un GIF o WebP animado."
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "A gift from {giver}"
+msgstr "Un regalo de {giver}"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A meaningful, verified technical contribution to Zrzur itself, or an approved official development role."
@@ -7050,6 +7076,11 @@ msgstr "Los GIF aún no están disponibles"
 msgid "Gift from {giverName}. Ends on {0}, nothing renews."
 msgstr "Regalo de {giverName}. Termina el {0}, nada se renueva."
 
+#: src/app/(app)/gift/[code].tsx
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "Gift link"
+msgstr "Enlace de regalo"
+
 #: src/ui/designs/packLabels.ts
 msgid "Gifts"
 msgstr "Regalos"
@@ -8805,6 +8836,7 @@ msgstr "Al cargar, se conecta con {0}. Reciben tu dirección IP y pueden guardar
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventLinkCard.tsx
+#: src/ui/gift/GiftLinkCard.tsx
 #: src/ui/kit/Skeleton.tsx
 #: src/ui/kit/States.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -12845,6 +12877,10 @@ msgstr "Código de recuperación"
 msgid "Recovery codes"
 msgstr "Códigos de recuperación"
 
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "Redeem"
+msgstr "Canjear"
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Reduce"
 msgstr "Reducir"
@@ -15257,6 +15293,10 @@ msgstr "Alguien"
 msgid "Someone may be at risk"
 msgstr "Alguien podría estar en peligro"
 
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "Someone redeemed this gift already."
+msgstr "Alguien ya canjeó este regalo."
+
 #: src/ui/invite/InviteCard.tsx
 msgid "Someone who runs it will look at your request."
 msgstr "Alguien que lo administra revisará tu solicitud."
@@ -16878,6 +16918,10 @@ msgstr "Este bot es privado y solo puede ser añadido por su creador."
 msgid "This bot isn't on Discover."
 msgstr "Este bot no está en Descubrir."
 
+#: src/auth/errorText.ts
+msgid "This can't be done right now. Check what you entered and try again."
+msgstr "Esto no se puede hacer ahora mismo. Revisa lo que introdujiste e inténtalo de nuevo."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
 msgstr "Esto no se puede denunciar. Puede que se haya eliminado o que ya no puedas verlo."
@@ -17008,6 +17052,18 @@ msgstr "Este tipo de archivo no está permitido."
 #: src/chat/interactions/InteractionModal.tsx
 msgid "This form has expired."
 msgstr "Este formulario ha caducado."
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "This gift link doesn't exist."
+msgstr "Este enlace de regalo no existe."
+
+#: src/auth/errorText.ts
+msgid "This gift link was redeemed already, or refunded."
+msgstr "Este enlace de regalo ya se canjeó o se reembolsó."
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "This gift was refunded."
+msgstr "Este regalo se reembolsó."
 
 #: src/auth/errorText.ts
 msgid "This group is too large, you can have up to {max} users."
@@ -19940,6 +19996,10 @@ msgstr "Eres dueño de {max} servidores, el máximo que puede tener una persona.
 msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
 msgstr "Demuestras que el identificador es tuyo poniendo un código donde solo tú puedes. Bluesky nunca te pide iniciar sesión para esto."
 
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "You redeemed this gift."
+msgstr "Canjeaste este regalo."
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
 msgstr "Demuestras que el canal es tuyo poniendo un código en su descripción o en una publicación fijada. Una persona del equipo lo comprueba a mano junto con el número de seguidores; Zrzur no se conecta a la plataforma."
@@ -20058,6 +20118,10 @@ msgstr "Has enviado muchas denuncias hoy. Inténtalo mañana o elige un motivo u
 #: src/auth/errorText.ts
 msgid "You've sent too many friend requests, the maximum is {max}"
 msgstr "Has enviado demasiadas solicitudes de amistad, el máximo es {max}"
+
+#: src/auth/errorText.ts
+msgid "You've used all your Wings. You can give up to {max}."
+msgstr "Has usado todas tus Plumas. Puedes dar hasta {max}."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Youngest account allowed, in days"
@@ -20252,6 +20316,10 @@ msgstr "tu gamertag, y nada más, y lo guardamos en la UE."
 #: src/ui/settings/user/Connections.tsx
 msgid "Your gamertag, so friends can add you."
 msgstr "Tu gamertag, para que tus amigos te agreguen."
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "Your gift, waiting to be redeemed"
+msgstr "Tu regalo, esperando a ser canjeado"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your GitHub account and your best public repositories."
@@ -20498,6 +20566,10 @@ msgstr "Zrzur no respondió a tiempo."
 #: src/ui/settings/userSections.ts
 msgid "Zrzur Feather"
 msgstr "Zrzur Feather"
+
+#: src/ui/gift/GiftLinkCard.tsx
+msgid "Zrzur Feather, {length}"
+msgstr "Zrzur Feather, {length}"
 
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"

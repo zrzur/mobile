@@ -77,6 +77,8 @@ const BY_TYPE = {
   PayloadTooLarge: msg`Your message is too long, please remove some characters and try again.`,
   TotpAlreadyEnabled: msg`Multi-factor authentication is already enabled for this account.`,
   FeatureDisabled: msg`This feature is currently disabled.`,
+  GiftCodeUsed: msg`This gift link was redeemed already, or refunded.`,
+  InvalidOperation: msg`This can't be done right now. Check what you entered and try again.`,
 } as const;
 
 /** A refused right the server names gets its own sentence (web i18n/errors.tsx) */
@@ -173,6 +175,7 @@ export function errorText(i18n: I18n, error: AuthError): string {
   if (max !== undefined) {
     if (error.type === "TooManyServers") return i18n._(msg`You can't be in more than ${max} servers, please leave one and try again.`);
     if (error.type === "TooManyChannels") return i18n._(msg`You can't have more than ${max} channels on this server.`);
+    if (error.type === "TooManySupercharges") return i18n._(msg`You've used all your Wings. You can give up to ${max}.`);
     if (error.type === "TooManyEmoji") return i18n._(msg`You can't have more than ${max} emojis on this server.`);
   }
   if (error.type === "MissingPermission" && typeof error.body.permission === "string") {

@@ -5,12 +5,13 @@ import { Platform, View } from "react-native";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { EventLinkCard } from "@/ui/events/EventLinkCard";
+import { GiftLinkCard } from "@/ui/gift/GiftLinkCard";
 import { MediaShieldContext } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./embeds";
 import { MessageEmbeds } from "./MessageEmbeds";
-import { loneEventLink } from "./ownLink";
+import { loneEventLink, loneGiftLink } from "./ownLink";
 import { PollCard } from "./PollCard";
 import { StickerView } from "./StickerView";
 import { isAudioTrack, isVoiceAttachment, playableVoiceSrc } from "./voice";
@@ -47,6 +48,8 @@ export const MessageExtras = memo(function MessageExtras({
     sticker: !!m.sticker,
     // an event link sent alone shows the event (web EventLinkCard)
     event: loneEventLink(m.content) ?? null,
+    // a gift link sent alone shows the gift, with Redeem (web GiftLink)
+    gift: loneGiftLink(m.content)?.code ?? null,
     canRemove: canRemoveLinkPreviews({
       embeds: m.embeds,
       author: m.author ? { self: m.author.relationship === "User" || m.author.self, official: m.author.official } : null,
@@ -67,7 +70,7 @@ export const MessageExtras = memo(function MessageExtras({
 
   // our own invite and bot links show their card in the text instead
   const shown = shownEmbeds(embeds);
-  if (!f.files.length && !shown.length && !f.poll && !f.event && !f.sticker) return null;
+  if (!f.files.length && !shown.length && !f.poll && !f.event && !f.gift && !f.sticker) return null;
 
   return (
     <MediaShieldContext.Provider value={shield}>
@@ -81,6 +84,7 @@ export const MessageExtras = memo(function MessageExtras({
         ),
       )}
       {f.event ? <EventLinkCard link={f.event} /> : null}
+      {f.gift ? <GiftLinkCard code={f.gift} /> : null}
       {shown.length ? (
         <MessageEmbeds message={message} embeds={shown} canRemove={f.canRemove} onOpenLink={onOpenLink} onOpenImage={onOpenImage} onLongPress={onLongPress} />
       ) : null}
