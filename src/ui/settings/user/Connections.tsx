@@ -1,10 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Client } from "@zrzur/sdk/solid";
+import * as Clipboard from "expo-clipboard";
 import * as WebBrowser from "expo-web-browser";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { Card } from "@/ui/kit/Layout";
+import { TextField } from "@/ui/auth/parts";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -17,12 +19,14 @@ import {
   type LinkedAccount,
   type LinkedAccounts,
   type ServiceId,
+  IN_EU,
   LINKED_CONSENT_VERSION,
   MAX_SHOWN_REPOS,
   PRIVACY_URL,
   RETURN_ORIGIN,
   SERVICES,
   SERVICE_NAMES,
+  US_TRANSFER,
   daysLeft,
   needsConsent,
   onProfile,
@@ -38,7 +42,16 @@ import { SteamGamesSheet, SteamTile } from "@/ui/profile/SteamGames";
 import { openExternal } from "@/ui/kit/openLink";
 import { radius } from "@/theme/tokens";
 
-const ICONS: Record<ServiceId, IconName> = { steam: "game-controller", twitch: "video-camera", github: "code", battlenet: "identification-badge" };
+const ICONS: Record<ServiceId, IconName> = {
+  steam: "game-controller",
+  twitch: "video-camera",
+  github: "code",
+  battlenet: "identification-badge",
+  spotify: "music-note",
+  xbox: "game-controller",
+  playstation: "game-controller",
+  bluesky: "at",
+};
 
 const base = (service: ServiceId) => `/users/@me/connections/${service}`;
 
@@ -62,7 +75,7 @@ async function signIn(client: Client, service: ServiceId): Promise<boolean> {
   return true;
 }
 
-/** Connections (web settings › Connections): Steam, then Twitch, GitHub and Battle.net */
+/** Connections (web settings › Connections): Steam, then Twitch, GitHub, Battle.net, Spotify, Xbox, PlayStation and Bluesky */
 export function ConnectionsPage() {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -99,6 +112,13 @@ export function ConnectionsPage() {
               );
             })
           )}
+          {data ? (
+            data.bluesky?.account ? (
+              <LinkedCard service="bluesky" account={data.bluesky.account} now={now} onChanged={load} />
+            ) : (
+              <BlueskyConnectCard available={data.bluesky?.available ?? false} onLinked={load} />
+            )
+          ) : null}
           <View style={{ gap: 8 }}>
             <AText variant="caption" color={palette.fg2}>
               {t`From Steam. Steam is a trademark of Valve Corporation; Zrzur is not affiliated with Valve. Game pictures, achievement names and icons belong to their owners.`}
@@ -140,12 +160,21 @@ function ConsentText({ service, intro }: { service: ServiceId; intro: boolean })
     twitch: t`your Twitch name, picture, bio and channel link, whether you are a partner or affiliate, the category of your last stream, and whether you are live now with the stream title, and keep them in the EU.`,
     github: t`your GitHub username, name, picture, bio and link, your follower and repository counts, and up to 12 of your most starred own public repositories with their description, language and stars, and keep them in the EU.`,
     battlenet: t`your BattleTag, and nothing else, and keep it in the EU.`,
+    spotify: t`your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU.`,
+    xbox: t`your gamertag, and nothing else, and keep it in the EU.`,
+    playstation: t`your PSN online ID, and nothing else, and keep it in the EU.`,
+    bluesky: t`your handle, its account id, your display name and picture, and keep them in the EU.`,
   };
+  const readOnce = t`we read it once, when you link. Link again to update it. We keep no sign-in.`;
   const updates: Record<ServiceId, string> = {
     steam: t`we copy it again only when you press Refresh. Private on Steam means nothing shows here. You can hide or disconnect at any time in Settings; disconnecting deletes this copy.`,
     twitch: t`We give Twitch your channel id so it tells us when you go live or offline; people who can see your profile then see that you are live. We read your name again once a day and keep nothing from Twitch older than 24 hours. We keep no Twitch sign-in.`,
     github: t`we read your repositories again only when you press Refresh. We keep no GitHub sign-in.`,
     battlenet: t`Battle.net lets us keep it for 30 days. Confirm on Battle.net before then to keep it; otherwise we delete it. We keep no Battle.net sign-in.`,
+    spotify: readOnce,
+    xbox: readOnce,
+    playstation: readOnce,
+    bluesky: readOnce,
   };
   const steam = service === "steam";
   return (
@@ -169,7 +198,7 @@ function ConsentText({ service, intro }: { service: ServiceId; intro: boolean })
         <>
         <Para lead={t`Updates:`}>{`${updates[service]} ${t`Disconnecting deletes everything we copied.`}`}</Para>
         <Para lead={t`Keep in mind:`}>
-          {`${t`This ties your ${name} account to your Zrzur account.`} ${service !== "github" ? `${usTransfer} ` : ""}${mayReveal} `}
+          {`${t`This ties your ${name} account to your Zrzur account.`} ${US_TRANSFER.includes(service) ? `${usTransfer} ` : ""}${mayReveal} `}
           <AText variant="label" weight="semibold" color={palette.link} style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => void openExternal(PRIVACY_URL)}>
             {t`Privacy Policy: linked accounts`}
           </AText>
@@ -185,7 +214,10 @@ function ConsentBox({ service, agreed, onChange }: { service: ServiceId; agreed:
   const { t } = useLingui();
   const { palette } = useTheme();
   const name = SERVICE_NAMES[service];
-  const label = t`I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with ${name} in the United States.`;
+  // a service in the EU names no transfer (web ConsentLabel inEu)
+  const label = IN_EU.includes(service)
+    ? t`I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me.`
+    : t`I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with ${name} in the United States.`;
   return (
     <CheckRow compact checked={agreed} onChange={onChange} label={label} testID={`consent-${service}`}>
       <AText variant="label" color={palette.fg}>
@@ -298,6 +330,10 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
     twitch: t`Your Twitch channel, and when you are live.`,
     github: t`Your GitHub account and your best public repositories.`,
     battlenet: t`Your BattleTag, so friends can add you.`,
+    spotify: t`Your Spotify profile.`,
+    xbox: t`Your gamertag, so friends can add you.`,
+    playstation: t`Your PSN online ID, so friends can add you.`,
+    bluesky: t`Your Bluesky handle.`,
   };
   const description = available ? line[service] : steam ? t`Steam can't be linked on this server yet.` : t`${name} can't be linked on this server yet.`;
 
@@ -345,6 +381,159 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
                   }}
                 />
                 <SmallButton primary label={steam ? t`Continue to Steam` : t`Continue to ${name}`} onPress={() => void go()} disabled={!agreed || busy} testID={`continue-${service}`} />
+              </Actions>
+            </Consent>
+          </Body>
+        ) : null}
+      </Card>
+    </SettingsSection>
+  );
+}
+
+/** Where to put the code that proves a Bluesky handle (any one of them) */
+type BlueskyChallenge = { handle: string; code: string; dns_name: string; file_url: string; profile: boolean };
+
+/** A line of Latin text that may be long (a code, a DNS name, an address) */
+function Mono({ children }: { children: string }) {
+  const { palette } = useTheme();
+  return (
+    <AText variant="label" color={palette.fg} selectable style={{ fontFamily: "monospace", writingDirection: "ltr" }}>
+      {children}
+    </AText>
+  );
+}
+
+/**
+ * Bluesky (web BlueskyCard, P7-15). A handle is a domain name, so there is
+ * no sign-in page: the person puts a code where only the handle's owner
+ * can (a DNS record, a file on the domain, or their Bluesky profile text),
+ * then we check it.
+ */
+function BlueskyConnectCard({ available, onLinked }: { available: boolean; onLinked: () => Promise<void> }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const client = useClient();
+  const [open, setOpen] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const [handle, setHandle] = useState("");
+  const [challenge, setChallenge] = useState<BlueskyChallenge | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  // a plain name keeps the `{name}` placeholder the other services' text uses
+  const name = SERVICE_NAMES.bluesky;
+
+  const reset = () => {
+    setOpen(false);
+    setAgreed(false);
+    setChallenge(null);
+    setError(null);
+  };
+  const run = async (action: () => Promise<void>, failed: string) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await action();
+    } catch (err) {
+      setError(`${failed} ${describeError(err)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const getCode = () =>
+    run(async () => {
+      setChallenge(await client.api.raw<BlueskyChallenge>("post", `${base("bluesky")}/start`, { handle: handle.trim() }));
+    }, t`That did not work.`);
+  const check = () =>
+    run(
+      async () => {
+        await client.api.raw("post", `${base("bluesky")}/finish`, { handle: challenge?.handle });
+        reset();
+        await onLinked();
+      },
+      t`We could not find the code for this handle yet. Changes to DNS can take a few minutes.`,
+    );
+  const copy = (code: string) => {
+    void Clipboard.setStringAsync(code).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
+  const place = (lead: string, value?: string) => (
+    <View style={{ flexDirection: "row", gap: 8 }}>
+      <AText variant="label" color={palette.fg2}>
+        {"•"}
+      </AText>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <AText variant="label" color={palette.fg2}>
+          {lead}
+        </AText>
+        {value ? <Mono>{value}</Mono> : null}
+      </View>
+    </View>
+  );
+
+  return (
+    <SettingsSection title="Bluesky">
+      <Card padding={0} gap={0} testID="connect-card-bluesky">
+        <AccountRow
+          service="bluesky"
+          title={t`Not linked`}
+          description={available ? t`Your Bluesky handle.` : t`Bluesky can't be linked on this server yet.`}
+          control={available && !open ? <SmallButton primary label={t`Connect Bluesky`} onPress={() => setOpen(true)} testID="connect-bluesky" /> : null}
+        />
+        {open ? (
+          <Body>
+            <Consent title={t`Connect Bluesky`}>
+              <Para>{t`You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this.`}</Para>
+              <Para lead={t`We will copy:`}>{t`your handle, its account id, your display name and picture, and keep them in the EU.`}</Para>
+              <Para lead={t`Who sees it:`}>{t`nobody until you switch it on. Then anyone who can open your Zrzur profile. If you are under 18, or we do not know your age, only your friends.`}</Para>
+              <Para lead={t`Keep in mind:`}>
+                {`${t`${name} is a US company: what we send it and read from it goes to the United States, where your data may be less protected than in the EU (for example, US authorities may be able to access it).`} ${t`What you play or post there can say something about your beliefs, health or sexuality.`} `}
+                <AText variant="label" weight="semibold" color={palette.link} style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => void openExternal(PRIVACY_URL)}>
+                  {t`Privacy Policy: linked accounts`}
+                </AText>
+              </Para>
+              <ConsentBox service="bluesky" agreed={agreed} onChange={setAgreed} />
+              {challenge ? (
+                <View style={{ gap: 8 }}>
+                  <CardNote>{t`Put this code in one of these places, then press Check:`}</CardNote>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.sm, borderWidth: 1, borderColor: palette.borderSubtle }}>
+                    <View style={{ flex: 1, minWidth: 0 }}>
+                      <Mono>{challenge.code}</Mono>
+                    </View>
+                    <OutlinedButton label={copied ? t`Copied` : t`Copy`} onPress={() => copy(challenge.code)} />
+                  </View>
+                  <View style={{ gap: 4 }}>
+                    {place(t`A DNS TXT record named`, challenge.dns_name)}
+                    {place(t`A text file at`, challenge.file_url)}
+                    {place(t`Anywhere in your Bluesky profile description`)}
+                  </View>
+                  <CardNote>{t`You can remove the code again once the link is made.`}</CardNote>
+                </View>
+              ) : (
+                <TextField
+                  label={t`Bluesky handle`}
+                  hideLabel
+                  placeholder="name.bsky.social"
+                  latin
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="off"
+                  value={handle}
+                  editable={agreed && !busy}
+                  onChangeText={setHandle}
+                  testID="bluesky-handle"
+                />
+              )}
+              {error ? <ErrorLine>{error}</ErrorLine> : null}
+              <Actions>
+                <OutlinedButton label={t`Not now`} disabled={busy} onPress={reset} />
+                {challenge ? (
+                  <SmallButton primary label={t`Check`} onPress={() => void check()} disabled={busy} testID="bluesky-check" />
+                ) : (
+                  <SmallButton primary label={t`Get code`} onPress={() => void getCode()} disabled={!agreed || busy || !handle.trim()} testID="bluesky-get-code" />
+                )}
               </Actions>
             </Consent>
           </Body>
@@ -430,6 +619,14 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
         {t`Confirm within ${number(days)} days`}
       </AText>
     );
+  } else if (service === "spotify") {
+    description = t`Spotify profile`;
+  } else if (service === "xbox") {
+    description = t`Gamertag`;
+  } else if (service === "playstation") {
+    description = t`PSN online ID`;
+  } else if (service === "bluesky") {
+    description = t`Bluesky handle`;
   }
 
   const hidden = account.hidden_titles ?? [];
@@ -437,13 +634,18 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
   const shownRepos = account.shown_repos ?? [];
   const canRefresh = now >= account.refresh_after;
   const asking = needsConsent(account) && !notNow;
-  const reconsent: Record<ServiceId, string> = {
+  const reconsent: Partial<Record<ServiceId, string>> = {
     steam: t`We have updated what you agree to when you link Steam: it now covers game pictures and up to 60 of your latest achievements with the day you unlocked them (no time of day), and it names where your data goes. Until you agree, Refresh stays off and nothing new shows.`,
     twitch: t`We have updated what you agree to when you link Twitch: it now names where your data goes. Until you agree, your channel does not show on your profile and we exchange no data with Twitch about it.`,
     github: t`We have updated what you agree to when you link GitHub: it now names where your data goes. Until you agree, your GitHub account does not show on your profile and Refresh stays off.`,
     battlenet: t`We have updated what you agree to when you link Battle.net: it now names where your data goes. You agree to it the next time you confirm on Battle.net.`,
   };
+  const readOnceFooter = t`Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you.`;
   const footer: Record<ServiceId, string> = {
+    spotify: readOnceFooter,
+    xbox: readOnceFooter,
+    playstation: readOnceFooter,
+    bluesky: readOnceFooter,
     steam: t`Disconnecting deletes everything Zrzur copied from Steam at once.`,
     battlenet: t`BattleTag from Battle.net. Disconnecting deletes it at once.`,
     github: t`Only public repositories. Refresh reads GitHub again; it never runs by itself.`,
@@ -475,7 +677,7 @@ function LinkedCard({ service, account, now, onChanged }: { service: ServiceId; 
           control={<Toggle label={t`Show on my profile`} value={account.shown} disabled={busy} onChange={(shown) => void edit({ shown })} testID={`show-${service}`} />}
         />
         <Body>
-          {asking ? (
+          {asking && reconsent[service] ? (
             <Consent title={t`Updated consent for ${name}`}>
               <Para>{reconsent[service]}</Para>
               <ConsentText service={service} intro={false} />

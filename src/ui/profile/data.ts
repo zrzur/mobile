@@ -9,7 +9,7 @@ export type LinkedRepo = { id: number; name: string; description?: string; langu
 
 /** A linked account as another person sees it */
 export type ProfileConnection = {
-  service: "twitch" | "github" | "battlenet";
+  service: "twitch" | "github" | "battlenet" | "spotify" | "xbox" | "playstation" | "bluesky";
   display_name: string;
   profile_url: string;
   live?: boolean;

@@ -252,7 +252,16 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
   );
 }
 
-const SERVICE_NAMES: Record<string, string> = { twitch: "Twitch", github: "GitHub", battlenet: "Battle.net", steam: "Steam" };
+const SERVICE_NAMES: Record<string, string> = {
+  twitch: "Twitch",
+  github: "GitHub",
+  battlenet: "Battle.net",
+  steam: "Steam",
+  spotify: "Spotify",
+  xbox: "Xbox",
+  playstation: "PlayStation",
+  bluesky: "Bluesky",
+};
 
 /** A linked account as the profile sends it (web linkedServices ProfileConnection) */
 type Connection = ProfileConnection & { avatar_url?: string; real_name?: string; bio?: string };
@@ -425,7 +434,7 @@ function LiveMark() {
 }
 
 /**
- * A linked Twitch, GitHub or Battle.net account, built like the Games
+ * A linked Twitch, GitHub, Battle.net, Spotify, Xbox, PlayStation or Bluesky account, built like the Games
  * panel (web ProfileConnectionPanel): picture, name that opens the service,
  * facts ending in its source, View, then its rows.
  */
@@ -482,7 +491,10 @@ function ServicePanel({ connection }: { connection: Connection }) {
   const facts =
     service === "github"
       ? [connection.followers !== undefined ? t`${number(connection.followers)} followers` : "", connection.public_repos !== undefined ? t`${number(connection.public_repos)} repositories` : "", t`From GitHub`]
-      : [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`];
+      : service === "twitch"
+        ? [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`]
+        : // Spotify, Xbox, PlayStation, Bluesky: the name and where it is from (web ServiceHead)
+          [t`From ${name}`];
   const repos = connection.repos ?? [];
   const shown = all ? repos : repos.slice(0, FIRST_ROWS);
   return (

@@ -59,6 +59,13 @@ describe("links", () => {
     expect(serviceUrl("github", "https://evil.com/a")).toBeUndefined();
     expect(serviceUrl("github", "https://github.com:8443/a")).toBeUndefined();
     expect(serviceUrl("battlenet", "https://battle.net")).toBeUndefined();
+    // Zrzur 26.5: Spotify, Xbox, Bluesky open only their own pages; PlayStation has no page
+    expect(serviceUrl("spotify", "https://open.spotify.com/user/x")).toBe("https://open.spotify.com/user/x");
+    expect(serviceUrl("spotify", "https://spotify.evil.com/user/x")).toBeUndefined();
+    expect(serviceUrl("xbox", "https://www.xbox.com/play/user/x")).toBe("https://www.xbox.com/play/user/x");
+    expect(serviceUrl("bluesky", "https://bsky.app/profile/a.bsky.social")).toBe("https://bsky.app/profile/a.bsky.social");
+    expect(serviceUrl("bluesky", "http://bsky.app/profile/a")).toBeUndefined();
+    expect(serviceUrl("playstation", "https://www.playstation.com/x")).toBeUndefined();
   });
 });
 

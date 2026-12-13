@@ -913,6 +913,10 @@ msgstr "Ein Design von Creators"
 msgid "A DNS TXT record"
 msgstr "Ein DNS-TXT-Eintrag"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "A DNS TXT record named"
+msgstr "Ein DNS-TXT-Eintrag namens"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "A file on the website"
 msgstr "Eine Datei auf der Website"
@@ -1057,6 +1061,10 @@ msgstr "Ein Team-Thread und Direktnachrichten"
 #: src/ui/events/EventCard.tsx
 msgid "A text channel"
 msgstr "Ein Textkanal"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "A text file at"
+msgstr "Eine Textdatei unter"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "A ticket is a private channel: only the member who opened it, the roles you pick and the people who see every channel can read it."
@@ -2073,6 +2081,10 @@ msgstr "Sollten wir noch etwas wissen? (optional)"
 msgid "Anything that still posts with its address will stop working."
 msgstr "Alles, was noch über seine Adresse postet, funktioniert nicht mehr."
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "Irgendwo in deiner Bluesky-Profilbeschreibung"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "App"
 msgstr "App"
@@ -2732,6 +2744,14 @@ msgstr "Blütenrahmen"
 #: src/ui/designs/labels.ts
 msgid "Blossom"
 msgstr "Blüte"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "Bluesky kann auf diesem Server noch nicht verknüpft werden."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Bluesky handle"
+msgstr "Bluesky-Handle"
 
 #: src/voice/ui/text.ts
 msgid "Bluetooth"
@@ -3528,6 +3548,10 @@ msgstr "Chat"
 msgid "Chat in Zrzur Voice"
 msgstr "Chat in Zrzur Voice"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Check"
+msgstr "Prüfen"
+
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
 msgstr "Erneut prüfen"
@@ -4225,6 +4249,10 @@ msgid "Connect {name}"
 msgstr "{name} verbinden"
 
 #: src/ui/settings/user/Connections.tsx
+msgid "Connect Bluesky"
+msgstr "Bluesky verknüpfen"
+
+#: src/ui/settings/user/Connections.tsx
 msgid "Connect Steam"
 msgstr "Steam verknüpfen"
 
@@ -4386,6 +4414,7 @@ msgstr "Kühle Graphitflächen für lange Sitzungen. Dieselben Himbeer-Aktionen 
 #: src/ui/server/ServerInfo.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Webhooks.tsx
+#: src/ui/settings/user/Connections.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 msgid "Copied"
 msgstr "Kopiert"
@@ -4403,6 +4432,7 @@ msgstr "Kopiert!"
 #: src/ui/settings/programs/ProgramSheet.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/server/Webhooks.tsx
+#: src/ui/settings/user/Connections.tsx
 msgid "Copy"
 msgstr "Kopieren"
 
@@ -6804,6 +6834,10 @@ msgstr "Von"
 msgid "From {0} · {1}"
 msgstr "Aus {0} · {1}"
 
+#: src/ui/profile/ProfileSections.tsx
+msgid "From {name}"
+msgstr "Von {name}"
+
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
 msgstr "Von {supercharges} Flügeln"
@@ -6891,6 +6925,10 @@ msgstr "Spieleabend"
 msgid "Game Shelf"
 msgstr "Spieleregal"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Gamertag"
+msgstr "Gamertag"
+
 #: src/ui/discover/labels.ts
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -6973,6 +7011,10 @@ msgstr "Code anfordern"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Get a new code"
 msgstr "Neuen Code holen"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Get code"
+msgstr "Code holen"
 
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
@@ -7601,6 +7643,10 @@ msgstr "Ich akzeptiere die <0>Nutzungsbedingungen</0> und die <1>Community-Richt
 #: src/ui/settings/user/Connections.tsx
 msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with {name} in the United States."
 msgstr "Ich bin einverstanden, dass Zrzur das kopiert und in meinem Profil zeigt, auch was es über mich verraten kann, und diese Daten mit {name} in den USA austauscht."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "Ich bin einverstanden, dass Zrzur dies kopiert und in meinem Profil zeigt, auch alles, was es über mich verraten kann."
 
 #: src/ui/invite/CreateServer.tsx
 msgid "I agree to <0>Zrzur's rules for server owners</0>"
@@ -12460,6 +12506,10 @@ msgstr "Weise nach, dass du die offizielle Domain kontrollierst"
 msgid "Provided email or password is wrong."
 msgstr "Die eingegebene E-Mail oder das Passwort sind falsch."
 
+#: src/ui/settings/user/Connections.tsx
+msgid "PSN online ID"
+msgstr "PSN-Online-ID"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Public"
 msgstr "Öffentlich"
@@ -12517,6 +12567,10 @@ msgstr "Hand runter"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Put the code in your channel's description or a pinned post and leave it there until the team has decided. A person on the team looks for it; Zrzur never connects to the platform or reads your followers itself."
 msgstr "Setz den Code in die Beschreibung deines Kanals oder einen angehefteten Beitrag und lass ihn dort, bis das Team entschieden hat. Eine Person im Team sucht ihn; Zrzur verbindet sich nie mit der Plattform und liest deine Follower nicht selbst."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "Leg diesen Code an einer dieser Stellen ab und drücke dann „Prüfen“:"
 
 #. placeholder {0}: ownership.file_url
 #: src/ui/settings/programs/ProgramSheet.tsx
@@ -12656,6 +12710,10 @@ msgstr "In #{0} lesen"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "Read message history"
 msgstr "Nachrichtenverlauf lesen"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "Einmal beim Verknüpfen gelesen. Trennen löscht es sofort und nimmt alle Serverrollen zurück, die es dir gegeben hat."
 
 #: src/ui/settings/overrides.ts
 msgid "Read past messages sent in channel"
@@ -15384,6 +15442,10 @@ msgstr "Spoiler"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Sports"
 msgstr "Sport"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Spotify profile"
+msgstr "Spotify-Profil"
 
 #: src/ui/discover/labels.ts
 msgid "Spotlight"
@@ -18657,6 +18719,10 @@ msgstr "Wir fügen den gemeldeten Inhalt automatisch bei, bei Nachrichten auch e
 msgid "we copy it again only when you press Refresh. Private on Steam means nothing shows here. You can hide or disconnect at any time in Settings; disconnecting deletes this copy."
 msgstr "wir kopieren es nur erneut, wenn du auf „Aktualisieren“ tippst. Privat auf Steam heißt, dass hier nichts erscheint. Du kannst jederzeit in den Einstellungen ausblenden oder trennen; Trennen löscht diese Kopie."
 
+#: src/ui/settings/user/Connections.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "Wir haben den Code für dieses Handle noch nicht gefunden. Änderungen am DNS können ein paar Minuten dauern."
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "We could not load your connected apps."
 msgstr "Deine verbundenen Apps konnten nicht geladen werden."
@@ -18714,6 +18780,10 @@ msgstr "Wir brauchen mehr Informationen"
 #: src/ui/events/EventEditor.tsx
 msgid "We play together in voice. Bring a game you like, or join the one that is running."
 msgstr "Wir spielen zusammen im Sprachkanal. Bring ein Spiel mit, das du magst, oder mach beim laufenden mit."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "wir lesen es einmal beim Verknüpfen. Verknüpfe erneut, um es zu aktualisieren. Wir behalten keine Anmeldung."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "we read your repositories again only when you press Refresh. We keep no GitHub sign-in."
@@ -19588,6 +19658,10 @@ msgstr "Du kannst es später wieder öffnen, aber es wird auf beiden Seiten vers
 msgid "You can read this channel but not send messages"
 msgstr "Du kannst diesen Kanal lesen, aber keine Nachrichten senden"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "Du kannst den Code wieder entfernen, sobald die Verknüpfung steht."
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can request again below"
 msgstr "Du kannst unten erneut einreichen"
@@ -19841,6 +19915,10 @@ msgstr "Du hast einen Link zu {0} geöffnet."
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
 msgstr "Dir gehören {max} Server, mehr kann eine Person nicht besitzen. Lösche zuerst einen oder übertrage ihn an jemand anderen."
 
+#: src/ui/settings/user/Connections.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "Du beweist, dass das Handle dir gehört, indem du einen Code dort ablegst, wo nur du es kannst. Bluesky fragt dafür nie nach einer Anmeldung."
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
 msgstr "Du zeigst, dass der Kanal dir gehört, mit einem Code in seiner Beschreibung oder einem angehefteten Beitrag. Eine Person im Team prüft ihn und die Followerzahl von Hand; Zrzur verbindet sich nicht mit der Plattform."
@@ -20052,6 +20130,10 @@ msgstr "deinen BattleTag und sonst nichts, und speichern ihn in der EU."
 msgid "Your BattleTag, so friends can add you."
 msgstr "Dein BattleTag, damit Freunde dich hinzufügen können."
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Your Bluesky handle."
+msgstr "Dein Bluesky-Handle."
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Your bot"
 msgstr "Dein Bot"
@@ -20139,12 +20221,24 @@ msgid "Your friends list is empty"
 msgstr "Deine Freundesliste ist leer"
 
 #: src/ui/settings/user/Connections.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "deinen Gamertag und nichts anderes, und speichern ihn in der EU."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "Dein Gamertag, damit Freunde dich hinzufügen können."
+
+#: src/ui/settings/user/Connections.tsx
 msgid "Your GitHub account and your best public repositories."
 msgstr "Dein GitHub-Konto und deine besten öffentlichen Repositorys."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your GitHub username, name, picture, bio and link, your follower and repository counts, and up to 12 of your most starred own public repositories with their description, language and stars, and keep them in the EU."
 msgstr "deinen GitHub-Benutzernamen, Namen, dein Bild, deine Bio und deinen Link, die Zahl deiner Follower und Repositorys sowie bis zu 12 deiner eigenen öffentlichen Repositorys mit den meisten Sternen samt Beschreibung, Sprache und Sternen, und speichern sie in der EU."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "dein Handle, seine Konto-ID, deinen Anzeigenamen und dein Bild, und speichern sie in der EU."
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Your interests"
@@ -20187,6 +20281,14 @@ msgstr "Deine Leute sind nur einen Schritt entfernt."
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
 msgstr "Deine Privatsphäre"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "deine PSN-Online-ID und nichts anderes, und speichern sie in der EU."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "Deine PSN-Online-ID, damit Freunde dich hinzufügen können."
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
@@ -20251,6 +20353,14 @@ msgstr "Deine Server"
 #: src/app/(auth)/login.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
 msgstr "Deine Sitzung wurde beendet, vielleicht weil du dich auf einem anderen Gerät abgemeldet hast. Melde dich erneut an, um fortzufahren."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "deinen Spotify-Anzeigenamen, dein Bild und deinen Profillink, nichts darüber, was du hörst, und speichern sie in der EU."
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your Spotify profile."
+msgstr "Dein Spotify-Profil."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Steam name and link, your game count, hours played, your 10 most played games with their achievement counts, and up to 60 of your latest achievements in those games with their name, description and the day you unlocked them (no time of day). We take this from what Steam shows publicly and keep it in the EU. Game pictures and achievement icons come from Steam and load through Zrzur's servers, so Steam does not see who views your profile."

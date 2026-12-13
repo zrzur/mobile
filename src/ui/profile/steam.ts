@@ -32,6 +32,8 @@ export const steamProfileUrl = (url: string | undefined) => (url && /^https:\/\/
 const SERVICE_IMAGE_HOSTS: Record<string, RegExp> = {
   twitch: /^https:\/\/static-cdn\.jtvnw\.net\//i,
   github: /^https:\/\/avatars\.githubusercontent\.com\//i,
+  spotify: /^https:\/\/i\.scdn\.co\//i,
+  bluesky: /^https:\/\/cdn\.bsky\.app\//i,
 };
 
 /** A linked account's picture through the media proxy, or none (web serviceImage) */

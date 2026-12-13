@@ -3,9 +3,27 @@
  * serviceConnectionsApi.ts): types, the sign-in return and small rules.
  */
 
-export type ServiceId = "steam" | "twitch" | "github" | "battlenet";
-export const SERVICES: ServiceId[] = ["steam", "twitch", "github", "battlenet"];
-export const SERVICE_NAMES: Record<ServiceId, string> = { steam: "Steam", twitch: "Twitch", github: "GitHub", battlenet: "Battle.net" };
+export type ServiceId = "steam" | "twitch" | "github" | "battlenet" | "spotify" | "xbox" | "playstation" | "bluesky";
+/** Linked through the service's own sign-in page, in the web's order (Bluesky proves a handle instead) */
+export const SERVICES: ServiceId[] = ["steam", "twitch", "github", "battlenet", "spotify", "xbox", "playstation"];
+export const SERVICE_NAMES: Record<ServiceId, string> = {
+  steam: "Steam",
+  twitch: "Twitch",
+  github: "GitHub",
+  battlenet: "Battle.net",
+  spotify: "Spotify",
+  xbox: "Xbox",
+  playstation: "PlayStation",
+  bluesky: "Bluesky",
+};
+/**
+ * Companies in the US without the EU–US Data Privacy Framework: the consent
+ * names the transfer (web US_TRANSFER). GitHub and Xbox (Microsoft) are
+ * under the Framework; Spotify is in Sweden. Steam and Bluesky say it too.
+ */
+export const US_TRANSFER: ServiceId[] = ["steam", "twitch", "battlenet", "playstation", "bluesky"];
+/** In the EU: the box doesn't name a transfer (web IN_EU) */
+export const IN_EU: ServiceId[] = ["spotify"];
 
 /** The consent text version the server expects back (`consent: 3`) */
 export const LINKED_CONSENT_VERSION = 3;

@@ -913,6 +913,10 @@ msgstr "创作者的设计"
 msgid "A DNS TXT record"
 msgstr "DNS TXT 记录"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "A DNS TXT record named"
+msgstr "名为以下名称的 DNS TXT 记录"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "A file on the website"
 msgstr "网站上的文件"
@@ -1057,6 +1061,10 @@ msgstr "一个员工子区和私信"
 #: src/ui/events/EventCard.tsx
 msgid "A text channel"
 msgstr "文字频道"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "A text file at"
+msgstr "位于以下地址的文本文件"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "A ticket is a private channel: only the member who opened it, the roles you pick and the people who see every channel can read it."
@@ -2073,6 +2081,10 @@ msgstr "还有什么需要我们知道的吗?(选填)"
 msgid "Anything that still posts with its address will stop working."
 msgstr "任何仍通过其地址发帖的内容都将停止工作。"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Anywhere in your Bluesky profile description"
+msgstr "Bluesky 个人简介中的任意位置"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "App"
 msgstr "应用"
@@ -2732,6 +2744,14 @@ msgstr "花开边框"
 #: src/ui/designs/labels.ts
 msgid "Blossom"
 msgstr "繁花"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Bluesky can't be linked on this server yet."
+msgstr "此服务器暂不能关联 Bluesky。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Bluesky handle"
+msgstr "Bluesky 用户名"
 
 #: src/voice/ui/text.ts
 msgid "Bluetooth"
@@ -3528,6 +3548,10 @@ msgstr "聊天"
 msgid "Chat in Zrzur Voice"
 msgstr "Zrzur Voice 中的聊天"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Check"
+msgstr "检查"
+
 #: src/ui/settings/server/Assistant.tsx
 msgid "Check again"
 msgstr "重新检查"
@@ -4225,6 +4249,10 @@ msgid "Connect {name}"
 msgstr "连接 {name}"
 
 #: src/ui/settings/user/Connections.tsx
+msgid "Connect Bluesky"
+msgstr "关联 Bluesky"
+
+#: src/ui/settings/user/Connections.tsx
 msgid "Connect Steam"
 msgstr "连接 Steam"
 
@@ -4386,6 +4414,7 @@ msgstr "适合长时间使用的冷灰石墨面板。覆盆子色操作和粉色
 #: src/ui/server/ServerInfo.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Webhooks.tsx
+#: src/ui/settings/user/Connections.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 msgid "Copied"
 msgstr "已复制"
@@ -4403,6 +4432,7 @@ msgstr "已复制！"
 #: src/ui/settings/programs/ProgramSheet.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/server/Webhooks.tsx
+#: src/ui/settings/user/Connections.tsx
 msgid "Copy"
 msgstr "复制"
 
@@ -6804,6 +6834,10 @@ msgstr "来自"
 msgid "From {0} · {1}"
 msgstr "来自 {0} · {1}"
 
+#: src/ui/profile/ProfileSections.tsx
+msgid "From {name}"
+msgstr "来自 {name}"
+
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
 msgstr "来自 {supercharges} 个翅膀"
@@ -6891,6 +6925,10 @@ msgstr "游戏之夜"
 msgid "Game Shelf"
 msgstr "游戏架"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Gamertag"
+msgstr "玩家代号"
+
 #: src/ui/discover/labels.ts
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -6973,6 +7011,10 @@ msgstr "获取代码"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Get a new code"
 msgstr "获取新代码"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Get code"
+msgstr "获取代码"
 
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
@@ -7601,6 +7643,10 @@ msgstr "我接受<0>服务条款</0>和<1>社区准则</1>，并已阅读<2>隐�
 #: src/ui/settings/user/Connections.tsx
 msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me, and exchanges this data with {name} in the United States."
 msgstr "我同意 Zrzur 复制这些内容并显示在我的个人资料中(包括其可能透露的关于我的任何信息),并与位于美国的 {name} 交换这些数据。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "I agree that Zrzur copies this and shows it on my profile, including anything it may reveal about me."
+msgstr "我同意 Zrzur 复制这些内容并在我的个人资料中显示，包括它可能透露的关于我的任何信息。"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "I agree to <0>Zrzur's rules for server owners</0>"
@@ -12460,6 +12506,10 @@ msgstr "证明你控制官方域名"
 msgid "Provided email or password is wrong."
 msgstr "提供的电子邮件或密码有误。"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "PSN online ID"
+msgstr "PSN 在线 ID"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Public"
 msgstr "公开"
@@ -12517,6 +12567,10 @@ msgstr "放下手"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Put the code in your channel's description or a pinned post and leave it there until the team has decided. A person on the team looks for it; Zrzur never connects to the platform or reads your followers itself."
 msgstr "请把代码放在你的频道简介或置顶帖子中，并保留到团队做出决定。团队成员会去查找；Zrzur 从不自行连接该平台或读取你的关注者。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Put this code in one of these places, then press Check:"
+msgstr "把这段代码放在以下任一位置，然后点击“检查”："
 
 #. placeholder {0}: ownership.file_url
 #: src/ui/settings/programs/ProgramSheet.tsx
@@ -12656,6 +12710,10 @@ msgstr "在 #{0} 中阅读"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "Read message history"
 msgstr "查看消息历史"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Read once when you linked. Disconnecting deletes it at once, and takes back any server roles it gave you."
+msgstr "仅在关联时读取一次。断开关联会立即删除，并收回由此获得的服务器角色。"
 
 #: src/ui/settings/overrides.ts
 msgid "Read past messages sent in channel"
@@ -15384,6 +15442,10 @@ msgstr "剧透"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Sports"
 msgstr "体育"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Spotify profile"
+msgstr "Spotify 个人资料"
 
 #: src/ui/discover/labels.ts
 msgid "Spotlight"
@@ -18657,6 +18719,10 @@ msgstr "我们会自动附上被举报的内容，如果是消息，还会附上
 msgid "we copy it again only when you press Refresh. Private on Steam means nothing shows here. You can hide or disconnect at any time in Settings; disconnecting deletes this copy."
 msgstr "仅当你点按刷新时，我们才会再次复制。在 Steam 上设为私密则这里不显示任何内容。你可以随时在设置中隐藏或断开连接；断开连接会删除此副本。"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "We could not find the code for this handle yet. Changes to DNS can take a few minutes."
+msgstr "暂未找到此用户名的代码。DNS 更改可能需要几分钟。"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "We could not load your connected apps."
 msgstr "无法加载你已连接的应用。"
@@ -18714,6 +18780,10 @@ msgstr "我们需要更多信息"
 #: src/ui/events/EventEditor.tsx
 msgid "We play together in voice. Bring a game you like, or join the one that is running."
 msgstr "我们在语音里一起玩。带上你喜欢的游戏,或加入正在进行的游戏。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "we read it once, when you link. Link again to update it. We keep no sign-in."
+msgstr "我们只在关联时读取一次。重新关联即可更新。我们不保留任何登录信息。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "we read your repositories again only when you press Refresh. We keep no GitHub sign-in."
@@ -19588,6 +19658,10 @@ msgstr "这也会为对方删除此对话，但您可以稍后再重新打开。
 msgid "You can read this channel but not send messages"
 msgstr "你可以阅读此频道，但不能发送消息"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "You can remove the code again once the link is made."
+msgstr "关联完成后即可移除这段代码。"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can request again below"
 msgstr "你可以在下方重新申请"
@@ -19841,6 +19915,10 @@ msgstr "你打开了指向 {0} 的链接。"
 msgid "You own {max} servers, the most one person can own. Delete one or give it to someone else first."
 msgstr "你拥有 {max} 个服务器，已达到个人上限。请先删除一个或转让给他人。"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "You prove the handle is yours by putting a code where only you can. Bluesky never asks you to sign in for this."
+msgstr "你只需把代码放在只有你能修改的地方，即可证明该用户名属于你。此过程不需要登录 Bluesky。"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "You show the channel is yours by placing a code in its description or a pinned post. A person on the team checks it and the follower number by hand; Zrzur does not connect to the platform."
 msgstr "你需在频道简介或置顶帖中放置一个代码来证明频道归你所有。团队成员会人工核查代码和关注者数量；Zrzur 不会连接该平台。"
@@ -20052,6 +20130,10 @@ msgstr "你的 BattleTag，仅此而已，并保存在欧盟境内。"
 msgid "Your BattleTag, so friends can add you."
 msgstr "你的 BattleTag，方便好友添加你。"
 
+#: src/ui/settings/user/Connections.tsx
+msgid "Your Bluesky handle."
+msgstr "你的 Bluesky 用户名。"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Your bot"
 msgstr "你的机器人"
@@ -20139,12 +20221,24 @@ msgid "Your friends list is empty"
 msgstr "你的好友列表是空的"
 
 #: src/ui/settings/user/Connections.tsx
+msgid "your gamertag, and nothing else, and keep it in the EU."
+msgstr "你的玩家代号，仅此而已，并将其保存在欧盟境内。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your gamertag, so friends can add you."
+msgstr "你的玩家代号，方便好友添加你。"
+
+#: src/ui/settings/user/Connections.tsx
 msgid "Your GitHub account and your best public repositories."
 msgstr "你的 GitHub 账号和最佳公开仓库。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your GitHub username, name, picture, bio and link, your follower and repository counts, and up to 12 of your most starred own public repositories with their description, language and stars, and keep them in the EU."
 msgstr "你的 GitHub 用户名、姓名、头像、简介和链接，你的关注者数和仓库数，以及你获得星标最多的最多 12 个自有公开仓库及其描述、语言和星标数，并保存在欧盟境内。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your handle, its account id, your display name and picture, and keep them in the EU."
+msgstr "你的用户名、其账号 ID、显示名称和头像，并将其保存在欧盟境内。"
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Your interests"
@@ -20187,6 +20281,14 @@ msgstr "你的朋友近在咫尺。"
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
 msgstr "你的隐私"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your PSN online ID, and nothing else, and keep it in the EU."
+msgstr "你的 PSN 在线 ID，仅此而已，并将其保存在欧盟境内。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your PSN online ID, so friends can add you."
+msgstr "你的 PSN 在线 ID，方便好友添加你。"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
@@ -20251,6 +20353,14 @@ msgstr "你的服务器"
 #: src/app/(auth)/login.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
 msgstr "你的会话已结束，可能是因为你在另一台设备上退出了登录。请重新登录以继续。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
+msgstr "你的 Spotify 显示名称、头像和个人资料链接，不包括你听什么，并将其保存在欧盟境内。"
+
+#: src/ui/settings/user/Connections.tsx
+msgid "Your Spotify profile."
+msgstr "你的 Spotify 个人资料。"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Steam name and link, your game count, hours played, your 10 most played games with their achievement counts, and up to 60 of your latest achievements in those games with their name, description and the day you unlocked them (no time of day). We take this from what Steam shows publicly and keep it in the EU. Game pictures and achievement icons come from Steam and load through Zrzur's servers, so Steam does not see who views your profile."
