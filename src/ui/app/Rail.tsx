@@ -267,7 +267,7 @@ export function Rail({ selected }: { selected?: string }) {
                       accessibilityLabel={t`Beta version: some things may still change.`}
                       style={{ position: "absolute", start: 0, end: 0, bottom: -6, alignItems: "center" }}
                     >
-                      <View style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
+                      <View style={{ minHeight: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
                         <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
                           {t`Beta`}
                         </AText>

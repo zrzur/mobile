@@ -176,7 +176,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
               accessibilityRole="text"
               accessibilityLabel={t`Beta version: some things may still change.`}
               testID="release-badge"
-              style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}
+              style={{ minHeight: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}
             >
               <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
                 {t`Beta`}
