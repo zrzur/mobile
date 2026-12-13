@@ -148,8 +148,8 @@ const savedChanged = () => {
  * right after saving
  */
 export function useKnownSaved(id: string): boolean {
-  useSyncExternalStore(subscribe, () => savedVersion);
-  return saved.has(id);
+  const version = useSyncExternalStore(subscribe, () => savedVersion);
+  return version >= 0 && saved.has(id);
 }
 
 export async function fetchSaved(client: Client, options: { before?: number; query?: string; limit?: number } = {}): Promise<SavedPage> {
