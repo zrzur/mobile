@@ -225,6 +225,7 @@ const SERVER_ONLY: PermissionKey[] = [
   "ManageServer",
   "ManageRole",
   "ManageCustomisation",
+  "ManageStickers",
   "ManageEvents",
   "KickMembers",
   "BanMembers",

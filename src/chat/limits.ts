@@ -7,7 +7,7 @@
 
 /** Used when the server did not say (the backend's default) */
 export const DEFAULT_MESSAGE_LENGTH = 2000;
-export const DEFAULT_ATTACHMENTS = 5;
+export const DEFAULT_ATTACHMENTS = 10;
 
 export type LengthState = { show: false } | { show: true; left: number; over: boolean; wayOver: boolean };
 

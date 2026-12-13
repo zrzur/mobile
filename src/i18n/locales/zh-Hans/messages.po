@@ -1397,6 +1397,10 @@ msgstr "添加回答"
 msgid "Add and remove the server's sounds"
 msgstr "添加和移除服务器的音效"
 
+#: src/ui/settings/permissions.ts
+msgid "Add and remove the server's stickers"
+msgstr "添加和移除服务器的贴纸"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Add answer"
 msgstr "添加选项"
@@ -9006,6 +9010,10 @@ msgstr "管理服务器"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Manage soundboard"
 msgstr "管理音效板"
+
+#: src/ui/settings/permissions.ts
+msgid "Manage stickers"
+msgstr "管理贴纸"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts

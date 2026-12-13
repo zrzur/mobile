@@ -1397,6 +1397,10 @@ msgstr "Ajouter une réponse"
 msgid "Add and remove the server's sounds"
 msgstr "Ajouter et supprimer les sons du serveur"
 
+#: src/ui/settings/permissions.ts
+msgid "Add and remove the server's stickers"
+msgstr "Ajouter et retirer les stickers du serveur"
+
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Add answer"
 msgstr "Ajouter une réponse"
@@ -9006,6 +9010,10 @@ msgstr "Gérer le serveur"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Manage soundboard"
 msgstr "Gérer la table de sons"
+
+#: src/ui/settings/permissions.ts
+msgid "Manage stickers"
+msgstr "Gérer les stickers"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
