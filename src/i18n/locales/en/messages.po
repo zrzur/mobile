@@ -7478,6 +7478,10 @@ msgstr "Hide password"
 msgid "Hide private details"
 msgstr "Hide private details"
 
+#: src/app/(app)/friends.tsx
+msgid "Hide spam requests"
+msgstr "Hide spam requests"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Hide this category from {role}"
 msgstr "Hide this category from {role}"
@@ -13334,6 +13338,11 @@ msgstr "Request sent"
 msgid "Requests couldn't be loaded"
 msgstr "Requests couldn't be loaded"
 
+#: src/app/(app)/friends.tsx
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+
 #: src/ui/settings/user/Account.tsx
 msgid "Requests from Zrzur"
 msgstr "Requests from Zrzur"
@@ -14887,6 +14896,11 @@ msgstr "Show reminders"
 msgid "Show results"
 msgstr "Show results"
 
+#. placeholder {0}: item.count
+#: src/app/(app)/friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Show spam requests ({0})"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "Show that the channel is yours"
@@ -15295,6 +15309,10 @@ msgstr "Spacing"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Spam"
 msgstr "Spam"
+
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Spam requests"
+msgstr "Spam requests"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Sparkle dust"

@@ -10,6 +10,7 @@ import { useConversationIds, useServerIds, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { applyUpdate, watchForUpdates } from "@/ui/home/updateCheck";
+import { isSpamFriendNow, isSpamNow, useShieldTick } from "@/ui/shield/store";
 import { callStore } from "@/voice/call";
 
 import { UserAvatar } from "../Avatar";
@@ -155,24 +156,46 @@ function UpdateRow() {
   );
 }
 
+type AppClient = ReturnType<typeof useClient>;
+
+/*
+ * The Shield's tick is an argument, not a bare `void tick` read: the React
+ * Compiler drops that, and the count would never follow the Spam folder.
+ */
+
+/** A request in the Spam folder never shows as unread (proposal 0026) */
+function unreadCount(client: AppClient, ids: string[], tick: number): number {
+  if (tick < 0) return 0;
+  return ids.filter((id) => {
+    const channel = client.channels.get(id);
+    return !!channel?.unread && !isSpamNow(client, channel);
+  }).length;
+}
+
+function mentionsCount(client: AppClient, tick: number): number {
+  if (tick < 0) return 0;
+  let count = 0;
+  for (const channel of client.channels.values()) if (!isSpamNow(client, channel)) count += channel.mentions?.size ?? 0;
+  for (const user of client.users.values()) if (user.relationship === "Incoming" && !isSpamFriendNow(client, user.id)) count++;
+  return count;
+}
+
 /** Conversations with something new (Messages badge) */
 function useMessagesBadge() {
   const client = useClient();
   const ids = useConversationIds();
-  return useSolid(useCallback(() => ids.filter((id) => client.channels.get(id)?.unread).length, [client, ids]));
+  const tick = useShieldTick();
+  return useSolid(useCallback(() => unreadCount(client, ids, tick), [client, ids, tick]));
 }
 
-/** Mentions in every channel plus incoming friend requests (Mentions badge) */
+/**
+ * Mentions in every channel plus incoming friend requests (Mentions badge);
+ * nothing in the Spam folder counts (proposal 0026)
+ */
 export function useMentionsBadge() {
   const client = useClient();
-  return useSolid(
-    useCallback(() => {
-      let count = 0;
-      for (const channel of client.channels.values()) count += channel.mentions?.size ?? 0;
-      for (const user of client.users.values()) if (user.relationship === "Incoming") count++;
-      return count;
-    }, [client]),
-  );
+  const tick = useShieldTick();
+  return useSolid(useCallback(() => mentionsCount(client, tick), [client, tick]));
 }
 
 /**

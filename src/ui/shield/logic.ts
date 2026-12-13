@@ -67,13 +67,20 @@ export function mediaShield(input: {
  * A change to the message request marks: `requestFor` is the id it waits
  * for, `null` when it was accepted or the conversation went away
  */
-export type RequestChange = { id: string; requestFor: string | null };
+export type RequestChange = {
+  id: string;
+  /** The id it waits for, null when accepted or gone, undefined when unchanged */
+  requestFor?: string | null;
+  /** In the Spam folder (proposal 0026): set when known, left alone when undefined */
+  spam?: boolean;
+};
 
-type RawChannel = { _id?: unknown; channel_type?: unknown; request_for?: unknown };
+type RawChannel = { _id?: unknown; channel_type?: unknown; request_for?: unknown; request_spam?: unknown };
 
 function fromChannel(raw: RawChannel): RequestChange | undefined {
   if (typeof raw?._id !== "string" || raw.channel_type !== "DirectMessage") return undefined;
-  return { id: raw._id, requestFor: typeof raw.request_for === "string" ? raw.request_for : null };
+  const requestFor = typeof raw.request_for === "string" ? raw.request_for : null;
+  return { id: raw._id, requestFor, spam: !!requestFor && raw.request_spam === true };
 }
 
 /**
@@ -84,7 +91,7 @@ function fromChannel(raw: RawChannel): RequestChange | undefined {
  */
 export function requestChanges(event: unknown): RequestChange[] {
   if (!event || typeof event !== "object") return [];
-  const e = event as { type?: unknown; channels?: unknown; id?: unknown; data?: { request_for?: unknown }; clear?: unknown; v?: unknown };
+  const e = event as { type?: unknown; channels?: unknown; id?: unknown; data?: { request_for?: unknown; request_spam?: unknown }; clear?: unknown; v?: unknown };
   switch (e.type) {
     case "Ready":
       return Array.isArray(e.channels) ? channelsChanges(e.channels) : [];
@@ -94,12 +101,15 @@ export function requestChanges(event: unknown): RequestChange[] {
     }
     case "ChannelUpdate": {
       if (typeof e.id !== "string") return [];
-      if (Array.isArray(e.clear) && e.clear.includes("RequestFor")) return [{ id: e.id, requestFor: null }];
+      if (Array.isArray(e.clear) && e.clear.includes("RequestFor")) return [{ id: e.id, requestFor: null, spam: false }];
       const next = e.data?.request_for;
-      return typeof next === "string" ? [{ id: e.id, requestFor: next }] : [];
+      // out of the Spam folder (cleared), or into it
+      const spam = Array.isArray(e.clear) && e.clear.includes("RequestSpam") ? false : typeof e.data?.request_spam === "boolean" ? e.data.request_spam : undefined;
+      if (typeof next === "string") return [{ id: e.id, requestFor: next, spam }];
+      return spam !== undefined ? [{ id: e.id, spam }] : [];
     }
     case "ChannelDelete":
-      return typeof e.id === "string" ? [{ id: e.id, requestFor: null }] : [];
+      return typeof e.id === "string" ? [{ id: e.id, requestFor: null, spam: false }] : [];
     case "Bulk":
       return Array.isArray(e.v) ? e.v.flatMap(requestChanges) : [];
     default:

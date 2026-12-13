@@ -15,6 +15,10 @@ import { channelsChanges, cleanMode, isPendingRequest, isUnder18, mediaShield, m
  */
 type Shield = {
   requests: Map<string, string>;
+  /** Requests in the Spam folder (proposal 0026) */
+  spam: Set<string>;
+  /** People whose friend request waits in the Spam folder */
+  spamFriends: Set<string>;
   band: string | null | undefined;
   version: number;
   listeners: Set<() => void>;
@@ -29,13 +33,17 @@ function emit(shield: Shield) {
 
 function apply(shield: Shield, changes: RequestChange[]) {
   let changed = false;
-  for (const { id, requestFor } of changes) {
+  for (const { id, requestFor, spam } of changes) {
     if (requestFor) {
       if (shield.requests.get(id) !== requestFor) {
         shield.requests.set(id, requestFor);
         changed = true;
       }
-    } else if (shield.requests.delete(id)) changed = true;
+    } else if (requestFor === null && shield.requests.delete(id)) changed = true;
+    if (spam === true && !shield.spam.has(id)) {
+      shield.spam.add(id);
+      changed = true;
+    } else if ((spam === false || requestFor === null) && shield.spam.delete(id)) changed = true;
   }
   if (changed) emit(shield);
 }
@@ -55,17 +63,41 @@ function loadAge(client: Client, shield: Shield) {
     .catch(() => {});
 }
 
+/**
+ * The friend requests in the Spam folder (web spamRequests.ts), read on
+ * every (re)connection and when a request comes in; one that can't be read
+ * keeps what was known
+ */
+function loadSpamFriends(client: Client, shield: Shield) {
+  void (client.api as unknown as { get(path: string): Promise<unknown> })
+    .get("/users/@me/friend_requests/spam")
+    .then((answer) => {
+      if (!Array.isArray(answer)) return;
+      const next = new Set(answer.filter((id): id is string => typeof id === "string"));
+      if (next.size === shield.spamFriends.size && [...next].every((id) => shield.spamFriends.has(id))) return;
+      shield.spamFriends = next;
+      emit(shield);
+    })
+    .catch(() => {});
+}
+
 /** The client's Shield, listening to the gateway from the first use on */
 function shieldOf(client: Client): Shield {
   let shield = shields.get(client);
   if (shield) return shield;
-  const made: Shield = { requests: new Map(), band: undefined, version: 0, listeners: new Set() };
+  const made: Shield = { requests: new Map(), spam: new Set(), spamFriends: new Set(), band: undefined, version: 0, listeners: new Set() };
   shields.set(client, made);
   const gateway = client.events as unknown as { on(name: "event", fn: (event: unknown) => void): void };
   gateway.on("event", (event) => {
     apply(made, requestChanges(event));
+    const e = event as { type?: string; user?: { relationship?: string } } | null;
     // a reconnect: the age group may have changed while away
-    if ((event as { type?: string } | null)?.type === "Ready") loadAge(client, made);
+    if (e?.type === "Ready") {
+      loadAge(client, made);
+      loadSpamFriends(client, made);
+    }
+    // a new friend request may have gone to the Spam folder
+    if (e?.type === "UserRelationship" && e.user?.relationship === "Incoming") loadSpamFriends(client, made);
   });
   const emitter = client as unknown as { on(name: "accountAgeUpdate", fn: (band: string) => void): void };
   emitter.on("accountAgeUpdate", (band) => {
@@ -79,6 +111,7 @@ function shieldOf(client: Client): Shield {
       .then((dms) => noteDirectMessages(client, dms as unknown[]))
       .catch(() => {});
     loadAge(client, made);
+    loadSpamFriends(client, made);
   }
   shield = made;
   return shield;
@@ -114,48 +147,88 @@ export function isRequestNow(client: Client, channel: Channel | undefined): bool
   });
 }
 
-/** Conversations waiting in Message requests, among `ids`, as a set */
-export function useRequestIds(ids: string[]): Set<string> {
+/** Changes whenever the Shield's marks change: for counts read outside React state */
+export function useShieldTick(): number {
+  return useShieldVersion(useClient());
+}
+
+/** Whether this person's friend request waits in the Spam folder */
+export function isSpamFriendNow(client: Client, userId: string | undefined): boolean {
+  return !!userId && shieldOf(client).spamFriends.has(userId);
+}
+
+/** The people whose friend request waits in the Spam folder, as one sorted key */
+export function useSpamFriendsKey(): string {
+  const client = useClient();
+  return spamFriendsKey(client, useShieldVersion(client));
+}
+
+function spamFriendsKey(client: Client, version: number): string {
+  return version < 0 ? "" : [...shieldOf(client).spamFriends].sort().join(",");
+}
+
+/** Whether a conversation is a message request in the Spam folder now */
+export function isSpamNow(client: Client, channel: Channel | undefined): boolean {
+  return !!channel && shieldOf(client).spam.has(channel.id) && isRequestNow(client, channel);
+}
+
+/**
+ * The ids of `which` that are message requests now, as one sorted key. The
+ * Shield's version comes in as an argument: the React Compiler drops a bare
+ * `void version` read, and a hook built on it would never recompute.
+ */
+function requestKey(client: Client, which: "requests" | "spam", version: number): string {
+  const shield = shieldOf(client);
+  const out: string[] = [];
+  const ids = which === "spam" ? shield.spam : shield.requests.keys();
+  for (const id of ids) if (isRequestNow(client, client.channels.get(id))) out.push(id);
+  return `${version}:${out.sort().join(",")}`;
+}
+
+function useRequestKey(which: "requests" | "spam", ids: string[]): Set<string> {
   const client = useClient();
   const version = useShieldVersion(client);
-  const key = useSolid(
-    useCallback(() => {
-      void version;
-      const shield = shieldOf(client);
-      const out: string[] = [];
-      for (const id of shield.requests.keys()) if (isRequestNow(client, client.channels.get(id))) out.push(id);
-      return out.sort().join(",");
-    }, [client, version]),
-  );
+  const key = useSolid(useCallback(() => requestKey(client, which, version), [client, which, version]));
   // only conversations of the list (a request closed elsewhere leaves it)
-  const wanted = new Set(key ? key.split(",") : []);
+  const list = key.slice(key.indexOf(":") + 1);
+  const wanted = new Set(list ? list.split(",") : []);
   return new Set(ids.filter((id) => wanted.has(id)));
+}
+
+/** Conversations waiting in Message requests, among `ids`, as a set */
+export function useRequestIds(ids: string[]): Set<string> {
+  return useRequestKey("requests", ids);
+}
+
+/** Message requests in the Spam folder, among `ids`, as a set (proposal 0026) */
+export function useSpamIds(ids: string[]): Set<string> {
+  return useRequestKey("spam", ids);
+}
+
+function requestNow(client: Client, channel: Channel | undefined, version: number): boolean {
+  return version >= 0 && isRequestNow(client, channel);
 }
 
 /** Whether this conversation waits in Message requests for the signed-in person */
 export function useIsRequest(channel: Channel | undefined): boolean {
   const client = useClient();
   const version = useShieldVersion(client);
-  return useSolid(
-    useCallback(() => {
-      void version;
-      return isRequestNow(client, channel);
-    }, [client, channel, version]),
-  );
+  return useSolid(useCallback(() => requestNow(client, channel, version), [client, channel, version]));
 }
 
 /** Accept a message request: the conversation joins the other ones (web Channel.acceptRequest) */
 export async function acceptRequest(client: Client, channelId: string) {
   const api = client.api as unknown as { post(path: string): Promise<unknown> };
   await api.post(`/channels/${channelId}/accept_request`);
-  apply(shieldOf(client), [{ id: channelId, requestFor: null }]);
+  apply(shieldOf(client), [{ id: channelId, requestFor: null, spam: false }]);
 }
 
 /** Whether the signed-in person is under 18 (false until the server said) */
 export function useUnder18(): boolean {
   const client = useClient();
-  useShieldVersion(client);
-  return isUnder18(shieldOf(client).band);
+  // the version in the expression, so a memoizing compiler re-reads the band
+  const version = useShieldVersion(client);
+  return version >= 0 && isUnder18(shieldOf(client).band);
 }
 
 /* The media choice, kept on this device (web localStorage zrzur:shield-media) */
@@ -197,8 +270,9 @@ const subscribeChoice = (listener: () => void) => {
 export function useMediaShieldMode(): MediaShieldMode {
   const minor = useUnder18();
   useEffect(loadChoice, []);
-  useSyncExternalStore(subscribeChoice, () => choiceVersion);
-  return mediaShieldMode(saved, minor);
+  // the version in the expression: `saved` is a module value the compiler doesn't track
+  const version = useSyncExternalStore(subscribeChoice, () => choiceVersion);
+  return mediaShieldMode(version >= 0 ? saved : undefined, minor);
 }
 
 /** How a message's pictures and videos are shown to the signed-in person (web mediaShieldFor) */

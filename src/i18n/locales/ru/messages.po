@@ -7478,6 +7478,10 @@ msgstr "Скрыть пароль"
 msgid "Hide private details"
 msgstr "Скрыть личные данные"
 
+#: src/app/(app)/friends.tsx
+msgid "Hide spam requests"
+msgstr "Скрыть спам-запросы"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Hide this category from {role}"
 msgstr "Скрыть эту категорию от {role}"
@@ -13334,6 +13338,11 @@ msgstr "Заявка отправлена"
 msgid "Requests couldn't be loaded"
 msgstr "Не удалось загрузить заявки"
 
+#: src/app/(app)/friends.tsx
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "Запросы от аккаунтов, похожих на массовые рассылки. Они не присылают уведомлений. Примите запрос, чтобы перенести его в ваши беседы."
+
 #: src/ui/settings/user/Account.tsx
 msgid "Requests from Zrzur"
 msgstr "Запросы от Zrzur"
@@ -14887,6 +14896,11 @@ msgstr "Показать напоминания"
 msgid "Show results"
 msgstr "Показать результаты"
 
+#. placeholder {0}: item.count
+#: src/app/(app)/friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "Показать спам-запросы ({0})"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "Подтвердите, что канал ваш"
@@ -15295,6 +15309,10 @@ msgstr "Интервалы"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Spam"
 msgstr "Спам"
+
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Spam requests"
+msgstr "Спам-запросы"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Sparkle dust"

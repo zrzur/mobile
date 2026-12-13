@@ -26,7 +26,7 @@ import { Platform } from "react-native";
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { isIgnored } from "@/client/ignored";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
-import { attachShield, isRequestNow } from "@/ui/shield/store";
+import { attachShield, isRequestNow, isSpamNow, useShieldTick } from "@/ui/shield/store";
 
 import { badgeCount } from "./badge";
 import { ANDROID_CHANNELS, messageBody, messageTitle } from "./content";
@@ -247,13 +247,14 @@ export function NotificationsController() {
     }).catch(() => {});
   });
 
-  // the number on the app icon
+  // the number on the app icon (nothing in the Spam folder counts)
+  const shieldTick = useShieldTick();
   const badge = useSolid(
     useCallback(
       () =>
-        client.ready()
+        shieldTick >= 0 && client.ready()
           ? badgeCount(
-              client.channels.toList().map((c) => ({
+              client.channels.toList().filter((c) => !isSpamNow(client, c)).map((c) => ({
                 type: c.type,
                 unread: c.unread,
                 muted: c.muted,
@@ -261,7 +262,7 @@ export function NotificationsController() {
               })),
             )
           : 0,
-      [client],
+      [client, shieldTick],
     ),
   );
   useEffect(() => {

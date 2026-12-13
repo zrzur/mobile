@@ -33,9 +33,13 @@ import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
+import { useSpamFriendsKey } from "@/ui/shield/store";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
-type Row = { type: "heading"; key: string; title: string; count: number; first: boolean } | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean };
+type Row =
+  | { type: "heading"; key: string; title: string; count: number; first: boolean }
+  | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean }
+  | { type: "spam"; key: string; count: number; open: boolean };
 
 /**
  * One person with the actions of their kind (web Friends Person, phone): a
@@ -246,9 +250,18 @@ export default function Friends() {
       [client],
     ),
   );
-  const people = useMemo(() => JSON.parse(snapshot) as FriendPerson[], [snapshot]);
+  const everyone = useMemo(() => JSON.parse(snapshot) as FriendPerson[], [snapshot]);
+  // friend requests in the Spam folder (proposal 0026): shown on request, never counted
+  const spamKey = useSpamFriendsKey();
+  const [showSpam, setShowSpam] = useState(false);
+  const [people, spamPeople] = useMemo(() => {
+    const spam = new Set(spamKey ? spamKey.split(",") : []);
+    const isSpam = (p: FriendPerson) => p.relationship === "Incoming" && spam.has(p.id);
+    return [everyone.filter((p) => !isSpam(p)), everyone.filter(isSpam)];
+  }, [everyone, spamKey]);
   const pending = people.filter((p) => p.relationship === "Incoming").length;
   const groups = friendGroups(people, tab, query);
+  const spamIds = friendGroups(spamPeople, "pending", query).find((g) => g.kind === "incoming")?.ids ?? [];
   const titles: Record<Kind, string> = {
     friend: tab === "online" ? t`Online` : t`All friends`,
     incoming: t`Incoming`,
@@ -260,6 +273,11 @@ export default function Friends() {
     if (!g.ids.length) continue;
     rows.push({ type: "heading", key: `h:${g.kind}`, title: titles[g.kind], count: g.ids.length, first: rows.length === 0 });
     g.ids.forEach((id, i) => rows.push({ type: "person", key: `${g.kind}:${id}`, id, kind: g.kind, first: i === 0, last: i === g.ids.length - 1 }));
+  }
+  if (tab === "pending" && spamIds.length) {
+    rows.push({ type: "spam", key: "spam", count: spamIds.length, open: showSpam });
+    if (showSpam)
+      spamIds.forEach((id, i) => rows.push({ type: "person", key: `spam:${id}`, id, kind: "incoming", first: i === 0, last: i === spamIds.length - 1 }));
   }
   // pull to refresh: the people listed here again (names, pictures, status)
   const pull = usePullRefresh(async () => {
@@ -330,7 +348,23 @@ export default function Friends() {
           keyExtractor={(r) => r.key}
           getItemType={(r) => r.type}
           renderItem={({ item }) =>
-            item.type === "heading" ? (
+            item.type === "spam" ? (
+              <View style={{ paddingTop: 20, paddingBottom: 8, paddingHorizontal: 16, alignItems: "flex-start" }}>
+                <Button
+                  label={item.open ? t`Hide spam requests` : t`Show spam requests (${item.count})`}
+                  icon="warning-octagon"
+                  variant="ghost"
+                  size="sm"
+                  onPress={() => setShowSpam((value) => !value)}
+                  testID="friends-spam-toggle"
+                />
+                {item.open ? (
+                  <AText variant="caption" color={palette.fg2} style={{ marginTop: 4, marginHorizontal: 4 }}>
+                    {t`Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations.`}
+                  </AText>
+                ) : null}
+              </View>
+            ) : item.type === "heading" ? (
               <View style={{ paddingTop: item.first ? 16 : 24, paddingBottom: 8, paddingHorizontal: 20 }}>
                 <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">
                   {`${item.title} — ${item.count}`}

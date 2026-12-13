@@ -49,16 +49,28 @@ describe("Zrzur Shield", () => {
         ],
       }),
     ).toEqual([
-      { id: "a", requestFor: "me" },
-      { id: "b", requestFor: null },
+      { id: "a", requestFor: "me", spam: false },
+      { id: "b", requestFor: null, spam: false },
     ]);
-    expect(requestChanges({ type: "ChannelCreate", _id: "d", channel_type: "DirectMessage", request_for: "me" })).toEqual([{ id: "d", requestFor: "me" }]);
-    expect(requestChanges({ type: "ChannelUpdate", id: "d", data: {}, clear: ["RequestFor"] })).toEqual([{ id: "d", requestFor: null }]);
+    expect(requestChanges({ type: "ChannelCreate", _id: "d", channel_type: "DirectMessage", request_for: "me" })).toEqual([{ id: "d", requestFor: "me", spam: false }]);
+    expect(requestChanges({ type: "ChannelUpdate", id: "d", data: {}, clear: ["RequestFor"] })).toEqual([{ id: "d", requestFor: null, spam: false }]);
     expect(requestChanges({ type: "ChannelUpdate", id: "d", data: { name: "x" } })).toEqual([]);
-    expect(requestChanges({ type: "ChannelDelete", id: "d" })).toEqual([{ id: "d", requestFor: null }]);
-    expect(requestChanges({ type: "Bulk", v: [{ type: "ChannelDelete", id: "e" }] })).toEqual([{ id: "e", requestFor: null }]);
+    expect(requestChanges({ type: "ChannelDelete", id: "d" })).toEqual([{ id: "d", requestFor: null, spam: false }]);
+    expect(requestChanges({ type: "Bulk", v: [{ type: "ChannelDelete", id: "e" }] })).toEqual([{ id: "e", requestFor: null, spam: false }]);
     expect(requestChanges({ type: "Message" })).toEqual([]);
     expect(requestChanges(null)).toEqual([]);
-    expect(channelsChanges([{ _id: "f", channel_type: "DirectMessage", request_for: "me" }])).toEqual([{ id: "f", requestFor: "me" }]);
+    expect(channelsChanges([{ _id: "f", channel_type: "DirectMessage", request_for: "me" }])).toEqual([{ id: "f", requestFor: "me", spam: false }]);
+  });
+
+  it("reads the Spam folder mark (proposal 0026)", () => {
+    // a request from a mass sender waits in the Spam folder
+    expect(channelsChanges([{ _id: "s", channel_type: "DirectMessage", request_for: "me", request_spam: true }])).toEqual([{ id: "s", requestFor: "me", spam: true }]);
+    // no request, no folder, whatever the mark says
+    expect(channelsChanges([{ _id: "t", channel_type: "DirectMessage", request_spam: true }])).toEqual([{ id: "t", requestFor: null, spam: false }]);
+    // it leaves the folder, still a request
+    expect(requestChanges({ type: "ChannelUpdate", id: "s", data: {}, clear: ["RequestSpam"] })).toEqual([{ id: "s", spam: false }]);
+    // marked later
+    expect(requestChanges({ type: "ChannelUpdate", id: "s", data: { request_spam: true } })).toEqual([{ id: "s", spam: true }]);
+    expect(requestChanges({ type: "ChannelUpdate", id: "s", data: { request_for: "me", request_spam: true } })).toEqual([{ id: "s", requestFor: "me", spam: true }]);
   });
 });

@@ -7478,6 +7478,10 @@ msgstr "隐藏密码"
 msgid "Hide private details"
 msgstr "隐藏隐私信息"
 
+#: src/app/(app)/friends.tsx
+msgid "Hide spam requests"
+msgstr "隐藏垃圾请求"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Hide this category from {role}"
 msgstr "对 {role} 隐藏此分类"
@@ -13334,6 +13338,11 @@ msgstr "请求已发送"
 msgid "Requests couldn't be loaded"
 msgstr "无法加载请求"
 
+#: src/app/(app)/friends.tsx
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
+msgstr "来自疑似群发账号的请求。它们不会通知你。接受某个请求即可将其移到你的对话中。"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Requests from Zrzur"
 msgstr "来自 Zrzur 的请求"
@@ -14887,6 +14896,11 @@ msgstr "显示提醒"
 msgid "Show results"
 msgstr "显示结果"
 
+#. placeholder {0}: item.count
+#: src/app/(app)/friends.tsx
+msgid "Show spam requests ({0})"
+msgstr "显示垃圾请求（{0}）"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "证明该频道属于你"
@@ -15295,6 +15309,10 @@ msgstr "间距"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Spam"
 msgstr "垃圾信息"
+
+#: src/ui/shield/MessageRequestsGroup.tsx
+msgid "Spam requests"
+msgstr "垃圾请求"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Sparkle dust"

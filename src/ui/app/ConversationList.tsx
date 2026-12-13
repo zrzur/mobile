@@ -19,7 +19,7 @@ import { decorationUrl, userStyleOf } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { Icon } from "@/ui/kit";
 import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
-import { noteDirectMessages, useRequestIds } from "@/ui/shield/store";
+import { noteDirectMessages, useRequestIds, useSpamIds } from "@/ui/shield/store";
 
 import { Avatar } from "../Avatar";
 import { AText } from "../kit/Text";
@@ -336,6 +336,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   // Zrzur Shield: requests wait in their own group above the conversations
   const requests = useRequestIds(ids);
   const requestKey = [...requests].join(",");
+  // and the Spam folder under them (proposal 0026)
+  const spamKey = [...useSpamIds(ids)].join(",");
   const matched = useMemo(() => {
     const q = foldSearch(query.trim());
     if (!q) return ids;
@@ -344,10 +346,15 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       return c ? foldSearch(conversationName(c)).includes(q) : false;
     });
   }, [ids, query, client]);
-  const [shown, requestIds] = useMemo(() => {
+  const [shown, requestIds, spamIds] = useMemo(() => {
     const waiting = new Set(requestKey ? requestKey.split(",") : []);
-    return [matched.filter((id) => !waiting.has(id)), matched.filter((id) => waiting.has(id))];
-  }, [matched, requestKey]);
+    const spam = new Set(spamKey ? spamKey.split(",") : []);
+    return [
+      matched.filter((id) => !waiting.has(id)),
+      matched.filter((id) => waiting.has(id) && !spam.has(id)),
+      matched.filter((id) => waiting.has(id) && spam.has(id)),
+    ];
+  }, [matched, requestKey, spamKey]);
 
   // what the groups need from each conversation; read reactively, kept as one
   // string so the list only regroups when a conversation moves between groups
@@ -400,8 +407,13 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
           <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
         ))}
       </MessageRequestsGroup>
+      <MessageRequestsGroup count={spamIds.length} spam>
+        {spamIds.map((id) => (
+          <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
+        ))}
+      </MessageRequestsGroup>
       {/* not while the list is still coming: the placeholders below say that */}
-      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) && (ready || query) ? (
+      {shown.length === 0 && requestIds.length === 0 && spamIds.length === 0 && !(firstRun && !query) && (ready || query) ? (
         <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`
