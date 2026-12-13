@@ -27,7 +27,7 @@ import {
 import { badgeMeta } from "@/ui/settings/user/profile-logic";
 
 import { BADGE_ART } from "./badgeArt";
-import { HEX, mixColours, profileColours } from "./theme";
+import { mixColours, profileColours } from "./theme";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -85,14 +85,13 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
         button: c.button,
         buttonPressed: c.chipPressed,
       };
-    // web: accent 55 % over the raised surface, to accent 18 % over the app
-    const raised = HEX.test(palette.tonal) ? palette.tonal : palette.frame;
+    // no picture and no theme: one flat deep raspberry (Maher 2026-12-11: no
+    // gradients, one flat colour), from the accent so another accent follows
     return {
       themed: false,
       surface: palette.frame,
       ring: palette.frame,
-      bannerBg: mixColours(raised, palette.accent, 0.55),
-      bannerTo: mixColours(palette.frame, palette.accent, 0.18),
+      bannerBg: mixColours(palette.frame, palette.accent, 0.32),
       ink: palette.fg,
       ink2: palette.fg2,
       muted: palette.muted,

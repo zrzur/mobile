@@ -7,7 +7,7 @@ import { router } from "expo-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
@@ -130,8 +130,8 @@ type Snap = NonNullable<ReturnType<typeof useLobbySnapshot>>;
 const DARK_INK = "#0A0B12";
 
 /**
- * No banner picture (web: BannerArt): a diagonal wash from the raised
- * surface into the accent, an accent glow at the top end and two thin rings.
+ * No banner picture: one flat deep raspberry from the accent (Maher
+ * 2026-12-11: no gradients, one flat colour) and two thin rings at the end side.
  */
 function BannerArt({ height, radius, accent }: { height: number; radius: number; accent: string }) {
   const { palette } = useTheme();
@@ -140,21 +140,9 @@ function BannerArt({ height, radius, accent }: { height: number; radius: number;
   // the rings sit at the end side (web: inset-inline-end -30 / 40, r 180)
   const ringX = (inset: number) => (rtl ? inset + 180 : width - inset - 180);
   return (
-    <View accessible={false} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height, borderRadius: radius, overflow: "hidden", backgroundColor: palette.field }}>
+    <View accessible={false} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height, borderRadius: radius, overflow: "hidden", backgroundColor: mix(palette.frame, accent, 0.32) }}>
       {width ? (
         <Svg width={width} height={height}>
-          <Defs>
-            <LinearGradient id="wash" x1="0" y1="0" x2="1" y2="0.6">
-              <Stop offset="0" stopColor={palette.field} />
-              <Stop offset="1" stopColor={mix(accent, palette.frame, 0.28)} />
-            </LinearGradient>
-            <RadialGradient id="glow" cx={rtl ? "0.15" : "0.85"} cy="0.1" rx="0.65" ry="0.9">
-              <Stop offset="0" stopColor={accent} stopOpacity={0.65} />
-              <Stop offset="1" stopColor={accent} stopOpacity={0} />
-            </RadialGradient>
-          </Defs>
-          <Rect x={0} y={0} width={width} height={height} fill="url(#wash)" />
-          <Rect x={0} y={0} width={width} height={height} fill="url(#glow)" />
           <Circle cx={ringX(-30)} cy={-40} r={180} stroke={palette.mark} strokeOpacity={0.12} strokeWidth={1} fill="none" />
           <Circle cx={ringX(40)} cy={5} r={180} stroke={palette.mark} strokeOpacity={0.08} strokeWidth={1} fill="none" />
         </Svg>
