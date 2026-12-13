@@ -2620,6 +2620,10 @@ msgstr "未达到最低年龄：你的账号受到限制，可能会被审核。
 msgid "Below the threshold, others hear silence."
 msgstr "低于阈值时,其他人听到的是静音。"
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Beside your name everywhere."
+msgstr "在所有地方显示在你的名字旁。"
+
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Beta"
@@ -10493,6 +10497,10 @@ msgstr "没有规则：任何拥有该机器人所需权限的人都可以在所
 msgid "No saved message matches your search."
 msgstr "没有与搜索匹配的已保存消息。"
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "No server tags yet"
+msgstr "暂无服务器标签"
+
 #: src/app/(app)/discover.tsx
 msgid "No servers are listed yet."
 msgstr "暂无列出的服务器。"
@@ -10646,6 +10654,10 @@ msgstr "未通过"
 #: src/ui/settings/user/Privacy.tsx
 msgid "Not available on this server yet."
 msgstr "此服务器尚不支持。"
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Not beside your name."
+msgstr "不显示在你的名字旁。"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Not checked"
@@ -12302,6 +12314,7 @@ msgstr "冒充 Zrzur 工作人员"
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/user/profile-preview.tsx
+#: src/ui/settings/user/ServerTagSetting.tsx
 msgid "Preview"
 msgstr "预览"
 
@@ -14588,6 +14601,15 @@ msgstr "服务器设置"
 msgid "Server stats"
 msgstr "服务器统计"
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Server tag"
+msgstr "服务器标签"
+
+#. placeholder {0}: tag.tag
+#: src/ui/tags/ServerTag.tsx
+msgid "Server tag {0}"
+msgstr "服务器标签 {0}"
+
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server version:"
 msgstr "服务器版本："
@@ -15607,6 +15629,11 @@ msgstr "阻止批量删除"
 msgid "Stop sharing"
 msgstr "停止共享"
 
+#. placeholder {0}: tag.server_name
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Stop wearing the tag of {0}"
+msgstr "不再佩戴 {0} 的标签"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stops raids and mass deletions, and locks the server in one step."
 msgstr "阻止突袭和批量删除，并一步锁定服务器。"
@@ -16553,6 +16580,10 @@ msgstr "开始时间已过,请选择更晚的时间。"
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "最粗俗的脏话；轻微的粗口不受影响。"
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
+msgstr "在聊天、成员列表和你的个人资料中，显示在你名字后面的服务器标签。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -18985,6 +19016,10 @@ msgstr "时间"
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When a server is both official and verified, Official is shown."
 msgstr "服务器同时为官方和已验证时，显示“官方”。"
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "When a server you are in turns on its tag, you can wear it here."
+msgstr "当你所在的服务器开启标签后，你可以在这里佩戴。"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When an application is refused, you are told why and can appeal once within 30 days from your Badges settings. When a badge is suspended or removed for a rule breach, you get a statement of reasons and can appeal as for any other moderation decision."

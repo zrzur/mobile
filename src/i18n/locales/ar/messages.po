@@ -2620,6 +2620,10 @@ msgstr "دون الحد الأدنى للعمر: حسابك مقيّد وقد ت
 msgid "Below the threshold, others hear silence."
 msgstr "تحت العتبة يسمع الآخرون صمتًا."
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Beside your name everywhere."
+msgstr "بجانب اسمك في كل مكان."
+
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Beta"
@@ -10493,6 +10497,10 @@ msgstr "لا قواعد: يستطيع استخدامه كل من يملك الص
 msgid "No saved message matches your search."
 msgstr "لا توجد رسالة محفوظة تطابق بحثك."
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "No server tags yet"
+msgstr "لا توجد أوسمة سيرفرات بعد"
+
 #: src/app/(app)/discover.tsx
 msgid "No servers are listed yet."
 msgstr "لا توجد سيرفرات معروضة بعد."
@@ -10646,6 +10654,10 @@ msgstr "لم تتم الموافقة"
 #: src/ui/settings/user/Privacy.tsx
 msgid "Not available on this server yet."
 msgstr "غير متاح بعد."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Not beside your name."
+msgstr "ليس بجانب اسمك."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Not checked"
@@ -12302,6 +12314,7 @@ msgstr "ينتحل صفة فريق زرزور"
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/user/profile-preview.tsx
+#: src/ui/settings/user/ServerTagSetting.tsx
 msgid "Preview"
 msgstr "معاينة"
 
@@ -14588,6 +14601,15 @@ msgstr "إعدادات السيرفر"
 msgid "Server stats"
 msgstr "إحصاءات السيرفر"
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Server tag"
+msgstr "وسم السيرفر"
+
+#. placeholder {0}: tag.tag
+#: src/ui/tags/ServerTag.tsx
+msgid "Server tag {0}"
+msgstr "وسم السيرفر {0}"
+
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server version:"
 msgstr "إصدار السيرفر:"
@@ -15607,6 +15629,11 @@ msgstr "إيقاف الحذف الجماعي"
 msgid "Stop sharing"
 msgstr "إيقاف المشاركة"
 
+#. placeholder {0}: tag.server_name
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Stop wearing the tag of {0}"
+msgstr "إزالة وسم {0}"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stops raids and mass deletions, and locks the server in one step."
 msgstr "يوقف الغارات والحذف الجماعي، ويغلق السيرفر بخطوة واحدة."
@@ -16553,6 +16580,10 @@ msgstr "مضى وقت البدء. اختر وقتًا لاحقًا."
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "أقسى الشتائم والألفاظ النابية؛ الألفاظ الخفيفة مسموحة."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
+msgstr "وسم أحد سيرفراتك بعد اسمك، في المحادثات وقوائم الأعضاء وملفك الشخصي."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -18985,6 +19016,10 @@ msgstr "متى"
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When a server is both official and verified, Official is shown."
 msgstr "إن اجتمع الرسمي والموثّق في سيرفر تظهر علامة الرسمي."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "When a server you are in turns on its tag, you can wear it here."
+msgstr "عندما يفعّل سيرفر أنت فيه وسمه، يمكنك وضعه من هنا."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When an application is refused, you are told why and can appeal once within 30 days from your Badges settings. When a badge is suspended or removed for a rule breach, you get a statement of reasons and can appeal as for any other moderation decision."

@@ -31,6 +31,7 @@ import { customStatusEmoji, StatusText } from "./StatusText";
 import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
 import { openProfile, openUserMenu, tapPoint } from "./store";
 import { radius } from "@/theme/tokens";
+import { ServerTag } from "@/ui/tags/ServerTag";
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
@@ -131,6 +132,7 @@ function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; on
             <AText autoDir variant="label" weight="medium" color={name} numberOfLines={1} style={[{ flexShrink: 1, letterSpacing: 0.1 }, nameFontStyle(p.font), nameHalo]}>
               {p.name}
             </AText>
+            <ServerTag userId={p.id} />
             {p.bot ? <BotLabel official={p.officialBot} verified={p.verifiedBot} /> : null}
             {p.owner ? (
               <View accessible accessibilityRole="image" accessibilityLabel={t`Server owner`}>

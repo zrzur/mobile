@@ -36,6 +36,7 @@ import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
 import { InkName } from "@/ui/designs/parts";
+import { ServerTag } from "@/ui/tags/ServerTag";
 
 const RING = 92;
 const AVATAR = 84;
@@ -43,6 +44,7 @@ const INSET = 16;
 const RTL_FIRST = /^[^A-Za-z֐-ࣿ]*[֐-ࣿ]/;
 
 export type Facts = {
+  id: string;
   name: string;
   username: string;
   discriminator: string;
@@ -356,6 +358,10 @@ export function Identity({ f, memberName, memberPronouns, card, onOpenFull }: { 
             </AText>
           </>
         ) : null}
+        {/* the server tag they wear, on the username's line (web ProfileIdentity) */}
+        <View style={{ marginStart: 4 }}>
+          <ServerTag userId={f.id} />
+        </View>
       </View>
       {shown ? (
         <View testID="profile-badge-tip" style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: radius.md, borderWidth: 1, borderColor: ink.line, backgroundColor: ink.chip, gap: 2 }} accessibilityLiveRegion="polite">
@@ -499,6 +505,7 @@ function ProfileId({ id }: { id: string }) {
 /** What a profile draws of a person, read live and as plain values (the full profile and the card) */
 export function useProfileFacts(user: User | undefined): Facts | undefined {
   return useFields(user, (u) => ({
+    id: u.id,
     name: u.displayName,
     username: u.username,
     discriminator: u.discriminator,

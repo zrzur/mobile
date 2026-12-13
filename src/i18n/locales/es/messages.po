@@ -2620,6 +2620,10 @@ msgstr "Por debajo de la edad mínima: tu cuenta está limitada y puede ser revi
 msgid "Below the threshold, others hear silence."
 msgstr "Por debajo del umbral, los demás oyen silencio."
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Beside your name everywhere."
+msgstr "Junto a tu nombre en todas partes."
+
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Beta"
@@ -10493,6 +10497,10 @@ msgstr "Sin reglas: cualquiera con los permisos que pide el bot puede usarlo en 
 msgid "No saved message matches your search."
 msgstr "Ningún mensaje guardado coincide con tu búsqueda."
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "No server tags yet"
+msgstr "Aún no hay etiquetas de servidor"
+
 #: src/app/(app)/discover.tsx
 msgid "No servers are listed yet."
 msgstr "Aún no hay servidores listados."
@@ -10646,6 +10654,10 @@ msgstr "No aprobado"
 #: src/ui/settings/user/Privacy.tsx
 msgid "Not available on this server yet."
 msgstr "Aún no disponible en este servidor."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Not beside your name."
+msgstr "No junto a tu nombre."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Not checked"
@@ -12302,6 +12314,7 @@ msgstr "Se hace pasar por el personal de Zrzur"
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/user/profile-preview.tsx
+#: src/ui/settings/user/ServerTagSetting.tsx
 msgid "Preview"
 msgstr "Vista previa"
 
@@ -14588,6 +14601,15 @@ msgstr "Ajustes del servidor"
 msgid "Server stats"
 msgstr "Estadísticas del servidor"
 
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Server tag"
+msgstr "Etiqueta del servidor"
+
+#. placeholder {0}: tag.tag
+#: src/ui/tags/ServerTag.tsx
+msgid "Server tag {0}"
+msgstr "Etiqueta del servidor {0}"
+
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Server version:"
 msgstr "Versión del servidor:"
@@ -15607,6 +15629,11 @@ msgstr "Detener eliminaciones masivas"
 msgid "Stop sharing"
 msgstr "Detener transmisión"
 
+#. placeholder {0}: tag.server_name
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "Stop wearing the tag of {0}"
+msgstr "Dejar de llevar la etiqueta de {0}"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Stops raids and mass deletions, and locks the server in one step."
 msgstr "Detiene las incursiones y las eliminaciones masivas, y bloquea el servidor en un solo paso."
@@ -16553,6 +16580,10 @@ msgstr "La hora de inicio ya pasó. Elige una hora posterior."
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "Las palabrotas más fuertes; las groserías leves se permiten."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
+msgstr "La etiqueta de uno de tus servidores tras tu nombre, en chats, listas de miembros y tu perfil."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
@@ -18985,6 +19016,10 @@ msgstr "Cuándo"
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When a server is both official and verified, Official is shown."
 msgstr "Cuando un servidor es oficial y verificado a la vez, se muestra Oficial."
+
+#: src/ui/settings/user/ServerTagSetting.tsx
+msgid "When a server you are in turns on its tag, you can wear it here."
+msgstr "Cuando un servidor en el que estás active su etiqueta, podrás llevarla aquí."
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "When an application is refused, you are told why and can appeal once within 30 days from your Badges settings. When a badge is suspended or removed for a rule breach, you get a statement of reasons and can appeal as for any other moderation decision."

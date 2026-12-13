@@ -15,6 +15,7 @@ import { attachIgnored, forgetIgnored } from "./ignored";
 import { attachStartSnapshot } from "./startSnapshot";
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground, networkCameBack } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
+import { attachServerTags } from "@/ui/tags/serverTags";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
 
@@ -51,6 +52,8 @@ function newClient(session: Session): Client {
   // the people this account ignores: none of the last account's, read on every Ready
   forgetIgnored();
   attachIgnored(client);
+  // the server tag each person wears: the SDK drops `server_tag`, so it is read on the way in
+  attachServerTags(client);
   // last start's servers, channels and people, drawn before the live Ready (startSnapshot.ts)
   attachStartSnapshot(client, session.userId);
   return client;

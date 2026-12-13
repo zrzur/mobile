@@ -15,6 +15,7 @@ import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { OfficialLabel } from "@/ui/app/ConversationList";
+import { ServerTag } from "@/ui/tags/ServerTag";
 import { ulidTime } from "@/ui/discover/logic";
 import { openUserMenu, tapPoint, useOpenProfile } from "@/ui/profile/store";
 import { ThreadChip } from "@/ui/threads/ThreadChip";
@@ -849,6 +850,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
               {!flat ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20, flexWrap: "wrap" }}>
                   {name}
+                  {/* the server tag the author wears (web Message.tsx: ServerTag after the name) */}
+                  {f.authorId ? <ServerTag userId={f.authorId} /> : null}
                   {mark}
                   {f.pronouns ? (
                     <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>

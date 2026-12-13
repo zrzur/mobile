@@ -44,6 +44,7 @@ import {
   sectionsBody,
 } from "./profile-logic";
 import { ProfilePreview } from "./profile-preview";
+import { ServerTagSetting } from "./ServerTagSetting";
 import { userStyleOf } from "@/ui/designs/style";
 import { DecoratedAvatar, NameStyleSheet, ThemeEditor } from "./profile-look";
 import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
@@ -318,6 +319,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
       {profile ? <SectionsBlock key={`s-${(profile.sections ?? []).join(",")}-${profile.hiddenSections.join(",")}`} self={self} profile={profile} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
       {profile ? <LinksBlock key={`l-${profile.links.join(",")}`} self={self} links={profile.links} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
 
+      {!me.bot ? <ServerTagSetting /> : null}
       <ServerProfiles onOpen={setIdentity} />
 
       {sheet === "decoration" ? (

@@ -32,6 +32,7 @@ import {
 } from "./session";
 import { forgetEncryptedChats } from "@/chat/encryptedChats";
 import { resetScheduled } from "@/chat/scheduled/store";
+import { resetServerTags } from "@/ui/tags/serverTags";
 import { clearMessageCache } from "@/chat/messageCache";
 
 export type AuthState =
@@ -111,6 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearMessageCache();
         forgetEncryptedChats();
         resetScheduled();
+        resetServerTags();
         forgetRecentPlaces();
         setSessionEnded(true);
         setState({ status: "signedOut" });
@@ -197,6 +199,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearMessageCache();
         forgetEncryptedChats();
         resetScheduled();
+        resetServerTags();
         forgetRecentPlaces();
         setMfa(null);
         setState({ status: "signedOut" });
