@@ -9,6 +9,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ChatToast } from "@/chat/ChatOverlays";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { DeleteRecentSheet } from "@/chat/DeleteRecentSheet";
@@ -258,7 +259,7 @@ export default function ChannelScreen() {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,

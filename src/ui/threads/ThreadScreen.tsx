@@ -7,6 +7,7 @@ import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Divider } from "@/ui/kit";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
@@ -104,7 +105,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,

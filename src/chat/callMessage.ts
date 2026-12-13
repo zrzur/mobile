@@ -65,3 +65,12 @@ export function callDuration(ms: number, locale: string): string {
     return `${value} ${unit}${value === 1 ? "" : "s"}`;
   }
 }
+
+/**
+ * No call log in a server's voice room (Zrzur 26.5, Maher 2026-12-12): only
+ * DMs and groups keep "started a call". The server no longer posts it
+ * there; this hides the ones posted before (web Messages.tsx).
+ */
+export function hiddenCallLine(message: { server?: unknown; systemMessage?: { type?: string } | null }): boolean {
+  return !!message.server && message.systemMessage?.type === "call_started";
+}

@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
@@ -277,7 +278,7 @@ function CallChat({ channelId }: { channelId: string }) {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,
