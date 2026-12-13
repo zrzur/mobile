@@ -1,6 +1,8 @@
 package cc.zrzur.callservice
 
 import android.app.Activity
+import android.app.Application
+import android.os.Bundle
 import android.app.PictureInPictureParams
 import android.content.pm.PackageManager
 import android.os.Build
@@ -8,6 +10,7 @@ import android.util.Rational
 import androidx.core.app.OnPictureInPictureModeChangedProvider
 import androidx.core.app.PictureInPictureModeChangedInfo
 import androidx.core.util.Consumer
+import com.facebook.react.ReactApplication
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ReactContext
 import com.facebook.react.bridge.UiThreadUtil
@@ -41,7 +44,27 @@ class CallServiceModule : Module() {
   private var pipHeight = 9
   private var pipListening: WeakReference<Activity>? = null
   private val pipListener = Consumer<PictureInPictureModeChangedInfo> { info ->
+    val activity = pipListening?.get()
+    if (activity != null) {
+      if (info.isInPictureInPictureMode) keepDrawing(activity) else if (!activity.hasWindowFocus()) stopDrawing(activity)
+    }
     sendEvent("onPictureInPicture", mapOf("active" to info.isInPictureInPictureMode))
+  }
+
+  // Android pauses the activity while it is the small window, and React
+  // Native stops drawing while its host is paused: the window would freeze on
+  // the last frame of the full screen. While small, the host is resumed again
+  // after each pause (as video apps do); it pauses when the window closes.
+  private val pauseWatch = object : Application.ActivityLifecycleCallbacks {
+    override fun onActivityPaused(activity: Activity) {
+      if (activity === pipListening?.get() && inPip(activity)) keepDrawing(activity)
+    }
+    override fun onActivityCreated(activity: Activity, state: Bundle?) {}
+    override fun onActivityStarted(activity: Activity) {}
+    override fun onActivityResumed(activity: Activity) {}
+    override fun onActivityStopped(activity: Activity) {}
+    override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) {}
+    override fun onActivityDestroyed(activity: Activity) {}
   }
 
   override fun definition() = ModuleDefinition {
@@ -131,8 +154,37 @@ class CallServiceModule : Module() {
   private fun listenForPip(activity: Activity) {
     if (pipListening?.get() === activity) return
     val provider = activity as? OnPictureInPictureModeChangedProvider ?: return
-    UiThreadUtil.runOnUiThread { provider.addOnPictureInPictureModeChangedListener(pipListener) }
+    UiThreadUtil.runOnUiThread {
+      provider.addOnPictureInPictureModeChangedListener(pipListener)
+      activity.application.unregisterActivityLifecycleCallbacks(pauseWatch)
+      activity.application.registerActivityLifecycleCallbacks(pauseWatch)
+    }
     pipListening = WeakReference(activity)
+  }
+
+  private fun inPip(activity: Activity) =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode
+
+  /** Resume React Native's host after the pause that comes with the small window */
+  private fun keepDrawing(activity: Activity) {
+    val host = (activity.application as? ReactApplication)?.reactHost ?: return
+    UiThreadUtil.runOnUiThread {
+      if (inPip(activity)) {
+        try {
+          host.onHostResume(activity)
+        } catch (_: Exception) {}
+      }
+    }
+  }
+
+  /** The small window closed without the app coming back: pause as Android would */
+  private fun stopDrawing(activity: Activity) {
+    val host = (activity.application as? ReactApplication)?.reactHost ?: return
+    UiThreadUtil.runOnUiThread {
+      try {
+        host.onHostPause(activity)
+      } catch (_: Exception) {}
+    }
   }
 
   private fun keepTimers(context: ReactContext) {
