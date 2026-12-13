@@ -6174,10 +6174,6 @@ msgstr "按分类显示所有频道。可在此更改慢速模式和房间人数
 msgid "Every day"
 msgstr "每天"
 
-#: src/ui/settings/server/OverviewExtras.tsx
-msgid "Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts."
-msgstr "每个列表在 discover.zrzur.com 上都有自己的公开页面。任何人无需账号即可打开，搜索引擎也会收录，并显示预览图以及大致的成员数和在线人数。"
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Every member can share an invite link."
 msgstr "每位成员都可以分享邀请链接。"
@@ -15044,6 +15040,10 @@ msgstr "显示伊斯兰历日期"
 msgid "Show the lobby"
 msgstr "显示大厅"
 
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "Show the server's page in search engines"
+msgstr "在搜索引擎中显示服务器页面"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Show webhooks made by"
 msgstr "显示创建者为"
@@ -16578,6 +16578,10 @@ msgstr "所有者和你选择的身份组。"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "所有者始终会显示。可再选择最多十个身份组，其成员也会显示。"
+
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "discover.zrzur.com 上的页面只显示名称、图标、简介、标签、语言和大致成员数，并附有加入按钮。绝不显示消息或成员。关闭时，会要求搜索引擎不要收录该页面。"
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "The page when you open another channel or conversation."

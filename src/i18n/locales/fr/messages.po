@@ -6174,10 +6174,6 @@ msgstr "Tous les salons par catégorie. Change ici le mode lent et la taille du 
 msgid "Every day"
 msgstr "Tous les jours"
 
-#: src/ui/settings/server/OverviewExtras.tsx
-msgid "Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts."
-msgstr "Chaque fiche a sa propre page publique sur discover.zrzur.com. N'importe qui peut l'ouvrir sans compte et les moteurs de recherche l'indexent, avec une image d'aperçu et le nombre approximatif de membres et de personnes en ligne."
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Every member can share an invite link."
 msgstr "Chaque membre peut partager un lien d'invitation."
@@ -15044,6 +15040,10 @@ msgstr "Afficher la date hégirienne"
 msgid "Show the lobby"
 msgstr "Afficher le lobby"
 
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "Show the server's page in search engines"
+msgstr "Afficher la page du serveur dans les moteurs de recherche"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Show webhooks made by"
 msgstr "Afficher les webhooks créés par"
@@ -16578,6 +16578,10 @@ msgstr "Le propriétaire et les rôles que tu choisis."
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "Le propriétaire apparaît toujours. Choisis les rôles dont les membres sont aussi affichés, jusqu'à dix."
+
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "La page sur discover.zrzur.com ne montre que le nom, l’icône, la description, les étiquettes, la langue et le nombre approximatif de membres, avec un bouton Rejoindre. Jamais de messages ni de membres. Désactivé, les moteurs de recherche sont priés de ne pas la référencer."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "The page when you open another channel or conversation."

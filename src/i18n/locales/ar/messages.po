@@ -6174,10 +6174,6 @@ msgstr "كل القنوات مرتبة حسب الفئة. غيّر الوضع ا
 msgid "Every day"
 msgstr "كل يوم"
 
-#: src/ui/settings/server/OverviewExtras.tsx
-msgid "Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts."
-msgstr "لكل إدراج صفحة عامة خاصة به على discover.zrzur.com. يستطيع أي شخص فتحها دون حساب، وتفهرسها محركات البحث مع صورة معاينة وعدد تقريبي للأعضاء والمتصلين."
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Every member can share an invite link."
 msgstr "يستطيع كل عضو مشاركة رابط دعوة."
@@ -15044,6 +15040,10 @@ msgstr "إظهار التاريخ الهجري"
 msgid "Show the lobby"
 msgstr "إظهار الردهة"
 
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "Show the server's page in search engines"
+msgstr "إظهار صفحة السيرفر في محركات البحث"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Show webhooks made by"
 msgstr "عرض الويب هوك الذي أنشأه"
@@ -16578,6 +16578,10 @@ msgstr "المالك والأدوار التي تختارها."
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "يظهر المالك دائماً. اختر الأدوار التي يظهر أعضاؤها أيضاً، حتى عشرة أدوار."
+
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "الصفحة على discover.zrzur.com تعرض فقط الاسم والأيقونة والوصف والوسوم واللغة والعدد التقريبي للأعضاء، مع زر انضمام. لا رسائل ولا أعضاء أبدًا. عند الإيقاف نطلب من محركات البحث ألّا تُدرجها."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "The page when you open another channel or conversation."

@@ -95,15 +95,26 @@ export function splitTagInput(text: string): { done?: string; rest: string } {
   return { done: m[1], rest: "" };
 }
 
-export type Listing = { category?: string | null; language?: string | null; tags?: string[] | null };
+export type Listing = {
+  category?: string | null;
+  language?: string | null;
+  tags?: string[] | null;
+  /** servers only: search engines may list the public page (Zrzur 26.5, P7-17) */
+  public_page?: boolean;
+};
 
 /** The body of PUT / PATCH /servers/{id}/discover (empty strings when unset) */
 export function listingBody(l: Listing) {
-  return { tags: l.tags ?? [], category: l.category ?? "", language: l.language ?? "" };
+  return {
+    tags: l.tags ?? [],
+    category: l.category ?? "",
+    language: l.language ?? "",
+    ...(l.public_page === undefined ? {} : { public_page: l.public_page }),
+  };
 }
 
 export function listingDirty(stored: Listing | null | undefined, draft: Listing): boolean {
-  return (stored?.category || "") !== (draft.category || "") || (stored?.language || "") !== (draft.language || "") || (stored?.tags ?? []).join() !== (draft.tags ?? []).join();
+  return (stored?.category || "") !== (draft.category || "") || (stored?.language || "") !== (draft.language || "") || (stored?.tags ?? []).join() !== (draft.tags ?? []).join() || !!stored?.public_page !== !!draft.public_page;
 }
 
 // ---------- Custom invite link ----------

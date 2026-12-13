@@ -65,7 +65,7 @@ import { radius } from "@/theme/tokens";
 // Discovery
 // ---------------------------------------------------------------------------
 
-type DiscoverRequest = { status: DiscoverStatus; tags?: string[]; category?: string | null; language?: string | null };
+type DiscoverRequest = { status: DiscoverStatus; tags?: string[]; category?: string | null; language?: string | null; public_page?: boolean };
 
 /** Overview › Discovery (web: Discoverable, full page, owner only) */
 export function DiscoverySection({ server }: { server: Server }) {
@@ -91,7 +91,7 @@ function Discoverable({ server }: { server: Server }) {
   // undefined: loading, null: never submitted
   const [request, setRequest] = useState<DiscoverRequest | null | undefined>(undefined);
   const [loadError, setLoadError] = useState<string>();
-  const [draft, setDraft] = useState<{ category: string; language: string; tags: string[] } | null>(null);
+  const [draft, setDraft] = useState<{ category: string; language: string; tags: string[]; public_page: boolean } | null>(null);
   const [tagInput, setTagInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -162,7 +162,7 @@ function Discoverable({ server }: { server: Server }) {
   const kind = statusKind(request?.status);
   const reasonText = statusReason(request?.status);
   const reason = reasonText ? t`Reason: ${reasonText}` : undefined;
-  const base = { category: request?.category ?? "", language: request?.language ?? "", tags: request?.tags ?? [] };
+  const base = { category: request?.category ?? "", language: request?.language ?? "", tags: request?.tags ?? [], public_page: !!request?.public_page };
   const d = draft ?? base;
   const dirty = listingDirty(base, d);
   const listed = kind === "pending" || kind === "review" || kind === "approved";
@@ -337,8 +337,15 @@ function Discoverable({ server }: { server: Server }) {
             ) : null}
           </View>
 
+          {/* whether search engines may list the server's public page (web Discoverable, off by default) */}
+          <ControlRow
+            first
+            title={t`Show the server's page in search engines`}
+            description={t`The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it.`}
+            control={<Toggle label={t`Show the server's page in search engines`} value={d.public_page} onChange={(v) => set({ public_page: v })} />}
+          />
+
           <View style={{ gap: 8 }}>
-            <Note>{t`Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts.`}</Note>
             <Note>{t`The name, icon, banner and description come from your server's Overview settings.`}</Note>
           </View>
 

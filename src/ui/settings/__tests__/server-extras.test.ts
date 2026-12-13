@@ -131,6 +131,9 @@ describe("discovery", () => {
 
   it("builds and compares the listing", () => {
     expect(listingBody({})).toEqual({ tags: [], category: "", language: "" });
+    expect(listingBody({ public_page: false })).toEqual({ tags: [], category: "", language: "", public_page: false });
+    expect(listingDirty({ public_page: true }, { public_page: false })).toBe(true);
+    expect(listingDirty({}, { public_page: false })).toBe(false);
     expect(listingDirty({ category: null, tags: [] }, { category: "", tags: [] })).toBe(false);
     expect(listingDirty({ category: "gaming" }, { category: "music" })).toBe(true);
     expect(listingDirty({ tags: ["a"] }, { tags: ["a", "b"] })).toBe(true);

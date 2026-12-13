@@ -6174,10 +6174,6 @@ msgstr "Alle Kanäle nach Kategorie. Ändere Slowmode und Raumgröße hier; das 
 msgid "Every day"
 msgstr "Jeden Tag"
 
-#: src/ui/settings/server/OverviewExtras.tsx
-msgid "Every listing gets its own public page on discover.zrzur.com. Anyone can open it without an account and search engines index it, with a preview image and the approximate member and online counts."
-msgstr "Jeder Eintrag bekommt eine eigene öffentliche Seite auf discover.zrzur.com. Jeder kann sie ohne Konto öffnen, Suchmaschinen indexieren sie, mit Vorschaubild und ungefähren Zahlen für Mitglieder und Online."
-
 #: src/ui/settings/server/Joining.tsx
 msgid "Every member can share an invite link."
 msgstr "Jedes Mitglied kann einen Einladungslink teilen."
@@ -15044,6 +15040,10 @@ msgstr "Hidschri-Datum anzeigen"
 msgid "Show the lobby"
 msgstr "Lobby anzeigen"
 
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "Show the server's page in search engines"
+msgstr "Die Seite des Servers in Suchmaschinen zeigen"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Show webhooks made by"
 msgstr "Webhooks anzeigen, erstellt von"
@@ -16578,6 +16578,10 @@ msgstr "Der Eigentümer und die Rollen, die du wählst."
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "The owner is always listed. Pick the roles whose members are shown too, up to ten."
 msgstr "Der Eigentümer wird immer gezeigt. Wähle bis zu zehn Rollen, deren Mitglieder ebenfalls erscheinen."
+
+#: src/ui/settings/server/OverviewExtras.tsx
+msgid "The page on discover.zrzur.com shows only the name, icon, description, tags, language and the approximate member count, with a Join button. Never messages or members. Off, search engines are asked not to list it."
+msgstr "Die Seite auf discover.zrzur.com zeigt nur Name, Symbol, Beschreibung, Schlagwörter, Sprache und die ungefähre Mitgliederzahl, mit einem Beitreten-Knopf. Nie Nachrichten oder Mitglieder. Aus: Suchmaschinen werden gebeten, sie nicht aufzunehmen."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "The page when you open another channel or conversation."
