@@ -12,6 +12,7 @@ import { AuthButton, TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
+import { MemberLinkedRoles } from "./LinkedRoles";
 
 type Picked = { uri: string; name: string; type: string };
 
@@ -112,6 +113,7 @@ export function IdentitySheet({ serverId, onClose }: { serverId: string; onClose
       ) : null}
       {me.canNick ? <TextField testID="identity-nickname" label={t`Nickname`} value={nick} onChangeText={setNickname} maxLength={32} placeholder={me.displayName} autoComplete="off" /> : null}
       <TextField testID="identity-pronouns" label={t`Pronouns`} value={pro} onChangeText={setPronouns} maxLength={24} placeholder={me.mainPronouns ?? t`e.g. they/them`} autoComplete="off" />
+      {server.member ? <MemberLinkedRoles server={server} memberRoles={[...(server.member.roles ?? [])]} /> : null}
       {error ? (
         <AText variant="small" color={palette.danger} accessibilityRole="alert">
           {error}

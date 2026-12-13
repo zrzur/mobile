@@ -5637,6 +5637,10 @@ msgstr "Entwürfe"
 msgid "Drift Night"
 msgstr "Drift-Nacht"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "Abgeben"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "Schau in einen Sprachraum"
@@ -8636,6 +8640,22 @@ msgstr "Linkvorschauen zeigen ihren Text. Ihre Bilder warten auf ein Tippen."
 msgid "Link spam"
 msgstr "Linkspam"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "Verknüpfe zuerst dein {service}-Konto unter Einstellungen, Verbindungen."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "Verknüpfte Rolle"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "Dienst der verknüpften Rolle"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "Verknüpfte Rollen"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "Mitglieder öffnen einen privaten Kanal mit deinem Team."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Mitglieder wählen bis zu fünf Tags pro Beitrag, und alle können Beiträge nach Tag filtern."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Mitglieder nehmen sich diese Rolle selbst, sobald sie ein Konto bei diesem Dienst verknüpfen, und verlieren sie, wenn sie die Verknüpfung lösen. Nur für Rollen ohne Moderationsrechte."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Mitglieder, die nicht befreundet sind, können sich nicht schreiben."
@@ -10033,6 +10057,10 @@ msgstr "Namen mit mehr als {NAME_LIMIT} Zeichen wurden gekürzt: {0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Fast schwarz für OLED-Bildschirme. Sanfte Stufen, damit die Augen entspannt bleiben."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "Braucht ein verknüpftes {service}-Konto"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "von {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "Tags (wähle mindestens einen)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Tags bestehen aus 2–24 Buchstaben, Zahlen, - oder _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "Entziehen"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

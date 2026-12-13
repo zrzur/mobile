@@ -5637,6 +5637,10 @@ msgstr "草稿"
 msgid "Drift Night"
 msgstr "漂移之夜"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "放弃"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "加入语音房间"
@@ -8636,6 +8640,22 @@ msgstr "链接预览会显示文字，图片需点按后才会加载。"
 msgid "Link spam"
 msgstr "链接垃圾信息"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "请先在“设置 > 关联账号”中关联你的 {service} 账号。"
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "关联角色"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "关联角色的服务"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "关联角色"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "成员可与你的管理团队开启私密频道。"
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "成员为每个帖子最多选择五个标签，所有人都可以按标签筛选帖子。"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "成员关联此服务的账号后可自行领取此角色，解除关联后即失去。仅限没有管理权限的角色。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "非好友的成员之间无法互发消息。"
@@ -10033,6 +10057,10 @@ msgstr "超过 {NAME_LIMIT} 个字符的名称已被缩短：{0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "近乎纯黑，适合 OLED 屏幕。层次柔和，眼睛更舒适。"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "需要已关联的 {service} 账号"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "共 {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "标签（至少选择一个）"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "标签由 2–24 个字母、数字、- 或 _ 组成。"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "撤销"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

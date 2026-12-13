@@ -5637,6 +5637,10 @@ msgstr "Черновики"
 msgid "Drift Night"
 msgstr "Ночной дрифт"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "Отказаться"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "Зайти в голосовую комнату"
@@ -8636,6 +8640,22 @@ msgstr "Превью ссылок показывают текст. Их изоб
 msgid "Link spam"
 msgstr "Спам ссылками"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "Сначала привяжи аккаунт {service} в Настройках, раздел «Подключения»."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "Связанная роль"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "Сервис связанной роли"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "Связанные роли"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "Участники открывают личный канал с ваш�
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Участники выбирают до пяти тегов для каждой публикации, а все могут фильтровать публикации по тегам."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Участники сами берут эту роль, когда привязывают аккаунт этого сервиса, и теряют её, когда отвязывают. Только для ролей без прав модератора."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Участники, которые не друзья, не могут писать друг другу."
@@ -10033,6 +10057,10 @@ msgstr "Названия длиннее {NAME_LIMIT} символов сокра
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Почти чёрный для OLED-экранов. Мягкие переходы, чтобы глазам было комфортно."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "Нужен привязанный аккаунт {service}"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "из {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "Теги (выберите хотя бы один)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Теги: от 2 до 24 букв, цифр, - или _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "Забрать"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

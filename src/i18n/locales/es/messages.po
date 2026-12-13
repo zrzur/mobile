@@ -5637,6 +5637,10 @@ msgstr "Borradores"
 msgid "Drift Night"
 msgstr "Noche de derrapes"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "Dejar"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "Entra a una sala de voz"
@@ -8636,6 +8640,22 @@ msgstr "Las vistas previas de enlaces muestran su texto. Sus imágenes esperan u
 msgid "Link spam"
 msgstr "Spam de enlaces"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "Vincula primero tu cuenta de {service} en Ajustes, Conexiones."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "Rol vinculado"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "Servicio del rol vinculado"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "Roles vinculados"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "Los miembros abren un canal privado con tu equipo."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Los miembros eligen hasta cinco etiquetas por publicación, y todos pueden filtrar las publicaciones por etiqueta."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Los miembros toman este rol por sí mismos al vincular una cuenta de este servicio y lo pierden al desvincularla. Solo para roles sin permisos de moderación."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Los miembros que no son amigos no pueden escribirse."
@@ -10033,6 +10057,10 @@ msgstr "Se acortaron los nombres de más de {NAME_LIMIT} caracteres: {0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Casi negro para pantallas OLED. Pasos suaves para que la vista esté cómoda."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "Requiere una cuenta de {service} vinculada"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "de {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "Etiquetas (elige al menos una)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Las etiquetas usan de 2 a 24 letras, números, - o _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "Quitar"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

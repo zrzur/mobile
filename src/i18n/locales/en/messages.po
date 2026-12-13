@@ -5637,6 +5637,10 @@ msgstr "Drafts"
 msgid "Drift Night"
 msgstr "Drift Night"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "Drop"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "Drop into a voice room"
@@ -8636,6 +8640,22 @@ msgstr "Link previews show their text. Their pictures wait for a tap."
 msgid "Link spam"
 msgstr "Link spam"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "Link your {service} account first in Settings, Connections."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "Linked role"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "Linked role service"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "Linked roles"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "Members open a private channel with your staff."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Members pick up to five tags for each post, and everyone can filter posts by tag."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Members who aren't friends can't message each other."
@@ -10033,6 +10057,10 @@ msgstr "Names longer than {NAME_LIMIT} characters were shortened: {0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Near-black for OLED screens. Soft steps so the eye stays comfortable."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "Needs a linked {service} account"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "of {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "Tags (choose at least one)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Tags use 2–24 letters, numbers, - or _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "Take"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

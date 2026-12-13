@@ -5637,6 +5637,10 @@ msgstr "المسودات"
 msgid "Drift Night"
 msgstr "ليلة الانزلاق"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "تخلَّ عنه"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "ادخل غرفة صوتية"
@@ -8636,6 +8640,22 @@ msgstr "معاينات الروابط تعرض نصها. صورها تنتظر �
 msgid "Link spam"
 msgstr "روابط مزعجة"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "اربط حسابك على {service} أولًا من الإعدادات، الاتصالات."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "دور مرتبط"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "خدمة الدور المرتبط"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "الأدوار المرتبطة"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "يفتح الأعضاء قناة خاصة مع طاقمك."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "يختار الأعضاء حتى خمسة وسوم لكل منشور، ويستطيع الجميع تصفية المنشورات حسب الوسم."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "يأخذ الأعضاء هذا الدور بأنفسهم بعد ربط حساب على هذه الخدمة، ويفقدونه عند إلغاء الربط. فقط للأدوار التي لا تملك صلاحيات إشراف."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "لا يستطيع الأعضاء غير الأصدقاء مراسلة بعضهم."
@@ -10033,6 +10057,10 @@ msgstr "أسماء أطول من {NAME_LIMIT} حرفًا تم اختصارها: 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "قريب من الأسود لشاشات OLED. درجات ناعمة لراحة العين."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "يحتاج حسابًا مرتبطًا على {service}"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "من {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "الوسوم (اختر واحدًا على الأقل)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "يتكوّن الوسم من 2 إلى 24 حرفاً أو رقماً أو - أو _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "سحب"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"

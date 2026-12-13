@@ -5637,6 +5637,10 @@ msgstr "Brouillons"
 msgid "Drift Night"
 msgstr "Nuit de drift"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Drop"
+msgstr "Retirer"
+
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Drop into a voice room"
 msgstr "Rejoindre un salon vocal"
@@ -8636,6 +8640,22 @@ msgstr "Les aperçus de liens affichent leur texte. Leurs images attendent un ap
 msgid "Link spam"
 msgstr "Spam de liens"
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Link your {service} account first in Settings, Connections."
+msgstr "Lie d’abord ton compte {service} dans Paramètres, Connexions."
+
+#: src/ui/settings/server/Roles.tsx
+msgid "Linked role"
+msgstr "Rôle lié"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked role service"
+msgstr "Service du rôle lié"
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Linked roles"
+msgstr "Rôles liés"
+
 #: src/app/(app)/channel-details/[id].tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
@@ -9411,6 +9431,10 @@ msgstr "Les membres ouvrent un salon privé avec votre équipe."
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
 msgstr "Les membres choisissent jusqu’à cinq tags par post, et chacun peut filtrer les posts par tag."
 
+#: src/ui/server/LinkedRoles.tsx
+msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
+msgstr "Les membres prennent ce rôle eux-mêmes une fois qu’ils ont lié un compte sur ce service, et le perdent quand ils le délient. Seulement pour les rôles sans droits de modération."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
 msgstr "Les membres qui ne sont pas amis ne peuvent pas s'écrire."
@@ -10033,6 +10057,10 @@ msgstr "Les noms de plus de {NAME_LIMIT} caractères ont été raccourcis : {0}"
 #: src/ui/settings/user/Appearance.tsx
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Presque noir pour les écrans OLED. Des transitions douces pour ménager les yeux."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Needs a linked {service} account"
+msgstr "Nécessite un compte {service} lié"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Needs a rules channel first."
@@ -10971,6 +10999,7 @@ msgid "of {0}"
 msgstr "sur {0}"
 
 #: src/chat/Composer.tsx
+#: src/ui/server/LinkedRoles.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
@@ -15997,6 +16026,10 @@ msgstr "Tags (choisissez-en au moins un)"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
 msgstr "Les tags comptent 2 à 24 lettres, chiffres, - ou _."
+
+#: src/ui/server/LinkedRoles.tsx
+msgid "Take"
+msgstr "Prendre"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Take back"
