@@ -1,4 +1,5 @@
 import { Children, cloneElement, Fragment, isValidElement, type ReactNode } from "react";
+import { lineHeightFor } from "@/theme/fonts";
 
 /**
  * Pieces that sit inside a line of text (system lines, message text): name
@@ -21,9 +22,9 @@ function metrics(locale: string) {
   return locale === "ar" ? FONT_METRICS.arabic : FONT_METRICS.latin;
 }
 
-/** The line height AText uses: Arabic gets 2 px more */
-export function lineFor(locale: string, line: number): number {
-  return line + (locale === "ar" ? 2 : 0);
+/** The line height AText uses for a `size` text on a `line` scale step */
+export function lineFor(locale: string, line: number, size: number): number {
+  return lineHeightFor(locale, line, size);
 }
 
 const half = (v: number) => Math.round(v * 2) / 2;
@@ -36,7 +37,7 @@ const half = (v: number) => Math.round(v * 2) / 2;
  */
 export function lineDescent(locale: string, size: number, line: number): number {
   const m = metrics(locale);
-  const l = lineFor(locale, line);
+  const l = lineFor(locale, line, size);
   return half(l / 2 + ((m.descent - m.ascent) * size) / 2);
 }
 

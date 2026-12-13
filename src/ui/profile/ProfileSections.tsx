@@ -14,7 +14,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { secureStorage } from "@/lib/secureStorage";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
@@ -199,7 +199,7 @@ function Bio({ content, first }: { content?: string; first: boolean }) {
   const [open, setOpen] = useState(false);
   const [long, setLong] = useState(false);
   if (!content) return null;
-  const line = 20 + (i18n.locale === "ar" ? 2 : 0);
+  const line = lineHeightFor(i18n.locale, 20, 13);
   return (
     <Section first={first} title={t`About me`}>
       <View testID="profile-bio">

@@ -3,7 +3,7 @@ import { useFontsVersion } from "@/theme/fontPrefs";
 import type { ReactNode } from "react";
 import { type StyleProp, Text, type TextStyle, View, type ViewStyle } from "react-native";
 
-import { type Weight, fontFamily } from "@/theme/fonts";
+import { type Weight, fontFamily, lineHeightFor } from "@/theme/fonts";
 import { type TypeToken, type as typeScale } from "@/theme/tokens";
 
 import { autoDirStyle, directionRuns, isolateWithin, paragraphDirStyle, paragraphSideStyle, plainText } from "./bidi";
@@ -68,7 +68,7 @@ export function AText({ variant = "body", size: sizeOverride, line: lineOverride
         {
           fontFamily: fontFamily(i18n.locale, weight),
           fontSize: size,
-          lineHeight: line + (i18n.locale === "ar" ? 2 : 0),
+          lineHeight: lineHeightFor(i18n.locale, line, size),
           color,
           textAlign: "auto",
           writingDirection: i18n.locale === "ar" ? "rtl" : "ltr",

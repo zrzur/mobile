@@ -52,8 +52,8 @@ const WEB_ALIGN = (Platform.OS === "web" ? { verticalAlign: "bottom" } : null) a
 function useInlineBox(): ViewStyle {
   const { i18n } = useLingui();
   return Platform.OS === "web"
-    ? { height: lineFor(i18n.locale, LINE) }
-    : { height: lineFor(i18n.locale, LINE), transform: [{ translateY: lineDescent(i18n.locale, SIZE, LINE) }] };
+    ? { height: lineFor(i18n.locale, LINE, SIZE) }
+    : { height: lineFor(i18n.locale, LINE, SIZE), transform: [{ translateY: lineDescent(i18n.locale, SIZE, LINE) }] };
 }
 
 /**
@@ -500,7 +500,7 @@ export function SystemLine({ message, selfId, serverId, onJump }: { message: Mes
       style={{ flexDirection: "row", alignItems: block ? "flex-start" : "center", minHeight: 28, paddingVertical: 4 }}
     >
       {/* web SystemMessageIcon: the mark at the end of the column, 12 px before the words */}
-      <View style={{ width: 48, height: lineFor(i18n.locale, LINE), alignItems: "flex-end", justifyContent: "center", paddingEnd: 12 }}>
+      <View style={{ width: 48, height: lineFor(i18n.locale, LINE, SIZE), alignItems: "flex-end", justifyContent: "center", paddingEnd: 12 }}>
         <Icon name={mark.icon} size="md" color={tint} />
       </View>
       {block ?? (
