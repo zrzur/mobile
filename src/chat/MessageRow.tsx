@@ -27,6 +27,8 @@ import { keepRow, keptRow, useMotionStatus, useRowMotion } from "@/ui/kit/useMot
 import { PressableRow } from "@/ui/kit/Press";
 import { backEdgeSlop, crossed } from "@/ui/kit/swipeMath";
 
+import { EncryptedLine } from "./EncryptedLine";
+import { markEncryptedChat } from "./encryptedChats";
 import { MessageContent } from "./MessageContent";
 import { isPictureReady, markPictureReady, messagePictureUrl, type PictureFile } from "./messagePictures";
 import { useSettled } from "./useSettled";
@@ -635,6 +637,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
     at: m.createdAt.getTime(),
     edited: !!m.editedAt,
     content: m.content ?? "",
+    // end-to-end encrypted (26.5): this phone cannot read it yet
+    encrypted: !!m.e2ee && !m.content,
     hideContent: hidesContent(m.content, m.embeds),
     // a forwarded copy: drawn in the Forwarded frame (web ForwardedFrame)
     forwarded: forwardOrigin(m.forwarded),
@@ -665,6 +669,11 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
       };
     }),
   }));
+  // an encrypted message marks its chat: the message box says why it can't write there
+  const encryptedIn = f?.encrypted ? message?.channelId : undefined;
+  useEffect(() => {
+    if (encryptedIn) markEncryptedChat(encryptedIn);
+  }, [encryptedIn]);
   if (!message || !f) {
     // deleted: its last look fades out (Appearance → Animations), else nothing
     const last = keptRow(id) as ReactNode;
@@ -858,6 +867,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
               ) : null}
               <ForwardedFrame origin={f.forwarded} serverId={serverId}>
                 {f.content && !f.hideContent ? <MessageContent content={f.content} serverId={serverId} /> : null}
+                {f.encrypted ? <EncryptedLine /> : null}
                 {f.files.length ? (
                   <Attachments
                     files={f.files}

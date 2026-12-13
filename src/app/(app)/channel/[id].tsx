@@ -50,6 +50,8 @@ import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { Button, Divider, IconButton } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
+import { EncryptedChatNote } from "@/chat/EncryptedLine";
+import { useEncryptedChat } from "@/chat/encryptedChats";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
@@ -359,6 +361,8 @@ export default function ChannelScreen() {
   }, [atEnd, present]);
 
   const canSend = !!head?.canSend;
+  // end-to-end encrypted (26.5): the phone can neither read nor write there yet
+  const encrypted = useEncryptedChat(id);
   const canReact = !!head?.canReact;
   const mustAcceptRules = useMustAcceptRules(head?.serverId || undefined);
   const callable = head?.type === "DirectMessage" || head?.type === "Group";
@@ -695,6 +699,8 @@ export default function ChannelScreen() {
                 <RulesGate serverId={head.serverId} />
               ) : channel && botStopped ? (
                 <BotStopped channel={channel} />
+              ) : channel && encrypted ? (
+                <EncryptedChatNote />
               ) : channel ? (
                 <RichComposer
                   key={mode?.kind === "edit" ? `edit-${mode.message.id}` : `compose-${id}`}

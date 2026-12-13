@@ -30,6 +30,7 @@ import {
   loadSession,
   saveSession,
 } from "./session";
+import { forgetEncryptedChats } from "@/chat/encryptedChats";
 import { clearMessageCache } from "@/chat/messageCache";
 
 export type AuthState =
@@ -107,6 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await clearSession(secureStorage);
         clearNotificationCache();
         clearMessageCache();
+        forgetEncryptedChats();
         forgetRecentPlaces();
         setSessionEnded(true);
         setState({ status: "signedOut" });
@@ -191,6 +193,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearNotificationCache();
         // the saved messages of recent channels belong to this account
         clearMessageCache();
+        forgetEncryptedChats();
         forgetRecentPlaces();
         setMfa(null);
         setState({ status: "signedOut" });

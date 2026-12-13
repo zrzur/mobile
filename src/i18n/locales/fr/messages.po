@@ -5894,6 +5894,11 @@ msgstr "Activer l'application d'authentification"
 msgid "Enabled"
 msgstr "Activé"
 
+#: src/chat/EncryptedLine.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Encrypted message"
+msgstr "Message chiffré"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "End now"
 msgstr "Terminer maintenant"
@@ -11132,6 +11137,10 @@ msgstr "Seul le propriétaire d'un serveur peut postuler. Tu ne possèdes pas en
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Only the owner of the server can change how it appears in Discover."
 msgstr "Seul le propriétaire du serveur peut modifier son apparence dans Découvrir."
+
+#: src/chat/EncryptedLine.tsx
+msgid "Only the people in it can read it. Write here from Zrzur on the web or on your computer; the phone app can't encrypt messages yet."
+msgstr "Seules les personnes qui y participent peuvent la lire. Écrivez ici depuis Zrzur sur le web ou sur votre ordinateur ; l’application mobile ne peut pas encore chiffrer les messages."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the people taking part see the names."
@@ -16695,6 +16704,10 @@ msgstr "Cette chaîne est à moi et tout ce que j'écris est vrai."
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This channel uses its own permissions."
 msgstr "Ce salon utilise ses propres permissions."
+
+#: src/chat/EncryptedLine.tsx
+msgid "This chat is end-to-end encrypted"
+msgstr "Cette discussion est chiffrée de bout en bout"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."

@@ -5894,6 +5894,11 @@ msgstr "启用身份验证器应用"
 msgid "Enabled"
 msgstr "已启用"
 
+#: src/chat/EncryptedLine.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Encrypted message"
+msgstr "加密消息"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "End now"
 msgstr "立即结束"
@@ -11132,6 +11137,10 @@ msgstr "只有服务器的所有者才能申请。你还没有服务器。"
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Only the owner of the server can change how it appears in Discover."
 msgstr "只有服务器所有者可以更改它在“发现”中的显示方式。"
+
+#: src/chat/EncryptedLine.tsx
+msgid "Only the people in it can read it. Write here from Zrzur on the web or on your computer; the phone app can't encrypt messages yet."
+msgstr "只有聊天中的人才能阅读。请在网页版或电脑上的 Zrzur 中在这里发消息；手机应用暂时还不能加密消息。"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the people taking part see the names."
@@ -16695,6 +16704,10 @@ msgstr "此频道属于我，且我所写的一切属实。"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This channel uses its own permissions."
 msgstr "此频道使用自己的权限。"
+
+#: src/chat/EncryptedLine.tsx
+msgid "This chat is end-to-end encrypted"
+msgstr "此聊天已端到端加密"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."

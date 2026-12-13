@@ -5894,6 +5894,11 @@ msgstr "تفعيل تطبيق المصادقة"
 msgid "Enabled"
 msgstr "مفعّل"
 
+#: src/chat/EncryptedLine.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Encrypted message"
+msgstr "رسالة مشفّرة"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "End now"
 msgstr "أنهِ الآن"
@@ -11132,6 +11137,10 @@ msgstr "لا يقدّم الطلب إلا مالك السيرفر، وأنت ل�
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Only the owner of the server can change how it appears in Discover."
 msgstr "وحده مالك السيرفر يستطيع تغيير ظهوره في «اكتشف»."
+
+#: src/chat/EncryptedLine.tsx
+msgid "Only the people in it can read it. Write here from Zrzur on the web or on your computer; the phone app can't encrypt messages yet."
+msgstr "لا يقرؤها إلا من فيها. اكتب هنا من زرزور على الويب أو على حاسوبك؛ تطبيق الهاتف لا يستطيع تشفير الرسائل بعد."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the people taking part see the names."
@@ -16695,6 +16704,10 @@ msgstr "هذه القناة لي، وكل ما أكتبه صحيح."
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "This channel uses its own permissions."
 msgstr "تستعمل هذه القناة صلاحياتها الخاصة."
+
+#: src/chat/EncryptedLine.tsx
+msgid "This chat is end-to-end encrypted"
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
