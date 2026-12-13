@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "zrzur",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "backgroundColor": "#0A0B12",
     "ios": {
       "bundleIdentifier": "cc.zrzur.app",
@@ -35,7 +35,7 @@
     "android": {
       "package": "cc.zrzur.app",
       "adaptiveIcon": {
-        "backgroundColor": "#1D1F2D",
+        "backgroundColor": "#0A0B12",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
