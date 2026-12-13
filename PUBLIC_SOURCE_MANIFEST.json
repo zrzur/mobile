@@ -700,8 +700,8 @@
     },
     {
       "path": "src/app/(app)/discover.tsx",
-      "sha256": "2e2ebe9be252c9edea7d55adfd2529a3607ffa09cdaab11285affffb144ffde8",
-      "bytes": 31808,
+      "sha256": "591f72fc6b9292f702fc1ebe66dfe0cef9ee773729e2a679ddff53a07b5c520a",
+      "bytes": 31849,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2698,8 +2698,8 @@
     },
     {
       "path": "src/theme/palette.ts",
-      "sha256": "5526dd7ae0191892077d358842ad14808592bbdebae72408b0d808736ea5f948",
-      "bytes": 7947,
+      "sha256": "19b28344172db1446d21cce535364c77313bad8abe61ab31a621d14f4368bd28",
+      "bytes": 8153,
       "category": "product-source-or-build-manifest"
     },
     {
