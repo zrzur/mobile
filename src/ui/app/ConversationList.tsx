@@ -463,7 +463,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       {/* the search first and wide; a new group beside it (44 px tap boxes) */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
         <SearchField value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
-        <ToolButton icon="plus" label={t`Create a new group`} onPress={onCreateGroup} primary testID="conversations-new-group" />
+        <ToolButton icon="users-three" label={t`Create a new group`} onPress={onCreateGroup} testID="conversations-new-group" />
       </View>
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}
       <MessageRequestsGroup count={requestIds.length}>

@@ -279,7 +279,7 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             label={t`Mentions`}
             active={current === "mentions"}
             badge={mentions}
-            onPress={go("mentions", () => router.push("/notifications"))}
+            onPress={go("mentions", () => router.replace("/notifications"))}
           />
         </View>
       </View>

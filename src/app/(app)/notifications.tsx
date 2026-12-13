@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { Message, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { ScrollView, type ScrollViewInstance, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { RowGroup } from "@/ui/kit";
@@ -13,6 +13,10 @@ import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { CenterNote, HeaderButton } from "@/ui/app/parts";
+import { PhoneTabs } from "@/ui/app/PhoneTabs";
+import { useWide } from "@/ui/app/useWide";
+import { YouSheet } from "@/ui/app/YouSheet";
+import { useScrollToTop } from "@/ui/kit/scrollToTop";
 import { AText } from "@/ui/kit/Text";
 import { isolate } from "@/ui/kit/bidi";
 import { Button } from "@/ui/kit/Button";
@@ -201,6 +205,11 @@ function MentionQuote({ content, serverId }: { content: string; serverId?: strin
 export default function Notifications() {
   // a narrow phone: the answers start under the avatar, not under the sentence
   const narrow = useWindowDimensions().width < 380;
+  // a phone: one of the four tabs, under the tab bar; a tablet: a page with a close X
+  const wide = useWide();
+  const [you, setYou] = useState(false);
+  const scroller = useRef<ScrollViewInstance>(null);
+  useScrollToTop("mentions", scroller);
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -406,7 +415,7 @@ export default function Notifications() {
         <AText variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ flex: 1 }}>
           {t`Notifications`}
         </AText>
-        <HeaderButton icon="x" label={t`Close`} size={22} onPress={close} testID="notifications-close" />
+        {wide ? <HeaderButton icon="x" label={t`Close`} size={22} onPress={close} testID="notifications-close" /> : <View style={{ height: 44 }} />}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 0 }} accessibilityRole="radiogroup" accessibilityLabel={t`Notifications`} contentContainerStyle={{ gap: 8, paddingVertical: 8, paddingHorizontal: 16 }}>
         {chip("all", t`All`)}
@@ -425,7 +434,7 @@ export default function Notifications() {
           </>
         ) : null}
       </ScrollView>
-      <ScrollView contentContainerStyle={{ paddingBottom: 32 }} refreshControl={pull.control} onScroll={pull.onScroll} scrollEventThrottle={16} onScrollBeginDrag={closeSwipeRows} keyboardDismissMode="interactive">
+      <ScrollView ref={scroller} contentContainerStyle={{ paddingBottom: wide ? 32 : 96 }} refreshControl={pull.control} onScroll={pull.onScroll} scrollEventThrottle={16} onScrollBeginDrag={closeSwipeRows} keyboardDismissMode="interactive">
         {showFriends ? (
           <>
             {title(t`Friend requests`)}
@@ -464,6 +473,8 @@ export default function Notifications() {
         ) : null}
         {empty && mentions ? <CenterNote icon="bell">{t`Nothing waits for you. New mentions and friend requests show here.`}</CenterNote> : null}
       </ScrollView>
+      <PhoneTabs current="mentions" onYou={() => setYou(true)} />
+      <YouSheet visible={you} onClose={() => setYou(false)} />
     </SafeAreaView>
   );
 }

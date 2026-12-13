@@ -53,8 +53,9 @@ export function screenMotion(kind: ScreenKind, { reduce, wide, os = Platform.OS 
 export const SCREEN_KINDS: Record<string, ScreenKind> = {
   home: "tab",
   discover: "tab",
-  // the web opens Notifications as a page with a close X over the current tab
-  notifications: "modal",
+  // a phone: Mentions is a tab like the other three (its tab bar stays);
+  // a tablet opens it beside the side menu, with a close X
+  notifications: "tab",
   "server/[id]": "tab",
   "add-server": "modal",
   "new-group": "modal",

@@ -13,7 +13,7 @@ import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
-import { CountBadge, ScreenHeader, SearchField, ToolButton } from "@/ui/app/parts";
+import { CountBadge, ScreenHeader, SearchField } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -292,7 +292,8 @@ export default function Friends() {
         <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
           {t`Friends`}
         </AText>
-        <ToolButton icon="user-plus" label={t`Add friend`} onPress={openAdd} primary testID="friends-add" />
+        {/* the action in words, not an icon in a coloured square */}
+        <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
       </ScreenHeader>
       {/* phones: the filters and the search take their own rows under the title */}
       <View style={{ gap: 8, paddingTop: 8, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>

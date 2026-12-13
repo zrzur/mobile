@@ -548,9 +548,10 @@ export default function Discover() {
               testID="discover-owners-add"
               accessibilityRole="button"
               onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
-              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
             >
-              <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={1}>
+              {/* two lines when the server's name is long: a cut-off action does not say what it does */}
+              <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={2} style={{ textAlign: "center" }}>
                 <Trans>
                   Add <AText variant="bodyTight" weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
                 </Trans>
