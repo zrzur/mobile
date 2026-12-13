@@ -686,6 +686,27 @@ class CallController {
     return publication.track as VideoTrack | undefined;
   }
 
+  /**
+   * A video's track with who sends it (LiveKit's TrackReference), for the
+   * views that need more than the track (iOS picture-in-picture)
+   */
+  videoTrackRef(id: string, source: "camera" | "screen") {
+    const room = this.#room;
+    if (!room) return;
+    const participant: Participant | undefined = room.localParticipant.identity === id ? room.localParticipant : room.remoteParticipants.get(id);
+    const kind = (source === "camera" ? "camera" : "screen_share") as Track.Source;
+    const publication = participant?.getTrackPublication(kind);
+    if (!participant || !publication || publication.isMuted || !publication.track) return;
+    return { participant, publication, source: kind };
+  }
+
+  /** A video's size as sent (its shape for picture-in-picture), when known */
+  videoSize(id: string, source: "camera" | "screen"): { width: number; height: number } | undefined {
+    const ref = this.videoTrackRef(id, source);
+    const size = (ref?.publication as { dimensions?: { width: number; height: number } } | undefined)?.dimensions;
+    return size && size.width > 0 && size.height > 0 ? { width: size.width, height: size.height } : undefined;
+  }
+
   /** Play a soundboard sound into this call (needs Use Soundboard and Speak) */
   async playSound(soundId: string) {
     const client = this.#client;

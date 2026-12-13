@@ -27,6 +27,7 @@ import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
 import { CallKeepAlive } from "@/voice/keepAlive";
+import { PipController } from "@/voice/pip";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { prefetchLatest } from "@/chat/useHistory";
 import { onChatOpening } from "@/ui/kit/navGuard";
@@ -184,6 +185,7 @@ export default function AppLayout() {
       <CallOverlay />
       {/* Android: the call goes on in the background, with its "in a call" notification */}
       <CallKeepAlive />
+      <PipController />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
       <ConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}

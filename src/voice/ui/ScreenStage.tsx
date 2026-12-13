@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { memo, useMemo, useState } from "react";
-import { Modal, ScrollView, View } from "react-native";
+import { Modal, Platform, ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -21,6 +21,9 @@ import { voiceRuntime } from "../native";
 import { chooseScreen, NO_SCREEN_FOCUS, nextScreenFocus, remoteShares, type ScreenFocus } from "../screenFocus";
 import { useStore } from "../store";
 import { useScreenInsets } from "@/ui/kit/screenInsets";
+
+import { pipActiveStore, useTellShownLarge } from "../pip";
+import { pipShape } from "../pipLogic";
 
 /** A face in the strip under a shared screen (web dmCall.css: 64 px squares, 8 apart) */
 export const STRIP_FACE = 64;
@@ -69,6 +72,9 @@ export function ScreenStage({
     selfId,
   );
   const byId = new Map(tiles.map((tile) => [tile.id, tile]));
+  // the small window (leaving the app) shows the share shown large here
+  useTellShownLarge(focus);
+  const inPip = useStore(pipActiveStore, (s) => s);
 
   return (
     <View testID="voice-screen-stage" style={{ flex: 1, gap: 8, paddingHorizontal: 16, paddingVertical: 8 }}>
@@ -82,7 +88,7 @@ export function ScreenStage({
         onPress={() => setFull(true)}
         style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: tileTint(focus) }}
       >
-        <SharedScreen id={focus} />
+        <SharedScreen id={focus} pip />
         <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 64, flexDirection: "row" }}>
           <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.row, backgroundColor: palette.overlayScrim }}>
             <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} />
@@ -111,18 +117,33 @@ export function ScreenStage({
         })}
       </ScrollView>
 
-      <FullScreen id={focus} name={name} visible={full} onClose={() => setFull(false)} />
+      <FullScreen id={focus} name={name} visible={full && !inPip} onClose={() => setFull(false)} />
     </View>
   );
 }
 
 /** Someone's shared screen, letterboxed (its own shape kept) */
-function SharedScreen({ id }: { id: string }) {
-  const VideoView = voiceRuntime()?.rn.VideoView;
+function SharedScreen({ id, pip }: { id: string; pip?: boolean }) {
+  const runtime = voiceRuntime();
+  const VideoView = runtime?.rn.VideoView;
   // the tile list changes when the share's track arrives or goes
   useStore(callStore, (s) => s.tiles);
   const track = call.videoTrack(id, "screen");
   if (!VideoView || !track) return null;
+  // iOS: this view goes on as a small window when the app is left (LiveKit's iosPIP)
+  const ref = pip && Platform.OS === "ios" ? call.videoTrackRef(id, "screen") : undefined;
+  const VideoTrackView = runtime?.rn.VideoTrack;
+  if (ref && VideoTrackView) {
+    const shape = pipShape(call.videoSize(id, "screen"));
+    return (
+      <VideoTrackView
+        trackRef={ref as never}
+        objectFit="contain"
+        iosPIP={{ enabled: true, startAutomatically: true, preferredSize: shape }}
+        style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}
+      />
+    );
+  }
   return <VideoView videoTrack={track} objectFit="contain" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} />;
 }
 

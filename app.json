@@ -184,6 +184,7 @@
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
+      "./plugins/withPictureInPicture",
       [
         "./plugins/withScreenShareExtension",
         {
