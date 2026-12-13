@@ -1262,6 +1262,7 @@ msgstr "Active members"
 msgid "Active modules"
 msgstr "Active modules"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "Active now"
@@ -4089,6 +4090,7 @@ msgstr "Compact mode"
 msgid "Compass"
 msgstr "Compass"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -4333,7 +4335,6 @@ msgstr "Control of the official website or domain is proven"
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "Conversations"
@@ -5603,6 +5604,7 @@ msgid "Each Wing counts towards a server's level. Move them any time; they leave
 msgstr "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
 
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/ConversationList.tsx
 msgid "Earlier"
 msgstr "Earlier"
 
@@ -7414,6 +7416,10 @@ msgstr "Hide"
 msgid "Hide details"
 msgstr "Hide details"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Hide older conversations"
+msgstr "Hide older conversations"
+
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Hide others"
 msgstr "Hide others"
@@ -8560,6 +8566,7 @@ msgstr "Listen to {label}"
 msgid "Listen to {soundName}"
 msgstr "Listen to {soundName}"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -10969,7 +10976,6 @@ msgid "Online"
 msgstr "Online"
 
 #: src/app/(app)/discover/[id].tsx
-#: src/ui/app/ConversationList.tsx
 msgid "Online now"
 msgstr "Online now"
 
@@ -11564,6 +11570,10 @@ msgstr "Passwords don't match."
 msgid "Past"
 msgstr "Past"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Past 30 days"
+msgstr "Past 30 days"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Past badges"
 msgstr "Past badges"
@@ -12035,6 +12045,7 @@ msgstr "Playback position"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Players load right away, and their sites see your IP address."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -14655,6 +14666,10 @@ msgstr "Show name styles"
 msgid "Show notifications while the app is open or in the background."
 msgstr "Show notifications while the app is open or in the background."
 
+#: src/ui/app/ConversationList.tsx
+msgid "Show older conversations ({count})"
+msgstr "Show older conversations ({count})"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "Show on my profile"
@@ -15436,6 +15451,7 @@ msgstr "Stream volume"
 msgid "Streamer mode"
 msgstr "Streamer mode"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -17996,6 +18012,7 @@ msgstr "Users will no longer be asked to confirm their age before joining this c
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Uses less mobile data. You can load anything with a tap."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18356,6 +18373,7 @@ msgstr "was stopped by the AutoMod rule {rule} in {channel}"
 msgid "Watch party"
 msgstr "Watch party"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

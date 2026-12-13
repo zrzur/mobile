@@ -1262,6 +1262,7 @@ msgstr "活跃成员"
 msgid "Active modules"
 msgstr "已启用的模块"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "当前在线"
@@ -4089,6 +4090,7 @@ msgstr "紧凑模式"
 msgid "Compass"
 msgstr "指南针"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -4333,7 +4335,6 @@ msgstr "已证明对官方网站或域名的控制权"
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "服务器管理权限（管理服务器、角色和权限）不会被复制。请自行在“角色”中为以下角色开启：{0}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "对话"
@@ -5603,6 +5604,7 @@ msgid "Each Wing counts towards a server's level. Move them any time; they leave
 msgstr "每个翅膀都计入服务器等级。你可以随时移动它们；你离开服务器时它们也会随你离开。"
 
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/ConversationList.tsx
 msgid "Earlier"
 msgstr "更早"
 
@@ -7414,6 +7416,10 @@ msgstr "隐藏"
 msgid "Hide details"
 msgstr "隐藏详情"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Hide older conversations"
+msgstr "隐藏较早的对话"
+
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Hide others"
 msgstr "隐藏其他人"
@@ -8560,6 +8566,7 @@ msgstr "试听 {label}"
 msgid "Listen to {soundName}"
 msgstr "试听 {soundName}"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -10969,7 +10976,6 @@ msgid "Online"
 msgstr "在线"
 
 #: src/app/(app)/discover/[id].tsx
-#: src/ui/app/ConversationList.tsx
 msgid "Online now"
 msgstr "当前在线"
 
@@ -11564,6 +11570,10 @@ msgstr "两次输入的密码不一致。"
 msgid "Past"
 msgstr "已结束"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Past 30 days"
+msgstr "过去 30 天"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Past badges"
 msgstr "过往徽章"
@@ -12035,6 +12045,7 @@ msgstr "播放位置"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "播放器会立即加载，其网站能看到你的 IP 地址。"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -14655,6 +14666,10 @@ msgstr "显示名称样式"
 msgid "Show notifications while the app is open or in the background."
 msgstr "应用打开或在后台运行时显示通知。"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Show older conversations ({count})"
+msgstr "显示较早的对话（{count}）"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "显示在我的资料中"
@@ -15436,6 +15451,7 @@ msgstr "直播音量"
 msgid "Streamer mode"
 msgstr "主播模式"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -17996,6 +18012,7 @@ msgstr "用户加入此频道前将不再需要确认年龄。请确保内容适
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "更省移动流量。点按即可加载任何内容。"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18356,6 +18373,7 @@ msgstr "被 {channel} 中的 AutoMod 规则 {rule} 拦截"
 msgid "Watch party"
 msgstr "观影派对"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

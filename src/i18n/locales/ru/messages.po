@@ -1262,6 +1262,7 @@ msgstr "Активные участники"
 msgid "Active modules"
 msgstr "Активные модули"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "Сейчас в сети"
@@ -4089,6 +4090,7 @@ msgstr "Компактный режим"
 msgid "Compass"
 msgstr "Компас"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -4333,7 +4335,6 @@ msgstr "Контроль над официальным сайтом или до�
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "Управление сервером (настройка сервера, его ролей и прав) не копируется. Включите его сами в разделе «Роли» для: {0}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "Беседы"
@@ -5603,6 +5604,7 @@ msgid "Each Wing counts towards a server's level. Move them any time; they leave
 msgstr "Каждое Крыло учитывается в уровне сервера. Перемещай их когда угодно; они уходят с сервера вместе с тобой."
 
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/ConversationList.tsx
 msgid "Earlier"
 msgstr "Ранее"
 
@@ -7414,6 +7416,10 @@ msgstr "Скрыть"
 msgid "Hide details"
 msgstr "Скрыть подробности"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Hide older conversations"
+msgstr "Скрыть старые беседы"
+
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Hide others"
 msgstr "Скрыть остальных"
@@ -8560,6 +8566,7 @@ msgstr "Прослушать {label}"
 msgid "Listen to {soundName}"
 msgstr "Прослушать {soundName}"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -10969,7 +10976,6 @@ msgid "Online"
 msgstr "В сети"
 
 #: src/app/(app)/discover/[id].tsx
-#: src/ui/app/ConversationList.tsx
 msgid "Online now"
 msgstr "Сейчас в сети"
 
@@ -11564,6 +11570,10 @@ msgstr "Пароли не совпадают."
 msgid "Past"
 msgstr "Прошедшие"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Past 30 days"
+msgstr "За последние 30 дней"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Past badges"
 msgstr "Прошлые значки"
@@ -12035,6 +12045,7 @@ msgstr "Позиция воспроизведения"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Плееры загружаются сразу, и их сайты видят ваш IP-адрес."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -14655,6 +14666,10 @@ msgstr "Показывать стили имён"
 msgid "Show notifications while the app is open or in the background."
 msgstr "Показывать уведомления, когда приложение открыто или работает в фоне."
 
+#: src/ui/app/ConversationList.tsx
+msgid "Show older conversations ({count})"
+msgstr "Показать старые беседы ({count})"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "Показывать в моём профиле"
@@ -15436,6 +15451,7 @@ msgstr "Громкость трансляции"
 msgid "Streamer mode"
 msgstr "Режим стримера"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -17996,6 +18012,7 @@ msgstr "Пользователей больше не будут просить �
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Расходует меньше мобильного трафика. Всё можно загрузить нажатием."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18356,6 +18373,7 @@ msgstr "остановлен правилом AutoMod {rule} в {channel}"
 msgid "Watch party"
 msgstr "Совместный просмотр"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

@@ -1262,6 +1262,7 @@ msgstr "الأعضاء النشطون"
 msgid "Active modules"
 msgstr "الوحدات المفعّلة"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "نشِط الآن"
@@ -4089,6 +4090,7 @@ msgstr "الوضع المضغوط"
 msgid "Compass"
 msgstr "البوصلة"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -4333,7 +4335,6 @@ msgstr "ثبتت السيطرة على الموقع أو النطاق الرسم
 msgid "Control of the server (managing the server, its roles and permissions) is not copied. You switch it on yourself in Roles for: {0}"
 msgstr "التحكم بالسيرفر (إدارة السيرفر وأدواره وصلاحياته) لا يُنسخ. تفعّله أنت من صفحة الأدوار لـ: {0}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
 msgid "Conversations"
 msgstr "المحادثات"
@@ -5603,6 +5604,7 @@ msgid "Each Wing counts towards a server's level. Move them any time; they leave
 msgstr "كل جناح يُحسب في مستوى السيرفر. انقله متى شئت، وهو يخرج معك إذا غادرت السيرفر."
 
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/ConversationList.tsx
 msgid "Earlier"
 msgstr "قبل ذلك"
 
@@ -7414,6 +7416,10 @@ msgstr "إخفاء"
 msgid "Hide details"
 msgstr "أخفِ التفاصيل"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Hide older conversations"
+msgstr "إخفاء المحادثات الأقدم"
+
 #: src/voice/ui/ParticipantGrid.tsx
 msgid "Hide others"
 msgstr "إخفاء الآخرين"
@@ -8560,6 +8566,7 @@ msgstr "استمع إلى {label}"
 msgid "Listen to {soundName}"
 msgstr "استمع إلى {soundName}"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -10969,7 +10976,6 @@ msgid "Online"
 msgstr "متصل"
 
 #: src/app/(app)/discover/[id].tsx
-#: src/ui/app/ConversationList.tsx
 msgid "Online now"
 msgstr "متصلون الآن"
 
@@ -11564,6 +11570,10 @@ msgstr "كلمتا المرور غير متطابقتين."
 msgid "Past"
 msgstr "السابقة"
 
+#: src/ui/app/ConversationList.tsx
+msgid "Past 30 days"
+msgstr "آخر 30 يومًا"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Past badges"
 msgstr "شارات سابقة"
@@ -12035,6 +12045,7 @@ msgstr "موضع التشغيل"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "تُحمَّل المشغّلات فورًا، وترى مواقعها عنوان IP الخاص بك."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -14655,6 +14666,10 @@ msgstr "إظهار أنماط الأسماء"
 msgid "Show notifications while the app is open or in the background."
 msgstr "إظهار الإشعارات والتطبيق مفتوح أو في الخلفية."
 
+#: src/ui/app/ConversationList.tsx
+msgid "Show older conversations ({count})"
+msgstr "عرض المحادثات الأقدم ({count})"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Show on my profile"
 msgstr "اعرضه في ملفي الشخصي"
@@ -15436,6 +15451,7 @@ msgstr "مستوى صوت البث"
 msgid "Streamer mode"
 msgstr "وضع البث"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -17996,6 +18012,7 @@ msgstr "لن يُطلب من المستخدمين تأكيد أعمارهم قب
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "يستهلك بيانات أقل. يمكنك تحميل أي شيء بضغطة."
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18356,6 +18373,7 @@ msgstr "أوقفته قاعدة الإشراف التلقائي {rule} في {cha
 msgid "Watch party"
 msgstr "مشاهدة جماعية"
 
+#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

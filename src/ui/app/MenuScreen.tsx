@@ -38,22 +38,29 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
   }
   // the tab bar floats over the list, measured from the real bottom edge plus the
   // system bar (Android's three buttons, the iPhone home line): an absolute view
-  // ignores the SafeAreaView's padding, and it sat under Samsung's buttons
+  // ignores the SafeAreaView's padding, and it sat under Samsung's buttons.
+  // The server rail belongs to the Servers tab only: Messages is the list alone,
+  // full width (the tab bar already reaches every server)
+  const rail = tab === "servers";
   return (
     <View style={{ flex: 1, backgroundColor: palette.frame }}>
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <View style={{ flex: 1, flexDirection: "row" }}>
-        <Rail selected={serverId} />
+        {rail ? <Rail selected={serverId} /> : null}
         <View
-          style={{
-            flex: 1,
-            marginTop: 8,
-            borderTopStartRadius: radius.md,
-            borderTopWidth: 1,
-            borderStartWidth: 1,
-            borderColor: palette.borderSubtle,
-            overflow: "hidden",
-          }}
+          style={
+            rail
+              ? {
+                  flex: 1,
+                  marginTop: 8,
+                  borderTopStartRadius: radius.md,
+                  borderTopWidth: 1,
+                  borderStartWidth: 1,
+                  borderColor: palette.borderSubtle,
+                  overflow: "hidden",
+                }
+              : { flex: 1, overflow: "hidden" }
+          }
         >
           {children}
         </View>
