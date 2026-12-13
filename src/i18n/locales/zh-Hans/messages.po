@@ -1262,7 +1262,6 @@ msgstr "活跃成员"
 msgid "Active modules"
 msgstr "已启用的模块"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "当前在线"
@@ -4090,7 +4089,6 @@ msgstr "紧凑模式"
 msgid "Compass"
 msgstr "指南针"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -8566,7 +8564,6 @@ msgstr "试听 {label}"
 msgid "Listen to {soundName}"
 msgstr "试听 {soundName}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -12045,7 +12042,6 @@ msgstr "播放位置"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "播放器会立即加载，其网站能看到你的 IP 地址。"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -15451,7 +15447,6 @@ msgstr "直播音量"
 msgid "Streamer mode"
 msgstr "主播模式"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -18012,7 +18007,6 @@ msgstr "用户加入此频道前将不再需要确认年龄。请确保内容适
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "更省移动流量。点按即可加载任何内容。"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18373,7 +18367,6 @@ msgstr "被 {channel} 中的 AutoMod 规则 {rule} 拦截"
 msgid "Watch party"
 msgstr "观影派对"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

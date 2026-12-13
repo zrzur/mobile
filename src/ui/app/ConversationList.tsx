@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel } from "@zrzur/sdk/solid";
-import { Image } from "expo-image";
 import { useFocusEffect, usePathname } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 
 import { listTime } from "@/chat/time";
@@ -41,7 +40,6 @@ import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
-import { type Activity, activityStore, attachActivities, ownPicture, shownActivities } from "@/ui/profile/activity";
 
 import { type ConversationEntry, type ConversationGroup, groupConversations } from "./conversationGroups";
 
@@ -94,66 +92,6 @@ function ConversationCount({ count }: { count: number }) {
   );
 }
 
-/** Keeps a component in step with everyone's activities (gateway events) */
-function useActivityVersion() {
-  const client = useClient();
-  useEffect(() => attachActivities(client), [client]);
-  return useSyncExternalStore(activityStore.subscribe, activityStore.version, activityStore.version);
-}
-
-/** The main thing a person is doing now, only while they are seen online (as the profile shows it) */
-export function leadActivity(person: { id: string; online?: boolean; presence?: string } | undefined): Activity | undefined {
-  if (!person || !person.online || person.presence === "Invisible") return undefined;
-  return shownActivities(activityStore.get(person.id))[0];
-}
-
-/** A DM's person, as leadActivity reads them */
-function personOf(c: Channel | undefined) {
-  const u = c?.type === "DirectMessage" ? c.recipient : undefined;
-  return u ? { id: u.id, online: !!u.online, presence: u.status?.presence as string | undefined } : undefined;
-}
-
-/** "Playing", "Listening" … (the profile's words) */
-function useActivityKind() {
-  const { t } = useLingui();
-  return (activity: Activity) => {
-    switch (activity.type) {
-      case "Listening":
-        return t({ message: "Listening", context: "activity" });
-      case "Watching":
-        return t({ message: "Watching", context: "activity" });
-      case "Streaming":
-        return t({ message: "Streaming", context: "activity" });
-      case "Competing":
-        return t({ message: "Competing", context: "activity" });
-      case "Using":
-        return t({ message: "Using", context: "activity" });
-      default:
-        return t({ message: "Playing", context: "activity" });
-    }
-  };
-}
-
-/** The game's picture at the row's end (only from Zrzur's own servers, as on the profile) */
-function ActivityPicture({ activity }: { activity: Activity }) {
-  const client = useClient();
-  const [failed, setFailed] = useState<string>();
-  const features = client.configuration?.features as { january?: { enabled?: boolean; url?: string }; autumn?: { url?: string } } | undefined;
-  const hosts = [features?.january?.enabled ? features.january.url : undefined, features?.autumn?.url];
-  const src = ownPicture(activity.large_image, hosts) ?? ownPicture(activity.small_image, hosts);
-  if (!src || failed === src) return null;
-  return (
-    <Image
-      testID="conversation-activity-art"
-      source={{ uri: src }}
-      contentFit="cover"
-      accessibilityIgnoresInvertColors
-      onError={() => setFailed(src)}
-      style={{ width: 40, height: 40, borderRadius: radius.sm, flexShrink: 0 }}
-    />
-  );
-}
-
 const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMenu }: { id: string; selfId?: string; active?: boolean; onMenu: (id: string, page?: "mute" | "close") => void }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
@@ -201,13 +139,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   useEffect(() => {
     if (live && needsPreview && channel) requestPreview(channel as never);
   }, [live, needsPreview, channel]);
-  // what the person is doing now (a DM only): merged into their row, not a card of its own
-  useActivityVersion();
-  const kind = useActivityKind();
-  const person = useFields(channel, (c) => ({ who: personOf(c) }));
-  const activity = leadActivity(person?.who);
   if (!fields) return null;
-  const doing = activity ? `${kind(activity)} ${activity.name}` : "";
   // web Entry: the last message, else a person's status line (no "Online" / "Offline" words), else a group's size
   const secondLine =
     fields.preview ||
@@ -248,7 +180,6 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const count = fields.mentions;
   const spoken = [
     fields.name,
-    doing,
     count > 0 ? t`${count} unread` : fields.unread ? t`Unread` : "",
     secondLine,
     time,
@@ -313,8 +244,6 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
             {time}
           </AText>
         </View>
-        {/* nothing on the second line (no message, no status): the activity takes its place */}
-        {secondLine || fields.unread || !activity ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
@@ -329,18 +258,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
             )
           ) : null}
         </View>
-        ) : null}
-        {activity ? (
-          // the game under the name, the picture at the row's end (web: activity on the friend, not a card)
-          <View testID={`conversation-activity-${id}`} style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 18 }}>
-            <Icon name="game-controller" size="sm" color={palette.accentText} />
-            <AText autoDir variant="caption" weight="semibold" color={palette.accentText} numberOfLines={1} style={{ flexShrink: 1 }}>
-              {doing}
-            </AText>
-          </View>
-        ) : null}
       </View>
-      {activity ? <ActivityPicture activity={activity} /> : null}
     </PressableRow>
     </SwipeRow>
   );
@@ -380,7 +298,6 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const ids = useConversationIds();
   const [query, setQuery] = useState("");
   const [showOlder, setShowOlder] = useState(false);
-  const activityVersion = useActivityVersion();
   const [menuFor, setMenuFor] = useState<{ id: string; page?: "mute" | "close" }>();
   const openMenu = useCallback((id: string, page?: "mute" | "close") => setMenuFor({ id, page }), []);
   const list = useRef<FlashListRef<ConversationEntry>>(null);
@@ -422,17 +339,15 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   // string so the list only regroups when a conversation moves between groups
   const factsKey = useSolid(
     useCallback(() => {
-      void activityVersion;
       return shown
         .map((id) => {
           const c = client.channels.get(id);
           const unread = !!c?.unread || (c?.mentions?.size ?? 0) > 0;
-          const active = !!leadActivity(personOf(c));
           const at = (c?.lastMessageAt ?? c?.createdAt)?.getTime() ?? 0;
-          return `${id}|${unread ? 1 : 0}|${active ? 1 : 0}|${at}`;
+          return `${id}|${unread ? 1 : 0}|${at}`;
         })
         .join(",");
-    }, [client, shown, activityVersion]),
+    }, [client, shown]),
   );
   // today, to the minute: a conversation slips into "older" after 30 days
   const store = useNotificationStore();
@@ -442,14 +357,14 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
     if (query.trim()) return shown.map((id) => ({ kind: "row", key: id, id }));
     const facts = factsKey
       ? factsKey.split(",").map((part) => {
-          const [id, unread, active, at] = part.split("|");
-          return { id, unread: unread === "1", active: active === "1", at: Number(at) };
+          const [id, unread, at] = part.split("|");
+          return { id, unread: unread === "1", at: Number(at) };
         })
       : [];
     return groupConversations(facts, now, showOlder);
   }, [factsKey, now, showOlder, query, shown]);
   const groupTitle = (group: ConversationGroup) =>
-    group === "unread" ? t`Unread` : group === "active" ? t`Active now` : group === "recent" ? t`Past 30 days` : t`Earlier`;
+    group === "unread" ? t`Unread` : group === "recent" ? t`Past 30 days` : t`Earlier`;
 
   const header = (
     <View>

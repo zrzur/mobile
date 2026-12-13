@@ -1262,7 +1262,6 @@ msgstr "Aktive Mitglieder"
 msgid "Active modules"
 msgstr "Aktive Module"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "Gerade aktiv"
@@ -4090,7 +4089,6 @@ msgstr "Kompaktmodus"
 msgid "Compass"
 msgstr "Kompass"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -8566,7 +8564,6 @@ msgstr "{label} anhören"
 msgid "Listen to {soundName}"
 msgstr "{soundName} anhören"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -12045,7 +12042,6 @@ msgstr "Wiedergabeposition"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Player laden sofort, und ihre Seiten sehen deine IP-Adresse."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -15451,7 +15447,6 @@ msgstr "Stream-Lautstärke"
 msgid "Streamer mode"
 msgstr "Streamer-Modus"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -18012,7 +18007,6 @@ msgstr "Nutzer müssen ihr Alter nicht mehr bestätigen, bevor sie diesem Kanal 
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Verbraucht weniger mobile Daten. Alles lässt sich mit einem Tippen laden."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18373,7 +18367,6 @@ msgstr "wurde von der AutoMod-Regel {rule} in {channel} gestoppt"
 msgid "Watch party"
 msgstr "Watchparty"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

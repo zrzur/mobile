@@ -1,19 +1,17 @@
 /**
  * The Messages list in small groups (Miller: a handful at a time, not every
- * conversation at once): what waits for you, who is doing something right
- * now, the past 30 days, and everything older folded behind one button.
+ * conversation at once): what waits for you, the past 30 days, and
+ * everything older folded behind one button.
  * The order inside a group is the list's own (newest first).
  */
 
-export type ConversationGroup = "unread" | "active" | "recent" | "older";
+export type ConversationGroup = "unread" | "recent" | "older";
 
 /** What the grouping needs to know about one conversation */
 export type ConversationFacts = {
   id: string;
   /** something new in it (a dot or a count) */
   unread: boolean;
-  /** a DM whose person is playing, listening or watching something now */
-  active: boolean;
   /** its last message (or its creation), ms */
   at: number;
 };
@@ -28,7 +26,6 @@ const DAY = 86_400_000;
 
 export function groupOf(c: ConversationFacts, now: number): ConversationGroup {
   if (c.unread) return "unread";
-  if (c.active) return "active";
   if (now - c.at <= RECENT_DAYS * DAY) return "recent";
   return "older";
 }
@@ -39,10 +36,10 @@ export function groupOf(c: ConversationFacts, now: number): ConversationGroup {
  * or unless there is nothing newer (a list of only old chats is not hidden).
  */
 export function groupConversations(items: readonly ConversationFacts[], now: number, showOlder: boolean): ConversationEntry[] {
-  const groups: Record<ConversationGroup, string[]> = { unread: [], active: [], recent: [], older: [] };
+  const groups: Record<ConversationGroup, string[]> = { unread: [], recent: [], older: [] };
   for (const c of items) groups[groupOf(c, now)].push(c.id);
   const out: ConversationEntry[] = [];
-  for (const group of ["unread", "active", "recent"] as const) {
+  for (const group of ["unread", "recent"] as const) {
     if (!groups[group].length) continue;
     out.push({ kind: "label", key: `label:${group}`, group });
     for (const id of groups[group]) out.push({ kind: "row", key: id, id });

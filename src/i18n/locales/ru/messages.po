@@ -1262,7 +1262,6 @@ msgstr "Активные участники"
 msgid "Active modules"
 msgstr "Активные модули"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "Сейчас в сети"
@@ -4090,7 +4089,6 @@ msgstr "Компактный режим"
 msgid "Compass"
 msgstr "Компас"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -8566,7 +8564,6 @@ msgstr "Прослушать {label}"
 msgid "Listen to {soundName}"
 msgstr "Прослушать {soundName}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -12045,7 +12042,6 @@ msgstr "Позиция воспроизведения"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Плееры загружаются сразу, и их сайты видят ваш IP-адрес."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -15451,7 +15447,6 @@ msgstr "Громкость трансляции"
 msgid "Streamer mode"
 msgstr "Режим стримера"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -18012,7 +18007,6 @@ msgstr "Пользователей больше не будут просить �
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Расходует меньше мобильного трафика. Всё можно загрузить нажатием."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18373,7 +18367,6 @@ msgstr "остановлен правилом AutoMod {rule} в {channel}"
 msgid "Watch party"
 msgstr "Совместный просмотр"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

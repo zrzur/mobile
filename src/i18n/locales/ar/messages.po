@@ -1262,7 +1262,6 @@ msgstr "الأعضاء النشطون"
 msgid "Active modules"
 msgstr "الوحدات المفعّلة"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "نشِط الآن"
@@ -4090,7 +4089,6 @@ msgstr "الوضع المضغوط"
 msgid "Compass"
 msgstr "البوصلة"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -8566,7 +8564,6 @@ msgstr "استمع إلى {label}"
 msgid "Listen to {soundName}"
 msgstr "استمع إلى {soundName}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -12045,7 +12042,6 @@ msgstr "موضع التشغيل"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "تُحمَّل المشغّلات فورًا، وترى مواقعها عنوان IP الخاص بك."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -15451,7 +15447,6 @@ msgstr "مستوى صوت البث"
 msgid "Streamer mode"
 msgstr "وضع البث"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -18012,7 +18007,6 @@ msgstr "لن يُطلب من المستخدمين تأكيد أعمارهم قب
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "يستهلك بيانات أقل. يمكنك تحميل أي شيء بضغطة."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18373,7 +18367,6 @@ msgstr "أوقفته قاعدة الإشراف التلقائي {rule} في {cha
 msgid "Watch party"
 msgstr "مشاهدة جماعية"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"

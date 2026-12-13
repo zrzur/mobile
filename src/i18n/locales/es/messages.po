@@ -1262,7 +1262,6 @@ msgstr "Miembros activos"
 msgid "Active modules"
 msgstr "Módulos activos"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Active now"
 msgstr "Activo ahora"
@@ -4090,7 +4089,6 @@ msgstr "Modo compacto"
 msgid "Compass"
 msgstr "Brújula"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Competing"
@@ -8566,7 +8564,6 @@ msgstr "Escuchar {label}"
 msgid "Listen to {soundName}"
 msgstr "Escuchar {soundName}"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Listening"
@@ -12045,7 +12042,6 @@ msgstr "Posición de reproducción"
 msgid "Players load right away, and their sites see your IP address."
 msgstr "Los reproductores se cargan al momento y sus sitios ven tu dirección IP."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Playing"
@@ -15451,7 +15447,6 @@ msgstr "Volumen de la transmisión"
 msgid "Streamer mode"
 msgstr "Modo streamer"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Streaming"
@@ -18012,7 +18007,6 @@ msgstr "Ya no se pedirá a los usuarios que confirmen su edad antes de unirse a 
 msgid "Uses less mobile data. You can load anything with a tap."
 msgstr "Usa menos datos móviles. Puedes cargar cualquier cosa con un toque."
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Using"
@@ -18373,7 +18367,6 @@ msgstr "fue detenido por la regla de AutoMod {rule} en {channel}"
 msgid "Watch party"
 msgstr "Fiesta de visionado"
 
-#: src/ui/app/ConversationList.tsx
 #: src/ui/profile/ProfileActivity.tsx
 msgctxt "activity"
 msgid "Watching"
