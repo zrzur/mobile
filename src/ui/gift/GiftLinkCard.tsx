@@ -91,7 +91,7 @@ export const GiftLinkCard = memo(function GiftLinkCard({ code }: { code: string 
     <Card testID="gift-link-card" padding={12} style={{ maxWidth: 420, marginVertical: 4 }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ width: 40, alignItems: "center" }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Icon name="gift" size={28} color={palette.accentText} />
+          <Icon name="gift" size="hero" color={palette.accentText} />
         </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <AText variant="body" weight="semibold" color={palette.fg} numberOfLines={1}>
