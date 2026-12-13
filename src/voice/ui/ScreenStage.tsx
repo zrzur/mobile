@@ -15,7 +15,6 @@ import { haptics } from "@/ui/kit/haptics";
 import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore, type Tile } from "../call";
-import { tileTint } from "../layout";
 import { tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { chooseScreen, NO_SCREEN_FOCUS, nextScreenFocus, remoteShares, type ScreenFocus } from "../screenFocus";
@@ -86,7 +85,8 @@ export function ScreenStage({
         scale={0.99}
         haptic="light"
         onPress={() => setFull(true)}
-        style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: tileTint(focus) }}
+        // a screen letterboxes on a dark, neutral box one step over the page (web: a video darkens its tile)
+        style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.field }}
       >
         <SharedScreen id={focus} pip />
         <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 64, flexDirection: "row" }}>
