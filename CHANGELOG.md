@@ -4,6 +4,33 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts out.
+
+### Added
+
+- Stickers: send them from the emoji panel, see them in chat, and manage a server's stickers (the "Manage stickers" permission). Up to ten attachments per message, as the server allows.
+- Silent messages (no notification) and scheduled messages, with a list of the ones waiting to be sent.
+- Pinned chats and channels at the top of their list.
+- Server tags: wear a server's tag next to your name, and see the tags others wear.
+- Spam folders: message requests the server marks as spam wait in their own "Spam requests" group, and spam friend requests sit behind "Show spam requests" on the Pending tab. Neither counts in the badges.
+- Connections to Spotify, Xbox, PlayStation and Bluesky (Bluesky with a code you put in your profile), and on profiles.
+- Linked roles: in a role's settings, the service a member must link to take it; in Change identity on a server, Take and Drop for the server's linked roles.
+- Gift links: a gift link sent alone in a message shows the gift (what it gives, from whom, the note) with Redeem; opening one goes to its own page.
+- "Keep my account" when you sign in to an account you asked to delete: it shows the date and cancels the deletion, through the two-step code too.
+- Discovery: "Show the server's page in search engines", off by default.
+
+### Changed
+
+- Profile notes are kept with your account, the same on every device; a note from this phone moves to the account once. A server without notes keeps it on the phone.
+- An end-to-end encrypted chat says "Encrypted message" (in the chat and in the list) instead of showing nothing. Phones can't read or write them yet.
+- Server channels no longer show "started a call" lines.
+
+### Fixed
+
+- Message requests did not show up, and some counts and switches (server tags, saved messages, profile activity, events) did not update until the screen was opened again.
+- The conversation list kept an empty second line after signing out and in again, or when the newest message was a call line.
+- Gift and other errors say what happened (a used gift link, all Wings given, an action that can't be done right now) instead of a general error.
+
 ## [26.4.0] - 2026-12-09
 
 ### Added
