@@ -36,6 +36,7 @@ import { SearchField, ToolButton } from "./parts";
 import { Button } from "../kit/Button";
 import { statusLine } from "@/ui/profile/logic";
 import { openFromMenu } from "./openFromMenu";
+import { previewLine } from "./previewLine";
 import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
@@ -110,7 +111,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   );
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
-    const plain = last?.contentPlain?.trim();
+    const plain = last?.contentPlain ? previewLine(last.contentPlain) : "";
     const text = plain || (last?.attachments?.length ? t`Sent an attachment` : "");
     const user = c.recipient;
     return {
