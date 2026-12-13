@@ -12,6 +12,11 @@ msgstr ""
 msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
 msgstr "\"{0}\" حجمه {fileSize}. يمكنك إرسال ملفات حتى {maxSizeFormatted}. صغّر حجمه أو شارك رابطًا إليه بدلًا من ذلك."
 
+#. placeholder {0}: removing.name
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "\"{0}\" leaves your stickers. Messages that carried it keep its name."
+msgstr "سيُزال «{0}» من ملصقاتك. الرسائل التي حملته تحتفظ باسمه."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
 msgstr "سيتوقف \"{deletingName}\" عن تصفية الرسائل فورًا."
@@ -1790,6 +1795,10 @@ msgstr "كل الأصوات"
 #: src/ui/settings/server/Insights.tsx
 msgid "all voice channels together"
 msgstr "كل القنوات الصوتية معًا"
+
+#: src/chat/MessageSheet.tsx
+msgid "All your sticker places are used."
+msgstr "امتلأت كل أماكن ملصقاتك."
 
 #: src/ui/settings/PermissionEditor.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -4526,6 +4535,10 @@ msgstr "تعذّر تحميل صور GIF"
 msgid "Couldn't load messages."
 msgstr "تعذّر تحميل الرسائل."
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Couldn't load stickers"
+msgstr "تعذّر تحميل الملصقات"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load the bots."
 msgstr "تعذّر تحميل البوتات."
@@ -4554,6 +4567,10 @@ msgstr "تعذّر فتح ملف التقويم."
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
 msgstr "تعذّر الوصول إلى البوت. حاول مرة أخرى."
+
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't save this sticker."
+msgstr "تعذّر حفظ هذا الملصق."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -7479,6 +7496,10 @@ msgstr "أن تحمل شارة مصمم، ولك 25 تصميمًا أصليًا 
 msgid "Hold for options"
 msgstr "اضغط مطولًا للخيارات"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Hold to remove it from your stickers"
+msgstr "اضغط مطولًا لإزالته من ملصقاتك"
+
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
 msgstr "اضغط مطولًا للتحدث"
@@ -8633,6 +8654,10 @@ msgstr "تحميل إدخالات أقدم"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Load settings file"
 msgstr "تحميل ملف الإعدادات"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Loading"
+msgstr "جارٍ التحميل"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -10461,6 +10486,14 @@ msgstr "لا توجد أصوات بعد."
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
 msgstr "لا توجد أصوات بعد. يضيفها من يديرون لوحة الأصوات من إعدادات السيرفر، لوحة الأصوات."
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers found"
+msgstr "لم يُعثر على ملصقات"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers yet"
+msgstr "لا توجد ملصقات بعد"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "No sudden burst of joins or new accounts"
@@ -12773,6 +12806,7 @@ msgid "Reminders for this event"
 msgstr "تذكيرات هذه الفعالية"
 
 #: src/chat/interactions/InteractionModal.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -13006,6 +13040,10 @@ msgstr "إزالة هذا التطبيق؟"
 #: src/ui/settings/server/Tickets.tsx
 msgid "Remove this kind"
 msgstr "إزالة هذا النوع"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Remove this sticker?"
+msgstr "إزالة هذا الملصق؟"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -13703,6 +13741,10 @@ msgctxt "scheduled events"
 msgid "Save"
 msgstr "حفظ"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Save a sticker you like from a chat: hold the message and choose Save sticker."
+msgstr "احفظ ملصقًا يعجبك من محادثة: اضغط مطولًا على الرسالة واختر «احفظ الملصق»."
+
 #: src/ui/events/EventsScreen.tsx
 msgid "Save an event as a draft to finish it later. Only organisers see drafts."
 msgstr "احفظ الفعالية كمسودة لتكملها لاحقًا. المسودات يراها المنظِّمون فقط."
@@ -13752,6 +13794,10 @@ msgstr "احفظ الرسالة"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save settings file"
 msgstr "حفظ ملف الإعدادات"
+
+#: src/chat/MessageSheet.tsx
+msgid "Save sticker"
+msgstr "احفظ الملصق"
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
@@ -13818,6 +13864,10 @@ msgstr "حُفظ في الصور."
 #: src/ui/designs/Dock.tsx
 msgid "Saved to your profile."
 msgstr "حُفظ في ملفك الشخصي."
+
+#: src/chat/MessageSheet.tsx
+msgid "Saved to your stickers"
+msgstr "حُفظ في ملصقاتك"
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved. Only you see your saved messages."
@@ -14012,6 +14062,10 @@ msgstr "ابحث في الإعدادات"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Search sounds"
 msgstr "ابحث في الأصوات"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Search stickers"
+msgstr "ابحث في الملصقات"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -15401,6 +15455,19 @@ msgstr "خطوات للأعضاء الجدد تُعلَّم تلقائياً ع�
 #: src/ui/settings/user/Feedback.tsx
 msgid "Steps to reproduce"
 msgstr "خطوات إعادة الإنتاج"
+
+#. placeholder {0}: m.sticker.name
+#. placeholder {0}: sticker.name
+#: src/chat/MessageRow.tsx
+#: src/chat/rich/StickerView.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Sticker: {0}"
+msgstr "ملصق: {0}"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+#: src/chat/RichComposer.tsx
+msgid "Stickers"
+msgstr "الملصقات"
 
 #: src/ui/search/FindsList.tsx
 msgid "Still not loading."
@@ -17387,6 +17454,7 @@ msgstr "جرّب كلمة أخرى أو تصفّح الفئات."
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/events/EventStats.tsx
@@ -20008,6 +20076,10 @@ msgstr "اسمك على Steam ورابط حسابك، وعدد ألعابك، و
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
 msgstr "اسمك على Steam وألعابك وإنجازاتك."
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Your stickers"
+msgstr "ملصقاتك"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."

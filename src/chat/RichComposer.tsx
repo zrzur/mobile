@@ -8,12 +8,13 @@ import { useNow } from "@/ui/events/useNow";
 
 import { Composer, type ComposerAction, type ComposerTools } from "./Composer";
 import { canCreatePoll, canRecordVoice, canSendGifs, GifPickerSheet, PollCreateSheet, VoiceRecordButton, VoiceRecorder } from "./rich";
+import { StickerPickerSheet } from "./rich/StickerPickerSheet";
 
 type Props = Omit<ComponentProps<typeof Composer>, "actions" | "accessory" | "replacement" | "idleButton" | "onTools"> & { channel: Channel };
 
 /**
  * The message box with the rich parts (web Composition on a phone): the GIF
- * picker, "Voice message" and "Create poll" as tiles of the "+" panel (in
+ * picker, stickers, "Voice message" and "Create poll" as tiles of the "+" panel (in
  * the web's order), the recorder in the message box's place while recording
  * (the box stays mounted under it, so the draft is kept). Each shows only where the web shows it:
  * GIFs need uploads and embeds; polls need polls on, rich content, no
@@ -29,12 +30,15 @@ export function RichComposer(props: Props) {
   const { channel } = props;
   const rules = useFields(channel, (c) => ({
     gifs: canSendGifs(c),
+    // your own stickers go everywhere you can write, a server's in its channels (web stickersAllowed)
+    stickers: c.havePermission("SendMessage"),
     voice: canRecordVoice(c),
     poll: canCreatePoll(c, client),
     announcementOnly: !!c.announcement && !c.havePermission("ManageMessages"),
     timeoutUntil: c.server?.member?.timeout?.getTime() ?? 0,
   }));
   const [gif, setGif] = useState(false);
+  const [sticker, setSticker] = useState(false);
   const [poll, setPoll] = useState(false);
   const [rec, setRec] = useState<{ held: boolean } | null>(null);
   // the composer's tools, for the recorder's Send (used in event handlers only)
@@ -52,6 +56,17 @@ export function RichComposer(props: Props) {
         // the sheet opens over the box; the space under it keeps its height meanwhile
         tools.holdSpace();
         setGif(true);
+      },
+    });
+  }
+  if (rules?.stickers && !editing) {
+    actions.push({
+      id: "sticker",
+      icon: "sticker",
+      label: t`Stickers`,
+      onPress: (tools) => {
+        tools.holdSpace();
+        setSticker(true);
       },
     });
   }
@@ -122,6 +137,19 @@ export function RichComposer(props: Props) {
           }}
           onSend={(url) => {
             void tools.current?.sendNow(url);
+          }}
+        />
+      ) : null}
+      {rules?.stickers ? (
+        <StickerPickerSheet
+          channel={channel}
+          visible={sticker}
+          onClose={() => {
+            setSticker(false);
+            tools.current?.releaseSpace();
+          }}
+          onSend={(id) => {
+            void tools.current?.sendSticker(id);
           }}
         />
       ) : null}

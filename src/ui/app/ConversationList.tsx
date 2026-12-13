@@ -112,7 +112,8 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
     const plain = last?.contentPlain ? previewLine(last.contentPlain) : "";
-    const text = plain || (last?.attachments?.length ? t`Sent an attachment` : "");
+    const sticker = last?.sticker;
+    const text = plain || (last?.attachments?.length ? t`Sent an attachment` : sticker ? t`Sticker: ${sticker.name}` : "");
     const user = c.recipient;
     return {
       dm: c.type === "DirectMessage",

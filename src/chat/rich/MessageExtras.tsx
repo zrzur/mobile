@@ -12,13 +12,14 @@ import { canRemoveLinkPreviews, shownEmbeds } from "./embeds";
 import { MessageEmbeds } from "./MessageEmbeds";
 import { loneEventLink } from "./ownLink";
 import { PollCard } from "./PollCard";
+import { StickerView } from "./StickerView";
 import { isAudioTrack, isVoiceAttachment, playableVoiceSrc } from "./voice";
 import { VoiceMessage } from "./VoiceMessage";
 
 /**
  * Everything under a message's text and files, in the web's order:
  * voice notes and audio files (drawn here, so the chat's own attachment
- * list leaves out `isAudioAttachment` files), then embeds and link
+ * list leaves out `isAudioAttachment` files), a sticker, then embeds and link
  * previews, then the poll. Re-renders only when these parts change.
  */
 export const MessageExtras = memo(function MessageExtras({
@@ -43,6 +44,7 @@ export const MessageExtras = memo(function MessageExtras({
   const shield = useMediaShieldFor(message);
   const f = useFields(message, (m) => ({
     poll: !!m.poll,
+    sticker: !!m.sticker,
     // an event link sent alone shows the event (web EventLinkCard)
     event: loneEventLink(m.content) ?? null,
     canRemove: canRemoveLinkPreviews({
@@ -65,11 +67,12 @@ export const MessageExtras = memo(function MessageExtras({
 
   // our own invite and bot links show their card in the text instead
   const shown = shownEmbeds(embeds);
-  if (!f.files.length && !shown.length && !f.poll && !f.event) return null;
+  if (!f.files.length && !shown.length && !f.poll && !f.event && !f.sticker) return null;
 
   return (
     <MediaShieldContext.Provider value={shield}>
     <View testID={`message-extras-${message.id}`}>
+      {f.sticker ? <StickerView message={message} onLongPress={onLongPress} /> : null}
       {f.files.map((file) =>
         file.voice ? (
           <VoiceMessage key={file.id} src={file.url} onLongPress={onLongPress} />

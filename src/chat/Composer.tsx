@@ -153,6 +153,8 @@ export type ComposerTools = {
   insertText: (text: string) => void;
   /** Send a message right away (e.g. a picked GIF) */
   sendNow: (content: string) => Promise<void>;
+  /** Send a sticker (yours, or one of the channel's server) as its own message, with the reply (Zrzur 26.5) */
+  sendSticker: (stickerId: string) => Promise<void>;
   /** Send a file with the text in the box and the reply (e.g. a voice note), as the web does */
   sendFile: (file: PickedFile) => void;
   /** Close the "+" panel */
@@ -1204,6 +1206,19 @@ export function Composer({
     sendNow: async (content) => {
       onSent();
       await queueMessage(client, channel, { content }, status === "connected");
+    },
+    sendSticker: async (stickerId) => {
+      // like the web's sendSticker: the reply goes with it, the text in the box stays
+      const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
+      onClearMode();
+      onSent();
+      haptics.light();
+      try {
+        await channel.sendMessage({ sticker: stickerId, ...(replies ? { replies } : {}) });
+      } catch (err) {
+        haptics.error();
+        setError(describeError(err));
+      }
     },
     sendFile: (file) => void send([file]),
     closePanel: () => closePanel(),

@@ -12,6 +12,11 @@ msgstr ""
 msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
 msgstr "« {0} » fait {fileSize}. Tu peux envoyer des fichiers jusqu’à {maxSizeFormatted}. Réduis-le ou partage plutôt un lien."
 
+#. placeholder {0}: removing.name
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "\"{0}\" leaves your stickers. Messages that carried it keep its name."
+msgstr "« {0} » quitte vos stickers. Les messages qui le contenaient gardent son nom."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
 msgstr "« {deletingName} » arrête de filtrer les messages immédiatement."
@@ -1790,6 +1795,10 @@ msgstr "Tous les sons"
 #: src/ui/settings/server/Insights.tsx
 msgid "all voice channels together"
 msgstr "tous les salons vocaux réunis"
+
+#: src/chat/MessageSheet.tsx
+msgid "All your sticker places are used."
+msgstr "Tous vos emplacements de stickers sont utilisés."
 
 #: src/ui/settings/PermissionEditor.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -4526,6 +4535,10 @@ msgstr "Impossible de charger les GIF"
 msgid "Couldn't load messages."
 msgstr "Impossible de charger les messages."
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Couldn't load stickers"
+msgstr "Impossible de charger les stickers"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load the bots."
 msgstr "Impossible de charger les bots."
@@ -4554,6 +4567,10 @@ msgstr "Impossible d’ouvrir le fichier de calendrier."
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
 msgstr "Impossible de joindre le bot. Réessaie."
+
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't save this sticker."
+msgstr "Impossible d’enregistrer ce sticker."
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -7479,6 +7496,10 @@ msgstr "Avoir le badge Créateur, avec au moins 25 designs originaux approuvés 
 msgid "Hold for options"
 msgstr "Maintiens appuyé pour les options"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Hold to remove it from your stickers"
+msgstr "Maintenez pour le retirer de vos stickers"
+
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
 msgstr "Maintiens pour parler"
@@ -8633,6 +8654,10 @@ msgstr "Charger les entrées plus anciennes"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Load settings file"
 msgstr "Charger un fichier de paramètres"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Loading"
+msgstr "Chargement"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -10461,6 +10486,14 @@ msgstr "Aucun son pour l'instant."
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
 msgstr "Aucun son pour l'instant. Les personnes qui gèrent la table de sons les ajoutent dans Paramètres du serveur, Table de sons."
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers found"
+msgstr "Aucun sticker trouvé"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers yet"
+msgstr "Pas encore de stickers"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "No sudden burst of joins or new accounts"
@@ -12773,6 +12806,7 @@ msgid "Reminders for this event"
 msgstr "Rappels pour cet événement"
 
 #: src/chat/interactions/InteractionModal.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -13006,6 +13040,10 @@ msgstr "Retirer cette app ?"
 #: src/ui/settings/server/Tickets.tsx
 msgid "Remove this kind"
 msgstr "Supprimer ce type"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Remove this sticker?"
+msgstr "Retirer ce sticker ?"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -13703,6 +13741,10 @@ msgctxt "scheduled events"
 msgid "Save"
 msgstr "Enregistrer"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Save a sticker you like from a chat: hold the message and choose Save sticker."
+msgstr "Enregistrez un sticker qui vous plaît depuis une discussion : maintenez le message et choisissez « Enregistrer le sticker »."
+
 #: src/ui/events/EventsScreen.tsx
 msgid "Save an event as a draft to finish it later. Only organisers see drafts."
 msgstr "Enregistre un événement en brouillon pour le terminer plus tard. Seuls les organisateurs voient les brouillons."
@@ -13752,6 +13794,10 @@ msgstr "Enregistrer le message"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save settings file"
 msgstr "Enregistrer le fichier de paramètres"
+
+#: src/chat/MessageSheet.tsx
+msgid "Save sticker"
+msgstr "Enregistrer le sticker"
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
@@ -13818,6 +13864,10 @@ msgstr "Enregistré dans Photos."
 #: src/ui/designs/Dock.tsx
 msgid "Saved to your profile."
 msgstr "Enregistré dans ton profil."
+
+#: src/chat/MessageSheet.tsx
+msgid "Saved to your stickers"
+msgstr "Enregistré dans vos stickers"
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved. Only you see your saved messages."
@@ -14012,6 +14062,10 @@ msgstr "Rechercher dans les réglages"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Search sounds"
 msgstr "Rechercher des sons"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Search stickers"
+msgstr "Rechercher des stickers"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -15401,6 +15455,19 @@ msgstr "Des étapes pour les nouveaux membres qui se cochent toutes seules."
 #: src/ui/settings/user/Feedback.tsx
 msgid "Steps to reproduce"
 msgstr "Étapes pour reproduire"
+
+#. placeholder {0}: m.sticker.name
+#. placeholder {0}: sticker.name
+#: src/chat/MessageRow.tsx
+#: src/chat/rich/StickerView.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Sticker: {0}"
+msgstr "Sticker : {0}"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+#: src/chat/RichComposer.tsx
+msgid "Stickers"
+msgstr "Stickers"
 
 #: src/ui/search/FindsList.tsx
 msgid "Still not loading."
@@ -17387,6 +17454,7 @@ msgstr "Essayez un autre mot ou parcourez les catégories."
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/events/EventStats.tsx
@@ -20008,6 +20076,10 @@ msgstr "ton nom et ton lien Steam, ton nombre de jeux, tes heures de jeu, tes 10
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
 msgstr "Ton nom, tes jeux et tes succès Steam."
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Your stickers"
+msgstr "Vos stickers"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."

@@ -15,6 +15,7 @@ import { IconButton } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ProfileSheet";
+import { errorType } from "@/ui/profile/logic";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { ThreadMenuCard } from "@/ui/threads/ThreadChip";
 
@@ -27,6 +28,8 @@ import { openExternal } from "@/ui/kit/openLink";
 import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFile";
 
 import { sheetFiles } from "./rich/sheetFiles";
+import { forgetOwnStickers } from "./rich/stickers";
+import { saveStickerFromMessage } from "@zrzur/sdk/solid/stickers";
 import { MessageApps } from "@/chat/interactions";
 import { radius } from "@/theme/tokens";
 import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
@@ -184,6 +187,22 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
     fileRows.push({ id: "save-file", icon: "download-simple", label: t`Save file`, onPress: close(() => afterSheet(() => void saveFile(file))) });
     fileRows.push({ id: "share-file", icon: "upload-simple", label: t`Share file`, onPress: close(() => afterSheet(() => void shareFile(file.url, file.name))) });
   }
+  // a sticker the message carries: keep it among your own (web MessageStickerView's Save)
+  if (message.sticker)
+    fileRows.push({
+      id: "save-sticker",
+      icon: "sticker",
+      label: t`Save sticker`,
+      onPress: close(() => {
+        void saveStickerFromMessage(client, message.id)
+          .then(() => {
+            forgetOwnStickers(client);
+            haptics.success();
+            toast(t`Saved to your stickers`);
+          })
+          .catch((err) => toast(errorType(err) === "TooManyStickers" ? t`All your sticker places are used.` : t`Couldn't save this sticker.`));
+      }),
+    });
   // every photo and video at once, when there is more than the one file above
   if (media.length && !(file && media.length === 1))
     fileRows.push({

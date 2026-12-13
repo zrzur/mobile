@@ -383,7 +383,7 @@ function ReplyPreview({ id, mention, onJump }: { id: string; mention?: boolean; 
     blocked: m.author?.relationship === "Blocked",
     avatar: m.avatarURL,
     files: m.attachments?.length ?? 0,
-    text: m.contentPlain?.trim() || (m.poll ? pollSummary(m.poll).split(/\r?\n/)[0] : "") || "",
+    text: m.contentPlain?.trim() || (m.poll ? pollSummary(m.poll).split(/\r?\n/)[0] : "") || (m.sticker ? t`Sticker: ${m.sticker.name}` : "") || "",
   }));
   const ink = fields ? authorInk(fields.role, undefined, palette.fg2, palette.dark) : undefined;
   return (

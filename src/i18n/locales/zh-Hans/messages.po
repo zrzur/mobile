@@ -12,6 +12,11 @@ msgstr ""
 msgid "\"{0}\" is {fileSize}. You can send files up to {maxSizeFormatted}. Make it smaller or share a link to it instead."
 msgstr "“{0}”大小为 {fileSize}。你可以发送不超过 {maxSizeFormatted} 的文件。请缩小文件或改为分享链接。"
 
+#. placeholder {0}: removing.name
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "\"{0}\" leaves your stickers. Messages that carried it keep its name."
+msgstr "“{0}”将从你的贴纸中移除。带有它的消息会保留它的名称。"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
 msgstr "“{deletingName}”将立即停止过滤消息。"
@@ -1790,6 +1795,10 @@ msgstr "所有声音"
 #: src/ui/settings/server/Insights.tsx
 msgid "all voice channels together"
 msgstr "所有语音频道合计"
+
+#: src/chat/MessageSheet.tsx
+msgid "All your sticker places are used."
+msgstr "你的贴纸位置已用完。"
 
 #: src/ui/settings/PermissionEditor.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -4526,6 +4535,10 @@ msgstr "无法加载 GIF"
 msgid "Couldn't load messages."
 msgstr "无法加载消息。"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Couldn't load stickers"
+msgstr "无法加载贴纸"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load the bots."
 msgstr "无法加载机器人。"
@@ -4554,6 +4567,10 @@ msgstr "无法打开日历文件。"
 #: src/chat/interactions/errorText.ts
 msgid "Couldn't reach the bot. Try again."
 msgstr "无法连接到机器人。请重试。"
+
+#: src/chat/MessageSheet.tsx
+msgid "Couldn't save this sticker."
+msgstr "无法保存这个贴纸。"
 
 #: src/chat/MessageSheet.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
@@ -7479,6 +7496,10 @@ msgstr "持有创作者徽章，至少有 25 个获批、原创且已发布的�
 msgid "Hold for options"
 msgstr "长按查看选项"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Hold to remove it from your stickers"
+msgstr "长按可从你的贴纸中移除"
+
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
 msgstr "按住说话"
@@ -8633,6 +8654,10 @@ msgstr "加载更早的记录"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Load settings file"
 msgstr "加载设置文件"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Loading"
+msgstr "加载中"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Loading bans…"
@@ -10461,6 +10486,14 @@ msgstr "还没有音效。"
 #: src/voice/ui/SoundboardSheet.tsx
 msgid "No sounds yet. People who manage the soundboard add them in Server settings, Soundboard."
 msgstr "暂无音效。管理音效板的人可在服务器设置的“音效板”中添加。"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers found"
+msgstr "未找到贴纸"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "No stickers yet"
+msgstr "还没有贴纸"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "No sudden burst of joins or new accounts"
@@ -12773,6 +12806,7 @@ msgid "Reminders for this event"
 msgstr "此活动的提醒"
 
 #: src/chat/interactions/InteractionModal.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/events/EventEditor.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -13006,6 +13040,10 @@ msgstr "移除此应用？"
 #: src/ui/settings/server/Tickets.tsx
 msgid "Remove this kind"
 msgstr "移除此类型"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Remove this sticker?"
+msgstr "移除这个贴纸？"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
@@ -13703,6 +13741,10 @@ msgctxt "scheduled events"
 msgid "Save"
 msgstr "保存"
 
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Save a sticker you like from a chat: hold the message and choose Save sticker."
+msgstr "从聊天中保存你喜欢的贴纸：长按消息，选择“保存贴纸”。"
+
 #: src/ui/events/EventsScreen.tsx
 msgid "Save an event as a draft to finish it later. Only organisers see drafts."
 msgstr "将活动存为草稿，稍后再完成。只有组织者能看到草稿。"
@@ -13752,6 +13794,10 @@ msgstr "保存消息"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Save settings file"
 msgstr "保存设置文件"
+
+#: src/chat/MessageSheet.tsx
+msgid "Save sticker"
+msgstr "保存贴纸"
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Save the conversation"
@@ -13818,6 +13864,10 @@ msgstr "已存储到照片。"
 #: src/ui/designs/Dock.tsx
 msgid "Saved to your profile."
 msgstr "已保存到你的个人资料。"
+
+#: src/chat/MessageSheet.tsx
+msgid "Saved to your stickers"
+msgstr "已保存到你的贴纸"
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved. Only you see your saved messages."
@@ -14012,6 +14062,10 @@ msgstr "搜索设置"
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Search sounds"
 msgstr "搜索音效"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Search stickers"
+msgstr "搜索贴纸"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -15401,6 +15455,19 @@ msgstr "新成员的步骤，完成后自动打勾。"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Steps to reproduce"
 msgstr "复现步骤"
+
+#. placeholder {0}: m.sticker.name
+#. placeholder {0}: sticker.name
+#: src/chat/MessageRow.tsx
+#: src/chat/rich/StickerView.tsx
+#: src/ui/app/ConversationList.tsx
+msgid "Sticker: {0}"
+msgstr "贴纸：{0}"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+#: src/chat/RichComposer.tsx
+msgid "Stickers"
+msgstr "贴纸"
 
 #: src/ui/search/FindsList.tsx
 msgid "Still not loading."
@@ -17387,6 +17454,7 @@ msgstr "换个词试试，或浏览分类。"
 #: src/chat/interactions/CommandPicker.tsx
 #: src/chat/interactions/CommandSheet.tsx
 #: src/chat/rich/GifPickerSheet.tsx
+#: src/chat/rich/StickerPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
 #: src/ui/events/EventStats.tsx
@@ -20008,6 +20076,10 @@ msgstr "你的 Steam 名称和链接、游戏数量、游戏时长、你游玩�
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Steam name, games and achievements."
 msgstr "你的 Steam 名称、游戏和成就。"
+
+#: src/chat/rich/StickerPickerSheet.tsx
+msgid "Your stickers"
+msgstr "你的贴纸"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."
