@@ -5,7 +5,7 @@
  * The order inside a group is the list's own (newest first).
  */
 
-export type ConversationGroup = "unread" | "recent" | "older";
+export type ConversationGroup = "pinned" | "unread" | "recent" | "older";
 
 /** What the grouping needs to know about one conversation */
 export type ConversationFacts = {
@@ -35,11 +35,14 @@ export function groupOf(c: ConversationFacts, now: number): ConversationGroup {
  * and the "older" button. Older conversations stay folded unless `showOlder`,
  * or unless there is nothing newer (a list of only old chats is not hidden).
  */
-export function groupConversations(items: readonly ConversationFacts[], now: number, showOlder: boolean): ConversationEntry[] {
-  const groups: Record<ConversationGroup, string[]> = { unread: [], recent: [], older: [] };
-  for (const c of items) groups[groupOf(c, now)].push(c.id);
+export function groupConversations(items: readonly ConversationFacts[], now: number, showOlder: boolean, pins: readonly string[] = []): ConversationEntry[] {
+  const groups: Record<ConversationGroup, string[]> = { pinned: [], unread: [], recent: [], older: [] };
+  // pinned conversations first, in pin order (web stores/Pins pinnedFirst), whatever their age
+  const rank = new Map(pins.map((id, index) => [id, index]));
+  for (const c of items) if (!rank.has(c.id)) groups[groupOf(c, now)].push(c.id);
+  groups.pinned = items.filter((c) => rank.has(c.id)).sort((a, b) => rank.get(a.id)! - rank.get(b.id)!).map((c) => c.id);
   const out: ConversationEntry[] = [];
-  for (const group of ["unread", "recent"] as const) {
+  for (const group of ["pinned", "unread", "recent"] as const) {
     if (!groups[group].length) continue;
     out.push({ kind: "label", key: `label:${group}`, group });
     for (const id of groups[group]) out.push({ kind: "row", key: id, id });

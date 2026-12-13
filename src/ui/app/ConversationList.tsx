@@ -30,6 +30,7 @@ import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/SwipeRow";
 import { ChannelMenu } from "./ChannelMenu";
+import { usePins } from "./pins";
 import { lastOpened, useLastOpened } from "./lastServer";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { SearchField, ToolButton } from "./parts";
@@ -97,6 +98,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(id);
+  const pins = usePins();
   const store = useNotificationStore();
   const cdn = useCdn();
   // only this row's mute, and the day for the time label: the store's
@@ -177,11 +179,14 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   ];
   const leading = markRead ? [markRead] : [];
   const time = listTime(i18n, new Date(fields.time), new Date(today));
+  // a pinned conversation keeps a small pin by its time (web PinMark), also in a search
+  const pinned = pins.includes(id);
   // a screen reader hears the whole row, not the name alone: the badges inside
   // a button are not read on their own
   const count = fields.mentions;
   const spoken = [
     fields.name,
+    pinned ? t`Pinned` : "",
     count > 0 ? t`${count} unread` : fields.unread ? t`Unread` : "",
     secondLine,
     time,
@@ -242,6 +247,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
               {fields.name}
             </AText>
           )}
+          {pinned ? <Icon name="push-pin" size="xs" color={palette.muted} /> : null}
           <AText variant="caption" color={palette.muted}>
             {time}
           </AText>
@@ -301,6 +307,9 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const client = useClient();
   const selfId = useSelfId();
   const ids = useConversationIds();
+  const pinList = usePins();
+  const pinKey = pinList.join(",");
+  const pins = useMemo(() => (pinKey ? pinKey.split(",") : []), [pinKey]);
   const [query, setQuery] = useState("");
   const [showOlder, setShowOlder] = useState(false);
   const [menuFor, setMenuFor] = useState<{ id: string; page?: "mute" | "close" }>();
@@ -366,10 +375,10 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
           return { id, unread: unread === "1", at: Number(at) };
         })
       : [];
-    return groupConversations(facts, now, showOlder);
-  }, [factsKey, now, showOlder, query, shown]);
+    return groupConversations(facts, now, showOlder, pins);
+  }, [factsKey, now, showOlder, query, shown, pins]);
   const groupTitle = (group: ConversationGroup) =>
-    group === "unread" ? t`Unread` : group === "recent" ? t`Past 30 days` : t`Earlier`;
+    group === "pinned" ? t`Pinned` : group === "unread" ? t`Unread` : group === "recent" ? t`Past 30 days` : t`Earlier`;
 
   const header = (
     <View>

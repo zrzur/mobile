@@ -11964,9 +11964,18 @@ msgstr "Закрепите важное сообщение из его меню,
 msgid "Pin message"
 msgstr "Закрепить сообщение"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "Закрепить сверху"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "Розовые наушники"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "Закреплённые"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "Включить звук сервера"
 msgid "Unnamed folder"
 msgstr "Папка без названия"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "Открепить"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "Открепить сообщение"
@@ -19509,6 +19522,10 @@ msgstr "Вы можете в любой момент указать меньши
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "Вы больше не можете отправлять туда сообщения."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Можно закрепить не больше {PINS_MAX} чатов и каналов. Сначала открепите один."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

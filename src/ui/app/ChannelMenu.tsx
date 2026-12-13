@@ -16,6 +16,10 @@ import { shareText } from "@/ui/kit/share";
 import type { ReportStep } from "@/ui/profile/logic";
 
 import { GroupRow, RowGroup } from "./parts";
+import { PINS_MAX, togglePin, usePins } from "./pins";
+import { useClient } from "@/client/ClientProvider";
+import { describeError } from "@/auth/errorText";
+import { NoteBox } from "@/ui/kit";
 import { Sheet } from "@/ui/kit/Sheet";
 import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
 
@@ -48,6 +52,10 @@ export function ChannelMenu({
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
   const [confirming, setConfirming] = useState(startPage === "close");
   const [blocking, setBlocking] = useState(false);
+  const client = useClient();
+  const pins = usePins();
+  const pinned = pins.includes(channelId);
+  const [pinNote, setPinNote] = useState<string>();
   const { store, options, now } = useNotificationOptions();
   const mutedUntil = useMutedUntil();
   const levelText = useLevelText();
@@ -74,7 +82,24 @@ export function ChannelMenu({
     setPage(firstPage);
     setReportStep("reason");
     setConfirming(startPage === "close");
+    setPinNote(undefined);
     close();
+  };
+  // web PinContextMenuButton: pins are an account setting, so they follow the person to every device
+  const togglePinned = async () => {
+    try {
+      const done = await togglePin(client, channelId);
+      if (!done) {
+        haptics.error();
+        setPinNote(t`You can pin up to ${PINS_MAX} chats and channels. Unpin one first.`);
+        return;
+      }
+      haptics.selection();
+      onClose();
+    } catch (err) {
+      haptics.error();
+      setPinNote(describeError(err));
+    }
   };
   const group = fields.type === "Group";
   const dm = fields.type === "DirectMessage";
@@ -175,49 +200,51 @@ export function ChannelMenu({
     );
   }
 
-  const firstGroup = fields.unread || fields.invite || fields.addToGroup;
   return (
     <Sheet visible={visible} onClose={onClose} testID="channel-menu">
-      {firstGroup ? (
-        <RowGroup>
-          {fields.unread ? (
-            <GroupRow
-              first
-              icon="check-circle"
-              label={t`Mark as read`}
-              testID="channel-mark-read"
-              onPress={() => {
-                onClose();
-                void channel.ack();
-              }}
-            />
-          ) : null}
-          {fields.invite && fields.serverId ? (
-            <GroupRow
-              first={!fields.unread}
-              icon="user-plus"
-              label={t`Create invite`}
-              testID="channel-invite"
-              onPress={() => {
-                onClose();
-                router.push({ pathname: "/invite/[serverId]", params: { serverId: fields.serverId! } });
-              }}
-            />
-          ) : null}
-          {fields.addToGroup ? (
-            <GroupRow
-              first={!fields.unread}
-              icon="user-plus"
-              label={t`Add friends to group`}
-              testID="channel-add-to-group"
-              onPress={() => {
-                onClose();
-                router.push({ pathname: "/new-group", params: { group: channelId } });
-              }}
-            />
-          ) : null}
-        </RowGroup>
-      ) : null}
+      {pinNote ? <NoteBox>{pinNote}</NoteBox> : null}
+      <RowGroup>
+        <GroupRow
+          first
+          icon="push-pin"
+          label={pinned ? t`Unpin` : t`Pin to top`}
+          testID="pin-toggle"
+          onPress={() => void togglePinned()}
+        />
+        {fields.unread ? (
+          <GroupRow
+            icon="check-circle"
+            label={t`Mark as read`}
+            testID="channel-mark-read"
+            onPress={() => {
+              onClose();
+              void channel.ack();
+            }}
+          />
+        ) : null}
+        {fields.invite && fields.serverId ? (
+          <GroupRow
+            icon="user-plus"
+            label={t`Create invite`}
+            testID="channel-invite"
+            onPress={() => {
+              onClose();
+              router.push({ pathname: "/invite/[serverId]", params: { serverId: fields.serverId! } });
+            }}
+          />
+        ) : null}
+        {fields.addToGroup ? (
+          <GroupRow
+            icon="user-plus"
+            label={t`Add friends to group`}
+            testID="channel-add-to-group"
+            onPress={() => {
+              onClose();
+              router.push({ pathname: "/new-group", params: { group: channelId } });
+            }}
+          />
+        ) : null}
+      </RowGroup>
       <RowGroup>
         {muted ? (
           <DetailRow

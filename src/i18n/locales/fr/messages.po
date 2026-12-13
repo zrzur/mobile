@@ -11964,9 +11964,18 @@ msgstr "Épingle un message important depuis son menu pour le garder ici."
 msgid "Pin message"
 msgstr "Épingler le message"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "Épingler en haut"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "Casque rose"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "Épinglés"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "Réactiver le son du serveur"
 msgid "Unnamed folder"
 msgstr "Dossier sans nom"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "Désépingler"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "Désépinglé le message"
@@ -19509,6 +19522,10 @@ msgstr "Vous pouvez vous rajeunir à tout moment. Vous ne pouvez vous vieillir q
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "Vous ne pouvez plus envoyer de messages là-bas."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Vous pouvez épingler jusqu’à {PINS_MAX} discussions et salons. Désépinglez-en un d’abord."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

@@ -11964,9 +11964,18 @@ msgstr "ثبّت رسالة مهمة من قائمتها لتبقى هنا."
 msgid "Pin message"
 msgstr "تثبيت الرسالة"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "تثبيت في الأعلى"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "سمّاعات وردية"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "مثبّتة"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "إلغاء كتم السيرفر"
 msgid "Unnamed folder"
 msgstr "مجلد بلا اسم"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "إلغاء التثبيت"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "إلغاء تثبيت الرسالة"
@@ -19509,6 +19522,10 @@ msgstr "يمكنك تصغير عمرك في أي وقت. ويمكنك تكبير
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "لم يعد بإمكانك إرسال رسائل هناك."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "يمكنك تثبيت {PINS_MAX} محادثة وقناة على الأكثر. ألغِ تثبيت واحدة أولًا."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

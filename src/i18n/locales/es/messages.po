@@ -11964,9 +11964,18 @@ msgstr "Fija un mensaje importante desde su menú para mantenerlo aquí."
 msgid "Pin message"
 msgstr "Fijar mensaje"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "Fijar arriba"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "Auriculares rosas"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "Fijados"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "Dejar de silenciar el servidor"
 msgid "Unnamed folder"
 msgstr "Carpeta sin nombre"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "Desfijar"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "Desfijar mensaje"
@@ -19509,6 +19522,10 @@ msgstr "Puedes indicar una edad menor en cualquier momento. Solo puedes indicar 
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "Ya no puedes enviar mensajes allí."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Puedes fijar hasta {PINS_MAX} chats y canales. Deja de fijar uno primero."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

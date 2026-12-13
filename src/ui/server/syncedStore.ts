@@ -15,7 +15,7 @@ import { useEffect, useSyncExternalStore } from "react";
 
 import { useClient } from "@/client/ClientProvider";
 
-export type SyncedKey = "server-folders" | "ordering";
+export type SyncedKey = "server-folders" | "ordering" | "pins";
 
 type Entry = { value: unknown; loaded: boolean; loading?: Promise<void> };
 

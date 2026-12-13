@@ -11964,9 +11964,18 @@ msgstr "在消息菜单中置顶重要消息，它就会保留在这里。"
 msgid "Pin message"
 msgstr "置顶消息"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "置顶"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "粉色耳机"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "已置顶"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "取消服务器静音"
 msgid "Unnamed folder"
 msgstr "未命名文件夹"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "取消置顶"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "取消置顶消息"
@@ -19509,6 +19522,10 @@ msgstr "你可以随时把年龄改小。年龄只能改大一次，且只能在
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "你已无法在那里发送消息。"
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "最多可置顶 {PINS_MAX} 个聊天和频道。请先取消置顶一个。"
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

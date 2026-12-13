@@ -30,6 +30,7 @@ import { Turn } from "@/ui/kit/Turn";
 import { isRTL } from "../kit/direction";
 import { Icon, type IconName } from "../Icon";
 import { ChannelMenu } from "./ChannelMenu";
+import { usePins } from "./pins";
 import { MENU_DELAY } from "../kit/ContextMenu";
 import { haptics } from "../kit/haptics";
 import { HoverPress, PressableRow } from "../kit/Press";
@@ -256,7 +257,10 @@ function useSelectedChannel(serverId: string): string | undefined {
   return fromRoute ?? tapped;
 }
 
-type Row = { kind: "category"; id: string; title: string; open: boolean; private?: boolean } | { kind: "channel"; id: string };
+type Row =
+  | { kind: "category"; id: string; title: string; open: boolean; private?: boolean }
+  | { kind: "channel"; id: string; pinned?: boolean }
+  | { kind: "label"; id: string; title: string };
 
 /** A row counts as on screen once half of it shows (the callout) */
 const VIEWABILITY = { itemVisiblePercentThreshold: 50 };
@@ -353,6 +357,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     canCreate: s.havePermission("ManageChannel"),
   }));
   const [creating, setCreating] = useState(false);
+  const pins = usePins();
   // the wide layout: the panel already sits 8 px under the top, so the header is the web's 56 px
   const wide = useWide();
 
@@ -380,6 +385,15 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     const q = foldSearch(query.trim());
     const out: Row[] = [];
     const parsed = JSON.parse(sections) as { id: string; title: string; private: boolean; channels: { id: string; name: string; voice: boolean }[] }[];
+    // pinned channels first, in pin order (web ServerSidebar PinnedChannels); they stay in their category too
+    if (!q && pins.length) {
+      const here = new Set(parsed.flatMap((cat) => cat.channels.map((c) => c.id)));
+      const pinnedHere = pins.filter((id) => here.has(id));
+      if (pinnedHere.length) {
+        out.push({ kind: "label", id: "pinned", title: t`Pinned` });
+        for (const id of pinnedHere) out.push({ kind: "channel", id, pinned: true });
+      }
+    }
     const push = (id: string, title: string, list: { id: string; name: string }[], hidden = false) => {
       const visible = q ? list.filter((c) => foldSearch(c.name).includes(q)) : list;
       if (!visible.length) return;
@@ -400,7 +414,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     return out;
     // `version`: a category was opened or closed (closedSections changed)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sections, query, serverId, t, version]);
+  }, [sections, query, serverId, t, version, pins]);
 
   // room makers and locked rooms: the raw data of this server's voice channels, followed from here on
   useEffect(() => {
@@ -534,7 +548,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
       refreshControl={pull.control}
       onScroll={pull.onScroll}
       scrollEventThrottle={16}
-      keyExtractor={(row) => `${row.kind}-${row.id}`}
+      keyExtractor={(row) => `${row.kind}-${row.kind === "channel" && row.pinned ? "pin-" : ""}${row.id}`}
       getItemType={(row) => row.kind}
       ListHeaderComponent={header}
       ListEmptyComponent={empty}
@@ -544,7 +558,11 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
       onViewableItemsChanged={onViewable}
       viewabilityConfig={VIEWABILITY}
       renderItem={({ item }) =>
-        item.kind === "category" ? (
+        item.kind === "label" ? (
+          <AText testID="server-pinned-label" variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header" numberOfLines={1} style={{ minHeight: 36, paddingTop: 12, paddingHorizontal: 16 }}>
+            {item.title}
+          </AText>
+        ) : item.kind === "category" ? (
           <PressableRow
             highlight={palette.navHover}
             accessibilityRole="button"
@@ -594,7 +612,7 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
             </AText>
           </PressableRow>
         ) : (
-          <ChannelRowMotion id={item.id}>
+          <ChannelRowMotion id={item.pinned ? `pin-${item.id}` : item.id}>
             <ChannelItem id={item.id} serverId={serverId} rulesId={head.rules} selected={item.id === openedChannel} onMenu={setMenuFor} />
           </ChannelRowMotion>
         )

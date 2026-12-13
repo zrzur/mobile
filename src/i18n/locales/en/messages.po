@@ -11964,9 +11964,18 @@ msgstr "Pin an important message from its menu to keep it here."
 msgid "Pin message"
 msgstr "Pin message"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "Pin to top"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "Pink Headphones"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "Pinned"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "Unmute server"
 msgid "Unnamed folder"
 msgstr "Unnamed folder"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "Unpin"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "Unpin message"
@@ -19509,6 +19522,10 @@ msgstr "You can make yourself younger at any time. You can make yourself older o
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "You can no longer send messages there."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."

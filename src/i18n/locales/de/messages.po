@@ -11964,9 +11964,18 @@ msgstr "Pinne eine wichtige Nachricht über ihr Menü an, damit sie hier bleibt.
 msgid "Pin message"
 msgstr "Nachricht anpinnen"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Pin to top"
+msgstr "Oben anheften"
+
 #: src/ui/designs/packLabels.ts
 msgid "Pink Headphones"
 msgstr "Rosa Kopfhörer"
+
+#: src/ui/app/ConversationList.tsx
+#: src/ui/app/ServerPanel.tsx
+msgid "Pinned"
+msgstr "Angeheftet"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -17828,6 +17837,10 @@ msgstr "Serverstummschaltung aufheben"
 msgid "Unnamed folder"
 msgstr "Unbenannter Ordner"
 
+#: src/ui/app/ChannelMenu.tsx
+msgid "Unpin"
+msgstr "Lösen"
+
 #: src/chat/MessageSheet.tsx
 msgid "Unpin message"
 msgstr "Nachricht lösen"
@@ -19509,6 +19522,10 @@ msgstr "Du kannst dich jederzeit jünger machen. Älter machen kannst du dich nu
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
 msgstr "Du kannst dort keine Nachrichten mehr senden."
+
+#: src/ui/app/ChannelMenu.tsx
+msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
+msgstr "Du kannst bis zu {PINS_MAX} Chats und Kanäle anheften. Löse zuerst einen."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
