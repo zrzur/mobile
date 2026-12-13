@@ -6326,6 +6326,10 @@ msgstr "Dateien oder Links, die Geräten schaden wollen"
 msgid "Files sent in this channel show here."
 msgstr "Dateien aus diesem Kanal erscheinen hier."
 
+#: src/ui/search/FindsList.tsx
+msgid "Files sent in this conversation show here."
+msgstr "Dateien aus diesem Gespräch erscheinen hier."
+
 #. placeholder {0}: label(o)
 #: src/chat/interactions/CommandForm.tsx
 msgid "Fill in \"{0}\"."
@@ -8522,6 +8526,10 @@ msgstr "Links müssen mit https:// beginnen und auf eine öffentliche Website ze
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "Links aus diesem Kanal erscheinen hier."
+
+#: src/ui/search/FindsList.tsx
+msgid "Links sent in this conversation show here."
+msgstr "Links aus diesem Gespräch erscheinen hier."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Links that lead to phishing or harmful sites"
@@ -11855,6 +11863,10 @@ msgstr "Picknickring"
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "Bilder und Videos aus diesem Kanal erscheinen hier."
+
+#: src/ui/search/FindsList.tsx
+msgid "Pictures and videos sent in this conversation show here."
+msgstr "Bilder und Videos aus diesem Gespräch erscheinen hier."
 
 #: src/ui/search/PinsList.tsx
 msgid "Pin an important message from its menu to keep it here."

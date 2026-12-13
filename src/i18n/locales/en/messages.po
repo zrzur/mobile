@@ -6326,6 +6326,10 @@ msgstr "Files or links that try to harm devices"
 msgid "Files sent in this channel show here."
 msgstr "Files sent in this channel show here."
 
+#: src/ui/search/FindsList.tsx
+msgid "Files sent in this conversation show here."
+msgstr "Files sent in this conversation show here."
+
 #. placeholder {0}: label(o)
 #: src/chat/interactions/CommandForm.tsx
 msgid "Fill in \"{0}\"."
@@ -8522,6 +8526,10 @@ msgstr "Links must start with https:// and point to a public website."
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "Links sent in this channel show here."
+
+#: src/ui/search/FindsList.tsx
+msgid "Links sent in this conversation show here."
+msgstr "Links sent in this conversation show here."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Links that lead to phishing or harmful sites"
@@ -11855,6 +11863,10 @@ msgstr "Picnic Ring"
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "Pictures and videos sent in this channel show here."
+
+#: src/ui/search/FindsList.tsx
+msgid "Pictures and videos sent in this conversation show here."
+msgstr "Pictures and videos sent in this conversation show here."
 
 #: src/ui/search/PinsList.tsx
 msgid "Pin an important message from its menu to keep it here."

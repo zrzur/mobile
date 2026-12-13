@@ -6326,6 +6326,10 @@ msgstr "Fichiers ou liens qui cherchent à nuire aux appareils"
 msgid "Files sent in this channel show here."
 msgstr "Les fichiers envoyés dans ce salon apparaissent ici."
 
+#: src/ui/search/FindsList.tsx
+msgid "Files sent in this conversation show here."
+msgstr "Les fichiers envoyés dans cette conversation apparaissent ici."
+
 #. placeholder {0}: label(o)
 #: src/chat/interactions/CommandForm.tsx
 msgid "Fill in \"{0}\"."
@@ -8522,6 +8526,10 @@ msgstr "Les liens doivent commencer par https:// et mener à un site web public.
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "Les liens envoyés dans ce salon apparaissent ici."
+
+#: src/ui/search/FindsList.tsx
+msgid "Links sent in this conversation show here."
+msgstr "Les liens envoyés dans cette conversation apparaissent ici."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Links that lead to phishing or harmful sites"
@@ -11855,6 +11863,10 @@ msgstr "Anneau pique-nique"
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "Les images et vidéos envoyées dans ce salon apparaissent ici."
+
+#: src/ui/search/FindsList.tsx
+msgid "Pictures and videos sent in this conversation show here."
+msgstr "Les images et vidéos envoyées dans cette conversation apparaissent ici."
 
 #: src/ui/search/PinsList.tsx
 msgid "Pin an important message from its menu to keep it here."

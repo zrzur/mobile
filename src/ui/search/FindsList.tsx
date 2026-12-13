@@ -154,10 +154,12 @@ export function FindsList({ channelId, kind, header }: { channelId: string; kind
   const pad = kind === "media" ? 10 : 8;
   const size = Math.floor((Math.min(width, 768) - pad * 2) / columns);
 
+  // a DM, a group or Saved Notes is a conversation, not a channel
+  const talk = channel?.type === "DirectMessage" || channel?.type === "Group" || channel?.type === "SavedMessages";
   const empties: Record<FindsKind, { icon: IconName; title: string; text: string }> = {
-    media: { icon: "image", title: t`No pictures or videos yet`, text: t`Pictures and videos sent in this channel show here.` },
-    links: { icon: "link", title: t`No links yet`, text: t`Links sent in this channel show here.` },
-    files: { icon: "file-text", title: t`No files yet`, text: t`Files sent in this channel show here.` },
+    media: { icon: "image", title: t`No pictures or videos yet`, text: talk ? t`Pictures and videos sent in this conversation show here.` : t`Pictures and videos sent in this channel show here.` },
+    links: { icon: "link", title: t`No links yet`, text: talk ? t`Links sent in this conversation show here.` : t`Links sent in this channel show here.` },
+    files: { icon: "file-text", title: t`No files yet`, text: talk ? t`Files sent in this conversation show here.` : t`Files sent in this channel show here.` },
   };
   const empty =
     current.status === "loading" ? (

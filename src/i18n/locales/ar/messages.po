@@ -6326,6 +6326,10 @@ msgstr "ملفات أو روابط تحاول إلحاق الضرر بالأجه
 msgid "Files sent in this channel show here."
 msgstr "تظهر هنا الملفات المرسلة في هذه القناة."
 
+#: src/ui/search/FindsList.tsx
+msgid "Files sent in this conversation show here."
+msgstr "تظهر هنا الملفات المرسلة في هذه المحادثة."
+
 #. placeholder {0}: label(o)
 #: src/chat/interactions/CommandForm.tsx
 msgid "Fill in \"{0}\"."
@@ -8522,6 +8526,10 @@ msgstr "يجب أن تبدأ الروابط بـ https:// وأن تشير إلى
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "تظهر هنا الروابط المرسلة في هذه القناة."
+
+#: src/ui/search/FindsList.tsx
+msgid "Links sent in this conversation show here."
+msgstr "تظهر هنا الروابط المرسلة في هذه المحادثة."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Links that lead to phishing or harmful sites"
@@ -11855,6 +11863,10 @@ msgstr "حلقة النزهة"
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "تظهر هنا الصور والفيديوهات المرسلة في هذه القناة."
+
+#: src/ui/search/FindsList.tsx
+msgid "Pictures and videos sent in this conversation show here."
+msgstr "تظهر هنا الصور والفيديوهات المرسلة في هذه المحادثة."
 
 #: src/ui/search/PinsList.tsx
 msgid "Pin an important message from its menu to keep it here."

@@ -6326,6 +6326,10 @@ msgstr "Файлы или ссылки, которые пытаются навр
 msgid "Files sent in this channel show here."
 msgstr "Здесь появятся файлы, отправленные в этом канале."
 
+#: src/ui/search/FindsList.tsx
+msgid "Files sent in this conversation show here."
+msgstr "Здесь появятся файлы, отправленные в этом разговоре."
+
 #. placeholder {0}: label(o)
 #: src/chat/interactions/CommandForm.tsx
 msgid "Fill in \"{0}\"."
@@ -8522,6 +8526,10 @@ msgstr "Ссылки должны начинаться с https:// и вести
 #: src/ui/search/FindsList.tsx
 msgid "Links sent in this channel show here."
 msgstr "Здесь появятся ссылки, отправленные в этом канале."
+
+#: src/ui/search/FindsList.tsx
+msgid "Links sent in this conversation show here."
+msgstr "Здесь появятся ссылки, отправленные в этом разговоре."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Links that lead to phishing or harmful sites"
@@ -11855,6 +11863,10 @@ msgstr "Кольцо для пикника"
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "Здесь появятся картинки и видео, отправленные в этом канале."
+
+#: src/ui/search/FindsList.tsx
+msgid "Pictures and videos sent in this conversation show here."
+msgstr "Здесь появятся картинки и видео, отправленные в этом разговоре."
 
 #: src/ui/search/PinsList.tsx
 msgid "Pin an important message from its menu to keep it here."
