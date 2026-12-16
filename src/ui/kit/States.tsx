@@ -13,7 +13,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, I18nManager, Pressable, Text, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -100,7 +100,9 @@ export function NoteBox({
               style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
             >
               <AText variant="caption" color={palette.muted}>
-                {(open ? "▾ " : "▸ ") + t`Details`}
+                {/* the marker leads the word and a closed one points along the reading
+                    direction; the RLM keeps it on the right in right-to-left */}
+                {(I18nManager.isRTL ? "\u200F" : "") + (open ? "▾ " : I18nManager.isRTL ? "◂ " : "▸ ") + t`Details`}
               </AText>
             </Pressable>
             {open ? (
