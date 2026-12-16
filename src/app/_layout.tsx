@@ -21,6 +21,7 @@ import { SystemAppearance } from "@/ui/SystemAppearance";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { loadHapticsPref } from "@/ui/kit/haptics";
 import { coreSelfCheck, coreVersion } from "@/lib/rustCore";
+import { notifyCases, notifyParity } from "@/notifications/decide";
 import { FADE_DURATION } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useBrowserTheme } from "@/ui/kit/openLink";
@@ -30,6 +31,17 @@ import { installNavGuard } from "@/ui/kit/navGuard";
 if (__DEV__) {
   const failures = coreSelfCheck();
   if (failures) console.log(failures.length ? `[core] self-check failed: ${failures.join("; ")}` : `[core] ${coreVersion()} self-check ok`);
+  // the core and the TypeScript rules give the same notification answers (after start: ~1 s)
+  setTimeout(() => {
+    const started = Date.now();
+    const mismatches = notifyParity();
+    if (mismatches)
+      console.log(
+        mismatches.length
+          ? `[core] notifications differ in ${mismatches.length} of ${notifyCases().length} cases, first: ${JSON.stringify(mismatches[0])}`
+          : `[core] notifications agree in ${notifyCases().length} cases (${Date.now() - started} ms)`,
+      );
+  }, 5000);
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});

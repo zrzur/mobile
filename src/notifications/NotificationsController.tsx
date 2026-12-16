@@ -30,7 +30,8 @@ import { attachShield, isRequestNow, isSpamNow, useShieldTick } from "@/ui/shiel
 
 import { badgeCount } from "./badge";
 import { ANDROID_CHANNELS, messageBody, messageTitle } from "./content";
-import { type ChannelType, effectiveSuppress, mentionsForNotification, shouldNotify } from "./levels";
+import { decideNotify } from "./decide";
+import { type ChannelType, effectiveSuppress, mentionsForNotification } from "./levels";
 import { pushTarget } from "./links";
 import { setInsideApp, takeLink } from "./pending";
 import { appPresence } from "./presence";
@@ -211,7 +212,8 @@ export function NotificationsController() {
       suppressEveryone: serverId ? effectiveSuppress(options.suppress_everyone[channel.id], options.suppress_everyone[serverId]) : false,
       suppressRoles: serverId ? effectiveSuppress(options.suppress_roles[channel.id], options.suppress_roles[serverId]) : false,
     });
-    const notify = shouldNotify({
+    // the shared Rust core decides when this build has it (same rules as levels.shouldNotify)
+    const notify = decideNotify({
       selfId: us?.id,
       authorId: message.authorId,
       authorBlocked: message.author?.relationship === "Blocked",
