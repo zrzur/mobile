@@ -126,8 +126,6 @@ function useLobbySnapshot(server: Server | undefined) {
 
 type Snap = NonNullable<ReturnType<typeof useLobbySnapshot>>;
 
-/** The tick on a done step: the web's fixed dark ink on the success fill */
-const DARK_INK = "#0A0B12";
 
 /**
  * No banner picture: one flat deep raspberry from the accent (Maher
@@ -387,8 +385,9 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 }}
                 style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 12, marginHorizontal: -8, borderRadius: radii.md, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
-                <View style={{ width: 22, height: 22, borderRadius: radii.full, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent", alignItems: "center", justifyContent: "center" }}>
-                  {step.done ? <Icon name="check" size="sm" color={DARK_INK} /> : null}
+                {/* a small dot, never a check mark (design rules): done = online colour, to do = a ring */}
+                <View style={{ width: 22, alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 10, height: 10, borderRadius: radii.full, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent" }} />
                 </View>
                 <AText variant="bodyTight" weight={step.done ? "medium" : "semibold"} color={step.done ? ink.muted : ink.fg} style={{ flex: 1, textDecorationLine: step.done ? "line-through" : "none" }}>
                   {stepLabel(step.id, step.channel?.name)}

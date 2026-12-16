@@ -430,7 +430,7 @@ function DesignTile({
             backgroundColor: palette.accent,
           }}
         >
-          <Icon name="check" size="xs" color={palette.onAccent} />
+          <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: palette.onAccent }} />
           <AText variant="microLoose" weight="bold" color={palette.onAccent}>
             {t`You wear this`}
           </AText>

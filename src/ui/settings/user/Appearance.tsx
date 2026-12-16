@@ -7,7 +7,6 @@ import { ACCENTS, type Preset, PRESETS, type PresetId, type ThemeMode, presetByI
 import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
-import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { useHapticsSetting } from "@/ui/kit/haptics";
@@ -123,9 +122,7 @@ export function AppearancePage() {
                     style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}
                   >
                     <View style={{ width: 36, height: 36, borderRadius: radius.full, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: on ? c : "transparent" }}>
-                      <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: c, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: palette.borderSoft }}>
-                        {on ? <Icon name="check" size="md" color={palette.onAccent} /> : null}
-                      </View>
+                      <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: c, borderWidth: 1, borderColor: palette.borderSoft }} />
                     </View>
                   </Pressable>
                 );
@@ -227,7 +224,8 @@ export function AppearancePage() {
 /**
  * One theme tile (web ThemeTile): a tiny window drawn from the preset's own
  * palette (rail, sidebar with the accent bar, chat with a composer), then
- * the name with the accent dots, or a check when it is in use.
+ * the name with the accent dots; the one in use has the accent border
+ * (design rules: selection is a border, never a check mark).
  */
 function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset; name: string; description: string; on: boolean; onPress: () => void }) {
   const { palette } = useTheme();
@@ -272,17 +270,11 @@ function ThemeTile({ preset, name, description, on, onPress }: { preset: Preset;
         <AText variant="smallLoose" weight="medium" color={on ? palette.fg : palette.fg2} style={{ flex: 1 }} numberOfLines={1}>
           {name}
         </AText>
-        {on ? (
-          <View style={{ width: 16, height: 16, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.accent }}>
-            <Icon name="check" size="xs" color={palette.onAccent} />
-          </View>
-        ) : (
-          <View style={{ flexDirection: "row", gap: 4 }}>
-            {[preset.accent, ...preset.dots].map((c, i) => (
-              <View key={i} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: c }} />
-            ))}
-          </View>
-        )}
+        <View style={{ flexDirection: "row", gap: 4 }}>
+          {[preset.accent, ...preset.dots].map((c, i) => (
+            <View key={i} style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: c }} />
+          ))}
+        </View>
       </View>
     </Pressable>
   );

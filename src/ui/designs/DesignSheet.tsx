@@ -284,7 +284,7 @@ function SheetBody({
             marginTop: -6,
           }}
         >
-          <Icon name="check" size="sm" color={palette.onlineText} />
+          <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
           <AText variant="small" color={palette.muted} style={{ flex: 1 }}>
             {t`You're wearing this. Everyone sees it on your profile.`}
           </AText>
