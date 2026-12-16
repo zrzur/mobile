@@ -4574,6 +4574,10 @@ msgstr "版权"
 msgid "Copyright or trademark"
 msgstr "版权或商标"
 
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Core version:"
+msgstr "核心版本："
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Corner radius"
 msgstr "圆角半径"

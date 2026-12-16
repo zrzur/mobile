@@ -15,6 +15,7 @@ import { Icon } from "@/ui/Icon";
 import { openExternal } from "@/ui/kit/openLink";
 import { PressableRow } from "@/ui/kit/Press";
 import { Logo } from "@/ui/Logo";
+import { coreVersion } from "@/lib/rustCore";
 
 import { ListCategory, ListRow } from "./server/controls";
 import { useBillingShown } from "./user/billing";
@@ -49,6 +50,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const { signOut } = useAuth();
   const client = useClient();
   const version = Constants.expoConfig?.version ?? "";
+  // the shared Rust core (proposal 0046); null in builds without it
+  const core = useMemo(() => coreVersion(), []);
 
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
   const me = useFields(self, (u) => ({ name: u.displayName ?? u.username, url: u.avatarURL, presence: u.presence }));
@@ -184,6 +187,16 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
             </View>
           ) : null}
         </View>
+        {core ? (
+          <AText variant="caption" weight="medium" color={palette.fg2} selectable>
+            <AText variant="caption" weight="bold" color={palette.fg2}>
+              {t`Core version:`}
+            </AText>{" "}
+            <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="core-version">
+              {core}
+            </AText>
+          </AText>
+        ) : null}
         {server ? (
           <Pressable accessibilityRole="link" testID="server-source-link" hitSlop={{ top: 6, bottom: 6 }} onPress={() => link(server.sourceUrl)} style={{ alignSelf: "flex-start" }}>
             <AText variant="caption" weight="medium" color={palette.fg2}>

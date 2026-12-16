@@ -20,10 +20,17 @@ import { needsRedirect, redirectReady } from "@/auth/redirect";
 import { SystemAppearance } from "@/ui/SystemAppearance";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
 import { loadHapticsPref } from "@/ui/kit/haptics";
+import { coreSelfCheck, coreVersion } from "@/lib/rustCore";
 import { FADE_DURATION } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useBrowserTheme } from "@/ui/kit/openLink";
 import { installNavGuard } from "@/ui/kit/navGuard";
+
+// development builds: prove the Rust core answers across the bridge (proposal 0046)
+if (__DEV__) {
+  const failures = coreSelfCheck();
+  if (failures) console.log(failures.length ? `[core] self-check failed: ${failures.join("; ")}` : `[core] ${coreVersion()} self-check ok`);
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 void loadHapticsPref();

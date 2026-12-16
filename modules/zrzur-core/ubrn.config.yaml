@@ -1,0 +1,16 @@
+# uniffi-bindgen-react-native: builds the Rust core for the phone and writes the
+# turbo-module glue (C++, Java/Kotlin, Objective-C, TypeScript) next to this file.
+#
+# The core lives in the native workspace (crates/zrzur-ffi). Locally it is the
+# worktree beside this one; ZRZUR_NATIVE_DIR is not read by ubrn, so the path
+# below is the one to change on another machine (see README.md here).
+rust:
+  directory: ../../../native-ffi-rn
+  manifestPath: crates/zrzur-ffi/Cargo.toml
+android:
+  # arm64 phones and the x86_64 emulator; 32-bit phones later if needed
+  targets:
+    - arm64-v8a
+    - x86_64
+  apiLevel: 24
+  useSharedLibrary: true

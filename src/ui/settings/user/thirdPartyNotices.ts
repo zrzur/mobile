@@ -31,6 +31,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "@shopify/flash-list", license: "MIT" },
   { name: "@solid-primitives/map", license: "MIT" },
   { name: "@solid-primitives/set", license: "MIT" },
+  { name: "@ubjs/core", license: "MPL-2.0" },
   { name: "@zrzur/sdk", license: "MIT" },
   { name: "expo", license: "MIT" },
   { name: "expo-asset", license: "MIT" },
@@ -80,6 +81,8 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "react-native-worklets", license: "MIT" },
   { name: "solid-js", license: "MIT" },
   { name: "tailwindcss", license: "MIT" },
+  { name: "uniffi-bindgen-react-native", license: "MPL-2.0" },
+  { name: "zrzur-core", license: "AGPL-3.0-only" },
 ];
 
 /**

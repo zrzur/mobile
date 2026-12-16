@@ -4574,6 +4574,10 @@ msgstr "Авторское право"
 msgid "Copyright or trademark"
 msgstr "Авторское право или товарный знак"
 
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Core version:"
+msgstr "Версия ядра:"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Corner radius"
 msgstr "Радиус углов"

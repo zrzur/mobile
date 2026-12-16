@@ -24,6 +24,7 @@
     "@shopify/flash-list": "2.3.2",
     "@solid-primitives/map": "^0.7.4",
     "@solid-primitives/set": "^0.7.4",
+    "@ubjs/core": "0.31.0-8",
     "@zrzur/sdk": "^2.4.0",
     "expo": "~58.0.26",
     "expo-asset": "~58.0.21",
@@ -72,7 +73,9 @@
     "react-native-webview": "14.0.1",
     "react-native-worklets": "0.13.0",
     "solid-js": "^1.9.20",
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.17",
+    "uniffi-bindgen-react-native": "0.31.0-8",
+    "zrzur-core": "file:modules/zrzur-core"
   },
   "devDependencies": {
     "@lingui/babel-plugin-lingui-macro": "^6.12.0",

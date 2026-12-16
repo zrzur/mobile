@@ -4574,6 +4574,10 @@ msgstr "حقوق النشر"
 msgid "Copyright or trademark"
 msgstr "حقوق النشر أو العلامة التجارية"
 
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Core version:"
+msgstr "إصدار النواة:"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Corner radius"
 msgstr "استدارة الزوايا"

@@ -4574,6 +4574,10 @@ msgstr "Copyright"
 msgid "Copyright or trademark"
 msgstr "Copyright or trademark"
 
+#: src/ui/settings/UserSettingsList.tsx
+msgid "Core version:"
+msgstr "Core version:"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Corner radius"
 msgstr "Corner radius"
