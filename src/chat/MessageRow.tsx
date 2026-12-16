@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import type { Message } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -148,12 +149,12 @@ function Reactions({ message, selfId, serverId, onAdd }: { message: Message; sel
               // add: a tick; remove: a light tap
               if (r.mine) {
                 haptics.light();
-                void message.unreact(r.emoji);
+                settleReaction(message.unreact(r.emoji));
               } else {
                 haptics.selection();
                 // your own reaction gives a little bounce (web bounceEmoji)
                 setBounce((b) => ({ ...b, [r.emoji]: (b[r.emoji] ?? 0) + 1 }));
-                void message.react(r.emoji);
+                settleReaction(message.react(r.emoji));
               }
             }}
             style={({ pressed }) => ({

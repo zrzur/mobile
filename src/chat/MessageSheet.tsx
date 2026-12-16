@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import type { Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
@@ -238,7 +239,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
     manageRows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
   if (canEndThisPoll(message)) manageRows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
   if (canManage && (message.reactions?.size ?? 0) > 0)
-    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => void message.clearReactions()), danger: true });
+    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => settleReaction(message.clearReactions(), (err) => toast(describeError(err)))), danger: true });
   if (!own && !message.systemMessage)
     reportRows.push({
       id: "report",
@@ -296,7 +297,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
                 accessibilityLabel={emoji}
                 onPress={close(() => {
                   haptics.selection();
-                  void message.react(emoji);
+                  settleReaction(message.react(emoji));
                 })}
                 style={({ pressed }) => ({
                   width: 44,

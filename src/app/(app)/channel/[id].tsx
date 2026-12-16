@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
@@ -753,7 +754,7 @@ export default function ChannelScreen() {
           onPick={(entry) => {
             const target = reactTo;
             setReactTo(null);
-            if (target) void target.react(entryReaction(entry));
+            if (target) settleReaction(target.react(entryReaction(entry)));
           }}
         />
         {remind ? <RemindSheet message={remind} onClose={() => setRemind(null)} onToast={showToast} /> : null}

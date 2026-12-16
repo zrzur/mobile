@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
@@ -349,7 +350,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
         onPick={(entry) => {
           const target = reactTo;
           setReactTo(null);
-          if (target) void target.react(entryReaction(entry));
+          if (target) settleReaction(target.react(entryReaction(entry)));
         }}
       />
       </PaneWidthProvider>

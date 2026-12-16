@@ -1,3 +1,5 @@
+import type { I18n } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useEffect, useRef, useState } from "react";
@@ -287,7 +289,7 @@ export function RoomControlsSheet({
         />
         <Note size={13}>{t`The people you let in can join and see the room while it is locked or hidden.`}</Note>
         {(fields?.found ?? []).map(({ id, state }) => (
-          <Person key={id} testID={`room-found-${id}`} name={nameOf(id)} tags={foundTag(state, t)}>
+          <Person key={id} testID={`room-found-${id}`} name={nameOf(id)} tags={foundTag(state, i18n)}>
             {canLetIn(state) ? (
               <PillButton
                 tone="primary"
@@ -332,19 +334,25 @@ export function RoomControlsSheet({
   );
 }
 
-/** What a person found by the search is, seen from this room (web FoundNote) */
-function foundTag(state: FoundState, t: ReturnType<typeof useLingui>["t"]): string[] {
+/**
+ * What a person found by the search is, seen from this room (web FoundNote).
+ * Outside a component `t` is not rewritten by the macro: message
+ * descriptors and `i18n._` keep the strings translated and extracted.
+ */
+function foundTag(state: FoundState, i18n: I18n): string[] {
   switch (state.kind) {
     case "owner":
-      return [t`Owner`];
+      return [i18n._(msg`Owner`)];
     case "here":
-      return [t`In the room`];
+      return [i18n._(msg`In the room`)];
     case "letIn":
-      return [t`Can join`];
+      return [i18n._(msg`Can join`)];
     case "removed":
-      return [t`Removed`];
-    case "elsewhere":
-      return state.room ? [t`In ${state.room}`] : [];
+      return [i18n._(msg`Removed`)];
+    case "elsewhere": {
+      const room = state.room;
+      return room ? [i18n._(msg`In ${room}`)] : [];
+    }
     default:
       return [];
   }

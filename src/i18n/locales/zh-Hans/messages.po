@@ -3055,6 +3055,10 @@ msgstr "篝火"
 msgid "Campfire Night"
 msgstr "篝火之夜"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Can join"
+msgstr "可加入"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Can manage or moderate"
 msgstr "可以管理或审核"
@@ -7792,6 +7796,10 @@ msgstr "法律声明"
 msgctxt "search filter"
 msgid "In"
 msgstr "在"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "In {room}"
+msgstr "在 {room}"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "in {server} since {joined}"
@@ -13260,6 +13268,7 @@ msgid "Remove: {0}"
 msgstr "移除:{0}"
 
 #: src/ui/settings/user/profile-badges.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Removed"
 msgstr "已移除"
 

@@ -3055,6 +3055,10 @@ msgstr "Lagerfeuer"
 msgid "Campfire Night"
 msgstr "Lagerfeuernacht"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Can join"
+msgstr "Darf beitreten"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Can manage or moderate"
 msgstr "Kann verwalten oder moderieren"
@@ -7792,6 +7796,10 @@ msgstr "Impressum"
 msgctxt "search filter"
 msgid "In"
 msgstr "In"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "In {room}"
+msgstr "In {room}"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "in {server} since {joined}"
@@ -13260,6 +13268,7 @@ msgid "Remove: {0}"
 msgstr "Entfernen: {0}"
 
 #: src/ui/settings/user/profile-badges.tsx
+#: src/voice/ui/RoomControlsSheet.tsx
 msgid "Removed"
 msgstr "Entfernt"
 
