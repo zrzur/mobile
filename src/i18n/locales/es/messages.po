@@ -11442,6 +11442,10 @@ msgstr "Abierto durante"
 msgid "Open for {0}"
 msgstr "Abierto durante {0}"
 
+#: src/chat/rich/Embed.tsx
+msgid "Open image"
+msgstr "Abrir imagen"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
 msgstr "Abrir en la app de autenticación"
@@ -14348,6 +14352,10 @@ msgstr "Secciones"
 #: src/ui/settings/user/Account.tsx
 msgid "Security"
 msgstr "Seguridad"
+
+#: src/auth/Captcha.tsx
+msgid "Security check"
+msgstr "Verificación de seguridad"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Security issue (private)"

@@ -11442,6 +11442,10 @@ msgstr "开放时长"
 msgid "Open for {0}"
 msgstr "开放 {0}"
 
+#: src/chat/rich/Embed.tsx
+msgid "Open image"
+msgstr "打开图片"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
 msgstr "在验证器应用中打开"
@@ -14348,6 +14352,10 @@ msgstr "板块"
 #: src/ui/settings/user/Account.tsx
 msgid "Security"
 msgstr "安全"
+
+#: src/auth/Captcha.tsx
+msgid "Security check"
+msgstr "安全验证"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Security issue (private)"

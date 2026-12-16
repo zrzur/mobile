@@ -11442,6 +11442,10 @@ msgstr "مفتوح لمدة"
 msgid "Open for {0}"
 msgstr "مفتوح لمدة {0}"
 
+#: src/chat/rich/Embed.tsx
+msgid "Open image"
+msgstr "فتح الصورة"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Open in authenticator app"
 msgstr "فتح في تطبيق المصادقة"
@@ -14348,6 +14352,10 @@ msgstr "الأقسام"
 #: src/ui/settings/user/Account.tsx
 msgid "Security"
 msgstr "الأمان"
+
+#: src/auth/Captcha.tsx
+msgid "Security check"
+msgstr "التحقق الأمني"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Security issue (private)"

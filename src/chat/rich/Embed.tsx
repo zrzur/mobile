@@ -32,7 +32,7 @@ function SmallIcon({ uri, size }: { uri: string; size: number }) {
   return (
     <Image
       source={{ uri }}
-      style={{ width: size, height: size, borderRadius: size === 20 ? 10 : 0 }}
+      style={{ width: size, height: size, borderRadius: size === 20 ? radius.full : radius.xs }}
       contentFit="cover"
       cachePolicy="memory-disk"
       recyclingKey={uri}
@@ -88,7 +88,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
   onLongPress,
 }: { embed: WebsiteEmbed | TextEmbed; room: number } & EmbedActions) {
   const { palette } = useTheme();
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const rich = embed.type === "Text" ? (embed as TextEmbed) : undefined;
   const site = embed.type === "Website" ? (embed as WebsiteEmbed) : undefined;
   const dir = cardDirection([embed.title, ...(rich?.fields ?? []).map((f) => f.name), rich?.footer?.text, embed.description]);
@@ -126,7 +126,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
           {rich?.media ? <FileMedia file={rich.media} room={contentWidth} onOpenLink={onOpenLink} onOpenImage={openImage} onLongPress={onLongPress} /> : null}
   
           {rich?.proxiedImageURL ? (
-            <Pressable accessibilityRole="imagebutton" onPress={() => openImage({ url: rich.imageUrl ?? rich.proxiedImageURL! })} onLongPress={onLongPress} delayLongPress={300}>
+            <Pressable accessibilityRole="imagebutton" accessibilityLabel={rich.title || t`Open image`} onPress={() => openImage({ url: rich.imageUrl ?? rich.proxiedImageURL! })} onLongPress={onLongPress} delayLongPress={300}>
               <FreeImage uri={rich.proxiedImageURL} maxWidth={contentWidth} />
             </Pressable>
           ) : null}

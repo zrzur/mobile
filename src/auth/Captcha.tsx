@@ -20,7 +20,7 @@ export const Captcha = forwardRef<
   CaptchaHandle,
   { siteKey: string; onToken: (token: string | null) => void; onError: () => void }
 >(function Captcha({ siteKey, onToken, onError }, ref) {
-  const { i18n } = useLingui();
+  const { t, i18n } = useLingui();
   const web = useRef<WebView>(null);
   // like the web: invisible unless Cloudflare needs a tap
   const [interactive, setInteractive] = useState(false);
@@ -33,7 +33,7 @@ export const Captcha = forwardRef<
   }));
 
   return (
-    <View style={{ height: interactive ? 72 : 1, overflow: "hidden", borderRadius: radius.md }} accessibilityLabel="captcha">
+    <View style={{ height: interactive ? 72 : 1, overflow: "hidden", borderRadius: radius.md }} accessibilityLabel={t`Security check`}>
       <Web
         ref={web}
         source={{ html: captchaPage(siteKey, i18n.locale), baseUrl: CAPTCHA_ORIGIN }}

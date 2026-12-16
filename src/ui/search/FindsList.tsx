@@ -71,7 +71,7 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
         {item.video ? (
           <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: 40, height: 40, borderRadius: radius.full, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
-              <Icon name="play" size="xl" color="#FFFFFF" />
+              <Icon name="play" size="xl" color={palette.onOverlay} />
             </View>
           </View>
         ) : null}
