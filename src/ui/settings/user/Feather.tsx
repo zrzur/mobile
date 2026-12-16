@@ -240,13 +240,12 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
                 accessibilityState={{ checked: on }}
                 onPress={() => setTarget(server.id)}
                 testID={`feather-place-server-${server.id}`}
-                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: radius.row, backgroundColor: on ? palette.navSelected : "transparent" }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: radius.row, borderWidth: 1, borderColor: on ? palette.accent : "transparent", backgroundColor: on ? palette.navSelected : "transparent" }}
               >
                 <Avatar url={server.iconURL} name={server.name} size={28} square />
                 <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                   {server.name}
                 </AText>
-                {on ? <Icon name="check" size="md" color={palette.accentText} /> : null}
               </Pressable>
             );
           })

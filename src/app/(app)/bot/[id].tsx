@@ -228,7 +228,6 @@ function AddBot() {
                     <AText autoDir variant="bodyTight" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                       {p.name}
                     </AText>
-                    {chosen === p.id ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
                   </Pressable>
                 ))}
               </View>

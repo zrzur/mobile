@@ -349,7 +349,6 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                 <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
                   {label[p]}
                 </AText>
-                {me?.presence === p ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
               </Pressable>
             ))
           : null}

@@ -167,9 +167,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                   const on = colour.toUpperCase() === c;
                   return (
                     <Pressable key={c} accessibilityRole="radio" accessibilityLabel={c} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => setColour(c)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent", alignItems: "center", justifyContent: "center" }}>
-                        {on ? <Icon name="check" size="md" color={palette.knob} /> : null}
-                      </View>
+                      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent" }} />
                     </Pressable>
                   );
                 })}
