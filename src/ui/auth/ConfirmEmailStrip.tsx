@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Pressable, View } from "react-native";
@@ -98,7 +99,7 @@ function ConfirmEmailStrip() {
       <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 240, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Icon name="envelope" size="lg" color={palette.warningText} />
         <AText variant="small" color={palette.fg} style={{ flex: 1 }}>
-          {left.unit === "days" ? t`Confirm your email within ${left.count} days to keep this account.` : t`Confirm your email within ${left.count} hours to keep this account.`}
+          {left.unit === "days" ? t`Confirm your email within ${plural(left.count, { one: "# day", other: "# days" })} to keep this account.` : t`Confirm your email within ${plural(left.count, { one: "# hour", other: "# hours" })} to keep this account.`}
         </AText>
       </View>
       <View style={{ flexDirection: "row", gap: 16, marginStart: "auto" }}>

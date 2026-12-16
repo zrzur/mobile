@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
@@ -440,12 +441,11 @@ function LiveMark() {
  * facts ending in its source, View, then its rows.
  */
 function ServicePanel({ connection }: { connection: Connection }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const ink = useInk();
   const [all, setAll] = useState(false);
   const [copied, setCopied] = useState(false);
-  const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
   const service = connection.service;
   const name = SERVICE_NAMES[service] ?? service;
   const url = serviceUrl(service, connection.profile_url);
@@ -491,7 +491,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
 
   const facts =
     service === "github"
-      ? [connection.followers !== undefined ? t`${number(connection.followers)} followers` : "", connection.public_repos !== undefined ? t`${number(connection.public_repos)} repositories` : "", t`From GitHub`]
+      ? [connection.followers !== undefined ? t`${plural(connection.followers, { one: "# follower", other: "# followers" })}` : "", connection.public_repos !== undefined ? t`${plural(connection.public_repos, { one: "# repository", other: "# repositories" })}` : "", t`From GitHub`]
       : service === "twitch"
         ? [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`]
         : // Spotify, Xbox, PlayStation, Bluesky: the name and where it is from (web ServiceHead)
@@ -551,7 +551,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
               }
               name={r.name}
               href={serviceUrl("github", r.url)}
-              end={[r.language, t`${number(r.stars)} stars`].filter(Boolean).join(" · ")}
+              end={[r.language, t`${plural(r.stars, { one: "# star", other: "# stars" })}`].filter(Boolean).join(" · ")}
             />
           ))}
         </View>

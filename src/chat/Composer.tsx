@@ -932,7 +932,10 @@ export function Composer({
         setError(t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`);
       } else {
         const rejectedFiles = tooLarge;
-        setError(t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`);
+        setError(t`${plural(rejectedFiles.length, {
+            one: `# file is larger than ${maxSizeFormatted} and was not added. Make it smaller or share a link to it instead.`,
+            other: `# files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`,
+          })}`);
       }
     } else setError(null);
     setFiles((list) => [...list, ...ok.filter((x) => !list.some((y) => y.uri === x.uri)).map((f) => ({ ...f, id: `${f.uri}#${Math.random().toString(36).slice(2)}` }))]);

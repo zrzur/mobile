@@ -1,7 +1,8 @@
-jest.mock("@/ui/kit/haptics", () => ({ haptics: { error: jest.fn() } }));
+import { haptics } from "@/ui/kit/haptics";
 
 import { settleReaction } from "../settle";
-import { haptics } from "@/ui/kit/haptics";
+
+jest.mock("@/ui/kit/haptics", () => ({ haptics: { error: jest.fn() } }));
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
 

@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import * as DocumentPicker from "expo-document-picker";
 import { useMemo, useState } from "react";
@@ -51,7 +52,7 @@ function useProblemText() {
       case "fill":
         return t`Fill in "${label}".`;
       case "short":
-        return t`"${label}" needs at least ${p.min} characters.`;
+        return t`"${label}" needs at least ${plural(p.min, { one: "# character", other: "# characters" })}.`;
       case "choose":
         return t`Choose an option for "${label}".`;
       case "atLeast": {

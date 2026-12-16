@@ -23,8 +23,8 @@ msgstr "سيتوقف \"{deletingName}\" عن تصفية الرسائل فورً�
 
 #. placeholder {0}: p.min
 #: src/chat/interactions/InteractionModal.tsx
-msgid "\"{label}\" needs at least {0} characters."
-msgstr "يحتاج «{label}» إلى {0} حرفاً على الأقل."
+msgid "\"{label}\" needs at least {0, plural, one {# character} other {# characters}}."
+msgstr "يحتاج «{label}» إلى {0, plural, one {حرف واحد} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأقل."
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "\"{name}\" is not a type of file this form accepts."
@@ -94,6 +94,16 @@ msgstr "{0, plural, =0 {ليس في أي سيرفر بعد} one {في سيرفر
 msgid "{0, plural, one {# design} other {# designs}}"
 msgstr "{0, plural, zero {لا تصاميم} one {تصميم واحد} two {تصميمان} few {# تصاميم} many {# تصميمًا} other {# تصميم}}"
 
+#. placeholder {0}: rejectedFiles.length
+#: src/chat/Composer.tsx
+msgid "{0, plural, one {# file is larger than {maxSizeFormatted} and was not added. Make it smaller or share a link to it instead.} other {# files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead.}}"
+msgstr "{0, plural, one {ملف واحد أكبر من {maxSizeFormatted} ولم يُضف. صغّر حجمه أو شارك رابطًا إليه بدلًا من ذلك.} two {ملفان أكبر من {maxSizeFormatted} ولم يُضافا. صغّر حجمهما أو شارك روابط إليهما بدلًا من ذلك.} few {# ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك.} many {# ملفًا أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك.} other {# ملف أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك.}}"
+
+#. placeholder {0}: connection.followers
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# follower} other {# followers}}"
+msgstr "{0, plural, zero {لا متابعين} one {متابع واحد} two {متابعان} few {# متابعين} many {# متابعًا} other {# متابع}}"
+
 #. placeholder {0}: Number(count)
 #. placeholder {0}: f.members
 #. placeholder {0}: item.count
@@ -135,6 +145,11 @@ msgstr "{0, plural, zero {لم يستخدم أحد هذا التصميم.} one {
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
 
+#. placeholder {0}: connection.public_repos
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# repository} other {# repositories}}"
+msgstr "{0, plural, zero {لا مستودعات} one {مستودع واحد} two {مستودعان} few {# مستودعات} many {# مستودعًا} other {# مستودع}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -151,6 +166,11 @@ msgstr "{0, plural, zero {لا رسائل مجدولة} one {رسالة مجدو
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
 msgstr "{0, plural, zero {لا مقاعد متاحة} one {مقعد واحد متاح} two {مقعدان متاحان} few {# مقاعد متاحة} many {# مقعدًا متاحًا} other {# مقعد متاح}}"
+
+#. placeholder {0}: r.stars
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# star} other {# stars}}"
+msgstr "{0, plural, zero {لا نجوم} one {نجمة واحدة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}"
 
 #. placeholder {0}: answer.count ?? 0
 #. placeholder {0}: message.total
@@ -197,16 +217,6 @@ msgstr "مجموعة {0}"
 #: src/ui/settings/user/Voice.tsx
 msgid "{0} dB"
 msgstr "{0} ديسيبل"
-
-#. placeholder {0}: rejectedFiles.length
-#: src/chat/Composer.tsx
-msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
-msgstr "{0} ملفات أكبر من {maxSizeFormatted} ولم تُضف. صغّر حجمها أو شارك روابط إليها بدلًا من ذلك."
-
-#. placeholder {0}: number(connection.followers)
-#: src/ui/profile/ProfileSections.tsx
-msgid "{0} followers"
-msgstr "المتابعون: {0}"
 
 #. placeholder {0}: number(account.game_count ?? 0)
 #. placeholder {0}: number(games.game_count ?? 0)
@@ -321,14 +331,7 @@ msgstr "المستودعات العامة: {0}"
 msgid "{0} recent achievements"
 msgstr "{0} إنجازًا حديثًا"
 
-#. placeholder {0}: number(connection.public_repos)
-#: src/ui/profile/ProfileSections.tsx
-msgid "{0} repositories"
-msgstr "المستودعات: {0}"
-
-#. placeholder {0}: number(r.stars)
 #. placeholder {0}: number(repo.stars)
-#: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
 msgstr "النجوم: {0}"
@@ -344,10 +347,10 @@ msgid "{0} Wings, {length}"
 msgstr "{0} أجنحة، {length}"
 
 #. placeholder {0}: longDay(key)
-#. placeholder {1}: String(list.length)
+#. placeholder {1}: list.length
 #: src/ui/events/EventCalendar.tsx
-msgid "{0}, {1} events"
-msgstr "{0}، {1} فعاليات"
+msgid "{0}, {1, plural, one {# event} other {# events}}"
+msgstr "{0}، {1, plural, one {فعالية واحدة} two {فعاليتان} few {# فعاليات} many {# فعالية} other {# فعالية}}"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{average} a day on average"
@@ -477,13 +480,13 @@ msgstr "{n, plural, zero {# أيام} one {يوم واحد} two {يومان} few
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, zero {بلا أشخاص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "{n, plural, one {# user} other {# users}}"
+msgstr "{n, plural, one {مستخدم واحد} two {مستخدمان} few {# مستخدمين} many {# مستخدمًا} other {# مستخدم}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, zero {آخر # رسالة} one {آخر رسالة} two {آخر رسالتين} few {آخر # رسائل} many {آخر # رسالة} other {آخر # رسالة}}"
-
-#: src/ui/settings/channel/ChannelOverview.tsx
-msgid "{n} users"
-msgstr "{n} مستخدمين"
 
 #: src/notifications/content.ts
 msgid "{name} accepted your friend request"
@@ -4256,13 +4259,13 @@ msgstr "الأيام المتبقية للتأكيد: {0}"
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
-msgid "Confirm your email within {0} days to keep this account."
-msgstr "أكّد بريدك الإلكتروني خلال {0} أيام لتحتفظ بهذا الحساب."
+msgid "Confirm your email within {0, plural, one {# day} other {# days}} to keep this account."
+msgstr "أكّد بريدك الإلكتروني خلال {0, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} لتحتفظ بهذا الحساب."
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
-msgid "Confirm your email within {0} hours to keep this account."
-msgstr "أكّد بريدك الإلكتروني خلال {0} ساعة لتحتفظ بهذا الحساب."
+msgid "Confirm your email within {0, plural, one {# hour} other {# hours}} to keep this account."
+msgstr "أكّد بريدك الإلكتروني خلال {0, plural, one {ساعة واحدة} two {ساعتين} few {# ساعات} many {# ساعة} other {# ساعة}} لتحتفظ بهذا الحساب."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Confirmed"

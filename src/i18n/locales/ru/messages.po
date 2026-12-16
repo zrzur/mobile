@@ -23,8 +23,8 @@ msgstr "«{deletingName}» сразу перестанет фильтроват�
 
 #. placeholder {0}: p.min
 #: src/chat/interactions/InteractionModal.tsx
-msgid "\"{label}\" needs at least {0} characters."
-msgstr "Для поля «{label}» нужно не менее {0} символов."
+msgid "\"{label}\" needs at least {0, plural, one {# character} other {# characters}}."
+msgstr "Для поля «{label}» нужно не менее {0, plural, one {# символа} few {# символов} many {# символов} other {# символа}}."
 
 #: src/chat/interactions/InteractionModal.tsx
 msgid "\"{name}\" is not a type of file this form accepts."
@@ -94,6 +94,16 @@ msgstr "{0, plural, =0 {Пока ни на одном сервере} one {На 
 msgid "{0, plural, one {# design} other {# designs}}"
 msgstr "{0, plural, one {# дизайн} few {# дизайна} many {# дизайнов} other {# дизайна}}"
 
+#. placeholder {0}: rejectedFiles.length
+#: src/chat/Composer.tsx
+msgid "{0, plural, one {# file is larger than {maxSizeFormatted} and was not added. Make it smaller or share a link to it instead.} other {# files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead.}}"
+msgstr "{0, plural, one {# файл больше {maxSizeFormatted} и не был добавлен. Уменьшите его или поделитесь ссылкой.} few {# файла больше {maxSizeFormatted} и не были добавлены. Уменьшите их или поделитесь ссылками.} many {# файлов больше {maxSizeFormatted} и не были добавлены. Уменьшите их или поделитесь ссылками.} other {# файла больше {maxSizeFormatted} и не были добавлены. Уменьшите их или поделитесь ссылками.}}"
+
+#. placeholder {0}: connection.followers
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# follower} other {# followers}}"
+msgstr "{0, plural, one {# подписчик} few {# подписчика} many {# подписчиков} other {# подписчика}}"
+
 #. placeholder {0}: Number(count)
 #. placeholder {0}: f.members
 #. placeholder {0}: item.count
@@ -135,6 +145,11 @@ msgstr "{0, plural, one {# человек использовал этот диз
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# человек} few {# человека} many {# человек} other {# человека}}"
 
+#. placeholder {0}: connection.public_repos
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# repository} other {# repositories}}"
+msgstr "{0, plural, one {# репозиторий} few {# репозитория} many {# репозиториев} other {# репозитория}}"
+
 #. placeholder {0}: results.length
 #. placeholder {0}: shown.length
 #: src/app/(app)/discover.tsx
@@ -151,6 +166,11 @@ msgstr "{0, plural, one {# запланированное сообщение} fe
 #: src/ui/events/EventScreen.tsx
 msgid "{0, plural, one {# seat left} other {# seats left}}"
 msgstr "{0, plural, one {Остался # место} few {Осталось # места} many {Осталось # мест} other {Осталось # места}}"
+
+#. placeholder {0}: r.stars
+#: src/ui/profile/ProfileSections.tsx
+msgid "{0, plural, one {# star} other {# stars}}"
+msgstr "{0, plural, one {# звезда} few {# звезды} many {# звёзд} other {# звезды}}"
 
 #. placeholder {0}: answer.count ?? 0
 #. placeholder {0}: message.total
@@ -197,16 +217,6 @@ msgstr "Коллекция: {0}"
 #: src/ui/settings/user/Voice.tsx
 msgid "{0} dB"
 msgstr "{0} дБ"
-
-#. placeholder {0}: rejectedFiles.length
-#: src/chat/Composer.tsx
-msgid "{0} files are larger than {maxSizeFormatted} and were not added. Make them smaller or share links to them instead."
-msgstr "{0} файлов больше {maxSizeFormatted} и не были добавлены. Уменьшите их или поделитесь ссылками."
-
-#. placeholder {0}: number(connection.followers)
-#: src/ui/profile/ProfileSections.tsx
-msgid "{0} followers"
-msgstr "{0} подписчиков"
 
 #. placeholder {0}: number(account.game_count ?? 0)
 #. placeholder {0}: number(games.game_count ?? 0)
@@ -321,14 +331,7 @@ msgstr "Публичные репозитории: {0}"
 msgid "{0} recent achievements"
 msgstr "Недавние достижения: {0}"
 
-#. placeholder {0}: number(connection.public_repos)
-#: src/ui/profile/ProfileSections.tsx
-msgid "{0} repositories"
-msgstr "{0} репозиториев"
-
-#. placeholder {0}: number(r.stars)
 #. placeholder {0}: number(repo.stars)
-#: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Connections.tsx
 msgid "{0} stars"
 msgstr "{0} звёзд"
@@ -344,10 +347,10 @@ msgid "{0} Wings, {length}"
 msgstr "Крыльев: {0}, {length}"
 
 #. placeholder {0}: longDay(key)
-#. placeholder {1}: String(list.length)
+#. placeholder {1}: list.length
 #: src/ui/events/EventCalendar.tsx
-msgid "{0}, {1} events"
-msgstr "{0}, событий: {1}"
+msgid "{0}, {1, plural, one {# event} other {# events}}"
+msgstr "{0}, {1, plural, one {# событие} few {# события} many {# событий} other {# события}}"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{average} a day on average"
@@ -477,13 +480,13 @@ msgstr "{n, plural, one {# день} few {# дня} many {# дней} other {# �
 msgid "{n, plural, one {# person} other {# people}}"
 msgstr "{n, plural, one {# человек} few {# человека} many {# человек} other {# человека}}"
 
+#: src/ui/settings/channel/ChannelOverview.tsx
+msgid "{n, plural, one {# user} other {# users}}"
+msgstr "{n, plural, one {# пользователь} few {# пользователя} many {# пользователей} other {# пользователя}}"
+
 #: src/chat/DeleteRecentSheet.tsx
 msgid "{n, plural, one {Last # message} other {Last # messages}}"
 msgstr "{n, plural, one {Последнее # сообщение} few {Последние # сообщения} many {Последние # сообщений} other {Последние # сообщения}}"
-
-#: src/ui/settings/channel/ChannelOverview.tsx
-msgid "{n} users"
-msgstr "Пользователей: {n}"
 
 #: src/notifications/content.ts
 msgid "{name} accepted your friend request"
@@ -4256,13 +4259,13 @@ msgstr "Подтвердите в течение {0} дн."
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
-msgid "Confirm your email within {0} days to keep this account."
-msgstr "Подтвердите почту в течение {0} дн., чтобы сохранить этот аккаунт."
+msgid "Confirm your email within {0, plural, one {# day} other {# days}} to keep this account."
+msgstr "Подтвердите почту в течение {0, plural, one {# дня} few {# дней} many {# дней} other {# дня}}, чтобы сохранить этот аккаунт."
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
-msgid "Confirm your email within {0} hours to keep this account."
-msgstr "Подтвердите почту в течение {0} ч., чтобы сохранить этот аккаунт."
+msgid "Confirm your email within {0, plural, one {# hour} other {# hours}} to keep this account."
+msgstr "Подтвердите почту в течение {0, plural, one {# часа} few {# часов} many {# часов} other {# часа}}, чтобы сохранить этот аккаунт."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Confirmed"
