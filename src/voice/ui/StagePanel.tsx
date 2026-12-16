@@ -156,7 +156,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
               testID="stage-edit-topic"
               icon="pencil-simple"
               size="menu"
-              shape="round"
+             
               label={t`Edit topic`}
               onPress={() => {
                 setTopic(stage.topic ?? "");

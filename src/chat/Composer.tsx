@@ -439,7 +439,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                         icon={f.spoiler ? "eye" : "eye-slash"}
                         size="sm"
                         tone="overlay"
-                        shape="round"
+                       
                         box={28}
                         active={!!f.spoiler}
                         label={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
@@ -448,7 +448,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     </View>
                   ) : null}
                   <View style={{ position: "absolute", top: 0, end: 0 }}>
-                    <IconButton testID={`composer-file-remove-${i}`} icon="x" size="sm" tone="overlay" shape="round" box={28} label={t`Remove ${f.name}`} onPress={() => onRemove(f.id)} />
+                    <IconButton testID={`composer-file-remove-${i}`} icon="x" size="sm" tone="overlay" box={28} label={t`Remove ${f.name}`} onPress={() => onRemove(f.id)} />
                   </View>
                 </View>
                 <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>

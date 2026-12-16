@@ -791,12 +791,12 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
                 borderRadius: radius.full,
                 borderWidth: 2,
                 borderColor: selected ? palette.accent : palette.muted,
-                backgroundColor: selected ? palette.accent : "transparent",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              {selected ? <Icon name="check" size="sm" color={palette.onAccent} /> : null}
+              {/* chosen: an accent ring with an accent dot, never a check mark (design rules) */}
+              {selected ? <View style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.accent }} /> : null}
             </View>
           </View>
         ) : null}

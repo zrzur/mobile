@@ -282,7 +282,7 @@ export function SoundboardPage({ server }: { server: Server }) {
     return (
       <View key={s.id}>
         <SoundRow first={i === 0} glyph={s.emoji} name={label} detail={t`${secs} s`}>
-          <IconButton icon={playing === key ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
+          <IconButton icon={playing === key ? "speaker-high" : "play"} color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
           {added.has(s.id) ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12 }}>
               <Icon name="check-circle" size="md" color={palette.onlineText} />
@@ -434,9 +434,9 @@ export function SoundboardPage({ server }: { server: Server }) {
                     ) : (
                       <>
                         {mediaUrl ? (
-                          <IconButton icon={playing === s._id ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
+                          <IconButton icon={playing === s._id ? "speaker-high" : "play"} color={palette.iconNeutral} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
                         ) : null}
-                        <IconButton icon="trash" shape="round" danger label={t`Remove ${soundName}`} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
+                        <IconButton icon="trash" danger label={t`Remove ${soundName}`} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
                       </>
                     )}
                   </SoundRow>

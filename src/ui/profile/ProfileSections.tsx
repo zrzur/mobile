@@ -461,7 +461,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
       <Panel testID="profile-battlenet">
         <PanelHead
           leading={
-            <View style={{ width: 36, height: 36, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+            <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
               <Icon name="identification-badge" size="lg" color={ink.ink} />
             </View>
           }
@@ -545,7 +545,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
               key={r.id}
               mono
               leading={
-                <View style={{ width: 24, height: 24, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+                <View style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}>
                   <Icon name="code" size="xs" color={ink.ink2} />
                 </View>
               }

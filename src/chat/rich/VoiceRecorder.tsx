@@ -397,7 +397,7 @@ export function VoiceRecorder({
     >
       {holding ? <LockPill /> : null}
       {holding ? null : (
-      <IconButton testID="voice-discard" icon="trash" size="menu" shape="round" label={t`Discard recording`} onPress={discard} />
+      <IconButton testID="voice-discard" icon="trash" size="menu" label={t`Discard recording`} onPress={discard} />
       )}
 
       {active ? (

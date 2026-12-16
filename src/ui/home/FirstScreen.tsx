@@ -43,7 +43,7 @@ function Way({ icon, title, line, onPress, testID }: { icon: IconName; title: st
       onPress={onPress}
       style={{ minHeight: 60, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
+      <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>

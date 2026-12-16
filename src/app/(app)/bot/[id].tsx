@@ -181,7 +181,10 @@ function AddBot() {
             </AText>
             {[t`Join the server you choose`, t`Add its commands there`].map((line) => (
               <View key={line} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Icon name="check-circle" size="menu" color={palette.onlineText} />
+                {/* a small dot, never a check mark (design rules) */}
+                <View style={{ width: 20, alignItems: "center" }}>
+                  <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
+                </View>
                 <AText variant="label" color={palette.fg} style={{ flexShrink: 1 }}>
                   {line}
                 </AText>

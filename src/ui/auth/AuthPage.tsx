@@ -109,7 +109,7 @@ export function AuthPage({
                   </AText>
                 </Pressable>
               ) : null}
-              <IconButton icon="moon" shape="round" label={t`Toggle colour theme`} onPress={toggle} />
+              <IconButton icon="moon" label={t`Toggle colour theme`} onPress={toggle} />
             </View>
           </View>
 

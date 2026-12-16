@@ -188,7 +188,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
       </PressScale>
       {tile.local && tile.camera && !compact ? (
         <View style={{ position: "absolute", end: 6, bottom: 6 }}>
-          <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" shape="round" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
+          <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
         </View>
       ) : null}
     </View>

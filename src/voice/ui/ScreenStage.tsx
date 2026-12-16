@@ -228,7 +228,7 @@ function FullScreen({ id, name, visible, onClose }: { id: string; name: string; 
             testID="voice-screen-full-close"
             icon="arrows-in"
             tone="overlay"
-            shape="round"
+           
             label={t`Exit full screen`}
             onPress={() => {
               haptics.light();

@@ -309,7 +309,7 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         {failed ? t`Try again` : shown}
       </RText>
       {download && onOpenLink ? (
-        <IconButton icon="download-simple" size="menu" shape="round" label={t`Download`} onPress={() => onOpenLink(download)} />
+        <IconButton icon="download-simple" size="menu" label={t`Download`} onPress={() => onOpenLink(download)} />
       ) : null}
     </Pressable>
   );

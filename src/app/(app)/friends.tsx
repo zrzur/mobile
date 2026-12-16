@@ -120,16 +120,16 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {kind === "friend" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
+        {kind === "friend" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
         {kind === "incoming" ? (
           <>
-            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
-            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
           </>
         ) : null}
-        {kind === "outgoing" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
+        {kind === "outgoing" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
         {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} onPress={() => run(() => user.unblockUser())} /> : null}
-        <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
+        <IconButton size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
       </View>
     </View>
   );

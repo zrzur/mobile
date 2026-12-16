@@ -30,11 +30,18 @@ function leave() {
 }
 
 /** One line of a list in the panel: an icon in its slot, then the words */
-function Line({ icon, color, small, children }: { icon: IconName; color: string; small?: boolean; children: ReactNode }) {
+/** One line of the consent card; "dot" = a granted item, a small coloured dot (no check marks) */
+function Line({ icon, color, small, children }: { icon: IconName | "dot"; color: string; small?: boolean; children: ReactNode }) {
   const { palette } = useTheme();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: small ? 8 : 10 }}>
-      <Icon name={icon} size={small ? "md" : "menu"} color={color} />
+      {icon === "dot" ? (
+        <View style={{ width: 20, alignItems: "center" }}>
+          <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: color }} />
+        </View>
+      ) : (
+        <Icon name={icon} size={small ? "md" : "menu"} color={color} />
+      )}
       <AText variant={small ? "caption" : "label"} color={small ? palette.muted : palette.fg} style={{ flexShrink: 1 }}>
         {children}
       </AText>
@@ -199,7 +206,7 @@ export default function OAuthConsent() {
             {t`This will allow it to:`}
           </AText>
           {preview.scopes.map((scope) => (
-            <Line key={scope} icon="check-circle" color={palette.onlineText}>
+            <Line key={scope} icon="dot" color={palette.online}>
               {scopeText(scope)}
             </Line>
           ))}

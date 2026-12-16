@@ -245,7 +245,7 @@ export function FindScreen() {
               style={{ minHeight: 56, paddingVertical: 8, paddingHorizontal: 8, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
             >
               {entry.kind === "channel" ? (
-                <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: palette.field, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
                   <Icon name={entry.voice ? "speaker-high" : "hash"} size="lg" color={palette.iconMuted} />
                 </View>
               ) : (

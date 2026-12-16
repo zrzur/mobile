@@ -57,7 +57,7 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
       })}
     >
       {item.type === "TextChannel" || item.type === "SavedMessages" ? (
-        <View style={{ width: 32, height: 32, borderRadius: radius.row, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}>
           <Icon name={item.type === "SavedMessages" ? "notebook" : channelIcon(item.channel)} size="lg" color={mark} />
         </View>
       ) : (

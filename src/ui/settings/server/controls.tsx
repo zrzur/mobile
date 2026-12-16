@@ -64,7 +64,7 @@ export function Notice({ icon, tone, strong, text, extra, testID }: { icon: Icon
       accessibilityRole="summary"
       style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
+      <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="lg" color={tone} />
       </View>
       <View style={{ flex: 1, gap: 4, paddingTop: 2 }}>
