@@ -8,7 +8,6 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { RowGroup } from "@/ui/app/parts";
 import { Avatar } from "@/ui/Avatar";
-import { Icon } from "@/ui/Icon";
 import { haptics } from "@/ui/kit/haptics";
 import { ListRow } from "@/ui/kit/ListRow";
 import { AText } from "@/ui/kit/Text";
@@ -120,7 +119,9 @@ export function ServerTagSetting() {
                       onPress={() => void wear(null)}
                       style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
                     >
-                      <Icon name="check-circle" size="lg" color={palette.accentText} />
+                      <View style={{ width: 20, height: 20, margin: 2, borderRadius: radius.full, borderWidth: 2, borderColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
+                        <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.accent }} />
+                      </View>
                     </Pressable>
                   ) : (
                     <View style={{ width: 20, height: 20, margin: 2, borderRadius: radius.full, borderWidth: 2, borderColor: palette.muted }} />

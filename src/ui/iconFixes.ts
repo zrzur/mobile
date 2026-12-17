@@ -8,13 +8,30 @@ import type { IconName, IconShape } from "./icons.generated";
  * - robot: a plain head with two eyes, like the other line icons (the table's
  *   had ears, a mouth and a ball on its antenna)
  * - chat-circle-dots: the table's bubble held an eye; now the three dots
+ * - no icon sits inside a circle (Maher, 2026-12-15): x-circle, check-circle,
+ *   warning-circle, info, question, plus-circle, minus-circle and user-circle
+ *   are drawn bare, the mark alone, filling the same box
  */
 const PAD =
   "M20.153 20.917c1.861-.588 2.407-4.162 1.218-7.983s-3.662-6.44-5.524-5.851c-1.15.363-1.203 1.779-2.15 2.295-.224.122-.537.122-1.165.122h-1.064c-.627 0-.941 0-1.165-.122-.947-.516-1-1.932-2.15-2.295-1.862-.589-4.335 2.031-5.524 5.851s-.643 7.395 1.218 7.983c1.36.43 3.044-.85 4.317-3.059.85-1.473 1.234-1.858 2.94-1.858h1.792c1.706 0 2.09.385 2.94 1.858 1.273 2.209 2.958 3.489 4.317 3.06Z";
 const BUBBLE =
   "M21.5 12a9.5 9.5 0 0 1-9.5 9.5c-1.628 0-3.16-.41-4.5-1.131-1.868-1.007-3.125-.071-4.234.097a.53.53 0 0 1-.456-.156.64.64 0 0 1-.117-.703c.436-1.025.835-2.969.29-4.607a9.5 9.5 0 0 1-.483-3 9.5 9.5 0 1 1 19 0";
 
+const R = { cap: "round", join: "round" } as const;
+const dot = (cy: number): IconShape => ({ t: "circle", cx: 12, cy, r: 1.25, fill: "current" });
+
 export const ICON_FIXES: Partial<Record<IconName, readonly IconShape[]>> = {
+  "x-circle": [{ t: "path", ...R, d: "M18 6 6 18m12 0L6 6" }],
+  "check-circle": [{ t: "path", ...R, d: "m5 13 4.5 4.5L19 7" }],
+  "warning-circle": [{ t: "path", ...R, d: "M12 4v10.5" }, dot(19.5)],
+  info: [dot(4.75), { t: "path", ...R, d: "M12 9.5V20" }],
+  question: [{ t: "path", ...R, d: "M8 8.25a4 4 0 1 1 6.27 3.3c-1.31.88-2.27 1.88-2.27 3.2v.5" }, dot(19.75)],
+  "plus-circle": [{ t: "path", ...R, d: "M12 5v14M5 12h14" }],
+  "minus-circle": [{ t: "path", ...R, d: "M5 12h14" }],
+  "user-circle": [
+    { t: "path", ...R, d: "M20 21a7.53 7.53 0 0 0-7.005-6.934L12 14q-.531.015-1 .038c-3.7.181-6.716 3.268-7 6.962" },
+    { t: "circle", cx: 12, cy: 7, r: 4, ...R, shape: 1 },
+  ],
   "game-controller": [
     { t: "path", d: PAD, shape: 1 },
     { t: "path", cap: "round", join: "round", d: "M7.5 11.5v3M6 13h3" },

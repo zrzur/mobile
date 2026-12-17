@@ -120,7 +120,13 @@ export function WingsPage({ server }: { server: Server }) {
             <Card testID={`wings-level-${l.level}`} style={{ opacity: unlocked ? 1 : 0.6 }}>
               {perks.map((p) => (
                 <View key={p} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <Icon name={unlocked ? "check-circle" : "lock-simple"} size="lg" color={unlocked ? palette.online : palette.iconMuted} />
+                  {unlocked ? (
+                    <View style={{ width: 20, alignItems: "center" }}>
+                      <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
+                    </View>
+                  ) : (
+                    <Icon name="lock-simple" size="lg" color={palette.iconMuted} />
+                  )}
                   <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
                     {p}
                   </AText>

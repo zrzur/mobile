@@ -153,11 +153,6 @@ export function LookPickerSheet({
         <AText variant="caption" weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
           {label}
         </AText>
-        {on ? (
-          <View style={{ position: "absolute", top: 4, end: 4 }}>
-            <Icon name="check-circle" size="menu" color={palette.accentText} />
-          </View>
-        ) : null}
       </Pressable>
     );
   };

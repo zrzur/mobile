@@ -390,7 +390,7 @@ function Discoverable({ server }: { server: Server }) {
       <InlineError message={error} />
       {saved && !dirty ? (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }} accessibilityLiveRegion="polite">
-          <Icon name="check-circle" size="md" color={palette.onlineText} />
+          <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
           <AText variant="small" color={palette.fg2}>
             {t`Saved`}
           </AText>

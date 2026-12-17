@@ -285,7 +285,7 @@ export function SoundboardPage({ server }: { server: Server }) {
           <IconButton icon={playing === key ? "speaker-high" : "play"} color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
           {added.has(s.id) ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12 }}>
-              <Icon name="check-circle" size="md" color={palette.onlineText} />
+              <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
               <AText variant="label" color={palette.fg2}>
                 {t`Added`}
               </AText>

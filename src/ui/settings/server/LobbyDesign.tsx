@@ -263,11 +263,6 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               ) : (
                 <View style={{ height: 40, borderRadius: radius.row, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder }} />
               )}
-              {p.on ? (
-                <View style={{ position: "absolute", top: 12, end: 12, width: 20, height: 20, borderRadius: radius.full, backgroundColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
-                  <Icon name="check-circle" size="lg" color={palette.accentText} />
-                </View>
-              ) : null}
               <AText variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 4 }}>
                 {p.name}
               </AText>

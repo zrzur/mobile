@@ -3,6 +3,7 @@ import { View } from "react-native";
 
 import { Card } from "@/ui/kit/Layout";
 import { useTheme } from "@/theme/ThemeProvider";
+import { radius } from "@/theme/tokens";
 import { Icon } from "@/ui/Icon";
 import { AText } from "@/ui/kit/Text";
 
@@ -26,7 +27,7 @@ export function ProgramChecklist({ program, eligibility }: { program: ProgramId;
       <Card accessibilityRole="list" padding={0} gap={0} style={{ paddingVertical: 4 }}>
         {eligibility.checks.map((line, i) => {
           const person = line.met === undefined;
-          const colour = person ? palette.iconMuted : line.met ? palette.onlineText : palette.danger;
+          const colour = person ? palette.iconMuted : line.met ? palette.online : palette.danger;
           return (
             <View
               key={`${line.code}-${i}`}
@@ -34,7 +35,7 @@ export function ProgramChecklist({ program, eligibility }: { program: ProgramId;
               style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 8, paddingHorizontal: 16, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider }}
             >
               <View style={{ width: 20, paddingTop: 1, alignItems: "center" }}>
-                <Icon name={person ? "user" : line.met ? "check-circle" : "x-circle"} size="md" color={colour} />
+                {person ? <Icon name="user" size="md" color={colour} /> : <View style={{ marginTop: 6, width: 8, height: 8, borderRadius: radius.full, backgroundColor: colour }} />}
               </View>
               <AText variant="smallLoose" color={palette.fg} style={{ flex: 1 }}>
                 {words.check(line, program)}

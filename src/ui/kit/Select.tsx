@@ -74,7 +74,7 @@ export function PickerSheet<T extends string | number>({
                 })}
               >
                 <View style={{ flex: 1, gap: 2 }}>
-                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
+                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={on ? palette.accentText : palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
                     {o.label}
                   </AText>
                   {o.hint ? (
@@ -83,7 +83,6 @@ export function PickerSheet<T extends string | number>({
                     </AText>
                   ) : null}
                 </View>
-                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );
           })}
