@@ -19,6 +19,7 @@ import { webDir } from "@/ui/kit/direction";
 import { needsRedirect, redirectReady } from "@/auth/redirect";
 import { SystemAppearance } from "@/ui/SystemAppearance";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
+import { ToastLayer } from "@/ui/kit/toast";
 import { loadHapticsPref } from "@/ui/kit/haptics";
 import { coreSelfCheck, coreVersion } from "@/lib/rustCore";
 import { notifyCases, notifyParity } from "@/notifications/decide";
@@ -90,7 +91,7 @@ export default function RootLayout() {
     <AuthProvider>
       {ready ? (
         // one gesture root for the whole app (swipe rows, sheets, viewers)
-        <GestureRoot>
+        <GestureRoot toasts={false}>
           <I18nProvider i18n={i18n}>
             {/* the insets known from the first frame: without them the first screen drew
                 under the status bar until the native insets came in */}
@@ -172,6 +173,8 @@ function Routes() {
         <Stack.Screen name="(app)" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
+    {/* the app's toasts (kit/toast): above every screen, under the Modals */}
+    <ToastLayer />
     </View>
   );
 }

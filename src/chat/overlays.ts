@@ -145,30 +145,3 @@ export function openViewer(items: ViewerItem[], index: number) {
   if (hosts > 0) showOverlay({ kind: "viewer", items, index });
   else void openExternal(item.url);
 }
-
-/* ---------- short notes (web snackbar) ---------- */
-
-let toast: string | null = null;
-let toastTimer: ReturnType<typeof setTimeout> | undefined;
-const toastListeners = new Set<() => void>();
-
-/** Show a short note at the bottom of the chat for 3.2 s (also after going back to it) */
-export function showToast(text: string) {
-  toast = text;
-  toastListeners.forEach((fn) => fn());
-  if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast = null;
-    toastListeners.forEach((fn) => fn());
-  }, 3200);
-}
-
-export function useToastText(): string | null {
-  return useSyncExternalStore(
-    (fn) => {
-      toastListeners.add(fn);
-      return () => toastListeners.delete(fn);
-    },
-    () => toast,
-  );
-}

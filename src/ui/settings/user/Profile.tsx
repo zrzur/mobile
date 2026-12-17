@@ -47,7 +47,9 @@ import { ProfilePreview } from "./profile-preview";
 import { ServerTagSetting } from "./ServerTagSetting";
 import { userStyleOf } from "@/ui/designs/style";
 import { DecoratedAvatar, NameStyleSheet, ThemeEditor } from "./profile-look";
-import { NavRow, Note, TabsBar, TextButton, Toast, useLoad, useToast } from "./profile-parts";
+import { showToast } from "@/ui/kit/toast";
+
+import { NavRow, Note, TabsBar, TextButton, useLoad } from "./profile-parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
 
@@ -131,7 +133,6 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const [error, setError] = useState<string>();
   const [sheet, setSheet] = useState<"decoration" | "name" | "nameplate" | "effect" | null>(null);
   const [identity, setIdentity] = useState<Server | null>(null);
-  const [toast, showToast] = useToast();
   // the names of the creators' designs worn in the look being edited (before the early return: hooks)
   const named: LookStyle = style ?? (me ? (JSON.parse(me.style) as LookStyle) : {});
   const decorationName = useDesignName(named.decoration);
@@ -215,7 +216,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   const designLabel = (ref: string | undefined, name: string | undefined, none: string) => (isCommunityRef(ref) ? (name ?? t`A creator's design`) : none);
 
   return (
-    <SettingsPage title={t`Profile`} testID="settings-profile" footer={<><SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={() => void save()} /><Toast text={toast} testID="profile-toast" /></>}>
+    <SettingsPage title={t`Profile`} testID="settings-profile" footer={<SaveBar dirty={dirty} saving={saving} error={error} onReset={reset} onSave={() => void save()} />}>
       <Tabs value="profile" onTab={onTab} />
 
       <SettingsSection title={t`Images`}>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -102,7 +102,7 @@ export function MessageRequestBar({ channel }: { channel: Channel }) {
       return true;
     } catch (err) {
       haptics.error();
-      showToast(describeError(err));
+      showToast(describeError(err), "error");
       return false;
     } finally {
       setBusy(undefined);

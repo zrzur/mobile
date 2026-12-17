@@ -9,7 +9,6 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { Divider } from "@/ui/kit";
 import { hiddenCallLine } from "@/chat/callMessage";
-import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -22,7 +21,7 @@ import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
 import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RichComposer } from "@/chat/RichComposer";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { useIgnoredFolding } from "@/client/ignored";
@@ -312,7 +311,6 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             />
           )}
           {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} testID="thread-jump-to-present" /> : null}
-          <ChatToast />
         </View>
 
         <ComposerInfo channel={channel} onToast={showToast} />

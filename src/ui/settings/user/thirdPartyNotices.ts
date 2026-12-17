@@ -80,6 +80,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "react-native-webview", license: "MIT" },
   { name: "react-native-worklets", license: "MIT" },
   { name: "solid-js", license: "MIT" },
+  { name: "sonner-native", license: "MIT" },
   { name: "tailwindcss", license: "MIT" },
   { name: "uniffi-bindgen-react-native", license: "MPL-2.0" },
   { name: "zrzur-core", license: "AGPL-3.0-only" },

@@ -8,7 +8,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { describeError } from "@/auth/errorText";
 import { forwardTargets, type TargetLike } from "@/chat/forward";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import type { Palette } from "@/theme/palette";
@@ -169,7 +169,7 @@ export default function ForwardScreen() {
     setError(null);
     try {
       await message.forward(chosen.channel, note.trim() || undefined, key.current);
-      showToast(t`Forwarded to ${label(chosen.channel)}`);
+      showToast(t`Forwarded to ${label(chosen.channel)}`, "success");
       router.back();
     } catch (err) {
       // a refusal from the server: the next try is a new request

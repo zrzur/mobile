@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -26,7 +26,7 @@ export function useDmBot(channel: Channel | undefined) {
 /** Show a failure that is not already shown in the timeline (web: an interaction's error type is) */
 function reportFailure(error: unknown) {
   buzz("error");
-  showToast(describeError(error));
+  showToast(describeError(error), "error");
 }
 
 /**

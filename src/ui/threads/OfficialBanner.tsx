@@ -4,7 +4,7 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -38,7 +38,7 @@ function TicketSheet({ related, subject: initial, onClose }: { related?: string;
     setError(undefined);
     try {
       await client.api.post("/support/tickets" as never, { category, subject: subject.trim(), body: body.trim(), related } as never);
-      showToast(t`Your ticket was sent. The answer comes to Support in your settings.`);
+      showToast(t`Your ticket was sent. The answer comes to Support in your settings.`, "success");
       onClose();
     } catch (err) {
       setError(describeError(err));

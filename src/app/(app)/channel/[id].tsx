@@ -9,7 +9,6 @@ import Animated, { Easing, FadeIn, FadeOut, Keyframe } from "react-native-reanim
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ChatToast } from "@/chat/ChatOverlays";
 import { hiddenCallLine } from "@/chat/callMessage";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
@@ -25,7 +24,7 @@ import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RemindSheet } from "@/chat/RemindSheet";
 import { RichComposer } from "@/chat/RichComposer";
 import { BotStartBar, BotStopped, useBotStopped } from "@/ui/botdm/BotStart";
@@ -675,7 +674,6 @@ export default function ChannelScreen() {
                 <JumpToPresent unseen={unseen} onPress={() => void toPresent()} />
               </Animated.View>
             ) : null}
-            <ChatToast />
           </View>
           </VisibleRowsProvider>
 

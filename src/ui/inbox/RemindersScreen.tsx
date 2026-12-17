@@ -17,7 +17,7 @@ import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { closeSwipeRows, type SwipeAction } from "@/ui/kit/SwipeRow";
 import { AText } from "@/ui/kit/Text";
-import { Toast, useToast } from "@/ui/settings/user/profile-parts";
+import { showToast } from "@/ui/kit/toast";
 
 import { EntryAction, InboxEntry } from "./InboxEntry";
 import { InboxPage, openMessage } from "./InboxPage";
@@ -46,7 +46,6 @@ export function RemindersScreen() {
   const [failed, setFailed] = useState(false);
   const [move, setMove] = useState<{ message: Message; reminder: Reminder } | null>(null);
   const [menu, setMenu] = useState<Reminder | null>(null);
-  const [toast, showToast] = useToast();
   const latest = useRef(0);
   const has = useRef(false);
 
@@ -94,7 +93,7 @@ export function RemindersScreen() {
       setAnswer((current) => (current ? { ...current, reminders: current.reminders.filter((r) => r._id !== reminder._id) } : current));
     } catch (err) {
       haptics.error();
-      showToast(describeError(err));
+      showToast(describeError(err), "error");
     }
   };
 
@@ -253,7 +252,6 @@ export function RemindersScreen() {
         </RowGroup>
       </Sheet>
       {move ? <RemindSheet message={move.message} reminder={move.reminder} onClose={() => setMove(null)} onToast={showToast} /> : null}
-      <Toast text={toast} testID="reminders-toast" />
     </InboxPage>
   );
 }

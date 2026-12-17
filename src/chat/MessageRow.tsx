@@ -34,7 +34,9 @@ import { markEncryptedChat } from "./encryptedChats";
 import { MessageContent } from "./MessageContent";
 import { isPictureReady, markPictureReady, messagePictureUrl, type PictureFile } from "./messagePictures";
 import { useSettled } from "./useSettled";
-import { openLink, openViewer, type ViewerItem, showToast } from "./overlays";
+import { showToast } from "@/ui/kit/toast";
+
+import { openLink, openViewer, type ViewerItem } from "./overlays";
 import { hidesContent, isAudioAttachment, MessageExtras, pollSummary } from "./rich";
 import { TextPreview } from "./rich/TextPreview";
 import { isTextAttachment, textFileUrl } from "./longMessage/textPreview";

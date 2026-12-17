@@ -11,7 +11,6 @@ import { scheduleOnRN } from "react-native-worklets";
 
 import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
 import { hiddenCallLine } from "@/chat/callMessage";
-import { ChatToast } from "@/chat/ChatOverlays";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -22,7 +21,7 @@ import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RichComposer } from "@/chat/RichComposer";
 import { longDate } from "@/chat/time";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
@@ -388,7 +387,6 @@ function CallChat({ channelId }: { channelId: string }) {
               }}
             />
           )}
-          <ChatToast />
         </View>
       </VisibleRowsProvider>
       <ComposerInfo channel={channel} onToast={showToast} />
