@@ -20,6 +20,7 @@ import { AText, Button, Skeleton } from "@/ui/kit";
 import { type DeadReason, type ServerInviteInfo, deadReason, isInviteCode, memberCount } from "./inviteLogic";
 import { fileUrl, useCdn } from "./media";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** the description shows at most five lines of message text (24 px each) */
 const DESCRIPTION_LINES = 5;
@@ -135,9 +136,9 @@ function DeadNotice({ reason, error, onRetry }: { reason: DeadReason | "group"; 
       <View style={{ width: "100%", maxWidth: 320, marginTop: 12 }}>
         {reason === "offline" ? (
           <Button testID="invite-retry" label={t`Try again`} onPress={onRetry} fill />
-        ) : (
+        ) : ON_PHONE.discover ? (
           <Button testID="invite-discover" label={t`Find servers in Discover`} onPress={() => router.replace("/discover")} fill />
-        )}
+        ) : null}
       </View>
     </View>
   );

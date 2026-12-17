@@ -20,6 +20,7 @@ import { STRONG_DEVICE } from "@/ui/kit/useMotion";
 
 import { AnimationEditor } from "./AnimationEditor";
 import { FontSettings } from "./FontSettings";
+import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
 
 /** The emoji the web shows beside its emoji style choice */
 const EMOJI_SAMPLE = ["😀", "❤️", "👋🏽", "🎮", "🎉"];
@@ -39,6 +40,7 @@ export function AppearancePage() {
   const [deviceReduce, setDeviceReduce] = useState(false);
   const [haptic, setHaptic] = useHapticsSetting();
   const emojiStyle = useEmojiStyle();
+  const { showNameplates } = useLocalPrefs();
 
   useEffect(() => {
     let live = true;
@@ -208,6 +210,19 @@ export function AppearancePage() {
         <View style={{ marginTop: 12 }}>
           <AnimationEditor />
         </View>
+      </SettingsSection>
+
+      {/* K44: off on the phone unless the person wants them; kept on this device */}
+      <SettingsSection title={t`Nameplates`}>
+        <RowGroup>
+          <ControlRow
+            first
+            icon="identification-card"
+            title={t`Show nameplates`}
+            description={t`The art some people put behind their name in member lists.`}
+            control={<Toggle testID="nameplates-toggle" label={t`Show nameplates`} value={showNameplates} onChange={(on) => setLocalPrefs({ showNameplates: on })} />}
+          />
+        </RowGroup>
       </SettingsSection>
 
       {Platform.OS !== "web" ? (

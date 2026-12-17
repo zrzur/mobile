@@ -27,6 +27,7 @@ import { statusLine } from "@/ui/profile/logic";
 import { eventsEnabled } from "@/ui/server/home";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /**
  * The web's tablet and desktop sizes (MenuButton size "normal"): a 34 px row
@@ -280,17 +281,21 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
           {gap}
         </>
       ) : null}
-      <NavRow
-        icon="palette"
-        title={t`Designs`}
-        selected={inDesigns}
-        onPress={() => {
-          startDesigns(client);
-          go("/designs");
-        }}
-        testID="home-nav-designs"
-      />
-      {gap}
+      {ON_PHONE.designs ? (
+        <>
+          <NavRow
+            icon="palette"
+            title={t`Designs`}
+            selected={inDesigns}
+            onPress={() => {
+              startDesigns(client);
+              go("/designs");
+            }}
+            testID="home-nav-designs"
+          />
+          {gap}
+        </>
+      ) : null}
       <NavRow
         icon="notebook"
         title={t`Saved notes`}

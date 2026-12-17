@@ -43,6 +43,7 @@ import { ChipChoice } from "./controls";
 import { LoadError, Loading } from "@/ui/kit/States";
 import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 type Hours = 0 | 1 | 6 | 12 | 24;
 
@@ -625,9 +626,9 @@ function ShieldPresets({
 export function SafetyPage({ server }: { server: Server }) {
   const { t } = useLingui();
   return (
-    <SettingsPage title={t({ message: "Safety", context: "server-settings" })} description={t`Emergency tools, and filters against spam and unwanted links.`} testID="server-safety">
+    <SettingsPage title={t({ message: "Safety", context: "server-settings" })} description={ON_PHONE.serverBuilders ? t`Emergency tools, and filters against spam and unwanted links.` : t`Pause invites or messages during a raid.`} testID="server-safety">
       <Emergency server={server} />
-      <Filters server={server} />
+      {ON_PHONE.serverBuilders ? <Filters server={server} /> : null}
     </SettingsPage>
   );
 }

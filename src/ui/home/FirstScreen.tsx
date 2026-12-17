@@ -16,6 +16,7 @@ import { AText } from "@/ui/kit/Text";
 
 import { greetingKind } from "./greeting";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** The words at the top, by the time of day (web: useGreeting; the variable name is part of the msgid) */
 export function useGreeting(name: string) {
@@ -97,8 +98,12 @@ export function FirstScreen({ onAddFriend }: { onAddFriend: () => void }) {
       <RowGroup>
         <Way testID="home-join-invite" icon="link" title={t`Join with an invite`} line={t`A friend sent you a link? Paste it here.`} onPress={() => router.push("/add-server")} />
         <Divider />
-        <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />
-        <Divider />
+        {ON_PHONE.discover ? (
+          <>
+            <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />
+            <Divider />
+          </>
+        ) : null}
         <Way testID="home-add-friend" icon="user-plus" title={t`Add a friend`} line={t`Send a request by username.`} onPress={onAddFriend} />
       </RowGroup>
     </View>

@@ -26,6 +26,7 @@ import { effectShadow, nameEffectOf } from "@/chat/nameInk";
 import { type ListMember, type MemberListRow, compareNames, groupMembers, statusLine } from "./logic";
 import { MemberPlate } from "./MemberPlate";
 import { PlateMeasurer } from "./plateMeasure";
+import { useLocalPrefs } from "@/ui/settings/user/localPrefs";
 import { BadgeMark, BotLabel, ProfileAvatar } from "./parts";
 import { customStatusEmoji, StatusText } from "./StatusText";
 import { MEMBER_AVATAR, MEMBER_ROW, MEMBER_TITLE_ROW, memberRowBox, plateInk, plateSource } from "./plate";
@@ -69,8 +70,11 @@ type Person = {
  * name in role colour, status; their nameplate behind the row, fading in
  * from the start. The row is 56 px, its painted box 48.
  */
-function PersonRow({ p, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
+function PersonRow({ p: person, online, canModerate, boxed, channelId }: { p: Person; online: boolean; canModerate: boolean; boxed: boolean; channelId?: string }) {
   const { t } = useLingui();
+  // nameplates are off on the phone until the person turns them on (K44, Settings › Appearance)
+  const { showNameplates } = useLocalPrefs();
+  const p = showNameplates ? person : { ...person, plate: undefined };
   const { palette } = useTheme();
   const box = memberRowBox(boxed);
   const presenceText: Record<string, string> = { Online: t`Online`, Busy: t`Busy`, Focus: t`Focus`, Idle: t`Idle` };

@@ -26,6 +26,7 @@ import { TicketsSection } from "./Tickets";
 import { VerifiedServerSection } from "../programs/VerifiedServerSection";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 type Picked = { uri: string; name: string; type: string } | null | undefined;
 
@@ -182,9 +183,9 @@ export function OverviewPage({ server }: { server: Server }) {
       </SettingsSection>
 
       {/* web order: profile, discovery, invites, features, then the switches */}
-      <DiscoverySection server={server} />
+      {ON_PHONE.discover ? <DiscoverySection server={server} /> : null}
       {/* web Discovery page: the Verified Server check, owner only while applications are open */}
-      <VerifiedServerSection server={server} />
+      {ON_PHONE.serverBuilders ? <VerifiedServerSection server={server} /> : null}
       <InvitesSharingSection server={server} />
       <FeaturesSection server={server} />
 
@@ -226,7 +227,7 @@ export function OverviewPage({ server }: { server: Server }) {
         </AText>
       </SettingsSection>
 
-      <TicketsSection server={server} />
+      {ON_PHONE.serverBuilders ? <TicketsSection server={server} /> : null}
 
       <SettingsSection title={t`Default notifications`} description={t`What members are notified about until they choose for themselves.`} readOnly={manage ? undefined : t`Manage server`}>
         <Choices

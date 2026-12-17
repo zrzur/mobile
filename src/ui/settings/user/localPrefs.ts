@@ -4,7 +4,7 @@ import { secureStorage } from "@/lib/secureStorage";
 
 /**
  * Settings kept on this device only (web: local stores, not synced):
- * streamer mode and the media-player consent. Read once from storage,
+ * streamer mode, the media-player consent and nameplates. Read once from storage,
  * then shared live by every screen that uses them.
  */
 type Prefs = {
@@ -18,10 +18,12 @@ type Prefs = {
   alwaysLoadPlayers: boolean;
   /** providers the user allowed one by one (e.g. "YouTube") */
   allowedPlayers: string[];
+  /** nameplates behind names in member lists; off on the phone by default (K44) */
+  showNameplates: boolean;
 };
 
 const KEY = "zrzur.local_prefs";
-const DEFAULTS: Prefs = { streamerMode: false, streamerOnShare: false, streamerByShare: false, alwaysLoadPlayers: false, allowedPlayers: [] };
+const DEFAULTS: Prefs = { streamerMode: false, streamerOnShare: false, streamerByShare: false, alwaysLoadPlayers: false, allowedPlayers: [], showNameplates: false };
 
 let prefs: Prefs = DEFAULTS;
 let loaded = false;
@@ -45,6 +47,7 @@ function load() {
         streamerByShare: parsed.streamerByShare === true,
         alwaysLoadPlayers: parsed.alwaysLoadPlayers === true,
         allowedPlayers: Array.isArray(parsed.allowedPlayers) ? parsed.allowedPlayers.filter((p) => typeof p === "string") : [],
+        showNameplates: parsed.showNameplates === true,
       };
       emit();
     })

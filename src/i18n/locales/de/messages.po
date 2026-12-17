@@ -10140,6 +10140,7 @@ msgid "Nameplate"
 msgstr "Namensschild"
 
 #: src/ui/designs/labels.ts
+#: src/ui/settings/user/Appearance.tsx
 msgid "Nameplates"
 msgstr "Namensschilder"
 
@@ -15141,6 +15142,10 @@ msgstr "Mehr anzeigen"
 msgid "Show name styles"
 msgstr "Namensstile anzeigen"
 
+#: src/ui/settings/user/Appearance.tsx
+msgid "Show nameplates"
+msgstr "Namensschilder zeigen"
+
 #: src/notifications/PushSettings.tsx
 msgid "Show notifications while the app is open or in the background."
 msgstr "Benachrichtigungen anzeigen, während die App geöffnet oder im Hintergrund ist."
@@ -16419,6 +16424,10 @@ msgstr "Das ist vorerst alles."
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The 30 days to appeal have passed."
 msgstr "Die 30 Tage für einen Einspruch sind vorbei."
+
+#: src/ui/settings/user/Appearance.tsx
+msgid "The art some people put behind their name in member lists."
+msgstr "Das Bild, das manche Leute in Mitgliederlisten hinter ihren Namen legen."
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "The audit log couldn't be loaded"

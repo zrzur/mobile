@@ -10140,6 +10140,7 @@ msgid "Nameplate"
 msgstr "名牌"
 
 #: src/ui/designs/labels.ts
+#: src/ui/settings/user/Appearance.tsx
 msgid "Nameplates"
 msgstr "铭牌"
 
@@ -15141,6 +15142,10 @@ msgstr "显示更多"
 msgid "Show name styles"
 msgstr "显示名称样式"
 
+#: src/ui/settings/user/Appearance.tsx
+msgid "Show nameplates"
+msgstr "显示名牌"
+
 #: src/notifications/PushSettings.tsx
 msgid "Show notifications while the app is open or in the background."
 msgstr "应用打开或在后台运行时显示通知。"
@@ -16419,6 +16424,10 @@ msgstr "目前就这些。"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The 30 days to appeal have passed."
 msgstr "30 天申诉期限已过。"
+
+#: src/ui/settings/user/Appearance.tsx
+msgid "The art some people put behind their name in member lists."
+msgstr "有些人在成员列表中放在名字后面的图案。"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "The audit log couldn't be loaded"

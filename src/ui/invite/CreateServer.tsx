@@ -37,6 +37,7 @@ import {
   withTimeout,
 } from "./serverTemplates";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 const SERVER_RULES = "https://zrzur.com/legal/server-owner-rules";
 const WRITE_TIMEOUT = 20_000;
@@ -334,7 +335,7 @@ export function AddServerFlow({ code }: { code?: string }) {
                   ))}
                 </View>
                 {/* web: "Copy a server setup" sits with the ready-made starts, when the server has it on */}
-                {importAvailability(client).open ? (
+                {ON_PHONE.copyServer && importAvailability(client).open ? (
                   <View style={{ marginTop: 8 }}>
                     <Row art="community" label={t`Copy a server setup`} testID="create-copy" onPress={() => router.push("/copy-server")} />
                   </View>

@@ -23,6 +23,7 @@ import { lastServer } from "./lastServer";
 import { useWide } from "./useWide";
 import { CountBadge } from "./parts";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 export type Tab = "servers" | "messages" | "discover" | "mentions";
 
@@ -295,7 +296,7 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             badge={messages}
             onPress={go("messages", () => router.replace("/home"))}
           />
-          <TabButton testID="tab-discover" icon="compass" label={t`Discover`} active={current === "discover"} onPress={go("discover", () => router.replace("/discover"))} />
+          {ON_PHONE.discover ? <TabButton testID="tab-discover" icon="compass" label={t`Discover`} active={current === "discover"} onPress={go("discover", () => router.replace("/discover"))} /> : null}
           <TabButton
             testID="tab-mentions"
             icon="at"

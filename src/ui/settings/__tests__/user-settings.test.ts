@@ -31,13 +31,14 @@ beforeAll(() => {
 describe("user settings list", () => {
   it("lists the phone pages in web order and hides tab-only pages", () => {
     const groups = userSectionGroups(userSections(i18n, { billing: false, video: true }));
+    // My data (a big export) is for a computer: off on the phone (K44)
     expect(groups.map(([c]) => c)).toEqual(["User settings", "Help & safety", "Client settings"]);
-    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
+    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
   });
 
   it("leaves Activity out: game detection is the desktop app's", () => {
     const on = userSectionGroups(userSections(i18n, { billing: false, video: true, activity: true }));
-    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data"]);
+    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps"]);
     // the last card's pages open, but are no group rows
     const all = userSections(i18n, { billing: false, video: true });
     for (const id of ["notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);

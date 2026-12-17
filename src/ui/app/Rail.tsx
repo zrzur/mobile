@@ -35,6 +35,7 @@ import { Logo } from "../Logo";
 
 import { MentionDot, StateBar, UnreadDot, type VoiceMark, VoiceDot } from "./railMarks";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** The release this build belongs to (web CONFIGURATION.RELEASE_CHANNEL; read as Settings reads it) */
 const RELEASE_CHANNEL = resolveReleaseChannel(
@@ -313,7 +314,7 @@ export function Rail({ selected }: { selected?: string }) {
                 {({ hovered }) => <Icon name="plus" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
               </PressScale>
               {/* Zrzur's own Discover; phones reach it from the bottom bar (web ServerList, hidden on _phone) */}
-              {wide ? (
+              {wide && ON_PHONE.discover ? (
                 <PressScale
                   testID="tab-discover"
                   accessibilityRole="button"

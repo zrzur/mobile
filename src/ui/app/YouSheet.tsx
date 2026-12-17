@@ -41,6 +41,7 @@ import { glassInk } from "./glass";
 import { GroupRow, RowGroup } from "./parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -371,17 +372,19 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
             }}
           />
         ) : null}
-        <GroupRow
-          icon="palette"
-          label={t`Designs`}
-          chevron
-          testID="you-designs"
-          onPress={() => {
-            // the wall's first page is asked for while the screen slides in
-            startDesigns(client);
-            go("/designs" as never);
-          }}
-        />
+        {ON_PHONE.designs ? (
+          <GroupRow
+            icon="palette"
+            label={t`Designs`}
+            chevron
+            testID="you-designs"
+            onPress={() => {
+              // the wall's first page is asked for while the screen slides in
+              startDesigns(client);
+              go("/designs" as never);
+            }}
+          />
+        ) : null}
         <GroupRow icon="notebook" label={t`Saved notes`} chevron onPress={() => go("/saved-notes")} testID="you-saved" />
         {lists ? <GroupRow icon="bookmark-simple" label={t`Saved messages`} chevron onPress={() => go("/saved")} testID="you-saved-messages" /> : null}
         {lists ? <GroupRow icon="clock" label={t`Reminders`} chevron onPress={() => go("/reminders")} testID="you-reminders" /> : null}
