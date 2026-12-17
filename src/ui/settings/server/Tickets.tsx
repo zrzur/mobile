@@ -14,6 +14,7 @@ import { AText } from "@/ui/kit/Text";
 
 import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
 import { FieldLabel } from "./controls";
+import { TicketRules } from "./TicketRules";
 import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { draftOf, MAX_TYPES, newTypeId, sameDraft, type TicketsDraft, type TicketsSettings, ticketsBody, toggleRole, typesReady } from "./ticketsLogic";
 import { radius } from "@/theme/tokens";
@@ -72,7 +73,7 @@ export function TicketsSection({ server }: { server: Server }) {
     setPending(true);
     setError(undefined);
     try {
-      const tickets = ticketsBody(enabled, values);
+      const tickets = ticketsBody(enabled, values, stored);
       const answer = (await client.api.patch(`/servers/${server.id as ""}` as never, { tickets } as never)) as { tickets?: TicketsSettings | null } | undefined;
       const next = answer && "tickets" in answer ? (answer.tickets ?? null) : { ...tickets };
       setStored(next);
@@ -181,6 +182,8 @@ export function TicketsSection({ server }: { server: Server }) {
                 </View>
               ) : null}
             </View>
+
+            <TicketRules server={server} draft={draft} manage={manage} set={(change) => setDraft((now) => ({ ...now, ...change }))} />
 
             <View style={{ gap: 8 }}>
               <SubTitle title={t`Name of the entry`} text={t`What members see in the server's menu. Empty: "Open a ticket".`} />

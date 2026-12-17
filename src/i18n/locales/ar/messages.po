@@ -878,6 +878,10 @@ msgstr "قد تُسحب الشارة إذا نيلت بالاحتيال أو ب�
 msgid "A badge means only what this page says. It is not an endorsement and not a guarantee of quality or safety."
 msgstr "لا تعني الشارة إلا ما تقوله هذه الصفحة، وليست توصية ولا ضمانًا للجودة أو الأمان."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages."
+msgstr "ينضم بوت من هذا السيرفر إلى كل تذكرة. يمكنه فتح التذاكر للأعضاء وإغلاقها واستلامها والتذكير، ويستجيب لأزرارك وقوائمك الخاصة في رسائل التذكرة."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "A bot sends spam, abuses commands or asks for too much"
 msgstr "بوت يرسل رسائل مزعجة أو يسيء استخدام الأوامر أو يطلب أكثر من اللازم"
@@ -986,6 +990,10 @@ msgstr "مساهمة تقنية حقيقية وموثّقة في زرزور نف
 #: src/ui/settings/server/Apps.tsx
 msgid "A member"
 msgstr "عضو"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A member closing their ticket gives 1 to 5 stars."
+msgstr "العضو الذي يغلق تذكرته يعطي من 1 إلى 5 نجوم."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A member of the official Zrzur team. Server moderators don't get this badge."
@@ -1360,6 +1368,10 @@ msgstr "إضافة"
 #: src/app/(app)/discover.tsx
 msgid "Add <0>{0}</0> to Discover"
 msgstr "أضف <0>{0}</0> إلى «اكتشف»"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Add a bot to the server first (Apps)."
+msgstr "أضف بوتًا إلى السيرفر أولًا (التطبيقات)."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Add a button"
@@ -2316,6 +2328,10 @@ msgstr "اطرح سؤالًا ودع الآخرين يصوّتون. تتحدّث
 msgid "Ask anything. Write your questions in the channel before the start."
 msgstr "اسأل ما تشاء. اكتب أسئلتك في القناة قبل البداية."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ask how the help was"
+msgstr "اسأل كيف كانت المساعدة"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ask members to rate the help"
 msgstr "طلب تقييم الخدمة من الأعضاء"
@@ -3145,6 +3161,7 @@ msgstr "لا يرى هذه القناة"
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/InCall.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Cancel"
 msgstr "إلغاء"
@@ -3978,6 +3995,14 @@ msgstr "مغلقة"
 msgid "closed the stage {channel}"
 msgstr "أغلق المسرح {channel}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closed tickets go to"
+msgstr "التذاكر المغلقة تذهب إلى"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closing"
+msgstr "الإغلاق"
+
 #: src/ui/designs/packLabels.ts
 msgid "Cloud Headphones"
 msgstr "سمّاعات بيضاء"
@@ -4311,6 +4336,10 @@ msgstr "متصل"
 #: src/ui/settings/userSections.ts
 msgid "Connected apps"
 msgstr "التطبيقات المرتبطة"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Connected bot"
+msgstr "البوت المرتبط"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Connected on {date}"
@@ -5487,8 +5516,13 @@ msgstr "حذف التسجيل"
 #: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect"
 msgstr "قطع الاتصال"
+
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "Disconnect {who} from voice?"
+msgstr "فصل {who} عن الصوت؟"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect from voice"
@@ -5760,6 +5794,11 @@ msgctxt "scheduled events"
 msgid "Edit"
 msgstr "تعديل"
 
+#. placeholder {0}: me.displayName
+#: src/ui/server/IdentitySheet.tsx
+msgid "Edit {0}'s identity"
+msgstr "تعديل هوية {0}"
+
 #: src/ui/profile/UserMenu.tsx
 msgid "Edit {name}'s roles"
 msgstr "تعديل أدوار {name}"
@@ -5792,6 +5831,7 @@ msgstr "تعديل المجلد"
 msgid "Edit group name and description"
 msgstr "تعديل اسم المجموعة ووصفها"
 
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/ServerInfo.tsx
 msgid "Edit identity"
 msgstr "تعديل الهوية"
@@ -6464,6 +6504,10 @@ msgstr "املأ «{label}»."
 #: src/chat/interactions/CommandBar.tsx
 msgid "Fill in \"{name}\"."
 msgstr "املأ «{name}»."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Fill in:"
+msgstr "يُملأ:"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Film"
@@ -8312,6 +8356,14 @@ msgstr "حفظ نص الرسائل"
 msgid "Keep: until {0}"
 msgstr "إبقاؤها: حتى {0}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps one member from filling the channel list."
+msgstr "يمنع عضوًا واحدًا من ملء قائمة القنوات."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps open tickets apart from finished ones."
+msgstr "يفصل التذاكر المفتوحة عن المنتهية."
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "يحافظ على أمان زرزور للجميع."
@@ -8638,6 +8690,10 @@ msgstr "وصلت إلى الحد الأقصى"
 msgid "Limited"
 msgstr "محدود"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Limits"
+msgstr "الحدود"
+
 #: src/ui/designs/labels.ts
 msgid "Lina"
 msgstr "لينا"
@@ -8932,6 +8988,7 @@ msgstr "مقفل"
 
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
+#: src/ui/settings/server/TicketRules.tsx
 msgid "Log channel"
 msgstr "قناة السجلات"
 
@@ -9381,6 +9438,8 @@ msgid "Member since"
 msgstr "عضو منذ"
 
 #. placeholder {0}: d.since
+#. placeholder {0}: f.since
+#: src/ui/settings/server/Members.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Member since {0}"
 msgstr "عضو منذ {0}"
@@ -10049,6 +10108,10 @@ msgstr "الاسم أ–ي"
 msgid "Name in the link"
 msgstr "الاسم في الرابط"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Name of a new ticket"
+msgstr "اسم التذكرة الجديدة"
+
 #: src/ui/settings/server/Tickets.tsx
 msgid "Name of the entry"
 msgstr "اسم الخيار"
@@ -10251,6 +10314,10 @@ msgstr "جديد هذا الأسبوع"
 msgid "New thread"
 msgstr "خيط جديد"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "New tickets per member in an hour"
+msgstr "تذاكر جديدة لكل عضو في الساعة"
+
 #: src/chat/MessageRow.tsx
 msgid "New to the server"
 msgstr "جديد في السيرفر"
@@ -10358,6 +10425,10 @@ msgstr "لا يوجد حظر يطابق هذا البحث"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No beta features are open to you right now."
 msgstr "لا توجد ميزات تجريبية متاحة لك حاليًا."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No bot"
+msgstr "بلا بوت"
 
 #: src/app/(app)/discover.tsx
 msgid "No bots are listed yet."
@@ -10515,6 +10586,10 @@ msgstr "لا روابط بعد"
 msgid "No links yet."
 msgstr "لا توجد روابط بعد."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No log"
+msgstr "بلا سجل"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No longer eligible"
 msgstr "لم يعد مؤهلًا"
@@ -10625,6 +10700,10 @@ msgstr "لا توجد تذكيرات. اختر «ذكّرني» من قائمة 
 #: src/ui/settings/server/Joining.tsx
 msgid "No requests waiting"
 msgstr "لا طلبات منتظرة"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No role chosen: every member. With roles: only members who have one of them."
+msgstr "بلا رتبة مختارة: كل الأعضاء. مع رتب: فقط الأعضاء الذين لديهم إحداها."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
@@ -11246,9 +11325,17 @@ msgstr "فقط في تطبيق زرزور لسطح المكتب."
 msgid "Only invites from people allowed to invite. No requests."
 msgstr "الدعوات فقط ممّن يحق لهم الدعوة. بلا طلبات."
 
+#: src/ui/settings/server/TicketRules.tsx
+#~ msgid "Only members with one of these roles. None chosen: every member."
+#~ msgstr ""
+
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Only official messages from the Zrzur team arrive here."
 msgstr "تصل هنا الرسائل الرسمية من فريق زرزور فقط."
+
+#: src/ui/server/IdentitySheet.tsx
+msgid "Only on {serverName}. An empty nickname shows their own name."
+msgstr "على {serverName} فقط. الاسم المستعار الفارغ يُظهر اسمه الأصلي."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Only on strong devices. This device is not strong enough, so animations stay off."
@@ -11349,6 +11436,10 @@ msgstr "لا يرى الغرفة إلا من تسمح لهم."
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Only the roles you let in below can see it."
 msgstr "لا يراها إلا الأدوار التي تسمح لها أدناه."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Only the team closes tickets"
+msgstr "الفريق فقط يغلق التذاكر"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Only their friends see more."
@@ -11558,6 +11649,10 @@ msgstr "فتح الخيط"
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 msgid "Open ticket"
 msgstr "فتح التذكرة"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Open tickets per member"
+msgstr "التذاكر المفتوحة لكل عضو"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Open to everyone"
@@ -15961,6 +16056,10 @@ msgstr "مصمم متميز"
 msgid "Super Creator is chosen by the team after at least {k} published designs."
 msgstr "يختار الفريق «المبدع المتميز» بعد {k} تصميمًا منشورًا على الأقل."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "support"
+msgstr "دعم"
+
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/Tickets.tsx
 msgid "Support"
@@ -16557,6 +16656,10 @@ msgstr "العضو"
 msgid "The member sees the rule's name as the reason."
 msgstr "يرى العضو اسم القاعدة سببًا للحجب."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The member who opened it can't close it."
+msgstr "العضو الذي فتحها لا يستطيع إغلاقها."
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
 msgstr "لن يراها بعد الآن العضو الذي فتحها. يمكنك إعادة فتحها أو حذفها لاحقًا."
@@ -16576,6 +16679,10 @@ msgstr "لا يمكن اختبار الميكروفون أثناء مكالمة.
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
 msgstr "شهر وسنة الميلاد المسجّلان في هذا الحساب أقل من الحد الأدنى للعمر في زرزور. المحتوى المصنّف للبالغين مغلق، وقد يراجع فريقنا الحساب. إذا كان التاريخ خاطئاً فراسلنا على privacy@zrzur.com."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+msgstr "الاسم الذي تأخذه قناة التذكرة الجديدة. التذاكر المغلقة تُسمّى closed-0042."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The name or branding is not the entity's own."
@@ -16765,6 +16872,10 @@ msgstr "يرى مالك السيرفر كل القنوات."
 msgid "The server was deleted."
 msgstr "حُذف السيرفر."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+msgstr "يكتب السيرفر سطرًا هناك عندما تُفتح تذكرة أو تُستلم أو تُغلق أو يُعاد فتحها، مع من قام بذلك."
+
 #: src/ui/settings/server/Wings.tsx
 msgid "The server's level and its perks."
 msgstr "مستوى السيرفر ومزاياه."
@@ -16889,6 +17000,10 @@ msgstr "تحقق فريق زرزور من أن هذا هو السيرفر الر
 msgid "Their creations"
 msgstr "إبداعاته"
 
+#: src/ui/server/IdentitySheet.tsx
+msgid "Their main avatar"
+msgstr "صورته الرئيسية"
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "السمة"
@@ -16937,9 +17052,17 @@ msgstr "لديه {limit} صديق بالفعل، وهو الحد الأقصى ل
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
 msgstr "لديها صلاحيات خاصة بها: {leakNames}. اجعلها تتبع الفئة من نظرة عامة."
 
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "They leave the call and can join again."
+msgstr "يخرج من المكالمة ويمكنه الانضمام مجددًا."
+
 #: src/ui/events/EventShare.tsx
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "يرون العنوان والوقت والغلاف واسم السيرفر. ولا يرون أبدًا من سيحضر."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "They stay where they are"
+msgstr "تبقى في مكانها"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -17396,6 +17519,10 @@ msgstr "بلغ هذا السيرفر الحد الأقصى من الويب هو�
 msgid "This server has no channels yet"
 msgstr "لا توجد قنوات في هذا السيرفر بعد"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "This server has no roles yet: every member can."
+msgstr "لا توجد رتب في هذا السيرفر بعد: كل الأعضاء يستطيعون."
+
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "This server has no roles yet. Make one in Roles first."
@@ -17619,9 +17746,21 @@ msgstr "ضع علامة في المربع للموافقة قبل المتابع
 msgid "Ticket"
 msgstr "تذكرة"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket bot"
+msgstr "بوت التذاكر"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ticket categories, one per line"
 msgstr "أقسام التذاكر، كل قسم في سطر"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket channels"
+msgstr "قنوات التذاكر"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket log"
+msgstr "سجل التذاكر"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Tickets"
@@ -19431,6 +19570,10 @@ msgstr "من يستطيع الانضمام"
 msgid "Who can join, what they must accept, and what they see first."
 msgstr "من يمكنه الانضمام، وما يجب أن يوافق عليه، وما يراه أولاً."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Who can open a ticket"
+msgstr "من يستطيع فتح تذكرة"
+
 #: src/ui/settings/user/Privacy.tsx
 msgid "Who can reach you"
 msgstr "من يستطيع الوصول إليك"
@@ -19565,6 +19708,10 @@ msgstr "صنوبر الشتاء"
 #: src/ui/settings/server/Tickets.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
 msgstr "مع الأنواع يختار العضو نوعًا عند فتح التذكرة، ويمكن أن يذهب كل نوع إلى أدوار خاصة به. بلا أنواع يوجد نوع واحد من التذاكر."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "With one, opening again takes them to the ticket they have."
+msgstr "مع واحدة، الفتح مرة أخرى يأخذه إلى تذكرته الحالية."
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw"

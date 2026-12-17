@@ -1,13 +1,13 @@
 import { storedTags, tagEmojiOf, tagsBody, tagsDirty, tagsValid, newTagId, MAX_NAME } from "../channel/forumTagsLogic";
 import { base64ToUrl, base64url, codeFrom, linesOf, purgeDate, resolveAssistant, tabsOf } from "../server/assistantLogic";
-import { draftOf, MAX_ROLES, newTypeId, sameDraft, ticketsBody, toggleRole, typesReady } from "../server/ticketsLogic";
+import { draftOf, MAX_ROLES, newTypeId, sameDraft, sampleName, ticketsBody, toggleRole, typesReady } from "../server/ticketsLogic";
 
 const BOT = "01HZZZZZZZZZZZZZZZZZZZZZZZ";
 
 describe("tickets settings", () => {
   it("starts a draft from the stored settings, with empty values for what is missing", () => {
-    expect(draftOf(undefined)).toEqual({ category: "", staff_roles: [], message: "", label: "", types: [] });
-    expect(draftOf({ enabled: true, category: "c1", staff_roles: ["r1"], types: [{ id: "a", name: "Help", staff_roles: null }] })).toEqual({
+    expect(draftOf(undefined)).toMatchObject({ category: "", staff_roles: [], message: "", label: "", types: [] });
+    expect(draftOf({ enabled: true, category: "c1", staff_roles: ["r1"], types: [{ id: "a", name: "Help", staff_roles: null }] })).toMatchObject({
       category: "c1",
       staff_roles: ["r1"],
       message: "",
@@ -34,7 +34,7 @@ describe("tickets settings", () => {
     expect(newTypeId(1, 0.5)).not.toBe(newTypeId(2, 0.5));
   });
   it("sends trimmed text and leaves empty values out", () => {
-    expect(ticketsBody(true, { category: "", staff_roles: ["r"], message: "  ", label: " Help ", types: [{ id: "a", name: " Billing ", staff_roles: [] }] })).toEqual({
+    expect(ticketsBody(true, { ...draftOf(undefined), category: "", staff_roles: ["r"], message: "  ", label: " Help ", types: [{ id: "a", name: " Billing ", staff_roles: [] }] })).toMatchObject({
       enabled: true,
       category: undefined,
       staff_roles: ["r"],
@@ -42,6 +42,36 @@ describe("tickets settings", () => {
       label: "Help",
       types: [{ id: "a", name: "Billing", staff_roles: [] }],
     });
+  });
+  it("reads the rules with the server's defaults", () => {
+    expect(draftOf({ max_open: 0, per_hour: 99, staff_close_only: true })).toMatchObject({ max_open: 1, per_hour: 10, staff_close_only: true, no_rating: false, open_roles: [], bot: "" });
+  });
+  it("names a ticket channel as the server does", () => {
+    expect(sampleName("", "support", "sara")).toBe("ticket-0042");
+    expect(sampleName("{kind} {user} {number}", "Support", "Sara")).toBe("support-sara-0042");
+    expect(sampleName("   ", "support", "sara")).toBe("ticket-0042");
+  });
+  it("keeps what was set on the web, which the phone does not edit", () => {
+    const stored = {
+      enabled: true,
+      opened: 12,
+      panels: [{ id: "p" }],
+      rooms: ["room"],
+      max_open: 2,
+      no_rating: true,
+      bot: "bot",
+      log_channel: null,
+      types: [{ id: "a", name: "Old", staff_roles: [], emoji: "🎫", form: { custom_id: "f", title: "Form", components: [] } }],
+    };
+    const body = ticketsBody(false, { ...draftOf(stored), category: "c", staff_roles: [], message: "", label: "", types: [{ id: "a", name: "Billing", staff_roles: ["r"] }, { id: "b", name: "New", staff_roles: [] }] }, stored);
+    expect(body).toMatchObject({ enabled: false, category: "c", rooms: ["room"], max_open: 2, no_rating: true, bot: "bot" });
+    expect(body).not.toHaveProperty("opened");
+    expect(body).not.toHaveProperty("panels");
+    expect(body.log_channel).toBeUndefined();
+    expect(body.types).toEqual([
+      { id: "a", name: "Billing", staff_roles: ["r"], emoji: "🎫", form: { custom_id: "f", title: "Form", components: [] } },
+      { id: "b", name: "New", staff_roles: [] },
+    ]);
   });
 });
 

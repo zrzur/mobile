@@ -878,6 +878,10 @@ msgstr "Una insignia puede retirarse si se obtuvo mediante fraude, miembros o in
 msgid "A badge means only what this page says. It is not an endorsement and not a guarantee of quality or safety."
 msgstr "Una insignia significa solo lo que dice esta página. No es un respaldo ni una garantía de calidad o seguridad."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages."
+msgstr "Un bot de este servidor se une a cada ticket. Puede abrir tickets para los miembros, cerrarlos, atenderlos y enviar recordatorios, y responde a tus propios botones y menús en los mensajes del ticket."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "A bot sends spam, abuses commands or asks for too much"
 msgstr "Un bot envía spam, abusa de los comandos o pide demasiado"
@@ -986,6 +990,10 @@ msgstr "Una contribución técnica significativa y verificada al propio Zrzur, o
 #: src/ui/settings/server/Apps.tsx
 msgid "A member"
 msgstr "Un miembro"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A member closing their ticket gives 1 to 5 stars."
+msgstr "El miembro que cierra su ticket da de 1 a 5 estrellas."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A member of the official Zrzur team. Server moderators don't get this badge."
@@ -1360,6 +1368,10 @@ msgstr "Añadir"
 #: src/app/(app)/discover.tsx
 msgid "Add <0>{0}</0> to Discover"
 msgstr "Añadir <0>{0}</0> a Discover"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Add a bot to the server first (Apps)."
+msgstr "Primero añade un bot al servidor (Aplicaciones)."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Add a button"
@@ -2316,6 +2328,10 @@ msgstr "Haz una pregunta y deja que la gente vote. Los resultados se actualizan 
 msgid "Ask anything. Write your questions in the channel before the start."
 msgstr "Pregunta lo que quieras. Escribe tus preguntas en el canal antes del inicio."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ask how the help was"
+msgstr "Preguntar qué tal fue la ayuda"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ask members to rate the help"
 msgstr "Pedir a los miembros que valoren la ayuda"
@@ -3145,6 +3161,7 @@ msgstr "No puede ver este canal"
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/InCall.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Cancel"
 msgstr "Cancelar"
@@ -3978,6 +3995,14 @@ msgstr "Cerrado"
 msgid "closed the stage {channel}"
 msgstr "cerró el escenario {channel}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closed tickets go to"
+msgstr "Los tickets cerrados van a"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closing"
+msgstr "Cierre"
+
 #: src/ui/designs/packLabels.ts
 msgid "Cloud Headphones"
 msgstr "Auriculares de nube"
@@ -4311,6 +4336,10 @@ msgstr "Conectado"
 #: src/ui/settings/userSections.ts
 msgid "Connected apps"
 msgstr "Apps conectadas"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Connected bot"
+msgstr "Bot conectado"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Connected on {date}"
@@ -5487,8 +5516,13 @@ msgstr "Descartar grabación"
 #: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect"
 msgstr "Desconectar"
+
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "Disconnect {who} from voice?"
+msgstr "¿Desconectar a {who} de la voz?"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect from voice"
@@ -5760,6 +5794,11 @@ msgctxt "scheduled events"
 msgid "Edit"
 msgstr "Editar"
 
+#. placeholder {0}: me.displayName
+#: src/ui/server/IdentitySheet.tsx
+msgid "Edit {0}'s identity"
+msgstr "Editar la identidad de {0}"
+
 #: src/ui/profile/UserMenu.tsx
 msgid "Edit {name}'s roles"
 msgstr "Editar roles de {name}"
@@ -5792,6 +5831,7 @@ msgstr "Editar carpeta"
 msgid "Edit group name and description"
 msgstr "Editar nombre del grupo y descripción"
 
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/ServerInfo.tsx
 msgid "Edit identity"
 msgstr "Editar identidad"
@@ -6464,6 +6504,10 @@ msgstr "Rellena «{label}»."
 #: src/chat/interactions/CommandBar.tsx
 msgid "Fill in \"{name}\"."
 msgstr "Rellena «{name}»."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Fill in:"
+msgstr "Rellenar:"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Film"
@@ -8312,6 +8356,14 @@ msgstr "Conservar el texto de los mensajes"
 msgid "Keep: until {0}"
 msgstr "Mantener: hasta las {0}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps one member from filling the channel list."
+msgstr "Evita que un solo miembro llene la lista de canales."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps open tickets apart from finished ones."
+msgstr "Separa los tickets abiertos de los terminados."
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "Mantiene Zrzur seguro para todos."
@@ -8638,6 +8690,10 @@ msgstr "Límite alcanzado"
 msgid "Limited"
 msgstr "Limitado"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Limits"
+msgstr "Límites"
+
 #: src/ui/designs/labels.ts
 msgid "Lina"
 msgstr "Lina"
@@ -8932,6 +8988,7 @@ msgstr "Bloqueado"
 
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
+#: src/ui/settings/server/TicketRules.tsx
 msgid "Log channel"
 msgstr "Canal de registro"
 
@@ -9381,6 +9438,8 @@ msgid "Member since"
 msgstr "Miembro desde"
 
 #. placeholder {0}: d.since
+#. placeholder {0}: f.since
+#: src/ui/settings/server/Members.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Member since {0}"
 msgstr "Miembro desde {0}"
@@ -10049,6 +10108,10 @@ msgstr "Nombre A–Z"
 msgid "Name in the link"
 msgstr "Nombre en el enlace"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Name of a new ticket"
+msgstr "Nombre de un ticket nuevo"
+
 #: src/ui/settings/server/Tickets.tsx
 msgid "Name of the entry"
 msgstr "Nombre de la entrada"
@@ -10251,6 +10314,10 @@ msgstr "Nuevo esta semana"
 msgid "New thread"
 msgstr "Hilo nuevo"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "New tickets per member in an hour"
+msgstr "Tickets nuevos por miembro por hora"
+
 #: src/chat/MessageRow.tsx
 msgid "New to the server"
 msgstr "Nuevo en el servidor"
@@ -10358,6 +10425,10 @@ msgstr "Ningún baneo coincide con esa búsqueda"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No beta features are open to you right now."
 msgstr "Ahora mismo no tienes funciones beta disponibles."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No bot"
+msgstr "Sin bot"
 
 #: src/app/(app)/discover.tsx
 msgid "No bots are listed yet."
@@ -10515,6 +10586,10 @@ msgstr "Aún no hay enlaces"
 msgid "No links yet."
 msgstr "Aún no hay enlaces."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No log"
+msgstr "Sin registro"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No longer eligible"
 msgstr "Ya no es elegible"
@@ -10625,6 +10700,10 @@ msgstr "No hay recordatorios. Elige \"Recordarme\" en el menú de un mensaje y v
 #: src/ui/settings/server/Joining.tsx
 msgid "No requests waiting"
 msgstr "No hay solicitudes pendientes"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No role chosen: every member. With roles: only members who have one of them."
+msgstr "Sin roles elegidos: todos los miembros. Con roles: solo los miembros que tengan alguno."
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
@@ -11246,9 +11325,17 @@ msgstr "Solo en la app de escritorio de Zrzur."
 msgid "Only invites from people allowed to invite. No requests."
 msgstr "Solo invitaciones de quienes pueden invitar. Sin solicitudes."
 
+#: src/ui/settings/server/TicketRules.tsx
+#~ msgid "Only members with one of these roles. None chosen: every member."
+#~ msgstr ""
+
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Only official messages from the Zrzur team arrive here."
 msgstr "Aquí solo llegan mensajes oficiales del equipo de Zrzur."
+
+#: src/ui/server/IdentitySheet.tsx
+msgid "Only on {serverName}. An empty nickname shows their own name."
+msgstr "Solo en {serverName}. Un apodo vacío muestra su propio nombre."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Only on strong devices. This device is not strong enough, so animations stay off."
@@ -11349,6 +11436,10 @@ msgstr "Solo las personas que dejes entrar ven la sala."
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Only the roles you let in below can see it."
 msgstr "Solo los roles que dejes entrar abajo pueden verla."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Only the team closes tickets"
+msgstr "Solo el equipo cierra los tickets"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Only their friends see more."
@@ -11558,6 +11649,10 @@ msgstr "Abrir hilo"
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 msgid "Open ticket"
 msgstr "Abrir ticket"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Open tickets per member"
+msgstr "Tickets abiertos por miembro"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Open to everyone"
@@ -15961,6 +16056,10 @@ msgstr "Súper creador"
 msgid "Super Creator is chosen by the team after at least {k} published designs."
 msgstr "El equipo elige a Super Creator tras al menos {k} diseños publicados."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "support"
+msgstr "soporte"
+
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/Tickets.tsx
 msgid "Support"
@@ -16557,6 +16656,10 @@ msgstr "El miembro"
 msgid "The member sees the rule's name as the reason."
 msgstr "El miembro ve el nombre de la regla como motivo."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The member who opened it can't close it."
+msgstr "El miembro que lo abrió no puede cerrarlo."
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
 msgstr "El miembro que lo abrió dejará de verlo. Podrás reabrirlo o eliminarlo más tarde."
@@ -16576,6 +16679,10 @@ msgstr "La prueba de micrófono no funciona durante una llamada."
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
 msgstr "El mes y el año de nacimiento de esta cuenta están por debajo de la edad mínima para Zrzur. El contenido para adultos está cerrado y nuestro equipo podría revisar la cuenta. Si la fecha es incorrecta, escribe a privacy@zrzur.com."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+msgstr "El nombre que recibe el canal de un ticket nuevo. Los tickets cerrados se llaman closed-0042."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The name or branding is not the entity's own."
@@ -16765,6 +16872,10 @@ msgstr "El propietario del servidor ve todos los canales."
 msgid "The server was deleted."
 msgstr "El servidor se eliminó."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+msgstr "El servidor escribe ahí una línea cuando un ticket se abre, se atiende, se cierra o se reabre, con quién lo hizo."
+
 #: src/ui/settings/server/Wings.tsx
 msgid "The server's level and its perks."
 msgstr "El nivel del servidor y sus ventajas."
@@ -16889,6 +17000,10 @@ msgstr "La comprobación del equipo de Zrzur de que es el servidor oficial de un
 msgid "Their creations"
 msgstr "Sus creaciones"
 
+#: src/ui/server/IdentitySheet.tsx
+msgid "Their main avatar"
+msgstr "Su avatar principal"
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -16937,9 +17052,17 @@ msgstr "Ya tiene {limit} amigos, el máximo que puede tener una persona."
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
 msgstr "Tienen sus propios permisos: {leakNames}. Haz que sigan la categoría en Resumen."
 
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "They leave the call and can join again."
+msgstr "Sale de la llamada y puede volver a unirse."
+
 #: src/ui/events/EventShare.tsx
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "Ven el título, la hora, la portada y el nombre del servidor. Nunca quién va."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "They stay where they are"
+msgstr "Se quedan donde están"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -17396,6 +17519,10 @@ msgstr "Este servidor tiene el máximo de webhooks permitido ({max}). Elimina un
 msgid "This server has no channels yet"
 msgstr "Este servidor aún no tiene canales"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "This server has no roles yet: every member can."
+msgstr "Este servidor aún no tiene roles: todos los miembros pueden."
+
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "This server has no roles yet. Make one in Roles first."
@@ -17619,9 +17746,21 @@ msgstr "Marca la casilla para aceptar antes de continuar."
 msgid "Ticket"
 msgstr "Ticket"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket bot"
+msgstr "Bot de tickets"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ticket categories, one per line"
 msgstr "Categorías de tickets, una por línea"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket channels"
+msgstr "Canales de tickets"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket log"
+msgstr "Registro de tickets"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Tickets"
@@ -19431,6 +19570,10 @@ msgstr "Quién puede unirse"
 msgid "Who can join, what they must accept, and what they see first."
 msgstr "Quién puede unirse, qué debe aceptar y qué ve primero."
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Who can open a ticket"
+msgstr "Quién puede abrir un ticket"
+
 #: src/ui/settings/user/Privacy.tsx
 msgid "Who can reach you"
 msgstr "Quién puede contactarte"
@@ -19565,6 +19708,10 @@ msgstr "Pinos de invierno"
 #: src/ui/settings/server/Tickets.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
 msgstr "Con tipos, el miembro elige uno al abrir el ticket, y cada tipo puede ir a sus propios roles. Sin ninguno, hay un solo tipo de ticket."
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "With one, opening again takes them to the ticket they have."
+msgstr "Con uno solo, abrir de nuevo lleva al ticket que ya tiene."
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw"

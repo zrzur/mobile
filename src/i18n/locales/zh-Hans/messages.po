@@ -878,6 +878,10 @@ msgstr "如果徽章是通过欺诈、虚假成员或互动、冒充他人、盗
 msgid "A badge means only what this page says. It is not an endorsement and not a guarantee of quality or safety."
 msgstr "徽章仅代表本页所述含义，不代表认可，也不保证质量或安全。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages."
+msgstr "此服务器的一个机器人会加入每个工单。它可以为成员打开工单、关闭、认领和提醒，并响应你在工单消息中添加的自定义按钮和菜单。"
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "A bot sends spam, abuses commands or asks for too much"
 msgstr "机器人发送垃圾信息、滥用命令或索取过多权限"
@@ -986,6 +990,10 @@ msgstr "对 Zrzur 本身做出有意义且经核实的技术贡献，或担任�
 #: src/ui/settings/server/Apps.tsx
 msgid "A member"
 msgstr "一位成员"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "A member closing their ticket gives 1 to 5 stars."
+msgstr "成员关闭工单时可给出 1 到 5 星评价。"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A member of the official Zrzur team. Server moderators don't get this badge."
@@ -1360,6 +1368,10 @@ msgstr "添加"
 #: src/app/(app)/discover.tsx
 msgid "Add <0>{0}</0> to Discover"
 msgstr "将 <0>{0}</0> 添加到“发现”"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Add a bot to the server first (Apps)."
+msgstr "请先向服务器添加一个机器人（应用）。"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Add a button"
@@ -2316,6 +2328,10 @@ msgstr "提出问题，让大家投票。结果实时更新。"
 msgid "Ask anything. Write your questions in the channel before the start."
 msgstr "随便问。请在开始前把问题写在频道里。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ask how the help was"
+msgstr "询问帮助体验如何"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ask members to rate the help"
 msgstr "请成员为帮助评分"
@@ -3145,6 +3161,7 @@ msgstr "无法查看此频道"
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
 #: src/voice/ui/InCall.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Cancel"
 msgstr "取消"
@@ -3978,6 +3995,14 @@ msgstr "已关闭"
 msgid "closed the stage {channel}"
 msgstr "关闭了舞台 {channel}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closed tickets go to"
+msgstr "已关闭的工单移至"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Closing"
+msgstr "即将关闭"
+
 #: src/ui/designs/packLabels.ts
 msgid "Cloud Headphones"
 msgstr "云朵耳机"
@@ -4311,6 +4336,10 @@ msgstr "已连接"
 #: src/ui/settings/userSections.ts
 msgid "Connected apps"
 msgstr "已连接的应用"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Connected bot"
+msgstr "已连接的机器人"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Connected on {date}"
@@ -5487,8 +5516,13 @@ msgstr "放弃录音"
 #: src/voice/keepAlive.tsx
 #: src/voice/ui/CallControls.tsx
 #: src/voice/ui/CallPill.tsx
+#: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect"
 msgstr "断开连接"
+
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "Disconnect {who} from voice?"
+msgstr "要将 {who} 断开语音吗？"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Disconnect from voice"
@@ -5760,6 +5794,11 @@ msgctxt "scheduled events"
 msgid "Edit"
 msgstr "编辑"
 
+#. placeholder {0}: me.displayName
+#: src/ui/server/IdentitySheet.tsx
+msgid "Edit {0}'s identity"
+msgstr "编辑 {0} 的身份"
+
 #: src/ui/profile/UserMenu.tsx
 msgid "Edit {name}'s roles"
 msgstr "编辑 {name} 的角色"
@@ -5792,6 +5831,7 @@ msgstr "编辑文件夹"
 msgid "Edit group name and description"
 msgstr "编辑群组名称和描述"
 
+#: src/ui/profile/UserMenu.tsx
 #: src/ui/server/ServerInfo.tsx
 msgid "Edit identity"
 msgstr "编辑身份"
@@ -6464,6 +6504,10 @@ msgstr "请填写“{label}”。"
 #: src/chat/interactions/CommandBar.tsx
 msgid "Fill in \"{name}\"."
 msgstr "请填写“{name}”。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Fill in:"
+msgstr "填入："
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Film"
@@ -8312,6 +8356,14 @@ msgstr "保留消息文本"
 msgid "Keep: until {0}"
 msgstr "保留：直到 {0}"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps one member from filling the channel list."
+msgstr "防止单个成员占满频道列表。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Keeps open tickets apart from finished ones."
+msgstr "将未关闭的工单与已完成的分开。"
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Keeps Zrzur safe for everyone."
 msgstr "守护 Zrzur，让每个人都安全。"
@@ -8638,6 +8690,10 @@ msgstr "已达上限"
 msgid "Limited"
 msgstr "受限"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Limits"
+msgstr "限制"
+
 #: src/ui/designs/labels.ts
 msgid "Lina"
 msgstr "莉娜"
@@ -8932,6 +8988,7 @@ msgstr "已锁定"
 
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
+#: src/ui/settings/server/TicketRules.tsx
 msgid "Log channel"
 msgstr "日志频道"
 
@@ -9381,6 +9438,8 @@ msgid "Member since"
 msgstr "加入时间"
 
 #. placeholder {0}: d.since
+#. placeholder {0}: f.since
+#: src/ui/settings/server/Members.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Member since {0}"
 msgstr "自 {0} 起为成员"
@@ -10049,6 +10108,10 @@ msgstr "名称 A–Z"
 msgid "Name in the link"
 msgstr "链接中的名称"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Name of a new ticket"
+msgstr "新工单名称"
+
 #: src/ui/settings/server/Tickets.tsx
 msgid "Name of the entry"
 msgstr "菜单项名称"
@@ -10251,6 +10314,10 @@ msgstr "本周新增"
 msgid "New thread"
 msgstr "新主题串"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "New tickets per member in an hour"
+msgstr "每位成员每小时可创建的工单数"
+
 #: src/chat/MessageRow.tsx
 msgid "New to the server"
 msgstr "服务器新人"
@@ -10358,6 +10425,10 @@ msgstr "没有符合搜索的封禁"
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No beta features are open to you right now."
 msgstr "目前没有向你开放的测试功能。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No bot"
+msgstr "无机器人"
 
 #: src/app/(app)/discover.tsx
 msgid "No bots are listed yet."
@@ -10515,6 +10586,10 @@ msgstr "暂无链接"
 msgid "No links yet."
 msgstr "暂无链接。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No log"
+msgstr "无日志"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No longer eligible"
 msgstr "不再符合资格"
@@ -10625,6 +10700,10 @@ msgstr "没有提醒。在消息菜单中选择“提醒我”，它会在你选
 #: src/ui/settings/server/Joining.tsx
 msgid "No requests waiting"
 msgstr "没有待处理的请求"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "No role chosen: every member. With roles: only members who have one of them."
+msgstr "未选择身份组：所有成员。已选择身份组：仅拥有其中任一身份组的成员。"
 
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
@@ -11246,9 +11325,17 @@ msgstr "仅限 Zrzur 桌面应用。"
 msgid "Only invites from people allowed to invite. No requests."
 msgstr "仅限有邀请权限的人发出的邀请。无需申请。"
 
+#: src/ui/settings/server/TicketRules.tsx
+#~ msgid "Only members with one of these roles. None chosen: every member."
+#~ msgstr ""
+
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Only official messages from the Zrzur team arrive here."
 msgstr "这里只会收到来自 Zrzur 团队的官方消息。"
+
+#: src/ui/server/IdentitySheet.tsx
+msgid "Only on {serverName}. An empty nickname shows their own name."
+msgstr "仅在 {serverName} 中。昵称留空则显示对方自己的名字。"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Only on strong devices. This device is not strong enough, so animations stay off."
@@ -11349,6 +11436,10 @@ msgstr "只有你允许的人才能看到这个房间。"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Only the roles you let in below can see it."
 msgstr "只有你在下方放行的角色才能看到。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Only the team closes tickets"
+msgstr "仅工作人员可关闭工单"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Only their friends see more."
@@ -11558,6 +11649,10 @@ msgstr "打开主题串"
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 msgid "Open ticket"
 msgstr "创建工单"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Open tickets per member"
+msgstr "每位成员的未关闭工单数"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Open to everyone"
@@ -15961,6 +16056,10 @@ msgstr "超级创作者"
 msgid "Super Creator is chosen by the team after at least {k} published designs."
 msgstr "Super Creator 由团队在你至少发布 {k} 个设计后选出。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "support"
+msgstr "支持"
+
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/Tickets.tsx
 msgid "Support"
@@ -16557,6 +16656,10 @@ msgstr "成员"
 msgid "The member sees the rule's name as the reason."
 msgstr "成员会看到规则名称作为原因。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The member who opened it can't close it."
+msgstr "开启者无法关闭它。"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
 msgstr "创建它的成员将不再看到它。你之后可以重新打开或删除它。"
@@ -16576,6 +16679,10 @@ msgstr "通话期间无法进行麦克风测试。"
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
 msgstr "此账号的出生年月低于 Zrzur 的最低年龄要求。成人内容已关闭，我们的团队可能会审核该账号。如果日期有误，请写信至 privacy@zrzur.com。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
+msgstr "新工单频道的名称。已关闭的工单名为 closed-0042。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The name or branding is not the entity's own."
@@ -16765,6 +16872,10 @@ msgstr "服务器所有者可以看到所有频道。"
 msgid "The server was deleted."
 msgstr "该服务器已被删除。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "The server writes a line there when a ticket is opened, taken, closed or opened again, with who did it."
+msgstr "当工单被打开、认领、关闭或重新打开时，服务器会在此写一行记录，并注明操作者。"
+
 #: src/ui/settings/server/Wings.tsx
 msgid "The server's level and its perks."
 msgstr "服务器等级及其特权。"
@@ -16889,6 +17000,10 @@ msgstr "Zrzur 团队确认此服务器是真实游戏、公司、创作者或项
 msgid "Their creations"
 msgstr "他们的作品"
 
+#: src/ui/server/IdentitySheet.tsx
+msgid "Their main avatar"
+msgstr "对方的主头像"
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
 msgstr "主题"
@@ -16937,9 +17052,17 @@ msgstr "对方已有 {limit} 位好友，已达到单人上限。"
 msgid "They have their own permissions: {leakNames}. Make them follow the category in Overview."
 msgstr "它们有自己的权限：{leakNames}。请在“概览”中让它们沿用分类设置。"
 
+#: src/voice/ui/ParticipantSheet.tsx
+msgid "They leave the call and can join again."
+msgstr "对方会离开通话，之后可以重新加入。"
+
 #: src/ui/events/EventShare.tsx
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "他们能看到标题、时间、封面和服务器名称，但看不到谁会参加。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "They stay where they are"
+msgstr "保持原位"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -17396,6 +17519,10 @@ msgstr "此服务器的 Webhook 数量已达上限（{max}）。请先删除一�
 msgid "This server has no channels yet"
 msgstr "此服务器还没有频道"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "This server has no roles yet: every member can."
+msgstr "此服务器还没有身份组：所有成员都可以。"
+
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "This server has no roles yet. Make one in Roles first."
@@ -17619,9 +17746,21 @@ msgstr "请先勾选复选框表示接受，然后继续。"
 msgid "Ticket"
 msgstr "工单"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket bot"
+msgstr "工单机器人"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Ticket categories, one per line"
 msgstr "工单分类，每行一个"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket channels"
+msgstr "工单频道"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Ticket log"
+msgstr "工单日志"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Tickets"
@@ -19431,6 +19570,10 @@ msgstr "谁可以加入"
 msgid "Who can join, what they must accept, and what they see first."
 msgstr "谁可以加入、需要接受什么,以及首先看到什么。"
 
+#: src/ui/settings/server/TicketRules.tsx
+msgid "Who can open a ticket"
+msgstr "谁可以创建工单"
+
 #: src/ui/settings/user/Privacy.tsx
 msgid "Who can reach you"
 msgstr "谁可以联系你"
@@ -19565,6 +19708,10 @@ msgstr "冬日松林"
 #: src/ui/settings/server/Tickets.tsx
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
 msgstr "设置类型后，成员创建工单时选择一种，每种类型可以交给各自的身份组。不设置则只有一种工单。"
+
+#: src/ui/settings/server/TicketRules.tsx
+msgid "With one, opening again takes them to the ticket they have."
+msgstr "限制为一个时，再次创建会跳转到其现有工单。"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw"
