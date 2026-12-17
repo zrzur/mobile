@@ -15,9 +15,10 @@
  */
 import { useLingui } from "@lingui/react";
 import { useEffect, useId } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { AccessibilityInfo, ActivityIndicator, Platform, View } from "react-native";
 import { toast, Toaster } from "sonner-native";
 
+import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
 import { fontFamily } from "@/theme/fonts";
 import { radius } from "@/theme/tokens";
@@ -46,12 +47,19 @@ export function activeToastLayer(): string | undefined {
 export function showToast(text: string, kind: ToastKind = "note") {
   if (!text) return;
   const options = { id: `${kind}:${text}`, toasterId: topLayer() };
+  // VoiceOver does not read the toast's live region (Android's TalkBack does)
+  if (Platform.OS === "ios") AccessibilityInfo.announceForAccessibility(text);
   if (kind === "error") {
     haptics.error();
     toast.error(text, options);
   } else if (kind === "success") toast.success(text, options);
   else if (kind === "warning") toast.warning(text, options);
   else toast(text, options);
+}
+
+/** Say why something failed (describeError's words) as an error toast */
+export function showError(err: unknown) {
+  showToast(describeError(err), "error");
 }
 
 /** Close every toast (on sign-out, say) */

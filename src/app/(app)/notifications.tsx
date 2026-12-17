@@ -12,6 +12,7 @@ import { mixHex } from "@/client/connection";
 import { useSolid } from "@/sdk/bridge";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { CenterNote, HeaderButton } from "@/ui/app/parts";
 import { PhoneTabs } from "@/ui/app/PhoneTabs";
 import { useWide } from "@/ui/app/useWide";
@@ -297,7 +298,7 @@ export default function Notifications() {
     void user
       .openDM()
       .then((dm) => router.replace({ pathname: "/channel/[id]", params: { id: dm.id } }))
-      .catch(() => haptics.error());
+      .catch(showError);
 
   // not opened yet: the accent at 7 % over the group (web NotificationsPhone data-new)
   const wash = mixHex(palette.accent, palette.field, 7);
@@ -321,8 +322,8 @@ export default function Notifications() {
         </AText>
       </PressableRow>
       <View style={{ flexDirection: "row", gap: 8, paddingStart: narrow ? 14 : 70, paddingEnd: 14, marginTop: 8 }}>
-        <Answer primary label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), () => haptics.error())} />
-        <Answer label={t`Decline`} onPress={() => void user.removeFriend().catch(() => haptics.error())} />
+        <Answer primary label={t`Accept`} onPress={() => void user.addFriend().then(() => haptics.success(), showError)} />
+        <Answer label={t`Decline`} onPress={() => void user.removeFriend().catch(showError)} />
         <Answer label={t`Send message`} icon="chat-circle" onPress={() => sendMessage(user)} />
       </View>
     </View>

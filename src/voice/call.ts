@@ -523,13 +523,17 @@ class CallController {
   /** Front or back camera */
   async flipCamera() {
     const facing = callStore.get().facing === "user" ? "environment" : "user";
-    patch({ facing });
     const track = this.#room?.localParticipant.getTrackPublication("camera" as Track.Source)?.track as LocalVideoTrack | undefined;
-    if (!track) return;
+    if (!track) {
+      patch({ facing });
+      return;
+    }
     try {
       await track.restartTrack({ facingMode: facing });
+      // the side shown changes only once the camera did (the mirror follows it)
+      patch({ facing });
     } catch (error) {
-      console.warn("[voice] camera not switched", error);
+      this.#actionError(error);
     }
   }
 

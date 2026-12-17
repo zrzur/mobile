@@ -8,6 +8,7 @@ import { Pressable, View } from "react-native";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { RowGroup } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { Button } from "@/ui/kit";
@@ -93,7 +94,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
           value={f.max}
           onClose={() => setPicker(false)}
           // 0 takes the limit away (null would mean "no change")
-          onPick={(v) => void channel.edit({ voice: { max_users: v } } as never).catch(() => {})}
+          onPick={(v) => void channel.edit({ voice: { max_users: v } } as never).catch(showError)}
           options={(ROOM.includes(f.max) ? ROOM : [...ROOM, f.max].sort((a, b) => a - b)).map((n) => ({
             value: n,
             label: n === 0 ? t`No limit` : t`${plural(n, { one: "# person", other: "# people" })}`,
@@ -105,7 +106,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
           title={t`Slow mode in ${channelName}`}
           value={f.slowmode}
           onClose={() => setPicker(false)}
-          onPick={(v) => void channel.edit({ slowmode: v } as never).catch(() => {})}
+          onPick={(v) => void channel.edit({ slowmode: v } as never).catch(showError)}
           options={SLOWMODE.map((n) => ({ value: n, label: n === 0 ? t`Slow mode off` : t`Slow mode: ${duration(n, i18n.locale)}` }))}
         />
       )}

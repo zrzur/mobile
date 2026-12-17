@@ -537,6 +537,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
         text={head.canCreate ? t`Create a channel so members have a place to talk.` : t`Channels you can see will show up here once they are added.`}
         action={head.canCreate ? <Button label={t`Create channel`} icon="plus" onPress={() => setCreating(true)} testID="server-create-first-channel" /> : undefined}
       />
+    ) : query.trim() && !rows.length ? (
+      <EmptyState testID="server-no-channel-match" icon="magnifying-glass" title={t`No channel matches your search.`} />
     ) : null;
 
   return (

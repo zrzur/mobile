@@ -9,6 +9,8 @@ import { useClient } from "@/client/ClientProvider";
 import { useServerIds } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showAppDialog } from "@/ui/kit/appDialog";
+import { showError } from "@/ui/kit/toast";
 import { GroupRow, RowGroup } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { AuthButton, TextField } from "@/ui/auth/parts";
@@ -93,7 +95,7 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
         {...a11y}
         onPress={() => {
           if (drag && !drag.tapAllowed()) return;
-          void save((list) => toggleFolder(list, folder.id)).catch(() => undefined);
+          void save((list) => toggleFolder(list, folder.id)).catch(showError);
         }}
         style={{ width: 54, height: 48, alignItems: "center", justifyContent: "center" }}
       >
@@ -114,7 +116,15 @@ export function FolderTile({ folder, servers, selected, renderServer }: { folder
         }}
         onDelete={() => {
           setMenu(false);
-          void save((list) => deleteFolder(list, folder.id)).catch(() => undefined);
+          // asks first; the servers stay, only the grouping goes
+          showAppDialog({
+            title: t`Delete this folder?`,
+            text: t`The servers in it stay in your list. Only the folder goes.`,
+            confirm: t`Delete folder`,
+            cancel: t`Cancel`,
+            danger: true,
+            onConfirm: () => void save((list) => deleteFolder(list, folder.id)).catch(showError),
+          });
         }}
       />
       {edit ? <FolderEditSheet folder={folder} onClose={() => setEdit(false)} /> : null}

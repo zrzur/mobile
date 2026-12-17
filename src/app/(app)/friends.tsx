@@ -12,6 +12,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { CountBadge, ScreenHeader, SearchField } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
@@ -50,6 +51,7 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
   const { t } = useLingui();
   const { palette } = useTheme();
   const [down, setDown] = useState(false);
+  const [busy, setBusy] = useState(false);
   const f = useFields(user, (u) => ({
     name: u.displayName,
     avatar: u.animatedAvatarURL,
@@ -76,7 +78,14 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
     const dm = await user.openDM();
     router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
   };
-  const run = (action: () => Promise<unknown>) => void action().catch(() => {});
+  // one answer at a time: a double tap sends nothing twice; a failure says why
+  const run = (action: () => Promise<unknown>) => {
+    if (busy) return;
+    setBusy(true);
+    void action()
+      .catch(showError)
+      .finally(() => setBusy(false));
+  };
   // a picked name colour only where it reads on the group
   const nameColour = f.colour && HEX.test(f.colour) && HEX.test(palette.field) && contrast(f.colour, palette.field) >= 4.5 ? f.colour : palette.fg;
   return (
@@ -120,15 +129,15 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {kind === "friend" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
+        {kind === "friend" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => run(message)} disabled={busy} /> : null}
         {kind === "incoming" ? (
           <>
-            <IconButton size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
-            <IconButton size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} disabled={busy} onPress={() => run(() => user.addFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} disabled={busy} onPress={() => run(() => user.removeFriend())} />
           </>
         ) : null}
-        {kind === "outgoing" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
-        {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} onPress={() => run(() => user.unblockUser())} /> : null}
+        {kind === "outgoing" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} disabled={busy} onPress={() => run(() => user.removeFriend())} /> : null}
+        {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} disabled={busy} onPress={() => run(() => user.unblockUser())} /> : null}
         <IconButton size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
       </View>
     </View>

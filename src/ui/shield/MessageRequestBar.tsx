@@ -6,6 +6,7 @@ import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { showToast } from "@/ui/kit/toast";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -89,6 +90,7 @@ export function MessageRequestBanner({
 
 /** The banner for a conversation: what each button does (web MessageRequestBar) */
 export function MessageRequestBar({ channel }: { channel: Channel }) {
+  const { t } = useLingui();
   const client = useClient();
   const minor = useUnder18();
   const [busy, setBusy] = useState<"accept" | "block" | "ignore">();
@@ -115,7 +117,18 @@ export function MessageRequestBar({ channel }: { channel: Channel }) {
         minor={minor}
         busy={busy}
         onAccept={() => void run("accept", () => acceptRequest(client, channel.id))}
-        onBlock={() => void run("block", async () => channel.recipient?.blockUser())}
+        onBlock={() => {
+          // asks first, as Block in the profile menu does
+          const who = person?.name ?? "";
+          showAppDialog({
+            title: t`Block ${who}?`,
+            text: t`They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later.`,
+            confirm: t`Block`,
+            cancel: t`Cancel`,
+            danger: true,
+            onConfirm: () => void run("block", async () => channel.recipient?.blockUser()),
+          });
+        }}
         onReport={() => person?.id && setReport({ kind: "User", id: person.id, label: person.name })}
         onIgnore={() =>
           void run("ignore", () => channel.delete()).then((done) => {

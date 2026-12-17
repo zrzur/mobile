@@ -2730,6 +2730,7 @@ msgstr "Заблокировать"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Block {who}?"
 msgstr "Заблокировать {who}?"
 
@@ -3139,6 +3140,7 @@ msgstr "Не видит этот канал"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -5205,6 +5207,10 @@ msgstr "Удалить этот дизайн навсегда?"
 msgid "Delete this event and its answers for good?"
 msgstr "Удалить это событие и ответы на него навсегда?"
 
+#: src/ui/server/RailFolders.tsx
+msgid "Delete this folder?"
+msgstr "Удалить эту папку?"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
 msgstr "Удалить это приглашение?"
@@ -6262,6 +6268,11 @@ msgstr "Все, кто видит это место, видят её"
 msgid "Everyone who sees the event"
 msgstr "Все, кто видит событие"
 
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Everyone's reactions on this message go away. This can't be undone."
+msgstr "Реакции всех участников на это сообщение исчезнут. Это нельзя отменить."
+
 #: src/ui/designs/labels.ts
 msgid "Everything"
 msgstr "Всё"
@@ -7109,6 +7120,11 @@ msgstr "Подарить"
 msgid "Give {0} a seat"
 msgstr "Дать место {0}"
 
+#. placeholder {0}: nameOf(handOver)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Give {0} the room?"
+msgstr "Передать комнату {0}?"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "Вернуть"
@@ -7340,6 +7356,10 @@ msgstr "Хади"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "Нимб"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Hand over"
+msgstr "Передать"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Hand over the room"
@@ -10355,6 +10375,10 @@ msgstr "Без категории"
 msgid "No channel called \"{value}\"."
 msgstr "Нет канала с названием \"{value}\"."
 
+#: src/ui/app/ServerPanel.tsx
+msgid "No channel matches your search."
+msgstr "Нет каналов по вашему запросу."
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "No channels in this category yet."
 msgstr "В этой категории пока нет каналов."
@@ -10442,6 +10466,7 @@ msgid "No files yet"
 msgstr "Файлов пока нет"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/new-group.tsx
 msgid "No friends match your search."
 msgstr "Подходящих друзей нет."
 
@@ -13083,8 +13108,18 @@ msgstr "Удалить {who} из друзей?"
 
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all"
+msgstr "Удалить все"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
 msgstr "Убрать все реакции"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all reactions?"
+msgstr "Удалить все реакции?"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
@@ -16746,6 +16781,10 @@ msgstr "Собственные эмодзи сервера."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "По тому, что увидела команда, назначение сервера неясно."
 
+#: src/ui/server/RailFolders.tsx
+msgid "The servers in it stay in your list. Only the folder goes."
+msgstr "Серверы из неё останутся в вашем списке. Удалится только папка."
+
 #: src/auth/errorText.ts
 msgid "The sound library isn't ready yet. Try again in a minute."
 msgstr "Библиотека звуков ещё не готова. Попробуйте через минуту."
@@ -16886,6 +16925,10 @@ msgstr "Эти настройки сейчас недоступны."
 msgid "These settings aren't available yet."
 msgstr "Эти настройки пока недоступны."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "They get its controls and you lose them."
+msgstr "Управление перейдёт к этому человеку, а вы его потеряете."
+
 #: src/auth/errorText.ts
 msgid "They have {limit} friends already, the most one person can have."
 msgstr "У этого человека уже {limit} друзей — это максимум."
@@ -16900,6 +16943,7 @@ msgstr "Они видят название, время, обложку и имя
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
 msgstr "Этот человек не сможет писать вам и отправлять запросы в друзья, а его сообщения будут скрыты. Позже вы сможете разблокировать его."
 

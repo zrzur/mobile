@@ -276,7 +276,8 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         style={({ pressed }) => ({
           width: track ? 40 : 32,
           height: track ? 40 : 32,
-          borderRadius: radius.xl,
+          // a rounded square like the composer's send button: no icon on a disc
+          borderRadius: radius.md,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? palette.accentPressed : palette.accent,

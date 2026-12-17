@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { SheetHeader } from "@/ui/kit";
+import { ConfirmDialog } from "@/ui/settings/parts";
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -78,19 +79,8 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
     }
   };
 
-  const removeAll = async () => {
-    setBusy("*");
-    setError(undefined);
-    try {
-      await message.clearReactions();
-      haptics.light();
-      onClose();
-    } catch (err) {
-      setError(describeError(err));
-    } finally {
-      setBusy(undefined);
-    }
-  };
+  const [confirmAll, setConfirmAll] = useState(false);
+
 
   return (
     <RichSheet visible={visible} onClose={onClose} testID="who-reacted-sheet">
@@ -181,10 +171,23 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
           </RText>
         ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
-          {manage ? <SheetButton testID="who-reacted-remove-all" label={t`Remove all reactions`} disabled={!!busy} onPress={() => void removeAll()} /> : null}
+          {manage ? <SheetButton testID="who-reacted-remove-all" label={t`Remove all reactions`} disabled={!!busy} onPress={() => setConfirmAll(true)} /> : null}
           <SheetButton label={t`Close`} onPress={onClose} />
         </View>
       </View>
+      {confirmAll ? (
+        <ConfirmDialog
+          visible
+          title={t`Remove all reactions?`}
+          text={t`Everyone's reactions on this message go away. This can't be undone.`}
+          confirm={t`Remove all`}
+          onConfirm={async () => {
+            await message.clearReactions();
+            onClose();
+          }}
+          onClose={() => setConfirmAll(false)}
+        />
+      ) : null}
     </RichSheet>
   );
 }

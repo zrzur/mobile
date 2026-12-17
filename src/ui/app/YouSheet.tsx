@@ -27,6 +27,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { openMyEvents } from "@/ui/events/MyEventsScreen";
 import { startDesigns } from "@/ui/designs/hooks";
 import { eventsEnabled } from "@/ui/server/home";
@@ -40,7 +41,6 @@ import { glassInk } from "./glass";
 import { GroupRow, RowGroup } from "./parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
-import { haptics } from "@/ui/kit/haptics";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -329,9 +329,9 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                 accessibilityState={{ checked: me?.presence === p }}
                 onPress={() => {
                   setStatusOpen(false);
-                  void self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never).catch(() => haptics.error());
+                  void self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never).catch(showError);
                 }}
-                // web inner rows: indented, the status dot in a 22 px slot, a plain check, no hairlines
+                // web inner rows: indented, the status dot in a 22 px slot, no hairlines
                 style={({ pressed }) => ({
                   minHeight: 48,
                   paddingStart: 28,
@@ -346,7 +346,8 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                   {/* web UserStatus at 12 px: the same shapes as on an avatar */}
                   <PresenceMark presence={p} size={12} ring={palette.field} />
                 </View>
-                <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                {/* the status in use: its name in the accent (no check mark) */}
+                <AText variant="bodyTight" weight={me?.presence === p ? "semibold" : "medium"} color={me?.presence === p ? palette.accentText : palette.fg} style={{ flex: 1 }}>
                   {label[p]}
                 </AText>
               </Pressable>

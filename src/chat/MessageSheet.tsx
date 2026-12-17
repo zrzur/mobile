@@ -73,6 +73,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const [confirm, setConfirm] = useState<Message | null>(null);
   const [previews, setPreviews] = useState<Message | null>(null);
   const [endPoll, setEndPoll] = useState<Message | null>(null);
+  const [clearAll, setClearAll] = useState<Message | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
 
   const deleteDialog = (
@@ -89,6 +90,16 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
       ) : null}
       {previews ? <RemovePreviewsDialog message={previews} visible onClose={() => setPreviews(null)} /> : null}
       {endPoll ? <EndPollDialog message={endPoll} visible onClose={() => setEndPoll(null)} /> : null}
+      {clearAll ? (
+        <ConfirmDialog
+          visible
+          title={t`Remove all reactions?`}
+          text={t`Everyone's reactions on this message go away. This can't be undone.`}
+          confirm={t`Remove all`}
+          onConfirm={() => clearAll.clearReactions()}
+          onClose={() => setClearAll(null)}
+        />
+      ) : null}
       <ReportSheet spec={report} onClose={() => setReport(null)} />
     </>
   );
@@ -234,13 +245,13 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   // web editableByMe: your own, but not a forwarded copy or a poll (a picture alone can get words)
   if (own && !message.forwarded && !message.poll) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
   if (canManage)
-    manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
+    manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin()).catch((err: unknown) => toast(describeError(err), "error"))) });
   if (canManage && actions.onSelect) manageRows.push({ id: "select", icon: "check-square", label: t`Select messages`, onPress: close(() => actions.onSelect?.(message)) });
   if (canRemoveLinkPreviews(message))
     manageRows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
   if (canEndThisPoll(message)) manageRows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
   if (canManage && (message.reactions?.size ?? 0) > 0)
-    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => settleReaction(message.clearReactions(), (err) => toast(describeError(err), "error"))), danger: true });
+    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => afterSheet(() => setClearAll(message))), danger: true });
   if (!own && !message.systemMessage)
     reportRows.push({
       id: "report",

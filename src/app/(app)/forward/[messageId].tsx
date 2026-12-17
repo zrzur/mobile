@@ -73,7 +73,6 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
           </AText>
         ) : null}
       </View>
-      {on ? <Icon name="check" size="lg" color={palette.accent} /> : null}
     </Pressable>
   );
 });

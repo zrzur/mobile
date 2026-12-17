@@ -2730,6 +2730,7 @@ msgstr "Bloquer"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Block {who}?"
 msgstr "Bloquer {who} ?"
 
@@ -3139,6 +3140,7 @@ msgstr "Ne peut pas voir ce salon"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -5205,6 +5207,10 @@ msgstr "Supprimer définitivement ce design ?"
 msgid "Delete this event and its answers for good?"
 msgstr "Supprimer définitivement cet événement et ses réponses ?"
 
+#: src/ui/server/RailFolders.tsx
+msgid "Delete this folder?"
+msgstr "Supprimer ce dossier ?"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
 msgstr "Supprimer cette invitation ?"
@@ -6262,6 +6268,11 @@ msgstr "Tous ceux qui voient son emplacement la voient"
 msgid "Everyone who sees the event"
 msgstr "Tous ceux qui voient l’événement"
 
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Everyone's reactions on this message go away. This can't be undone."
+msgstr "Les réactions de tout le monde sur ce message disparaissent. Impossible d’annuler."
+
 #: src/ui/designs/labels.ts
 msgid "Everything"
 msgstr "Tout"
@@ -7109,6 +7120,11 @@ msgstr "Donner"
 msgid "Give {0} a seat"
 msgstr "Donner une place à {0}"
 
+#. placeholder {0}: nameOf(handOver)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Give {0} the room?"
+msgstr "Confier le salon à {0} ?"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "Rendre"
@@ -7340,6 +7356,10 @@ msgstr "Hadi"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "Auréole"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Hand over"
+msgstr "Confier"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Hand over the room"
@@ -10355,6 +10375,10 @@ msgstr "Aucune catégorie"
 msgid "No channel called \"{value}\"."
 msgstr "Aucun salon nommé \"{value}\"."
 
+#: src/ui/app/ServerPanel.tsx
+msgid "No channel matches your search."
+msgstr "Aucun salon ne correspond à ta recherche."
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "No channels in this category yet."
 msgstr "Aucun salon dans cette catégorie pour l'instant."
@@ -10442,6 +10466,7 @@ msgid "No files yet"
 msgstr "Aucun fichier pour l'instant"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/new-group.tsx
 msgid "No friends match your search."
 msgstr "Aucun ami ne correspond à ta recherche."
 
@@ -13083,8 +13108,18 @@ msgstr "Retirer {who} de vos amis ?"
 
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all"
+msgstr "Tout retirer"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
 msgstr "Supprimer toutes les réactions"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all reactions?"
+msgstr "Retirer toutes les réactions ?"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
@@ -16746,6 +16781,10 @@ msgstr "Les émojis propres au serveur."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "Le but du serveur n'est pas clair d'après ce que l'équipe a vu."
 
+#: src/ui/server/RailFolders.tsx
+msgid "The servers in it stay in your list. Only the folder goes."
+msgstr "Les serveurs qu’il contient restent dans ta liste. Seul le dossier disparaît."
+
 #: src/auth/errorText.ts
 msgid "The sound library isn't ready yet. Try again in a minute."
 msgstr "La bibliothèque de sons n’est pas encore prête. Réessaie dans une minute."
@@ -16886,6 +16925,10 @@ msgstr "Ces paramètres ne sont pas disponibles pour le moment."
 msgid "These settings aren't available yet."
 msgstr "Ces paramètres ne sont pas encore disponibles."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "They get its controls and you lose them."
+msgstr "Cette personne en obtient les commandes et tu les perds."
+
 #: src/auth/errorText.ts
 msgid "They have {limit} friends already, the most one person can have."
 msgstr "Cette personne a déjà {limit} amis, le maximum autorisé."
@@ -16900,6 +16943,7 @@ msgstr "Elles voient le titre, l'heure, la couverture et le nom du serveur. Jama
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
 msgstr "Cette personne ne pourra plus vous écrire ni vous envoyer de demandes d'ami, et ses messages seront masqués. Vous pourrez la débloquer plus tard."
 

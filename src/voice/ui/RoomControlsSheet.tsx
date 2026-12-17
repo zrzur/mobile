@@ -17,7 +17,7 @@ import { Sheet } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/kit/Text";
 import { type IconName } from "@/ui/Icon";
 import { IconButton } from "@/ui/kit/IconButton";
-import { ControlRow, Toggle } from "@/ui/settings/parts";
+import { ConfirmDialog, ControlRow, Toggle } from "@/ui/settings/parts";
 
 import { ROOM_LIMIT_MAX, type RoomInfo, stepLimit } from "../logic";
 import { canLetIn, type FoundState, foundState, isRoomMuted, type RoomChannel, roomActions, roomGuests, roomRemoved, roomRole } from "../roomAccess";
@@ -92,6 +92,8 @@ export function RoomControlsSheet({
   const limit = fields?.limit ?? 0;
   const shownName = name ?? fields?.name ?? "";
   const actions = roomActions(client.api, channel.id);
+  // handing the room over asks first: the owner loses its controls
+  const [handOver, setHandOver] = useState<string | null>(null);
 
   async function run(action: () => Promise<unknown>, done?: string) {
     if (pending) return;
@@ -108,7 +110,7 @@ export function RoomControlsSheet({
     }
   }
 
-  const editRoom = (data: { locked?: boolean; hidden?: boolean; owner?: string }) =>
+  const editRoom = (data: { locked?: boolean; hidden?: boolean }) =>
     run(async () => {
       await actions.edit(data);
       onChanged();
@@ -255,11 +257,7 @@ export function RoomControlsSheet({
                     label={t`Hand over the room`}
                     testID={`room-give-${id}`}
                     disabled={pending}
-                    onPress={() =>
-                      void editRoom({ owner: id }).then(() => {
-                        onClose();
-                      })
-                    }
+                    onPress={() => setHandOver(id)}
                   />
                 </>
               ) : null}
@@ -330,6 +328,21 @@ export function RoomControlsSheet({
       <View style={{ paddingBottom: 8 }}>
         {error ? <Note alert>{error}</Note> : notice ? <Note>{notice}</Note> : null}
       </View>
+      {handOver ? (
+        <ConfirmDialog
+          visible
+          danger={false}
+          title={t`Give ${nameOf(handOver)} the room?`}
+          text={t`They get its controls and you lose them.`}
+          confirm={t`Hand over`}
+          onConfirm={async () => {
+            await actions.edit({ owner: handOver });
+            onChanged();
+            onClose();
+          }}
+          onClose={() => setHandOver(null)}
+        />
+      ) : null}
     </Sheet>
   );
 }

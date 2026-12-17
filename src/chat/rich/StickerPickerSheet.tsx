@@ -73,14 +73,10 @@ export function StickerPickerSheet({ channel, visible, onClose, onSend }: { chan
   const confirmRemove = async () => {
     const sticker = removing;
     if (!sticker) return;
-    try {
-      await deleteOwnSticker(client, sticker._id);
-      forgetOwnStickers(client);
-      setLists((now) => (now ? { ...now, mine: now.mine.filter((s) => s._id !== sticker._id) } : now));
-    } catch {
-      haptics.error();
-    }
-    setRemoving(null);
+    // a failure stays in the dialog and says why (ConfirmDialog); it closes on success
+    await deleteOwnSticker(client, sticker._id);
+    forgetOwnStickers(client);
+    setLists((now) => (now ? { ...now, mine: now.mine.filter((s) => s._id !== sticker._id) } : now));
   };
 
   const grid = (list: StickerLike[], mine: boolean) => (

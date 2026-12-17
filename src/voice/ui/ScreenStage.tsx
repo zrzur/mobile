@@ -97,7 +97,7 @@ export function ScreenStage({
             </AText>
           </View>
         </View>
-        <View pointerEvents="none" style={{ position: "absolute", end: 6, bottom: 6, width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", end: 6, bottom: 6, width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.overlayScrim }}>
           <Icon name="arrows-out" size="lg" color={palette.onOverlay} />
         </View>
       </PressScale>
@@ -189,12 +189,12 @@ const StripFace = memo(function StripFace({ tile, onPress }: { tile: Tile; onPre
       )}
       {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.online }} /> : null}
       {tile.screen ? (
-        <View pointerEvents="none" style={{ position: "absolute", top: 3, end: 3, padding: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", top: 3, end: 3, padding: 2, borderRadius: radius.xs, backgroundColor: palette.overlayScrim }}>
           <Icon name="monitor-arrow-up" size="sm" color={palette.onOverlay} />
         </View>
       ) : null}
       {tile.micMuted ? (
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 3, end: 3, padding: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", bottom: 3, end: 3, padding: 2, borderRadius: radius.xs, backgroundColor: palette.overlayScrim }}>
           <Icon name="microphone-slash" size="sm" color={palette.danger} />
         </View>
       ) : null}

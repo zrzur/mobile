@@ -2730,6 +2730,7 @@ msgstr "屏蔽"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Block {who}?"
 msgstr "屏蔽 {who}？"
 
@@ -3139,6 +3140,7 @@ msgstr "无法查看此频道"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -5205,6 +5207,10 @@ msgstr "要永久删除此设计吗？"
 msgid "Delete this event and its answers for good?"
 msgstr "永久删除此活动及其回复？"
 
+#: src/ui/server/RailFolders.tsx
+msgid "Delete this folder?"
+msgstr "删除此文件夹？"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
 msgstr "删除此邀请？"
@@ -6262,6 +6268,11 @@ msgstr "所有能看到该位置的人都能看到"
 msgid "Everyone who sees the event"
 msgstr "所有能看到此活动的人"
 
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Everyone's reactions on this message go away. This can't be undone."
+msgstr "此消息上所有人的回应都会被移除。此操作无法撤销。"
+
 #: src/ui/designs/labels.ts
 msgid "Everything"
 msgstr "全部"
@@ -7109,6 +7120,11 @@ msgstr "赠送"
 msgid "Give {0} a seat"
 msgstr "给 {0} 一个座位"
 
+#. placeholder {0}: nameOf(handOver)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Give {0} the room?"
+msgstr "将房间交给 {0}？"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "交回"
@@ -7340,6 +7356,10 @@ msgstr "哈迪"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "光环"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Hand over"
+msgstr "移交"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Hand over the room"
@@ -10355,6 +10375,10 @@ msgstr "无分类"
 msgid "No channel called \"{value}\"."
 msgstr "没有名为“{value}”的频道。"
 
+#: src/ui/app/ServerPanel.tsx
+msgid "No channel matches your search."
+msgstr "没有与搜索匹配的频道。"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "No channels in this category yet."
 msgstr "此分类下还没有频道。"
@@ -10442,6 +10466,7 @@ msgid "No files yet"
 msgstr "暂无文件"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/new-group.tsx
 msgid "No friends match your search."
 msgstr "没有符合搜索条件的好友。"
 
@@ -13083,8 +13108,18 @@ msgstr "将 {who} 从好友中移除？"
 
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all"
+msgstr "全部移除"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
 msgstr "移除所有反应"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all reactions?"
+msgstr "移除所有回应？"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
@@ -16746,6 +16781,10 @@ msgstr "服务器专属表情。"
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "根据团队所见，该服务器的用途不明确。"
 
+#: src/ui/server/RailFolders.tsx
+msgid "The servers in it stay in your list. Only the folder goes."
+msgstr "其中的服务器仍保留在你的列表中，只删除文件夹。"
+
 #: src/auth/errorText.ts
 msgid "The sound library isn't ready yet. Try again in a minute."
 msgstr "音效库尚未就绪，请一分钟后再试。"
@@ -16886,6 +16925,10 @@ msgstr "这些设置目前不可用。"
 msgid "These settings aren't available yet."
 msgstr "这些设置暂不可用。"
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "They get its controls and you lose them."
+msgstr "对方将获得房间控制权，你将失去它。"
+
 #: src/auth/errorText.ts
 msgid "They have {limit} friends already, the most one person can have."
 msgstr "对方已有 {limit} 位好友，已达到单人上限。"
@@ -16900,6 +16943,7 @@ msgstr "他们能看到标题、时间、封面和服务器名称，但看不到
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
 msgstr "对方将无法给你发消息或发送好友请求，其消息也会被隐藏。你之后可以取消屏蔽。"
 

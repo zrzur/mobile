@@ -65,6 +65,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
       accessibilityRole="button"
       accessibilityState={{ selected: hideOthers }}
       onPress={() => setHideOthers((on) => !on)}
+      hitSlop={{ top: 4, bottom: 4 }}
       style={({ pressed }) => ({ alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: 14, marginBottom: 6, borderRadius: radius.full, backgroundColor: pressed ? palette.navHover : palette.overlayScrim })}
     >
       <Icon name={hideOthers ? "users" : "video-camera"} size="md" color={palette.onOverlay} />

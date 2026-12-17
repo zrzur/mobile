@@ -1,3 +1,8 @@
+import { render } from "@testing-library/react-native";
+
+import { haptics } from "../haptics";
+import { activeToastLayer, showToast, ToastLayer } from "../toast";
+
 const calls: { kind: string; text: string; options: { id?: string; toasterId?: string } }[] = [];
 
 jest.mock("sonner-native", () => {
@@ -8,13 +13,8 @@ jest.mock("sonner-native", () => {
   };
 });
 jest.mock("../haptics", () => ({ haptics: { error: jest.fn() } }));
-jest.mock("@/theme/ThemeProvider", () => ({ useTheme: () => ({ palette: require("@/theme/palette").DARK }) }));
+jest.mock("@/theme/ThemeProvider", () => ({ useTheme: () => ({ palette: jest.requireActual<typeof import("@/theme/palette")>("@/theme/palette").DARK }) }));
 jest.mock("@lingui/react", () => ({ useLingui: () => ({ i18n: { locale: "en" } }) }));
-
-import { render } from "@testing-library/react-native";
-
-import { haptics } from "../haptics";
-import { activeToastLayer, showToast, ToastLayer } from "../toast";
 
 beforeEach(() => {
   calls.length = 0;

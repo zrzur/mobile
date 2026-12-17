@@ -2730,6 +2730,7 @@ msgstr "حظر"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "Block {who}?"
 msgstr "حظر {who}؟"
 
@@ -3139,6 +3140,7 @@ msgstr "لا يرى هذه القناة"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -5205,6 +5207,10 @@ msgstr "هل تريد حذف هذا التصميم نهائياً؟"
 msgid "Delete this event and its answers for good?"
 msgstr "حذف هذه الفعالية وإجاباتها نهائيًا؟"
 
+#: src/ui/server/RailFolders.tsx
+msgid "Delete this folder?"
+msgstr "حذف هذا المجلد؟"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
 msgstr "حذف هذه الدعوة؟"
@@ -6262,6 +6268,11 @@ msgstr "يراها كل من يرى مكانها"
 msgid "Everyone who sees the event"
 msgstr "كل من يرى الفعالية"
 
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Everyone's reactions on this message go away. This can't be undone."
+msgstr "ستُزال تفاعلات الجميع على هذه الرسالة. لا يمكن التراجع عن ذلك."
+
 #: src/ui/designs/labels.ts
 msgid "Everything"
 msgstr "الكل"
@@ -7109,6 +7120,11 @@ msgstr "إهداء"
 msgid "Give {0} a seat"
 msgstr "امنح {0} مقعدًا"
 
+#. placeholder {0}: nameOf(handOver)
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Give {0} the room?"
+msgstr "تسليم الغرفة إلى {0}؟"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "إعادتها"
@@ -7340,6 +7356,10 @@ msgstr "هادي"
 #: src/ui/settings/user/profile-look.tsx
 msgid "Halo"
 msgstr "هالة"
+
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "Hand over"
+msgstr "تسليم"
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Hand over the room"
@@ -10355,6 +10375,10 @@ msgstr "بلا فئة"
 msgid "No channel called \"{value}\"."
 msgstr "لا توجد قناة باسم \"{value}\"."
 
+#: src/ui/app/ServerPanel.tsx
+msgid "No channel matches your search."
+msgstr "لا توجد قناة تطابق بحثك."
+
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "No channels in this category yet."
 msgstr "لا توجد قنوات في هذه الفئة بعد."
@@ -10442,6 +10466,7 @@ msgid "No files yet"
 msgstr "لا ملفات بعد"
 
 #: src/app/(app)/invite/[serverId].tsx
+#: src/app/(app)/new-group.tsx
 msgid "No friends match your search."
 msgstr "لا يوجد أصدقاء يطابقون بحثك."
 
@@ -13083,8 +13108,18 @@ msgstr "إزالة {who} من أصدقائك؟"
 
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all"
+msgstr "إزالة الكل"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove all reactions"
 msgstr "إزالة كل التفاعلات"
+
+#: src/chat/MessageSheet.tsx
+#: src/chat/reactions/WhoReactedSheet.tsx
+msgid "Remove all reactions?"
+msgstr "إزالة كل التفاعلات؟"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove answer"
@@ -16746,6 +16781,10 @@ msgstr "الإيموجي الخاصة بالسيرفر."
 msgid "The server's purpose is not clear from what the team saw."
 msgstr "هدف السيرفر غير واضح مما اطّلع عليه الفريق."
 
+#: src/ui/server/RailFolders.tsx
+msgid "The servers in it stay in your list. Only the folder goes."
+msgstr "تبقى السيرفرات التي فيه في قائمتك. يُحذف المجلد فقط."
+
 #: src/auth/errorText.ts
 msgid "The sound library isn't ready yet. Try again in a minute."
 msgstr "مكتبة الأصوات ليست جاهزة بعد. حاول مجددًا بعد دقيقة."
@@ -16886,6 +16925,10 @@ msgstr "هذه الإعدادات غير متاحة الآن."
 msgid "These settings aren't available yet."
 msgstr "هذه الإعدادات غير متاحة بعد."
 
+#: src/voice/ui/RoomControlsSheet.tsx
+msgid "They get its controls and you lose them."
+msgstr "سيحصل على صلاحيات التحكم بها وستفقدها أنت."
+
 #: src/auth/errorText.ts
 msgid "They have {limit} friends already, the most one person can have."
 msgstr "لديه {limit} صديق بالفعل، وهو الحد الأقصى لشخص واحد."
@@ -16900,6 +16943,7 @@ msgstr "يرون العنوان والوقت والغلاف واسم السير�
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/profile/UserMenu.tsx
+#: src/ui/shield/MessageRequestBar.tsx
 msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
 msgstr "لن يتمكن من مراسلتك أو إرسال طلبات صداقة إليك، وستُخفى رسائله. يمكنك إلغاء الحظر لاحقًا."
 

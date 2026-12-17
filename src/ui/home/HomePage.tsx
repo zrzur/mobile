@@ -8,6 +8,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useServer, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { conversationName } from "@/ui/app/ConversationList";
@@ -30,7 +31,6 @@ import { useRailEntries } from "@/ui/server/RailFolders";
 
 import { useFirstRun, useGreeting } from "./FirstScreen";
 import { autoFill } from "./grid";
-import { haptics } from "@/ui/kit/haptics";
 
 /** web Content: 808 px at most, 24 px round it (32 under), 32 px between the sections */
 const MAX = 808;
@@ -305,7 +305,7 @@ const FriendChip = memo(function FriendChip({ user }: { user: User }) {
         void user
           .openDM()
           .then((dm) => openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } }))
-          .catch(() => haptics.error())
+          .catch(showError)
       }
       style={({ pressed, hovered }) => ({
         flexDirection: "row",

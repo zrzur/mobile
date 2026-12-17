@@ -421,7 +421,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     </View>
                   )}
                   {video ? (
-                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
+                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.sm, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
                       <Icon name="play" size="sm" color={palette.onOverlay} />
                     </View>
                   ) : null}
@@ -1449,6 +1449,7 @@ export function Composer({
               testID="composer-paste-image"
               accessibilityRole="button"
               onPress={() => void pasteImage()}
+              hitSlop={{ top: 4, bottom: 4 }}
               style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: radius.full, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
             >
               <Icon name="image" size="md" color={palette.fg} />

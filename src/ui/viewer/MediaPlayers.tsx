@@ -87,7 +87,7 @@ function Row({
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        style={{ width: 44, height: 44, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}
+        style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}
       >
         <Icon name={playing ? "pause" : "play"} size="lg" color={palette.onAccent} />
       </Pressable>

@@ -9,6 +9,7 @@ import { Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -104,7 +105,8 @@ export function OverviewPage({ server }: { server: Server }) {
   };
 
   const auto = (fn: () => Promise<unknown>) => () => {
-    fn().catch(() => {});
+    // the switch snaps back on its own; say why
+    fn().catch(showError);
   };
 
   const iconUrl = icon === null ? undefined : icon ? icon.uri : s.icon;

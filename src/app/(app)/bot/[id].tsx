@@ -225,7 +225,7 @@ function AddBot() {
                     })}
                   >
                     <Avatar url={p.icon} name={p.name} size={24} square={!p.server} />
-                    <AText autoDir variant="bodyTight" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                    <AText autoDir variant="bodyTight" weight={chosen === p.id ? "semibold" : "regular"} color={chosen === p.id ? palette.accentText : palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                       {p.name}
                     </AText>
                   </Pressable>

@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useClient } from "@/client/ClientProvider";
 import { useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { CenterNote, CountBadge, SearchField } from "@/ui/app/parts";
 import { Avatar } from "@/ui/Avatar";
 import { anyChannelRoute } from "@/ui/forum/channelRoute";
@@ -108,7 +109,7 @@ export function buildEntries(client: ReturnType<typeof useClient>, words: { dire
           user
             .openDM()
             .then((dm) => go({ pathname: "/channel/[id]", params: { id: dm.id } }))
-            .catch(() => haptics.error()),
+            .catch(showError),
       });
 
   return list.map(withFolds);

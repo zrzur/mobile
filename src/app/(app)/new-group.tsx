@@ -108,7 +108,7 @@ export default function NewGroup() {
         keyExtractor={(u) => u.id}
         extraData={picked}
         {...keyboardScrollProps}
-        ListEmptyComponent={<CenterNote icon="users">{t`Add friends first to start a group with them.`}</CenterNote>}
+        ListEmptyComponent={<CenterNote icon="users">{filter.trim() ? t`No friends match your search.` : t`Add friends first to start a group with them.`}</CenterNote>}
         renderItem={({ item }) => {
           const on = picked.includes(item.id);
           return (

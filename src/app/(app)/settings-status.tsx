@@ -81,7 +81,7 @@ export default function StatusSettings() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }}>
+        <AText accessibilityRole="header" variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }}>
           {t`Set your status`}
         </AText>
       </ScreenHeader>

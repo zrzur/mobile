@@ -401,11 +401,6 @@ export function AddServerFlow({ code }: { code?: string }) {
                         <Icon name="image" size="xxl" color={palette.iconMuted} />
                       </View>
                     )}
-                    {!icon ? (
-                      <View style={{ position: "absolute", top: 0, start: 56, width: 24, height: 24, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
-                        <Icon name="plus" size="sm" color={palette.onAccent} />
-                      </View>
-                    ) : null}
                   </Pressable>
                   {icon ? (
                     <Pressable
