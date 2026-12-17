@@ -21,13 +21,18 @@ import { AText } from "@/ui/kit/Text";
 
 /**
  * The connection pill (web: the phone Titlebar status, since 2026-11-18): a
- * floating pill at the top centre, safe area + 8, with the popover lift; it
- * moves nothing. Hidden while connected; "Connecting…" shows only after
+ * floating pill at the top centre, just under the screen header (safe area +
+ * header + 8), with the popover lift; it moves nothing. Under the header, not
+ * over it: on the header it hid the conversation's name, the call buttons and
+ * Add friend (K43). Hidden while connected; "Connecting…" shows only after
  * 1.5 s so a quick start never flashes it; a lasting problem shows at once
  * with "Reconnect now". When the phone itself says it has no network
  * (expo-network), "Device is offline" shows at once. Mounted once, in the
  * signed-in layout.
  */
+/** ScreenHeader's height on a phone (src/ui/app/parts.tsx) */
+const HEADER_HEIGHT = 64;
+
 export function ConnectionPill() {
   const { t } = useLingui();
   const { palette } = useTheme();
@@ -68,7 +73,7 @@ export function ConnectionPill() {
       pointerEvents="box-none"
       style={{
         position: "absolute",
-        top: insets.top + 8,
+        top: insets.top + HEADER_HEIGHT + 8,
         start: 12,
         end: 12,
         alignItems: "center",
