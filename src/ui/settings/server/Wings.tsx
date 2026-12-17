@@ -16,6 +16,8 @@ import { Icon } from "@/ui/Icon";
 import { ControlRow, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { type BillingPlans, kbps, megabytes, streamQuality, wingsProgress } from "../wings";
 import { Loading } from "@/ui/kit/States";
+import { useStore } from "../user/storeIap";
+import { ServerFeatherOffer, StoreFooter } from "../user/StoreParts";
 import { radius } from "@/theme/tokens";
 
 type ApiClient = ReturnType<typeof useClient>;
@@ -49,11 +51,16 @@ export function useBillingPlans(): { plans?: BillingPlans; error?: string } {
   return state;
 }
 
-/** Wings (web: WingsSettings), read-only: giving Wings is not in the app yet */
+/**
+ * Feathers (web: WingsSettings): the server's level and its perks, and a
+ * Feather to give it, bought through the App Store or Google Play
+ */
 export function WingsPage({ server }: { server: Server }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const client = useClient();
   const { plans, error } = useBillingPlans();
+  const shop = useStore(client, noop);
   const s = useFields(server, (v) => ({ count: v.supercharge?.count ?? 0, level: v.supercharge?.level ?? 0 }));
   if (!s) return null;
   const n = (value: number) => new Intl.NumberFormat(intlLocale(i18n.locale)).format(value);
@@ -106,6 +113,8 @@ export function WingsPage({ server }: { server: Server }) {
         </RowGroup>
       </SettingsSection>
 
+      <ServerFeatherOffer shop={shop} server={server.id} />
+
       {levels.map((l) => {
         const unlocked = s.level >= l.level;
         const lv = l.level;
@@ -136,6 +145,9 @@ export function WingsPage({ server }: { server: Server }) {
           </SettingsSection>
         );
       })}
+      <StoreFooter shop={shop} />
     </SettingsPage>
   );
 }
+
+const noop = () => {};

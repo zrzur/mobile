@@ -203,7 +203,8 @@
           "isAccessMediaLocationEnabled": false,
           "granularPermissions": []
         }
-      ]
+      ],
+      "expo-iap"
     ],
     "extra": {
       "supportsRTL": true,

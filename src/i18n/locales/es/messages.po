@@ -344,7 +344,7 @@ msgstr "Se sacó a {0} y no podrá volver hasta que le dejes entrar."
 #. placeholder {0}: item.count
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "{0} Wings, {length}"
-msgstr "{0} alas, {length}"
+msgstr "{0} plumas, {length}"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: list.length
@@ -405,11 +405,11 @@ msgstr "{count} subidos"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · {moreWings} more to level {nextLevel}"
-msgstr "{count} Alas · {moreWings} más para el nivel {nextLevel}"
+msgstr "{count} Plumas · faltan {moreWings} para el nivel {nextLevel}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · highest level reached"
-msgstr "{count} Alas · nivel más alto alcanzado"
+msgstr "{count} Plumas · nivel máximo alcanzado"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{day}: {shown}"
@@ -783,7 +783,7 @@ msgstr "1 semana"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 Wing, {length}"
-msgstr "1 ala, {length}"
+msgstr "1 pluma, {length}"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 year"
@@ -1010,6 +1010,10 @@ msgstr "Un miembro que se fue"
 #: src/ui/notices/NoticeCenter.tsx
 msgid "A message from the Zrzur team"
 msgstr "Un mensaje del equipo de Zrzur"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "A month of Zrzur Plus as a link you send to a friend. It works once; nothing renews."
+msgstr "Un mes de Zrzur Plus como enlace que envías a un amigo. Funciona una vez; nada se renueva."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "A new check found the conditions are no longer met."
@@ -2725,6 +2729,10 @@ msgstr "Supera lo que admite un servidor aquí y se ha omitido: {0} canales, {1}
 msgid "Big Community"
 msgstr "Gran comunidad"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Bigger uploads, more servers, the Plus badge and a Feather to give a server. {price} a month."
+msgstr "Subidas más grandes, más servidores, la insignia Plus y una Pluma para regalar a un servidor. {price} al mes."
+
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Bio"
@@ -2972,6 +2980,14 @@ msgstr "Mariposas"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "Botones"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Buy a gift link for {price}"
+msgstr "Comprar un enlace de regalo por {price}"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Buy for {featherPrice} a month"
+msgstr "Comprar por {featherPrice} al mes"
 
 #. placeholder {0}: creatorName(creator)
 #. placeholder {0}: tile.maker
@@ -3226,7 +3242,7 @@ msgstr "Cancelada, termina el {0}"
 #. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "Cancelada. Conservas Feather hasta el {0}."
+msgstr "Cancelado. Conservas Plus hasta el {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -5749,7 +5765,7 @@ msgstr "Cada página de ajustes al abrirse."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Cada Ala cuenta para el nivel de un servidor. Muévelas cuando quieras; se van contigo si sales de un servidor."
+msgstr "Cada Pluma cuenta para el nivel de un servidor. Muévelas cuando quieras; se van de un servidor contigo."
 
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/ConversationList.tsx
@@ -6430,7 +6446,7 @@ msgstr "Favoritos"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Feathers"
-msgstr "Feathers"
+msgstr "Plumas"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Features"
@@ -6932,7 +6948,7 @@ msgstr "De {name}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
-msgstr "De {supercharges} Alas"
+msgstr "Desde {supercharges} Plumas"
 
 #: src/ui/search/SearchFilters.tsx
 msgid "From a member"
@@ -7100,6 +7116,14 @@ msgstr "Floración geométrica"
 msgid "Get a code"
 msgstr "Obtener un código"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather"
+msgstr "Conseguir una Pluma"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather for {featherPrice} a month"
+msgstr "Conseguir una Pluma por {featherPrice} al mes"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Get a new code"
 msgstr "Obtener un código nuevo"
@@ -7111,6 +7135,10 @@ msgstr "Obtener código"
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
 msgstr "Consigue el rol {roleName}"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Get Zrzur Plus"
+msgstr "Conseguir Zrzur Plus"
 
 #: src/ui/designs/packLabels.ts
 msgid "Ghost Pals"
@@ -7169,6 +7197,14 @@ msgstr "Dar plaza a {0}"
 msgid "Give {0} the room?"
 msgstr "¿Darle la sala a {0}?"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather"
+msgstr "Regalar una Pluma"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather for {price} a month"
+msgstr "Regalar una Pluma por {price} al mes"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "Devolver"
@@ -7184,6 +7220,10 @@ msgstr "Dárselo a todos de todos modos"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Give one person their own permissions here, on top of their roles."
 msgstr "Da a una persona sus propios permisos aquí, además de los de sus roles."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give Plus"
+msgstr "Regalar Plus"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Give the floor"
@@ -7207,11 +7247,11 @@ msgstr "Ponle un nombre a la plantilla y pulsa <0>Generar plantilla</0>."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Give wing"
-msgstr "Dar ala"
+msgstr "Dar pluma"
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Give Wings"
-msgstr "Dar Alas"
+msgstr "Dar Plumas"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
@@ -7934,7 +7974,7 @@ msgstr "in: solo funciona en servidores."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Included with Feather"
-msgstr "Incluido con Feather"
+msgstr "Incluido con Plus"
 
 #: src/app/(app)/friends.tsx
 msgid "Incoming"
@@ -9230,6 +9270,10 @@ msgstr "Gestionar mensajes"
 msgid "Manage nicknames"
 msgstr "Gestionar apodos"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage or cancel it there. Buying it again here would charge you twice."
+msgstr "Gestiónalo o cancélalo allí. Comprarlo otra vez aquí te cobraría dos veces."
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/user/oauthScopes.ts
@@ -9262,6 +9306,10 @@ msgstr "Gestionar panel de sonidos"
 #: src/ui/settings/permissions.ts
 msgid "Manage stickers"
 msgstr "Gestionar los stickers"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage subscription"
+msgstr "Gestionar suscripción"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -9499,7 +9547,7 @@ msgstr "Los miembros ven la entrada «Abrir un ticket» en el menú del servidor
 
 #: src/ui/settings/server/Wings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Los miembros dan Alas al servidor. Más Alas desbloquean niveles superiores y sus ventajas para todos."
+msgstr "Los miembros dan Plumas al servidor. Más Plumas desbloquean niveles superiores y sus ventajas para todos."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Members joining, leaving and changing roles"
@@ -9981,7 +10029,7 @@ msgstr "Mover arriba"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
-msgstr "Mover ala"
+msgstr "Mover pluma"
 
 #: src/auth/errorText.ts
 msgid "Multi-factor authentication is already enabled for this account."
@@ -10799,7 +10847,7 @@ msgstr "Aún no hay webhooks."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "No Wings yet"
-msgstr "Aún no hay Alas"
+msgstr "Aún sin Plumas"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -11057,6 +11105,10 @@ msgstr "Nada por ahora."
 msgid "Nothing saved yet. Choose \"Save message\" in a message's menu to keep it here."
 msgstr "Aún no hay nada guardado. Elige \"Guardar mensaje\" en el menú de un mensaje para conservarlo aquí."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Nothing to restore for this account."
+msgstr "No hay nada que restaurar para esta cuenta."
+
 #: src/app/(app)/notifications.tsx
 msgid "Nothing waits for you. New mentions and friend requests show here."
 msgstr "No tienes nada pendiente. Las nuevas menciones y solicitudes de amistad aparecen aquí."
@@ -11275,7 +11327,7 @@ msgstr "Un enlace corto y fácil de recordar para tu servidor, como zrzur.cc/tu-
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level {requiredLevel}."
-msgstr "Un enlace corto y memorable para tu servidor, como zrzur.cc/your-name. Se desbloquea en el nivel de Alas {requiredLevel}."
+msgstr "Un enlace corto y fácil de recordar para tu servidor, como zrzur.cc/your-name. Se desbloquea en el nivel de Plumas {requiredLevel}."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One Year on Zrzur"
@@ -11659,6 +11711,10 @@ msgstr "Tickets abiertos por miembro"
 msgid "Open to everyone"
 msgstr "Abierto para todos"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Open your store's subscriptions page to manage it."
+msgstr "Abre la página de suscripciones de tu tienda para gestionarlo."
+
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "Open Zrzur"
@@ -11688,7 +11744,7 @@ msgstr "O una portada lista"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Or reach Wings level {requiredLevel} ({supercharges} Wings)"
-msgstr "O alcanza el nivel {requiredLevel} de Alas ({supercharges} Alas)"
+msgstr "O alcanza el nivel de Plumas {requiredLevel} ({supercharges} Plumas)"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Or send an invite link to a friend"
@@ -11984,10 +12040,14 @@ msgstr "Saltos de patitas"
 msgid "Paw Ring"
 msgstr "Anillo de patitas"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Payment goes through {name}. Plus and Feathers renew every month at the price shown until you cancel; cancel any time in your {name} subscriptions, and it ends with the month you paid for."
+msgstr "El pago se hace a través de {name}. Plus y las Plumas se renuevan cada mes al precio mostrado hasta que canceles; cancela cuando quieras en tus suscripciones de {name}, y termina con el mes que pagaste."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Payments and Feather"
-msgstr "Pagos y Feather"
+msgstr "Pagos y Plus"
 
 #: src/app/(app)/friends.tsx
 msgid "Pending"
@@ -12591,6 +12651,10 @@ msgstr "Privacidad"
 msgid "Privacy policy"
 msgstr "Política de privacidad"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Privacy Policy: linked accounts"
 msgstr "Política de privacidad: cuentas vinculadas"
@@ -12885,7 +12949,7 @@ msgstr "Re: {first}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Reach level {requiredLevel} to unlock ({supercharges} Wings)"
-msgstr "Alcanza el nivel {requiredLevel} para desbloquear ({supercharges} Alas)"
+msgstr "Alcanza el nivel {requiredLevel} para desbloquear ({supercharges} Plumas)"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -13681,6 +13745,10 @@ msgstr "Divulgación responsable"
 #: src/ui/botdm/BotStart.tsx
 msgid "Restart bot"
 msgstr "Reiniciar bot"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Restore purchases"
+msgstr "Restaurar compras"
 
 #: src/ui/find/FindScreen.tsx
 msgid "Results"
@@ -15112,7 +15180,7 @@ msgstr "Mostrar como tarjeta"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Show Feather badge"
-msgstr "Mostrar la insignia de Feather"
+msgstr "Mostrar insignia de Plus"
 
 #: src/chat/rich/Embed.tsx
 #: src/ui/lobby/LobbyScreen.tsx
@@ -15251,7 +15319,7 @@ msgstr "Se muestra por separado"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Shown while you have an active Feather subscription; you can hide it."
-msgstr "Se muestra mientras tengas una suscripción activa a Feather; puedes ocultarla."
+msgstr "Se muestra mientras tengas Zrzur Plus; puedes ocultarlo."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Side conversations in the text channels of this server."
@@ -16016,6 +16084,10 @@ msgstr "Enviar de nuevo"
 msgid "Submit to Discover"
 msgstr "Aplicar para Discover"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Subscribe for {price} a month"
+msgstr "Suscribirse por {price} al mes"
+
 #: src/ui/settings/userSections.ts
 msgid "Subscriptions"
 msgstr "Suscripciones"
@@ -16112,7 +16184,7 @@ msgstr "Bufanda de aficionado"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "Apoya a Zrzur con una suscripción Feather activa."
+msgstr "Apoya a Zrzur con una suscripción activa a Plus."
 
 #: src/notifications/NotificationRows.tsx
 msgid "Suppress @everyone and @here"
@@ -16306,6 +16378,10 @@ msgstr "Diez años en Zrzur"
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Terms"
 msgstr "Términos"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Terms for paid services"
+msgstr "Condiciones de los servicios de pago"
 
 #: src/ui/profile/BotSections.tsx
 msgid "Terms of service"
@@ -16598,7 +16674,7 @@ msgstr "No se pudieron cargar los eventos."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "La insignia de Feather junto a tu nombre en tu perfil."
+msgstr "La insignia de Plus junto a tu nombre en tu perfil."
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
@@ -16928,6 +17004,14 @@ msgstr "El escenario ya tiene {max} ponentes. Devuelve primero a uno a los oyent
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
 msgstr "La hora de inicio ya pasó. Elige una hora posterior."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not finish the purchase. Nothing was charged."
+msgstr "La tienda no pudo completar la compra. No se cobró nada."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not start the purchase. Nothing was charged."
+msgstr "La tienda no pudo iniciar la compra. No se cobró nada."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
@@ -17366,6 +17450,10 @@ msgstr "Esto no es un enlace de plantilla de servidor."
 msgid "This is not a valid invite link or code."
 msgstr "Este no es un enlace ni un código de invitación válido."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "This is not on sale in the store right now."
+msgstr "Esto no está a la venta en la tienda ahora mismo."
+
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "This is the start of your conversation."
@@ -17555,7 +17643,7 @@ msgstr "Este servidor es sobre..."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is at level {level} with {count} Wings."
-msgstr "Este servidor está en el nivel {level} con {count} Alas."
+msgstr "Este servidor está en el nivel {level} con {count} Plumas."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is below level {requiredLevel}. The link keeps working until {date}, then pauses."
@@ -18943,6 +19031,10 @@ msgstr "En espera"
 msgid "Waiting for approval"
 msgstr "Esperando aprobación"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Waiting for the store to take the payment. It is added once it goes through."
+msgstr "Esperando a que la tienda reciba el pago. Se añadirá en cuanto se complete."
+
 #: src/ui/settings/user/Support.tsx
 msgid "Waiting for the team"
 msgstr "Esperando al equipo"
@@ -19683,24 +19775,24 @@ msgstr "Marco de alas"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Wings"
-msgstr "Alas"
+msgstr "Plumas"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Wings.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Alas"
+msgstr "Plumas"
 
 #. placeholder {0}: snap.wings
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Wings level {0}"
-msgstr "Nivel de Alas {0}"
+msgstr "Nivel de Plumas {0}"
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #: src/ui/server/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Alas: {0}"
+msgstr "Plumas: {0}"
 
 #: src/ui/designs/packLabels.ts
 msgid "Winner's Cup"
@@ -20134,7 +20226,7 @@ msgstr "No tienes permisos para hacer esto."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "You don't have Feather"
-msgstr "No tienes Feather"
+msgstr "No tienes Plus"
 
 #: src/voice/ui/Lobby.tsx
 msgid "You don't have permission to join."
@@ -20566,6 +20658,14 @@ msgstr "Tu dirección de correo está confirmada"
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
 msgstr "Tu correo queda confirmado cuando eliges una contraseña. La usarás para iniciar sesión en otros dispositivos."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Feather counts towards this server's level for everyone. Move it to another server any time."
+msgstr "Tu Pluma cuenta para el nivel de este servidor para todos. Muévela a otro servidor cuando quieras."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your Feather is ready."
+msgstr "Tu Pluma está lista."
+
 #: src/app/(app)/friends.tsx
 msgid "Your friends list is empty"
 msgstr "Tu lista de amigos está vacía"
@@ -20577,6 +20677,10 @@ msgstr "tu gamertag, y nada más, y lo guardamos en la UE."
 #: src/ui/settings/user/Connections.tsx
 msgid "Your gamertag, so friends can add you."
 msgstr "Tu gamertag, para que tus amigos te agreguen."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your gift link is ready to share."
+msgstr "Tu enlace de regalo está listo para compartir."
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Your gift, waiting to be redeemed"
@@ -20632,6 +20736,14 @@ msgstr "Tu nombre"
 msgid "Your people are one step away."
 msgstr "Tu gente está a un paso."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews through {name}. Cancel or change it there."
+msgstr "Tu Plus se renueva a través de {name}. Cancélalo o cámbialo allí."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews where you bought it"
+msgstr "Tu Plus se renueva donde lo compraste"
+
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
 msgstr "Tu privacidad"
@@ -20647,6 +20759,10 @@ msgstr "Tu ID online de PSN, para que tus amigos te agreguen."
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
 msgstr "Tu juego público de Steam, también sin la app de escritorio. Primero vincula Steam en Conexiones."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your purchases are back."
+msgstr "Tus compras han vuelto."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Your question"
@@ -20826,11 +20942,11 @@ msgstr "Zrzur no respondió a tiempo."
 #: src/ui/settings/user/profile-badge-text.ts
 #: src/ui/settings/userSections.ts
 msgid "Zrzur Feather"
-msgstr "Zrzur Feather"
+msgstr "Zrzur Plus"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Zrzur Feather, {length}"
-msgstr "Zrzur Feather, {length}"
+msgstr "Zrzur Plus, {length}"
 
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
@@ -20890,6 +21006,10 @@ msgstr "Hogar pixel de Zrzur"
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Pixel Rise"
 msgstr "Ascenso pixel de Zrzur"
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Zrzur Plus is yours. Thank you!"
+msgstr "Zrzur Plus es tuyo. ¡Gracias!"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Zrzur rocks!"

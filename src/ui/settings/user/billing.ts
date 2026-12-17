@@ -3,8 +3,8 @@
  * and billingShown.ts): the types `GET /billing/plans` and `GET /billing/@me`
  * answer with, and the one check of whether there is anything to show.
  *
- * The phone shows status only: what you have, who gave it and when it ends.
- * Nothing here buys, renews or cancels (store rules).
+ * Buying is in `store.ts` / `storeIap.ts` (App Store and Google Play,
+ * proposal 0049); nothing here buys.
  */
 import type { Client } from "@zrzur/sdk/solid";
 import { useCallback, useEffect, useState } from "react";
@@ -51,12 +51,14 @@ export type BillingOverview = {
   supercharges: FeatherItem[];
 };
 
-/** The store is open (web billingAvailable) */
 /**
- * Subscriptions (Feather, Wings, payments) live on the website only (owner,
- * 2026-12-02): with this off the phone loads no billing and shows none of it.
+ * Plus, Feathers and payments on the phone (Maher, 2026-12-17, K44): bought
+ * through the App Store and Google Play (proposal 0049). Off, the phone loads
+ * no billing and shows none of it.
  */
-export const SUBSCRIPTIONS_ON_PHONE = false;
+export const SUBSCRIPTIONS_ON_PHONE = true;
+
+/** The store is open (web billingAvailable) */
 
 export const storeOpen = (plans?: BillingPlans | null) => !!plans?.available;
 
@@ -118,10 +120,9 @@ export function firstUnplacedGrant(
 }
 
 /**
- * Whether the phone shows Zrzur Plus at all (settings row, You sheet). The
- * web shows it while the store is open or you hold something given; the
- * phone sells nothing, so it shows it only when there is something of yours
- * to see: Plus, or a Feather.
+ * Whether the phone shows Zrzur Plus at all (settings row, You sheet), as
+ * the web does: while the store is open (Plus and Feathers are sold through
+ * the App Store and Google Play), or while you hold something given.
  */
 export function billingShown(
   plans: BillingPlans | null | undefined,
@@ -130,7 +131,7 @@ export function billingShown(
 ): boolean {
   if (!perksOn(plans) || !overview) return false;
   if (!storeOpen(plans)) return hasGrantsOnly(plans, overview, now);
-  return plusActive(plans, overview, now) || overview.supercharges.length > 0;
+  return true;
 }
 
 /** The Feathers that count here: with the store off, only given ones (and Plus's, while Plus is on) */

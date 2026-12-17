@@ -344,7 +344,7 @@ msgstr "تم إخراج {0} ولن يستطيع العودة حتى تسمح ل�
 #. placeholder {0}: item.count
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "{0} Wings, {length}"
-msgstr "{0} أجنحة، {length}"
+msgstr "{0} ريش، {length}"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: list.length
@@ -405,11 +405,11 @@ msgstr "تم رفع {count}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · {moreWings} more to level {nextLevel}"
-msgstr "{count} أجنحة · {moreWings} أخرى للوصول إلى المستوى {nextLevel}"
+msgstr "{count} ريش · {moreWings} أخرى للوصول إلى المستوى {nextLevel}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · highest level reached"
-msgstr "{count} أجنحة · بلغت أعلى مستوى"
+msgstr "{count} ريش · بلغت أعلى مستوى"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{day}: {shown}"
@@ -783,7 +783,7 @@ msgstr "أسبوع واحد"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 Wing, {length}"
-msgstr "جناح واحد، {length}"
+msgstr "ريشة واحدة، {length}"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 year"
@@ -1010,6 +1010,10 @@ msgstr "عضو غادر السيرفر"
 #: src/ui/notices/NoticeCenter.tsx
 msgid "A message from the Zrzur team"
 msgstr "رسالة من فريق زرزور"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "A month of Zrzur Plus as a link you send to a friend. It works once; nothing renews."
+msgstr "شهر من زرزور بلس كرابط ترسله لصديق. يعمل مرة واحدة، ولا شيء يتجدد."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "A new check found the conditions are no longer met."
@@ -2725,6 +2729,10 @@ msgstr "تجاوز ما يتّسع له سيرفر واحد هنا فلم يُن
 msgid "Big Community"
 msgstr "مجتمع كبير"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Bigger uploads, more servers, the Plus badge and a Feather to give a server. {price} a month."
+msgstr "رفع ملفات أكبر، سيرفرات أكثر، شارة بلس، وريشة تهديها لسيرفر. {price} في الشهر."
+
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Bio"
@@ -2972,6 +2980,14 @@ msgstr "فراشات"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "الأزرار"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Buy a gift link for {price}"
+msgstr "اشترِ رابط هدية بـ {price}"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Buy for {featherPrice} a month"
+msgstr "اشترِ بـ {featherPrice} في الشهر"
 
 #. placeholder {0}: creatorName(creator)
 #. placeholder {0}: tile.maker
@@ -3226,7 +3242,7 @@ msgstr "أُلغيت، تنتهي في {0}"
 #. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "أُلغي الاشتراك. يبقى اشتراك بلس معك حتى {0}."
+msgstr "أُلغي الاشتراك. يبقى اشتراك ريشة معك حتى {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -5749,7 +5765,7 @@ msgstr "كل صفحة إعدادات عند فتحها."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "كل جناح يُحسب في مستوى السيرفر. انقله متى شئت، وهو يخرج معك إذا غادرت السيرفر."
+msgstr "كل ريشة تُحسب في مستوى السيرفر. انقلها متى شئت، وهي تخرج معك إذا غادرت السيرفر."
 
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/ConversationList.tsx
@@ -6932,7 +6948,7 @@ msgstr "من {name}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
-msgstr "من {supercharges} أجنحة"
+msgstr "من {supercharges} ريش"
 
 #: src/ui/search/SearchFilters.tsx
 msgid "From a member"
@@ -7100,6 +7116,14 @@ msgstr "زهرة هندسية"
 msgid "Get a code"
 msgstr "احصل على رمز"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather"
+msgstr "احصل على ريشة"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather for {featherPrice} a month"
+msgstr "احصل على ريشة بـ {featherPrice} في الشهر"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Get a new code"
 msgstr "احصل على رمز جديد"
@@ -7111,6 +7135,10 @@ msgstr "احصل على الرمز"
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
 msgstr "احصل على دور {roleName}"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Get Zrzur Plus"
+msgstr "احصل على زرزور بلس"
 
 #: src/ui/designs/packLabels.ts
 msgid "Ghost Pals"
@@ -7169,6 +7197,14 @@ msgstr "امنح {0} مقعدًا"
 msgid "Give {0} the room?"
 msgstr "تسليم الغرفة إلى {0}؟"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather"
+msgstr "أهدِ ريشة"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather for {price} a month"
+msgstr "أهدِ ريشة بـ {price} في الشهر"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "إعادتها"
@@ -7184,6 +7220,10 @@ msgstr "امنحه للجميع على أي حال"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Give one person their own permissions here, on top of their roles."
 msgstr "امنح شخصًا واحدًا صلاحياته الخاصة هنا، إضافةً إلى صلاحيات أدواره."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give Plus"
+msgstr "أهدِ بلس"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Give the floor"
@@ -7207,7 +7247,7 @@ msgstr "اكتب اسمًا للقالب واضغط <0>Generate Template</0>."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Give wing"
-msgstr "إهداء جناح"
+msgstr "إهداء ريشة"
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Give Wings"
@@ -9230,6 +9270,10 @@ msgstr "إدارة الرسائل"
 msgid "Manage nicknames"
 msgstr "إدارة الألقاب"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage or cancel it there. Buying it again here would charge you twice."
+msgstr "أدِره أو ألغه من هناك. شراؤه مرة أخرى هنا يعني أن تدفع مرتين."
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/user/oauthScopes.ts
@@ -9262,6 +9306,10 @@ msgstr "إدارة لوحة الأصوات"
 #: src/ui/settings/permissions.ts
 msgid "Manage stickers"
 msgstr "إدارة الملصقات"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage subscription"
+msgstr "إدارة الاشتراك"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -9499,7 +9547,7 @@ msgstr "يظهر للأعضاء خيار «افتح تذكرة» في قائمة
 
 #: src/ui/settings/server/Wings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "يمنح الأعضاء السيرفر أجنحة. المزيد من الأجنحة يفتح مستويات أعلى ومزاياها للجميع."
+msgstr "يمنح الأعضاء السيرفر ريشاً. المزيد من الريش يفتح مستويات أعلى ومزاياها للجميع."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Members joining, leaving and changing roles"
@@ -9981,7 +10029,7 @@ msgstr "نقل للأعلى"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
-msgstr "نقل الجناح"
+msgstr "نقل الريشة"
 
 #: src/auth/errorText.ts
 msgid "Multi-factor authentication is already enabled for this account."
@@ -10799,7 +10847,7 @@ msgstr "لا توجد خطافات بعد."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "No Wings yet"
-msgstr "لا توجد أجنحة بعد"
+msgstr "لا يوجد ريش بعد"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -11057,6 +11105,10 @@ msgstr "لا شيء الآن."
 msgid "Nothing saved yet. Choose \"Save message\" in a message's menu to keep it here."
 msgstr "لم تحفظ شيئًا بعد. اختر «احفظ الرسالة» من قائمة أي رسالة لتبقى هنا."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Nothing to restore for this account."
+msgstr "لا شيء لاسترجاعه لهذا الحساب."
+
 #: src/app/(app)/notifications.tsx
 msgid "Nothing waits for you. New mentions and friend requests show here."
 msgstr "لا شيء بانتظارك. تظهر هنا الإشارات الجديدة وطلبات الصداقة."
@@ -11275,7 +11327,7 @@ msgstr "رابط قصير سهل التذكر لسيرفرك، مثل zrzur.cc/�
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level {requiredLevel}."
-msgstr "رابط قصير لا يُنسى لسيرفرك، مثل zrzur.cc/your-name. يُفتح عند مستوى الأجنحة {requiredLevel}."
+msgstr "رابط قصير لا يُنسى لسيرفرك، مثل zrzur.cc/your-name. يُفتح عند مستوى الريش {requiredLevel}."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One Year on Zrzur"
@@ -11659,6 +11711,10 @@ msgstr "التذاكر المفتوحة لكل عضو"
 msgid "Open to everyone"
 msgstr "مفتوح للجميع"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Open your store's subscriptions page to manage it."
+msgstr "افتح صفحة الاشتراكات في متجرك لإدارته."
+
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "Open Zrzur"
@@ -11688,7 +11744,7 @@ msgstr "أو غلاف جاهز"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Or reach Wings level {requiredLevel} ({supercharges} Wings)"
-msgstr "أو اوصل إلى مستوى Wings {requiredLevel} ({supercharges} Wings)"
+msgstr "أو اوصل إلى مستوى الريش {requiredLevel} ({supercharges} ريش)"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Or send an invite link to a friend"
@@ -11984,10 +12040,14 @@ msgstr "قفزات الأقدام"
 msgid "Paw Ring"
 msgstr "حلقة الأقدام"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Payment goes through {name}. Plus and Feathers renew every month at the price shown until you cancel; cancel any time in your {name} subscriptions, and it ends with the month you paid for."
+msgstr "يتم الدفع عبر {name}. يتجدد بلس والريش كل شهر بالسعر المعروض حتى تلغيه؛ ألغِه متى شئت من اشتراكات {name}، وينتهي مع الشهر الذي دفعت عنه."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Payments and Feather"
-msgstr "المدفوعات والريشة"
+msgstr "المدفوعات وبلس"
 
 #: src/app/(app)/friends.tsx
 msgid "Pending"
@@ -12591,6 +12651,10 @@ msgstr "الخصوصية"
 msgid "Privacy policy"
 msgstr "سياسة الخصوصية"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Privacy Policy: linked accounts"
 msgstr "سياسة الخصوصية: الحسابات المرتبطة"
@@ -12885,7 +12949,7 @@ msgstr "ردّ: {first}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Reach level {requiredLevel} to unlock ({supercharges} Wings)"
-msgstr "بلوغ المستوى {requiredLevel} للفتح ({supercharges} أجنحة)"
+msgstr "بلوغ المستوى {requiredLevel} للفتح ({supercharges} ريش)"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -13681,6 +13745,10 @@ msgstr "إفصاح مسؤول"
 #: src/ui/botdm/BotStart.tsx
 msgid "Restart bot"
 msgstr "أعد تشغيل البوت"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Restore purchases"
+msgstr "استرجاع المشتريات"
 
 #: src/ui/find/FindScreen.tsx
 msgid "Results"
@@ -15251,7 +15319,7 @@ msgstr "يُعرض منفصلًا"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Shown while you have an active Feather subscription; you can hide it."
-msgstr "تظهر ما دام لديك اشتراك بلس نشط، ويمكنك إخفاؤها."
+msgstr "يظهر ما دام لديك زرزور بلس، ويمكنك إخفاؤه."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Side conversations in the text channels of this server."
@@ -16016,6 +16084,10 @@ msgstr "أعد التقديم"
 msgid "Submit to Discover"
 msgstr "أرسل إلى «اكتشف»"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Subscribe for {price} a month"
+msgstr "اشترك بـ {price} في الشهر"
+
 #: src/ui/settings/userSections.ts
 msgid "Subscriptions"
 msgstr "الاشتراكات"
@@ -16306,6 +16378,10 @@ msgstr "عشرة أعوام في زرزور"
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Terms"
 msgstr "الشروط"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Terms for paid services"
+msgstr "شروط الخدمات المدفوعة"
 
 #: src/ui/profile/BotSections.tsx
 msgid "Terms of service"
@@ -16929,6 +17005,14 @@ msgstr "بلغ عدد المتحدثين على المنصة الحد الأقص
 msgid "The start time has passed. Choose a later time."
 msgstr "مضى وقت البدء. اختر وقتًا لاحقًا."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not finish the purchase. Nothing was charged."
+msgstr "لم يتمكن المتجر من إتمام الشراء. لم يُخصم أي مبلغ."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not start the purchase. Nothing was charged."
+msgstr "لم يتمكن المتجر من بدء الشراء. لم يُخصم أي مبلغ."
+
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
 msgstr "أقسى الشتائم والألفاظ النابية؛ الألفاظ الخفيفة مسموحة."
@@ -17366,6 +17450,10 @@ msgstr "هذا ليس رابط قالب سيرفر."
 msgid "This is not a valid invite link or code."
 msgstr "هذا ليس رابط دعوة أو رمز دعوة صالحاً."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "This is not on sale in the store right now."
+msgstr "هذا غير معروض للبيع في المتجر حاليًا."
+
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "This is the start of your conversation."
@@ -17555,7 +17643,7 @@ msgstr "يتحدث هذا السيرفر عن…"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is at level {level} with {count} Wings."
-msgstr "مستوى هذا السيرفر {level} بـ {count} أجنحة."
+msgstr "مستوى هذا السيرفر {level} بـ {count} ريش."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is below level {requiredLevel}. The link keeps working until {date}, then pauses."
@@ -18943,6 +19031,10 @@ msgstr "ينتظرون"
 msgid "Waiting for approval"
 msgstr "بانتظار الموافقة"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Waiting for the store to take the payment. It is added once it goes through."
+msgstr "بانتظار أن يستلم المتجر الدفعة. ستُضاف حالما تتم."
+
 #: src/ui/settings/user/Support.tsx
 msgid "Waiting for the team"
 msgstr "بانتظار الفريق"
@@ -19683,24 +19775,24 @@ msgstr "إطار الجناحين"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Wings"
-msgstr "أجنحة"
+msgstr "ريش"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Wings.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "أجنحة"
+msgstr "ريش"
 
 #. placeholder {0}: snap.wings
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Wings level {0}"
-msgstr "أجنحة المستوى {0}"
+msgstr "مستوى الريش {0}"
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #: src/ui/server/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "الأجنحة: {0}"
+msgstr "الريش: {0}"
 
 #: src/ui/designs/packLabels.ts
 msgid "Winner's Cup"
@@ -20566,6 +20658,14 @@ msgstr "عنوان بريدك الإلكتروني مؤكد"
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
 msgstr "يُؤكَّد بريدك الإلكتروني حالما تختار كلمة مرور. ستستخدمها لتسجيل الدخول على أجهزة أخرى."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Feather counts towards this server's level for everyone. Move it to another server any time."
+msgstr "تُحتسب ريشتك في مستوى هذا السيرفر للجميع. انقلها إلى سيرفر آخر متى شئت."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your Feather is ready."
+msgstr "ريشتك جاهزة."
+
 #: src/app/(app)/friends.tsx
 msgid "Your friends list is empty"
 msgstr "قائمة أصدقائك فارغة"
@@ -20577,6 +20677,10 @@ msgstr "اسمك في Xbox (Gamertag) ولا شيء غيره، ونحفظه دا
 #: src/ui/settings/user/Connections.tsx
 msgid "Your gamertag, so friends can add you."
 msgstr "اسمك في Xbox، ليضيفك أصدقاؤك."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your gift link is ready to share."
+msgstr "رابط هديتك جاهز للمشاركة."
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Your gift, waiting to be redeemed"
@@ -20632,6 +20736,14 @@ msgstr "اسمك"
 msgid "Your people are one step away."
 msgstr "أصدقاؤك على بُعد خطوة واحدة."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews through {name}. Cancel or change it there."
+msgstr "يتجدد اشتراكك في بلس عبر {name}. ألغه أو غيّره من هناك."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews where you bought it"
+msgstr "يتجدد اشتراكك في بلس حيث اشتريته"
+
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
 msgstr "خصوصيتك"
@@ -20647,6 +20759,10 @@ msgstr "معرّفك على PSN، ليضيفك أصدقاؤك."
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
 msgstr "لعبتك العامة على Steam، حتى دون تطبيق سطح المكتب. اربط Steam في «الحسابات المرتبطة» أولًا."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your purchases are back."
+msgstr "عادت مشترياتك."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Your question"
@@ -20826,11 +20942,11 @@ msgstr "لم يستجب زرزور في الوقت المحدد."
 #: src/ui/settings/user/profile-badge-text.ts
 #: src/ui/settings/userSections.ts
 msgid "Zrzur Feather"
-msgstr "ريشة زرزور"
+msgstr "زرزور بلس"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Zrzur Feather, {length}"
-msgstr "ريشة زرزور، {length}"
+msgstr "زرزور بلس، {length}"
 
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
@@ -20890,6 +21006,10 @@ msgstr "بيت زرزور"
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Pixel Rise"
 msgstr "صعود زرزور"
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Zrzur Plus is yours. Thank you!"
+msgstr "زرزور بلس صار لك. شكرًا لك!"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Zrzur rocks!"

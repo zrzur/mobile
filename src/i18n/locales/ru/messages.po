@@ -344,7 +344,7 @@ msgstr "{0} удалён(а) и не сможет вернуться, пока �
 #. placeholder {0}: item.count
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "{0} Wings, {length}"
-msgstr "Крыльев: {0}, {length}"
+msgstr "Перья: {0}, {length}"
 
 #. placeholder {0}: longDay(key)
 #. placeholder {1}: list.length
@@ -405,11 +405,11 @@ msgstr "Загружено: {count}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · {moreWings} more to level {nextLevel}"
-msgstr "{count} Крыльев · ещё {moreWings} до уровня {nextLevel}"
+msgstr "Перья: {count} · ещё {moreWings} до уровня {nextLevel}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "{count} Wings · highest level reached"
-msgstr "{count} Крыльев · достигнут высший уровень"
+msgstr "Перья: {count} · достигнут высший уровень"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "{day}: {shown}"
@@ -783,7 +783,7 @@ msgstr "1 неделя"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 Wing, {length}"
-msgstr "1 крыло, {length}"
+msgstr "1 перо, {length}"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "1 year"
@@ -1010,6 +1010,10 @@ msgstr "Участник, который вышел"
 #: src/ui/notices/NoticeCenter.tsx
 msgid "A message from the Zrzur team"
 msgstr "Сообщение от команды Zrzur"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "A month of Zrzur Plus as a link you send to a friend. It works once; nothing renews."
+msgstr "Месяц Zrzur Plus в виде ссылки, которую вы отправляете другу. Работает один раз; ничего не продлевается."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "A new check found the conditions are no longer met."
@@ -2725,6 +2729,10 @@ msgstr "Сверх лимита одного сервера здесь, поэт
 msgid "Big Community"
 msgstr "Большое сообщество"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Bigger uploads, more servers, the Plus badge and a Feather to give a server. {price} a month."
+msgstr "Загрузки побольше, больше серверов, значок Plus и перо в подарок серверу. {price} в месяц."
+
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "Bio"
@@ -2972,6 +2980,14 @@ msgstr "Бабочки"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
 msgstr "Кнопки"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Buy a gift link for {price}"
+msgstr "Купить ссылку-подарок за {price}"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Buy for {featherPrice} a month"
+msgstr "Купить за {featherPrice} в месяц"
 
 #. placeholder {0}: creatorName(creator)
 #. placeholder {0}: tile.maker
@@ -3226,7 +3242,7 @@ msgstr "Отменено, действует до {0}"
 #. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "Отменено. Feather останется у вас до {0}."
+msgstr "Отменено. Plus сохраняется до {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -5749,7 +5765,7 @@ msgstr "Каждая страница настроек при открытии."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Each Wing counts towards a server's level. Move them any time; they leave a server with you."
-msgstr "Каждое Крыло учитывается в уровне сервера. Перемещай их когда угодно; они уходят с сервера вместе с тобой."
+msgstr "Каждое Перо повышает уровень сервера. Переносите их когда угодно; они уходят с сервера вместе с вами."
 
 #: src/app/(app)/notifications.tsx
 #: src/ui/app/ConversationList.tsx
@@ -6430,7 +6446,7 @@ msgstr "Избранное"
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Feathers"
-msgstr "Feathers"
+msgstr "Перья"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Features"
@@ -6932,7 +6948,7 @@ msgstr "Из {name}"
 
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
-msgstr "От {supercharges} Крыльев"
+msgstr "Перья: от {supercharges}"
 
 #: src/ui/search/SearchFilters.tsx
 msgid "From a member"
@@ -7100,6 +7116,14 @@ msgstr "Геометрический цветок"
 msgid "Get a code"
 msgstr "Получить код"
 
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather"
+msgstr "Получить перо"
+
+#: src/ui/settings/user/Feather.tsx
+msgid "Get a Feather for {featherPrice} a month"
+msgstr "Получить перо за {featherPrice} в месяц"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Get a new code"
 msgstr "Получить новый код"
@@ -7111,6 +7135,10 @@ msgstr "Получить код"
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Get the {roleName} role"
 msgstr "Получить роль {roleName}"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Get Zrzur Plus"
+msgstr "Получить Zrzur Plus"
 
 #: src/ui/designs/packLabels.ts
 msgid "Ghost Pals"
@@ -7169,6 +7197,14 @@ msgstr "Дать место {0}"
 msgid "Give {0} the room?"
 msgstr "Передать комнату {0}?"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather"
+msgstr "Подарить перо"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give a Feather for {price} a month"
+msgstr "Подарить перо за {price} в месяц"
+
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Give back"
 msgstr "Вернуть"
@@ -7184,6 +7220,10 @@ msgstr "Всё равно выдать всем"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Give one person their own permissions here, on top of their roles."
 msgstr "Здесь можно дать одному человеку собственные права поверх прав его ролей."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Give Plus"
+msgstr "Подарить Plus"
 
 #: src/voice/ui/StagePanel.tsx
 msgid "Give the floor"
@@ -7207,11 +7247,11 @@ msgstr "Назовите шаблон и нажмите <0>Создать шаб
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Give wing"
-msgstr "Подарить Крыло"
+msgstr "Подарить Перо"
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Give Wings"
-msgstr "Подарить Крылья"
+msgstr "Подарить Перья"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Given automatically"
@@ -7934,7 +7974,7 @@ msgstr "in: работает только на серверах."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Included with Feather"
-msgstr "Входит в Feather"
+msgstr "Входит в Plus"
 
 #: src/app/(app)/friends.tsx
 msgid "Incoming"
@@ -9230,6 +9270,10 @@ msgstr "Управление сообщениями"
 msgid "Manage nicknames"
 msgstr "Управление никнеймами"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage or cancel it there. Buying it again here would charge you twice."
+msgstr "Управляйте подпиской или отмените её там. Покупка здесь ещё раз — это двойная оплата."
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/user/oauthScopes.ts
@@ -9262,6 +9306,10 @@ msgstr "Управление звуковой панелью"
 #: src/ui/settings/permissions.ts
 msgid "Manage stickers"
 msgstr "Управлять стикерами"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Manage subscription"
+msgstr "Управление подпиской"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -9499,7 +9547,7 @@ msgstr "У участников в меню сервера появляется 
 
 #: src/ui/settings/server/Wings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Участники дарят серверу Крылья. Чем больше Крыльев, тем выше уровни и их бонусы для всех."
+msgstr "Участники дарят серверу Перья. Чем больше Перьев, тем выше уровни и их преимущества для всех."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Members joining, leaving and changing roles"
@@ -9981,7 +10029,7 @@ msgstr "Вверх"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Move wing"
-msgstr "Переместить крыло"
+msgstr "Переместить перо"
 
 #: src/auth/errorText.ts
 msgid "Multi-factor authentication is already enabled for this account."
@@ -10799,7 +10847,7 @@ msgstr "Вебхуков пока нет."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "No Wings yet"
-msgstr "Крыльев пока нет"
+msgstr "Перьев пока нет"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -11057,6 +11105,10 @@ msgstr "Сейчас ничего."
 msgid "Nothing saved yet. Choose \"Save message\" in a message's menu to keep it here."
 msgstr "Пока ничего не сохранено. Выберите «Сохранить сообщение» в меню сообщения, чтобы оно было здесь."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Nothing to restore for this account."
+msgstr "Для этого аккаунта нечего восстанавливать."
+
 #: src/app/(app)/notifications.tsx
 msgid "Nothing waits for you. New mentions and friend requests show here."
 msgstr "Ничего не ждёт вашего внимания. Новые упоминания и запросы в друзья появятся здесь."
@@ -11275,7 +11327,7 @@ msgstr "Одна короткая запоминающаяся ссылка дл
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level {requiredLevel}."
-msgstr "Короткая запоминающаяся ссылка на твой сервер, например zrzur.cc/your-name. Открывается на уровне Крыльев {requiredLevel}."
+msgstr "Короткая запоминающаяся ссылка для вашего сервера, например zrzur.cc/your-name. Открывается на уровне перьев {requiredLevel}."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One Year on Zrzur"
@@ -11659,6 +11711,10 @@ msgstr "Открытых тикетов на участника"
 msgid "Open to everyone"
 msgstr "Открыто для всех"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Open your store's subscriptions page to manage it."
+msgstr "Откройте страницу подписок в своём магазине, чтобы управлять ею."
+
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/events/EventLinkScreen.tsx
 msgid "Open Zrzur"
@@ -11688,7 +11744,7 @@ msgstr "Или готовая обложка"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Or reach Wings level {requiredLevel} ({supercharges} Wings)"
-msgstr "Или достигните {requiredLevel}-го уровня Крыльев ({supercharges} Крыльев)"
+msgstr "Или достигните уровня перьев {requiredLevel} (перья: {supercharges})"
 
 #: src/app/(app)/invite/[serverId].tsx
 msgid "Or send an invite link to a friend"
@@ -11984,10 +12040,14 @@ msgstr "Прыжки лапок"
 msgid "Paw Ring"
 msgstr "Кольцо лапок"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Payment goes through {name}. Plus and Feathers renew every month at the price shown until you cancel; cancel any time in your {name} subscriptions, and it ends with the month you paid for."
+msgstr "Оплата проходит через {name}. Plus и перья продлеваются каждый месяц по указанной цене, пока вы не отмените; отменить можно в любое время в подписках {name}, и всё закончится вместе с оплаченным месяцем."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Payments and Feather"
-msgstr "Платежи и Feather"
+msgstr "Платежи и Plus"
 
 #: src/app/(app)/friends.tsx
 msgid "Pending"
@@ -12091,7 +12151,7 @@ msgstr "Права по умолчанию, если не настроены и�
 
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Permissions come from the category. Changing one here stops following it."
-msgstr "Права берутся из категории. Если изменить одно здесь, оно перестанет следовать категории."
+msgstr "Разрешения берутся из категории. Если изменить одно из них здесь, канал перестанет ей следовать."
 
 #. placeholder {0}: report.member_overrides
 #: src/ui/invite/ServerImportFlow.tsx
@@ -12591,6 +12651,10 @@ msgstr "Конфиденциальность"
 msgid "Privacy policy"
 msgstr "Политика конфиденциальности"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
 #: src/ui/settings/user/Connections.tsx
 msgid "Privacy Policy: linked accounts"
 msgstr "Политика конфиденциальности: связанные аккаунты"
@@ -12885,7 +12949,7 @@ msgstr "Re: {first}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Reach level {requiredLevel} to unlock ({supercharges} Wings)"
-msgstr "Достигни уровня {requiredLevel}, чтобы открыть ({supercharges} Крыльев)"
+msgstr "Достигните уровня {requiredLevel}, чтобы открыть (перья: {supercharges})"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -13681,6 +13745,10 @@ msgstr "Ответственное раскрытие"
 #: src/ui/botdm/BotStart.tsx
 msgid "Restart bot"
 msgstr "Перезапустить бота"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Restore purchases"
+msgstr "Восстановить покупки"
 
 #: src/ui/find/FindScreen.tsx
 msgid "Results"
@@ -15112,7 +15180,7 @@ msgstr "Показывать в виде карточки"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Show Feather badge"
-msgstr "Показывать значок Feather"
+msgstr "Показывать значок Plus"
 
 #: src/chat/rich/Embed.tsx
 #: src/ui/lobby/LobbyScreen.tsx
@@ -15251,7 +15319,7 @@ msgstr "Показывается отдельно"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Shown while you have an active Feather subscription; you can hide it."
-msgstr "Показывается, пока у вас активна подписка Feather; его можно скрыть."
+msgstr "Показывается, пока у вас есть Zrzur Plus; его можно скрыть."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Side conversations in the text channels of this server."
@@ -16016,6 +16084,10 @@ msgstr "Отправить ещё раз"
 msgid "Submit to Discover"
 msgstr "Отправить в Discover"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Subscribe for {price} a month"
+msgstr "Подписаться за {price} в месяц"
+
 #: src/ui/settings/userSections.ts
 msgid "Subscriptions"
 msgstr "Подписки"
@@ -16112,7 +16184,7 @@ msgstr "Шарф болельщика"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "Поддерживает Zrzur активной подпиской Feather."
+msgstr "Поддерживает Zrzur активной подпиской Plus."
 
 #: src/notifications/NotificationRows.tsx
 msgid "Suppress @everyone and @here"
@@ -16306,6 +16378,10 @@ msgstr "Десять лет на Zrzur"
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Terms"
 msgstr "Условия"
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Terms for paid services"
+msgstr "Условия платных услуг"
 
 #: src/ui/profile/BotSections.tsx
 msgid "Terms of service"
@@ -16598,7 +16674,7 @@ msgstr "Не удалось загрузить события."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "Значок Feather рядом с вашим именем в профиле."
+msgstr "Значок Plus рядом с вашим именем в профиле."
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
@@ -16928,6 +17004,14 @@ msgstr "На сцене уже есть выступающие: {max}. Снач�
 #: src/ui/events/EventEditor.tsx
 msgid "The start time has passed. Choose a later time."
 msgstr "Время начала прошло. Выбери более позднее."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not finish the purchase. Nothing was charged."
+msgstr "Магазину не удалось завершить покупку. Деньги не списаны."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "The store could not start the purchase. Nothing was charged."
+msgstr "Магазину не удалось начать покупку. Деньги не списаны."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "The strongest swear words; mild cursing is fine."
@@ -17366,6 +17450,10 @@ msgstr "Это не ссылка на шаблон сервера."
 msgid "This is not a valid invite link or code."
 msgstr "Это не действительная ссылка-приглашение и не код."
 
+#: src/ui/settings/user/storeIap.ts
+msgid "This is not on sale in the store right now."
+msgstr "Сейчас это не продаётся в магазине."
+
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "This is the start of your conversation."
@@ -17555,7 +17643,7 @@ msgstr "Этот сервер про..."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is at level {level} with {count} Wings."
-msgstr "Этот сервер на уровне {level}, у него {count} Крыльев."
+msgstr "Этот сервер на уровне {level}, перья: {count}."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server is below level {requiredLevel}. The link keeps working until {date}, then pauses."
@@ -18943,6 +19031,10 @@ msgstr "Ожидание"
 msgid "Waiting for approval"
 msgstr "Ожидает одобрения"
 
+#: src/ui/settings/user/storeIap.ts
+msgid "Waiting for the store to take the payment. It is added once it goes through."
+msgstr "Ждём, пока магазин примет оплату. Всё будет добавлено, как только она пройдёт."
+
 #: src/ui/settings/user/Support.tsx
 msgid "Waiting for the team"
 msgstr "Ожидает команду"
@@ -19683,24 +19775,24 @@ msgstr "Рамка крыльев"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Wings"
-msgstr "Крылья"
+msgstr "Перья"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Wings.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server-settings"
 msgid "Wings"
-msgstr "Крылья"
+msgstr "Перья"
 
 #. placeholder {0}: snap.wings
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Wings level {0}"
-msgstr "Уровень Крыльев {0}"
+msgstr "Уровень Перьев: {0}"
 
 #. placeholder {0}: compactNumber(statValue(stat, data), i18n.locale)
 #: src/ui/server/ServerStats.tsx
 msgid "Wings: {0}"
-msgstr "Крылья: {0}"
+msgstr "Перья: {0}"
 
 #: src/ui/designs/packLabels.ts
 msgid "Winner's Cup"
@@ -20134,7 +20226,7 @@ msgstr "У вас нет разрешения делать это."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "You don't have Feather"
-msgstr "У вас нет Feather"
+msgstr "У вас нет Plus"
 
 #: src/voice/ui/Lobby.tsx
 msgid "You don't have permission to join."
@@ -20566,6 +20658,14 @@ msgstr "Ваш адрес эл. почты подтверждён"
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
 msgstr "Почта подтверждается, как только вы придумаете пароль. Он понадобится для входа на других устройствах."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Feather counts towards this server's level for everyone. Move it to another server any time."
+msgstr "Ваше перо идёт в уровень этого сервера для всех. Его можно в любое время перенести на другой сервер."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your Feather is ready."
+msgstr "Ваше перо готово."
+
 #: src/app/(app)/friends.tsx
 msgid "Your friends list is empty"
 msgstr "Ваш список друзей пуст"
@@ -20577,6 +20677,10 @@ msgstr "твой gamertag и больше ничего, и храним его �
 #: src/ui/settings/user/Connections.tsx
 msgid "Your gamertag, so friends can add you."
 msgstr "Твой gamertag, чтобы друзья могли тебя добавить."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your gift link is ready to share."
+msgstr "Ваша ссылка-подарок готова, ею можно поделиться."
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Your gift, waiting to be redeemed"
@@ -20632,6 +20736,14 @@ msgstr "Ваше имя"
 msgid "Your people are one step away."
 msgstr "Ваши люди совсем рядом."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews through {name}. Cancel or change it there."
+msgstr "Ваш Plus продлевается через {name}. Отменить или изменить его можно там."
+
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your Plus renews where you bought it"
+msgstr "Ваш Plus продлевается там, где вы его купили"
+
 #: src/ui/settings/user/Activity.tsx
 msgid "Your privacy"
 msgstr "Ваша конфиденциальность"
@@ -20647,6 +20759,10 @@ msgstr "Твой сетевой ID PSN, чтобы друзья могли те�
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
 msgstr "Ваша публичная игра в Steam, даже без настольного приложения. Сначала привяжите Steam в разделе «Подключения»."
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Your purchases are back."
+msgstr "Ваши покупки вернулись."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Your question"
@@ -20826,11 +20942,11 @@ msgstr "Zrzur не ответил вовремя."
 #: src/ui/settings/user/profile-badge-text.ts
 #: src/ui/settings/userSections.ts
 msgid "Zrzur Feather"
-msgstr "Zrzur Feather"
+msgstr "Zrzur Plus"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Zrzur Feather, {length}"
-msgstr "Zrzur Feather, {length}"
+msgstr "Zrzur Plus, {length}"
 
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
@@ -20890,6 +21006,10 @@ msgstr "Пиксельный дом Zrzur"
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Pixel Rise"
 msgstr "Пиксельный взлёт Zrzur"
+
+#: src/ui/settings/user/storeIap.ts
+msgid "Zrzur Plus is yours. Thank you!"
+msgstr "Zrzur Plus теперь ваш. Спасибо!"
 
 #: src/ui/settings/server/Roles.tsx
 msgid "Zrzur rocks!"

@@ -31,6 +31,7 @@ import { PipController } from "@/voice/pip";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { prefetchLatest } from "@/chat/useHistory";
 import { onChatOpening } from "@/ui/kit/navGuard";
+import { StoreCatchUp } from "@/ui/settings/user/storeIap";
 
 /** A chat page asked for: its newest messages start loading while it slides in */
 function useChatHeadStart() {
@@ -186,6 +187,8 @@ export default function AppLayout() {
       {/* Android: the call goes on in the background, with its "in a call" notification */}
       <CallKeepAlive />
       <PipController />
+      {/* App Store / Google Play purchases not reported yet (proposal 0049) */}
+      <StoreCatchUp />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
       <ConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}

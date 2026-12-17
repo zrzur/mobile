@@ -71,3 +71,23 @@ jest.mock("react-native-reanimated", () => {
 // Gesture Handler's own test stand-ins (the iPad pointer hover in kit/hover
 // loads it from the press parts; its native UI bindings don't exist here)
 require("react-native-gesture-handler/jestSetup");
+
+// the App Store / Google Play module (proposal 0049) has no native side in
+// tests: the store is never there
+jest.mock("expo-iap", () => {
+  const unavailable = () => Promise.reject(new Error("no store in tests"));
+  const listener = () => ({ remove() {} });
+  return {
+    initConnection: unavailable,
+    endConnection: () => Promise.resolve(true),
+    fetchProducts: unavailable,
+    getAvailablePurchases: unavailable,
+    requestPurchase: unavailable,
+    finishTransaction: unavailable,
+    restorePurchases: unavailable,
+    deepLinkToSubscriptions: unavailable,
+    purchaseUpdatedListener: listener,
+    purchaseErrorListener: listener,
+    isUserCancelledError: () => false,
+  };
+});
