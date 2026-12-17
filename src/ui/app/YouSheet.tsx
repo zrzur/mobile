@@ -329,7 +329,8 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                 accessibilityState={{ checked: me?.presence === p }}
                 onPress={() => {
                   setStatusOpen(false);
-                  void self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never).catch(showError);
+                  // only the presence, as the web does: resending the cached text could fail (expired, emoji no longer usable) or undo a newer status
+                  void self?.edit({ status: { presence: p } } as never).catch(showError);
                 }}
                 // web inner rows: indented, the status dot in a 22 px slot, no hairlines
                 style={({ pressed }) => ({

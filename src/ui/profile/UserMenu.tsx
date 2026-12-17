@@ -58,6 +58,7 @@ function useMenuFacts(user: User, member: ServerMember | undefined, serverId: st
         kick: server.havePermission("KickMembers"),
         ban: server.havePermission("BanMembers"),
         identityOwn: server.havePermission("ChangeNickname") || server.havePermission("ChangeAvatar"),
+        identityOthers: server.havePermission("ManageNicknames") || server.havePermission("RemoveAvatars"),
         memberKnown: !!client.serverMembers.getByKey({ server: server.id, user: user.id }),
         timedOut: !!(m?.timeout && m.timeout.getTime() > Date.now()),
       });
@@ -134,6 +135,8 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
 
   const identity = [];
   if (member && u.self && !fromProfile && mod?.identityOwn) identity.push({ key: "identity", icon: "user-edit", label: t`Edit your identity`, onPress: go("identity") });
+  // web canEditIdentity: someone below you, with Manage nicknames or Remove avatars
+  if (member && !u.self && mod?.inferior && mod.identityOthers) identity.push({ key: "identity", icon: "user-edit", label: t`Edit identity`, onPress: go("identity") });
   if (can.roles) identity.push({ key: "roles", icon: "identification-badge", label: t`Edit roles`, onPress: go("roles") });
   groups.push({ key: "identity", rows: identity });
 

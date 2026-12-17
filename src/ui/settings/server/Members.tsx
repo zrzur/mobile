@@ -8,6 +8,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { GroupRow, RowGroup, SearchField } from "@/ui/app/parts";
+import { shortDate } from "@/chat/time";
 import { Sheet } from "@/ui/kit/Sheet";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -31,7 +32,7 @@ const PAGE = 60;
 type Sort = "newest" | "oldest" | "name";
 
 function MemberRow({ member, first, onActions }: { member: ServerMember; first: boolean; onActions: (m: ServerMember) => void }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const f = useFields(member, (m) => ({
     name: m.displayName ?? m.user?.displayName ?? "",
@@ -39,6 +40,8 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
     avatar: m.avatarURL ?? m.user?.avatarURL,
     timedOut: !!m.timeout && m.timeout > new Date(),
     roles: m.orderedRoles.map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
+    // web ListMembers: when they joined this server
+    since: shortDate(m.joinedAt, i18n.locale),
   }));
   if (!f) return null;
   return (
@@ -52,6 +55,9 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
           <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
             {f.handle}
             {f.timedOut ? ` · ${t`Timed out`}` : ""}
+          </AText>
+          <AText variant="caption" color={palette.muted} numberOfLines={1}>
+            {t`Member since ${f.since}`}
           </AText>
         </View>
         <RowTool testID="member-actions" icon="dots-three" label={t`Member actions`} onPress={() => onActions(member)} />
