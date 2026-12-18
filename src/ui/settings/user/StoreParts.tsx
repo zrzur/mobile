@@ -6,7 +6,14 @@
  * the website (store rules).
  */
 import { useLingui } from "@lingui/react/macro";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
+
+import { useClient } from "@/client/ClientProvider";
+import { useSelfId } from "@/client/hooks";
+import { useGiftName } from "@/ui/gift/GiftLinkCard";
+import { type GiftCode, fetchMyGifts, giftLine, myGiftList } from "@/ui/gift/gifts";
+import { shareText } from "@/ui/kit/share";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { RowGroup } from "@/ui/app/parts";
@@ -15,6 +22,7 @@ import { Card } from "@/ui/kit/Layout";
 import { ListRow } from "@/ui/kit/ListRow";
 import { openExternal } from "@/ui/kit/openLink";
 import { AText } from "@/ui/kit/Text";
+import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsSection } from "../parts";
 import { buyState, manageHere, PRIVACY_URL, TERMS_URL } from "./store";
@@ -131,6 +139,62 @@ export function GiftOffer({ shop }: { shop: Store }) {
       </View>
     </SettingsSection>
   );
+}
+
+/**
+ * The gift links you bought, to share again (open ones first, then the
+ * last few used ones). Loads again after each purchase ends.
+ */
+export function GiftLinks({ shop }: { shop: Store }) {
+  const { t } = useLingui();
+  const client = useClient();
+  const me = useSelfId();
+  const name = useGiftName();
+  const [gifts, setGifts] = useState<GiftCode[]>([]);
+  const settled = !shop.busy;
+  useEffect(() => {
+    if (!settled) return;
+    let live = true;
+    fetchMyGifts(client.api).then(
+      (list) => live && Array.isArray(list) && setGifts(myGiftList(list)),
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [client, settled]);
+  if (!gifts.length) return null;
+  return (
+    <SettingsSection title={t`Your gift links`}>
+      <RowGroup>
+        {gifts.map((gift, i) => {
+          const line = giftLine(gift, me);
+          const open = gift.state === "Open";
+          return (
+            <ListRow
+              key={gift.code}
+              first={i === 0}
+              icon="gift"
+              title={name(gift.item)}
+              description={
+                line === "refunded" ? t`This gift was refunded.` : line === "yours" ? t`Your gift, waiting to be redeemed` : t`Someone redeemed this gift already.`
+              }
+              end={open ? <ShareMark /> : undefined}
+              disabled={!open}
+              onPress={open ? () => void shareText({ message: gift.url, url: gift.url }) : undefined}
+              accessibilityHint={open ? t`Share` : undefined}
+              testID={`gift-link-${gift.code}`}
+            />
+          );
+        })}
+      </RowGroup>
+    </SettingsSection>
+  );
+}
+
+function ShareMark() {
+  const { palette } = useTheme();
+  return <Icon name="share-network" size="md" color={palette.iconMuted} />;
 }
 
 /** Restore, what renews and how to cancel, and the terms */

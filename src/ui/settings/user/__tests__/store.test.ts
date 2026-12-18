@@ -53,3 +53,21 @@ describe("store purchases (proposal 0049)", () => {
     expect(buyState(offer({ can_buy_plus: false }), "gift", "google")).toBe("buy");
   });
 });
+
+describe("your gift links", () => {
+  const { myGiftList } = jest.requireActual("@/ui/gift/gifts") as typeof import("@/ui/gift/gifts");
+  const gift = (code: string, state: "Open" | "Redeemed" | "Revoked", day: number) => ({
+    code,
+    state,
+    item: { type: "Plus" as const, months: 1 },
+    from: "me",
+    created_at: `2026-12-${String(day).padStart(2, "0")}T10:00:00Z`,
+    test: false,
+    url: `https://zrzur.com/gift/${code}`,
+  });
+
+  it("puts open links first, newest first, and only the last few used ones", () => {
+    const list = myGiftList([gift("a", "Redeemed", 1), gift("b", "Open", 2), gift("c", "Revoked", 3), gift("d", "Open", 4), gift("e", "Redeemed", 5), gift("f", "Redeemed", 6)], 2);
+    expect(list.map((g) => g.code)).toEqual(["d", "b", "f", "e"]);
+  });
+});

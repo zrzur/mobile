@@ -15084,6 +15084,7 @@ msgstr "Слова и выражения сексуального характе
 #: src/app/(app)/invite/[serverId].tsx
 #: src/chat/MessageSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/settings/user/StoreParts.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 msgid "Share"
 msgstr "Поделиться"
@@ -15552,6 +15553,7 @@ msgid "Someone may be at risk"
 msgstr "Кому-то может грозить опасность"
 
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "Someone redeemed this gift already."
 msgstr "Этот подарок уже кто-то получил."
 
@@ -17385,6 +17387,7 @@ msgid "This gift link was redeemed already, or refunded."
 msgstr "Эта подарочная ссылка уже использована или возвращена."
 
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "This gift was refunded."
 msgstr "За этот подарок вернули деньги."
 
@@ -20684,7 +20687,12 @@ msgstr "Твой gamertag, чтобы друзья могли тебя доба�
 msgid "Your gift link is ready to share."
 msgstr "Ваша ссылка-подарок готова, ею можно поделиться."
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your gift links"
+msgstr "Ваши ссылки-подарки"
+
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "Your gift, waiting to be redeemed"
 msgstr "Ваш подарок ждёт получения"
 

@@ -19,34 +19,41 @@ import { type GiftCode, type GiftItem, fetchGift, giftLine, redeemGift } from ".
  * as waiting. Shown for a message that is nothing but the link, and on the
  * gift's own page.
  */
+/** What a gift link gives, in words ("Zrzur Plus, 1 month") */
+export function useGiftName() {
+  const { t } = useLingui();
+  return (item: GiftItem) => {
+    const length = item.months === 12 ? t`1 year` : item.months === 1 ? t`1 month` : t`${item.months} months`;
+    if (item.type === "Plus") return t`Zrzur Feather, ${length}`;
+    return item.count === 1 ? t`1 Wing, ${length}` : t`${item.count} Wings, ${length}`;
+  };
+}
+
 export const GiftLinkCard = memo(function GiftLinkCard({ code }: { code: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const me = useSelfId();
-  const [gift, setGift] = useState<GiftCode>();
-  const [missing, setMissing] = useState(false);
+  // what was loaded, and for which code: another code shows "Loading…" again
+  const [loaded, setLoaded] = useState<{ code: string; gift?: GiftCode; missing?: boolean }>();
+  const gift = loaded?.code === code ? loaded.gift : undefined;
+  const missing = loaded?.code === code && !!loaded.missing;
+  const setGift = (next: GiftCode) => setLoaded({ code, gift: next });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
   useEffect(() => {
     let live = true;
-    setGift(undefined);
-    setMissing(false);
     fetchGift(client.api, code).then(
-      (answer) => live && setGift(answer),
-      () => live && setMissing(true),
+      (answer) => live && setLoaded({ code, gift: answer }),
+      () => live && setLoaded({ code, missing: true }),
     );
     return () => {
       live = false;
     };
   }, [client, code]);
 
-  const name = (item: GiftItem) => {
-    const length = item.months === 12 ? t`1 year` : item.months === 1 ? t`1 month` : t`${item.months} months`;
-    if (item.type === "Plus") return t`Zrzur Feather, ${length}`;
-    return item.count === 1 ? t`1 Wing, ${length}` : t`${item.count} Wings, ${length}`;
-  };
+  const name = useGiftName();
 
   const redeem = async () => {
     if (busy) return;

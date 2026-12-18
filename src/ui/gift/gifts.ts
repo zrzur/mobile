@@ -25,6 +25,17 @@ export type GiftCode = {
 
 type RawApi = { get(path: string): Promise<unknown>; post(path: string, body?: object): Promise<unknown> };
 
+/** The gift links you bought, newest first */
+export const fetchMyGifts = (api: unknown) => (api as RawApi).get("/billing/gifts") as Promise<GiftCode[]>;
+
+/** The links worth showing in your list: open ones, and the last few used ones */
+export function myGiftList(gifts: GiftCode[], usedShown = 3): GiftCode[] {
+  const newest = [...gifts].sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const open = newest.filter((g) => g.state === "Open");
+  const used = newest.filter((g) => g.state !== "Open").slice(0, usedShown);
+  return [...open, ...used];
+}
+
 export const fetchGift = (api: unknown, code: string) =>
   (api as RawApi).get(`/billing/gifts/${encodeURIComponent(code)}`) as Promise<GiftCode>;
 

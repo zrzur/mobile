@@ -102,7 +102,6 @@ export const reportPurchase = (
 ) => (api as RawApi).post(`/billing/store/${store}/purchases`, body) as Promise<{ _id: string; status: string }>;
 
 /** Your gift links, newest first (`GET /billing/gifts`) */
-export const fetchMyGifts = (api: unknown) => (api as RawApi).get("/billing/gifts") as Promise<unknown>;
 
 /** The legal pages a subscription screen links to (App Store rule 3.1.2) */
 export const TERMS_URL = "https://zrzur.com/legal/paid-services";

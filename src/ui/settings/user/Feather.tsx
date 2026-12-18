@@ -23,7 +23,7 @@ import { ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, To
 import { type BillingOverview, type FeatherItem, featherList, plusActive, useBilling } from "./billing";
 import { buyState } from "./store";
 import { useStore } from "./storeIap";
-import { GiftOffer, PlusOffer, StoreFooter } from "./StoreParts";
+import { GiftLinks, GiftOffer, PlusOffer, StoreFooter } from "./StoreParts";
 import { LoadLine } from "./userParts";
 
 type Api = {
@@ -201,6 +201,7 @@ export function FeatherPage() {
       {plusSection}
       {feathersSection}
       <GiftOffer shop={shop} />
+      <GiftLinks shop={shop} />
       {billing.state === "ready" ? (
         <View style={{ flexDirection: "row" }}>
           <Button variant="tonal" size="sm" label={t`Refresh`} disabled={pending} onPress={billing.reload} testID="feather-refresh" />

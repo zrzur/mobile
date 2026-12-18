@@ -15084,6 +15084,7 @@ msgstr "带有性意味的词语和短语。"
 #: src/app/(app)/invite/[serverId].tsx
 #: src/chat/MessageSheet.tsx
 #: src/ui/app/ChannelMenu.tsx
+#: src/ui/settings/user/StoreParts.tsx
 #: src/ui/viewer/AttachmentViewer.tsx
 msgid "Share"
 msgstr "分享"
@@ -15552,6 +15553,7 @@ msgid "Someone may be at risk"
 msgstr "有人可能处于危险中"
 
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "Someone redeemed this gift already."
 msgstr "已有人兑换了此礼物。"
 
@@ -17385,6 +17387,7 @@ msgid "This gift link was redeemed already, or refunded."
 msgstr "此礼物链接已被兑换或已退款。"
 
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "This gift was refunded."
 msgstr "此礼物已退款。"
 
@@ -20684,7 +20687,12 @@ msgstr "你的玩家代号，方便好友添加你。"
 msgid "Your gift link is ready to share."
 msgstr "你的礼物链接已可分享。"
 
+#: src/ui/settings/user/StoreParts.tsx
+msgid "Your gift links"
+msgstr "你的礼物链接"
+
 #: src/ui/gift/GiftLinkCard.tsx
+#: src/ui/settings/user/StoreParts.tsx
 msgid "Your gift, waiting to be redeemed"
 msgstr "你的礼物，等待兑换"
 
