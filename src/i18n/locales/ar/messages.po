@@ -4769,11 +4769,13 @@ msgstr "إنشاء أدوار السيرفر وتعديلها"
 msgid "Create and edit webhooks"
 msgstr "إنشاء الويب هوك وتعديله"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx
 msgid "Create category"
 msgstr "إنشاء فئة"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx

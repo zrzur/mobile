@@ -4,7 +4,7 @@ import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { usePathname } from "expo-router";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useState, useRef } from "react";
-import { Pressable, View } from "react-native";
+import { Platform, Pressable, View } from "react-native";
 import Animated from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 
@@ -15,7 +15,8 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useClient } from "@/client/ClientProvider";
 import { channelRoute } from "@/ui/forum/channelRoute";
-import { CategoryMenu, CreateChannelSheet } from "@/ui/server/CreateSheets";
+import { CategoryMenu, CreateCategorySheet, CreateChannelSheet } from "@/ui/server/CreateSheets";
+import { MODAL_GAP } from "@/ui/server/ulid";
 import { PinnedRows } from "@/ui/server/PinnedRows";
 import { ServerBadges } from "@/ui/server/ServerBadges";
 import { routeChannelId } from "@/ui/server/routeChannel";
@@ -356,7 +357,9 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     canInvite: s.channels.some((c) => !c.isVoice && c.havePermission("InviteOthers")),
     canCreate: s.havePermission("ManageChannel"),
   }));
-  const [creating, setCreating] = useState(false);
+  // true: a channel with no category; a string: a channel in that category
+  const [creating, setCreating] = useState<boolean | string>(false);
+  const [creatingCategory, setCreatingCategory] = useState(false);
   const pins = usePins();
   // the wide layout: the panel already sits 8 px under the top, so the header is the web's 56 px
   const wide = useWide();
@@ -622,8 +625,20 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
     />
     {/* phones: above the floating tab bar (56 px, 8 px over the list's end) */}
     <UnreadCalloutPill callout={callout} onPress={jump} bottom={wide ? 8 : 72} />
-    {menuFor ? <ChannelMenu channelId={menuFor} visible onClose={() => setMenuFor(undefined)} /> : null}
-    {creating ? <CreateChannelSheet serverId={serverId} onClose={() => setCreating(false)} /> : null}
+    {menuFor ? (
+      <ChannelMenu
+        channelId={menuFor}
+        visible
+        onClose={() => setMenuFor(undefined)}
+        // web ChannelContextMenu: Create channel (in this channel's category) / Create category
+        onCreate={(what, inCategory) => {
+          setMenuFor(undefined);
+          setTimeout(() => (what === "channel" ? setCreating(inCategory ?? true) : setCreatingCategory(true)), Platform.OS === "ios" ? MODAL_GAP : 0);
+        }}
+      />
+    ) : null}
+    {creating ? <CreateChannelSheet serverId={serverId} category={typeof creating === "string" ? creating : undefined} onClose={() => setCreating(false)} /> : null}
+    {creatingCategory ? <CreateCategorySheet serverId={serverId} onClose={() => setCreatingCategory(false)} /> : null}
     {category ? <CategoryMenu serverId={serverId} categoryId={category.startsWith("default-") ? "default" : category} onClose={() => setCategory(undefined)} /> : null}
     </View>
   );

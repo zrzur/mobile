@@ -4769,11 +4769,13 @@ msgstr "Crear y editar roles del servidor"
 msgid "Create and edit webhooks"
 msgstr "Crear y editar webhooks"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx
 msgid "Create category"
 msgstr "Crear categoría"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx

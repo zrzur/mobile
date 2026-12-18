@@ -30,17 +30,21 @@ import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
  * `startPage: "level"` opens straight on the notification levels (the
  * chat header's bell); `"mute"` on the mute times and `"close"` on the
  * leave / close / delete question (the conversation row's swipe actions).
+ * `onCreate` (the server's channel list): Create channel in this channel's
+ * category, Create category, for people who may manage channels.
  */
 export function ChannelMenu({
   channelId,
   visible,
   onClose: close,
   startPage = "main",
+  onCreate,
 }: {
   channelId: string;
   visible: boolean;
   onClose: () => void;
   startPage?: MenuPage | "close";
+  onCreate?: (what: "channel" | "category", category?: string) => void;
 }) {
   const { t } = useLingui();
   const channel = useChannel(channelId);
@@ -69,6 +73,9 @@ export function ChannelMenu({
     addToGroup: c.type === "Group" && c.havePermission("InviteOthers"),
     // a DM is closed, never managed; a group's settings are its own (web: group wording)
     manage: c.type !== "DirectMessage" && c.type !== "SavedMessages" && c.havePermission("ManageChannel"),
+    // web: the server's Manage Channels, not this channel's
+    create: !!c.server?.havePermission("ManageChannel"),
+    category: c.server?.categories?.find((cat) => cat.channels.includes(c.id))?.id,
     icon: c.iconURL,
     recipientId: c.type === "DirectMessage" ? c.recipient?.id : undefined,
     recipientName: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : "",
@@ -274,6 +281,12 @@ export function ChannelMenu({
       {dmBot ? (
         <RowGroup>
           <BotMenuRows channel={channel} onDone={onClose} first />
+        </RowGroup>
+      ) : null}
+      {onCreate && fields.create ? (
+        <RowGroup>
+          <GroupRow first icon="plus" label={t`Create channel`} testID="channel-create-channel" onPress={() => onCreate("channel", fields.category)} />
+          <GroupRow icon="folder-plus" label={t`Create category`} testID="channel-create-category" onPress={() => onCreate("category")} />
         </RowGroup>
       ) : null}
       {fields.manage ? (

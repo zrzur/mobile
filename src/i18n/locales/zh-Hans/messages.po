@@ -4769,11 +4769,13 @@ msgstr "创建和编辑服务器角色"
 msgid "Create and edit webhooks"
 msgstr "创建和编辑 Webhook"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx
 msgid "Create category"
 msgstr "创建类别"
 
+#: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ServerPanel.tsx
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/ServerSheet.tsx
