@@ -20,7 +20,11 @@ import {
   startOnClick,
 } from "./embeds";
 import { RText, withAlpha } from "./parts";
-import { allowMediaPlayer, isPlayerAllowed, usePlayerConsent } from "./playerConsent";
+import {
+  allowMediaPlayer,
+  isPlayerAllowed,
+  usePlayerConsent,
+} from "./playerConsent";
 import { radius } from "@/theme/tokens";
 
 /** The host of an address, for keeping a player on its own site */
@@ -60,18 +64,62 @@ function Placeholder({
   const { t } = useLingui();
   const client = useClient();
   const policy = playersPolicyUrl(
-    (client.configuration?.features as { legal_links?: { privacy_policy?: string } } | undefined)?.legal_links?.privacy_policy,
+    (
+      client.configuration?.features as
+        { legal_links?: { privacy_policy?: string } } | undefined
+    )?.legal_links?.privacy_policy,
   );
-  const label = title ? t`Load ${provider} player: ${title}` : t`Load ${provider} player`;
+  const label = title
+    ? t`Load ${provider} player: ${title}`
+    : t`Load ${provider} player`;
   return (
-    <View testID="player-placeholder" style={{ width, minHeight: 120, borderRadius: radius.md, overflow: "hidden", backgroundColor: palette.field }}>
+    <View
+      testID="player-placeholder"
+      style={{
+        width,
+        minHeight: 120,
+        borderRadius: radius.md,
+        overflow: "hidden",
+        backgroundColor: palette.field,
+      }}
+    >
       {thumbnail ? (
         <>
-          <Image source={{ uri: thumbnail }} style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={thumbnail} />
-          <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: withAlpha(palette.frame, 0.9) }} />
+          <Image
+            source={{ uri: thumbnail }}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+            }}
+            contentFit="cover"
+            cachePolicy="memory-disk"
+            key={thumbnail}
+            recyclingKey={thumbnail}
+          />
+          <View
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: withAlpha(palette.frame, 0.9),
+            }}
+          />
         </>
       ) : null}
-      <View style={{ flexGrow: 1, justifyContent: "center", alignItems: "flex-start", padding: 12, gap: 4 }}>
+      <View
+        style={{
+          flexGrow: 1,
+          justifyContent: "center",
+          alignItems: "flex-start",
+          padding: 12,
+          gap: 4,
+        }}
+      >
         {heading ? (
           <RText variant="label" weight="semibold" color={palette.fg2}>
             {provider}
@@ -80,7 +128,14 @@ function Placeholder({
         <RText variant="label" color={palette.fg}>
           {t`Loading this connects to ${String(company)}. They get your IP address and may store cookies.`}
         </RText>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 16, width: "100%" }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 16,
+            width: "100%",
+          }}
+        >
           <Pressable
             testID="player-load"
             accessibilityRole="button"
@@ -95,12 +150,24 @@ function Placeholder({
               backgroundColor: pressed ? palette.accentPressed : palette.accent,
             })}
           >
-            <RText variant="bodyTight" weight="semibold" color={palette.onAccent}>
+            <RText
+              variant="bodyTight"
+              weight="semibold"
+              color={palette.onAccent}
+            >
               {t`Load`}
             </RText>
           </Pressable>
-          <Pressable accessibilityRole="link" onPress={() => onOpenLink(policy)} style={{ minHeight: 44, justifyContent: "center" }}>
-            <RText variant="label" color={palette.link} style={{ textDecorationLine: "underline" }}>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => onOpenLink(policy)}
+            style={{ minHeight: 44, justifyContent: "center" }}
+          >
+            <RText
+              variant="label"
+              color={palette.link}
+              style={{ textDecorationLine: "underline" }}
+            >
               {t`Privacy policy`}
             </RText>
           </Pressable>
@@ -133,13 +200,24 @@ export function SpecialEmbed({
   const special = embed.specialContent as SpecialLike | undefined;
   if (!special) return null;
   const key = playerKey(special);
-  const size = playerSize(special, embed.video ? { width: embed.video.width, height: embed.video.height } : undefined);
-  const provider = playerProvider(key ?? "") ?? { name: embed.siteName ?? "", company: embed.siteName ?? "" };
+  const size = playerSize(
+    special,
+    embed.video
+      ? { width: embed.video.width, height: embed.video.height }
+      : undefined,
+  );
+  const provider = playerProvider(key ?? "") ?? {
+    name: embed.siteName ?? "",
+    company: embed.siteName ?? "",
+  };
   const address = playerUrl(special, embed.embedURL);
   const loaded = clicked || isPlayerAllowed(consent, key);
 
   if (!loaded || !address) {
-    const width = Math.min(room, fitMessageMedia(size.width, size.height).width);
+    const width = Math.min(
+      room,
+      fitMessageMedia(size.width, size.height).width,
+    );
     return (
       <Placeholder
         provider={provider.name || embed.siteName || ""}
@@ -161,9 +239,21 @@ export function SpecialEmbed({
   const src = clicked ? startOnClick(address) : address;
   const home = hostOf(address);
   return (
-    <View testID="player-frame" style={{ width: box.width, height: box.height, borderRadius: radius.md, overflow: "hidden", backgroundColor: "#000000" }}>
+    <View
+      testID="player-frame"
+      style={{
+        width: box.width,
+        height: box.height,
+        borderRadius: radius.md,
+        overflow: "hidden",
+        backgroundColor: "#000000",
+      }}
+    >
       <WebView
-        source={{ uri: src ?? address, headers: { Referer: "https://app.zrzur.com/" } }}
+        source={{
+          uri: src ?? address,
+          headers: { Referer: "https://app.zrzur.com/" },
+        }}
         style={{ flex: 1, backgroundColor: "transparent" }}
         allowsInlineMediaPlayback
         allowsFullscreenVideo
@@ -177,7 +267,9 @@ export function SpecialEmbed({
         mediaCapturePermissionGrantType="deny"
         scrollEnabled={false}
         originWhitelist={["https://*"]}
-        onShouldStartLoadWithRequest={(request: WebViewNavigation & { isTopFrame?: boolean }) => {
+        onShouldStartLoadWithRequest={(
+          request: WebViewNavigation & { isTopFrame?: boolean },
+        ) => {
           // frames inside the player may load; the player itself stays on its site
           if (request.isTopFrame === false) return true;
           if (hostOf(request.url) === home) return true;

@@ -19,9 +19,15 @@ import { isCustomEmoji } from "./logic";
 export function useEmojiLabel(emoji: string | undefined): string | undefined {
   const client = useClient();
   const custom = !!emoji && isCustomEmoji(emoji);
-  const known = useSolid(useCallback(() => (custom && emoji ? client.emojis.get(emoji)?.name : undefined), [client, custom, emoji]));
+  const known = useSolid(
+    useCallback(
+      () => (custom && emoji ? client.emojis.get(emoji)?.name : undefined),
+      [client, custom, emoji],
+    ),
+  );
   useEffect(() => {
-    if (custom && emoji && !known) void client.emojis.fetch(emoji).catch(() => undefined);
+    if (custom && emoji && !known)
+      void client.emojis.fetch(emoji).catch(() => undefined);
   }, [client, custom, emoji, known]);
   if (!emoji) return undefined;
   if (!custom) return emoji;
@@ -33,13 +39,25 @@ export function useEmojiLabel(emoji: string | undefined): string | undefined {
  * picture, with a soft square in its place while it loads or if it is gone.
  * Decorative next to a label; the control carries the name (useEmojiLabel).
  */
-export function EmojiMark({ emoji, size = 18 }: { emoji: string; size?: number }) {
+export function EmojiMark({
+  emoji,
+  size = 18,
+}: {
+  emoji: string;
+  size?: number;
+}) {
   const { palette } = useTheme();
   const client = useClient();
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   if (!isCustomEmoji(emoji)) {
     return (
-      <AText size={size - 2} line={size + 2} color={palette.fg} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <AText
+        size={size - 2}
+        line={size + 2}
+        color={palette.fg}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
         {emoji}
       </AText>
     );
@@ -48,14 +66,31 @@ export function EmojiMark({ emoji, size = 18 }: { emoji: string; size?: number }
   // custom emoji images are 20 px on the web whatever the text size
   const px = Math.max(size, 20);
   return (
-    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: px, height: px }}>
-      {state !== "ready" ? <View style={{ position: "absolute", top: 0, start: 0, width: px, height: px, borderRadius: radius.xs, backgroundColor: palette.field }} /> : null}
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{ width: px, height: px }}
+    >
+      {state !== "ready" ? (
+        <View
+          style={{
+            position: "absolute",
+            top: 0,
+            start: 0,
+            width: px,
+            height: px,
+            borderRadius: radius.xs,
+            backgroundColor: palette.field,
+          }}
+        />
+      ) : null}
       {url && state !== "failed" ? (
         <Image
           source={{ uri: url }}
           style={{ width: px, height: px }}
           contentFit="contain"
           cachePolicy="memory-disk"
+          key={emoji}
           recyclingKey={emoji}
           onLoad={() => setState("ready")}
           onError={() => setState("failed")}

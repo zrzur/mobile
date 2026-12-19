@@ -35,9 +35,13 @@ export const UnicodeEmoji = memo(function UnicodeEmoji({
     return (
       <Image
         source={{ uri: url }}
-        style={[{ width: size, height: size }, drop ? { transform: [{ translateY: drop }] } : null]}
+        style={[
+          { width: size, height: size },
+          drop ? { transform: [{ translateY: drop }] } : null,
+        ]}
         contentFit="contain"
         cachePolicy="memory-disk"
+        key={url}
         recyclingKey={url}
         transition={0}
         accessible
@@ -49,7 +53,19 @@ export const UnicodeEmoji = memo(function UnicodeEmoji({
   }
   // inside a line of text the emoji keeps the line's height (web: 1.4em in a 1.5 line)
   return (
-    <Text allowFontScaling={false} style={[inline ? { fontSize: size } : { fontSize: size, lineHeight: emojiLine(size), textAlign: "center" }, textStyle]}>
+    <Text
+      allowFontScaling={false}
+      style={[
+        inline
+          ? { fontSize: size }
+          : {
+              fontSize: size,
+              lineHeight: emojiLine(size),
+              textAlign: "center",
+            },
+        textStyle,
+      ]}
+    >
       {text}
     </Text>
   );

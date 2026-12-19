@@ -4,9 +4,18 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
-import { type CommunityItem, type CommunityListKind, communityApi } from "@/ui/designs/api";
+import {
+  type CommunityItem,
+  type CommunityListKind,
+  communityApi,
+} from "@/ui/designs/api";
 import { Decorated } from "@/ui/designs/parts";
-import { NAMEPLATE_RATIO, communityStillUrl, effectStillUrl, isCommunityRef } from "@/ui/designs/style";
+import {
+  NAMEPLATE_RATIO,
+  communityStillUrl,
+  effectStillUrl,
+  isCommunityRef,
+} from "@/ui/designs/style";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
@@ -28,7 +37,10 @@ export const SHELF_SIZE = 24;
 
 type Shelf = { state: "loading" | "ready" | "error"; items: CommunityItem[] };
 
-const shelves = new Map<CommunityListKind, { at: number; items: CommunityItem[] }>();
+const shelves = new Map<
+  CommunityListKind,
+  { at: number; items: CommunityItem[] }
+>();
 /** No new request for five minutes (web staleTime) */
 const FRESH_MS = 5 * 60_000;
 
@@ -36,7 +48,9 @@ export function useLookShelf(kind: CommunityListKind): Shelf {
   const client = useClient();
   const [shelf, setShelf] = useState<Shelf>(() => {
     const kept = shelves.get(kind);
-    return kept ? { state: "ready", items: kept.items } : { state: "loading", items: [] };
+    return kept
+      ? { state: "ready", items: kept.items }
+      : { state: "loading", items: [] };
   });
   useEffect(() => {
     const kept = shelves.get(kind);
@@ -49,7 +63,8 @@ export function useLookShelf(kind: CommunityListKind): Shelf {
         if (live) setShelf({ state: "ready", items: page.items });
       })
       .catch(() => {
-        if (live) setShelf((s) => (s.items.length ? s : { state: "error", items: [] }));
+        if (live)
+          setShelf((s) => (s.items.length ? s : { state: "error", items: [] }));
       });
     return () => {
       live = false;
@@ -61,11 +76,18 @@ export function useLookShelf(kind: CommunityListKind): Shelf {
 const names = new Map<string, string>();
 
 /** The name of a design worn (`c:<id>`), once it is known */
-export function useDesignName(ref: string | undefined, known?: CommunityItem[]): string | undefined {
+export function useDesignName(
+  ref: string | undefined,
+  known?: CommunityItem[],
+): string | undefined {
   const client = useClient();
   const id = isCommunityRef(ref) ? ref!.slice(2) : undefined;
-  const fromList = id ? known?.find((item) => item._id === id)?.name : undefined;
-  const [name, setName] = useState<string | undefined>(id ? names.get(id) : undefined);
+  const fromList = id
+    ? known?.find((item) => item._id === id)?.name
+    : undefined;
+  const [name, setName] = useState<string | undefined>(
+    id ? names.get(id) : undefined,
+  );
   useEffect(() => {
     if (!id || names.has(id) || fromList) return;
     let live = true;
@@ -84,7 +106,17 @@ export function useDesignName(ref: string | undefined, known?: CommunityItem[]):
 }
 
 /** A decoration drawn round the wearer's avatar: a creator's still frame */
-export function ShelfAvatar({ url, name, size, file }: { url?: string; name?: string; size: number; file?: string }) {
+export function ShelfAvatar({
+  url,
+  name,
+  size,
+  file,
+}: {
+  url?: string;
+  name?: string;
+  size: number;
+  file?: string;
+}) {
   const cdn = useCdn();
   return (
     <Decorated size={size} still={communityStillUrl(cdn, file)}>
@@ -94,19 +126,42 @@ export function ShelfAvatar({ url, name, size, file }: { url?: string; name?: st
 }
 
 /** One design's picture in the picker */
-export function ShelfArt({ kind, file, avatarUrl, name }: { kind: CommunityListKind; file?: string; avatarUrl?: string; name?: string }) {
+export function ShelfArt({
+  kind,
+  file,
+  avatarUrl,
+  name,
+}: {
+  kind: CommunityListKind;
+  file?: string;
+  avatarUrl?: string;
+  name?: string;
+}) {
   const cdn = useCdn();
-  if (kind === "decorations") return <ShelfAvatar url={avatarUrl} name={name} size={36} file={file} />;
-  const uri = kind === "effects" ? effectStillUrl(cdn, file) : communityStillUrl(cdn, file);
+  if (kind === "decorations")
+    return <ShelfAvatar url={avatarUrl} name={name} size={36} file={file} />;
+  const uri =
+    kind === "effects"
+      ? effectStillUrl(cdn, file)
+      : communityStillUrl(cdn, file);
   if (!uri) return null;
   return (
     <View style={{ width: "100%", alignItems: "center" }}>
       <Image
         source={{ uri }}
         cachePolicy="memory-disk"
+        key={uri}
         recyclingKey={uri}
         contentFit={kind === "effects" ? "cover" : "contain"}
-        style={kind === "nameplates" ? { width: "100%", aspectRatio: NAMEPLATE_RATIO, borderRadius: radius.sm } : { width: 52, height: 52, borderRadius: radius.sm }}
+        style={
+          kind === "nameplates"
+            ? {
+                width: "100%",
+                aspectRatio: NAMEPLATE_RATIO,
+                borderRadius: radius.sm,
+              }
+            : { width: 52, height: 52, borderRadius: radius.sm }
+        }
       />
     </View>
   );
@@ -160,10 +215,14 @@ export function DesignPickerSheet({
   const shelf = useLookShelf(kind);
   const worn = isCommunityRef(value) ? value : undefined;
   const wornName = useDesignName(worn, shelf.items);
-  const files = new Map<string, string>(shelf.items.map((item) => [`c:${item._id}`, item.file._id]));
+  const files = new Map<string, string>(
+    shelf.items.map((item) => [`c:${item._id}`, item.file._id]),
+  );
   if (worn && file && !files.has(worn)) files.set(worn, file);
   const items = [
-    ...(worn && !shelf.items.some((item) => `c:${item._id}` === worn) ? [{ id: worn, label: wornName ?? t`Your design` }] : []),
+    ...(worn && !shelf.items.some((item) => `c:${item._id}` === worn)
+      ? [{ id: worn, label: wornName ?? t`Your design` }]
+      : []),
     ...shelf.items.map((item) => ({ id: `c:${item._id}`, label: item.name })),
   ];
   return (
@@ -173,14 +232,23 @@ export function DesignPickerSheet({
       description={description}
       searchLabel={searchLabel}
       noneLabel={noneLabel}
-      emptyText={shelf.state === "error" ? t`Designs couldn't be loaded. Check your connection and try again.` : emptyText}
+      emptyText={
+        shelf.state === "error"
+          ? t`Designs couldn't be loaded. Check your connection and try again.`
+          : emptyText
+      }
       note={note}
       items={items}
       value={worn}
       loading={shelf.state === "loading"}
       tile={(id) =>
         id ? (
-          <ShelfArt kind={kind} file={files.get(id)} avatarUrl={avatarUrl} name={name} />
+          <ShelfArt
+            kind={kind}
+            file={files.get(id)}
+            avatarUrl={avatarUrl}
+            name={name}
+          />
         ) : kind === "decorations" ? (
           <Avatar url={avatarUrl} name={name} size={36} />
         ) : (
@@ -189,10 +257,16 @@ export function DesignPickerSheet({
       }
       extra={
         <View style={{ flexDirection: "row" }}>
-          <SmallButton label={t`See all designs`} onPress={onSeeAll} testID={testID ? `${testID}-all` : undefined} />
+          <SmallButton
+            label={t`See all designs`}
+            onPress={onSeeAll}
+            testID={testID ? `${testID}-all` : undefined}
+          />
         </View>
       }
-      onApply={(id) => onApply({ ref: id, file: id ? files.get(id) : undefined })}
+      onApply={(id) =>
+        onApply({ ref: id, file: id ? files.get(id) : undefined })
+      }
       onClose={onClose}
     />
   );

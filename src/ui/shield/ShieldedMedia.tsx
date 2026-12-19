@@ -28,7 +28,11 @@ const WORDS_MIN_WIDTH = 160;
 
 /** The still under the cover: the picture itself, or a video's poster, blurred */
 function BlurredStill({ kind, uri }: { kind: "image" | "video"; uri: string }) {
-  return kind === "video" ? <BlurredPoster uri={uri} /> : <Blurred source={{ uri }} uri={uri} />;
+  return kind === "video" ? (
+    <BlurredPoster uri={uri} />
+  ) : (
+    <Blurred source={{ uri }} uri={uri} />
+  );
 }
 
 function BlurredPoster({ uri }: { uri: string }) {
@@ -36,7 +40,13 @@ function BlurredPoster({ uri }: { uri: string }) {
   return poster ? <Blurred source={poster.image} uri={uri} /> : null;
 }
 
-function Blurred({ source, uri }: { source: React.ComponentProps<typeof Image>["source"]; uri: string }) {
+function Blurred({
+  source,
+  uri,
+}: {
+  source: React.ComponentProps<typeof Image>["source"];
+  uri: string;
+}) {
   return (
     <Image
       source={source}
@@ -44,6 +54,7 @@ function Blurred({ source, uri }: { source: React.ComponentProps<typeof Image>["
       accessibilityIgnoresInvertColors
       contentFit="cover"
       cachePolicy="memory-disk"
+      key={`shield-${uri}`}
       recyclingKey={`shield-${uri}`}
       style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}
     />
@@ -119,7 +130,16 @@ export function ShieldedMedia({
 
   const why = t`Zrzur Shield blurred this because it's from someone who isn't your friend.`;
   return (
-    <View testID={testID ?? "shield-blur"} style={{ width, height, borderRadius: radius, overflow: "hidden", backgroundColor: palette.field }}>
+    <View
+      testID={testID ?? "shield-blur"}
+      style={{
+        width,
+        height,
+        borderRadius: radius,
+        overflow: "hidden",
+        backgroundColor: palette.field,
+      }}
+    >
       <BlurredStill kind={kind} uri={uri} />
       <View
         style={{
@@ -135,15 +155,30 @@ export function ShieldedMedia({
           backgroundColor: withAlpha(palette.floating, 0.55),
         }}
       >
-        <View accessible accessibilityLabel={why} style={{ alignItems: "center", gap: 8 }}>
+        <View
+          accessible
+          accessibilityLabel={why}
+          style={{ alignItems: "center", gap: 8 }}
+        >
           <Icon name="shield-check" size="lg" color={palette.fg} />
           {words ? (
-            <AText variant="small" weight="medium" color={palette.fg} style={{ textAlign: "center" }}>
+            <AText
+              variant="small"
+              weight="medium"
+              color={palette.fg}
+              style={{ textAlign: "center" }}
+            >
               {why}
             </AText>
           ) : null}
         </View>
-        <Button testID="shield-show" size="sm" variant="tonal" label={t`Show`} onPress={() => setShown(uri)} />
+        <Button
+          testID="shield-show"
+          size="sm"
+          variant="tonal"
+          label={t`Show`}
+          onPress={() => setShown(uri)}
+        />
       </View>
     </View>
   );

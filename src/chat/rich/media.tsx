@@ -5,7 +5,13 @@ import { useIsFocused } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { useAppActive, usePlaybackOwner, useRowVisible, useStillMotion, useVideoPlaying } from "@/media/hooks";
+import {
+  useAppActive,
+  usePlaybackOwner,
+  useRowVisible,
+  useStillMotion,
+  useVideoPlaying,
+} from "@/media/hooks";
 import { callActive } from "@/media/playback";
 import { VideoPoster } from "@/media/poster";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -50,27 +56,40 @@ export function SizedImage({
   const box = mediaBox(width, height, room);
   const shield = useMediaShield();
   return (
-    <ShieldedMedia shield={shield} kind="image" uri={uri} width={box.width} height={box.height} radius={radius}>
-    <Pressable
-      testID={testID}
-      accessibilityRole="imagebutton"
-      accessibilityLabel={label ?? t`Image`}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      delayLongPress={300}
-      disabled={!onPress && !onLongPress}
+    <ShieldedMedia
+      shield={shield}
+      kind="image"
+      uri={uri}
+      width={box.width}
+      height={box.height}
+      radius={radius}
     >
-      <Image
-        source={{ uri }}
-        // a picture already fetched shows without the empty box
-        style={{ width: box.width, height: box.height, borderRadius: radius, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
-        contentFit="cover"
-        cachePolicy="memory-disk"
-        recyclingKey={uri}
-        transition={0}
-        onLoad={() => markPictureReady(uri)}
-      />
-    </Pressable>
+      <Pressable
+        testID={testID}
+        accessibilityRole="imagebutton"
+        accessibilityLabel={label ?? t`Image`}
+        onPress={onPress}
+        onLongPress={onLongPress}
+        delayLongPress={300}
+        disabled={!onPress && !onLongPress}
+      >
+        <Image
+          source={{ uri }}
+          // a picture already fetched shows without the empty box
+          style={{
+            width: box.width,
+            height: box.height,
+            borderRadius: radius,
+            backgroundColor: isPictureReady(uri) ? undefined : palette.field,
+          }}
+          contentFit="cover"
+          cachePolicy="memory-disk"
+          key={uri}
+          recyclingKey={uri}
+          transition={0}
+          onLoad={() => markPictureReady(uri)}
+        />
+      </Pressable>
     </ShieldedMedia>
   );
 }
@@ -82,7 +101,17 @@ const knownRatio = new Map<string, number>();
  * A bot's large picture (no size given): a 16:9 frame until the picture is
  * known, then its own ratio, remembered so a recycled row does not jump again
  */
-export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }: { uri: string; maxWidth: number; maxHeight?: number; radius?: number }) {
+export function FreeImage({
+  uri,
+  maxWidth,
+  maxHeight = 320,
+  radius = radii.md,
+}: {
+  uri: string;
+  maxWidth: number;
+  maxHeight?: number;
+  radius?: number;
+}) {
   const { palette } = useTheme();
   const [ratio, setRatio] = useState(() => knownRatio.get(uri) ?? 16 / 9);
   let width = maxWidth;
@@ -93,29 +122,50 @@ export function FreeImage({ uri, maxWidth, maxHeight = 320, radius = radii.md }:
   }
   const shield = useMediaShield();
   return (
-    <ShieldedMedia shield={shield} kind="image" uri={uri} width={Math.round(width)} height={Math.round(height)} radius={radius}>
-    <Image
-      source={{ uri }}
-      accessibilityIgnoresInvertColors
-      style={{ width: Math.round(width), height: Math.round(height), borderRadius: radius, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
-      contentFit="contain"
-      cachePolicy="memory-disk"
-      recyclingKey={uri}
-      onLoad={(event) => {
-        markPictureReady(uri);
-        const { width: w, height: h } = event.source;
-        if (!w || !h) return;
-        const next = w / h;
-        knownRatio.set(uri, next);
-        if (Math.abs(next - ratio) > 0.01) setRatio(next);
-      }}
-    />
+    <ShieldedMedia
+      shield={shield}
+      kind="image"
+      uri={uri}
+      width={Math.round(width)}
+      height={Math.round(height)}
+      radius={radius}
+    >
+      <Image
+        source={{ uri }}
+        accessibilityIgnoresInvertColors
+        style={{
+          width: Math.round(width),
+          height: Math.round(height),
+          borderRadius: radius,
+          backgroundColor: isPictureReady(uri) ? undefined : palette.field,
+        }}
+        contentFit="contain"
+        cachePolicy="memory-disk"
+        key={uri}
+        recyclingKey={uri}
+        onLoad={(event) => {
+          markPictureReady(uri);
+          const { width: w, height: h } = event.source;
+          if (!w || !h) return;
+          const next = w / h;
+          knownRatio.set(uri, next);
+          if (Math.abs(next - ratio) > 0.01) setRatio(next);
+        }}
+      />
     </ShieldedMedia>
   );
 }
 
 /** A small square preview (thumbnails, 88 px at most) */
-export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number; onPress?: () => void }) {
+export function Thumb({
+  uri,
+  size = 88,
+  onPress,
+}: {
+  uri: string;
+  size?: number;
+  onPress?: () => void;
+}) {
   const { palette } = useTheme();
   const { t } = useLingui();
   const shield = useMediaShield();
@@ -127,16 +177,26 @@ export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number;
     <Pressable
       accessibilityRole="imagebutton"
       accessibilityLabel={covered ? t`Show` : t`Image`}
-      accessibilityHint={covered ? t`Zrzur Shield blurred this because it's from someone who isn't your friend.` : undefined}
+      accessibilityHint={
+        covered
+          ? t`Zrzur Shield blurred this because it's from someone who isn't your friend.`
+          : undefined
+      }
       disabled={!covered && !onPress}
       onPress={covered ? () => setShown(uri) : onPress}
     >
       <Image
         source={{ uri }}
         blurRadius={covered ? 32 : undefined}
-        style={{ width: size, height: size, borderRadius: radii.sm, backgroundColor: isPictureReady(uri) ? undefined : palette.field }}
+        style={{
+          width: size,
+          height: size,
+          borderRadius: radii.sm,
+          backgroundColor: isPictureReady(uri) ? undefined : palette.field,
+        }}
         contentFit="cover"
         cachePolicy="memory-disk"
+        key={uri}
         recyclingKey={uri}
         onLoad={() => markPictureReady(uri)}
       />
@@ -144,7 +204,17 @@ export function Thumb({ uri, size = 88, onPress }: { uri: string; size?: number;
   );
 }
 
-function LiveVideo({ uri, gif, width, height }: { uri: string; gif: boolean; width: number; height: number }) {
+function LiveVideo({
+  uri,
+  gif,
+  width,
+  height,
+}: {
+  uri: string;
+  gif: boolean;
+  width: number;
+  height: number;
+}) {
   const player = useVideoPlayer(uri, (p) => {
     p.loop = gif;
     p.muted = gif;
@@ -182,7 +252,13 @@ function LiveVideo({ uri, gif, width, height }: { uri: string; gif: boolean; wid
       player={player}
       nativeControls={!gif}
       contentFit="contain"
-      style={{ width, height, borderRadius: radii.lg, overflow: "hidden", backgroundColor: "#000000" }}
+      style={{
+        width,
+        height,
+        borderRadius: radii.lg,
+        overflow: "hidden",
+        backgroundColor: "#000000",
+      }}
     />
   );
 }
@@ -219,10 +295,27 @@ export function LazyVideo({
   }
   const box = mediaBox(width, height, room);
   const shield = useMediaShield();
-  const frame = <LazyVideoFrame uri={uri} box={box} started={started} onStart={() => setStarted(true)} onLongPress={onLongPress} testID={testID} gif={gif} />;
+  const frame = (
+    <LazyVideoFrame
+      uri={uri}
+      box={box}
+      started={started}
+      onStart={() => setStarted(true)}
+      onLongPress={onLongPress}
+      testID={testID}
+      gif={gif}
+    />
+  );
   // Zrzur Shield: the player (and a GIF's loop) waits under the cover until Show
   return shield ? (
-    <ShieldedMedia shield={shield} kind="video" uri={uri} width={box.width} height={box.height} radius={radii.lg}>
+    <ShieldedMedia
+      shield={shield}
+      kind="video"
+      uri={uri}
+      width={box.width}
+      height={box.height}
+      radius={radii.lg}
+    >
       {frame}
     </ShieldedMedia>
   ) : (
@@ -251,7 +344,13 @@ function LazyVideoFrame({
   if (started) {
     return (
       <View testID={testID}>
-        <LiveVideo key={uri} uri={uri} gif={gif} width={box.width} height={box.height} />
+        <LiveVideo
+          key={uri}
+          uri={uri}
+          gif={gif}
+          width={box.width}
+          height={box.height}
+        />
       </View>
     );
   }

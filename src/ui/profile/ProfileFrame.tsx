@@ -10,7 +10,12 @@ import { Image } from "expo-image";
 import { type ReactNode, useEffect, useState } from "react";
 import { type LayoutChangeEvent, View } from "react-native";
 
-import { communityFileUrl, communityStillUrl, effectFileUrl, isCommunityRef } from "@/ui/designs/style";
+import {
+  communityFileUrl,
+  communityStillUrl,
+  effectFileUrl,
+  isCommunityRef,
+} from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
@@ -24,20 +29,57 @@ export function useDesignMotion() {
 }
 
 /** The picture of a worn frame: moving, or its still under reduced motion */
-export function useFrameUrl(frame: string | undefined, file: string | undefined, url?: string): string | undefined {
+export function useFrameUrl(
+  frame: string | undefined,
+  file: string | undefined,
+  url?: string,
+): string | undefined {
   const cdn = useCdn();
   const motion = useDesignMotion();
   if (!isFrame(frame)) return undefined;
-  return url ?? (motion ? communityFileUrl(cdn, file) : communityStillUrl(cdn, file));
+  return (
+    url ?? (motion ? communityFileUrl(cdn, file) : communityStillUrl(cdn, file))
+  );
 }
 
 /** The frame's four pieces over a card of this size, placed from its top-left */
-export function FrameArt({ url, width, height }: { url: string; width: number; height: number }) {
+export function FrameArt({
+  url,
+  width,
+  height,
+}: {
+  url: string;
+  width: number;
+  height: number;
+}) {
   return (
-    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", left: 0, top: 0, width, height, zIndex: 2 }}>
+    <View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width,
+        height,
+        zIndex: 2,
+      }}
+    >
       {framePieces(width, height).map((piece) => (
-        <View key={piece.key} style={{ position: "absolute", overflow: "hidden", ...piece.box }}>
-          <Image source={{ uri: url }} contentFit="fill" cachePolicy="memory-disk" recyclingKey={url} accessibilityIgnoresInvertColors style={{ position: "absolute", ...piece.image }} />
+        <View
+          key={piece.key}
+          style={{ position: "absolute", overflow: "hidden", ...piece.box }}
+        >
+          <Image
+            source={{ uri: url }}
+            contentFit="fill"
+            cachePolicy="memory-disk"
+            key={url}
+            recyclingKey={url}
+            accessibilityIgnoresInvertColors
+            style={{ position: "absolute", ...piece.image }}
+          />
         </View>
       ))}
     </View>
@@ -48,12 +90,23 @@ export function FrameArt({ url, width, height }: { url: string; width: number; h
  * A card with its frame round it: the card is drawn as given, the frame
  * over it, reaching past its edges into the room the caller left.
  */
-export function Framed({ frame, file, url, children }: { frame?: string; file?: string; url?: string; children: ReactNode }) {
+export function Framed({
+  frame,
+  file,
+  url,
+  children,
+}: {
+  frame?: string;
+  file?: string;
+  url?: string;
+  children: ReactNode;
+}) {
   const picture = useFrameUrl(frame, file, url);
   const [size, setSize] = useState<{ w: number; h: number }>();
   const onLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
-    if (width && height && (width !== size?.w || height !== size?.h)) setSize({ w: width, h: height });
+    if (width && height && (width !== size?.w || height !== size?.h))
+      setSize({ w: width, h: height });
   };
   if (!picture) return <>{children}</>;
   return (
@@ -76,18 +129,29 @@ const KEPT = 16;
 function playLength(url: string): Promise<number> {
   let length = lengths.get(url);
   if (!length) {
-    length = fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" } as RequestInit)
+    length = fetch(url, {
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    } as RequestInit)
       .then((response) => (response.ok ? response.arrayBuffer() : undefined))
-      .then((buffer) => effectPlayMs(buffer ? animationLengthMs(new Uint8Array(buffer)) : undefined))
+      .then((buffer) =>
+        effectPlayMs(
+          buffer ? animationLengthMs(new Uint8Array(buffer)) : undefined,
+        ),
+      )
       .catch(() => effectPlayMs(undefined));
     lengths.set(url, length);
-    if (lengths.size > KEPT) lengths.delete(lengths.keys().next().value as string);
+    if (lengths.size > KEPT)
+      lengths.delete(lengths.keys().next().value as string);
   }
   return length;
 }
 
 /** The address of a worn effect's file */
-export function useEffectUrl(effect: string | undefined, file: string | undefined): string | undefined {
+export function useEffectUrl(
+  effect: string | undefined,
+  file: string | undefined,
+): string | undefined {
   const cdn = useCdn();
   return isCommunityRef(effect) ? effectFileUrl(cdn, file) : undefined;
 }
@@ -97,7 +161,19 @@ export function useEffectUrl(effect: string | undefined, file: string | undefine
  * whole box): from the first frame, removed when one play of the file is
  * over. A new `play` plays it again. `idle` shows while nothing plays.
  */
-export function ProfileEffect({ url, play = 0, idle, onEnd, rounded }: { url?: string; play?: number; idle?: ReactNode; onEnd?: () => void; rounded?: boolean }) {
+export function ProfileEffect({
+  url,
+  play = 0,
+  idle,
+  onEnd,
+  rounded,
+}: {
+  url?: string;
+  play?: number;
+  idle?: ReactNode;
+  onEnd?: () => void;
+  rounded?: boolean;
+}) {
   // reduced motion, or Profile effects off in Advanced: nothing is fetched or played (frames still draw)
   const moving = useDesignMotion();
   const { profileEffects } = useAdvancedPrefs();
@@ -138,7 +214,15 @@ export function ProfileEffect({ url, play = 0, idle, onEnd, rounded }: { url?: s
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       accessibilityIgnoresInvertColors
-      style={{ position: "absolute", top: 0, bottom: 0, left: 0, right: 0, zIndex: 1, borderRadius: rounded ? radius.row : undefined }}
+      style={{
+        position: "absolute",
+        top: 0,
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1,
+        borderRadius: rounded ? radius.row : undefined,
+      }}
     />
   );
 }
