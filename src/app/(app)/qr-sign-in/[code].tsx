@@ -138,10 +138,11 @@ export default function QrApprove() {
       <View style={{ gap: 20 }}>
         <View style={{ alignItems: "center", gap: 8, paddingTop: 8 }}>
           <Icon name="desktop" size="art" color={palette.iconMuted} />
-          <AText autoDir variant="subheading" weight="bold" color={palette.header} numberOfLines={2} style={{ textAlign: "center" }}>
+          <AText autoDir variant="subheading" weight="bold" color={palette.header} numberOfLines={2} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {request.name}
           </AText>
-          <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
+          {/* stretch: centred, Android measured the Arabic line short and dropped its last word */}
+          <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`wants to sign in to your Zrzur account`}
           </AText>
         </View>

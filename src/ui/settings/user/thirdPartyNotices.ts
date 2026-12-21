@@ -36,6 +36,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "expo", license: "MIT" },
   { name: "expo-asset", license: "MIT" },
   { name: "expo-audio", license: "MIT" },
+  { name: "expo-camera", license: "MIT" },
   { name: "expo-clipboard", license: "MIT" },
   { name: "expo-constants", license: "MIT" },
   { name: "expo-crypto", license: "MIT" },
