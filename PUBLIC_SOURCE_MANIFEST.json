@@ -951,15 +951,15 @@
       "category": "product-source-or-build-manifest"
     },
     {
-      "path": "src/app/(app)/qr-sign-in/[code].tsx",
-      "sha256": "d75c645570208a63ba601409f6a70e63ed51cc27c357d8ca7d8b09ad6f736f4d",
-      "bytes": 9099,
+      "path": "src/app/(app)/qr-sign-in/approve.tsx",
+      "sha256": "24c430c2c8864dfb692404df583e6efcc8c115bd7f82753ac1c8f7b05d3f97cd",
+      "bytes": 9995,
       "category": "product-source-or-build-manifest"
     },
     {
       "path": "src/app/(app)/qr-sign-in/index.tsx",
-      "sha256": "adb71d3e45071b83a2675d8f90a31f50ab093dc30ed9c1d0df5bd982b8e00b36",
-      "bytes": 4532,
+      "sha256": "7942b9f04782e9c8ad9b2bdea6513e17644ac4a1987d3b5e3488f254526c2192",
+      "bytes": 4645,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1120,9 +1120,15 @@
     },
     {
       "path": "src/app/+native-intent.tsx",
-      "sha256": "637997abaa96fbf021d103677b32bd474357b6ef39bcfa59838b1cb0f974f24e",
-      "bytes": 1832,
+      "sha256": "d9f864672e44d35e5dccd5e2eebed259fa0cfd397824ab03582e1a3a1185c1ed",
+      "bytes": 2099,
       "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/app/__tests__/native-intent.test.ts",
+      "sha256": "f2d06f71cc926118f9bb0a206bee7ecd10f12c6db748adfb246088c6856d4d20",
+      "bytes": 893,
+      "category": "synthetic-test-source-or-fixture"
     },
     {
       "path": "src/app/_layout.tsx",
@@ -1198,8 +1204,8 @@
     },
     {
       "path": "src/auth/__tests__/qrSignIn.test.ts",
-      "sha256": "315c2c738077607461624355370989afd5a8979a7bde032473b3f530d8084edf",
-      "bytes": 2945,
+      "sha256": "4a7cde67df5d97f76cdf617fc90bbf6829ab6ed7c5f0d35ba61f9ada45d6f1b8",
+      "bytes": 3734,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -1264,8 +1270,8 @@
     },
     {
       "path": "src/auth/qrSignIn.ts",
-      "sha256": "13fe64463a80c08cfcc4b883efd65ba900f095d6bcab83563d8b9fa54cc456d4",
-      "bytes": 3296,
+      "sha256": "334dfa7abada3c4f8a84c6bd5dae446d773d50e6a3484638f8010a6845d4eb80",
+      "bytes": 4677,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1432,8 +1438,8 @@
     },
     {
       "path": "src/chat/__tests__/links.test.ts",
-      "sha256": "cbd1cae3b16831135abf06cb79e44afe903b0a1d2403b96b7f261317abb3a757",
-      "bytes": 3857,
+      "sha256": "a6731d79c21eda7e65e7293e8793b76f15083b17711a41e2d3b16a4d0821bb8b",
+      "bytes": 4249,
       "category": "synthetic-test-source-or-fixture"
     },
     {
@@ -1834,8 +1840,8 @@
     },
     {
       "path": "src/chat/links.ts",
-      "sha256": "3a363c52e347048b51cc33004177140444631c3a1e74b4dc994cda167a5cabf3",
-      "bytes": 8555,
+      "sha256": "0acc3f9097d2fc08cda0d6fe879c8c85483473e448a8440ce222fda644c7f997",
+      "bytes": 8567,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -3202,8 +3208,8 @@
     },
     {
       "path": "src/ui/app/transitions.ts",
-      "sha256": "1302e659657503fb9e12ef2feadcc7b260298ce67fa290978999a3b0559f7d81",
-      "bytes": 3990,
+      "sha256": "e3d117837651fe113c5aafa295c29ebac8937877675557044ac40c9774485a5c",
+      "bytes": 3991,
       "category": "product-source-or-build-manifest"
     },
     {
