@@ -4,6 +4,7 @@
  * link asks first unless the reader trusted its site.
  */
 
+import { approvalHref, isHandoffCode } from "@/auth/qrSignIn";
 import { linkHref, parseDeepLink } from "@/notifications/links";
 import { startOf } from "@/ui/botdm/botLinks";
 import { consentHref } from "@/ui/settings/oauth";
@@ -117,6 +118,11 @@ export function specialAppPath(pathname: string, query: URLSearchParams, short =
   if (!short && first === "oauth2" && segments.length === 2) {
     if (second === "authorize") return consentHref(query);
     if (second === "authorized") return settingsHref("connected-apps");
+  }
+  // QR sign-in on a computer (proposal 0058 D2): the approval screen, never anything else
+  if (!short && first === "qr-sign-in" && segments.length === 1) {
+    const code = query.get("code");
+    return isHandoffCode(code) ? approvalHref(code) : undefined;
   }
   if (!short && first === "gift" && second && RE_GIFT_CODE.test(second) && segments.length === 2) return `/gift/${second}`;
   if (!short && first === "discover" && second === "bots" && third && RE_BOT_ID.test(third) && segments.length === 3) return `/discover/bots/${third}`;

@@ -53,3 +53,13 @@ describe("own links open in the app (web ownLink.ts, 11-28)", () => {
     expect(specialSystemPath("https://zrzur.cc/settings/sessions")).toBeUndefined();
   });
 });
+
+describe("QR sign-in links", () => {
+  const code = "AbCdEfGhIjKlMnOpQr_-1234";
+  it("open the approval screen for a real code only", () => {
+    expect(specialSystemPath(`zrzur://qr-sign-in?code=${code}`)).toBe(`/qr-sign-in/${code}`);
+    expect(specialSystemPath("zrzur://qr-sign-in?code=nope")).toBeUndefined();
+    expect(specialSystemPath("zrzur://qr-sign-in")).toBeUndefined();
+    expect(specialSystemPath(`https://zrzur.cc/qr-sign-in?code=${code}`)).toBeUndefined();
+  });
+});

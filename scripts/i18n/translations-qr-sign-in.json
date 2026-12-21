@@ -1,0 +1,170 @@
+{
+  "{0} is now signed in to your account. You can sign it out at any time under Sessions.": {
+    "ar": "تم تسجيل دخول {0} إلى حسابك. يمكنك تسجيل خروجه في أي وقت من «الجلسات».",
+    "de": "{0} ist jetzt bei deinem Konto angemeldet. Du kannst es jederzeit unter Sitzungen abmelden.",
+    "es": "{0} ya ha iniciado sesión en tu cuenta. Puedes cerrar su sesión cuando quieras en Sesiones.",
+    "fr": "{0} est maintenant connecté à ton compte. Tu peux le déconnecter à tout moment dans Sessions.",
+    "ru": "{0} теперь входит в ваш аккаунт. Выйти на нём можно в любой момент в разделе «Сеансы».",
+    "zh-Hans": "{0} 已登录你的账号。你可以随时在“会话”中将其退出登录。"
+  },
+  "Allow camera": {
+    "ar": "السماح بالكاميرا",
+    "de": "Kamera erlauben",
+    "es": "Permitir la cámara",
+    "fr": "Autoriser la caméra",
+    "ru": "Разрешить камеру",
+    "zh-Hans": "允许使用相机"
+  },
+  "Can't sign in": {
+    "ar": "تعذّر تسجيل الدخول",
+    "de": "Anmeldung nicht möglich",
+    "es": "No se puede iniciar sesión",
+    "fr": "Connexion impossible",
+    "ru": "Не удаётся войти",
+    "zh-Hans": "无法登录"
+  },
+  "Choose the number shown on the computer": {
+    "ar": "اختر الرقم الظاهر على الحاسوب",
+    "de": "Wähle die Zahl, die der Computer anzeigt",
+    "es": "Elige el número que aparece en el ordenador",
+    "fr": "Choisis le nombre affiché sur l’ordinateur",
+    "ru": "Выберите число, показанное на компьютере",
+    "zh-Hans": "选择电脑上显示的数字"
+  },
+  "On the computer, open Zrzur and choose Sign in with your phone.": {
+    "ar": "على الحاسوب، افتح زرزور واختر «تسجيل الدخول بهاتفك».",
+    "de": "Öffne Zrzur auf dem Computer und wähle „Mit dem Handy anmelden“.",
+    "es": "En el ordenador, abre Zrzur y elige «Iniciar sesión con tu teléfono».",
+    "fr": "Sur l’ordinateur, ouvre Zrzur et choisis « Se connecter avec ton téléphone ».",
+    "ru": "На компьютере откройте Zrzur и выберите «Войти с телефона».",
+    "zh-Hans": "在电脑上打开 Zrzur，选择“用手机登录”。"
+  },
+  "Only continue if you are in front of this computer yourself. Never for a code someone sent you.": {
+    "ar": "تابع فقط إن كنت أمام هذا الحاسوب بنفسك، ولا تفعل ذلك أبدًا لرمز أرسله إليك أحد.",
+    "de": "Fahre nur fort, wenn du selbst vor diesem Computer sitzt. Niemals für einen Code, den dir jemand geschickt hat.",
+    "es": "Continúa solo si estás tú delante de este ordenador. Nunca con un código que te haya enviado otra persona.",
+    "fr": "Continue seulement si tu es toi-même devant cet ordinateur. Jamais pour un code que quelqu’un t’a envoyé.",
+    "ru": "Продолжайте, только если вы сами находитесь перед этим компьютером. Никогда — для кода, который вам кто-то прислал.",
+    "zh-Hans": "只有你本人就在这台电脑前时才继续。别人发给你的码一律不要扫。"
+  },
+  "Only scan a code on your own screen. Never scan a code someone sent you.": {
+    "ar": "امسح فقط رمزًا على شاشتك أنت، ولا تمسح أبدًا رمزًا أرسله إليك أحد.",
+    "de": "Scanne nur einen Code auf deinem eigenen Bildschirm. Nie einen Code, den dir jemand geschickt hat.",
+    "es": "Escanea solo un código de tu propia pantalla. Nunca uno que te haya enviado otra persona.",
+    "fr": "Scanne uniquement un code affiché sur ton propre écran. Jamais un code que quelqu’un t’a envoyé.",
+    "ru": "Сканируйте только код на своём экране. Никогда не сканируйте код, который вам прислали.",
+    "zh-Hans": "只扫描你自己屏幕上的码，切勿扫描别人发给你的码。"
+  },
+  "Scan again": {
+    "ar": "المسح مجددًا",
+    "de": "Erneut scannen",
+    "es": "Escanear de nuevo",
+    "fr": "Scanner à nouveau",
+    "ru": "Сканировать снова",
+    "zh-Hans": "重新扫描"
+  },
+  "Scan the code on your computer": {
+    "ar": "امسح الرمز الظاهر على حاسوبك",
+    "de": "Scanne den Code auf deinem Computer",
+    "es": "Escanea el código de tu ordenador",
+    "fr": "Scanne le code affiché sur ton ordinateur",
+    "ru": "Отсканируйте код на компьютере",
+    "zh-Hans": "扫描电脑上的二维码"
+  },
+  "Scan the code the Zrzur app shows on your computer.": {
+    "ar": "امسح الرمز الذي يعرضه تطبيق زرزور على حاسوبك.",
+    "de": "Scanne den Code, den die Zrzur-App auf deinem Computer zeigt.",
+    "es": "Escanea el código que muestra la aplicación de Zrzur en tu ordenador.",
+    "fr": "Scanne le code que l’application Zrzur affiche sur ton ordinateur.",
+    "ru": "Отсканируйте код, который показывает приложение Zrzur на компьютере.",
+    "zh-Hans": "扫描电脑上 Zrzur 应用显示的二维码。"
+  },
+  "Sign in on a computer": {
+    "ar": "تسجيل الدخول على حاسوب",
+    "de": "Auf einem Computer anmelden",
+    "es": "Iniciar sesión en un ordenador",
+    "fr": "Se connecter sur un ordinateur",
+    "ru": "Войти на компьютере",
+    "zh-Hans": "在电脑上登录"
+  },
+  "Signed in": {
+    "ar": "تم تسجيل الدخول",
+    "de": "Angemeldet",
+    "es": "Sesión iniciada",
+    "fr": "Connecté",
+    "ru": "Вход выполнен",
+    "zh-Hans": "已登录"
+  },
+  "That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again.": {
+    "ar": "لم يطابق هذا الرقم ما على الحاسوب، فأُلغي الرمز حفاظًا على أمان حسابك. اعرض رمزًا جديدًا على الحاسوب وامسحه مجددًا.",
+    "de": "Die Zahl passte nicht zum Computer, deshalb wurde der Code zum Schutz deines Kontos verworfen. Lass dir auf dem Computer einen neuen Code anzeigen und scanne ihn erneut.",
+    "es": "Ese número no coincidía con el del ordenador, así que el código se ha anulado para proteger tu cuenta. Muestra un código nuevo en el ordenador y escanéalo otra vez.",
+    "fr": "Ce nombre ne correspondait pas à l’ordinateur : le code a été annulé pour protéger ton compte. Affiche un nouveau code sur l’ordinateur et scanne-le à nouveau.",
+    "ru": "Число не совпало с компьютером, поэтому код отменён ради безопасности аккаунта. Покажите на компьютере новый код и отсканируйте его снова.",
+    "zh-Hans": "该数字与电脑上的不一致，为保护你的账号，此码已作废。请在电脑上显示新的二维码后重新扫描。"
+  },
+  "The computer is on another network than this phone.": {
+    "ar": "الحاسوب على شبكة غير شبكة هذا الهاتف.",
+    "de": "Der Computer ist in einem anderen Netzwerk als dieses Handy.",
+    "es": "El ordenador está en una red distinta a la de este teléfono.",
+    "fr": "L’ordinateur est sur un autre réseau que ce téléphone.",
+    "ru": "Компьютер в другой сети, чем этот телефон.",
+    "zh-Hans": "这台电脑与本手机不在同一网络。"
+  },
+  "The computer is on the same network as this phone.": {
+    "ar": "الحاسوب على شبكة هذا الهاتف نفسها.",
+    "de": "Der Computer ist im selben Netzwerk wie dieses Handy.",
+    "es": "El ordenador está en la misma red que este teléfono.",
+    "fr": "L’ordinateur est sur le même réseau que ce téléphone.",
+    "ru": "Компьютер в той же сети, что и этот телефон.",
+    "zh-Hans": "这台电脑与本手机在同一网络。"
+  },
+  "This account can't sign in other devices yet. Confirm your email first.": {
+    "ar": "لا يمكن لهذا الحساب تسجيل دخول أجهزة أخرى بعد. أكّد بريدك الإلكتروني أولًا.",
+    "de": "Mit diesem Konto kannst du noch keine anderen Geräte anmelden. Bestätige zuerst deine E-Mail-Adresse.",
+    "es": "Esta cuenta aún no puede iniciar sesión en otros dispositivos. Confirma primero tu correo.",
+    "fr": "Ce compte ne peut pas encore connecter d’autres appareils. Confirme d’abord ton adresse e-mail.",
+    "ru": "С этого аккаунта пока нельзя входить на других устройствах. Сначала подтвердите почту.",
+    "zh-Hans": "此账号暂时无法登录其他设备。请先验证你的邮箱。"
+  },
+  "This code ran out or was already used. Show a new code on the computer and scan it again.": {
+    "ar": "انتهت صلاحية هذا الرمز أو استُخدم من قبل. اعرض رمزًا جديدًا على الحاسوب وامسحه مجددًا.",
+    "de": "Dieser Code ist abgelaufen oder wurde schon benutzt. Lass dir auf dem Computer einen neuen Code anzeigen und scanne ihn erneut.",
+    "es": "Este código caducó o ya se usó. Muestra un código nuevo en el ordenador y escanéalo otra vez.",
+    "fr": "Ce code a expiré ou a déjà été utilisé. Affiche un nouveau code sur l’ordinateur et scanne-le à nouveau.",
+    "ru": "Срок действия кода истёк, или он уже использован. Покажите на компьютере новый код и отсканируйте его снова.",
+    "zh-Hans": "此码已过期或已被使用。请在电脑上显示新的二维码后重新扫描。"
+  },
+  "This is not a Zrzur sign-in code.": {
+    "ar": "هذا ليس رمز تسجيل دخول إلى زرزور.",
+    "de": "Das ist kein Zrzur-Anmeldecode.",
+    "es": "Esto no es un código de inicio de sesión de Zrzur.",
+    "fr": "Ce n’est pas un code de connexion Zrzur.",
+    "ru": "Это не код входа Zrzur.",
+    "zh-Hans": "这不是 Zrzur 登录码。"
+  },
+  "wants to sign in to your Zrzur account": {
+    "ar": "يطلب تسجيل الدخول إلى حسابك في زرزور",
+    "de": "möchte sich bei deinem Zrzur-Konto anmelden",
+    "es": "quiere iniciar sesión en tu cuenta de Zrzur",
+    "fr": "veut se connecter à ton compte Zrzur",
+    "ru": "хочет войти в ваш аккаунт Zrzur",
+    "zh-Hans": "想要登录你的 Zrzur 账号"
+  },
+  "Zrzur needs the camera to read the code. Allow it in your phone's settings.": {
+    "ar": "يحتاج زرزور إلى الكاميرا لقراءة الرمز. اسمح بها من إعدادات هاتفك.",
+    "de": "Zrzur braucht die Kamera, um den Code zu lesen. Erlaube sie in den Einstellungen deines Handys.",
+    "es": "Zrzur necesita la cámara para leer el código. Permítela en los ajustes del teléfono.",
+    "fr": "Zrzur a besoin de la caméra pour lire le code. Autorise-la dans les réglages de ton téléphone.",
+    "ru": "Zrzur нужна камера, чтобы прочитать код. Разрешите её в настройках телефона.",
+    "zh-Hans": "Zrzur 需要相机来读取二维码。请在手机设置中允许。"
+  },
+  "Zrzur uses the camera only on this screen, to read the code. Nothing is recorded.": {
+    "ar": "يستخدم زرزور الكاميرا على هذه الشاشة فقط لقراءة الرمز، ولا يُسجَّل شيء.",
+    "de": "Zrzur nutzt die Kamera nur auf diesem Bildschirm, um den Code zu lesen. Nichts wird aufgezeichnet.",
+    "es": "Zrzur usa la cámara solo en esta pantalla, para leer el código. No se graba nada.",
+    "fr": "Zrzur n’utilise la caméra que sur cet écran, pour lire le code. Rien n’est enregistré.",
+    "ru": "Zrzur использует камеру только на этом экране, чтобы прочитать код. Ничего не записывается.",
+    "zh-Hans": "Zrzur 仅在此页面使用相机读取二维码，不会录制任何内容。"
+  }
+}

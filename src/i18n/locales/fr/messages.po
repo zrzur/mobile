@@ -264,6 +264,11 @@ msgstr "{0} t'a invité"
 msgid "{0} is calling the group"
 msgstr "{0} appelle le groupe"
 
+#. placeholder {0}: state.name
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "{0} is now signed in to your account. You can sign it out at any time under Sessions."
+msgstr "{0} est maintenant connecté à ton compte. Tu peux le déconnecter à tout moment dans Sessions."
+
 #. placeholder {0}: fields.members
 #: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
@@ -1871,6 +1876,10 @@ msgstr "Autoriser"
 msgid "Allow ban appeals"
 msgstr "Autoriser les demandes de levée de bannissement"
 
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "Allow camera"
+msgstr "Autoriser la caméra"
+
 #: src/ui/settings/permissions.ts
 msgid "Allow members to change name and avatar per-message"
 msgstr "Autoriser les membres à modifier leur nom et leur avatar pour chaque message"
@@ -3136,9 +3145,14 @@ msgstr "Ne peut pas voir cette catégorie"
 msgid "Can't see this channel"
 msgstr "Ne peut pas voir ce salon"
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "Can't sign in"
+msgstr "Connexion impossible"
+
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
+#: src/app/(app)/qr-sign-in/[code].tsx
 #: src/app/(setup)/username.tsx
 #: src/chat/Composer.tsx
 #: src/chat/interactions/CommandBar.tsx
@@ -3824,6 +3838,10 @@ msgstr "Choisis des couleurs de texte et d'arrière-plan avec un contraste d'au 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Choose the kind of content you make."
 msgstr "Choisis le type de contenu que tu crées."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "Choose the number shown on the computer"
+msgstr "Choisis le nombre affiché sur l’ordinateur"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Choose the platform of your channel."
@@ -5657,6 +5675,7 @@ msgstr "Pas encore de compte ?"
 msgid "Don't notify others that you've left"
 msgstr "Quitter sans prévenir les autres"
 
+#: src/app/(app)/qr-sign-in/[code].tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -8982,6 +9001,7 @@ msgstr "Le chargement se connecte à {0}. Ils reçoivent ton adresse IP et peuve
 
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/oauth2/authorize.tsx
+#: src/app/(app)/qr-sign-in/[code].tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventLinkCard.tsx
@@ -11262,6 +11282,10 @@ msgctxt "search filter"
 msgid "On day"
 msgstr "Le jour"
 
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "On the computer, open Zrzur and choose Sign in with your phone."
+msgstr "Sur l’ordinateur, ouvre Zrzur et choisis « Se connecter avec ton téléphone »."
+
 #: src/ui/events/EventAnswer.tsx
 #: src/ui/events/EventCard.tsx
 msgid "On the waiting list"
@@ -11360,6 +11384,10 @@ msgstr "En ligne maintenant"
 msgid "Online status"
 msgstr "Statut en ligne"
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "Only continue if you are in front of this computer yourself. Never for a code someone sent you."
+msgstr "Continue seulement si tu es toi-même devant cet ordinateur. Jamais pour un code que quelqu’un t’a envoyé."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Only copy a server you run or have permission to copy."
 msgstr "Ne copie qu'un serveur que tu gères ou que tu as le droit de copier."
@@ -11379,10 +11407,6 @@ msgstr "Uniquement dans l'appli de bureau Zrzur."
 #: src/ui/settings/server/Joining.tsx
 msgid "Only invites from people allowed to invite. No requests."
 msgstr "Uniquement les invitations de personnes autorisées à inviter. Pas de demandes."
-
-#: src/ui/settings/server/TicketRules.tsx
-#~ msgid "Only members with one of these roles. None chosen: every member."
-#~ msgstr ""
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Only official messages from the Zrzur team arrive here."
@@ -11431,6 +11455,10 @@ msgstr "Seuls les serveurs publics peuvent être listés."
 #: src/ui/settings/server/Joining.tsx
 msgid "Only roles with Invite others can share invites."
 msgstr "Seuls les rôles avec « Inviter d'autres personnes » peuvent partager des invitations."
+
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "Only scan a code on your own screen. Never scan a code someone sent you."
+msgstr "Scanne uniquement un code affiché sur ton propre écran. Jamais un code que quelqu’un t’a envoyé."
 
 #: src/chat/interactions/MessageComponents.tsx
 msgid "Only some people can use this."
@@ -11660,6 +11688,7 @@ msgstr "Ouvrir le profil"
 msgid "Open server settings"
 msgstr "Ouvrir les paramètres du serveur"
 
+#: src/app/(app)/qr-sign-in/index.tsx
 #: src/chat/rich/VoiceRecorder.tsx
 #: src/lib/permissions.ts
 #: src/notifications/PushSettings.tsx
@@ -14332,6 +14361,18 @@ msgstr "Arnaque ou fraude"
 msgid "Scams"
 msgstr "Arnaques"
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "Scan again"
+msgstr "Scanner à nouveau"
+
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "Scan the code on your computer"
+msgstr "Scanne le code affiché sur ton ordinateur"
+
+#: src/ui/settings/user/Sessions.tsx
+msgid "Scan the code the Zrzur app shows on your computer."
+msgstr "Scanne le code que l’application Zrzur affiche sur ton ordinateur."
+
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Schedule"
 msgstr "Programmer"
@@ -15332,6 +15373,12 @@ msgstr "Conversations parallèles dans les salons textuels de ce serveur."
 msgid "Side panels"
 msgstr "Panneaux latéraux"
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/index.tsx
+#: src/ui/settings/user/Sessions.tsx
+msgid "Sign in on a computer"
+msgstr "Se connecter sur un ordinateur"
+
 #: src/ui/settings/user/Account.tsx
 msgid "Sign in with a one-time code from your phone."
 msgstr "Connecte-toi avec un code à usage unique depuis ton téléphone."
@@ -15339,6 +15386,10 @@ msgstr "Connecte-toi avec un code à usage unique depuis ton téléphone."
 #: src/ui/events/EventEditor.tsx
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "Inscris-toi avec « Je viens » pour avoir une place. Les règles et les tableaux arrivent avant le début."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "Signed in"
+msgstr "Connecté"
 
 #: src/chat/MessageRow.tsx
 msgid "Silent"
@@ -15591,6 +15642,7 @@ msgid "Something went wrong on our side. Try again in a moment."
 msgstr "Un problème est survenu de notre côté. Réessaie dans un instant."
 
 #: src/app/(app)/oauth2/authorize.tsx
+#: src/app/(app)/qr-sign-in/[code].tsx
 #: src/chat/interactions/errorText.ts
 #: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
@@ -16488,6 +16540,10 @@ msgstr "Ce membre n'est pas dans un salon vocal."
 msgid "That member's role is too high."
 msgstr "Le rôle de ce membre est trop élevé."
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again."
+msgstr "Ce nombre ne correspondait pas à l’ordinateur : le code a été annulé pour protéger ton compte. Affiche un nouveau code sur l’ordinateur et scanne-le à nouveau."
+
 #: src/voice/ui/text.ts
 #: src/voice/ui/VoicePage.tsx
 msgid "That voice channel is no longer available."
@@ -16636,6 +16692,14 @@ msgstr "Le code n'a pas encore été trouvé. Les changements DNS peuvent prendr
 #: src/chat/interactions/CommandForm.tsx
 msgid "The command could not be used."
 msgstr "La commande n’a pas pu être utilisée."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "The computer is on another network than this phone."
+msgstr "L’ordinateur est sur un autre réseau que ce téléphone."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "The computer is on the same network as this phone."
+msgstr "L’ordinateur est sur le même réseau que ce téléphone."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "The current address stops working at once. Anything that posts with it needs the new one."
@@ -17185,6 +17249,10 @@ msgstr "Mentions de tiers"
 msgid "This account can't be used right now."
 msgstr "Ce compte ne peut pas être utilisé pour le moment."
 
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "This account can't sign in other devices yet. Confirm your email first."
+msgstr "Ce compte ne peut pas encore connecter d’autres appareils. Confirme d’abord ton adresse e-mail."
+
 #: src/auth/errorText.ts
 msgid "This account is not activated! Please check your account's inbox and try again."
 msgstr "Ce compte n'est pas activé ! Veuillez vérifier la boîte de réception de votre compte et réessayer."
@@ -17302,6 +17370,10 @@ msgstr "Cette discussion est chiffrée de bout en bout"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "Ce code a expiré. Demandes-en un nouveau."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "This code ran out or was already used. Show a new code on the computer and scan it again."
+msgstr "Ce code a expiré ou a déjà été utilisé. Affiche un nouveau code sur l’ordinateur et scanne-le à nouveau."
 
 #: src/chat/interactions/errorText.ts
 msgid "This command no longer exists."
@@ -17454,6 +17526,10 @@ msgstr "Ce n'est pas un lien de modèle de serveur."
 #: src/ui/invite/CreateServer.tsx
 msgid "This is not a valid invite link or code."
 msgstr "Ce n’est pas un lien ou un code d’invitation valide."
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "This is not a Zrzur sign-in code."
+msgstr "Ce n’est pas un code de connexion Zrzur."
 
 #: src/ui/settings/user/storeIap.ts
 msgid "This is not on sale in the store right now."
@@ -19071,6 +19147,10 @@ msgstr "souhaite accéder à ton compte Zrzur"
 #: src/app/(app)/bot/[id].tsx
 msgid "wants to join one of your servers"
 msgstr "souhaite rejoindre l’un de tes serveurs"
+
+#: src/app/(app)/qr-sign-in/[code].tsx
+msgid "wants to sign in to your Zrzur account"
+msgstr "veut se connecter à ton compte Zrzur"
 
 #: src/ui/designs/labels.ts
 msgid "Warm"
@@ -20992,6 +21072,10 @@ msgstr "Zrzur est réservé aux personnes de 16 ans et plus. Nous n’avons rien
 msgid "Zrzur keeps only what becomes your server. Nothing changes in Discord. Zrzur is not affiliated with Discord."
 msgstr "Zrzur ne garde que ce qui devient ton serveur. Rien ne change dans Discord. Zrzur n'est pas affilié à Discord."
 
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "Zrzur needs the camera to read the code. Allow it in your phone's settings."
+msgstr "Zrzur a besoin de la caméra pour lire le code. Autorise-la dans les réglages de ton téléphone."
+
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed."
 msgstr "Zrzur le demande désormais à tout le monde, pour protéger les plus jeunes. Nous ne gardons que le mois et l'année. Tant que vous ne l'avez pas ajouté, les contenus pour adultes restent fermés."
@@ -21057,6 +21141,10 @@ msgstr "Support Zrzur"
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur team"
 msgstr "Équipe Zrzur"
+
+#: src/app/(app)/qr-sign-in/index.tsx
+msgid "Zrzur uses the camera only on this screen, to read the code. Nothing is recorded."
+msgstr "Zrzur n’utilise la caméra que sur cet écran, pour lire le code. Rien n’est enregistré."
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx

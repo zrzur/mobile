@@ -159,6 +159,14 @@
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
+          "microphonePermission": "Zrzur uses the microphone for voice messages and calls.",
+          "recordAudioAndroid": false
+        }
+      ],
       "expo-task-manager",
       [
         "expo-notifications",
