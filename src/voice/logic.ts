@@ -325,6 +325,29 @@ export function routeDevice(platform: string, route: OutputRoute): string {
   return "default";
 }
 
+/**
+ * The iPhone's audio session for a call: play and record with voice
+ * processing, and **mixable**, so another app that plays a video or a song
+ * does not cut the call off (a non-mixable session is interrupted by any
+ * other app that starts audio; Root's most reported call bug). The other
+ * app's sound plays alongside the call. Bluetooth, AirPlay, and the
+ * loudspeaker unless the call starts at the ear.
+ */
+export function appleCallAudio(route: OutputRoute): {
+  audioCategory: "playAndRecord";
+  audioCategoryOptions: ("mixWithOthers" | "allowBluetooth" | "allowBluetoothA2DP" | "allowAirPlay" | "defaultToSpeaker")[];
+  audioMode: "voiceChat" | "videoChat";
+} {
+  const options: ("mixWithOthers" | "allowBluetooth" | "allowBluetoothA2DP" | "allowAirPlay" | "defaultToSpeaker")[] = [
+    "mixWithOthers",
+    "allowBluetooth",
+    "allowBluetoothA2DP",
+    "allowAirPlay",
+  ];
+  if (route !== "earpiece") options.push("defaultToSpeaker");
+  return { audioCategory: "playAndRecord", audioCategoryOptions: options, audioMode: route === "earpiece" ? "voiceChat" : "videoChat" };
+}
+
 /** Voice channels start on the loudspeaker; DM calls at the ear, like a phone call */
 export function defaultRoute(dm: boolean): OutputRoute {
   return dm ? "earpiece" : "speaker";

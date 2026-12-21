@@ -1,5 +1,6 @@
 import {
   allowedVoiceUrl,
+  appleCallAudio,
   callDuration,
   canRetryRejoin,
   canSendVideo,
@@ -282,5 +283,23 @@ describe("background", () => {
     expect(keepsAppAwake("reconnecting")).toBe(true);
     expect(keepsAppAwake("idle")).toBe(false);
     expect(keepsAppAwake("disconnected")).toBe(false);
+  });
+});
+
+describe("appleCallAudio", () => {
+  it("keeps the call mixable, so another app's sound never cuts it off", () => {
+    for (const route of ["speaker", "earpiece", "bluetooth", "headset"] as const) {
+      const config = appleCallAudio(route);
+      expect(config.audioCategory).toBe("playAndRecord");
+      expect(config.audioCategoryOptions).toContain("mixWithOthers");
+      expect(config.audioCategoryOptions).toContain("allowBluetooth");
+    }
+  });
+
+  it("starts at the ear only for an earpiece call", () => {
+    expect(appleCallAudio("earpiece")).toMatchObject({ audioMode: "voiceChat" });
+    expect(appleCallAudio("earpiece").audioCategoryOptions).not.toContain("defaultToSpeaker");
+    expect(appleCallAudio("speaker")).toMatchObject({ audioMode: "videoChat" });
+    expect(appleCallAudio("speaker").audioCategoryOptions).toContain("defaultToSpeaker");
   });
 });

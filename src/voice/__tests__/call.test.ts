@@ -81,6 +81,7 @@ class FakeRoom extends EventEmitter {
 
 const AudioSession = {
   configureAudio: jest.fn(async () => undefined),
+  setAppleAudioConfiguration: jest.fn(async () => undefined),
   startAudioSession: jest.fn(async () => undefined),
   stopAudioSession: jest.fn(async () => undefined),
   getAudioOutputs: jest.fn(async () => ["speaker", "earpiece", "bluetooth"]),

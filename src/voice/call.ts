@@ -24,6 +24,7 @@ import { screenScale, videoPixelLimit } from "./videoLimits";
 
 import {
   allowedVoiceUrl,
+  appleCallAudio,
   canRetryRejoin,
   canSendVideo, canSpeak,
   captureOptions,
@@ -634,7 +635,11 @@ class CallController {
     }
   }
 
-  /** The call's audio session (iOS playAndRecord / voiceChat, Android communication) */
+  /**
+   * The call's audio session (iOS playAndRecord, mixable; Android
+   * communication). Android keeps playing when another app takes the audio
+   * focus: LiveKit's focus listener does nothing on a loss.
+   */
   async #configureAudio(rt: VoiceRuntime, route: OutputRoute) {
     await rt.rn.AudioSession.configureAudio({
       android: {
@@ -643,6 +648,8 @@ class CallController {
       },
       ios: { defaultOutput: route === "earpiece" ? "earpiece" : "speaker" },
     });
+    // mixable, so another app's video or music never cuts the call off (logic appleCallAudio)
+    if (Platform.OS === "ios") await rt.rn.AudioSession.setAppleAudioConfiguration(appleCallAudio(route));
   }
 
   /**
