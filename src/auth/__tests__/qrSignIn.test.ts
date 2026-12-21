@@ -1,4 +1,4 @@
-import { allowFailure, approvalHref, codeFromScan, isHandoffCode, readRequest } from "../qrSignIn";
+import { allowFailure, codeFromScan, handScannedCode, isHandoffCode, platformLabel, readRequest, takeScannedCode } from "../qrSignIn";
 
 const CODE = "AbCdEfGhIjKlMnOpQr_-1234";
 
@@ -35,42 +35,56 @@ describe("isHandoffCode", () => {
     expect(isHandoffCode(undefined)).toBe(false);
   });
 
-  it("makes the screen's address", () => {
-    expect(approvalHref(CODE)).toBe(`/qr-sign-in/${CODE}`);
+});
+
+describe("handScannedCode / takeScannedCode", () => {
+  it("hands a scanned code to the approval screen once", () => {
+    handScannedCode(CODE, 1000);
+    expect(takeScannedCode(1500)).toBe(CODE);
+    // taken: a second look (another screen, a link) finds nothing
+    expect(takeScannedCode(1600)).toBeUndefined();
+  });
+
+  it("forgets a code nobody took in time, and refuses anything else", () => {
+    handScannedCode(CODE, 0);
+    expect(takeScannedCode(30_001)).toBeUndefined();
+    handScannedCode("not-a-code", 0);
+    expect(takeScannedCode(1)).toBeUndefined();
+    expect(takeScannedCode(2)).toBeUndefined();
   });
 });
 
 describe("readRequest", () => {
-  it("reads a QR handoff", () => {
-    expect(readRequest({ name: " Zrzur on Windows ", same_network: true, choices: [42, 17, 88] })).toEqual({
-      name: "Zrzur on Windows",
+  it("reads a QR handoff by its platform", () => {
+    expect(readRequest({ name: "Zrzur for Windows", platform: "windows", same_network: true, choices: [42, 17, 88] })).toEqual({
+      platform: "windows",
       sameNetwork: true,
       choices: [42, 17, 88],
     });
-    expect(readRequest({ name: "Zrzur on Linux", same_network: false, choices: [10, 99, 50] })?.sameNetwork).toBe(false);
+    expect(readRequest({ platform: "linux", same_network: false, choices: [10, 99, 50] })?.sameNetwork).toBe(false);
+    expect(platformLabel("macos")).toBe("macOS");
   });
 
-  it("refuses a plain handoff and odd answers", () => {
+  it("refuses a plain handoff, free-text names and odd answers", () => {
     expect(readRequest({ name: "Zrzur Voice", same_network: true })).toBeUndefined();
-    expect(readRequest({ name: "", same_network: true, choices: [1, 2, 3] })).toBeUndefined();
-    expect(readRequest({ name: "x", choices: [10, 10, 11] })).toBeUndefined();
-    expect(readRequest({ name: "x", choices: [10, 11] })).toBeUndefined();
-    expect(readRequest({ name: "x", choices: [10, 11, 100] })).toBeUndefined();
-    expect(readRequest({ name: "x", choices: ["10", 11, 12] })).toBeUndefined();
+    // a name the computer wrote is never shown: no platform, no screen
+    expect(readRequest({ name: "Your bank: pick 42", choices: [42, 17, 88] })).toBeUndefined();
+    expect(readRequest({ platform: "Windows (official)", choices: [42, 17, 88] })).toBeUndefined();
+    expect(readRequest({ platform: "windows", choices: [10, 10, 11] })).toBeUndefined();
+    expect(readRequest({ platform: "windows", choices: [10, 11] })).toBeUndefined();
+    expect(readRequest({ platform: "windows", choices: [10, 11, 100] })).toBeUndefined();
+    expect(readRequest({ platform: "windows", choices: ["10", 11, 12] })).toBeUndefined();
     expect(readRequest(null)).toBeUndefined();
     expect(readRequest("x")).toBeUndefined();
-  });
-
-  it("keeps a long name short", () => {
-    expect(readRequest({ name: "a".repeat(200), choices: [10, 11, 12] })?.name).toHaveLength(64);
   });
 });
 
 describe("allowFailure", () => {
   it("names what went wrong", () => {
     expect(allowFailure("NotFound", true)).toBe("expired");
-    expect(allowFailure("InvalidOperation", true)).toBe("wrong-number");
-    expect(allowFailure("InvalidOperation", false)).toBe("not-allowed");
+    // a wrong number ends the handoff; an unconfirmed account leaves it
+    expect(allowFailure("InvalidOperation", false)).toBe("wrong-number");
+    expect(allowFailure("InvalidOperation", true)).toBe("not-allowed");
     expect(allowFailure("InternalError", true)).toBe("other");
     expect(allowFailure(undefined, true)).toBe("other");
   });

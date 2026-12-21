@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { ApiError } from "@zrzur/sdk";
-import { router, useLocalSearchParams } from "expo-router";
+import { Redirect, router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
-import { allowFailure, type AllowFailure, isHandoffCode, type QrRequest, readRequest } from "@/auth/qrSignIn";
+import { allowFailure, type AllowFailure, platformLabel, type QrRequest, readRequest, takeScannedCode } from "@/auth/qrSignIn";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -24,25 +24,30 @@ type State =
   | { kind: "loading" }
   | { kind: "ready"; request: QrRequest }
   | { kind: "failed"; failure: AllowFailure | "unknown"; detail?: string }
-  | { kind: "done"; name: string };
+  | { kind: "done"; request: QrRequest };
 
 /**
  * Approve a computer's QR sign-in (proposal 0058 D2): which computer asks,
+ * a warning, then the three numbers. Only a code this app's scanner has just
+ * read gets here (takeScannedCode, once, in memory); opened any other way the
+ * screen goes back to the scanner, so a sent link can never ask for approval.
+ *
+ * Before: which computer asks,
  * a warning, then the three numbers. The right one signs the computer in
  * with its own new session; a wrong one ends the code on the server, so the
  * computer has to show a new one.
  */
 export default function QrApprove() {
-  const { code } = useLocalSearchParams<{ code: string }>();
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
-  // a link that is not a code never asks the server
-  const [state, setState] = useState<State>(() => (isHandoffCode(code) ? { kind: "loading" } : { kind: "failed", failure: "unknown" }));
+  // the scanned code, taken once when the screen opens
+  const [code] = useState(() => takeScannedCode());
+  const [state, setState] = useState<State>({ kind: "loading" });
   const [picked, setPicked] = useState<number>();
 
   useEffect(() => {
-    if (!isHandoffCode(code)) return;
+    if (!code) return;
     let alive = true;
     client.api
       .get(`/auth/session/handoff/${code}` as never)
@@ -67,13 +72,30 @@ export default function QrApprove() {
     try {
       await client.api.post(`/auth/session/handoff/${code}/allow` as never, { number } as never);
       buzz("success");
-      setState({ kind: "done", name: request.name });
+      setState({ kind: "done", request });
     } catch (err) {
       buzz("error");
       const type = err instanceof ApiError ? err.type : undefined;
-      setState({ kind: "failed", failure: allowFailure(type, true), detail: err instanceof ApiError ? describeError(err) : undefined });
+      // a wrong number ends the handoff on the server; an account that may
+      // not sign others in yet leaves it: read it again to tell which
+      const stillThere =
+        type === "InvalidOperation" &&
+        (await client.api.get(`/auth/session/handoff/${code}` as never).then(
+          () => true,
+          () => false,
+        ));
+      setState({ kind: "failed", failure: allowFailure(type, stillThere), detail: err instanceof ApiError ? describeError(err) : undefined });
     }
   }
+
+  if (!code) return <Redirect href={"/qr-sign-in" as never} />;
+
+  // the computer's name in this phone's language, from its platform only
+  // (the server takes no free text for a QR sign-in)
+  const computerName = (request: QrRequest) => {
+    const platform = platformLabel(request.platform);
+    return t`Zrzur for ${platform}`;
+  };
 
   const header = (
     <ScreenHeader back={leave} modal>
@@ -127,7 +149,7 @@ export default function QrApprove() {
       <EmptyState
         icon="desktop"
         title={t`Signed in`}
-        text={t`${state.name} is now signed in to your account. You can sign it out at any time under Sessions.`}
+        text={t`${computerName(state.request)} is now signed in to your account. You can sign it out at any time under Sessions.`}
         action={<Button label={t`Done`} onPress={leave} testID="qr-done" />}
         testID="qr-done-state"
       />
@@ -139,7 +161,7 @@ export default function QrApprove() {
         <View style={{ alignItems: "center", gap: 8, paddingTop: 8 }}>
           <Icon name="desktop" size="art" color={palette.iconMuted} />
           <AText autoDir variant="subheading" weight="bold" color={palette.header} numberOfLines={2} style={{ alignSelf: "stretch", textAlign: "center" }}>
-            {request.name}
+            {computerName(request)}
           </AText>
           {/* stretch: centred, Android measured the Arabic line short and dropped its last word */}
           <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>

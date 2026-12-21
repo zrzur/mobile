@@ -4,7 +4,6 @@
  * link asks first unless the reader trusted its site.
  */
 
-import { approvalHref, isHandoffCode } from "@/auth/qrSignIn";
 import { linkHref, parseDeepLink } from "@/notifications/links";
 import { startOf } from "@/ui/botdm/botLinks";
 import { consentHref } from "@/ui/settings/oauth";
@@ -119,11 +118,9 @@ export function specialAppPath(pathname: string, query: URLSearchParams, short =
     if (second === "authorize") return consentHref(query);
     if (second === "authorized") return settingsHref("connected-apps");
   }
-  // QR sign-in on a computer (proposal 0058 D2): the approval screen, never anything else
-  if (!short && first === "qr-sign-in" && segments.length === 1) {
-    const code = query.get("code");
-    return isHandoffCode(code) ? approvalHref(code) : undefined;
-  }
+  // QR sign-in on a computer (proposal 0058 D2): any such link opens the
+  // scanner and drops its code; only a scan inside the app reaches approval
+  if (first === "qr-sign-in") return QR_SCANNER_HREF;
   if (!short && first === "gift" && second && RE_GIFT_CODE.test(second) && segments.length === 2) return `/gift/${second}`;
   if (!short && first === "discover" && second === "bots" && third && RE_BOT_ID.test(third) && segments.length === 3) return `/discover/bots/${third}`;
   if ((first === "bot" || first === "b") && second && RE_BOT_ID.test(second) && segments.length === 2) {
@@ -134,6 +131,9 @@ export function specialAppPath(pathname: string, query: URLSearchParams, short =
 }
 
 const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
+
+/** The QR sign-in scanner: where every QR sign-in link lands (never the approval) */
+export const QR_SCANNER_HREF = "/qr-sign-in";
 
 /** What opening an address does: a page of this app, or our own site without the warning */
 export type OwnTarget = { kind: "app"; href: string } | { kind: "site" };

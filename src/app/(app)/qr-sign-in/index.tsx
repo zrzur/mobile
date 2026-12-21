@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { Linking, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { approvalHref, codeFromScan } from "@/auth/qrSignIn";
+import { APPROVAL_HREF, codeFromScan, handScannedCode } from "@/auth/qrSignIn";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { ScreenHeader } from "@/ui/app/parts";
@@ -35,7 +35,9 @@ export default function QrScanner() {
     if (!code) return;
     taken.current = true;
     buzz("selection");
-    router.replace(approvalHref(code) as never);
+    // in memory only: the approval screen takes no code from an address
+    handScannedCode(code);
+    router.replace(APPROVAL_HREF as never);
   }
 
   const header = (

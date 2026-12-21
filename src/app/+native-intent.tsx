@@ -1,4 +1,4 @@
-import { specialSystemPath } from "@/chat/links";
+import { QR_SCANNER_HREF, specialSystemPath } from "@/chat/links";
 import { needsAccount, parseDeepLink, systemPath } from "@/notifications/links";
 import { rememberLink } from "@/notifications/pending";
 
@@ -18,7 +18,9 @@ import { rememberLink } from "@/notifications/pending";
  *   Discover page (`/discover/bots/<id>`) the bot's own page, and a bot link
  *   with `?start` the conversation with the bot (chat/links specialSystemPath);
  * - "Sign in with Zrzur" (`/oauth2/authorize?…`) opens the consent screen,
- *   and `/oauth2/authorized` Connected apps.
+ *   and `/oauth2/authorized` Connected apps;
+ * - QR sign-in links (`zrzur://qr-sign-in…`, any form) open the scanner only,
+ *   without their code (proposal 0058 D2).
  *
  * A link for a signed-in screen is also kept, so it still opens after the
  * person signs in (the root layout sends a signed-out person to sign in).
@@ -26,8 +28,9 @@ import { rememberLink } from "@/notifications/pending";
 export function redirectSystemPath({ path }: { path: string; initial: boolean }) {
   const special = specialSystemPath(path);
   if (special) {
-    // every one of these needs an account
-    rememberLink(special);
+    // every one of these needs an account; a QR sign-in link is never kept
+    // across a sign-in (it only opens the scanner anyway)
+    if (special !== QR_SCANNER_HREF) rememberLink(special);
     return special;
   }
   const href = systemPath(path);

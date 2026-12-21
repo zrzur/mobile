@@ -65,7 +65,7 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   "bot/[id]": "modal",
   "oauth2/authorize": "modal",
   "qr-sign-in/index": "modal",
-  "qr-sign-in/[code]": "modal",
+  "qr-sign-in/approve": "modal",
   saved: "modal",
   reminders: "modal",
   find: "modal",
