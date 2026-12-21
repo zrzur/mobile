@@ -1922,7 +1922,7 @@ msgstr "أنتما صديقان بالفعل."
 
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
-msgstr "عندك حساب؟"
+msgstr "لديك حساب بالفعل؟"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Always allowed"
@@ -5669,7 +5669,7 @@ msgstr "لا تحذف الرسائل"
 
 #: src/ui/auth/AuthPage.tsx
 msgid "Don't have an account?"
-msgstr "ما عندك حساب؟"
+msgstr "ليس لديك حساب؟"
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Don't notify others that you've left"
@@ -18604,7 +18604,7 @@ msgstr "ارفع صورة"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
-msgstr "ارفع صورة من عندك، وتُقَصّ بنسبة 16:9. والأغلفة الجاهزة متاحة إن لم تكن لديك صورة."
+msgstr "ارفع صورة خاصة بك، وتُقَصّ بنسبة 16:9. والأغلفة الجاهزة متاحة إن لم تكن لديك صورة."
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload emoji"
