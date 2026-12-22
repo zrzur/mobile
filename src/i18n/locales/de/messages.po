@@ -264,8 +264,8 @@ msgstr "{0} hat dich eingeladen"
 msgid "{0} is calling the group"
 msgstr "{0} ruft die Gruppe an"
 
-#. placeholder {0}: state.name
-#: src/app/(app)/qr-sign-in/[code].tsx
+#. placeholder {0}: computerName(state.request)
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "{0} is now signed in to your account. You can sign it out at any time under Sessions."
 msgstr "{0} ist jetzt bei deinem Konto angemeldet. Du kannst es jederzeit unter Sitzungen abmelden."
 
@@ -3145,14 +3145,14 @@ msgstr "Sieht diese Kategorie nicht"
 msgid "Can't see this channel"
 msgstr "Sieht diesen Kanal nicht"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Can't sign in"
 msgstr "Anmeldung nicht möglich"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(setup)/username.tsx
 #: src/chat/Composer.tsx
 #: src/chat/interactions/CommandBar.tsx
@@ -3839,7 +3839,7 @@ msgstr "Wähle Text- und Hintergrundfarben mit mindestens 4,5:1 Kontrast."
 msgid "Choose the kind of content you make."
 msgstr "Wähle die Art der Inhalte, die du machst."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Choose the number shown on the computer"
 msgstr "Wähle die Zahl, die der Computer anzeigt"
 
@@ -5675,7 +5675,7 @@ msgstr "Noch kein Konto?"
 msgid "Don't notify others that you've left"
 msgstr "Andere Nutzer nicht benachrichtigen, dass du gegangen bist"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -9001,7 +9001,7 @@ msgstr "Beim Laden wird eine Verbindung zu {0} hergestellt. Dabei erhält {0} de
 
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventLinkCard.tsx
@@ -11384,7 +11384,7 @@ msgstr "Jetzt online"
 msgid "Online status"
 msgstr "Online-Status"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Only continue if you are in front of this computer yourself. Never for a code someone sent you."
 msgstr "Fahre nur fort, wenn du selbst vor diesem Computer sitzt. Niemals für einen Code, den dir jemand geschickt hat."
 
@@ -11687,6 +11687,10 @@ msgstr "Profil öffnen"
 #: src/ui/server/ServerSheet.tsx
 msgid "Open server settings"
 msgstr "Servereinstellungen öffnen"
+
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Open Sessions"
+msgstr "Sitzungen öffnen"
 
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/chat/rich/VoiceRecorder.tsx
@@ -14361,7 +14365,7 @@ msgstr "Betrug"
 msgid "Scams"
 msgstr "Betrug"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Scan again"
 msgstr "Erneut scannen"
 
@@ -15373,7 +15377,7 @@ msgstr "Nebengespräche in den Textkanälen dieses Servers."
 msgid "Side panels"
 msgstr "Seitenleisten"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/ui/settings/user/Sessions.tsx
 msgid "Sign in on a computer"
@@ -15387,7 +15391,7 @@ msgstr "Melde dich mit einem Einmalcode von deinem Handy an."
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "Melde dich mit „Ich komme“ an, um einen Platz zu bekommen. Regeln und Turnierbaum kommen vor dem Start."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Signed in"
 msgstr "Angemeldet"
 
@@ -15642,7 +15646,7 @@ msgid "Something went wrong on our side. Try again in a moment."
 msgstr "Bei uns ist etwas schiefgelaufen. Versuche es gleich noch einmal."
 
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/errorText.ts
 #: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
@@ -16540,7 +16544,7 @@ msgstr "Dieses Mitglied ist in keinem Sprachkanal."
 msgid "That member's role is too high."
 msgstr "Die Rolle dieses Mitglieds ist zu hoch."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again."
 msgstr "Die Zahl passte nicht zum Computer, deshalb wurde der Code zum Schutz deines Kontos verworfen. Lass dir auf dem Computer einen neuen Code anzeigen und scanne ihn erneut."
 
@@ -16693,11 +16697,11 @@ msgstr "Der Code wurde noch nicht gefunden. DNS-Änderungen können dauern; vers
 msgid "The command could not be used."
 msgstr "Der Befehl konnte nicht verwendet werden."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on another network than this phone."
 msgstr "Der Computer ist in einem anderen Netzwerk als dieses Handy."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on the same network as this phone."
 msgstr "Der Computer ist im selben Netzwerk wie dieses Handy."
 
@@ -17249,7 +17253,7 @@ msgstr "Hinweise zu Drittanbieter-Komponenten"
 msgid "This account can't be used right now."
 msgstr "Dieses Konto kann gerade nicht genutzt werden."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This account can't sign in other devices yet. Confirm your email first."
 msgstr "Mit diesem Konto kannst du noch keine anderen Geräte anmelden. Bestätige zuerst deine E-Mail-Adresse."
 
@@ -17371,7 +17375,7 @@ msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt"
 msgid "This code has expired. Ask for a new one."
 msgstr "Dieser Code ist abgelaufen. Fordere einen neuen an."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This code ran out or was already used. Show a new code on the computer and scan it again."
 msgstr "Dieser Code ist abgelaufen oder wurde schon benutzt. Lass dir auf dem Computer einen neuen Code anzeigen und scanne ihn erneut."
 
@@ -17527,7 +17531,7 @@ msgstr "Das ist kein Link zu einer Servervorlage."
 msgid "This is not a valid invite link or code."
 msgstr "Das ist kein gültiger Einladungslink oder -code."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This is not a Zrzur sign-in code."
 msgstr "Das ist kein Zrzur-Anmeldecode."
 
@@ -19148,7 +19152,7 @@ msgstr "möchte auf dein Zrzur-Konto zugreifen"
 msgid "wants to join one of your servers"
 msgstr "möchte einem deiner Server beitreten"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "wants to sign in to your Zrzur account"
 msgstr "möchte sich bei deinem Zrzur-Konto anmelden"
 
@@ -21015,6 +21019,10 @@ msgstr "Zrzur kann den Link gerade nicht von Discord lesen. Füge stattdessen de
 msgid "Zrzur closed this account for breaking the Community Guidelines."
 msgstr "Zrzur hat dieses Konto wegen Verstößen gegen die Community-Richtlinien geschlossen."
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Zrzur could not be reached, so it is not clear whether the computer was signed in. Look under Sessions before you scan again."
+msgstr "Zrzur war nicht erreichbar, daher ist unklar, ob der Computer angemeldet wurde. Sieh unter Sitzungen nach, bevor du erneut scannst."
+
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Crest"
 msgstr "Zrzur-Wappen"
@@ -21038,6 +21046,7 @@ msgstr "Zrzur Plus"
 msgid "Zrzur Feather, {length}"
 msgstr "Zrzur Plus, {length}"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
 msgstr "Zrzur für {platform}"

@@ -264,8 +264,8 @@ msgstr "دعاك {0}"
 msgid "{0} is calling the group"
 msgstr "{0} يتصل بالمجموعة"
 
-#. placeholder {0}: state.name
-#: src/app/(app)/qr-sign-in/[code].tsx
+#. placeholder {0}: computerName(state.request)
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "{0} is now signed in to your account. You can sign it out at any time under Sessions."
 msgstr "تم تسجيل دخول {0} إلى حسابك. يمكنك تسجيل خروجه في أي وقت من «الجلسات»."
 
@@ -3145,14 +3145,14 @@ msgstr "لا يرى هذه الفئة"
 msgid "Can't see this channel"
 msgstr "لا يرى هذه القناة"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Can't sign in"
 msgstr "تعذّر تسجيل الدخول"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(setup)/username.tsx
 #: src/chat/Composer.tsx
 #: src/chat/interactions/CommandBar.tsx
@@ -3839,7 +3839,7 @@ msgstr "اختر ألوان نص وخلفية بتباين لا يقل عن 4.5:
 msgid "Choose the kind of content you make."
 msgstr "اختر نوع المحتوى الذي تصنعه."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Choose the number shown on the computer"
 msgstr "اختر الرقم الظاهر على الحاسوب"
 
@@ -5675,7 +5675,7 @@ msgstr "ليس لديك حساب؟"
 msgid "Don't notify others that you've left"
 msgstr "عدم إعلام الآخرين بمغادرتك"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -9001,7 +9001,7 @@ msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0}
 
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventLinkCard.tsx
@@ -11384,7 +11384,7 @@ msgstr "متصلون الآن"
 msgid "Online status"
 msgstr "حالة الاتصال"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Only continue if you are in front of this computer yourself. Never for a code someone sent you."
 msgstr "تابع فقط إن كنت أمام هذا الحاسوب بنفسك، ولا تفعل ذلك أبدًا لرمز أرسله إليك أحد."
 
@@ -11687,6 +11687,10 @@ msgstr "فتح الملف الشخصي"
 #: src/ui/server/ServerSheet.tsx
 msgid "Open server settings"
 msgstr "فتح إعدادات السيرفر"
+
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Open Sessions"
+msgstr "فتح الجلسات"
 
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/chat/rich/VoiceRecorder.tsx
@@ -14361,7 +14365,7 @@ msgstr "احتيال أو نصب"
 msgid "Scams"
 msgstr "الاحتيال"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Scan again"
 msgstr "المسح مجددًا"
 
@@ -15373,7 +15377,7 @@ msgstr "محادثات جانبية في القنوات النصية لهذا ا
 msgid "Side panels"
 msgstr "اللوحات الجانبية"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/ui/settings/user/Sessions.tsx
 msgid "Sign in on a computer"
@@ -15387,7 +15391,7 @@ msgstr "سجّل الدخول برمز لمرة واحدة من هاتفك."
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "سجّل بـ«سأحضر» لتحجز مكانًا. القواعد وجدول المباريات تُنشر قبل البداية."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Signed in"
 msgstr "تم تسجيل الدخول"
 
@@ -15642,7 +15646,7 @@ msgid "Something went wrong on our side. Try again in a moment."
 msgstr "حدث خطأ من جهتنا. حاول مجددًا بعد قليل."
 
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/errorText.ts
 #: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
@@ -16540,7 +16544,7 @@ msgstr "هذا العضو ليس في غرفة صوتية."
 msgid "That member's role is too high."
 msgstr "دور هذا العضو أعلى من دورك."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again."
 msgstr "لم يطابق هذا الرقم ما على الحاسوب، فأُلغي الرمز حفاظًا على أمان حسابك. اعرض رمزًا جديدًا على الحاسوب وامسحه مجددًا."
 
@@ -16693,11 +16697,11 @@ msgstr "لم يُعثر على الرمز بعد. قد تستغرق تغييرا
 msgid "The command could not be used."
 msgstr "تعذّر استخدام الأمر."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on another network than this phone."
 msgstr "الحاسوب على شبكة غير شبكة هذا الهاتف."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on the same network as this phone."
 msgstr "الحاسوب على شبكة هذا الهاتف نفسها."
 
@@ -17249,7 +17253,7 @@ msgstr "إشعارات الجهات الخارجية"
 msgid "This account can't be used right now."
 msgstr "لا يمكن استخدام هذا الحساب الآن."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This account can't sign in other devices yet. Confirm your email first."
 msgstr "لا يمكن لهذا الحساب تسجيل دخول أجهزة أخرى بعد. أكّد بريدك الإلكتروني أولًا."
 
@@ -17371,7 +17375,7 @@ msgstr "هذه المحادثة مشفّرة من طرف إلى طرف"
 msgid "This code has expired. Ask for a new one."
 msgstr "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This code ran out or was already used. Show a new code on the computer and scan it again."
 msgstr "انتهت صلاحية هذا الرمز أو استُخدم من قبل. اعرض رمزًا جديدًا على الحاسوب وامسحه مجددًا."
 
@@ -17527,7 +17531,7 @@ msgstr "هذا ليس رابط قالب سيرفر."
 msgid "This is not a valid invite link or code."
 msgstr "هذا ليس رابط دعوة أو رمز دعوة صالحاً."
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This is not a Zrzur sign-in code."
 msgstr "هذا ليس رمز تسجيل دخول إلى زرزور."
 
@@ -19148,7 +19152,7 @@ msgstr "يريد الوصول إلى حسابك في زرزور"
 msgid "wants to join one of your servers"
 msgstr "يريد الانضمام إلى أحد سيرفراتك"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "wants to sign in to your Zrzur account"
 msgstr "يطلب تسجيل الدخول إلى حسابك في زرزور"
 
@@ -21015,6 +21019,10 @@ msgstr "لا يستطيع زرزور قراءة الرابط من Discord الآ
 msgid "Zrzur closed this account for breaking the Community Guidelines."
 msgstr "أغلقت زرزور هذا الحساب لمخالفته إرشادات المجتمع."
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Zrzur could not be reached, so it is not clear whether the computer was signed in. Look under Sessions before you scan again."
+msgstr "تعذّر الوصول إلى زرزور، لذا لا يُعرف هل سُجّل دخول الحاسوب أم لا. راجِع «الجلسات» قبل أن تمسح الرمز مرة أخرى."
+
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Crest"
 msgstr "شارة زرزور"
@@ -21038,6 +21046,7 @@ msgstr "زرزور بلس"
 msgid "Zrzur Feather, {length}"
 msgstr "زرزور بلس، {length}"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
 msgstr "زرزور على {platform}"

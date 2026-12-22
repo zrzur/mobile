@@ -6,7 +6,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { describeError } from "@/auth/errorText";
-import { allowFailure, type AllowFailure, platformLabel, type QrRequest, readRequest, takeScannedCode } from "@/auth/qrSignIn";
+import { allowFailure, type AllowFailure, type HandoffLook, platformLabel, type QrRequest, readRequest, takeScannedCode } from "@/auth/qrSignIn";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -78,13 +78,14 @@ export default function QrApprove() {
       const type = err instanceof ApiError ? err.type : undefined;
       // a wrong number ends the handoff on the server; an account that may
       // not sign others in yet leaves it: read it again to tell which
-      const stillThere =
-        type === "InvalidOperation" &&
-        (await client.api.get(`/auth/session/handoff/${code}` as never).then(
-          () => true,
-          () => false,
-        ));
-      setState({ kind: "failed", failure: allowFailure(type, stillThere), detail: err instanceof ApiError ? describeError(err) : undefined });
+      const look: HandoffLook =
+        type === "InvalidOperation"
+          ? await client.api.get(`/auth/session/handoff/${code}` as never).then(
+              () => "there" as const,
+              (again: unknown) => (again instanceof ApiError && again.type === "NotFound" ? "gone" : "unknown"),
+            )
+          : "unknown";
+      setState({ kind: "failed", failure: allowFailure(type, look), detail: err instanceof ApiError ? describeError(err) : undefined });
     }
   }
 
@@ -113,6 +114,8 @@ export default function QrApprove() {
         return t`That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again.`;
       case "not-allowed":
         return t`This account can't sign in other devices yet. Confirm your email first.`;
+      case "uncertain":
+        return t`Zrzur could not be reached, so it is not clear whether the computer was signed in. Look under Sessions before you scan again.`;
       case "unknown":
         return t`This is not a Zrzur sign-in code.`;
       default:
@@ -138,6 +141,14 @@ export default function QrApprove() {
         alert
         action={
           <View style={{ flexDirection: "row", gap: 12 }}>
+            {state.failure === "uncertain" ? (
+              <Button
+                label={t`Open Sessions`}
+                variant="tonal"
+                onPress={() => router.replace({ pathname: "/user-settings/[section]", params: { section: "sessions" } })}
+                testID="qr-open-sessions"
+              />
+            ) : null}
             <Button label={t`Scan again`} onPress={() => router.replace("/qr-sign-in" as never)} testID="qr-rescan" />
           </View>
         }

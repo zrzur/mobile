@@ -1,0 +1,18 @@
+{
+  "Zrzur could not be reached, so it is not clear whether the computer was signed in. Look under Sessions before you scan again.": {
+    "ar": "تعذّر الوصول إلى زرزور، لذا لا يُعرف هل سُجّل دخول الحاسوب أم لا. راجِع «الجلسات» قبل أن تمسح الرمز مرة أخرى.",
+    "de": "Zrzur war nicht erreichbar, daher ist unklar, ob der Computer angemeldet wurde. Sieh unter Sitzungen nach, bevor du erneut scannst.",
+    "es": "No se pudo conectar con Zrzur, así que no está claro si el ordenador ha iniciado sesión. Mira en Sesiones antes de volver a escanear.",
+    "fr": "Impossible de joindre Zrzur : on ne sait donc pas si l’ordinateur a été connecté. Regarde dans Sessions avant de scanner à nouveau.",
+    "ru": "Не удалось связаться с Zrzur, поэтому неясно, выполнен ли вход на компьютере. Загляните в «Сессии», прежде чем сканировать снова.",
+    "zh-Hans": "无法连接 Zrzur，因此不确定这台电脑是否已登录。请先查看“登录会话”，再重新扫描。"
+  },
+  "Open Sessions": {
+    "ar": "فتح الجلسات",
+    "de": "Sitzungen öffnen",
+    "es": "Abrir Sesiones",
+    "fr": "Ouvrir Sessions",
+    "ru": "Открыть сессии",
+    "zh-Hans": "打开登录会话"
+  }
+}

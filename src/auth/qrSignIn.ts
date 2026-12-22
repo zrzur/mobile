@@ -89,16 +89,23 @@ export function readRequest(raw: unknown): QrRequest | undefined {
 }
 
 /** How an Allow ended, for the words on the screen */
-export type AllowFailure = "expired" | "wrong-number" | "not-allowed" | "other";
+export type AllowFailure = "expired" | "wrong-number" | "not-allowed" | "uncertain" | "other";
+
+/** The handoff read again after a refusal: still waiting, gone (NotFound), or not known (no answer) */
+export type HandoffLook = "there" | "gone" | "unknown";
 
 /**
  * Read the server's refusal: NotFound means the code ran out or was used.
  * InvalidOperation is a wrong number (the server then ends the handoff) or
  * an account that may not hand off yet (e-mail not confirmed, the handoff
- * stays): `stillThere` says which, from reading the handoff again.
+ * stays): `look` says which, from reading the handoff again; only NotFound
+ * there means it is gone. No answer at all (`type` undefined: the network)
+ * or no answer to the second read leaves it unknown whether the computer was
+ * signed in: the screen points to Sessions (security re-check N4).
  */
-export function allowFailure(type: string | undefined, stillThere: boolean): AllowFailure {
+export function allowFailure(type: string | undefined, look: HandoffLook): AllowFailure {
   if (type === "NotFound") return "expired";
-  if (type === "InvalidOperation") return stillThere ? "not-allowed" : "wrong-number";
+  if (type === undefined) return "uncertain";
+  if (type === "InvalidOperation") return look === "there" ? "not-allowed" : look === "gone" ? "wrong-number" : "uncertain";
   return "other";
 }

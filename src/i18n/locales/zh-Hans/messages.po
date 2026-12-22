@@ -264,8 +264,8 @@ msgstr "{0} 邀请了你"
 msgid "{0} is calling the group"
 msgstr "{0} 正在呼叫群组"
 
-#. placeholder {0}: state.name
-#: src/app/(app)/qr-sign-in/[code].tsx
+#. placeholder {0}: computerName(state.request)
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "{0} is now signed in to your account. You can sign it out at any time under Sessions."
 msgstr "{0} 已登录你的账号。你可以随时在“会话”中将其退出登录。"
 
@@ -3145,14 +3145,14 @@ msgstr "无法查看此分类"
 msgid "Can't see this channel"
 msgstr "无法查看此频道"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Can't sign in"
 msgstr "无法登录"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(setup)/username.tsx
 #: src/chat/Composer.tsx
 #: src/chat/interactions/CommandBar.tsx
@@ -3839,7 +3839,7 @@ msgstr "选择对比度至少为 4.5:1 的文字和背景颜色。"
 msgid "Choose the kind of content you make."
 msgstr "请选择你创作的内容类型。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Choose the number shown on the computer"
 msgstr "选择电脑上显示的数字"
 
@@ -5675,7 +5675,7 @@ msgstr "还没有账号？"
 msgid "Don't notify others that you've left"
 msgstr "不通知他人你已离开"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
 #: src/ui/profile/ReportFlow.tsx
@@ -9001,7 +9001,7 @@ msgstr "加载时会连接到 {0}。对方会获得你的 IP 地址，并可能�
 
 #: src/app/(app)/discover.tsx
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/ui/auth/JoinByLink.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventLinkCard.tsx
@@ -11384,7 +11384,7 @@ msgstr "当前在线"
 msgid "Online status"
 msgstr "在线状态"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Only continue if you are in front of this computer yourself. Never for a code someone sent you."
 msgstr "只有你本人就在这台电脑前时才继续。别人发给你的码一律不要扫。"
 
@@ -11687,6 +11687,10 @@ msgstr "打开个人资料"
 #: src/ui/server/ServerSheet.tsx
 msgid "Open server settings"
 msgstr "打开服务器设置"
+
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Open Sessions"
+msgstr "打开登录会话"
 
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/chat/rich/VoiceRecorder.tsx
@@ -14361,7 +14365,7 @@ msgstr "诈骗或欺诈"
 msgid "Scams"
 msgstr "诈骗"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Scan again"
 msgstr "重新扫描"
 
@@ -15373,7 +15377,7 @@ msgstr "在此服务器的文字频道中进行的分支对话。"
 msgid "Side panels"
 msgstr "侧边面板"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/app/(app)/qr-sign-in/index.tsx
 #: src/ui/settings/user/Sessions.tsx
 msgid "Sign in on a computer"
@@ -15387,7 +15391,7 @@ msgstr "使用手机上的一次性验证码登录。"
 msgid "Sign up with Going to take a place. The rules and the brackets come before the start."
 msgstr "点“参加”即可占位。规则和对阵表会在开始前公布。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "Signed in"
 msgstr "已登录"
 
@@ -15642,7 +15646,7 @@ msgid "Something went wrong on our side. Try again in a moment."
 msgstr "我们这边出了点问题。请稍后重试。"
 
 #: src/app/(app)/oauth2/authorize.tsx
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/errorText.ts
 #: src/ui/settings/server/Assistant.tsx
 msgid "Something went wrong."
@@ -16540,7 +16544,7 @@ msgstr "该成员不在语音频道中。"
 msgid "That member's role is too high."
 msgstr "该成员的角色等级过高。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "That number did not match the computer, so the code was cancelled to keep your account safe. Show a new code on the computer and scan it again."
 msgstr "该数字与电脑上的不一致，为保护你的账号，此码已作废。请在电脑上显示新的二维码后重新扫描。"
 
@@ -16693,11 +16697,11 @@ msgstr "尚未找到代码。DNS 更改可能需要一段时间，请稍后再�
 msgid "The command could not be used."
 msgstr "无法使用该命令。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on another network than this phone."
 msgstr "这台电脑与本手机不在同一网络。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "The computer is on the same network as this phone."
 msgstr "这台电脑与本手机在同一网络。"
 
@@ -17249,7 +17253,7 @@ msgstr "第三方声明"
 msgid "This account can't be used right now."
 msgstr "此账号目前无法使用。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This account can't sign in other devices yet. Confirm your email first."
 msgstr "此账号暂时无法登录其他设备。请先验证你的邮箱。"
 
@@ -17371,7 +17375,7 @@ msgstr "此聊天已端到端加密"
 msgid "This code has expired. Ask for a new one."
 msgstr "此代码已过期。请获取新代码。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This code ran out or was already used. Show a new code on the computer and scan it again."
 msgstr "此码已过期或已被使用。请在电脑上显示新的二维码后重新扫描。"
 
@@ -17527,7 +17531,7 @@ msgstr "这不是服务器模板链接。"
 msgid "This is not a valid invite link or code."
 msgstr "这不是有效的邀请链接或邀请码。"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "This is not a Zrzur sign-in code."
 msgstr "这不是 Zrzur 登录码。"
 
@@ -19148,7 +19152,7 @@ msgstr "想要访问你的 Zrzur 账号"
 msgid "wants to join one of your servers"
 msgstr "想加入你的一个服务器"
 
-#: src/app/(app)/qr-sign-in/[code].tsx
+#: src/app/(app)/qr-sign-in/approve.tsx
 msgid "wants to sign in to your Zrzur account"
 msgstr "想要登录你的 Zrzur 账号"
 
@@ -21015,6 +21019,10 @@ msgstr "Zrzur 目前无法从 Discord 读取该链接。请改为粘贴模板文
 msgid "Zrzur closed this account for breaking the Community Guidelines."
 msgstr "Zrzur 因违反社区准则关闭了此账号。"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Zrzur could not be reached, so it is not clear whether the computer was signed in. Look under Sessions before you scan again."
+msgstr "无法连接 Zrzur，因此不确定这台电脑是否已登录。请先查看“登录会话”，再重新扫描。"
+
 #: src/ui/designs/packLabels.ts
 msgid "Zrzur Crest"
 msgstr "Zrzur 徽章"
@@ -21038,6 +21046,7 @@ msgstr "Zrzur Plus"
 msgid "Zrzur Feather, {length}"
 msgstr "Zrzur Plus，{length}"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
 #: src/auth/deviceName.ts
 msgid "Zrzur for {platform}"
 msgstr "Zrzur {platform} 版"

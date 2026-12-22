@@ -81,11 +81,17 @@ describe("readRequest", () => {
 
 describe("allowFailure", () => {
   it("names what went wrong", () => {
-    expect(allowFailure("NotFound", true)).toBe("expired");
+    expect(allowFailure("NotFound", "unknown")).toBe("expired");
     // a wrong number ends the handoff; an unconfirmed account leaves it
-    expect(allowFailure("InvalidOperation", false)).toBe("wrong-number");
-    expect(allowFailure("InvalidOperation", true)).toBe("not-allowed");
-    expect(allowFailure("InternalError", true)).toBe("other");
-    expect(allowFailure(undefined, true)).toBe("other");
+    expect(allowFailure("InvalidOperation", "gone")).toBe("wrong-number");
+    expect(allowFailure("InvalidOperation", "there")).toBe("not-allowed");
+    expect(allowFailure("InternalError", "unknown")).toBe("other");
+  });
+
+  it("never calls a lost connection a wrong number (re-check N4)", () => {
+    // the second read had no answer: whether the code is gone is not known
+    expect(allowFailure("InvalidOperation", "unknown")).toBe("uncertain");
+    // the Allow itself had no answer: the computer may be signed in
+    expect(allowFailure(undefined, "unknown")).toBe("uncertain");
   });
 });
