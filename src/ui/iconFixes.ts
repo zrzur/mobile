@@ -37,8 +37,9 @@ export const ICON_FIXES: Partial<Record<IconName, readonly IconShape[]>> = {
     { t: "path", d: PAD, shape: 1 },
     // a thumbstick, not a + d-pad (no cross shapes, Maher 2026-12-11)
     { t: "circle", cx: 7.75, cy: 12.75, r: 1.6 },
-    { t: "circle", cx: 16, cy: 11.75, r: 0.6, fill: "current" },
-    { t: "circle", cx: 17.75, cy: 13.75, r: 0.6, fill: "current" },
+    // two buttons apart, filled without a line (the 1.5 line added .75 to each radius and they touched)
+    { t: "circle", cx: 15.5, cy: 11.25, r: 1, fill: "current", stroke: "none" },
+    { t: "circle", cx: 18.25, cy: 14, r: 1, fill: "current", stroke: "none" },
   ],
   robot: [
     { t: "path", join: "round", d: "M10.5 7h3c3.3 0 4.95 0 5.975 1.025S20.5 10.7 20.5 14s0 4.95-1.025 5.975S16.8 21 13.5 21h-3c-3.3 0-4.95 0-5.975-1.025S3.5 17.3 3.5 14s0-4.95 1.025-5.975S7.2 7 10.5 7Z", shape: 1 },
