@@ -10963,6 +10963,10 @@ msgstr "Nicht neben deinem Namen."
 msgid "Not checked"
 msgstr "Nicht geprüft"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Not clear if the computer was signed in"
+msgstr "Unklar, ob der Computer angemeldet wurde"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Not eligible: mass reposts without an original contribution, repetitive low-effort view farming, stolen or impersonated identities, bought followers or coordinated fake engagement, systematically misleading or fraudulent content, serious repeated rule violations. A genre (comedy, gaming, memes) is never a reason to refuse."
 msgstr "Nicht berechtigt: massenhafte Reposts ohne eigenen Beitrag, wiederholte aufwandsarme Inhalte zum Klickfarmen, gestohlene oder vorgetäuschte Identitäten, gekaufte Follower oder koordinierte Fake-Interaktion, systematisch irreführende oder betrügerische Inhalte, schwere wiederholte Regelverstöße. Ein Genre (Comedy, Gaming, Memes) ist nie ein Ablehnungsgrund."

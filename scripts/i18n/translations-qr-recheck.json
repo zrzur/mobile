@@ -14,5 +14,13 @@
     "fr": "Ouvrir Sessions",
     "ru": "Открыть сессии",
     "zh-Hans": "打开登录会话"
+  },
+  "Not clear if the computer was signed in": {
+    "ar": "لا يُعرف هل سُجّل دخول الحاسوب",
+    "de": "Unklar, ob der Computer angemeldet wurde",
+    "es": "No está claro si el ordenador inició sesión",
+    "fr": "On ne sait pas si l’ordinateur est connecté",
+    "ru": "Неясно, выполнен ли вход на компьютере",
+    "zh-Hans": "不确定电脑是否已登录"
   }
 }

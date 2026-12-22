@@ -10963,6 +10963,10 @@ msgstr "不显示在你的名字旁。"
 msgid "Not checked"
 msgstr "不检查"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Not clear if the computer was signed in"
+msgstr "不确定电脑是否已登录"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Not eligible: mass reposts without an original contribution, repetitive low-effort view farming, stolen or impersonated identities, bought followers or coordinated fake engagement, systematically misleading or fraudulent content, serious repeated rule violations. A genre (comedy, gaming, memes) is never a reason to refuse."
 msgstr "不符合条件：无原创贡献的大量转发、重复低质的刷量内容、盗用或冒充身份、购买关注者或有组织的虚假互动、系统性误导或欺诈内容、严重的屡次违规。内容类型（喜剧、游戏、表情包）绝不是拒绝的理由。"

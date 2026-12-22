@@ -136,11 +136,13 @@ export default function QrApprove() {
     body = (
       <EmptyState
         icon="warning"
-        title={t`Can't sign in`}
+        // it may have worked: "can't sign in" would contradict the text under it
+        title={state.failure === "uncertain" ? t`Not clear if the computer was signed in` : t`Can't sign in`}
         text={failureText(state.failure, state.detail)}
         alert
         action={
-          <View style={{ flexDirection: "row", gap: 12 }}>
+          // wraps: in German on a 320 dp phone the two buttons ran past the page's edges
+          <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
             {state.failure === "uncertain" ? (
               <Button
                 label={t`Open Sessions`}

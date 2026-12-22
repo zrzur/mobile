@@ -10963,6 +10963,10 @@ msgstr "ليس بجانب اسمك."
 msgid "Not checked"
 msgstr "غير مشمول بالفحص"
 
+#: src/app/(app)/qr-sign-in/approve.tsx
+msgid "Not clear if the computer was signed in"
+msgstr "لا يُعرف هل سُجّل دخول الحاسوب"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Not eligible: mass reposts without an original contribution, repetitive low-effort view farming, stolen or impersonated identities, bought followers or coordinated fake engagement, systematically misleading or fraudulent content, serious repeated rule violations. A genre (comedy, gaming, memes) is never a reason to refuse."
 msgstr "لا يستحقها: إعادة النشر الجماعي دون إضافة أصلية، والمحتوى المتكرر قليل الجهد لجمع المشاهدات، والهويات المسروقة أو المنتحلة، والمتابعون المشترَون أو التفاعل المزيّف المنسَّق، والمحتوى المضلِّل أو الاحتيالي المنهجي، والمخالفات الجسيمة المتكررة. النوع (كوميديا، ألعاب، ميمز) ليس سببًا للرفض أبدًا."
