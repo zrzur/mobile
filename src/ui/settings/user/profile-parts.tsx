@@ -112,6 +112,7 @@ export function NavRow({
   first,
   danger,
   expanded,
+  titleLines = 1,
   testID,
 }: {
   icon?: IconName;
@@ -123,6 +124,8 @@ export function NavRow({
   danger?: boolean;
   /** collapsible row (web): caret down while closed, up while open */
   expanded?: boolean;
+  /** an action that must be read whole wraps instead of ending in "…" */
+  titleLines?: number;
   testID?: string;
 }) {
   return (
@@ -131,7 +134,7 @@ export function NavRow({
       icon={icon}
       leading={leading}
       title={title}
-      titleLines={1}
+      titleLines={titleLines}
       description={description}
       danger={danger}
       chevron={expanded === undefined ? true : expanded ? "up" : "down"}

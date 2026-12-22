@@ -199,6 +199,7 @@ export function SessionsPage() {
             <NavRow
               icon="desktop"
               title={t`Sign in on a computer`}
+              titleLines={2}
               description={t`Scan the code the Zrzur app shows on your computer.`}
               onPress={() => router.push("/qr-sign-in" as never)}
               testID="sessions-qr-sign-in"
@@ -208,6 +209,7 @@ export function SessionsPage() {
                 icon="sign-out"
                 danger
                 title={t`Log out other sessions`}
+                titleLines={2}
                 onPress={() => {
                   setOutError(null);
                   setSigningOut({ kind: "all" });
