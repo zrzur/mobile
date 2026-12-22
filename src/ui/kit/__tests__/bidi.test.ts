@@ -94,12 +94,12 @@ describe("isolates (the web's dir=auto skips children with their own dir)", () =
   });
 });
 
-describe("paragraphDirStyle (a paragraph on its own side, like a block with dir=auto)", () => {
-  it("phones: left/right are the layout's start/end, so an Arabic paragraph in the English app is 'right'", () => {
-    expect(paragraphDirStyle("مرحبا", false, "ios")).toEqual({ writingDirection: "rtl", textAlign: "right" });
+describe("paragraphDirStyle (own reading order, the interface's side: one side, 2026-12-18)", () => {
+  it("phones: every paragraph starts at the layout's start ('left'), in its own reading order", () => {
+    expect(paragraphDirStyle("مرحبا", false, "ios")).toEqual({ writingDirection: "rtl", textAlign: "left" });
     expect(paragraphDirStyle("Hello", false, "ios")).toEqual({ writingDirection: "ltr", textAlign: "left" });
     expect(paragraphDirStyle("مرحبا", true, "android")).toEqual({ writingDirection: "rtl", textAlign: "left" });
-    expect(paragraphDirStyle("Hello", true, "android")).toEqual({ writingDirection: "ltr", textAlign: "right" });
+    expect(paragraphDirStyle("Hello", true, "android")).toEqual({ writingDirection: "ltr", textAlign: "left" });
   });
 
   it("phones: text without letters stays with the layout", () => {
@@ -107,15 +107,15 @@ describe("paragraphDirStyle (a paragraph on its own side, like a block with dir=
     expect(paragraphDirStyle("", false, "ios")).toEqual({ writingDirection: "ltr", textAlign: "left" });
   });
 
-  it("web: names the real side", () => {
-    expect(paragraphDirStyle("مرحبا", false, "web")).toEqual({ writingDirection: "rtl", textAlign: "right" });
-    expect(paragraphDirStyle("Hello", true, "web")).toEqual({ writingDirection: "ltr", textAlign: "left" });
+  it("web: names the interface's real side", () => {
+    expect(paragraphDirStyle("مرحبا", false, "web")).toEqual({ writingDirection: "rtl", textAlign: "left" });
+    expect(paragraphDirStyle("Hello", true, "web")).toEqual({ writingDirection: "ltr", textAlign: "right" });
   });
 
-  it("a list line with a link reads as Arabic", () => {
+  it("a list line with a link reads as Arabic and still sits at the interface's start", () => {
     expect(paragraphDirStyle("- الموقع: https://zrzur.com", false, "ios").writingDirection).toBe("rtl");
-    expect(startsAtLayoutStart("rtl", false)).toBe(false);
-    expect(startsAtLayoutStart("rtl", true)).toBe(true);
+    expect(startsAtLayoutStart("rtl", false)).toBe(true);
+    expect(startsAtLayoutStart("ltr", true)).toBe(true);
   });
 });
 

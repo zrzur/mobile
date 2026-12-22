@@ -111,13 +111,15 @@ export function autoDirStyle(text: string | null | undefined, layoutRtl: boolean
 }
 
 /**
- * The style of a paragraph people wrote: it reads in its own direction AND
- * sits on its own side, like a block with dir="auto" on the web (Arabic on
- * the right in the English app, English on the left in the Arabic app).
+ * The style of a paragraph people wrote: it reads in its own direction (bidi
+ * shaping, punctuation and the ellipsis in the right place) but always starts
+ * on the interface's side: Arabic starts on the left in the English app,
+ * English on the right in the Arabic app. Maher, 2026-12-18: one side for
+ * everything, so the eye never jumps between sides (not dir="auto").
  *
  * - Phones: React Native treats textAlign "left" / "right" as the layout's
  *   start / end (both iOS and Android swap them in a right-to-left layout),
- *   so the side is "left" when the text runs with the layout, else "right".
+ *   so the start is always "left".
  * - Web (react-native-web): left and right are the real sides.
  */
 export function paragraphDirStyle(text: string | null | undefined, layoutRtl: boolean = isRTL(), platform: string = Platform.OS): TextStyle {
@@ -126,14 +128,17 @@ export function paragraphDirStyle(text: string | null | undefined, layoutRtl: bo
 
 /** paragraphDirStyle for a direction already known */
 export function paragraphSideStyle(writingDirection: TextDir, layoutRtl: boolean = isRTL(), platform: string = Platform.OS): TextStyle {
-  const layout: TextDir = layoutRtl ? "rtl" : "ltr";
-  if (platform === "web") return { writingDirection, textAlign: writingDirection === "rtl" ? "right" : "left" };
-  return { writingDirection, textAlign: writingDirection === layout ? "left" : "right" };
+  if (platform === "web") return { writingDirection, textAlign: layoutRtl ? "right" : "left" };
+  return { writingDirection, textAlign: "left" };
 }
 
-/** Whether a paragraph in this direction sits at the layout's start (borders and marks go on its start side) */
-export function startsAtLayoutStart(dir: TextDir, layoutRtl: boolean = isRTL()): boolean {
-  return dir === (layoutRtl ? "rtl" : "ltr");
+/**
+ * Whether a paragraph in this direction sits at the layout's start (borders
+ * and marks go on its start side): always, one side for everything (Maher,
+ * 2026-12-18); kept as a function so the callers read the same.
+ */
+export function startsAtLayoutStart(_dir: TextDir, _layoutRtl: boolean = isRTL()): boolean {
+  return true;
 }
 
 export type DirRun = { dir: TextDir; from: number; to: number };
