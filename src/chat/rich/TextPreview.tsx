@@ -205,7 +205,7 @@ export function TextPreview({
         ) : failed ? (
           // the words wrap on a narrow phone; the button stays short (one line ran off both edges)
           <View style={{ alignItems: "center", gap: 6, paddingVertical: 6, paddingHorizontal: 8 }}>
-            <AText variant="small" color={palette.muted} style={{ textAlign: "center" }}>
+            <AText variant="small" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
               {t`Could not load the file.`}
             </AText>
             <Button variant="ghost" size="sm" label={t`Try again`} onPress={() => void load()} testID={`text-preview-retry-${id}`} />

@@ -120,11 +120,11 @@ function DeadNotice({ reason, error, onRetry }: { reason: DeadReason | "group"; 
   return (
     <View testID={`invite-dead-${reason}`} style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 24, paddingHorizontal: 16, gap: 12 }}>
       <Icon name={reason === "offline" ? "wifi-slash" : "link"} size="art" color={palette.muted} />
-      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ alignSelf: "stretch", textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText variant="body" color={palette.fg2} style={{ textAlign: "center", maxWidth: 320 }}>
+        <AText variant="body" color={palette.fg2} style={{ alignSelf: "center", width: "100%", maxWidth: 320, textAlign: "center" }}>
           {text}
         </AText>
       ) : null}

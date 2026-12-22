@@ -163,7 +163,7 @@ function AddBot() {
             </AText>
             <BotLabel verified={bot.verified} />
           </View>
-          <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {step === "place" ? (
               t`wants to join one of your servers`
             ) : (

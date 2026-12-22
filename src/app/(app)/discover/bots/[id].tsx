@@ -97,11 +97,11 @@ export default function DiscoverBotPage() {
         ) : (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 12 }} testID={`discover-bot-${load.state}`}>
             <Icon name={load.state === "missing" ? "robot" : "warning-circle"} size="empty" color={palette.muted} />
-            <AText variant="subheadingTight" weight="bold" color={palette.header} style={{ textAlign: "center" }}>
+            <AText variant="subheadingTight" weight="bold" color={palette.header} style={{ alignSelf: "stretch", textAlign: "center" }}>
               {load.state === "missing" ? t`This bot isn't on Discover.` : t`This page couldn't be loaded right now.`}
             </AText>
             {load.state === "missing" ? (
-              <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
+              <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
                 {t`Its owner may have taken it off, or the link is mistyped.`}
               </AText>
             ) : load.state === "failed" && load.error.type !== "Network" ? (

@@ -202,7 +202,7 @@ export function EmptyState({
       <View testID={testID} accessibilityRole={alert ? "alert" : undefined} style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
         {art ?? (icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null)}
         {text ? (
-          <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="labelLoose" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {text}
           </AText>
         ) : null}
@@ -213,11 +213,11 @@ export function EmptyState({
   return (
     <View testID={testID} accessibilityRole={alert ? "alert" : "text"} style={{ paddingVertical: 48, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
       {art ?? (icon ? <Icon name={icon} size="art" color={palette.iconMuted} /> : null)}
-      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, textAlign: "center" }}>
+      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, alignSelf: "stretch", textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="labelLoose" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {text}
         </AText>
       ) : null}

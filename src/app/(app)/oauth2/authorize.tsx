@@ -139,7 +139,7 @@ export default function OAuthConsent() {
               <AText variant="subheading" weight="bold" color={palette.header} accessibilityRole="header">
                 {t`Can't continue`}
               </AText>
-              <AText variant="label" color={palette.fg2} accessibilityRole="alert" style={{ textAlign: "center" }}>
+              <AText variant="label" color={palette.fg2} accessibilityRole="alert" style={{ alignSelf: "stretch", textAlign: "center" }}>
                 {failure}
               </AText>
             </View>
@@ -196,7 +196,7 @@ export default function OAuthConsent() {
             </AText>
             <BotLabel verified={preview.verified} />
           </View>
-          <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`wants to access your Zrzur account`}
           </AText>
         </View>

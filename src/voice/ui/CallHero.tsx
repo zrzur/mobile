@@ -91,7 +91,7 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
           {info?.recipient ? <UserAvatar user={client.users.get(info.recipient)} size={AVATAR} /> : <Avatar url={info?.icon} name={name} size={AVATAR} />}
         </View>
       </View>
-      <AText autoDir variant="display" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }} numberOfLines={2}>
+      <AText autoDir variant="display" weight="bold" color={palette.header} accessibilityRole="header" style={{ alignSelf: "stretch", textAlign: "center" }} numberOfLines={2}>
         {name}
       </AText>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, maxWidth: 360 }}>

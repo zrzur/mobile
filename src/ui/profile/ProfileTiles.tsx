@@ -262,7 +262,7 @@ function WornName({ look, wearer, size }: { look: UserStyle; wearer: Wearer; siz
   const variant: TypeToken = px >= 22 ? "titleTight" : px >= 20 ? "headingTight" : px >= 18 ? "subheadingTight" : px >= 16 ? "bodyLargeTight" : px >= 14 ? "labelTight" : "caption";
   return (
     <Stage size={size}>
-      <AText autoDir variant={variant} weight="bold" color={name.color} numberOfLines={2} style={[{ textAlign: "center", paddingHorizontal: 4 }, nameFontStyle(look.name_font), name.effect]}>
+      <AText autoDir variant={variant} weight="bold" color={name.color} numberOfLines={2} style={[{ alignSelf: "stretch", textAlign: "center", paddingHorizontal: 4 }, nameFontStyle(look.name_font), name.effect]}>
         {wearer.name}
       </AText>
     </Stage>

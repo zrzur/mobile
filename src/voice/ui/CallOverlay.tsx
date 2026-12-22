@@ -367,10 +367,10 @@ function IncomingCall() {
     >
       <View style={{ alignItems: "center", gap: 14 }}>
         {group ? <Avatar url={info.icon} name={name} size={112} /> : <UserAvatar user={caller} size={112} />}
-        <AText autoDir variant="headline" weight="bold" color={palette.header} style={{ textAlign: "center" }} numberOfLines={2}>
+        <AText autoDir variant="headline" weight="bold" color={palette.header} style={{ alignSelf: "stretch", textAlign: "center" }} numberOfLines={2}>
           {name}
         </AText>
-        <AText variant="bodyLarge" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="bodyLarge" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {group ? t`${String(callerName)} is calling the group` : t`is calling you`}
         </AText>
       </View>
@@ -409,7 +409,7 @@ function RingButton({ label, icon, fill, color, onPress, testID }: { label: stri
       >
         <Icon name={icon} size="hero" color={color} />
       </Pressable>
-      <AText variant="small" weight="medium" color={palette.fg2} style={{ textAlign: "center" }} numberOfLines={2}>
+      <AText variant="small" weight="medium" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }} numberOfLines={2}>
         {label}
       </AText>
     </View>

@@ -113,7 +113,7 @@ export function AttachmentViewer({ items, index, onClose }: { items: ViewerItem[
             ) : (
               <View style={{ alignItems: "center", gap: 12 }}>
                 <Icon name="file" size="art" color={INK} />
-                <AText variant="bodyLarge" weight="medium" color={INK} style={{ textAlign: "center" }}>
+                <AText variant="bodyLarge" weight="medium" color={INK} style={{ alignSelf: "stretch", textAlign: "center" }}>
                   {it.name ?? ""}
                 </AText>
               </View>

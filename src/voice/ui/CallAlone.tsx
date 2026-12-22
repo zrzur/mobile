@@ -59,11 +59,11 @@ export function CallAlone({ channel, selfId }: { channel: Channel; selfId: strin
           ) : null}
         </View>
       ) : null}
-      <AText testID="call-alone-line" variant="body" weight="medium" color={palette.fg2} style={{ textAlign: "center", maxWidth: 360 }}>
+      <AText testID="call-alone-line" variant="body" weight="medium" color={palette.fg2} style={{ alignSelf: "center", width: "100%", maxWidth: 360, textAlign: "center" }}>
         {line}
       </AText>
       {calling ? (
-        <AText variant="small" weight="medium" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="small" weight="medium" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {t`Ringing…`}
         </AText>
       ) : null}

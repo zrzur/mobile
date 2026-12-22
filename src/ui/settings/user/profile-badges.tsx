@@ -205,7 +205,7 @@ export function BadgesTab() {
             {held.map((h) => (
               <View key={h.meta.id} style={{ width: 72, alignItems: "center", gap: 8 }}>
                 <BadgeMark meta={h.meta} size={48} quiet={h.grant?.hidden} />
-                <AText variant="caption" color={palette.fg2} numberOfLines={2} style={{ textAlign: "center" }}>
+                <AText variant="caption" color={palette.fg2} numberOfLines={2} style={{ alignSelf: "stretch", textAlign: "center" }}>
                   {text(h.meta.id).name}
                 </AText>
               </View>

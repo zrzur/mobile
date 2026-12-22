@@ -44,10 +44,10 @@ function Gone({ title, text }: { title: string; text: string }) {
     <>
       <View style={{ alignItems: "center", gap: 8 }}>
         <Icon name="calendar" size="empty" color={palette.fg2} />
-        <AText variant="heading" weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
+        <AText variant="heading" weight="bold" color={palette.header} style={{ alignSelf: "stretch", textAlign: "center" }} accessibilityRole="header">
           {title}
         </AText>
-        <AText variant="smallLoose" color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="smallLoose" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {text}
         </AText>
       </View>

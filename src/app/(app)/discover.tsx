@@ -490,7 +490,7 @@ export default function Discover() {
     <View style={{ gap: 16, paddingTop: 12 }}>
       {failed ? (
         <View testID="discover-error" style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Discover couldn't be loaded right now.`}
           </AText>
           {failed.type !== "Network" ? <ErrorBox message={errorText(i18n, failed)} details={errorDetails(failed)} /> : null}
@@ -500,10 +500,10 @@ export default function Discover() {
 
       {showResults && !waiting && !failed && !shown.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Nothing matches your search.`}
           </AText>
-          <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Try another word, tag or category.`}
           </AText>
           <Button variant="tonal" label={t`Clear filters`} onPress={clearAll} testID="discover-clear" />
@@ -523,7 +523,7 @@ export default function Discover() {
 
       {!showResults && !loading && !failed && !popular.length && !featured.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {kind === "servers" ? t`No servers are listed yet.` : t`No bots are listed yet.`}
           </AText>
         </View>

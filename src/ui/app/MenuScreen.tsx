@@ -30,7 +30,7 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 16, padding: 32 }}>
         <Logo size={72} color={palette.muted} />
-        <AText variant="body" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="body" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {t`Pick a conversation or a channel.`}
         </AText>
       </View>

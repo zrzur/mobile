@@ -165,7 +165,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
               </Pressable>
             ) : (
               <View key={i} style={{ width: 136, height: 136, borderRadius: radius.row, backgroundColor: palette.field, alignItems: "center", justifyContent: "center", padding: 8 }}>
-                <AText variant="caption" color={palette.muted} style={{ textAlign: "center" }}>
+                <AText variant="caption" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
                   {t`Image not available`}
                 </AText>
               </View>

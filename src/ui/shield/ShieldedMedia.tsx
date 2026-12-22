@@ -138,7 +138,7 @@ export function ShieldedMedia({
         <View accessible accessibilityLabel={why} style={{ alignItems: "center", gap: 8 }}>
           <Icon name="shield-check" size="lg" color={palette.fg} />
           {words ? (
-            <AText variant="small" weight="medium" color={palette.fg} style={{ textAlign: "center" }}>
+            <AText variant="small" weight="medium" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
               {why}
             </AText>
           ) : null}

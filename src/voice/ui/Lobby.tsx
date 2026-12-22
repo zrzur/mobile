@@ -90,11 +90,11 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
             <Icon name={fields.stage ? "waveform" : "speaker-high"} size="empty" color={palette.accent} />
           </View>
         )}
-        <AText autoDir variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
+        <AText autoDir variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ alignSelf: "stretch", textAlign: "center" }}>
           {fields.name}
         </AText>
         {hint ? (
-          <AText testID="voice-lobby-hint" variant="label" color={palette.muted} style={{ textAlign: "center", maxWidth: 320 }}>
+          <AText testID="voice-lobby-hint" variant="label" color={palette.muted} style={{ alignSelf: "center", width: "100%", maxWidth: 320, textAlign: "center" }}>
             {hint}
           </AText>
         ) : null}
