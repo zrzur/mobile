@@ -4,7 +4,8 @@ import type { IconName, IconShape } from "./icons.generated";
  * Drawings the phone corrects over the web's table (icons.generated.ts is
  * rebuilt from it, so the fixes live here). Owner, 2026-12-03: every icon
  * drawn right and alike.
- * - game-controller: the table's pad had a cable running out of its middle
+ * - game-controller: the table's pad had a cable running out of its middle,
+ *   and a + d-pad; the left grip holds a round thumbstick instead
  * - robot: a plain head with two eyes, like the other line icons (the table's
  *   had ears, a mouth and a ball on its antenna)
  * - chat-circle-dots: the table's bubble held an eye; now the three dots
@@ -34,7 +35,8 @@ export const ICON_FIXES: Partial<Record<IconName, readonly IconShape[]>> = {
   ],
   "game-controller": [
     { t: "path", d: PAD, shape: 1 },
-    { t: "path", cap: "round", join: "round", d: "M7.5 11.5v3M6 13h3" },
+    // a thumbstick, not a + d-pad (no cross shapes, Maher 2026-12-11)
+    { t: "circle", cx: 7.75, cy: 12.75, r: 1.6 },
     { t: "circle", cx: 16, cy: 11.75, r: 0.6, fill: "current" },
     { t: "circle", cx: 17.75, cy: 13.75, r: 0.6, fill: "current" },
   ],
