@@ -194,7 +194,14 @@ function PhoneAuthPage({ children, switchTo }: { children: ReactNode; switchTo: 
           contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
         >
           <View style={{ width: "100%", maxWidth: 400, alignSelf: "center", gap: 28 }}>
-            <View style={{ alignItems: "center" }} accessible accessibilityRole="header" accessibilityLabel={t`Zrzur`}>
+            {/* read as a header; Android gives an accessible view keyboard focus (focusable={false} does not
+                undo it), so the view hugs the logo and its rounded clip rounds the focus box too */}
+            <View
+              style={{ alignSelf: "center", borderRadius: radius.lg, overflow: "hidden" }}
+              accessible
+              accessibilityRole="header"
+              accessibilityLabel={t`Zrzur`}
+            >
               <Logo size={56} color={palette.mark} />
             </View>
             <FlowEnter>
