@@ -149,27 +149,32 @@ describe("directionRuns (each line is a bidi paragraph)", () => {
   });
 });
 
-describe("inputDirStyle (a text field with dir=auto)", () => {
+describe("inputDirStyle (a text field on the app's side, own reading order)", () => {
   it("an empty field starts at the app language's side", () => {
     expect(inputDirStyle("", { layoutRtl: true })).toEqual({ writingDirection: "rtl", textAlign: "right" });
     expect(inputDirStyle(undefined, { layoutRtl: false })).toEqual({ writingDirection: "ltr", textAlign: "left" });
     expect(inputDirStyle(null, { layoutRtl: true, latin: true })).toEqual({ writingDirection: "rtl", textAlign: "right" });
   });
 
-  it("typed Arabic starts from the right, even in the English app", () => {
-    expect(inputDirStyle("م", { layoutRtl: false })).toEqual({ writingDirection: "rtl", textAlign: "right" });
-    expect(inputDirStyle("مرحبا Sara", { layoutRtl: false })).toEqual({ writingDirection: "rtl", textAlign: "right" });
-    expect(inputDirStyle("🔥 علي", { layoutRtl: false }).textAlign).toBe("right");
+  it("typed Arabic reads right to left but starts on the left in the English app", () => {
+    expect(inputDirStyle("م", { layoutRtl: false })).toEqual({ writingDirection: "rtl", textAlign: "left" });
+    expect(inputDirStyle("مرحبا Sara", { layoutRtl: false })).toEqual({ writingDirection: "rtl", textAlign: "left" });
+    expect(inputDirStyle("🔥 علي", { layoutRtl: false }).textAlign).toBe("left");
   });
 
-  it("typed Latin starts from the left, even in the Arabic app", () => {
-    expect(inputDirStyle("H", { layoutRtl: true })).toEqual({ writingDirection: "ltr", textAlign: "left" });
-    expect(inputDirStyle("Hi سارة", { layoutRtl: true })).toEqual({ writingDirection: "ltr", textAlign: "left" });
+  it("typed Latin reads left to right but starts on the right in the Arabic app", () => {
+    expect(inputDirStyle("H", { layoutRtl: true })).toEqual({ writingDirection: "ltr", textAlign: "right" });
+    expect(inputDirStyle("Hi سارة", { layoutRtl: true })).toEqual({ writingDirection: "ltr", textAlign: "right" });
   });
 
-  it("follows each keystroke", () => {
-    const steps = ["", "1", "12 ", "12 م", "12 مر"].map((v) => inputDirStyle(v, { layoutRtl: false }).textAlign);
-    expect(steps).toEqual(["left", "left", "left", "right", "right"]);
+  it("Latin-only fields (email, password, codes) run left to right on the left once typed", () => {
+    expect(inputDirStyle("a@b.c", { layoutRtl: true, latin: true })).toEqual({ writingDirection: "ltr", textAlign: "left" });
+  });
+
+  it("the reading order follows each keystroke, the side stays", () => {
+    const steps = ["", "1", "12 ", "12 م", "12 مر"].map((v) => inputDirStyle(v, { layoutRtl: false }));
+    expect(steps.map((s) => s.textAlign)).toEqual(["left", "left", "left", "left", "left"]);
+    expect(steps.map((s) => s.writingDirection)).toEqual(["ltr", "ltr", "ltr", "rtl", "rtl"]);
   });
 
   it("text without letters keeps the app's side", () => {
