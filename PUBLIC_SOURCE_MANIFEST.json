@@ -1497,6 +1497,12 @@
       "category": "synthetic-test-source-or-fixture"
     },
     {
+      "path": "src/chat/__tests__/release.test.ts",
+      "sha256": "6142471840e8f28baba07cec665fa51ae9bc211361c6bfa14e06bf3540435191",
+      "bytes": 2996,
+      "category": "synthetic-test-source-or-fixture"
+    },
+    {
       "path": "src/chat/__tests__/rows.test.ts",
       "sha256": "d22bd4d5e8958c901ba3f1799410a94609ae1bb2d5ecc4c07d400e9354c96ff2",
       "bytes": 4255,
@@ -1822,8 +1828,8 @@
     },
     {
       "path": "src/chat/keep.ts",
-      "sha256": "b47cb5a787afd915577565613f3f33f5a5783bf98d25c74c0aa8372e3591a731",
-      "bytes": 9967,
+      "sha256": "a274ac6fc807648a3fc3baab77215dd102b851ad080e7e02a492d040e93af676",
+      "bytes": 10161,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -1980,6 +1986,12 @@
       "path": "src/chat/reactions/settle.ts",
       "sha256": "4598847fcff53de918bdbbf5d7d1dc80144ce9c50bf2965cfccd3c9b0deab3f2",
       "bytes": 527,
+      "category": "product-source-or-build-manifest"
+    },
+    {
+      "path": "src/chat/release.ts",
+      "sha256": "4cf755b4f6766ae39d0554e79e411b15c3802f9dff81966a24a4a8a6dedb337a",
+      "bytes": 3004,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -2278,8 +2290,8 @@
     },
     {
       "path": "src/chat/useHistory.ts",
-      "sha256": "afc8ad17b311f3ddd651a8058afdee1afde1b0a87db412a2182ea046b7a11dee",
-      "bytes": 13268,
+      "sha256": "c3ab3f2097c26f99145af90c6fefa0cd04f9043ec279e5e77d1aaa3e0129a7d9",
+      "bytes": 13790,
       "category": "product-source-or-build-manifest"
     },
     {
