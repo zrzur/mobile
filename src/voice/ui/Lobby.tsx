@@ -55,6 +55,8 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
   const count = fields.ids.length;
   const full = occupancy(count, fields.max).full;
   const micOn = s.micOn && !s.deafen;
+  // in a call in another room: the mute choice here would mute that call
+  const elsewhere = s.status !== "idle" && s.channelId !== undefined && s.channelId !== channel.id;
   const joining = s.channelId === channel.id && (s.status === "connecting" || s.status === "reconnecting");
   const failed = available && s.status !== "connected" && !joining && s.error && (s.channelId === channel.id || s.channelId === undefined) ? s.error : undefined;
   const join = (video = false) => {
@@ -128,7 +130,7 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
             )}
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, alignSelf: "stretch" }}>
               {/* mute before joining: the choice is kept for the call */}
-              <IconButton
+              {elsewhere ? null : <IconButton
                 testID="voice-join-mic"
                 icon={micOn ? "microphone" : "microphone-slash"}
                 size="lg"
@@ -138,7 +140,7 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
                 danger={!micOn}
                 label={micOn ? t`Join muted` : t`Join with microphone on`}
                 onPress={() => void call.toggleMute()}
-              />
+              />}
               {fields.dm ? <IconButton testID="voice-join-video" icon="video-camera" size="lg" tone="field" box={52} disabled={joining || !available} label={t`Start a video call`} onPress={() => join(true)} /> : null}
               <BigButton
                 testID="voice-join"

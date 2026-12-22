@@ -159,6 +159,12 @@ class CallController {
   #wake: (() => void) | undefined;
   #speaking = new SpeakingThrottle((ids) => patch({ speaking: ids }));
   #sounds = new Map<string, SoundEntry>();
+  /** Soundboard sounds still playing (stopped when the call ends) */
+  #players = new Set<{ remove(): void }>();
+  /** The microphone choice from before a refusal muted the call */
+  #micWanted: boolean | undefined;
+  /** A room maker's room is being made */
+  #makingRoom = false;
   #shown = { channel: "", muted: false, deafened: false };
   #network: NetworkState = GOOD_NETWORK;
   #networkTimer: ReturnType<typeof setInterval> | undefined;
@@ -243,6 +249,9 @@ class CallController {
     }
 
     if (options.roomMaker && !options.auth && !options.previousSession) {
+      // a second tap while the room is being made would make a second room
+      if (this.#makingRoom) return;
+      this.#makingRoom = true;
       try {
         const room = (await client.api.post(`/channels/${channel.id as ""}/rooms` as never)) as { _id: string };
         channel = client.channels.getOrCreate(room._id, room as never);
@@ -250,6 +259,8 @@ class CallController {
       } catch (error) {
         patch({ error: voiceErrorKind(error) });
         return;
+      } finally {
+        this.#makingRoom = false;
       }
     }
 
@@ -294,7 +305,9 @@ class CallController {
 
     const micRefused = !(await this.#askMicrophone());
     if (micRefused) {
-      // no microphone: join to listen, muted
+      // no microphone: join to listen, muted; the person's own choice comes
+      // back after the call, so allowing the microphone later is enough
+      this.#micWanted ??= callStore.get().micOn;
       patch({ micOn: false });
     }
     if (attempt !== this.#attempt) return;
@@ -310,7 +323,12 @@ class CallController {
     } catch (error) {
       console.warn("[voice] audio session not started", error);
     }
-    if (attempt !== this.#attempt) return;
+    if (attempt !== this.#attempt) {
+      // left while the audio was being set up: nothing else will stop it
+      // (a newer join would have set connecting before its own setup)
+      if (callStore.get().status === "idle") void rt.rn.AudioSession.stopAudioSession().catch(() => undefined);
+      return;
+    }
 
     const capture = captureOptions(this.#prefs);
     const room = new rt.lk.Room({
@@ -361,17 +379,21 @@ class CallController {
       if (attempt !== this.#attempt) return;
       room.removeAllListeners();
       await room.disconnect().catch(() => undefined);
+      // left, or joined elsewhere, while the room was closing
+      if (attempt !== this.#attempt) return;
       const retry = options.retry ?? 0;
       if (options.previousSession && retry < REJOIN_DELAYS.length && canRetryRejoin(error)) {
         patch({ status: "reconnecting" });
+        let wake: (() => void) | undefined;
         await new Promise<void>((resolve) => {
           const timer = setTimeout(resolve, REJOIN_DELAYS[retry]);
-          this.#wake = () => {
+          wake = () => {
             clearTimeout(timer);
             resolve();
           };
+          this.#wake = wake;
         });
-        this.#wake = undefined;
+        if (this.#wake === wake) this.#wake = undefined;
         if (attempt !== this.#attempt) return;
         return this.join(channel, { previousSession: options.previousSession, retry: retry + 1 });
       }
@@ -381,9 +403,9 @@ class CallController {
         patch({ channelId: channel.id, error: voiceErrorKind(error) });
         return;
       }
-      // the rejoin gave up: the kept screen is let go
-      dropCarried(this.#carried);
-      this.#carried = undefined;
+      // the rejoin gave up: the kept screen is let go, and the room, the
+      // audio session and the timers with it (Rejoin starts them again)
+      this.#teardown(true);
       patch({ status: "disconnected", canRejoin: canRetryRejoin(error), error: voiceErrorKind(error) });
     }
   }
@@ -403,6 +425,7 @@ class CallController {
   /** Leave the call */
   leave() {
     if (callStore.get().status === "connected") this.#cue("userLeaveVoice");
+    const wanted = this.#micWanted;
     this.#teardown(false);
     const keep = callStore.get();
     patch({
@@ -413,7 +436,7 @@ class CallController {
       notice: undefined,
       stage: undefined,
       // a push-to-talk call ends closed: the next call starts as the person chose before it
-      micOn: keep.pushToTalk ? true : keep.micOn,
+      micOn: keep.pushToTalk ? true : (wanted ?? keep.micOn),
       deafen: keep.deafen,
       facing: keep.facing,
       output: keep.output,
@@ -432,6 +455,11 @@ class CallController {
    */
   #teardown(keepChannel: boolean, carried?: Carried<LocalTrack>) {
     ++this.#attempt;
+    // a rejoin waiting out its delay ends now (its attempt is over)
+    this.#wake?.();
+    this.#wake = undefined;
+    for (const player of this.#players) player.remove();
+    this.#players.clear();
     // a screen kept for a rejoin that did not happen is let go
     dropCarried(this.#carried);
     this.#carried = undefined;
@@ -464,7 +492,11 @@ class CallController {
       if (self) this.#channel?.voiceParticipants.delete(self);
       void this.#rt?.rn.AudioSession.stopAudioSession().catch(() => undefined);
     }
-    if (!keepChannel) this.#channel = undefined;
+    if (!keepChannel) {
+      this.#channel = undefined;
+      this.#sounds = new Map();
+      this.#micWanted = undefined;
+    }
     this.#shown = { channel: "", muted: false, deafened: false };
   }
 
@@ -473,8 +505,9 @@ class CallController {
   async toggleMute() {
     const s = callStore.get();
     if (s.deafen) {
-      // unmuting while deafened undeafens too (web)
-      patch({ deafen: false, micOn: true });
+      // unmuting while deafened undeafens too (web); with push to talk the
+      // microphone stays closed until the talk button is held
+      patch({ deafen: false, micOn: !s.pushToTalk });
       await this.#applyMicrophone();
       this.#applyVolume();
       return;
@@ -911,6 +944,9 @@ class CallController {
         this.leave();
         return;
       }
+      // the call is over until Rejoin: let the room, the audio session and
+      // the timers go now, not when Leave is tapped
+      this.#teardown(true);
       patch({ status: "disconnected", canRejoin: reason !== rt.lk.DisconnectReason.DUPLICATE_IDENTITY });
     });
     // LiveKit's own resume reuses the first token: rejoin through join_call
@@ -1192,9 +1228,11 @@ class CallController {
     try {
       const player = createAudioPlayer(soundUrl(media, soundId));
       player.volume = soundGain(sound.volume ?? 100, this.#prefs.soundboardVolume);
+      this.#players.add(player);
       const sub = player.addListener("playbackStatusUpdate", (status) => {
         if (status.didJustFinish) {
           sub.remove();
+          this.#players.delete(player);
           player.remove();
         }
       });

@@ -8,7 +8,7 @@ import type { Session } from "@/auth/session";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
 // before any message is built: keeps the API's system objects (call `missed`)
 import "@/sdk/rawSystem";
-import { callStore } from "@/voice/call";
+import { call, callStore } from "@/voice/call";
 
 import { cachedConfig, saveConfig } from "./configCache";
 import { attachIgnored, forgetIgnored } from "./ignored";
@@ -170,7 +170,10 @@ export function ClientProvider({ session, children }: { session: Session; childr
       const back = networkCameBack(wasOnline, state);
       wasOnline = state.isConnected !== false && state.isInternetReachable !== false;
       // in the background only for a call going on there (it needs its events)
-      if (!back || (AppState.currentState !== "active" && mayCloseInBackground(callStore.get().status))) return;
+      if (!back) return;
+      // a call waiting to rejoin tries now instead of after its delay
+      call.networkBack();
+      if (AppState.currentState !== "active" && mayCloseInBackground(callStore.get().status)) return;
       if (!client.configured()) {
         attempt.current = 0;
         retryConfig();

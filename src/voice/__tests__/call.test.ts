@@ -330,4 +330,80 @@ describe("call controller", () => {
     expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "t2", { autoSubscribe: true });
     expect(callStore.get().channelId).toBe("ch2");
   });
+
+  it("lets the room, the audio session and the timers go when the call drops", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const room = FakeRoom.last!;
+    AudioSession.stopAudioSession.mockClear();
+    room.emit("Disconnected", 1);
+    expect(callStore.get().status).toBe("disconnected");
+    expect(callStore.get().canRejoin).toBe(true);
+    expect(AudioSession.stopAudioSession).toHaveBeenCalled();
+    expect(room.listenerCount("Disconnected")).toBe(0);
+    // Rejoin still knows the room
+    call.rejoin();
+    for (let i = 0; i < 20 && callStore.get().status !== "connected"; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("connected");
+    expect(FakeRoom.last).not.toBe(room);
+  });
+
+  it("keeps a push-to-talk microphone closed when undeafening", async () => {
+    const { secureStorage } = jest.requireMock("@/lib/secureStorage") as { secureStorage: { get: jest.Mock } };
+    secureStorage.get.mockResolvedValueOnce(JSON.stringify({ pushToTalk: true }));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(callStore.get().pushToTalk).toBe(true);
+    await call.toggleDeafen();
+    await call.toggleMute();
+    expect(callStore.get().deafen).toBe(false);
+    expect(callStore.get().micOn).toBe(false);
+    await call.holdToTalk(true);
+    expect(callStore.get().micOn).toBe(true);
+    await call.holdToTalk(false);
+  });
+
+  it("makes one room for two quick taps on a room maker", async () => {
+    let made: (value: unknown) => void = () => undefined;
+    client.api.post.mockImplementationOnce(() => new Promise((resolve) => (made = resolve)) as never);
+    (client.channels as unknown as { getOrCreate: () => unknown }).getOrCreate = () => fakeChannel("VoiceChannel", { id: "room2" });
+    const maker = fakeChannel("VoiceChannel");
+    const first = call.join(maker as never, { roomMaker: true });
+    await call.join(maker as never, { roomMaker: true });
+    made({ _id: "room2" });
+    await first;
+    expect((client.api.post.mock.calls as unknown as string[][]).filter(([path]) => path === "/channels/ch1/rooms")).toHaveLength(1);
+  });
+
+  it("stops waiting to rejoin when the call is left, and rejoins at once when the network is back", async () => {
+    const channel = fakeChannel("VoiceChannel");
+    await call.join(channel as never);
+    const old = FakeRoom.last!;
+    // the first rejoin fails: the controller waits before the next
+    client.api.post.mockRejectedValueOnce(new TypeError("Network request failed") as never);
+    old.emit("Reconnecting");
+    for (let i = 0; i < 20 && client.api.post.mock.calls.length === 0; i++) await new Promise((r) => setImmediate(r));
+    for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("reconnecting");
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok3" } as never);
+    call.networkBack();
+    for (let i = 0; i < 30 && callStore.get().status !== "connected"; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("connected");
+
+    // waiting again, then Leave: back to idle for good
+    client.api.post.mockRejectedValueOnce(new TypeError("Network request failed") as never);
+    FakeRoom.last!.emit("Reconnecting");
+    for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r));
+    call.leave();
+    for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("idle");
+    expect(callStore.get().channelId).toBeUndefined();
+  });
+
+  it("gives back the microphone choice after a call it was refused for", async () => {
+    const audio = jest.requireMock("expo-audio") as { requestRecordingPermissionsAsync: jest.Mock };
+    audio.requestRecordingPermissionsAsync.mockRejectedValueOnce(new Error("no microphone"));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(callStore.get().micOn).toBe(false);
+    call.leave();
+    expect(callStore.get().micOn).toBe(true);
+  });
 });
