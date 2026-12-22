@@ -53,7 +53,9 @@ export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", 
   const filled = tone !== "plain";
   const drawn = box ?? (filled && tone !== "overlay" ? 36 : 44);
   // always a rounded square: an icon never sits on a round disc (design rules)
-  const corner = filled ? radius.card : radius.sm;
+  // a small filled box (28 px over a picture) with the card corner would read as a
+  // disc: Maher's rule is no icon in a circle, so it stays a rounded square
+  const corner = filled ? (drawn <= 32 ? radius.md - 2 : radius.card) : radius.sm;
   const fill = (pressed: boolean, hovered: boolean) => {
     // over a picture the scrim stays (the icon lights up instead)
     if (active && tone !== "overlay") return palette.navSelected;
