@@ -118,7 +118,31 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "ar",
+              "de",
+              "fr",
+              "es",
+              "ru",
+              "zh-Hans"
+            ],
+            "android": [
+              "en",
+              "ar",
+              "de",
+              "fr",
+              "es",
+              "ru",
+              "zh-Hans"
+            ]
+          }
+        }
+      ],
       [
         "expo-font",
         {
@@ -155,7 +179,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Zrzur opens your photo library so you can choose photos and videos to share in chats.",
-          "cameraPermission": "Zrzur uses the camera to take photos for your chats and for video calls.",
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
@@ -188,7 +212,7 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Zrzur uses the camera to take photos for your chats and for video calls.",
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
@@ -240,6 +264,15 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "locales": {
+      "en": "./locales/ios/en.json",
+      "ar": "./locales/ios/ar.json",
+      "de": "./locales/ios/de.json",
+      "fr": "./locales/ios/fr.json",
+      "es": "./locales/ios/es.json",
+      "ru": "./locales/ios/ru.json",
+      "zh-Hans": "./locales/ios/zh-Hans.json"
     }
   }
 }

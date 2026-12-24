@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Zrzur",
+  "NSCameraUsageDescription": "Zrzur usa la cámara para hacer fotos para tus chats, para videollamadas y para escanear el código que inicia tu sesión en un ordenador.",
+  "NSMicrophoneUsageDescription": "Zrzur usa el micrófono para mensajes de voz y llamadas.",
+  "NSPhotoLibraryUsageDescription": "Zrzur abre tu fototeca para que elijas las fotos y vídeos que quieres compartir en los chats.",
+  "NSPhotoLibraryAddUsageDescription": "Zrzur guarda en tu fototeca las fotos y vídeos que eliges."
+}

@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Zrzur",
+  "NSCameraUsageDescription": "يستخدم زرزور الكاميرا لالتقاط الصور لمحادثاتك، وللمكالمات المرئية، ولمسح الرمز الذي يسجّل دخولك على الحاسوب.",
+  "NSMicrophoneUsageDescription": "يستخدم زرزور الميكروفون للرسائل الصوتية والمكالمات.",
+  "NSPhotoLibraryUsageDescription": "يفتح زرزور مكتبة صورك لتختار الصور ومقاطع الفيديو التي تشاركها في المحادثات.",
+  "NSPhotoLibraryAddUsageDescription": "يحفظ زرزور الصور ومقاطع الفيديو التي تختارها في مكتبة صورك."
+}
