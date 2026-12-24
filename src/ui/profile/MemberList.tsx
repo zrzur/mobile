@@ -267,6 +267,9 @@ function BoxPart({ boxed, first, last, children }: { boxed: boolean; first: bool
         borderBottomStartRadius: last ? radius.box : 0,
         borderBottomEndRadius: last ? radius.box : 0,
         paddingBottom: last ? 8 : 0,
+        // each part reaches 1 px under the one above: rounding at 2.625 density left page-coloured seams between rows
+        marginTop: first ? 0 : -1,
+        paddingTop: first ? 0 : 1,
         overflow: "hidden",
       }}
     >

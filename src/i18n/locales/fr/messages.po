@@ -1914,7 +1914,7 @@ msgstr "Lac alpin"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Already a Bug Hunter, with at least 10 confirmed reports or one verified serious security vulnerability; the reviewer sets the severity."
-msgstr "Être déjà Bug Hunter, avec au moins 10 rapports confirmés ou une faille de sécurité grave vérifiée ; le relecteur fixe la gravité."
+msgstr "Être déjà Chasseur de bugs, avec au moins 10 rapports confirmés ou une faille de sécurité grave vérifiée ; le relecteur fixe la gravité."
 
 #: src/auth/errorText.ts
 msgid "Already friends with this user."
@@ -2782,7 +2782,7 @@ msgstr "Bloque des mots, le spam de mentions, les liens de nouveaux membres ou l
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked"
-msgstr "Bloqué"
+msgstr "Bloqués"
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked people can't message you or send requests."
@@ -2939,15 +2939,15 @@ msgstr "Bug"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Bug Hunter"
-msgstr "Bug Hunter"
+msgstr "Chasseur de bugs"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Bug Hunter comes with your first verified report. Security reports stay private and never appear on your profile."
-msgstr "Bug Hunter arrive avec ton premier signalement vérifié. Les signalements de sécurité restent privés et n'apparaissent jamais sur ton profil."
+msgstr "Le badge Chasseur de bugs arrive avec ton premier signalement vérifié. Les signalements de sécurité restent privés et n'apparaissent jamais sur ton profil."
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Bug reports"
-msgstr "Rapports de bugs"
+msgstr "Signalements de bugs"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Build the server"
@@ -8297,7 +8297,7 @@ msgstr "Rejoindre avec le micro activé"
 #: src/ui/settings/server/Insights.tsx
 msgctxt "server insights"
 msgid "Joined"
-msgstr "A rejoint"
+msgstr "Arrivées"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Joined Zrzur in its first days."
@@ -9505,7 +9505,7 @@ msgstr "Membre depuis"
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Member since {0}"
-msgstr "Membre depuis {0}"
+msgstr "Membre depuis le {0}"
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/discover/[id].tsx
@@ -9562,7 +9562,7 @@ msgstr "Les membres voient une entrée « Ouvrir un ticket » dans le menu du se
 
 #: src/ui/settings/server/Wings.tsx
 msgid "Members give the server Wings. More Wings unlock higher levels and their perks for everyone."
-msgstr "Les membres offrent des Plumes au serveur. Plus il y a d’Plumes, plus les niveaux supérieurs et leurs avantages se débloquent pour tout le monde."
+msgstr "Les membres offrent des Plumes au serveur. Plus il y a de Plumes, plus les niveaux supérieurs et leurs avantages se débloquent pour tout le monde."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Members joining, leaving and changing roles"
@@ -9646,7 +9646,7 @@ msgstr "Mentionner des rôles spécifiques"
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/permissions.ts
 msgid "Mentions"
-msgstr "Mentionne"
+msgstr "Mentions"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -10862,7 +10862,7 @@ msgstr "Pas encore de webhooks."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "No Wings yet"
-msgstr "Pas encore d’Plumes"
+msgstr "Pas encore de Plumes"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Nobody"
@@ -10978,7 +10978,7 @@ msgstr "Pas dans le programme"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Not linked"
-msgstr "Non associé"
+msgstr "Non lié"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Not listed."
@@ -11138,7 +11138,7 @@ msgstr "Rien : le partage est désactivé."
 
 #: src/ui/settings/user/Notices.tsx
 msgid "Notices"
-msgstr "Mentions"
+msgstr "Mentions légales"
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/notifications.tsx
@@ -11157,7 +11157,7 @@ msgstr "Notifier les membres pour"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Now: {levelName}. Raise it during a raid."
-msgstr "Actuellement : {levelName}. Augmente-le pendant un raid."
+msgstr "Actuellement : {levelName}. Augmente-la pendant un raid."
 
 #. placeholder {0}: i + 1
 #. placeholder {0}: mine.position
@@ -21130,7 +21130,7 @@ msgstr "Zrzur Shield : tu n'as jamais parlé avec cette personne"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Zrzur since {since}"
-msgstr "Sur Zrzur depuis {since}"
+msgstr "Sur Zrzur depuis le {since}"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Zrzur Staff"

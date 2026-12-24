@@ -697,7 +697,7 @@ msgstr "<0/> hat dich in <1/> erwähnt"
 
 #: src/chat/SystemLine.tsx
 msgid "<0/> pinned <1/>"
-msgstr "<0/> hat <1/> angepinnt"
+msgstr "<0/> hat <1/> angeheftet"
 
 #: src/app/(app)/notifications.tsx
 msgid "<0/> sent you a friend request."
@@ -4402,7 +4402,7 @@ msgstr "Verbindung verloren. Verbindung wird wiederhergestellt…"
 #: src/ui/settings/user/Profile.tsx
 #: src/ui/settings/userSections.ts
 msgid "Connections"
-msgstr "Verknüpfungen"
+msgstr "Verbindungen"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Consistency: the channel rests on one viral upload rather than regular work."
@@ -5034,7 +5034,7 @@ msgstr "Aktive Tage: {value} von {needed}"
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Days in your time ({time_zone}). Updated every hour."
-msgstr "Tage in deiner Zeit ({time_zone}). Wird stündlich aktualisiert."
+msgstr "Tage in deiner Zeitzone ({time_zone}). Wird stündlich aktualisiert."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Days since the bot was made: {value} of {needed}"
@@ -9039,7 +9039,7 @@ msgstr "Thread sperren"
 #: src/ui/settings/server/Joining.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Locked"
-msgstr "Gesperrt"
+msgstr "Geschlossen"
 
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
@@ -9690,7 +9690,7 @@ msgstr "Nachricht"
 #: src/ui/threads/ThreadScreen.tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "Message {0}"
-msgstr "{0} schreiben"
+msgstr "Nachricht an {0}"
 
 #: src/ui/profile/ProfileView.tsx
 msgid "Message @{name}"
@@ -9795,7 +9795,7 @@ msgstr "Nachrichten, Bilder, GIFs und Links"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Messages, members, bots, emoji, files and pins. Forum, announcement and stage channels are not in a template."
-msgstr "Nachrichten, Mitglieder, Bots, Emojis, Dateien und angepinnte Nachrichten. Forum-, Ankündigungs- und Bühnenkanäle sind nicht in einer Vorlage."
+msgstr "Nachrichten, Mitglieder, Bots, Emojis, Dateien und angeheftete Nachrichten. Forum-, Ankündigungs- und Bühnenkanäle sind nicht in einer Vorlage."
 
 #: src/ui/settings/permissions.ts
 msgid "Messaging"
@@ -10735,7 +10735,7 @@ msgstr "Noch keine Bilder oder Videos"
 
 #: src/ui/search/PinsList.tsx
 msgid "No pinned messages yet"
-msgstr "Noch keine angepinnten Nachrichten"
+msgstr "Noch keine angehefteten Nachrichten"
 
 #: src/ui/events/EventEditor.tsx
 msgid "No plan. Drop in and talk."
@@ -11157,7 +11157,7 @@ msgstr "Mitglieder benachrichtigen bei"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Now: {levelName}. Raise it during a raid."
-msgstr "Jetzt: {levelName}. Erhöhe es bei einem Raid."
+msgstr "Jetzt: {levelName}. Erhöhe sie bei einem Raid."
 
 #. placeholder {0}: i + 1
 #. placeholder {0}: mine.position
@@ -17589,7 +17589,7 @@ msgstr "Diese Liste konnte nicht geladen werden"
 
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
-msgstr "Diese Nachricht ist bereits angepinnt."
+msgstr "Diese Nachricht ist bereits angeheftet."
 
 #: src/auth/errorText.ts
 msgid "This message is empty and has not been sent."
@@ -19229,7 +19229,7 @@ msgstr "Deine verbundenen Apps konnten nicht geladen werden."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "We could not load your connections."
-msgstr "Deine Verknüpfungen konnten nicht geladen werden."
+msgstr "Deine Verbindungen konnten nicht geladen werden."
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "We could not load your sessions."
@@ -19615,7 +19615,7 @@ msgstr "Wird ein Antrag abgelehnt, erfährst du den Grund und kannst innerhalb v
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "When an organiser invites you to an event."
-msgstr "Wenn dich jemand aus der Organisation zu einem Event einlädt."
+msgstr "Wenn dich ein Organisator zu einem Event einlädt."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "When it matches"
@@ -20845,7 +20845,7 @@ msgstr "Deine PSN-Online-ID, damit Freunde dich hinzufügen können."
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Your public Steam game, also without the desktop app. Link Steam in Connections first."
-msgstr "Dein öffentliches Steam-Spiel, auch ohne Desktop-App. Verknüpfe Steam zuerst unter Verknüpfungen."
+msgstr "Dein öffentliches Steam-Spiel, auch ohne Desktop-App. Verknüpfe Steam zuerst unter Verbindungen."
 
 #: src/ui/settings/user/storeIap.ts
 msgid "Your purchases are back."

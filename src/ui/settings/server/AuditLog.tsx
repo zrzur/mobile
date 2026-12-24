@@ -80,8 +80,10 @@ function EntryRow({ entry, first, names, users, avatarOf }: { entry: Entry; firs
       accessibilityState={{ expanded: keys.length ? open : undefined, disabled: !keys.length }}
       disabled={!keys.length}
       onPress={() => setOpen(!open)}
-      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
     >
+      {/* the divider inset 16 like every box of rows */}
+      {!first ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
         <Avatar url={avatarOf(actor)} name={names.user(entry.user)} size={28} />
         <View style={{ flex: 1, gap: 2 }}>

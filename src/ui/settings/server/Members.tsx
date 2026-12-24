@@ -46,7 +46,9 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
   }));
   if (!f) return null;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4 }}>
+      {/* the divider inset 16 like every box of rows */}
+      {!first ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Avatar url={f.avatar} name={f.name} size={36} />
         <View style={{ flex: 1 }}>

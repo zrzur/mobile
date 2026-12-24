@@ -24,6 +24,7 @@ import { NavRow, Pill } from "./userParts";
 import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { radius } from "@/theme/tokens";
+import { standingLabelsFit } from "./standingLabels";
 
 type Picked = { uri: string; name: string; type: string };
 type Bug = { _id: string; kind: string; title: string; status: string; reviewer_note?: string | null; created_at: number };
@@ -555,8 +556,10 @@ function ReportsTab() {
     </View>
   );
   const current = standing.data;
-  // a narrow phone: five labels broke mid-word (German, Russian); the bars alone, the chosen name follows in bold
-  const stepLabels = useWindowDimensions().width >= 380;
+  // the five labels only when each word fits its column (German "Eingeschränkt" broke mid-word at 412 dp);
+  // otherwise the bars alone, the chosen name follows in bold. Columns: screen less page and card padding, 5 bars.
+  const screenWidth = useWindowDimensions().width;
+  const stepLabels = standingLabelsFit(STANDING_LEVELS.map((level) => labels.standing[level].name), (screenWidth - 64 - 16) / 5);
   const levelIndex = current ? STANDING_LEVELS.indexOf(current.level) : -1;
 
   return (

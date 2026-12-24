@@ -42,7 +42,7 @@ export default function QrScanner() {
 
   const header = (
     <ScreenHeader back modal>
-      <AText variant="heading" weight="bold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
+      <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} accessibilityRole="header" style={{ flex: 1 }}>
         {t`Sign in on a computer`}
       </AText>
     </ScreenHeader>
