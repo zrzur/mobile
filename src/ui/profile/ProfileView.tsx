@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
 
 import { useWide } from "@/ui/app/useWide";
-import { inputDirStyle } from "@/ui/kit/bidi";
+import { inputDirStyle, isolateWithin } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
 import { useFields } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
@@ -405,7 +405,7 @@ export function MessageBox({ user, name, onLeave }: { user: User; name: string; 
       setBusy(false);
     }
   };
-  const placeholder = t`Message @${name}`;
+  const placeholder = isolateWithin(t`Message @${name}`, `@${name}`);
   const ready = !!value.trim() && !busy;
   return (
     <View style={{ gap: 4 }}>

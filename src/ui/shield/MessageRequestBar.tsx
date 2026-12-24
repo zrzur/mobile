@@ -17,6 +17,7 @@ import { openExternal } from "@/ui/kit/openLink";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 
 import { acceptRequest, useUnder18 } from "./store";
+import { isolateWithin } from "@/ui/kit/bidi";
 
 /** Where Zrzur Shield's safety tips are (the Community Guidelines) */
 export const SAFETY_TIPS_URL = "https://zrzur.com/legal/community-guidelines";
@@ -48,7 +49,8 @@ export function MessageRequestBanner({
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const title = minor ? t`Zrzur Shield: you haven't talked with this person before` : t`Zrzur Shield: message request`;
+  // the product name isolated, so an Arabic heading reads from the right though it starts with Latin letters
+  const title = isolateWithin(minor ? t`Zrzur Shield: you haven't talked with this person before` : t`Zrzur Shield: message request`, "Zrzur Shield");
   const text = minor
     ? t`Be careful with links and never share personal information or photos.`
     : t`You and ${name} aren't friends. Accept to move this conversation to your direct messages.`;
