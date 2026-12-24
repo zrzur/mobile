@@ -145,6 +145,11 @@ msgstr "{0, plural, one {# Person hat dieses Design benutzt.} other {# Personen 
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# Person} other {# Personen}}"
 
+#. placeholder {0}: questionCount(form.form)
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "{0, plural, one {# question} other {# questions}}"
+msgstr "{0, plural, one {# Frage} other {# Fragen}}"
+
 #. placeholder {0}: connection.public_repos
 #: src/ui/profile/ProfileSections.tsx
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -919,6 +924,10 @@ msgstr "Ein Kanal folgt den Berechtigungen der Kategorie, bis du Berechtigungen 
 msgid "A channel you can't see"
 msgstr "Ein Kanal, den du nicht sehen kannst"
 
+#: src/ui/applications/parts.tsx
+msgid "A choice of question {n} is empty."
+msgstr "Eine Option von Frage {n} ist leer."
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "A clear and accurate description, at least one working feature, a privacy policy if it handles user data, and permissions that fit what it does."
 msgstr "Eine klare und zutreffende Beschreibung, mindestens eine funktionierende Funktion, eine Datenschutzerklärung bei Nutzerdaten und Berechtigungen, die zur Aufgabe passen."
@@ -988,6 +997,10 @@ msgstr "Ein GIF oder animiertes WebP wird abgespielt."
 msgid "A gift from {giver}"
 msgstr "Ein Geschenk von {giver}"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "A line of text. Change it on the web; it stays as it is when you save here."
+msgstr "Eine Textzeile. Ändere sie im Web; beim Speichern hier bleibt sie, wie sie ist."
+
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "A meaningful, verified technical contribution to Zrzur itself, or an approved official development role."
 msgstr "Ein bedeutender, geprüfter technischer Beitrag zu Zrzur selbst oder eine genehmigte offizielle Entwicklerrolle."
@@ -1047,6 +1060,10 @@ msgstr "Eine Person im Team sucht den Code auf deinem Kanal, nachdem du die Bewe
 #: src/ui/settings/user/Connections.tsx
 msgid "A preview: nothing shows on your profile until you turn it on. Untick any game you want to keep to yourself."
 msgstr "Eine Vorschau: In deinem Profil erscheint nichts, bis du es einschaltest. Entferne den Haken bei Spielen, die du für dich behalten willst."
+
+#: src/ui/applications/ApplySheet.tsx
+msgid "A preview: this is how people see the form when they apply. Nothing is sent."
+msgstr "Eine Vorschau: So sehen Leute das Formular, wenn sie sich bewerben. Es wird nichts gesendet."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "A private channel"
@@ -1216,6 +1233,7 @@ msgstr "Akzentfarbe"
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
@@ -1246,9 +1264,19 @@ msgstr "Regeln akzeptieren"
 msgid "Accept the server rules to start writing here."
 msgstr "Akzeptiere die Serverregeln, um hier zu schreiben."
 
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Accept this application?"
+msgstr "Diese Bewerbung annehmen?"
+
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept with video"
 msgstr "Mit Video annehmen"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/parts.tsx
+msgctxt "application status"
+msgid "Accepted"
+msgstr "Angenommen"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Accepted into the closed beta and following its rules and confidentiality."
@@ -1265,6 +1293,15 @@ msgstr "Zugang"
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Access was not revoked."
 msgstr "Der Zugriff wurde nicht widerrufen."
+
+#. placeholder {0}: daysBetween(created, now)
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Account {0, plural, one {# day old} other {# days old}}"
+msgstr "Konto {0, plural, one {# Tag alt} other {# Tage alt}}"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Account age (days)"
+msgstr "Kontoalter (Tage)"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Account banned"
@@ -1289,6 +1326,11 @@ msgstr "Kontostatus"
 #: src/ui/settings/user/Feedback.tsx
 msgid "Account suspended"
 msgstr "Konto vorübergehend gesperrt"
+
+#. placeholder {0}: req.min_account_age_days
+#: src/ui/applications/ApplySheet.tsx
+msgid "Accounts at least {0, plural, one {# day old} other {# days old}}"
+msgstr "Konten, die mindestens {0, plural, one {# Tag} other {# Tage}} alt sind"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Achievements"
@@ -1394,6 +1436,10 @@ msgstr "Hier einen Kanal hinzufügen"
 msgid "Add a channel link"
 msgstr "Kanallink hinzufügen"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Add a choice"
+msgstr "Option hinzufügen"
+
 #: src/ui/settings/user/profile-look.tsx
 msgid "Add a colour"
 msgstr "Farbe hinzufügen"
@@ -1420,6 +1466,7 @@ msgstr "Art hinzufügen"
 msgid "Add a new friend"
 msgstr "Einen neuen Freund hinzufügen"
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/profile/ProfileSections.tsx
 msgid "Add a note"
 msgstr "Notiz hinzufügen"
@@ -1432,6 +1479,7 @@ msgstr "Notiz hinzufügen (optional)"
 msgid "Add a profile picture"
 msgstr "Profilbild hinzufügen"
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Add a question"
 msgstr "Frage hinzufügen"
@@ -1476,6 +1524,10 @@ msgstr "Sticker des Servers hinzufügen und entfernen"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Add answer"
 msgstr "Antwort hinzufügen"
+
+#: src/ui/applications/parts.tsx
+msgid "Add at least one question."
+msgstr "Füge mindestens eine Frage hinzu."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Add at least one word or phrase."
@@ -1544,6 +1596,10 @@ msgstr "Geburtsmonat und -jahr angeben"
 #: src/ui/settings/overrides.ts
 msgid "Add new members to the group"
 msgstr "Neue Mitglieder zur Gruppe hinzufügen"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Add note"
+msgstr "Notiz hinzufügen"
 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Add one so members can sort posts."
@@ -1725,6 +1781,11 @@ msgstr "Nach"
 msgid "After a refusal, a new application has to wait."
 msgstr "Nach einer Ablehnung muss eine neue Bewerbung warten."
 
+#. placeholder {0}: form.cooldown_days
+#: src/ui/applications/ApplySheet.tsx
+msgid "After a refusal, you can apply again after {0, plural, one {# day} other {# days}}"
+msgstr "Nach einer Ablehnung kannst du dich nach {0, plural, one {# Tag} other {# Tagen}} erneut bewerben"
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "After approval the bot shows a check in its Bot label. It ends if the bot changes hands, is suspended or is deleted."
 msgstr "Danach zeigt der Bot ein Häkchen im Bot-Label. Es endet, wenn der Bot den Besitzer wechselt, gesperrt oder gelöscht wird."
@@ -1773,6 +1834,11 @@ msgstr "Hinweise"
 msgid "All"
 msgstr "Alle"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgctxt "applications"
+msgid "All"
+msgstr "Alle"
+
 #: src/ui/events/EventsScreen.tsx
 #: src/ui/events/MyEventsScreen.tsx
 msgctxt "event places"
@@ -1808,6 +1874,10 @@ msgstr "Alle Befehle"
 #: src/ui/home/HomePage.tsx
 msgid "All designs"
 msgstr "Alle Designs"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "All forms"
+msgstr "Alle Formulare"
 
 #: src/app/(app)/friends.tsx
 msgid "All friends"
@@ -2085,6 +2155,7 @@ msgstr "Beantwortet von (keine: die Rollen oben)"
 
 #: src/chat/rich/PollCreateSheet.tsx
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
@@ -2190,15 +2261,48 @@ msgstr "Ein Einspruch hebt allein nichts auf. Ein Mensch sieht sich die Entschei
 msgid "Appearance"
 msgstr "Erscheinungsbild"
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Application"
 msgstr "Anwendung"
 
+#: src/ui/applications/ApplySheet.tsx
+msgid "Application sent. You'll hear back here."
+msgstr "Bewerbung gesendet. Du erhältst hier eine Antwort."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/settings/server/Applications.tsx
+msgid "Applications"
+msgstr "Bewerbungen"
+
+#: src/ui/settings/server/Applications.tsx
+msgctxt "server-settings"
+msgid "Applications"
+msgstr "Bewerbungen"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Applications are not available on this Zrzur server."
+msgstr "Bewerbungen sind auf diesem Zrzur-Server nicht verfügbar."
+
+#: src/auth/errorText.ts
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Applications are off in this server."
+msgstr "Bewerbungen sind auf diesem Server ausgeschaltet."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/ApplyHost.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/settings/user/profile-look.tsx
 msgid "Apply"
 msgstr "Anwenden"
+
+#: src/chat/interactions/MessageComponents.tsx
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/MenuRows.tsx
+msgctxt "applications"
+msgid "Apply"
+msgstr "Bewerben"
 
 #. placeholder {0}: words.date(a.reapply_after)
 #: src/ui/settings/programs/ApplicationsSection.tsx
@@ -2874,6 +2978,10 @@ msgstr "Bots und der Inhaber werden nicht geprüft."
 msgid "Bots and webhooks."
 msgstr "Bots und Webhooks."
 
+#: src/auth/errorText.ts
+msgid "Bots can't apply."
+msgstr "Bots können sich nicht bewerben."
+
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Bots never count as members, and bot accounts cannot hold profile badges."
 msgstr "Bots zählen nie als Mitglieder, und Bot-Konten tragen keine Profilabzeichen."
@@ -2985,6 +3093,10 @@ msgstr "Beschäftigt"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Butterflies"
 msgstr "Schmetterlinge"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Button label (optional)"
+msgstr "Beschriftung des Buttons (optional)"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Buttons"
@@ -3644,6 +3756,10 @@ msgstr "Erneut prüfen"
 msgid "Check and apply"
 msgstr "Prüfen und bewerben"
 
+#: src/ui/applications/parts.tsx
+msgid "Check box"
+msgstr "Kontrollkästchen"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Check now"
 msgstr "Jetzt prüfen"
@@ -3711,6 +3827,11 @@ msgstr "Kirschzweig"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cherry petals"
 msgstr "Kirschblätter"
+
+#. placeholder {0}: i + 1
+#: src/ui/applications/FormEditor.tsx
+msgid "Choice {0}"
+msgstr "Option {0}"
 
 #: src/chat/interactions/CommandBar.tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -3788,6 +3909,10 @@ msgstr "Wähle mindestens eine Person zum Einladen."
 #: src/ui/events/EventEditor.tsx
 msgid "Choose at least one role that sees this event."
 msgstr "Wähle mindestens eine Rolle, die dieses Event sieht."
+
+#: src/auth/errorText.ts
+msgid "Choose at most 10 reviewer roles."
+msgstr "Wähle höchstens 10 Prüfer-Rollen."
 
 #: src/ui/settings/user/profile-look.tsx
 msgid "Choose colour"
@@ -3994,6 +4119,10 @@ msgstr "Schließen"
 msgid "Close conversation with {recipient}?"
 msgstr "Unterhaltung mit {recipient} schließen?"
 
+#: src/chat/interactions/InteractionModal.tsx
+msgid "Close preview"
+msgstr "Vorschau schließen"
+
 #: src/ui/settings/server/assistantWords.ts
 msgid "Close quiet tickets after this many hours (0 is off)"
 msgstr "Ruhige Tickets nach so vielen Stunden schließen (0 ist aus)"
@@ -4023,6 +4152,11 @@ msgstr "Ticket schließen"
 #: src/ui/settings/server/Tickets.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/Support.tsx
+msgid "Closed"
+msgstr "Geschlossen"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgctxt "application form"
 msgid "Closed"
 msgstr "Geschlossen"
 
@@ -4690,6 +4824,10 @@ msgstr "Nachrichten konnten nicht geladen werden."
 msgid "Couldn't load stickers"
 msgstr "Sticker konnten nicht geladen werden"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Couldn't load the applications."
+msgstr "Die Bewerbungen konnten nicht geladen werden."
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Couldn't load the bots."
 msgstr "Die Bots konnten nicht geladen werden."
@@ -5223,6 +5361,10 @@ msgstr "Emoji löschen"
 msgid "Delete folder"
 msgstr "Ordner löschen"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Delete form"
+msgstr "Formular löschen"
+
 #: src/ui/settings/server/Members.tsx
 msgid "Delete invite"
 msgstr "Einladung löschen"
@@ -5276,6 +5418,10 @@ msgstr "Dieses Event und seine Antworten endgültig löschen?"
 #: src/ui/server/RailFolders.tsx
 msgid "Delete this folder?"
 msgstr "Diesen Ordner löschen?"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Delete this form?"
+msgstr "Dieses Formular löschen?"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Delete this invite?"
@@ -5375,6 +5521,7 @@ msgstr "Beschreibe, was passiert ist. Füge keine privaten Informationen ein, di
 msgid "Describe your livestream schedule in at most 500 characters."
 msgstr "Beschreibe deinen Livestream-Plan in höchstens 500 Zeichen."
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Overview.tsx
@@ -5822,6 +5969,7 @@ msgstr "Edelweißkranz"
 msgid "Edge"
 msgstr "Kontur"
 
+#: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/settings/server/Webhooks.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Edit"
@@ -5864,6 +6012,10 @@ msgstr "Event bearbeiten"
 #: src/ui/server/RailFolders.tsx
 msgid "Edit folder"
 msgstr "Ordner bearbeiten"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Edit form"
+msgstr "Formular bearbeiten"
 
 #: src/ui/settings/overrides.ts
 msgid "Edit group name and description"
@@ -6820,6 +6972,19 @@ msgstr "Passwort vergessen?"
 msgid "Formally appointed to platform-level moderation, after accepting the moderation rules and the team's conduct requirements."
 msgstr "Offiziell für die Moderation auf Plattformebene ernannt, nach Bestätigung der Moderationsregeln und der Verhaltensanforderungen des Teams."
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgctxt "applications"
+msgid "Forms"
+msgstr "Formulare"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Forms on this server ask up to {maxQuestions} questions. Level 3 servers ask more."
+msgstr "Formulare auf diesem Server stellen bis zu {maxQuestions} Fragen. Server ab Level 3 stellen mehr."
+
+#: src/ui/settings/server/Applications.tsx
+msgid "Forms people fill in to apply: staff, a team, verification."
+msgstr "Formulare, die man für eine Bewerbung ausfüllt: Staff, ein Team, Verifizierung."
+
 #: src/chat/format/MathBlock.tsx
 msgid "Formula: {fallback}"
 msgstr "Formel: {fallback}"
@@ -6972,6 +7137,10 @@ msgstr "Von {name}"
 #: src/ui/settings/server/Wings.tsx
 msgid "From {supercharges} Wings"
 msgstr "Ab {supercharges} Federn"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "From 0 to 90. 0: they can apply again at once."
+msgstr "Von 0 bis 90. 0: sofort wieder bewerben möglich."
 
 #: src/ui/search/SearchFilters.tsx
 msgid "From a member"
@@ -7250,6 +7419,10 @@ msgstr "Plus verschenken"
 #: src/voice/ui/StagePanel.tsx
 msgid "Give the floor"
 msgstr "Das Wort geben"
+
+#: src/ui/applications/parts.tsx
+msgid "Give the form a title."
+msgstr "Gib dem Formular einen Titel."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Give the rule a name."
@@ -7716,6 +7889,10 @@ msgstr "Hoch"
 #: src/ui/settings/user/Appearance.tsx
 msgid "High Contrast"
 msgstr "Hoher Kontrast"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Hint (optional)"
+msgstr "Hinweis (optional)"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Historical"
@@ -8207,6 +8384,10 @@ msgstr "Sie ist abgelaufen oder wurde entfernt. Bitte die Organisatoren um eine 
 msgid "It was deleted, or you can no longer see it."
 msgstr "Sie wurde gelöscht, oder du kannst sie nicht mehr sehen."
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Its applications are deleted with it. This can't be undone."
+msgstr "Seine Bewerbungen werden mitgelöscht. Das kann nicht rückgängig gemacht werden."
+
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/server/Channels.tsx
@@ -8687,6 +8868,7 @@ msgstr "Buchstaben, Zahlen und einzelne Bindestriche. 3–32 Zeichen."
 msgid "Level"
 msgstr "Stufe"
 
+#: src/ui/server/LevelLock.tsx
 #: src/ui/settings/server/Wings.tsx
 msgid "Level {level}"
 msgstr "Stufe {level}"
@@ -9041,6 +9223,7 @@ msgstr "Thread sperren"
 msgid "Locked"
 msgstr "Geschlossen"
 
+#: src/ui/settings/server/Applications.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/TicketRules.tsx
@@ -9090,6 +9273,10 @@ msgstr "Aus anderen Sitzungen abmelden"
 #: src/ui/settings/server/assistantWords.ts
 msgid "Logs"
 msgstr "Protokolle"
+
+#: src/ui/applications/parts.tsx
+msgid "Long answer"
+msgstr "Lange Antwort"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Look"
@@ -9198,6 +9385,10 @@ msgstr "Madschlis-Abend"
 msgid "Make {channelName} follow the category"
 msgstr "{channelName} der Kategorie folgen lassen"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Make a form for staff, a team or verification. Members apply with it, and your reviewers decide."
+msgstr "Erstelle ein Formular für Staff, ein Team oder Verifizierung. Mitglieder bewerben sich damit, und deine Prüfer entscheiden."
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Make a new address?"
 msgstr "Neue Adresse erstellen?"
@@ -9268,6 +9459,10 @@ msgstr "Personalisierung verwalten"
 msgid "Manage events"
 msgstr "Events verwalten"
 
+#: src/ui/settings/server/Applications.tsx
+msgid "Manage forms"
+msgstr "Formulare verwalten"
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 msgid "Manage join requests"
@@ -9304,6 +9499,7 @@ msgstr "Rollen verwalten"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
+#: src/ui/settings/server/Applications.tsx
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/Overview.tsx
@@ -9469,6 +9665,15 @@ msgstr "Mitglied gesperrt"
 msgid "Member count"
 msgstr "Mitgliederzahl"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Member for (days)"
+msgstr "Mitglied seit (Tage)"
+
+#. placeholder {0}: daysBetween(joined, now)
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Member for {0, plural, one {# day} other {# days}}"
+msgstr "Mitglied seit {0, plural, one {# Tag} other {# Tagen}}"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Member joined"
 msgstr "Mitglied beigetreten"
@@ -9556,6 +9761,15 @@ msgstr "Mitglieder können alle {0} eine Nachricht senden."
 msgid "Members couldn't be loaded"
 msgstr "Mitglieder konnten nicht geladen werden"
 
+#. placeholder {0}: req.min_member_days
+#: src/ui/applications/ApplySheet.tsx
+msgid "Members for at least {0, plural, one {# day} other {# days}}"
+msgstr "Mitglieder seit mindestens {0, plural, one {# Tag} other {# Tagen}}"
+
+#: src/ui/settings/server/Applications.tsx
+msgid "Members get an \"Apply\" entry in the server's menu when a form is open."
+msgstr "Mitglieder sehen im Servermenü den Eintrag „Bewerben“, wenn ein Formular offen ist."
+
 #: src/ui/settings/server/Tickets.tsx
 msgid "Members get an \"Open a ticket\" entry in the server's menu."
 msgstr "Mitglieder bekommen im Servermenü den Eintrag „Ticket öffnen“."
@@ -9587,6 +9801,11 @@ msgstr "Mitglieder wählen bis zu fünf Tags pro Beitrag, und alle können Beitr
 #: src/ui/server/LinkedRoles.tsx
 msgid "Members take this role themselves once they link an account on this service, and lose it when they unlink. Only for roles without moderator permissions."
 msgstr "Mitglieder nehmen sich diese Rolle selbst, sobald sie ein Konto bei diesem Dienst verknüpfen, und verlieren sie, wenn sie die Verknüpfung lösen. Nur für Rollen ohne Moderationsrechte."
+
+#. placeholder {0}: posting?.form.title ?? ""
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Members tap its button to fill in “{0}”. A panel posted before is removed."
+msgstr "Mitglieder tippen auf den Button, um „{0}“ auszufüllen. Ein früher gepostetes Panel wird entfernt."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Members who aren't friends can't message each other."
@@ -9959,6 +10178,10 @@ msgstr "Mehr"
 msgid "More information needed"
 msgstr "Mehr Angaben nötig"
 
+#: src/ui/settings/server/Tickets.tsx
+msgid "More kinds of ticket need a Level 3 server. Kinds past the limit stay saved and are paused."
+msgstr "Mehr Ticketarten brauchen einen Server ab Level 3. Arten über dem Limit bleiben gespeichert und werden pausiert."
+
 #: src/ui/designs/DesignPage.tsx
 msgid "More like this"
 msgstr "Mehr davon"
@@ -10012,6 +10235,7 @@ msgstr "Antwort {a} nach unten"
 msgid "Move answer {a} up"
 msgstr "Antwort {a} nach oben"
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
@@ -10034,6 +10258,7 @@ msgstr "Mitglieder zwischen Sprachkanälen verschieben"
 msgid "Move to voice channel"
 msgstr "In einen Sprachkanal verschieben"
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/kit/ReorderList.tsx
 #: src/ui/server/RailDrag.tsx
 #: src/ui/settings/server/ChannelOrder.tsx
@@ -10067,6 +10292,10 @@ msgstr "Musiknoten"
 #: src/ui/designs/packLabels.ts
 msgid "Music Notes"
 msgstr "Noten"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Must be answered"
+msgstr "Muss beantwortet werden"
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/app/ConversationList.tsx
@@ -10217,6 +10446,10 @@ msgstr "Namen mit mehr als {NAME_LIMIT} Zeichen wurden gekürzt: {0}"
 msgid "Near-black for OLED screens. Soft steps so the eye stays comfortable."
 msgstr "Fast schwarz für OLED-Bildschirme. Sanfte Stufen, damit die Augen entspannt bleiben."
 
+#: src/ui/server/LevelLock.tsx
+msgid "Needs a Level {level} server"
+msgstr "Braucht einen Server ab Level {level}"
+
 #: src/ui/server/LinkedRoles.tsx
 msgid "Needs a linked {service} account"
 msgstr "Braucht ein verknüpftes {service}-Konto"
@@ -10261,9 +10494,17 @@ msgstr "Neu"
 msgid "New address"
 msgstr "Neue Adresse"
 
+#: src/ui/settings/server/Applications.tsx
+msgid "New and decided applications are posted there."
+msgstr "Neue und entschiedene Bewerbungen werden dort gepostet."
+
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "New and deleted messages"
 msgstr "Neue und gelöschte Nachrichten"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "New applications show up here as people apply."
+msgstr "Neue Bewerbungen erscheinen hier, sobald sich jemand bewirbt."
 
 #: src/ui/settings/server/Channels.tsx
 msgid "New category"
@@ -10286,6 +10527,11 @@ msgstr "Neues Event"
 #: src/ui/server/ServerSheet.tsx
 msgid "New folder"
 msgstr "Neuer Ordner"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/FormEditor.tsx
+msgid "New form"
+msgstr "Neues Formular"
 
 #: src/ui/home/HomePage.tsx
 msgid "New from creators"
@@ -10459,6 +10705,12 @@ msgstr "nein"
 msgid "No"
 msgstr "Nein"
 
+#. placeholder {0}: count.no
+#: src/ui/applications/ApplicationScreen.tsx
+msgctxt "application vote"
+msgid "No · {0}"
+msgstr "Nein · {0}"
+
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "No accessible voice channels"
 msgstr "Keine zugänglichen Sprachkanäle"
@@ -10470,6 +10722,18 @@ msgstr "Gegen dein Konto wurden keine Maßnahmen ergriffen."
 #: src/ui/settings/server/Members.tsx
 msgid "No active invites"
 msgstr "Keine aktiven Einladungen"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "No answer"
+msgstr "Keine Antwort"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "No answers."
+msgstr "Keine Antworten."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "No applications here"
+msgstr "Hier gibt es keine Bewerbungen"
 
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "No apps are connected to your account."
@@ -10601,6 +10865,14 @@ msgstr "Noch keine Favoriten"
 msgid "No files yet"
 msgstr "Noch keine Dateien"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "No forms are open"
+msgstr "Keine Formulare offen"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "No forms yet"
+msgstr "Noch keine Formulare"
+
 #: src/app/(app)/invite/[serverId].tsx
 #: src/app/(app)/new-group.tsx
 msgid "No friends match your search."
@@ -10654,6 +10926,10 @@ msgstr "Noch keine Links."
 #: src/ui/settings/server/TicketRules.tsx
 msgid "No log"
 msgstr "Kein Protokoll"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "No longer a member"
+msgstr "Kein Mitglied mehr"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No longer eligible"
@@ -10716,6 +10992,10 @@ msgstr "Niemand passt zu dieser Suche"
 #: src/ui/settings/user/Sessions.tsx
 msgid "No other device is signed in."
 msgstr "Kein anderes Gerät ist angemeldet."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "No panel posted"
+msgstr "Kein Panel gepostet"
 
 #: src/app/(app)/friends.tsx
 msgid "No pending requests"
@@ -10915,6 +11195,7 @@ msgid "Noise suppression"
 msgstr "Rauschunterdrückung"
 
 #: src/notifications/NotificationRows.tsx
+#: src/ui/settings/server/Applications.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -11047,6 +11328,14 @@ msgstr "Notiz (optional)"
 msgid "Note from {giverName}"
 msgstr "Notiz von {giverName}"
 
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Note from the reviewers"
+msgstr "Hinweis der Prüfer"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Notes for reviewers"
+msgstr "Notizen für Prüfer"
+
 #: src/app/confirm-change/[token].tsx
 msgid "Nothing changes unless you confirm. If you didn't ask Zrzur for this, decline it and change your password."
 msgstr "Nichts ändert sich, solange du nicht bestätigst. Wenn du das nicht bei Zrzur angefragt hast, lehne ab und ändere dein Passwort."
@@ -11132,6 +11421,10 @@ msgstr "Noch nichts gespeichert. Wähle im Menü einer Nachricht „Nachricht sp
 #: src/ui/settings/user/storeIap.ts
 msgid "Nothing to restore for this account."
 msgstr "Für dieses Konto gibt es nichts wiederherzustellen."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Nothing to review"
+msgstr "Nichts zu prüfen"
 
 #: src/app/(app)/notifications.tsx
 msgid "Nothing waits for you. New mentions and friend requests show here."
@@ -11235,6 +11528,7 @@ msgstr "Offline"
 
 #: src/app/(setup)/age.tsx
 #: src/lib/permissions.ts
+#: src/ui/applications/ApplyHost.tsx
 #: src/ui/onboarding/AgeGate.tsx
 #: src/ui/threads/ChannelHeaderActions.tsx
 msgid "OK"
@@ -11329,9 +11623,17 @@ msgstr "Einmal gelöscht, gibt's kein Zurück."
 msgid "One channel or profile on one platform: followers on different platforms are not added together. Any kind of legitimate content counts; a genre is never a reason to refuse."
 msgstr "Ein Kanal oder Profil auf einer Plattform: Follower verschiedener Plattformen werden nicht addiert. Jede Art legitimer Inhalte zählt; ein Genre ist nie ein Ablehnungsgrund."
 
+#: src/ui/applications/parts.tsx
+msgid "One choice"
+msgstr "Einfachauswahl"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "One line under the server name. Empty: the server description."
 msgstr "Eine Zeile unter dem Servernamen. Leer: die Serverbeschreibung."
+
+#: src/auth/errorText.ts
+msgid "One of the chosen roles is no longer on this server."
+msgstr "Eine der gewählten Rollen gibt es auf diesem Server nicht mehr."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "One original, reproducible bug report with enough detail, confirmed by a reviewer."
@@ -11442,6 +11744,10 @@ msgstr "Hier posten nur Personen, die Nachrichten verwalten dürfen. Alle andere
 msgid "Only people who manage the server can change this."
 msgstr "Nur wer den Server verwaltet, kann das ändern."
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Only people with one of these roles. None: anyone."
+msgstr "Nur Leute mit einer dieser Rollen. Keine: alle."
+
 #: src/ui/search/searchLabels.ts
 msgid "Only pinned messages"
 msgstr "Nur angeheftete Nachrichten"
@@ -11453,6 +11759,10 @@ msgstr "Nur öffentliche Repositorys. Aktualisieren liest GitHub neu; es läuft 
 #: src/ui/settings/server/Joining.tsx
 msgid "Only public servers can be listed."
 msgstr "Nur öffentliche Server können gelistet werden."
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Only reviewers see notes"
+msgstr "Nur Prüfer sehen Notizen"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Only roles with Invite others can share invites."
@@ -11518,9 +11828,17 @@ msgstr "Nur wer von dir hereingelassen wird, kann beitreten. Wer schon drin ist,
 msgid "Only the people you let in can see the room."
 msgstr "Nur wer von dir hereingelassen wird, kann den Raum sehen."
 
+#: src/auth/errorText.ts
+msgid "Only the reviewers of this form can do that."
+msgstr "Das können nur die Prüfer dieses Formulars."
+
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Only the roles you let in below can see it."
 msgstr "Nur die Rollen, die du unten zulässt, sehen ihn."
+
+#: src/ui/applications/ApplySheet.tsx
+msgid "Only the server's reviewers see your answers."
+msgstr "Nur die Prüfer des Servers sehen deine Antworten."
 
 #: src/ui/settings/server/TicketRules.tsx
 msgid "Only the team closes tickets"
@@ -11591,6 +11909,12 @@ msgstr "Nur deine Freunde sehen das, weil dein Konto privat ist."
 
 #: src/ui/settings/server/Tickets.tsx
 #: src/ui/settings/user/Feedback.tsx
+msgid "Open"
+msgstr "Offen"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/FormEditor.tsx
+msgctxt "application form"
 msgid "Open"
 msgstr "Offen"
 
@@ -11975,6 +12299,11 @@ msgstr "Bezahlte Platzierung für <0>{0}</0>, gekauft von der Person, der dieser
 msgid "Palmyra Sunset"
 msgstr "Sonnenuntergang in Palmyra"
 
+#. placeholder {0}: channelName[form.panel.channel] ?? "…"
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Panel in #{0}"
+msgstr "Panel in #{0}"
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Paper"
 msgstr "Papier"
@@ -12022,6 +12351,10 @@ msgstr "Letzte 30 Tage"
 msgid "Past badges"
 msgstr "Frühere Abzeichen"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Past this server's limit: kept, but people cannot apply with it until the server is Level 3 again."
+msgstr "Über dem Limit dieses Servers: gespeichert, aber niemand kann sich damit bewerben, bis der Server wieder Level 3 hat."
+
 #: src/chat/Composer.tsx
 msgid "Paste image"
 msgstr "Bild einfügen"
@@ -12061,6 +12394,11 @@ msgstr "Einladungen oder Nachrichten bei einem Raid pausieren."
 msgid "Paused"
 msgstr "Pausiert"
 
+#: src/ui/server/LevelLock.tsx
+msgctxt "level perks"
+msgid "Paused"
+msgstr "Pausiert"
+
 #: src/ui/settings/server/Safety.tsx
 msgid "Paused until {time}."
 msgstr "Pausiert bis {time}."
@@ -12090,6 +12428,12 @@ msgstr "Zahlungen und Plus"
 msgid "Pending"
 msgstr "Ausstehend"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/parts.tsx
+msgctxt "application status"
+msgid "Pending"
+msgstr "Ausstehend"
+
 #: src/ui/find/FindScreen.tsx
 #: src/ui/settings/channel/Visibility.tsx
 msgid "People"
@@ -12102,6 +12446,10 @@ msgstr "Leute fragen an, und jemand mit Erlaubnis lässt sie herein."
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "People at most"
 msgstr "Höchstens Personen"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "People can apply with this form now."
+msgstr "Man kann sich jetzt mit diesem Formular bewerben."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "People can pick several answers."
@@ -12600,9 +12948,17 @@ msgstr "Position"
 msgid "Post"
 msgstr "Veröffentlichen"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post a panel"
+msgstr "Panel posten"
+
 #: src/ui/settings/server/Joining.tsx
 msgid "Post a welcome message"
 msgstr "Willkommensnachricht posten"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post panel"
+msgstr "Panel posten"
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Post poll"
@@ -12611,6 +12967,19 @@ msgstr "Umfrage posten"
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Post text"
 msgstr "Text des Beitrags"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel again"
+msgstr "Panel erneut posten"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel in"
+msgstr "Panel posten in"
+
+#. placeholder {0}: channelName[posting.channel] ?? "…"
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Post the panel in #{0}"
+msgstr "Panel in #{0} posten"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Posted by Zrzur in a channel you pick when someone joins. Nobody is notified."
@@ -12662,6 +13031,7 @@ msgid "Pretends to be Zrzur staff"
 msgstr "Gibt sich als Zrzur-Team aus"
 
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/designs/DesignPage.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/server/Roles.tsx
@@ -12900,19 +13270,41 @@ msgid "Quest Frame"
 msgstr "Abenteuerrahmen"
 
 #: src/chat/rich/PollCreateSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Question"
 msgstr "Frage"
+
+#. placeholder {0}: index + 1
+#: src/ui/applications/FormEditor.tsx
+msgid "Question {0}"
+msgstr "Frage {0}"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Question {n}"
 msgstr "Frage {n}"
 
+#: src/ui/applications/parts.tsx
+msgid "Question {n} has the same choice twice."
+msgstr "Frage {n} hat dieselbe Option zweimal."
+
+#: src/ui/applications/parts.tsx
+msgid "Question {n} needs at least two choices."
+msgstr "Frage {n} braucht mindestens zwei Optionen."
+
+#: src/ui/applications/parts.tsx
+msgid "Question {n} needs its words."
+msgstr "Frage {n} braucht einen Text."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "Questions"
 msgstr "Fragen"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Questions ({asked} of {maxQuestions})"
+msgstr "Fragen ({asked} von {maxQuestions})"
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/lobby/LobbyScreen.tsx
@@ -13063,6 +13455,7 @@ msgstr "Fertiges Titelbild {0}"
 msgid "Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like."
 msgstr "Fertige Sounds, für alle kostenlos (CC0, von Kenney). Hör rein und füge hinzu, was dir gefällt."
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/auth/FlowRestricted.tsx
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -13070,6 +13463,7 @@ msgstr "Fertige Sounds, für alle kostenlos (CC0, von Kenney). Hör rein und fü
 msgid "Reason"
 msgstr "Grund"
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Members.tsx
@@ -13177,6 +13571,20 @@ msgstr "Referenz"
 #: src/ui/settings/user/Feather.tsx
 msgid "Refresh"
 msgstr "Aktualisieren"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Refuse"
+msgstr "Ablehnen"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Refuse this application?"
+msgstr "Diese Bewerbung ablehnen?"
+
+#: src/ui/applications/ApplicationsScreen.tsx
+#: src/ui/applications/parts.tsx
+msgctxt "application status"
+msgid "Refused"
+msgstr "Abgelehnt"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
@@ -13352,6 +13760,10 @@ msgstr "Schaltfläche entfernen"
 msgid "Remove channel icon"
 msgstr "Kanalsymbol entfernen"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "Remove choice"
+msgstr "Option entfernen"
+
 #: src/app/(app)/discover.tsx
 msgid "Remove filter"
 msgstr "Filter entfernen"
@@ -13424,6 +13836,7 @@ msgstr "Vorschauen entfernen"
 msgid "Remove profile theme"
 msgstr "Profilfarben entfernen"
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove question"
@@ -13824,6 +14237,15 @@ msgstr "E-Mail-Adresse anzeigen"
 msgid "Reversed"
 msgstr "Rückgängig gemacht"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgctxt "applications"
+msgid "Review"
+msgstr "Prüfen"
+
+#: src/ui/applications/MenuRows.tsx
+msgid "Review applications"
+msgstr "Bewerbungen prüfen"
+
 #: src/ui/notices/PolicySheet.tsx
 msgid "Review policy changes"
 msgstr "Richtlinienänderungen überprüfen"
@@ -13832,9 +14254,17 @@ msgstr "Richtlinienänderungen überprüfen"
 msgid "Review who asked to join."
 msgstr "Prüfe, wer beitreten möchte."
 
+#: src/ui/settings/server/Applications.tsx
+msgid "Reviewer roles"
+msgstr "Prüfer-Rollen"
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "Reviewer's answer:"
 msgstr "Antwort der prüfenden Person:"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Reviewers"
+msgstr "Prüfer"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Reviews happen when a volunteer is free; there is no promised date. Only you and the reviewers see what you sent."
@@ -13951,6 +14381,7 @@ msgstr "Rolle nicht verfügbar"
 msgid "Role: {roleName}"
 msgstr "Rolle: {roleName}"
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/server/ServerInfo.tsx
@@ -13973,6 +14404,11 @@ msgstr "Rollen für alle und eine Willkommensnachricht."
 #: src/ui/settings/server/Joining.tsx
 msgid "Roles for everyone who joins"
 msgstr "Rollen für alle, die beitreten"
+
+#. placeholder {0}: draft.roles_on_accept.length
+#: src/ui/applications/FormEditor.tsx
+msgid "Roles given on accept ({0} of {maxRoles})"
+msgstr "Rollen bei Annahme ({0} von {maxRoles})"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Roles given on joining"
@@ -13997,6 +14433,10 @@ msgstr "Rollen, denen der Schild vertraut"
 #: src/ui/settings/server/Assistant.tsx
 msgid "Roles that may use this module"
 msgstr "Rollen, die dieses Modul nutzen dürfen"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Roles that review this form. None: the server's reviewer roles. People with Manage server always review."
+msgstr "Rollen, die dieses Formular prüfen. Keine: die Prüfer-Rollen des Servers. Wer „Server verwalten“ hat, prüft immer."
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Roles the rules skip"
@@ -14179,6 +14619,7 @@ msgstr "Sara"
 #: src/chat/Composer.tsx
 #: src/chat/RemindSheet.tsx
 #: src/chat/scheduled/ScheduleSheet.tsx
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/designs/DesignSheet.tsx
 #: src/ui/designs/Dock.tsx
 #: src/ui/events/EventEditor.tsx
@@ -14718,6 +15159,7 @@ msgstr "Eigene Emojis aus anderen Servern senden und damit reagieren"
 msgid "Send appeal"
 msgstr "Einspruch senden"
 
+#: src/ui/applications/ApplySheet.tsx
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Send application"
 msgstr "Bewerbung senden"
@@ -14862,6 +15304,14 @@ msgstr "Gesendet am {0}"
 #: src/notifications/content.ts
 msgid "Sent {0} attachments"
 msgstr "{0} Anhänge gesendet"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Sent {sent}"
+msgstr "Gesendet {sent}"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Sent {sent} · decided {decided}"
+msgstr "Gesendet {sent} · entschieden {decided}"
 
 #: src/chat/Composer.tsx
 #: src/chat/MessageRow.tsx
@@ -15107,6 +15557,10 @@ msgstr "Einstellungsseiten"
 msgid "Seven Years on Zrzur"
 msgstr "Sieben Jahre auf Zrzur"
 
+#: src/ui/applications/parts.tsx
+msgid "Several choices"
+msgstr "Mehrfachauswahl"
+
 #: src/chat/Composer.tsx
 msgid "Several people are typing…"
 msgstr "Mehrere Personen schreiben…"
@@ -15200,6 +15654,10 @@ msgstr "Schild"
 msgid "Ship's Wheel"
 msgstr "Steuerrad"
 
+#: src/ui/applications/parts.tsx
+msgid "Short answer"
+msgstr "Kurze Antwort"
+
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Short sounds members play in voice calls."
 msgstr "Kurze Sounds, die Mitglieder in Sprachanrufen abspielen."
@@ -15245,6 +15703,7 @@ msgstr "Mitglieder getrennt anzeigen"
 
 #: src/chat/rich/Embed.tsx
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/designs/parts.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/inbox/SavedScreen.tsx
@@ -15638,6 +16097,10 @@ msgstr "Etwas cooles über mich..."
 msgid "Something else"
 msgstr "Etwas anderes"
 
+#: src/auth/errorText.ts
+msgid "Something in the form is not right. Check it and try again."
+msgstr "Im Formular stimmt etwas nicht. Prüfe es und versuche es erneut."
+
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Something isn't working"
@@ -15840,6 +16303,10 @@ msgstr "Squad"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Square, up to {size}"
 msgstr "Quadratisch, bis zu {size}"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Staff application"
+msgstr "Staff-Bewerbung"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Staff queue channel"
@@ -16567,6 +17034,14 @@ msgstr "Das ist vorerst alles."
 msgid "The 30 days to appeal have passed."
 msgstr "Die 30 Tage für einen Einspruch sind vorbei."
 
+#: src/auth/errorText.ts
+msgid "The applicant is no longer a member, so the roles can't be given."
+msgstr "Die Person ist kein Mitglied mehr, daher können die Rollen nicht vergeben werden."
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "The applicant is told, with your reason if you give one."
+msgstr "Die Person wird benachrichtigt, mit deiner Begründung, falls du eine angibst."
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "The art some people put behind their name in member lists."
 msgstr "Das Bild, das manche Leute in Mitgliederlisten hinter ihren Namen legen."
@@ -16783,6 +17258,14 @@ msgstr "Die Followerzahl, die das Team auf dieser einen Plattform gesehen hat, l
 msgid "The form could not be sent."
 msgstr "Das Formular konnte nicht gesendet werden."
 
+#: src/auth/errorText.ts
+msgid "The form was refused: {detail}"
+msgstr "Das Formular wurde abgelehnt: {detail}"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "The form's roles are given, and the applicant is told."
+msgstr "Die Rollen des Formulars werden vergeben, und die Person wird benachrichtigt."
+
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "The GIF service couldn't be reached. Please try again."
 msgstr "Der GIF-Dienst ist nicht erreichbar. Bitte versuch es erneut."
@@ -16806,6 +17289,10 @@ msgstr "Der Link funktioniert sofort für niemanden mehr."
 #: src/ui/events/EventShare.tsx
 msgid "The link stops working at once."
 msgstr "Der Link funktioniert sofort nicht mehr."
+
+#: src/auth/errorText.ts
+msgid "The log channel is no longer on this server."
+msgstr "Den Log-Kanal gibt es auf diesem Server nicht mehr."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "The member"
@@ -16970,6 +17457,10 @@ msgstr "Die veröffentlichten Kriterien sind erfüllt."
 #: src/ui/profile/ReportFlow.tsx
 msgid "The reasons couldn't be loaded."
 msgstr "Die Gründe konnten nicht geladen werden."
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "The reviewers will not decide on it. You can apply again later."
+msgstr "Die Prüfer entscheiden dann nicht darüber. Du kannst dich später erneut bewerben."
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "The roles that see and answer tickets."
@@ -17223,6 +17714,10 @@ msgstr "Sie haben eigene Berechtigungen: {leakNames}. Lass sie in der Übersicht
 msgid "They leave the call and can join again."
 msgstr "Die Person verlässt den Anruf und kann wieder beitreten."
 
+#: src/ui/settings/server/Applications.tsx
+msgid "They review every form that names no reviewers of its own. People with Manage server always review."
+msgstr "Sie prüfen jedes Formular ohne eigene Prüfer. Wer „Server verwalten“ hat, prüft immer."
+
 #: src/ui/events/EventShare.tsx
 msgid "They see the title, the time, the cover and the server's name. Never who is coming."
 msgstr "Sie sehen Titel, Zeit, Titelbild und den Namen des Servers. Nie, wer kommt."
@@ -17296,6 +17791,14 @@ msgstr "Diese App hat hier keine Befehle."
 msgid "This application can't be changed now."
 msgstr "Diese Bewerbung kann jetzt nicht geändert werden."
 
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "This application is not there any more, or you can't see it."
+msgstr "Diese Bewerbung gibt es nicht mehr, oder du kannst sie nicht sehen."
+
+#: src/auth/errorText.ts
+msgid "This application was already decided or withdrawn."
+msgstr "Über diese Bewerbung wurde schon entschieden, oder sie wurde zurückgezogen."
+
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "This authorization link is not valid."
 msgstr "Dieser Autorisierungslink ist ungültig."
@@ -17320,6 +17823,10 @@ msgstr "Dieser Bot ist nicht in Entdecken."
 #: src/auth/errorText.ts
 msgid "This can't be done right now. Check what you entered and try again."
 msgstr "Das geht gerade nicht. Prüfe deine Eingaben und versuche es erneut."
+
+#: src/auth/errorText.ts
+msgid "This can't be done with the application now."
+msgstr "Das geht mit dieser Bewerbung gerade nicht."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
@@ -17456,6 +17963,19 @@ msgstr "Dieser Dateityp ist nicht erlaubt."
 msgid "This form has expired."
 msgstr "Dieses Formular ist abgelaufen."
 
+#: src/auth/errorText.ts
+msgid "This form has too many applications waiting. Try again later."
+msgstr "Bei diesem Formular warten zu viele Bewerbungen. Versuche es später erneut."
+
+#: src/auth/errorText.ts
+#: src/ui/applications/parts.tsx
+msgid "This form is closed for now."
+msgstr "Dieses Formular ist gerade geschlossen."
+
+#: src/ui/applications/ApplyHost.tsx
+msgid "This form is closed or no longer there."
+msgstr "Dieses Formular ist geschlossen oder existiert nicht mehr."
+
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "This gift link doesn't exist."
 msgstr "Diesen Geschenklink gibt es nicht."
@@ -17554,6 +18074,10 @@ msgstr "Dies ist der Anfang deiner Notizen."
 msgid "This is what will be built"
 msgstr "Das wird angelegt"
 
+#: src/ui/applications/FormEditor.tsx
+msgid "This kind of question is changed on the web. It stays as it is when you save here."
+msgstr "Diese Art Frage wird im Web geändert. Beim Speichern hier bleibt sie, wie sie ist."
+
 #: src/app/(app)/bot/[id].tsx
 msgid "This lets the bot:"
 msgstr "Damit kann der Bot:"
@@ -17617,6 +18141,10 @@ msgstr "Die Daten dieses Moduls werden am {0} gelöscht."
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "This morning"
 msgstr "Heute Morgen"
+
+#: src/auth/errorText.ts
+msgid "This needs a Level {level} server. Wings on the website unlock it; everything saved stays as it is."
+msgstr "Dafür braucht es einen Server ab Level {level}. Flügel auf der Website schalten es frei; alles Gespeicherte bleibt, wie es ist."
 
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -17683,9 +18211,21 @@ msgstr "Dieser Server hat schon Kanäle oder Rollen. Übernimm die Einrichtung i
 msgid "This server asks before letting people in"
 msgstr "Dieser Server fragt nach, bevor er jemanden hereinlässt"
 
+#: src/ui/applications/parts.tsx
+msgid "This server can give at most {max} roles on accept."
+msgstr "Dieser Server kann bei Annahme höchstens {max} Rollen vergeben."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "This server can have {max} forms. Level 3 servers can have more."
+msgstr "Dieser Server kann {max} Formulare haben. Server ab Level 3 können mehr haben."
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "This server can't have a custom link yet"
 msgstr "Dieser Server kann noch keinen eigenen Link haben"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "This server gives up to {maxRoles} roles on accept. Level 3 servers give more."
+msgstr "Dieser Server vergibt bei Annahme bis zu {maxRoles} Rollen. Server ab Level 3 vergeben mehr."
 
 #: src/auth/errorText.ts
 msgid "This server has {limit} categories already, the most it can have."
@@ -17706,6 +18246,10 @@ msgstr "Dieser Server hat noch keine Kanäle"
 #: src/ui/settings/server/TicketRules.tsx
 msgid "This server has no roles yet: every member can."
 msgstr "Dieser Server hat noch keine Rollen: Alle Mitglieder können es."
+
+#: src/ui/applications/FormEditor.tsx
+msgid "This server has no roles yet."
+msgstr "Dieser Server hat noch keine Rollen."
 
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -17759,6 +18303,10 @@ msgstr "Dieser Server erfüllt die Regel für einen eigenen Link nicht mehr. Der
 #: src/ui/settings/server/Apps.tsx
 msgid "This server only"
 msgstr "Nur dieser Server"
+
+#: src/ui/applications/parts.tsx
+msgid "This server's forms ask at most {max} questions."
+msgstr "Formulare dieses Servers stellen höchstens {max} Fragen."
 
 #: src/auth/errorText.ts
 msgid "This sign up is marked as spam."
@@ -18055,6 +18603,7 @@ msgstr "schaltet stumm"
 msgid "Tip: hold any emoji to add it to your favorites."
 msgstr "Tipp: Halte ein Emoji gedrückt, um es zu deinen Favoriten hinzuzufügen."
 
+#: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Title"
@@ -18131,6 +18680,10 @@ msgstr "Thema"
 msgid "Tournament"
 msgstr "Turnier"
 
+#: src/auth/errorText.ts
+msgid "Tournaments are off in this server. Someone with Manage server can turn them on in Server settings."
+msgstr "Turniere sind auf diesem Server ausgeschaltet. Wer „Server verwalten“ hat, kann sie in den Servereinstellungen einschalten."
+
 #: src/ui/profile/ReportFlow.tsx
 msgid "Trademark"
 msgstr "Marke"
@@ -18182,6 +18735,7 @@ msgstr "Versuch ein anderes Wort oder stöbere in den Kategorien."
 #: src/chat/rich/StickerPickerSheet.tsx
 #: src/chat/rich/TextPreview.tsx
 #: src/chat/rich/VoiceMessage.tsx
+#: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/forum/ForumScreen.tsx
 #: src/ui/inbox/RemindersScreen.tsx
@@ -18669,6 +19223,10 @@ msgstr "Verwende ein einzelnes Emoji."
 msgid "Use a six-digit colour such as #E0195F."
 msgstr "Nutze eine sechsstellige Farbe wie #E0195F."
 
+#: src/ui/applications/parts.tsx
+msgid "Use a whole number from {min} to {max}."
+msgstr "Gib eine ganze Zahl von {min} bis {max} ein."
+
 #: src/ui/settings/user/Appearance.tsx
 msgid "Use animations"
 msgstr "Animationen verwenden"
@@ -19096,18 +19654,31 @@ msgid "Volume"
 msgstr "Lautstärke"
 
 #: src/chat/rich/PollVotersSheet.tsx
+#: src/ui/applications/ApplicationScreen.tsx
 msgid "Votes"
 msgstr "Stimmen"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Votes and private notes for reviewers need a Level 3 server."
+msgstr "Stimmen und private Notizen für Prüfer brauchen einen Server ab Level 3."
 
 #: src/chat/rich/PollCard.tsx
 msgid "Voting stops for everyone and the results become final. This can't be undone."
 msgstr "Die Abstimmung endet für alle und das Ergebnis steht fest. Das lässt sich nicht rückgängig machen."
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Wait after a refusal (days)"
+msgstr "Wartezeit nach Ablehnung (Tage)"
 
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 #: src/ui/settings/server/Tickets.tsx
 msgid "Waiting"
 msgstr "Wartend"
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Waiting applications at most"
+msgstr "Maximal wartende Bewerbungen"
 
 #: src/app/(app)/discover/[id].tsx
 #: src/ui/settings/user/profile-badges.tsx
@@ -19555,6 +20126,10 @@ msgstr "Wie sollen dich die Leute nennen?"
 msgid "What the Assistant needs, and what happened lately."
 msgstr "Was der Assistent braucht und was zuletzt passiert ist."
 
+#: src/ui/applications/FormEditor.tsx
+msgid "What the form is for and its rules. Shown above the questions."
+msgstr "Wofür das Formular ist und seine Regeln. Wird über den Fragen angezeigt."
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 #: src/ui/settings/programs/VerifiedServerSection.tsx
 msgid "What the server measured"
@@ -19646,6 +20221,14 @@ msgstr "Wenn die Organisatoren etwas planen, erscheint es hier."
 msgid "When the time or place of an event you answered changes."
 msgstr "Wenn sich Zeit oder Ort eines Events ändern, auf das du geantwortet hast."
 
+#: src/ui/applications/FormEditor.tsx
+msgid "When this many wait for a decision, the form takes no more."
+msgstr "Warten so viele auf eine Entscheidung, nimmt das Formular keine weiteren an."
+
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "When this server opens a form, you can apply here."
+msgstr "Wenn dieser Server ein Formular öffnet, kannst du dich hier bewerben."
+
 #: src/ui/settings/user/Notifications.tsx
 msgid "When you move up from the waiting list."
 msgstr "Wenn du von der Warteliste nachrückst."
@@ -19734,6 +20317,10 @@ msgstr "Was trifft am besten zu?"
 msgid "Which events"
 msgstr "Welche Events"
 
+#: src/ui/applications/ApplicationsScreen.tsx
+msgid "Which form"
+msgstr "Welches Formular"
+
 #: src/ui/settings/server/Apps.tsx
 msgid "Which one"
 msgstr "Welche"
@@ -19793,6 +20380,10 @@ msgstr "Wer ist heute Abend für eine Runde zu haben?"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Who joined in the last seven days."
 msgstr "Wer in den letzten sieben Tagen beigetreten ist."
+
+#: src/ui/applications/FormEditor.tsx
+msgid "Who may apply"
+msgstr "Wer sich bewerben darf"
 
 #: src/ui/lobby/LobbyScreen.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -19897,19 +20488,38 @@ msgstr "Wintertannen"
 msgid "With kinds, a member chooses one when opening a ticket, and each kind can go to roles of its own. Without any, there is one kind of ticket."
 msgstr "Mit Arten wählt ein Mitglied beim Öffnen eine aus, und jede Art kann an eigene Rollen gehen. Ohne Arten gibt es nur eine Art von Ticket."
 
+#. placeholder {0}: orList(roleNames(req.roles_any), i18n.locale)
+#: src/ui/applications/ApplySheet.tsx
+msgid "With one of the roles: {0}"
+msgstr "Mit einer der Rollen: {0}"
+
 #: src/ui/settings/server/TicketRules.tsx
 msgid "With one, opening again takes them to the ticket they have."
 msgstr "Bei einem führt erneutes Öffnen zum vorhandenen Ticket."
 
+#: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw"
 msgstr "Zurückziehen"
+
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Withdraw application"
+msgstr "Bewerbung zurückziehen"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Withdraw the application"
 msgstr "Bewerbung zurückziehen"
 
+#: src/ui/applications/ApplicationScreen.tsx
+msgid "Withdraw this application?"
+msgstr "Diese Bewerbung zurückziehen?"
+
 #: src/ui/settings/programs/useProgramText.ts
+msgid "Withdrawn"
+msgstr "Zurückgezogen"
+
+#: src/ui/applications/parts.tsx
+msgctxt "application status"
 msgid "Withdrawn"
 msgstr "Zurückgezogen"
 
@@ -20034,6 +20644,12 @@ msgstr "ja"
 msgid "Yes"
 msgstr "Ja"
 
+#. placeholder {0}: count.yes
+#: src/ui/applications/ApplicationScreen.tsx
+msgctxt "application vote"
+msgid "Yes · {0}"
+msgstr "Ja · {0}"
+
 #: src/ui/settings/user/ConnectedApps.tsx
 msgid "Yes, revoke"
 msgstr "Ja, widerrufen"
@@ -20055,6 +20671,11 @@ msgstr "Du"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You already appealed this decision."
 msgstr "Gegen diese Entscheidung hast du bereits Einspruch eingelegt."
+
+#: src/auth/errorText.ts
+#: src/ui/applications/parts.tsx
+msgid "You already have an application waiting for a decision."
+msgstr "Du hast schon eine Bewerbung, die auf eine Entscheidung wartet."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You already reported this. Your earlier report is still being handled."
@@ -20143,6 +20764,14 @@ msgstr "Einspruch möglich bis {0}"
 msgid "You can apply again from {0}."
 msgstr "Du kannst dich ab {0} erneut bewerben."
 
+#: src/ui/applications/parts.tsx
+msgid "You can apply again on {date}."
+msgstr "Du kannst dich am {date} erneut bewerben."
+
+#: src/auth/errorText.ts
+msgid "You can apply with this form again on {date}."
+msgstr "Du kannst dich mit diesem Formular am {date} erneut bewerben."
+
 #: src/ui/settings/user/MyData.tsx
 msgid "You can ask again in {h} h {m} min."
 msgstr "Du kannst es in {h} Std. {m} Min. erneut anfragen."
@@ -20209,6 +20838,18 @@ msgid "You can still send emoji in the meantime."
 msgstr "Emojis kannst du in der Zwischenzeit trotzdem senden."
 
 #: src/auth/errorText.ts
+msgid "You can't apply while you are timed out."
+msgstr "Du kannst dich nicht bewerben, solange du im Timeout bist."
+
+#: src/auth/errorText.ts
+msgid "You can't apply with this form again yet."
+msgstr "Du kannst dich mit diesem Formular noch nicht erneut bewerben."
+
+#: src/auth/errorText.ts
+msgid "You can't apply with this form."
+msgstr "Du kannst dich mit diesem Formular nicht bewerben."
+
+#: src/auth/errorText.ts
 msgid "You can't be in more than {max} servers, please leave one and try again."
 msgstr "Du kannst in höchstens {max} Servern sein. Verlasse einen und versuche es erneut."
 
@@ -20219,6 +20860,10 @@ msgstr "Du kannst den Zugang von jemandem mit gleichem oder höherem Rang nicht 
 #: src/ui/settings/server/Roles.tsx
 msgid "You can't change this role"
 msgstr "Du kannst diese Rolle nicht ändern"
+
+#: src/auth/errorText.ts
+msgid "You can't decide on your own application."
+msgstr "Du kannst nicht über deine eigene Bewerbung entscheiden."
 
 #: src/voice/ui/text.ts
 msgid "You can't do that to the server owner."
@@ -20383,6 +21028,10 @@ msgstr "Du hast diesen Nutzer blockiert."
 msgid "You have three open applications. Finish or withdraw one first."
 msgstr "Du hast drei offene Bewerbungen. Schließe zuerst eine ab oder ziehe sie zurück."
 
+#: src/auth/errorText.ts
+msgid "You haven't been a member long enough for this form."
+msgstr "Du bist noch nicht lange genug Mitglied für dieses Formular."
+
 #: src/app/(app)/friends.tsx
 msgid "You haven't blocked anyone"
 msgstr "Du hast niemanden blockiert"
@@ -20412,6 +21061,11 @@ msgid "You need “Manage permissions” to change who can see this channel."
 msgstr "Du brauchst „Berechtigungen verwalten“, um zu ändern, wer diesen Kanal sieht."
 
 #: src/auth/errorText.ts
+#: src/ui/applications/parts.tsx
+msgid "You need a role this form asks for."
+msgstr "Du brauchst eine Rolle, die dieses Formular verlangt."
+
+#: src/auth/errorText.ts
 msgid "You need an invite to sign up."
 msgstr "Du brauchst eine Einladung, um dich zu registrieren."
 
@@ -20422,6 +21076,15 @@ msgstr "Du brauchst die Berechtigung „Rollen zuweisen“, um diese Fragen zu �
 #: src/app/(app)/bot/[id].tsx
 msgid "You need Manage Server on that server."
 msgstr "Dafür brauchst du auf diesem Server „Server verwalten“."
+
+#: src/ui/applications/parts.tsx
+msgid "You need one of these roles: {names}."
+msgstr "Du brauchst eine dieser Rollen: {names}."
+
+#. placeholder {0}: b.days
+#: src/ui/applications/parts.tsx
+msgid "You need to be a member for at least {0, plural, one {# day} other {# days}}."
+msgstr "Du musst seit mindestens {0, plural, one {# Tag} other {# Tagen}} Mitglied sein."
 
 #. placeholder {0}: bot.name
 #: src/ui/botdm/BotStart.tsx
@@ -20614,9 +21277,18 @@ msgstr "Dein Konto ist vorübergehend gesperrt"
 msgid "Your account is suspended."
 msgstr "Dein Konto ist vorübergehend gesperrt."
 
+#: src/auth/errorText.ts
+msgid "Your account is too new for this form."
+msgstr "Dein Konto ist zu neu für dieses Formular."
+
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Your account is waiting to be deleted"
 msgstr "Dein Konto wartet auf die Löschung"
+
+#. placeholder {0}: b.days
+#: src/ui/applications/parts.tsx
+msgid "Your account needs to be at least {0, plural, one {# day old} other {# days old}}."
+msgstr "Dein Konto muss mindestens {0, plural, one {# Tag alt} other {# Tage alt}} sein."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."
@@ -20643,6 +21315,7 @@ msgstr "Deine Antwort"
 msgid "Your appeal"
 msgstr "Dein Einspruch"
 
+#: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your applications"
 msgstr "Deine Bewerbungen"

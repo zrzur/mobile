@@ -83,6 +83,8 @@ const BY_TYPE = {
 
 /** A refused right the server names gets its own sentence (web i18n/errors.tsx) */
 const BY_PERMISSION = {
+  // proposal 0011: reviewing applications
+  ApplicationReviewer: msg`Only the reviewers of this form can do that.`,
   CreateThreads: msg`You can't start threads in this channel.`,
   CreateForumPosts: msg`You can't start posts in this forum.`,
   SendMessageInThreads: msg`You can't write in this thread.`,
@@ -90,6 +92,60 @@ const BY_PERMISSION = {
 } as const;
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;
+
+/** Why one may not apply with a form (proposal 0011, ApplicationIneligible) */
+function applicationIneligible(i18n: I18n, body: Record<string, unknown>): string {
+  switch (body.reason) {
+    case "account_age":
+      return i18n._(msg`Your account is too new for this form.`);
+    case "member_age":
+      return i18n._(msg`You haven't been a member long enough for this form.`);
+    case "roles":
+      return i18n._(msg`You need a role this form asks for.`);
+    case "cooldown": {
+      const until = typeof body.until === "string" ? Date.parse(body.until) : NaN;
+      if (Number.isFinite(until)) {
+        const date = new Date(until).toLocaleDateString(i18n.locale);
+        return i18n._(msg`You can apply with this form again on ${date}.`);
+      }
+      return i18n._(msg`You can't apply with this form again yet.`);
+    }
+    case "timed_out":
+      return i18n._(msg`You can't apply while you are timed out.`);
+    case "bot":
+      return i18n._(msg`Bots can't apply.`);
+    default:
+      return i18n._(msg`You can't apply with this form.`);
+  }
+}
+
+/** An application request that does not fit where things stand (ApplicationConflict) */
+function applicationConflict(i18n: I18n, reason: unknown): string {
+  switch (reason) {
+    case "already_pending":
+      return i18n._(msg`You already have an application waiting for a decision.`);
+    case "form_full":
+      return i18n._(msg`This form has too many applications waiting. Try again later.`);
+    case "form_closed":
+      return i18n._(msg`This form is closed for now.`);
+    case "own_application":
+      return i18n._(msg`You can't decide on your own application.`);
+    case "not_pending":
+      return i18n._(msg`This application was already decided or withdrawn.`);
+    case "not_a_member":
+      return i18n._(msg`The applicant is no longer a member, so the roles can't be given.`);
+    default:
+      return i18n._(msg`This can't be done with the application now.`);
+  }
+}
+
+/** The server's applications settings it did not take (ApplicationInvalid { field, reason }) */
+function applicationInvalid(i18n: I18n, body: Record<string, unknown>): string {
+  if (body.reason === "too_many") return i18n._(msg`Choose at most 10 reviewer roles.`);
+  if (body.reason === "unknown_role") return i18n._(msg`One of the chosen roles is no longer on this server.`);
+  if (body.reason === "unknown_channel") return i18n._(msg`The log channel is no longer on this server.`);
+  return i18n._(msg`Something in the form is not right. Check it and try again.`);
+}
 
 /** The creation caps (web 11-28: i18n/errors.tsx), each with its own sentence */
 function capText(
@@ -187,6 +243,11 @@ export function errorText(i18n: I18n, error: AuthError): string {
     const level = typeof error.body.level === "number" ? error.body.level : 3;
     return i18n._(msg`This needs a Level ${level} server. Wings on the website unlock it; everything saved stays as it is.`);
   }
+  // proposal 0011: applications
+  if (error.type === "ApplicationsDisabled") return i18n._(msg`Applications are off in this server.`);
+  if (error.type === "ApplicationIneligible") return applicationIneligible(i18n, error.body);
+  if (error.type === "ApplicationConflict") return applicationConflict(i18n, error.body.reason);
+  if (error.type === "ApplicationInvalid") return applicationInvalid(i18n, error.body);
   if (error.type === "TournamentsDisabled") return i18n._(msg`Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
@@ -213,4 +274,18 @@ export function errorDetails(error: AuthError): string | undefined {
 /** Plain words for any failure from the API, in the current language */
 export function describeError(err: unknown): string {
   return errorText(appI18n, toAuthError(err));
+}
+
+/**
+ * A failure while sending an application or saving a form: the server's
+ * own sentence for answers or questions it did not take (FailedValidation
+ * names the question), the plain words otherwise.
+ */
+export function describeFormError(err: unknown): string {
+  const error = toAuthError(err);
+  if (error.type === "FailedValidation" && typeof error.body.error === "string" && error.body.error.trim()) {
+    const detail = error.body.error.trim();
+    return appI18n._(msg`The form was refused: ${detail}`);
+  }
+  return errorText(appI18n, error);
 }

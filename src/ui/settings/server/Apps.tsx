@@ -25,24 +25,7 @@ import { BotTag, NoteRow, RowButton, Segmented, SelectField, WebhooksPanel } fro
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
 
-type Install = { application: { _id: string }; installed_at: string; installed_by: string; permissions: number; scopes: string[] };
-type RulesScope = { command_id?: string | null; permissions: Rule[] };
-
-/* ------------------------------------------------------------------ */
-/* API (web: settings/server/apps/api.ts)                               */
-/* ------------------------------------------------------------------ */
-
-type Api = ReturnType<typeof useClient>["api"];
-const appsApi = {
-  installed: async (api: Api, serverId: string) => (await api.get(`/servers/${serverId}/applications` as never)) as unknown as Install[],
-  remove: (api: Api, serverId: string, appId: string) => api.delete(`/servers/${serverId}/applications/${appId}` as never),
-  commands: async (api: Api, serverId: string, appId: string) => (await api.get(`/servers/${serverId}/applications/${appId}/commands` as never)) as unknown as AppCommand[],
-  rules: async (api: Api, serverId: string, appId: string) => (await api.get(`/servers/${serverId}/applications/${appId}/permissions` as never)) as unknown as RulesScope[],
-  saveRules: (api: Api, serverId: string, appId: string, commandId: string | undefined, permissions: Rule[]) =>
-    commandId
-      ? api.put(`/servers/${serverId}/applications/${appId}/commands/${commandId}/permissions` as never, { permissions } as never)
-      : api.put(`/servers/${serverId}/applications/${appId}/permissions` as never, { permissions } as never),
-};
+import { appsApi, type Install, type RulesScope } from "./appsApi";
 
 /* ------------------------------------------------------------------ */
 /* Rows                                                                 */
