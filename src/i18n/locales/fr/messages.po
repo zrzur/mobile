@@ -9671,6 +9671,7 @@ msgstr "Mentions, {mentions} non lues"
 msgid "Menus and sheets that open from the bottom of the screen."
 msgstr "Menus et panneaux qui s'ouvrent depuis le bas de l'écran."
 
+#: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -10920,9 +10921,13 @@ msgstr "Suppression du bruit"
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/profile-look.tsx
-#: src/ui/settings/user/Profile.tsx
 msgid "None"
 msgstr "Aucun"
+
+#: src/ui/settings/user/Profile.tsx
+msgctxt "decoration or nameplate"
+msgid "None"
+msgstr "Aucune"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "None chosen"

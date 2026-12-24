@@ -9671,6 +9671,7 @@ msgstr "Erwähnungen, {mentions} ungelesen"
 msgid "Menus and sheets that open from the bottom of the screen."
 msgstr "Menüs und Fenster, die vom unteren Bildschirmrand aufgehen."
 
+#: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
 #: src/app/(app)/friends.tsx
 #: src/ui/botdm/BotStartLink.tsx
@@ -10920,7 +10921,11 @@ msgstr "Rauschunterdrückung"
 #: src/ui/settings/server/Safety.tsx
 #: src/ui/settings/user/AnimationEditor.tsx
 #: src/ui/settings/user/profile-look.tsx
+msgid "None"
+msgstr "Keine"
+
 #: src/ui/settings/user/Profile.tsx
+msgctxt "decoration or nameplate"
 msgid "None"
 msgstr "Keine"
 

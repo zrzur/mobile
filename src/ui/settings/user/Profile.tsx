@@ -245,12 +245,12 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
               first
               leading={<DecoratedAvatar url={avatarUrl ?? me.fallbackAvatar} name={shownName} size={26} decoration={look.decoration} file={look.decoration_file} />}
               title={t`Avatar decoration`}
-              description={designLabel(look.decoration, decorationName, t`None`)}
+              description={designLabel(look.decoration, decorationName, t({ message: "None", context: "decoration or nameplate" }))}
               onPress={() => setSheet("decoration")}
               testID="profile-decoration"
             />
             <NavRow icon="text-aa" title={t`Name style`} description={`${fontLabel} · ${colourLabel}`} onPress={() => setSheet("name")} testID="profile-name-style" />
-            <NavRow icon="identification-card" title={t`Nameplate`} description={designLabel(look.nameplate, nameplateName, t`None`)} onPress={() => setSheet("nameplate")} testID="profile-nameplate" />
+            <NavRow icon="identification-card" title={t`Nameplate`} description={designLabel(look.nameplate, nameplateName, t({ message: "None", context: "decoration or nameplate" }))} onPress={() => setSheet("nameplate")} testID="profile-nameplate" />
             <NavRow icon="sparkle" title={t`Profile effect`} description={designLabel(look.effect, effectName, t`No effect`)} onPress={() => setSheet("effect")} testID="profile-effect" />
           </RowGroup>
         </SettingsSection>
@@ -330,7 +330,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           title={t`Change avatar decoration`}
           description={t`A frame around your avatar, made by Zrzur's creators. All of them are free.`}
           searchLabel={t`Search decorations`}
-          noneLabel={t`None`}
+          noneLabel={t({ message: "None", context: "decoration or nameplate" })}
           emptyText={t`No decorations match your search.`}
           value={look.decoration}
           file={look.decoration_file}
@@ -351,7 +351,7 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
           title={t`Change nameplate`}
           description={t`A background behind your name in member lists. All of them are free.`}
           searchLabel={t`Search nameplates`}
-          noneLabel={t`None`}
+          noneLabel={t({ message: "None", context: "decoration or nameplate" })}
           emptyText={t`No nameplates match your search.`}
           value={look.nameplate}
           file={look.nameplate_file}
