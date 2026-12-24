@@ -4,7 +4,6 @@ import { createContext, type ReactNode, useContext, useState } from "react";
 import { TextInput, View } from "react-native";
 
 import { fontFamily } from "@/theme/fonts";
-import { RADIUS } from "@/theme/palette";
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { inputDirStyle } from "../kit/bidi";
@@ -73,7 +72,8 @@ export function SearchField({
   const { palette } = useTheme();
   const { i18n, t } = useLingui();
   const [focused, setFocused] = useState(false);
-  const radius = compact ? 12 : RADIUS;
+  // the desktop's field frame: 14 px at 44 px, 12 px on the 36 px compact box
+  const radius = compact ? radii.card : radii.lg;
   return (
     <View style={{ flex: 1, minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8 }}>
       {/* the visible box sits behind the input */}
@@ -86,7 +86,7 @@ export function SearchField({
           top: compact ? 4 : 0,
           bottom: compact ? 4 : 0,
           borderRadius: radius,
-          backgroundColor: palette.field,
+          backgroundColor: palette.input,
           // web: a 2 px focus ring (box-shadow 0 0 0 2px --z-focus)
           borderWidth: focused ? 2 : compact ? 0 : 1,
           borderColor: focused ? palette.focus : palette.fieldBorder,

@@ -192,14 +192,15 @@ export function SelectField({
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 44,
-        borderRadius: radius.md,
+        // the desktop's field: 14 px frame at 44 px, the input fill
+        borderRadius: radius.lg,
         paddingStart: 12,
         paddingEnd: 10,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
         opacity: disabled ? 0.5 : 1,
-        backgroundColor: palette.field,
+        backgroundColor: palette.input,
         borderWidth: 1,
         borderColor: invalid ? palette.danger : pressed ? palette.fieldBorderHover : palette.fieldBorder,
       })}

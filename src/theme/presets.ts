@@ -128,6 +128,7 @@ export function presetPalette(preset: Preset): Palette {
       rail: c.frame,
       frame: page,
       cardBorder: step(0.08),
+      input: step(0.08),
       field: step(0.05),
       floating: c.floating,
       fg: c.fg,

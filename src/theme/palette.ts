@@ -11,6 +11,8 @@ export type Palette = {
   cardBorder: string;
   /** the edge of the floating dock: the tab bar and the composer (desktop dock border, text at 9 %) */
   dockBorder: string;
+  /** a text field's fill (desktop field_bg, a step above the boxes) */
+  input: string;
   field: string;
   floating: string;
   fg: string;
@@ -144,6 +146,7 @@ export const DARK: Palette = {
   rail: "#0A0B12",
   cardBorder: "rgba(160,170,255,0.08)",
   dockBorder: "rgba(240,241,248,0.09)",
+  input: "#1D1F31",
   frame: "#11121C",
   field: "#161826",
   floating: "#191B2A",
@@ -213,6 +216,7 @@ export const LIGHT: Palette = {
   rail: "#E4E6F0",
   cardBorder: "rgba(23,25,37,0.08)",
   dockBorder: "rgba(23,25,37,0.09)",
+  input: "#E8EAF3",
   frame: "#F3F4FA",
   field: "#FFFFFF",
   floating: "#EEF0F7",
