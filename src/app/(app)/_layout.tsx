@@ -157,9 +157,16 @@ function Pages() {
             <WidePaneContext.Provider value={wide}>{stack}</WidePaneContext.Provider>
           </PaneEdges>
         </SafeAreaProvider>
+        {/* a tablet: the connection state over the page pane, not across the divider */}
+        {wide ? <ConnectionPill inPane /> : null}
       </View>
     </SafeAreaView>
   );
+}
+
+/** The connection state over a phone's whole screen (a tablet draws it inside its page pane) */
+function PhoneConnectionPill() {
+  return useWide() ? null : <ConnectionPill />;
 }
 
 /** Signed in: one live SDK client for every screen below */
@@ -190,7 +197,7 @@ export default function AppLayout() {
       {/* App Store / Google Play purchases not reported yet (proposal 0049) */}
       <StoreCatchUp />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
-      <ConnectionPill />
+      <PhoneConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}

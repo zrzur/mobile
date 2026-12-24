@@ -18,7 +18,7 @@ import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { explainPermission, permissionOutcome } from "@/lib/permissions";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
@@ -1345,6 +1345,8 @@ export function Composer({
   const crowded = files.length > 0 || mode?.kind === "reply";
   const visible = window.height - insets.top - (keyboardHeight || (adding ? panelH + bottomInset : 0));
   const maxInput = Math.max(44, Math.floor(visible * (crowded ? 0.2 : 0.4)) - 16);
+  /** one line of the draft: 20 px, Arabic 28 (its marks below the line need the room) */
+  const inputLine = lineHeightFor(i18n.locale, 20, 16);
   const sendOn = ready;
   // nothing typed or attached: the microphone beside the emoji instead of Send (web draftEmpty),
   // on phones too (owner, 2026-12-01: recording sits with the box's other icons); Send comes back
@@ -1586,11 +1588,13 @@ export function Composer({
                     flex: 1,
                     maxHeight: maxInput,
                     minHeight: 44,
-                    paddingTop: 12,
-                    paddingBottom: 12,
+                    // Arabic takes its taller line (the placeholder sat high in a 20 px line); the
+                    // padding gives back the difference, so one line is still 44 px
+                    paddingTop: (44 - inputLine) / 2,
+                    paddingBottom: (44 - inputLine) / 2,
                     paddingHorizontal: 4,
                     fontSize: 16,
-                    lineHeight: 20,
+                    lineHeight: inputLine,
                     color: palette.fg,
                     fontFamily: fontFamily(i18n.locale),
                     // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)

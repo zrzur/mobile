@@ -30,6 +30,7 @@ import { DesignsSky, Glow } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
+import { useWide } from "@/ui/app/useWide";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row =
@@ -319,6 +320,7 @@ export default function Discover() {
   // a server of yours not on Discover yet (follows joins, leaves and the setting)
   const unlistedId = useSolid(useCallback(() => client.servers.toList().find((s) => s.ownerId === client.user?.id && !s.discoverable)?.id, [client]));
   const unlisted = unlistedId ? client.servers.get(unlistedId) : undefined;
+  const wide = useWide();
 
   // a wide window: Servers, Bots and the topics in the side panel (web Discover sidebar)
   useSideMenuSlot(
@@ -533,7 +535,7 @@ export default function Discover() {
       {!showResults && kind === "servers" ? (
         // for owners: how to get listed (web Owners, one column on a phone). A plain box: a raspberry tint on
         // the dark frame turns a muddy purple; the raspberry button is the one colour in it (Maher 2026-12-13)
-        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: palette.fieldBorder, backgroundColor: palette.field }}>
+        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.box, borderWidth: 1, borderColor: palette.cardBorder, backgroundColor: palette.field }}>
           <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.header} />
           <View style={{ gap: 4 }}>
             <AText variant="subheading" weight="bold" color={palette.header}>
@@ -548,7 +550,8 @@ export default function Discover() {
               testID="discover-owners-add"
               accessibilityRole="button"
               onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
-              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+              // as wide as its words on a tablet (it stretched 1200 px across the pane)
+              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.md, alignItems: "center", justifyContent: "center", alignSelf: wide ? "flex-start" : "stretch", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
             >
               {/* two lines when the server's name is long: a cut-off action does not say what it does */}
               <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={2} style={{ textAlign: "center" }}>

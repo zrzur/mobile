@@ -32,8 +32,14 @@ import { AText } from "@/ui/kit/Text";
  */
 /** ScreenHeader's height on a phone (src/ui/app/parts.tsx) */
 const HEADER_HEIGHT = 64;
+/** a page header inside a tablet's pane (ScreenHeader in a wide pane) */
+const PANE_HEADER_HEIGHT = 56;
 
-export function ConnectionPill() {
+/**
+ * `inPane`: drawn inside a tablet's page pane (below its top safe area, under its 56 px header),
+ * so the pill is centred over the page, not across the pane divider.
+ */
+export function ConnectionPill({ inPane = false }: { inPane?: boolean } = {}) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
@@ -73,7 +79,7 @@ export function ConnectionPill() {
       pointerEvents="box-none"
       style={{
         position: "absolute",
-        top: insets.top + HEADER_HEIGHT + 8,
+        top: inPane ? PANE_HEADER_HEIGHT + 8 : insets.top + HEADER_HEIGHT + 8,
         start: 12,
         end: 12,
         alignItems: "center",
