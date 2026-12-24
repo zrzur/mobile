@@ -1559,6 +1559,7 @@ export function Composer({
                   <View style={{ width: 8 }} />
                 )}
                 <TextInput
+                  disableFullscreenUI
                   ref={input}
                   testID="composer-input"
                   value={text}

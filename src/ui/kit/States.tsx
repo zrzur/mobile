@@ -13,7 +13,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, I18nManager, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, I18nManager, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -197,10 +197,13 @@ export function EmptyState({
   testID?: string;
 }) {
   const { palette } = useTheme();
+  // a phone on its side (compact height): the words and the action, without the picture and the air
+  const short = useWindowDimensions().height < 500;
+  const pad = short ? 16 : 48;
   if (!title) {
     return (
-      <View testID={testID} accessibilityRole={alert ? "alert" : undefined} style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-        {art ?? (icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null)}
+      <View testID={testID} accessibilityRole={alert ? "alert" : undefined} style={{ paddingVertical: pad, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
+        {short ? null : (art ?? (icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null))}
         {text ? (
           <AText variant="labelLoose" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {text}
@@ -211,8 +214,8 @@ export function EmptyState({
     );
   }
   return (
-    <View testID={testID} accessibilityRole={alert ? "alert" : "text"} style={{ paddingVertical: 48, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
-      {art ?? (icon ? <Icon name={icon} size="art" color={palette.iconMuted} /> : null)}
+    <View testID={testID} accessibilityRole={alert ? "alert" : "text"} style={{ paddingVertical: pad, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
+      {short ? null : (art ?? (icon ? <Icon name={icon} size="art" color={palette.iconMuted} /> : null))}
       <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, alignSelf: "stretch", textAlign: "center" }}>
         {title}
       </AText>

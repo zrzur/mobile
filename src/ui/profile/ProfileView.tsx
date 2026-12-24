@@ -3,7 +3,7 @@ import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, TextInput, useWindowDimensions, View } from "react-native";
 
 import { useWide } from "@/ui/app/useWide";
 import { inputDirStyle, isolateWithin } from "@/ui/kit/bidi";
@@ -424,6 +424,7 @@ export function MessageBox({ user, name, onLeave }: { user: User; name: string; 
         }}
       >
         <TextInput
+          disableFullscreenUI
           testID="profile-message-input"
           value={value}
           editable={!busy}
@@ -591,8 +592,10 @@ export function ProfileView({
   const card = frame ? framedCardWidth(width) : width;
   const room = frameRoom(frame?.frame, card);
   // 3:1 of the screen's width on a phone, even in a framed card (web
-  // --banner-height: 100vw / 3); the 460 px dialog's is 152
-  const bannerHeight = Math.min(152, Math.round(width / 3));
+  // --banner-height: 100vw / 3); the 460 px dialog's is 152. A phone on its side: a fifth of
+  // the screen's height, so the name and the buttons are in view without scrolling
+  const screenHeight = useWindowDimensions().height;
+  const bannerHeight = Math.min(152, Math.round(width / 3), Math.round(screenHeight / 5));
   const [cardHeight, setCardHeight] = useState(0);
   const effect = useEffectUrl(f?.profileEffect, f?.profileEffectFile);
   const surface = (children: React.ReactNode) => {

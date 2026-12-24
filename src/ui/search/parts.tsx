@@ -147,6 +147,7 @@ export function SheetField({
         </AText>
       </View>
       <TextInput
+        disableFullscreenUI
         ref={own}
         testID={testID}
         value={value}

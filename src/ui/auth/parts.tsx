@@ -230,6 +230,7 @@ export const TextField = forwardRef<
         }}
       >
         <TextInput
+          disableFullscreenUI
           ref={setRef}
           accessibilityLabel={label}
           aria-invalid={!!error || !!invalid}

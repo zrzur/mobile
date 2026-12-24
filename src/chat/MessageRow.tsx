@@ -783,8 +783,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
           borderStartWidth: 2,
           borderStartColor: selected ? palette.accent : f.mentioned ? palette.mentionBar : "transparent",
           backgroundColor: selected || f.mentioned ? palette.mentionBg : "transparent",
-          // the press highlight and a mention's band get soft corners like every other row
-          borderRadius: radius.row,
+          // no borderRadius here: on Android a corner radius with a one-sided border (borderStart)
+          // leaves the whole row undrawn (every message vanished on 2026-12-24, af8db3e)
           flexDirection: "row",
         }}
       >

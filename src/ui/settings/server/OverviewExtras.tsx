@@ -699,6 +699,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
                 zrzur.cc/
               </AText>
               <TextInput
+                disableFullscreenUI
                 testID="vanity-name"
                 accessibilityLabel={t`Link name`}
                 aria-invalid={!!problem}

@@ -92,6 +92,7 @@ export function StagePanel({ channel }: { channel: Channel }) {
         </View>
         {editing ? (
           <TextInput
+            disableFullscreenUI
             testID="stage-topic-field"
             value={topic}
             onChangeText={setTopic}

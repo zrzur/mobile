@@ -179,6 +179,7 @@ export function RoomControlsSheet({
 
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
         <TextInput
+          disableFullscreenUI
           testID="room-name"
           value={shownName}
           onChangeText={setName}
@@ -269,6 +270,7 @@ export function RoomControlsSheet({
       <View style={{ gap: 6 }}>
         <ListHeading title={t`Let someone in`} />
         <TextInput
+          disableFullscreenUI
           testID="room-find"
           value={query}
           onChangeText={typed}
