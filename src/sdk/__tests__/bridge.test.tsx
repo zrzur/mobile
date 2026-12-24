@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react-native";
 import { createSignal } from "solid-js";
 
-import { type Emitter, signalStore, useSdkEvent, useSolid } from "../bridge";
+import { type Emitter, sameShallow, signalStore, useSdkEvent, useSolid } from "../bridge";
 
 describe("signalStore", () => {
   it("reads the current value before anyone listens", async () => {
@@ -10,6 +10,25 @@ describe("signalStore", () => {
     expect(store.getSnapshot()).toBe(1);
     setCount(2);
     expect(store.getSnapshot()).toBe(2);
+  });
+
+  it("gives the same snapshot twice for a list rebuilt on every read (React's getSnapshot check)", async () => {
+    const [items, setItems] = createSignal(["a", "b"]);
+    const store = signalStore(() => [...items()]);
+    const first = store.getSnapshot();
+    expect(store.getSnapshot()).toBe(first);
+    setItems(["a", "b", "c"]);
+    expect(store.getSnapshot()).toEqual(["a", "b", "c"]);
+  });
+
+  it("does not call listeners when subscribing rebuilds an unchanged list", async () => {
+    const [items, setItems] = createSignal(["a"]);
+    const store = signalStore(() => [...items()]);
+    const listener = jest.fn();
+    store.subscribe(listener);
+    expect(listener).not.toHaveBeenCalled();
+    setItems(["a", "b"]);
+    expect(listener).toHaveBeenCalledTimes(1);
   });
 
   it("tells listeners when the signal changes", async () => {
@@ -63,6 +82,20 @@ describe("signalStore", () => {
     setFirst("Lina");
     expect(store.getSnapshot()).toBe("Lina Haddad");
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("sameShallow", () => {
+  it("compares arrays item by item and plain objects key by key", () => {
+    const x = {};
+    expect(sameShallow([1, x], [1, x])).toBe(true);
+    expect(sameShallow([1, {}], [1, {}])).toBe(false);
+    expect(sameShallow([1], [1, 2])).toBe(false);
+    expect(sameShallow({ a: 1, b: x }, { a: 1, b: x })).toBe(true);
+    expect(sameShallow({ a: 1 }, { a: 2 })).toBe(false);
+    expect(sameShallow(new Map(), new Map())).toBe(false);
+    expect(sameShallow(null, undefined)).toBe(false);
+    expect(sameShallow("a", "a")).toBe(true);
   });
 });
 
