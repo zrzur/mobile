@@ -149,7 +149,8 @@ export function SettingsSection({
   const windowWidth = useWindowDimensions().width;
   const asideUnder = windowWidth < 600 && isValidElement(aside) && aside.type === Button;
   return (
-    <View style={{ gap: 8 }}>
+    // a button beside the words is taller than them: 12 px keeps it off the box below (it touched "Create role")
+    <View style={{ gap: aside ? 12 : 8 }}>
       {/* nothing to show: no header row (and no gap) */}
       {title || description || aside ? (
       <View style={asideUnder ? { gap: 12, alignItems: "flex-start" } : { flexDirection: "row", alignItems: "center", gap: 12 }}>

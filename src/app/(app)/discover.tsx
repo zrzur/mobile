@@ -656,9 +656,11 @@ function Word({ label, on, clear, wide, onPress, accessibilityLabel, testID }: {
       accessibilityState={{ selected: on }}
       aria-current={on ? "true" : undefined}
       onPress={onPress}
-      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
+      // a short word ("All") starts at the column's edge like the rows under it, not centred in its 44 px target
+      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: 8, opacity: pressed ? 0.7 : 1 })}
     >
-      <AText autoDir={clear ? label : undefined} variant={wide ? "heading" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
+      {/* a tablet keeps the phone's size: the heading size read as shouting across a wide pane */}
+      <AText autoDir={clear ? label : undefined} variant="subheading" weight="bold" color={colour} numberOfLines={1}>
         {label}
       </AText>
       {clear ? <Icon name="x" size="md" color={colour} /> : null}
