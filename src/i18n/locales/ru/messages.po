@@ -3556,6 +3556,7 @@ msgstr "Медленный режим канала"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/InviteCard.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -6916,6 +6917,7 @@ msgstr "Отправленные и полученные заявки в дру�
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
@@ -7106,7 +7108,6 @@ msgstr "общее"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
-#: src/ui/settings/channel/ChannelSettings.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Feedback.tsx
@@ -8033,10 +8034,6 @@ msgstr "Порог чувствительности ввода"
 msgid "Input volume"
 msgstr "Громкость микрофона"
 
-#: src/ui/invite/InviteCard.tsx
-msgid "Inside"
-msgstr "Внутри"
-
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server insights"
@@ -8058,10 +8055,6 @@ msgstr "Оскорбления, бранные слова и унизитель�
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Оскорбления, травля, нежелательные контакты или рейды"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "Integrations"
-msgstr "Интеграции"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -18783,10 +18776,6 @@ msgstr "Пользователь покинул звонок"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "User limit"
 msgstr "Лимит пользователей"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "User management"
-msgstr "Управление пользователями"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts

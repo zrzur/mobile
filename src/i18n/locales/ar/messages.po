@@ -3556,6 +3556,7 @@ msgstr "الوضع البطيء للقناة"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/InviteCard.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -6916,6 +6917,7 @@ msgstr "تنتظر هنا طلبات الصداقة التي ترسلها أو �
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
@@ -7106,7 +7108,6 @@ msgstr "عام"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
-#: src/ui/settings/channel/ChannelSettings.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Feedback.tsx
@@ -8033,10 +8034,6 @@ msgstr "عتبة حساسية الإدخال"
 msgid "Input volume"
 msgstr "مستوى صوت الإدخال"
 
-#: src/ui/invite/InviteCard.tsx
-msgid "Inside"
-msgstr "في الداخل"
-
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server insights"
@@ -8058,10 +8055,6 @@ msgstr "الشتائم والإهانات والألقاب التي تحقّر �
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "إهانات، أو استهداف شخص ما، أو تواصل غير مرغوب فيه، أو غارات"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "Integrations"
-msgstr "التكاملات"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -18783,10 +18776,6 @@ msgstr "مغادرة مستخدم للمكالمة"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "User limit"
 msgstr "الحد الأقصى للمشاركين"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "User management"
-msgstr "إدارة المستخدمين"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts

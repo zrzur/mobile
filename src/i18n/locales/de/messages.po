@@ -311,7 +311,7 @@ msgstr "{0} von {1} ausgewählt"
 #. placeholder {1}: answer.max_active
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "{0} of {1} waiting."
-msgstr "{0} von {1} warten."
+msgstr "{0} von {1} ausstehend."
 
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
@@ -3556,6 +3556,7 @@ msgstr "Kanal-Slowmode"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/InviteCard.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -3922,7 +3923,7 @@ msgstr "Klar"
 
 #: src/app/(app)/settings-status.tsx
 msgid "Clear after"
-msgstr "Löschen nach"
+msgstr "Zurücksetzen nach"
 
 #: src/app/(app)/discover.tsx
 msgid "Clear filters"
@@ -3948,7 +3949,7 @@ msgstr "Klicke auf die folgenden Optionen um mehr über die verschiedenen Änder
 
 #: src/ui/settings/userSections.ts
 msgid "Client settings"
-msgstr "Clienteinstellungen"
+msgstr "App-Einstellungen"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "clips"
@@ -5094,7 +5095,7 @@ msgstr "Dekoration"
 
 #: src/ui/designs/labels.ts
 msgid "Decorations"
-msgstr "Rahmen"
+msgstr "Dekorationen"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Decrease {label}"
@@ -6916,6 +6917,7 @@ msgstr "Freundschaftsanfragen, die du sendest oder erhältst, warten hier."
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
@@ -7106,7 +7108,6 @@ msgstr "allgemein"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
-#: src/ui/settings/channel/ChannelSettings.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Feedback.tsx
@@ -8033,10 +8034,6 @@ msgstr "Schwelle der Eingabeempfindlichkeit"
 msgid "Input volume"
 msgstr "Eingangslautstärke"
 
-#: src/ui/invite/InviteCard.tsx
-msgid "Inside"
-msgstr "Drinnen"
-
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server insights"
@@ -8058,10 +8055,6 @@ msgstr "Beleidigungen, Schimpfwörter und abwertende Bezeichnungen für Menschen
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Beleidigungen, gezielte Angriffe, unerwünschter Kontakt oder Raids"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "Integrations"
-msgstr "Integrationen"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -9839,7 +9832,7 @@ msgstr "Mitternachts-Kopfhörer"
 #: src/ui/designs/packLabels.ts
 #: src/ui/settings/user/Appearance.tsx
 msgid "Midnight Pulse"
-msgstr "Midnight Pulse"
+msgstr "Mitternachtspuls"
 
 #: src/voice/ui/InCall.tsx
 msgid "Minimise the call"
@@ -14696,7 +14689,7 @@ msgstr "Senden"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Send a bug or a private security report to the Zrzur team and follow its status. Verified reports earn Bug Hunter."
-msgstr "Schicke dem Zrzur-Team eine Fehler- oder private Sicherheitsmeldung und verfolge ihren Status. Bestätigte Meldungen bringen Fehlerjäger."
+msgstr "Schicke dem Zrzur-Team eine Fehler- oder private Sicherheitsmeldung und verfolge ihren Status. Bestätigte Meldungen bringen dir das Abzeichen „Fehlerjäger“."
 
 #: src/ui/home/FirstScreen.tsx
 #: src/ui/home/HomePage.tsx
@@ -17175,7 +17168,7 @@ msgstr "Der Haupt-Avatar der Person"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Theme"
-msgstr "Design"
+msgstr "Farbschema"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "There are unresolved serious safety violations."
@@ -18783,10 +18776,6 @@ msgstr "Benutzer hat den Anruf verlassen"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "User limit"
 msgstr "Teilnehmerlimit"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "User management"
-msgstr "Benutzerverwaltung"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts

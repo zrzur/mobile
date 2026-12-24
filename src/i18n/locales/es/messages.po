@@ -3556,6 +3556,7 @@ msgstr "Modo lento del canal"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/InviteCard.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -6916,6 +6917,7 @@ msgstr "Las solicitudes de amistad que envías o recibes esperan aquí."
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
@@ -7106,7 +7108,6 @@ msgstr "general"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
-#: src/ui/settings/channel/ChannelSettings.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Feedback.tsx
@@ -8033,10 +8034,6 @@ msgstr "Umbral de sensibilidad de entrada"
 msgid "Input volume"
 msgstr "Volumen de entrada"
 
-#: src/ui/invite/InviteCard.tsx
-msgid "Inside"
-msgstr "Dentro"
-
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server insights"
@@ -8058,10 +8055,6 @@ msgstr "Insultos, injurias y apelativos de odio hacia las personas."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Insultos, acoso a alguien, contacto no deseado o raids"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "Integrations"
-msgstr "Integraciones"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -18783,10 +18776,6 @@ msgstr "Un usuario salió de la llamada"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "User limit"
 msgstr "Límite de usuarios"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "User management"
-msgstr "Gestión de usuarios"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts

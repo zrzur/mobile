@@ -255,7 +255,7 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
           ) : !asksFirst && data.inside?.length ? (
             <View style={{ gap: 8 }}>
               <AText variant="smallLoose" weight="medium" color={palette.muted}>
-                {t`Inside`}
+                {t`Channels`}
               </AText>
               <View style={INSIDE_BOX(palette)}>
                 {data.inside.map((channel, i) => (

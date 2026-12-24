@@ -3556,6 +3556,7 @@ msgstr "频道慢速模式"
 
 #: src/chat/Suggestions.tsx
 #: src/ui/find/FindScreen.tsx
+#: src/ui/invite/InviteCard.tsx
 #: src/ui/invite/ServerImportFlow.tsx
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/server/AuditLog.tsx
@@ -6916,6 +6917,7 @@ msgstr "你发送或收到的好友请求会在这里等待。"
 
 #: src/app/(app)/friends.tsx
 #: src/app/(app)/notifications.tsx
+#: src/ui/app/PhoneTabs.tsx
 #: src/ui/app/YouSheet.tsx
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/invite/CreateServer.tsx
@@ -7106,7 +7108,6 @@ msgstr "综合"
 
 #: src/ui/invite/CreateServer.tsx
 #: src/ui/settings/channel/CategorySettings.tsx
-#: src/ui/settings/channel/ChannelSettings.tsx
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/serverSections.ts
 #: src/ui/settings/user/Feedback.tsx
@@ -8033,10 +8034,6 @@ msgstr "输入灵敏度阈值"
 msgid "Input volume"
 msgstr "输入音量"
 
-#: src/ui/invite/InviteCard.tsx
-msgid "Inside"
-msgstr "内部"
-
 #: src/ui/settings/server/Insights.tsx
 #: src/ui/settings/serverSections.ts
 msgctxt "server insights"
@@ -8058,10 +8055,6 @@ msgstr "侮辱、歧视性称呼以及针对他人的仇恨称谓。"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "侮辱、针对他人、骚扰或突袭"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "Integrations"
-msgstr "集成"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -18783,10 +18776,6 @@ msgstr "用户离开了通话"
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "User limit"
 msgstr "用户上限"
-
-#: src/ui/settings/channel/ChannelSettings.tsx
-msgid "User management"
-msgstr "用户管理"
 
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/userSections.ts
