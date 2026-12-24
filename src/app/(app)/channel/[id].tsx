@@ -204,6 +204,8 @@ export default function ChannelScreen() {
     type: c.type,
     name: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.type === "SavedMessages" ? "" : c.name,
     icon: channelIcon(c),
+    // a voice room's own chat: its speaker, not a "#"
+    voice: !!c.isVoice,
     presence: c.recipient?.presence,
     canSend: c.type === "SavedMessages" || c.type === "DirectMessage" || c.type === "Group" || c.havePermission("SendMessage"),
     canManage: c.type === "SavedMessages" || c.havePermission("ManageMessages"),
@@ -441,8 +443,9 @@ export default function ChannelScreen() {
                 // a phone (Discord's phone app): the name and a chevron (the details are a tap away), the topic or server under it
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+                    {head?.voice ? <View style={{ marginEnd: 4 }}><Icon name={head.icon} size="sm" color={palette.iconMuted} /></View> : null}
                     <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
-                      {head?.type === "TextChannel" ? `# ${title}` : title}
+                      {head?.type === "TextChannel" && !head.voice ? `# ${title}` : title}
                     </AText>
                     <Icon name="caret-right" size="sm" color={palette.iconMuted} />
                   </View>
