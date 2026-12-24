@@ -1,5 +1,5 @@
 import { DARK, LIGHT } from "../palette";
-import { luminance, mix } from "../presets";
+import { luminance } from "../presets";
 
 const ratio = (a: string, b: string) => {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
