@@ -12562,7 +12562,7 @@ msgstr "Escanea o usa el código en tu aplicación de autenticación."
 
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please select a method to authenticate your request."
-msgstr "Por favor, seleccione un método para autenticar su solicitud."
+msgstr "Por favor, selecciona un método para autenticar tu solicitud."
 
 #: src/app/confirm-change/[token].tsx
 #: src/app/delete/[token].tsx

@@ -15,7 +15,7 @@ msgstr "« {0} » fait {fileSize}. Tu peux envoyer des fichiers jusqu’à {maxS
 #. placeholder {0}: removing.name
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "\"{0}\" leaves your stickers. Messages that carried it keep its name."
-msgstr "« {0} » quitte vos stickers. Les messages qui le contenaient gardent son nom."
+msgstr "« {0} » quitte tes stickers. Les messages qui le contenaient gardent son nom."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "\"{deletingName}\" stops filtering messages right away."
@@ -693,7 +693,7 @@ msgstr "<0/> a quitté le serveur"
 
 #: src/app/(app)/notifications.tsx
 msgid "<0/> mentioned you in <1/>"
-msgstr "<0/> vous a mentionné dans <1/>"
+msgstr "<0/> t'a mentionné dans <1/>"
 
 #: src/chat/SystemLine.tsx
 msgid "<0/> pinned <1/>"
@@ -701,7 +701,7 @@ msgstr "<0/> a épinglé <1/>"
 
 #: src/app/(app)/notifications.tsx
 msgid "<0/> sent you a friend request."
-msgstr "<0/> vous a envoyé une demande d'ami."
+msgstr "<0/> t'a envoyé une demande d'ami."
 
 #: src/chat/SystemLine.tsx
 msgid "<0/> started a call"
@@ -885,7 +885,7 @@ msgstr "Un badge signifie uniquement ce qu'indique cette page. Ce n'est ni une r
 
 #: src/ui/settings/server/TicketRules.tsx
 msgid "A bot of this server joins every ticket. It can open tickets for members, close, take and remind, and it answers the buttons and menus of your own on the ticket messages."
-msgstr "Un bot de ce serveur rejoint chaque ticket. Il peut ouvrir des tickets pour les membres, les fermer, les prendre en charge et envoyer des rappels, et il répond à vos propres boutons et menus dans les messages des tickets."
+msgstr "Un bot de ce serveur rejoint chaque ticket. Il peut ouvrir des tickets pour les membres, les fermer, les prendre en charge et envoyer des rappels, et il répond à tes propres boutons et menus dans les messages des tickets."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "A bot sends spam, abuses commands or asks for too much"
@@ -1054,7 +1054,7 @@ msgstr "Un salon privé"
 
 #: src/ui/server/tickets/OpenTicketSheet.tsx
 msgid "A private channel between you and the staff of this server."
-msgstr "Un salon privé entre vous et l’équipe de ce serveur."
+msgstr "Un salon privé entre toi et l’équipe de ce serveur."
 
 #: src/ui/inbox/ReminderNotices.tsx
 msgid "A reminder is due, but its message is no longer available."
@@ -1114,7 +1114,7 @@ msgstr "Un fichier texte à l’adresse"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "A ticket is a private channel: only the member who opened it, the roles you pick and the people who see every channel can read it."
-msgstr "Un ticket est un salon privé : seuls le membre qui l’a ouvert, les rôles que vous choisissez et les personnes qui voient tous les salons peuvent le lire."
+msgstr "Un ticket est un salon privé : seuls le membre qui l’a ouvert, les rôles que tu choisis et les personnes qui voient tous les salons peuvent le lire."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "A verified email address."
@@ -1380,7 +1380,7 @@ msgstr "Ajouter <0>{0}</0> à Découvrir"
 
 #: src/ui/settings/server/TicketRules.tsx
 msgid "Add a bot to the server first (Apps)."
-msgstr "Ajoutez d'abord un bot au serveur (Applications)."
+msgstr "Ajoute d'abord un bot au serveur (Applications)."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Add a button"
@@ -1513,7 +1513,7 @@ msgstr "Ajouter en ami"
 
 #: src/app/(app)/new-group.tsx
 msgid "Add friends first to start a group with them."
-msgstr "Ajoutez d'abord des amis pour créer un groupe avec eux."
+msgstr "Ajoute d'abord des amis pour créer un groupe avec eux."
 
 #: src/app/(app)/channel-details/[id].tsx
 #: src/app/(app)/new-group.tsx
@@ -1786,7 +1786,7 @@ msgstr "Les {0} places sont prises. L'événement apparaîtra alors au-delà de 
 
 #: src/auth/errorText.ts
 msgid "All {capacity} seats are taken. Confirm to seat one more person."
-msgstr "Les {capacity} places sont prises. Confirmez pour placer une personne de plus."
+msgstr "Les {capacity} places sont prises. Confirme pour placer une personne de plus."
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "All actions"
@@ -1865,7 +1865,7 @@ msgstr "tous les salons vocaux réunis"
 
 #: src/chat/MessageSheet.tsx
 msgid "All your sticker places are used."
-msgstr "Tous vos emplacements de stickers sont utilisés."
+msgstr "Tous tes emplacements de stickers sont utilisés."
 
 #: src/ui/settings/PermissionEditor.tsx
 #: src/ui/settings/server/Apps.tsx
@@ -1918,7 +1918,7 @@ msgstr "Être déjà Bug Hunter, avec au moins 10 rapports confirmés ou une fai
 
 #: src/auth/errorText.ts
 msgid "Already friends with this user."
-msgstr "Vous êtes déjà amis avec cet utilisateur."
+msgstr "Tu es déjà ami avec cet utilisateur."
 
 #: src/ui/auth/AuthPage.tsx
 msgid "Already have an account?"
@@ -2302,7 +2302,7 @@ msgstr "Archivé"
 #. placeholder {1}: chat.name
 #: src/ui/profile/UserMenu.tsx
 msgid "Are you sure you want to remove {0} from {1}?"
-msgstr "Êtes-vous sûr de vouloir retirer {0} de {1} ?"
+msgstr "Es-tu sûr de vouloir retirer {0} de {1} ?"
 
 #: src/ui/designs/packLabels.ts
 msgid "Arena Lights"
@@ -3395,11 +3395,11 @@ msgstr "Modifier les pseudonymes des autres membres"
 
 #: src/ui/settings/permissions.ts
 msgid "Change own avatar"
-msgstr "Modifier votre propre avatar"
+msgstr "Modifier ton propre avatar"
 
 #: src/ui/settings/permissions.ts
 msgid "Change own nickname"
-msgstr "Modifier votre propre pseudonyme"
+msgstr "Modifier ton propre pseudonyme"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Change password"
@@ -3677,7 +3677,7 @@ msgstr "Vérifie ta connexion et réessaie. Le lien lui-même est peut-être val
 #: src/ui/auth/ConfirmEmailStrip.tsx
 #: src/ui/auth/JoinByLink.tsx
 msgid "Check your email"
-msgstr "Consultez vos e-mails"
+msgstr "Consulte tes e-mails"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Check your inbox"
@@ -3731,11 +3731,11 @@ msgstr "Choisir un fichier"
 
 #: src/app/(auth)/reset/[token].tsx
 msgid "Choose a new password for your Zrzur account."
-msgstr "Choisissez un nouveau mot de passe pour votre compte Zrzur."
+msgstr "Choisis un nouveau mot de passe pour ton compte Zrzur."
 
 #: src/app/(auth)/verify/[token].tsx
 msgid "Choose a password"
-msgstr "Choisissez un mot de passe"
+msgstr "Choisis un mot de passe"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Choose a role"
@@ -3944,7 +3944,7 @@ msgstr "Appuie à nouveau pour confirmer"
 
 #: src/ui/notices/PolicySheet.tsx
 msgid "Click on the items below to learn more about different changes!"
-msgstr "Cliquez sur les éléments ci-dessous pour en savoir plus sur les différents changements !"
+msgstr "Clique sur les éléments ci-dessous pour en savoir plus sur les différents changements !"
 
 #: src/ui/settings/userSections.ts
 msgid "Client settings"
@@ -4316,7 +4316,7 @@ msgstr "Confirme que tu peux le représenter avant d'envoyer."
 #. placeholder {0}: number(days)
 #: src/ui/settings/user/Connections.tsx
 msgid "Confirm within {0} days"
-msgstr "Confirmez dans les {0} jours"
+msgstr "Confirme dans les {0} jours"
 
 #. placeholder {0}: left.count
 #: src/ui/auth/ConfirmEmailStrip.tsx
@@ -4660,7 +4660,7 @@ msgstr "Cosmos"
 
 #: src/auth/errorText.ts
 msgid "Could not find what you requested."
-msgstr "Impossible de trouver ce que vous avez demandé."
+msgstr "Impossible de trouver ce que tu as demandé."
 
 #: src/chat/rich/TextPreview.tsx
 msgid "Could not load the file."
@@ -5917,7 +5917,7 @@ msgstr "Modifier le webhook"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/server/ServerSheet.tsx
 msgid "Edit your identity"
-msgstr "Modifier votre profil sur le serveur"
+msgstr "Modifier ton profil sur le serveur"
 
 #: src/ui/settings/auditText.ts
 msgid "edited {channel}"
@@ -6134,13 +6134,13 @@ msgstr "Saisis un nom de domaine comme example.com, sans https:// ni chemin."
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "Enter a new name for this session"
-msgstr "Saisissez un nouveau nom pour cette session"
+msgstr "Saisis un nouveau nom pour cette session"
 
 #: src/app/(auth)/reset/[token].tsx
 #: src/app/(auth)/signup.tsx
 #: src/app/(auth)/verify/[token].tsx
 msgid "Enter a new password."
-msgstr "Saisissez un nouveau mot de passe."
+msgstr "Saisis un nouveau mot de passe."
 
 #: src/auth/validate.ts
 #: src/ui/settings/user/Account.tsx
@@ -6174,19 +6174,19 @@ msgstr "Saisis ton mot de passe actuel, puis choisis-en un nouveau que tu n'util
 #: src/app/(auth)/login.tsx
 #: src/ui/settings/user/Account.tsx
 msgid "Enter your current password."
-msgstr "Entrez votre mot de passe actuel."
+msgstr "Entre ton mot de passe actuel."
 
 #: src/app/(auth)/resend.tsx
 msgid "Enter your email and we'll send you a fresh link."
-msgstr "Entrez votre adresse e-mail et nous vous enverrons un nouveau lien."
+msgstr "Entre ton adresse e-mail et nous t'enverrons un nouveau lien."
 
 #: src/app/(auth)/signup.tsx
 msgid "Enter your invite code."
-msgstr "Saisissez votre code d'invitation."
+msgstr "Saisis ton code d'invitation."
 
 #: src/app/(setup)/username.tsx
 msgid "Enter your preferred username."
-msgstr "Entrez votre nom d'utilisateur préféré."
+msgstr "Entre ton nom d'utilisateur préféré."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -6423,7 +6423,7 @@ msgstr "Échec de l'activation des notifications. Zrzur ne dispose pas de l'auto
 
 #: src/notifications/PushSettings.tsx
 msgid "Failed to enable push notifications. Please try again later."
-msgstr "Échec de l'activation des notifications push. Veuillez réessayer plus tard."
+msgstr "Échec de l'activation des notifications push. Réessaie plus tard."
 
 #: src/auth/errorText.ts
 msgid "Failed to process the image you provided."
@@ -7734,7 +7734,7 @@ msgstr "Maintiens appuyé pour les options"
 
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Hold to remove it from your stickers"
-msgstr "Maintenez pour le retirer de vos stickers"
+msgstr "Maintiens pour le retirer de tes stickers"
 
 #: src/voice/ui/CallControls.tsx
 msgid "Hold to talk"
@@ -8667,11 +8667,11 @@ msgstr "Laisser entrer plus de monde ?"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Let new members pick their interests and get roles."
-msgstr "Laissez les nouveaux membres choisir leurs centres d'intérêt et obtenir des rôles."
+msgstr "Laisse les nouveaux membres choisir leurs centres d'intérêt et obtenir des rôles."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Let people find and join your server. A moderator reviews every request, and you can take it off at any time."
-msgstr "Laissez les gens trouver et rejoindre votre serveur. Un modérateur examine chaque demande, et vous pouvez le retirer à tout moment."
+msgstr "Laisse les gens trouver et rejoindre ton serveur. Un modérateur examine chaque demande, et tu peux le retirer à tout moment."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Let someone in"
@@ -9033,7 +9033,7 @@ msgstr "Design du hall"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Lobby settings saved. Your members now see this design."
-msgstr "Paramètres du hall enregistrés. Vos membres voient maintenant ce design."
+msgstr "Paramètres du hall enregistrés. Tes membres voient maintenant ce design."
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Local volume"
@@ -9070,7 +9070,7 @@ msgstr "Connecte-toi ou crée un compte, et l’invitation s’ouvrira."
 
 #: src/app/(auth)/login.tsx
 msgid "Log in to pick up right where you left off."
-msgstr "Connectez-vous pour reprendre là où vous vous êtes arrêté."
+msgstr "Connecte-toi pour reprendre là où tu t'es arrêté."
 
 #: src/app/(setup)/age.tsx
 #: src/ui/settings/user/Sessions.tsx
@@ -9232,7 +9232,7 @@ msgstr "Créer une nouvelle adresse"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Make the lobby yours. Everything here shows in the lobby after saving."
-msgstr "Personnalisez le hall. Tout ce qui est ici apparaît dans le hall après l'enregistrement."
+msgstr "Personnalise le hall. Tout ce qui est ici apparaît dans le hall après l'enregistrement."
 
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Make this page yours in Server settings, Lobby: a welcome text, buttons, questions and your team."
@@ -9415,7 +9415,7 @@ msgstr "Les salons pour adultes sont en pause : personne ne peut ouvrir ce conte
 
 #: src/ui/settings/user/Account.tsx
 msgid "Mature content is hidden for your age."
-msgstr "Le contenu pour adultes est masqué pour votre âge."
+msgstr "Le contenu pour adultes est masqué pour ton âge."
 
 #: src/app/(app)/invite/[serverId].tsx
 #: src/ui/settings/server/Members.tsx
@@ -9585,7 +9585,7 @@ msgstr "Les membres du serveur voient tout l'événement et peuvent y répondre.
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Members open a private channel with your staff."
-msgstr "Les membres ouvrent un salon privé avec votre équipe."
+msgstr "Les membres ouvrent un salon privé avec ton équipe."
 
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Members pick up to five tags for each post, and everyone can filter posts by tag."
@@ -9705,7 +9705,7 @@ msgstr "Message à @{name}"
 
 #: src/chat/MessageRow.tsx
 msgid "Message not loaded, click to jump"
-msgstr "Message non chargé, cliquez pour y accéder"
+msgstr "Message non chargé, clique pour y accéder"
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "Message received"
@@ -10471,7 +10471,7 @@ msgstr "Aucun salon vocal accessible"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "No actions have been taken on your account."
-msgstr "Aucune mesure n'a été prise sur votre compte."
+msgstr "Aucune mesure n'a été prise sur ton compte."
 
 #: src/ui/settings/server/Members.tsx
 msgid "No active invites"
@@ -10495,7 +10495,7 @@ msgstr "Aucun bannissement ne correspond à cette recherche"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "No beta features are open to you right now."
-msgstr "Aucune fonctionnalité bêta n'est ouverte pour vous pour le moment."
+msgstr "Aucune fonctionnalité bêta n'est ouverte pour toi pour le moment."
 
 #: src/ui/settings/server/TicketRules.tsx
 msgid "No bot"
@@ -10549,7 +10549,7 @@ msgstr "Aucune commande pour l’instant"
 
 #: src/ui/app/ConversationList.tsx
 msgid "No conversation matches your search."
-msgstr "Aucune conversation ne correspond à votre recherche."
+msgstr "Aucune conversation ne correspond à ta recherche."
 
 #: src/ui/events/EventEditor.tsx
 msgid "No cover yet"
@@ -10561,7 +10561,7 @@ msgstr "Aucun émoji personnalisé pour l'instant"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "No decorations match your search."
-msgstr "Aucune décoration ne correspond à votre recherche."
+msgstr "Aucune décoration ne correspond à ta recherche."
 
 #: src/ui/server/ServerInfo.tsx
 msgid "No description provided."
@@ -10584,7 +10584,7 @@ msgstr "Aucun effet"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "No effects match your search."
-msgstr "Aucun effet ne correspond à votre recherche."
+msgstr "Aucun effet ne correspond à ta recherche."
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "No emoji found"
@@ -11137,7 +11137,7 @@ msgstr "Rien à restaurer pour ce compte."
 
 #: src/app/(app)/notifications.tsx
 msgid "Nothing waits for you. New mentions and friend requests show here."
-msgstr "Rien ne vous attend. Les nouvelles mentions et demandes d'ami apparaissent ici."
+msgstr "Rien ne t'attend. Les nouvelles mentions et demandes d'ami apparaissent ici."
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Nothing: sharing is off."
@@ -11325,7 +11325,7 @@ msgstr "Activé. Quand beaucoup de monde rejoint en même temps, les dix premier
 #: src/ui/settings/server/Channels.tsx
 #: src/ui/settings/server/Roles.tsx
 msgid "Once it's deleted, there's no going back."
-msgstr "Après la suppression, vous ne pourrez plus revenir en arrière."
+msgstr "Après la suppression, tu ne pourras plus revenir en arrière."
 
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "One channel or profile on one platform: followers on different platforms are not added together. Any kind of legitimate content counts; a genre is never a reason to refuse."
@@ -11353,7 +11353,7 @@ msgstr "Une courte ligne sur cette catégorie"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name."
-msgstr "Un lien court et facile à retenir pour votre serveur, comme zrzur.cc/votre-nom."
+msgstr "Un lien court et facile à retenir pour ton serveur, comme zrzur.cc/ton-nom."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "One short, memorable link for your server, like zrzur.cc/your-name. Unlocked at Wings level {requiredLevel}."
@@ -11365,7 +11365,7 @@ msgstr "Un an sur Zrzur"
 
 #: src/ui/settings/user/Account.tsx
 msgid "One-time backup codes for when you can't use your authenticator."
-msgstr "Codes de secours à usage unique pour quand vous ne pouvez pas utiliser votre application d'authentification."
+msgstr "Codes de secours à usage unique pour quand tu ne peux pas utiliser ton application d'authentification."
 
 #: src/ui/settings/user/Account.tsx
 msgid "One-time backup codes for when you can't use your authenticator. New codes replace your current ones and are shown only once."
@@ -11506,7 +11506,7 @@ msgstr "Seul le propriétaire du serveur peut modifier son apparence dans Décou
 
 #: src/chat/EncryptedLine.tsx
 msgid "Only the people in it can read it. Write here from Zrzur on the web or on your computer; the phone app can't encrypt messages yet."
-msgstr "Seules les personnes qui y participent peuvent la lire. Écrivez ici depuis Zrzur sur le web ou sur votre ordinateur ; l’application mobile ne peut pas encore chiffrer les messages."
+msgstr "Seules les personnes qui y participent peuvent la lire. Écris ici depuis Zrzur sur le web ou sur ton ordinateur ; l’application mobile ne peut pas encore chiffrer les messages."
 
 #: src/ui/events/EventScreen.tsx
 msgid "Only the people taking part see the names."
@@ -11553,7 +11553,7 @@ msgstr "Seuls toi et les rôles ou membres que tu ajoutes peuvent le voir."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Only you and Zrzur's security reviewers can read a security report. Nothing about it is shown on your profile."
-msgstr "Seuls vous et les examinateurs de sécurité de Zrzur pouvez lire un rapport de sécurité. Rien n'en apparaît sur votre profil."
+msgstr "Seuls toi et les examinateurs de sécurité de Zrzur pouvez lire un rapport de sécurité. Rien n'en apparaît sur ton profil."
 
 #: src/voice/ui/CallAlone.tsx
 msgid "Only you are here. The others can join while you stay in the call."
@@ -12276,7 +12276,7 @@ msgstr "Choisir une heure"
 
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Pick a time at least a minute ahead."
-msgstr "Choisissez une heure au moins une minute plus tard."
+msgstr "Choisis une heure au moins une minute plus tard."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time that is still ahead."
@@ -12284,7 +12284,7 @@ msgstr "Choisis une heure qui n'est pas encore passée."
 
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Pick a time within the next {maxDays} days."
-msgstr "Choisissez une heure dans les {maxDays} prochains jours."
+msgstr "Choisis une heure dans les {maxDays} prochains jours."
 
 #: src/chat/RemindSheet.tsx
 msgid "Pick a time within the next year."
@@ -12292,7 +12292,7 @@ msgstr "Choisis une heure dans l'année qui vient."
 
 #: src/app/(setup)/username.tsx
 msgid "Pick a username that you want people to be able to find you by. This can be changed later in your user settings."
-msgstr "Choisissez le nom d'utilisateur par lequel vous souhaitez être trouvé. Il peut être changé plus tard dans les paramètres."
+msgstr "Choisis le nom d'utilisateur par lequel tu souhaites être trouvé. Il peut être changé plus tard dans les paramètres."
 
 #: src/ui/settings/server/Soundboard.tsx
 msgid "Pick an MP3, OGG or WAV file."
@@ -12528,7 +12528,7 @@ msgstr "Se joue une fois quand quelqu'un ouvre ton profil, jusqu'à 4 secondes."
 
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please confirm this action using the selected method."
-msgstr "Confirmez en utilisant la méthode sélectionnée."
+msgstr "Confirme en utilisant la méthode sélectionnée."
 
 #: src/app/(auth)/login.tsx
 #: src/app/(auth)/resend.tsx
@@ -12536,7 +12536,7 @@ msgstr "Confirmez en utilisant la méthode sélectionnée."
 #: src/app/(auth)/signup.tsx
 #: src/ui/auth/JoinByLink.tsx
 msgid "Please enter your email."
-msgstr "Entrez votre adresse e-mail."
+msgstr "Entre ton adresse e-mail."
 
 #: src/auth/age.ts
 #: src/auth/validate.ts
@@ -12554,15 +12554,15 @@ msgstr "Remplis ce champ."
 
 #: src/auth/errorText.ts
 msgid "Please log in again."
-msgstr "Veuillez vous reconnecter."
+msgstr "Reconnecte-toi."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Please scan or use the token below in your authenticator app."
-msgstr "Veuillez scanner ou utiliser le jeton ci-dessous dans votre application d'authentification."
+msgstr "Scanne ou utilise le jeton ci-dessous dans ton application d'authentification."
 
 #: src/ui/settings/MfaFlow.tsx
 msgid "Please select a method to authenticate your request."
-msgstr "Sélectionnez une méthode pour vous authentifier."
+msgstr "Sélectionne une méthode pour t'authentifier."
 
 #: src/app/confirm-change/[token].tsx
 #: src/app/delete/[token].tsx
@@ -13303,7 +13303,7 @@ msgstr "Retirer {soundName}"
 
 #: src/ui/profile/UserMenu.tsx
 msgid "Remove {who} from your friends?"
-msgstr "Retirer {who} de vos amis ?"
+msgstr "Retirer {who} de tes amis ?"
 
 #: src/chat/MessageSheet.tsx
 #: src/chat/reactions/WhoReactedSheet.tsx
@@ -13722,7 +13722,7 @@ msgstr "Impossible de charger les demandes"
 #: src/app/(app)/friends.tsx
 #: src/ui/shield/MessageRequestsGroup.tsx
 msgid "Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations."
-msgstr "Demandes de comptes qui semblent envoyer en masse. Elles ne vous notifient pas. Acceptez-en une pour la déplacer dans vos conversations."
+msgstr "Demandes de comptes qui semblent envoyer en masse. Elles ne te notifient pas. Accepte-en une pour la déplacer dans tes conversations."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Requests from Zrzur"
@@ -14207,7 +14207,7 @@ msgstr "Enregistrer"
 
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Save a sticker you like from a chat: hold the message and choose Save sticker."
-msgstr "Enregistrez un sticker qui vous plaît depuis une discussion : maintenez le message et choisissez « Enregistrer le sticker »."
+msgstr "Enregistre un sticker qui te plaît depuis une discussion : maintiens le message et choisis « Enregistrer le sticker »."
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Save an event as a draft to finish it later. Only organisers see drafts."
@@ -14282,7 +14282,7 @@ msgstr "Enregistrer dans Photos"
 
 #: src/app/(app)/channel/[id].tsx
 msgid "Save to your notes"
-msgstr "Enregistrer dans vos notes"
+msgstr "Enregistrer dans tes notes"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Save username"
@@ -14331,7 +14331,7 @@ msgstr "Enregistré dans ton profil."
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved to your stickers"
-msgstr "Enregistré dans vos stickers"
+msgstr "Enregistré dans tes stickers"
 
 #: src/chat/MessageSheet.tsx
 msgid "Saved. Only you see your saved messages."
@@ -15074,7 +15074,7 @@ msgstr "Configurer"
 
 #: src/app/(auth)/signup.tsx
 msgid "Set up your account and make yourself at home."
-msgstr "Configurez votre compte et installez-vous confortablement."
+msgstr "Configure ton compte et installe-toi confortablement."
 
 #: src/app/(app)/settings-status.tsx
 msgid "Set your status"
@@ -16320,7 +16320,7 @@ msgstr "Tags"
 
 #: src/ui/threads/StartThreadSheet.tsx
 msgid "Tags (choose at least one)"
-msgstr "Tags (choisissez-en au moins un)"
+msgstr "Tags (choisis-en au moins un)"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Tags use 2–24 letters, numbers, - or _."
@@ -16412,11 +16412,11 @@ msgstr "Prévenir les membres par message privé"
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Tell us what you need and we will answer here."
-msgstr "Dites-nous ce dont vous avez besoin et nous vous répondrons ici."
+msgstr "Dis-nous ce dont tu as besoin et nous te répondrons ici."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Tell us what's wrong in your own words"
-msgstr "Dites-nous ce qui ne va pas avec vos propres mots"
+msgstr "Dis-nous ce qui ne va pas avec tes propres mots"
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "Template link"
@@ -16512,7 +16512,7 @@ msgstr "Merci ! Ton signalement a été envoyé. L'équipe de modération va l'e
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Thanks. Your report was sent to Zrzur Trust & Safety."
-msgstr "Merci. Votre signalement a été envoyé à l'équipe Confiance et sécurité de Zrzur."
+msgstr "Merci. Ton signalement a été envoyé à l'équipe Confiance et sécurité de Zrzur."
 
 #: src/auth/errorText.ts
 msgid "That action had no effect."
@@ -16787,7 +16787,7 @@ msgstr "Le formulaire n’a pas pu être envoyé."
 
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "The GIF service couldn't be reached. Please try again."
-msgstr "Impossible de joindre le service de GIF. Réessayez."
+msgstr "Impossible de joindre le service de GIF. Réessaie."
 
 #: src/chat/Composer.tsx
 msgid "The image could not be pasted."
@@ -16823,7 +16823,7 @@ msgstr "Le membre qui l'a ouvert ne peut pas le fermer."
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "The member who opened it will no longer see it. You can reopen it or delete it later."
-msgstr "Le membre qui l’a ouvert ne le verra plus. Vous pourrez le rouvrir ou le supprimer plus tard."
+msgstr "Le membre qui l’a ouvert ne le verra plus. Tu pourras le rouvrir ou le supprimer plus tard."
 
 #: src/ui/settings/user/VoiceMicTest.tsx
 msgid "The microphone could not be recorded. Check access to it."
@@ -16839,7 +16839,7 @@ msgstr "Le test du micro ne peut pas se lancer pendant un appel."
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The month and year of birth on this account are below the minimum age for Zrzur. Content marked as mature is closed, and our team may review the account. If the date is wrong, write to privacy@zrzur.com."
-msgstr "Le mois et l'année de naissance de ce compte sont en dessous de l'âge minimum pour Zrzur. Les contenus pour adultes sont fermés et notre équipe peut examiner le compte. Si la date est erronée, écrivez à privacy@zrzur.com."
+msgstr "Le mois et l'année de naissance de ce compte sont en dessous de l'âge minimum pour Zrzur. Les contenus pour adultes sont fermés et notre équipe peut examiner le compte. Si la date est erronée, écris à privacy@zrzur.com."
 
 #: src/ui/settings/server/TicketRules.tsx
 msgid "The name a new ticket's channel gets. Closed tickets are called closed-0042."
@@ -16867,7 +16867,7 @@ msgstr "Le message le plus récent de tes annonces."
 
 #: src/chat/Composer.tsx
 msgid "The next message is sent silently. Tap to send it with notifications."
-msgstr "Le prochain message est envoyé en silence. Touchez pour l’envoyer avec des notifications."
+msgstr "Le prochain message est envoyé en silence. Touche pour l’envoyer avec des notifications."
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "The note could not be saved. Try again in a moment."
@@ -17003,7 +17003,7 @@ msgstr "La vérification de sécurité n’a pas fonctionné. Réessaie."
 
 #: src/voice/ui/text.ts
 msgid "The server could not apply this voice change. Check the participant state before retrying."
-msgstr "Le serveur n'a pas pu appliquer ce changement vocal. Vérifiez l'état du participant avant de réessayer."
+msgstr "Le serveur n'a pas pu appliquer ce changement vocal. Vérifie l'état du participant avant de réessayer."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The server has no published rules, or they are too thin."
@@ -17011,7 +17011,7 @@ msgstr "Le serveur n'a pas de règles publiées, ou elles sont trop sommaires."
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "The server has not confirmed the voice change. Check the participant state before retrying."
-msgstr "Le serveur n'a pas confirmé le changement vocal. Vérifiez l'état du participant avant de réessayer."
+msgstr "Le serveur n'a pas confirmé le changement vocal. Vérifie l'état du participant avant de réessayer."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The server or bot exists"
@@ -17237,7 +17237,7 @@ msgstr "Ils restent où ils sont"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later."
-msgstr "Cette personne ne pourra plus vous écrire ni vous envoyer de demandes d'ami, et ses messages seront masqués. Vous pourrez la débloquer plus tard."
+msgstr "Cette personne ne pourra plus t'écrire ni t'envoyer de demandes d'ami, et ses messages seront masqués. Tu pourras la débloquer plus tard."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Think this is a mistake? Write to <0>{SUPPORT}</0> with the reference above. A person reviews every appeal."
@@ -17263,7 +17263,7 @@ msgstr "Ce compte ne peut pas encore connecter d’autres appareils. Confirme d�
 
 #: src/auth/errorText.ts
 msgid "This account is not activated! Please check your account's inbox and try again."
-msgstr "Ce compte n'est pas activé ! Veuillez vérifier la boîte de réception de votre compte et réessayer."
+msgstr "Ce compte n'est pas activé ! Vérifie la boîte de réception de ton compte et réessaie."
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "This account is private"
@@ -17284,7 +17284,7 @@ msgstr "Cette mesure ne peut pas être contestée, ou tu l'as déjà contestée.
 
 #: src/chat/ChatOverlays.tsx
 msgid "This address uses special characters that can imitate another site's name. Check it carefully before you continue."
-msgstr "Cette adresse utilise des caractères spéciaux qui peuvent imiter le nom d'un autre site. Vérifiez-la bien avant de continuer."
+msgstr "Cette adresse utilise des caractères spéciaux qui peuvent imiter le nom d'un autre site. Vérifie-la bien avant de continuer."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This already has the badge or mark."
@@ -17325,7 +17325,7 @@ msgstr "Impossible pour le moment. Vérifie ce que tu as saisi et réessaie."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "This can't be reported. It may have been deleted, or you can't see it any more."
-msgstr "Impossible de le signaler. Il a peut-être été supprimé ou vous ne pouvez plus le voir."
+msgstr "Impossible de le signaler. Il a peut-être été supprimé ou tu ne peux plus le voir."
 
 #: src/ui/settings/server/Assistant.tsx
 msgid "This can't be undone."
@@ -17357,7 +17357,7 @@ msgstr "Ce salon est marqué comme pour adultes et n'est ouvert qu'aux adultes."
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "This channel is marked as mature. Add your month and year of birth to open it."
-msgstr "Ce salon est marqué comme pour adultes. Ajoutez votre mois et année de naissance pour l'ouvrir."
+msgstr "Ce salon est marqué comme pour adultes. Ajoute ton mois et année de naissance pour l'ouvrir."
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "This channel is marked as mature. It may show content that is not suitable for everyone."
@@ -17405,7 +17405,7 @@ msgstr "Cette adresse e-mail ne peut pas être utilisée."
 
 #: src/auth/errorText.ts
 msgid "This event can't be saved like this. Check the fields and try again."
-msgstr "Cet événement ne peut pas être enregistré ainsi. Vérifiez les champs et réessayez."
+msgstr "Cet événement ne peut pas être enregistré ainsi. Vérifie les champs et réessaie."
 
 #: src/ui/events/EventAnswer.tsx
 msgid "This event has no waiting list."
@@ -17423,7 +17423,7 @@ msgstr "Cet événement est terminé"
 
 #: src/auth/errorText.ts
 msgid "This event is private. Write why you need its list of people; your access is noted in the audit log."
-msgstr "Cet événement est privé. Écrivez pourquoi vous avez besoin de sa liste de personnes ; votre accès est noté dans le journal d'audit."
+msgstr "Cet événement est privé. Écris pourquoi tu as besoin de sa liste de personnes ; ton accès est noté dans le journal d'audit."
 
 #: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventLinkScreen.tsx
@@ -17473,7 +17473,7 @@ msgstr "Ce cadeau a été remboursé."
 
 #: src/auth/errorText.ts
 msgid "This group is too large, you can have up to {max} users."
-msgstr "Ce groupe est trop grand, vous pouvez avoir jusqu'à {max} utilisateurs."
+msgstr "Ce groupe est trop grand, tu peux avoir jusqu'à {max} utilisateurs."
 
 #: src/auth/errorText.ts
 msgid "This has already been sent."
@@ -17546,11 +17546,11 @@ msgstr "Ce n’est pas en vente dans la boutique pour le moment."
 #: src/app/(app)/channel/[id].tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "This is the start of your conversation."
-msgstr "Voici le début de votre conversation."
+msgstr "Voici le début de ta conversation."
 
 #: src/app/(app)/channel/[id].tsx
 msgid "This is the start of your notes."
-msgstr "Voici le début de vos notes."
+msgstr "Voici le début de tes notes."
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This is what will be built"
@@ -17631,11 +17631,11 @@ msgstr "Cette page n'a pas pu se charger"
 
 #: src/auth/errorText.ts
 msgid "This password has previously appeared in security leaks, please use another password."
-msgstr "Ce mot de passe a déjà été compromis lors de failles de sécurité, veuillez utiliser un autre mot de passe."
+msgstr "Ce mot de passe a déjà été compromis lors de failles de sécurité, utilise un autre mot de passe."
 
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "This person can't receive your messages right now."
-msgstr "Cette personne ne peut pas recevoir vos messages pour le moment."
+msgstr "Cette personne ne peut pas recevoir tes messages pour le moment."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "This person is no longer in the server."
@@ -17671,7 +17671,7 @@ msgstr "Messages de ce salon"
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} event drafts. Publish or delete one first."
-msgstr "Ce serveur a déjà {max} brouillons d'événements. Publiez-en ou supprimez-en un d'abord."
+msgstr "Ce serveur a déjà {max} brouillons d'événements. Publies-en ou supprimes-en un d'abord."
 
 #: src/auth/errorText.ts
 msgid "This server already has {max} upcoming events. Cancel or delete one first."
@@ -17768,7 +17768,7 @@ msgstr "Cette inscription est marquée comme spam."
 
 #: src/chat/ChatOverlays.tsx
 msgid "This site doesn't use a secure connection (no HTTPS). Others on your network could see or change what you send."
-msgstr "Ce site n'utilise pas de connexion sécurisée (pas de HTTPS). D'autres personnes sur votre réseau pourraient voir ou modifier ce que vous envoyez."
+msgstr "Ce site n'utilise pas de connexion sécurisée (pas de HTTPS). D'autres personnes sur ton réseau pourraient voir ou modifier ce que tu envoies."
 
 #: src/ui/settings/user/Notifications.tsx
 msgid "This sound couldn't be played. Check your output device."
@@ -17840,7 +17840,7 @@ msgstr "cela relie ton compte Steam à ton compte Zrzur. Les jours de déblocage
 
 #: src/auth/errorText.ts
 msgid "This user has blocked you."
-msgstr "Cet utilisateur vous a bloqué."
+msgstr "Cet utilisateur t'a bloqué."
 
 #: src/ui/profile/UserMenu.tsx
 msgid "This user is not part of the server and may already be banned"
@@ -17898,7 +17898,7 @@ msgstr "Les fils sont désactivés sur ce serveur. Ce fil est en lecture seule."
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "Threads are off in this server. You can still read the ones it has."
-msgstr "Les fils sont désactivés sur ce serveur. Vous pouvez toujours lire ceux qui existent."
+msgstr "Les fils sont désactivés sur ce serveur. Tu peux toujours lire ceux qui existent."
 
 #: src/ui/threads/ThreadsList.tsx
 msgid "Threads couldn't be loaded."
@@ -17926,7 +17926,7 @@ msgstr "Seuil"
 
 #: src/auth/validate.ts
 msgid "Tick the box to accept before you continue."
-msgstr "Cochez la case pour accepter avant de continuer."
+msgstr "Coche la case pour accepter avant de continuer."
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "Ticket"
@@ -17963,7 +17963,7 @@ msgstr "Tickets et messages privés dans une seule file."
 
 #: src/ui/settings/server/Tickets.tsx
 msgid "Tickets you can see"
-msgstr "Tickets que vous voyez"
+msgstr "Tickets que tu vois"
 
 #: src/ui/designs/packLabels.ts
 msgid "Tilted Crown"
@@ -18106,7 +18106,7 @@ msgstr "Trop long"
 
 #: src/voice/ui/text.ts
 msgid "Too many actions. Wait a moment and try again."
-msgstr "Trop d'actions. Patientez un instant et réessayez."
+msgstr "Trop d'actions. Patiente un instant et réessaie."
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Too many searches. Wait a moment, then try again."
@@ -18171,7 +18171,7 @@ msgstr "Feuilles tropicales"
 
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "Try a different word or explore the categories."
-msgstr "Essayez un autre mot ou parcourez les catégories."
+msgstr "Essaie un autre mot ou parcours les catégories."
 
 #: src/app/(app)/channel/[id].tsx
 #: src/app/(app)/discover.tsx
@@ -18207,7 +18207,7 @@ msgstr "Essayez un autre mot ou parcourez les catégories."
 #: src/voice/ui/CallHero.tsx
 #: src/voice/ui/Lobby.tsx
 msgid "Try again"
-msgstr "Réessayez"
+msgstr "Réessaie"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Try again later, or look at similar communities."
@@ -18215,7 +18215,7 @@ msgstr "Réessaie plus tard, ou regarde des communautés similaires."
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Try another search."
-msgstr "Essayez une autre recherche."
+msgstr "Essaie une autre recherche."
 
 #: src/ui/designs/Wall.tsx
 msgid "Try another word, or a creator's name."
@@ -19043,7 +19043,7 @@ msgstr "Paramètres du salon vocal"
 
 #: src/voice/ui/text.ts
 msgid "Voice connection failed. Check your connection and try again."
-msgstr "Échec de la connexion vocale. Vérifiez votre connexion et réessayez."
+msgstr "Échec de la connexion vocale. Vérifie ta connexion et réessaie."
 
 #: src/ui/events/EventEditor.tsx
 msgid "Voice hangout"
@@ -19057,7 +19057,7 @@ msgstr "La voix n'est pas disponible dans cette version."
 
 #: src/voice/ui/text.ts
 msgid "Voice isn't available right now. Try again later."
-msgstr "La voix n'est pas disponible pour le moment. Réessayez plus tard."
+msgstr "La voix n'est pas disponible pour le moment. Réessaie plus tard."
 
 #: src/chat/rich/VoiceMessage.tsx
 #: src/chat/rich/VoiceRecorder.tsx
@@ -19224,7 +19224,7 @@ msgstr "Nous demandons à tout le monde, une seule fois, pour protéger les plus
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "We automatically include the reported content and, for messages, a few messages around it. You don't need to describe anything graphic."
-msgstr "Nous joignons automatiquement le contenu signalé et, pour les messages, quelques messages autour. Vous n'avez rien de choquant à décrire."
+msgstr "Nous joignons automatiquement le contenu signalé et, pour les messages, quelques messages autour. Tu n'as rien de choquant à décrire."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "we copy it again only when you press Refresh. Private on Steam means nothing shows here. You can hide or disconnect at any time in Settings; disconnecting deletes this copy."
@@ -19303,7 +19303,7 @@ msgstr "nous ne relisons tes dépôts que lorsque tu appuies sur Actualiser. Nou
 #. placeholder {0}: s.email
 #: src/ui/settings/user/Account.tsx
 msgid "We sent a confirmation link to <0>{0}</0>. Your login email changes once you open it."
-msgstr "Nous avons envoyé un lien de confirmation à <0>{0}</0>. Votre e-mail de connexion changera dès que vous l'ouvrirez."
+msgstr "Nous avons envoyé un lien de confirmation à <0>{0}</0>. Ton e-mail de connexion changera dès que tu l'ouvriras."
 
 #: src/ui/events/EventEditor.tsx
 msgid "We watch together and talk about it in voice. Come a few minutes early."
@@ -19315,11 +19315,11 @@ msgstr "Nous copierons :"
 
 #: src/app/(auth)/reset/index.tsx
 msgid "We'll email you a secure link to choose a new password."
-msgstr "Nous vous enverrons par e-mail un lien sécurisé vous permettant de choisir un nouveau mot de passe."
+msgstr "Nous t'enverrons par e-mail un lien sécurisé te permettant de choisir un nouveau mot de passe."
 
 #: src/ui/settings/user/MyData.tsx
 msgid "We're preparing your copy."
-msgstr "Nous préparons votre copie."
+msgstr "Nous préparons ta copie."
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "We've sent a message to that address. Open it to continue."
@@ -19327,7 +19327,7 @@ msgstr "Nous avons envoyé un message à cette adresse. Ouvre-le pour continuer.
 
 #: src/app/(auth)/check.tsx
 msgid "We've sent you a verification email. Please allow up to 10 minutes for it to arrive."
-msgstr "Nous vous avons envoyé un e-mail de vérification. Merci d'attendre jusqu'à 10 minutes pour qu'il arrive."
+msgstr "Nous t'avons envoyé un e-mail de vérification. Merci d'attendre jusqu'à 10 minutes pour qu'il arrive."
 
 #: src/voice/ui/DmTiles.tsx
 #: src/voice/ui/ParticipantGrid.tsx
@@ -19446,7 +19446,7 @@ msgstr "Texte de bienvenue"
 #. placeholder {0}: intro.name
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Welcome them in #{0}"
-msgstr "Souhaitez-leur la bienvenue dans #{0}"
+msgstr "Souhaite-leur la bienvenue dans #{0}"
 
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "Welcome to {name}"
@@ -19466,7 +19466,7 @@ msgstr "« Bienvenue, nom ! » au-dessus des cartes."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "What brings you here?"
-msgstr "Qu'est-ce qui vous amène ?"
+msgstr "Qu'est-ce qui t'amène ?"
 
 #: src/ui/settings/user/SaveData.tsx
 msgid "What changes while it is on"
@@ -19597,7 +19597,7 @@ msgstr "Quoi de neuf"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "What's the problem? Your report goes to Zrzur's Trust & Safety team, not to the server's moderators, and the reported person won't know it was you."
-msgstr "Quel est le problème ? Votre signalement va à l'équipe Confiance et sécurité de Zrzur, pas aux modérateurs du serveur, et la personne signalée ne saura pas que c'est vous."
+msgstr "Quel est le problème ? Ton signalement va à l'équipe Confiance et sécurité de Zrzur, pas aux modérateurs du serveur, et la personne signalée ne saura pas que c'est toi."
 
 #: src/ui/designs/packLabels.ts
 msgid "Wheels of Hama"
@@ -19658,7 +19658,7 @@ msgstr "Quand tu passes de la liste d'attente à une place."
 
 #: src/app/(app)/friends.tsx
 msgid "When your friends come online, they show up here."
-msgstr "Quand vos amis seront en ligne, ils apparaîtront ici."
+msgstr "Quand tes amis seront en ligne, ils apparaîtront ici."
 
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventsScreen.tsx
@@ -19721,7 +19721,7 @@ msgstr "Où discuter, avec le niveau d'activité de chacun."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Where your rules live, and where an automatic message is posted when members join, leave or are removed."
-msgstr "Où se trouvent vos règles et où un message automatique est publié quand des membres rejoignent, partent ou sont retirés."
+msgstr "Où se trouvent tes règles et où un message automatique est publié quand des membres rejoignent, partent ou sont retirés."
 
 #: src/ui/settings/overrides.ts
 msgid "Whether other users can edit these settings"
@@ -19856,7 +19856,7 @@ msgstr "Tu viens ?"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Win a tournament, or come first in the games bot."
-msgstr "Gagnez un tournoi ou terminez premier dans le bot de jeux."
+msgstr "Gagne un tournoi ou termine premier dans le bot de jeux."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Windows that open on top of the app."
@@ -19949,7 +19949,7 @@ msgstr "Cadre des bois"
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Word lists kept by Zrzur Shield. They are checked in this server's channels only, never in direct messages, and do only what you choose here. Together they count as one rule."
-msgstr "Des listes de mots tenues par Zrzur Shield. Elles ne s'appliquent que dans les salons de ce serveur, jamais dans les messages privés, et ne font que ce que vous choisissez ici. Ensemble, elles comptent pour une règle."
+msgstr "Des listes de mots tenues par Zrzur Shield. Elles ne s'appliquent que dans les salons de ce serveur, jamais dans les messages privés, et ne font que ce que tu choisis ici. Ensemble, elles comptent pour une règle."
 
 #: src/ui/settings/server/Safety.tsx
 msgid "Words and phrases"
@@ -19969,7 +19969,7 @@ msgstr "Dans le monde entier"
 
 #: src/chat/Composer.tsx
 msgid "Write a message first."
-msgstr "Écrivez d’abord un message."
+msgstr "Écris d’abord un message."
 
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Write a question."
@@ -19989,7 +19989,7 @@ msgstr "Écrire dans les fils et les posts de ce canal"
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Write the answer."
-msgstr "Écrivez la réponse."
+msgstr "Écris la réponse."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Write the name of the platform (at most 40 characters)."
@@ -19997,7 +19997,7 @@ msgstr "Écris le nom de la plateforme (40 caractères maximum)."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Write the question."
-msgstr "Écrivez la question."
+msgstr "Écris la question."
 
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
@@ -20064,7 +20064,7 @@ msgstr "Tu as déjà contesté cette décision."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You already reported this. Your earlier report is still being handled."
-msgstr "Vous avez déjà signalé ceci. Votre signalement précédent est toujours en cours de traitement."
+msgstr "Tu as déjà signalé ceci. Ton signalement précédent est toujours en cours de traitement."
 
 #: src/ui/shield/MessageRequestBar.tsx
 msgid "You and {name} aren't friends. Accept to move this conversation to your direct messages."
@@ -20087,7 +20087,7 @@ msgstr "Tu es sur le point d'expulser {username}"
 
 #: src/auth/errorText.ts
 msgid "You are banned from this server."
-msgstr "Vous êtes banni de ce serveur."
+msgstr "Tu es banni de ce serveur."
 
 #: src/ui/events/EventCard.tsx
 msgid "You are going"
@@ -20108,7 +20108,7 @@ msgstr "Tu n’es pas autorisé à faire cela."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "You are not ignoring anyone."
-msgstr "Vous n’ignorez personne."
+msgstr "Tu n’ignores personne."
 
 #: src/ui/events/MyEventsScreen.tsx
 msgid "You are not taking part in any event yet"
@@ -20125,7 +20125,7 @@ msgstr "Tu es sur la liste d'attente"
 
 #: src/chat/Composer.tsx
 msgid "You are timed out and can't send messages right now."
-msgstr "Vous êtes temporairement restreint et ne pouvez pas envoyer de messages pour le moment."
+msgstr "Tu es temporairement restreint et ne peux pas envoyer de messages pour le moment."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."
@@ -20133,7 +20133,7 @@ msgstr "Tu nous as demandé de supprimer ce compte. Garde-le, et tout restera co
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
-msgstr "Vous pouvez aussi saisir un organe de règlement extrajudiciaire des litiges certifié de votre choix (article 21 du règlement sur les services numériques). Cela n'affecte pas votre droit d'agir en justice."
+msgstr "Tu peux aussi saisir un organe de règlement extrajudiciaire des litiges certifié de ton choix (article 21 du règlement sur les services numériques). Cela n'affecte pas ton droit d'agir en justice."
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "You can appeal once. Say what the team missed or what changed; a person reads it."
@@ -20155,27 +20155,27 @@ msgstr "Tu pourras redemander dans {h} h {m} min."
 
 #: src/voice/ui/text.ts
 msgid "You can call once they accept your message."
-msgstr "Vous pourrez appeler dès que votre message sera accepté."
+msgstr "Tu pourras appeler dès que ton message sera accepté."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You can follow it under Settings → Reports & standing."
-msgstr "Vous pouvez la suivre dans Réglages → Signalements et statut."
+msgstr "Tu peux la suivre dans Réglages → Signalements et statut."
 
 #: src/ui/settings/user/Account.tsx
 msgid "You can make yourself younger at any time. You can make yourself older only once, and only within the same age group. For anything else, write to privacy@zrzur.com."
-msgstr "Vous pouvez vous rajeunir à tout moment. Vous ne pouvez vous vieillir qu'une seule fois, et uniquement dans la même tranche d'âge. Pour tout autre cas, écrivez à privacy@zrzur.com."
+msgstr "Tu peux te rajeunir à tout moment. Tu ne peux te vieillir qu'une seule fois, et uniquement dans la même tranche d'âge. Pour tout autre cas, écris à privacy@zrzur.com."
 
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "You can no longer send messages there."
-msgstr "Vous ne pouvez plus envoyer de messages là-bas."
+msgstr "Tu ne peux plus envoyer de messages là-bas."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can pin up to {PINS_MAX} chats and channels. Unpin one first."
-msgstr "Vous pouvez épingler jusqu’à {PINS_MAX} discussions et salons. Désépinglez-en un d’abord."
+msgstr "Tu peux épingler jusqu’à {PINS_MAX} discussions et salons. Désépingles-en un d’abord."
 
 #: src/ui/app/ChannelMenu.tsx
 msgid "You can re-open it later, but it will disappear on both sides."
-msgstr "Vous pouvez la rouvrir plus tard, mais elle disparaîtra des deux côtés."
+msgstr "Tu peux la rouvrir plus tard, mais elle disparaîtra des deux côtés."
 
 #: src/ui/app/ServerPanel.tsx
 msgid "You can read this channel but not send messages"
@@ -20187,7 +20187,7 @@ msgstr "Tu peux retirer le code une fois la liaison faite."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can request again below"
-msgstr "Vous pouvez faire une nouvelle demande ci-dessous"
+msgstr "Tu peux faire une nouvelle demande ci-dessous"
 
 #: src/ui/settings/parts.tsx
 msgid "You can see this but not change it. It needs the permission \"{readOnly}\"."
@@ -20199,7 +20199,7 @@ msgstr "Tu peux voir ceci mais pas le modifier. Il faut la permission « {ro} »
 
 #: src/ui/profile/UserMenu.tsx
 msgid "You can send them a friend request again later."
-msgstr "Vous pourrez lui renvoyer une demande d'ami plus tard."
+msgstr "Tu pourras lui renvoyer une demande d'ami plus tard."
 
 #. placeholder {0}: formatUntil()
 #: src/ui/auth/FlowRestricted.tsx
@@ -20208,11 +20208,11 @@ msgstr "Tu pourras te reconnecter le {0}."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "You can still change the details below while you wait."
-msgstr "Vous pouvez encore modifier les détails ci-dessous pendant l'attente."
+msgstr "Tu peux encore modifier les détails ci-dessous pendant l'attente."
 
 #: src/chat/rich/GifPickerSheet.tsx
 msgid "You can still send emoji in the meantime."
-msgstr "En attendant, vous pouvez toujours envoyer des emojis."
+msgstr "En attendant, tu peux toujours envoyer des emojis."
 
 #: src/auth/errorText.ts
 msgid "You can't be in more than {max} servers, please leave one and try again."
@@ -20228,7 +20228,7 @@ msgstr "Tu ne peux pas modifier ce rôle"
 
 #: src/voice/ui/text.ts
 msgid "You can't do that to the server owner."
-msgstr "Vous ne pouvez pas faire cela au propriétaire du serveur."
+msgstr "Tu ne peux pas faire cela au propriétaire du serveur."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "You can't give permissions you don't have yourself."
@@ -20256,16 +20256,16 @@ msgstr "Tu ne peux plus ouvrir ce salon."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You can't report yourself or your own content."
-msgstr "Vous ne pouvez pas vous signaler ni signaler votre propre contenu."
+msgstr "Tu ne peux pas te signaler ni signaler ton propre contenu."
 
 #: src/auth/errorText.ts
 msgid "You can't start polls in this channel."
-msgstr "Vous ne pouvez pas lancer de sondage dans ce salon."
+msgstr "Tu ne peux pas lancer de sondage dans ce salon."
 
 #: src/auth/errorText.ts
 #: src/ui/forum/ForumScreen.tsx
 msgid "You can't start posts in this forum."
-msgstr "Vous ne pouvez pas créer de publications dans ce forum."
+msgstr "Tu ne peux pas créer de publications dans ce forum."
 
 #: src/auth/errorText.ts
 msgid "You can't start threads in this channel."
@@ -20277,45 +20277,45 @@ msgstr "Tu ne peux pas utiliser Zrzur pendant un moment."
 
 #: src/chat/rich/PollCard.tsx
 msgid "You can't vote in this channel"
-msgstr "Vous ne pouvez pas voter dans ce salon"
+msgstr "Tu ne peux pas voter dans ce salon"
 
 #: src/auth/errorText.ts
 #: src/ui/threads/ThreadScreen.tsx
 msgid "You can't write in this thread."
-msgstr "Vous ne pouvez pas écrire dans ce fil."
+msgstr "Tu ne peux pas écrire dans ce fil."
 
 #: src/auth/errorText.ts
 msgid "You cannot give yourself missing permissions."
-msgstr "Vous ne pouvez pas vous accorder les permissions qui vous manquent."
+msgstr "Tu ne peux pas t'accorder les permissions qui te manquent."
 
 #: src/auth/errorText.ts
 msgid "You cannot join this call."
-msgstr "Vous ne pouvez pas participer à cet appel."
+msgstr "Tu ne peux pas participer à cet appel."
 
 #: src/auth/errorText.ts
 msgid "You cannot remove yourself."
-msgstr "Vous ne pouvez pas vous retirer."
+msgstr "Tu ne peux pas te retirer."
 
 #: src/auth/errorText.ts
 msgid "You cannot report yourself."
-msgstr "Vous ne pouvez pas vous signaler vous-même."
+msgstr "Tu ne peux pas te signaler toi-même."
 
 #: src/auth/errorText.ts
 msgid "You cannot timeout yourself."
-msgstr "Vous ne pouvez pas vous mettre vous-même en exclusion."
+msgstr "Tu ne peux pas te mettre toi-même en exclusion."
 
 #: src/auth/errorText.ts
 msgid "You changed your username twice today. Try again tomorrow."
-msgstr "Vous avez modifié votre nom d’utilisateur deux fois aujourd’hui. Réessayez demain."
+msgstr "Tu as modifié ton nom d’utilisateur deux fois aujourd’hui. Réessaie demain."
 
 #. placeholder {0}: display ?? ""
 #: src/chat/ChatOverlays.tsx
 msgid "You clicked on \"{0}\""
-msgstr "Vous avez cliqué sur \"{0}\""
+msgstr "Tu as cliqué sur \"{0}\""
 
 #: src/auth/errorText.ts
 msgid "You do not have permission to do this."
-msgstr "Vous n'avez pas la permission de faire cela."
+msgstr "Tu n'as pas la permission de faire cela."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "You don't have Feather"
@@ -20323,15 +20323,15 @@ msgstr "Tu n’as pas Plus"
 
 #: src/voice/ui/Lobby.tsx
 msgid "You don't have permission to join."
-msgstr "Vous n'avez pas la permission de rejoindre."
+msgstr "Tu n'as pas la permission de rejoindre."
 
 #: src/chat/Composer.tsx
 msgid "You don't have permission to send messages in this channel."
-msgstr "Vous n'avez pas la permission d'envoyer des messages dans ce salon."
+msgstr "Tu n'as pas la permission d'envoyer des messages dans ce salon."
 
 #: src/voice/ui/text.ts
 msgid "You don't have permission."
-msgstr "Vous n'avez pas la permission."
+msgstr "Tu n'as pas la permission."
 
 #: src/app/(app)/oauth2/authorize.tsx
 msgid "You don't manage any server it can be added to."
@@ -20339,7 +20339,7 @@ msgstr "Tu ne gères aucun serveur auquel il peut être ajouté."
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "You get no notifications, pings or calls from people you ignore, and their messages stay folded. They are not told and can still message you."
-msgstr "Vous ne recevez ni notifications, ni mentions, ni appels des personnes que vous ignorez, et leurs messages restent repliés. Elles n’en sont pas informées et peuvent toujours vous écrire."
+msgstr "Tu ne reçois ni notifications, ni mentions, ni appels des personnes que tu ignores, et leurs messages restent repliés. Elles n’en sont pas informées et peuvent toujours t'écrire."
 
 #: src/auth/errorText.ts
 msgid "You have {limit} friends, the most one person can have. Remove a friend first."
@@ -20351,7 +20351,7 @@ msgstr "Tu as un code. Si tu l'as perdu, demandes-en un nouveau et remplace-le s
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have a recent violation. Keep to the guidelines and it will expire."
-msgstr "Vous avez une infraction récente. Respectez les règles et elle expirera."
+msgstr "Tu as une infraction récente. Respecte les règles et elle expirera."
 
 #: src/ui/events/EventCard.tsx
 msgid "You have a seat"
@@ -20363,7 +20363,7 @@ msgstr "Tu as une place. Tu peux changer ta réponse à tout moment."
 
 #: src/auth/errorText.ts
 msgid "You have been locked out for entering a wrong password multiple times. Please wait a couple minutes and try again."
-msgstr "Vous avez été bloqué pour avoir saisi plusieurs fois un mot de passe incorrect. Veuillez patienter quelques minutes et réessayer."
+msgstr "Tu as été bloqué pour avoir saisi plusieurs fois un mot de passe incorrect. Patiente quelques minutes et réessaie."
 
 #: src/app/(app)/bot/[id].tsx
 msgid "You have no server to add it to: you need Manage Server there."
@@ -20375,15 +20375,15 @@ msgstr "Tu n'as répondu à aucun événement ici"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You have several recent violations."
-msgstr "Vous avez plusieurs infractions récentes."
+msgstr "Tu as plusieurs infractions récentes."
 
 #: src/ui/onboarding/InterestsSheet.tsx
 msgid "You have this role. Choose again to remove it."
-msgstr "Vous avez ce rôle. Choisissez-le à nouveau pour le retirer."
+msgstr "Tu as ce rôle. Choisis-le à nouveau pour le retirer."
 
 #: src/auth/errorText.ts
 msgid "You have this user blocked."
-msgstr "Vous avez bloqué cet utilisateur."
+msgstr "Tu as bloqué cet utilisateur."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "You have three open applications. Finish or withdraw one first."
@@ -20391,19 +20391,19 @@ msgstr "Tu as trois candidatures ouvertes. Termines-en ou retires-en une d'abord
 
 #: src/app/(app)/friends.tsx
 msgid "You haven't blocked anyone"
-msgstr "Vous n'avez bloqué personne"
+msgstr "Tu n'as bloqué personne"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You haven't reported anything."
-msgstr "Vous n'avez rien signalé."
+msgstr "Tu n'as rien signalé."
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "You haven't sent any reports yet."
-msgstr "Vous n'avez encore envoyé aucun signalement."
+msgstr "Tu n'as encore envoyé aucun signalement."
 
 #: src/ui/settings/user/Support.tsx
 msgid "You haven't written to support yet."
-msgstr "Vous n'avez pas encore écrit au support."
+msgstr "Tu n'as pas encore écrit au support."
 
 #: src/app/(app)/discover/[id].tsx
 msgid "You join right away."
@@ -20411,7 +20411,7 @@ msgstr "Tu rejoins immédiatement."
 
 #: src/voice/ui/text.ts
 msgid "You joined voice from another tab or device."
-msgstr "Vous avez rejoint le vocal depuis un autre onglet ou appareil."
+msgstr "Tu as rejoint le vocal depuis un autre onglet ou appareil."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "You need “Manage permissions” to change who can see this channel."
@@ -20423,7 +20423,7 @@ msgstr "Tu as besoin d’une invitation pour t’inscrire."
 
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "You need Assign Roles permission to change these questions."
-msgstr "Vous avez besoin de la permission Attribuer des rôles pour modifier ces questions."
+msgstr "Tu as besoin de la permission Attribuer des rôles pour modifier ces questions."
 
 #: src/app/(app)/bot/[id].tsx
 msgid "You need Manage Server on that server."
@@ -20452,7 +20452,7 @@ msgstr "Tu prouves que la chaîne est à toi en plaçant un code dans sa descrip
 
 #: src/ui/settings/user/Account.tsx
 msgid "You sign in with this address and we use it for account security notices. Enter your current password to confirm."
-msgstr "Vous vous connectez avec cette adresse et nous l'utilisons pour les alertes de sécurité du compte. Saisissez votre mot de passe actuel pour confirmer."
+msgstr "Tu te connectes avec cette adresse et nous l'utilisons pour les alertes de sécurité du compte. Saisis ton mot de passe actuel pour confirmer."
 
 #. placeholder {0}: bot.name
 #: src/ui/botdm/BotStart.tsx
@@ -20465,15 +20465,15 @@ msgstr "Tu portes ceci"
 
 #: src/voice/ui/text.ts
 msgid "You were disconnected from voice."
-msgstr "Vous avez été déconnecté du vocal."
+msgstr "Tu as été déconnecté du vocal."
 
 #: src/ui/settings/user/Sessions.tsx
 msgid "You will need to sign in again."
-msgstr "Vous devrez vous reconnecter."
+msgstr "Tu devras te reconnecter."
 
 #: src/ui/server/tickets/TicketBar.tsx
 msgid "You will no longer see this ticket. The staff keep it and can open it again for you."
-msgstr "Vous ne verrez plus ce ticket. L’équipe le conserve et peut le rouvrir pour vous."
+msgstr "Tu ne verras plus ce ticket. L’équipe le conserve et peut le rouvrir pour toi."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "You will sign in on {name}'s own page. Zrzur never sees that password."
@@ -20485,16 +20485,16 @@ msgstr "Tu te connecteras sur la page même de Steam. Zrzur ne voit jamais ce mo
 
 #: src/ui/settings/user/Account.tsx
 msgid "You won't be able to access your account unless you contact support - however, your data will not be deleted."
-msgstr "Vous ne pourrez plus accéder à votre compte sans contacter le support. Toutefois, vos données ne seront pas supprimées."
+msgstr "Tu ne pourras plus accéder à ton compte sans contacter le support. Toutefois, tes données ne seront pas supprimées."
 
 #: src/ui/app/ChannelMenu.tsx
 #: src/ui/server/ServerSheet.tsx
 msgid "You won't be able to rejoin unless you are re-invited."
-msgstr "Vous ne pourrez pas revenir à moins d'être réinvité."
+msgstr "Tu ne pourras pas revenir à moins d'être réinvité."
 
 #: src/ui/app/ConversationList.tsx
 msgid "You: {text}"
-msgstr "Vous : {text}"
+msgstr "Toi : {text}"
 
 #: src/app/confirm-change/[token].tsx
 msgid "You'll be signed out on every device. You can turn two-factor on again in your settings."
@@ -20515,15 +20515,15 @@ msgstr "Tu rejoindras ce serveur dès qu'une personne qui le gère t'aura accept
 
 #: src/auth/errorText.ts
 msgid "You're already part of this group."
-msgstr "Vous faites déjà partie de ce groupe."
+msgstr "Tu fais déjà partie de ce groupe."
 
 #: src/auth/errorText.ts
 msgid "You're already part of this server."
-msgstr "Vous faites déjà partie de ce serveur."
+msgstr "Tu fais déjà partie de ce serveur."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "You're not in any servers yet"
-msgstr "Vous n'êtes encore dans aucun serveur"
+msgstr "Tu n'es encore dans aucun serveur"
 
 #: src/ui/designs/DesignSheet.tsx
 msgid "You're wearing this. Everyone sees it on your profile."
@@ -20531,7 +20531,7 @@ msgstr "Tu portes ceci. Tout le monde le voit sur ton profil."
 
 #: src/auth/errorText.ts
 msgid "You've already sent a request to this user."
-msgstr "Vous avez déjà envoyé une demande à cet utilisateur."
+msgstr "Tu as déjà envoyé une demande à cet utilisateur."
 
 #: src/ui/auth/InviteBanner.tsx
 msgid "You've been invited to join"
@@ -20539,7 +20539,7 @@ msgstr "Tu as été invité à rejoindre"
 
 #: src/app/(auth)/login.tsx
 msgid "You've been logged out"
-msgstr "Vous avez été déconnecté(e)"
+msgstr "Tu as été déconnecté(e)"
 
 #: src/auth/errorText.ts
 msgid "You've made {max} servers this week, the most for one week. Try again in a few days."
@@ -20555,15 +20555,15 @@ msgstr "Tu as créé {max} serveurs aujourd'hui, le maximum pour une journée. R
 
 #: src/auth/errorText.ts
 msgid "You've reached your personal bot limit."
-msgstr "Vous avez atteint votre limite personnelle de bots."
+msgstr "Tu as atteint ta limite personnelle de bots."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "You've sent a lot of reports today. Try again tomorrow, or choose an urgent reason if someone is in danger."
-msgstr "Vous avez envoyé beaucoup de signalements aujourd'hui. Réessayez demain, ou choisissez un motif urgent si quelqu'un est en danger."
+msgstr "Tu as envoyé beaucoup de signalements aujourd'hui. Réessaie demain, ou choisis un motif urgent si quelqu'un est en danger."
 
 #: src/auth/errorText.ts
 msgid "You've sent too many friend requests, the maximum is {max}"
-msgstr "Vous avez envoyé trop de demandes d'amis, le maximum étant de {max}"
+msgstr "Tu as envoyé trop de demandes d'amis, le maximum étant de {max}"
 
 #: src/auth/errorText.ts
 msgid "You've used all your Wings. You can give up to {max}."
@@ -20577,12 +20577,12 @@ msgstr "Ancienneté minimale du compte, en jours"
 #. placeholder {1}: info.contact
 #: src/ui/settings/user/Account.tsx
 msgid "Your account and your data (including your messages and friends list) will be erased {0} days after you confirm by email. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {1}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Votre compte et vos données (y compris vos messages et votre liste d'amis) seront effacés {0} jours après votre confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée requise. Vous pouvez annuler avant en écrivant à {1}. Téléchargez d'abord une copie de vos données : après confirmation, vous ne pourrez plus vous connecter."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d'amis) seront effacés {0} jours après ta confirmation par e-mail. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée requise. Tu peux annuler avant en écrivant à {1}. Télécharge d'abord une copie de tes données : après confirmation, tu ne pourras plus te connecter."
 
 #. placeholder {0}: info.contact
 #: src/ui/settings/user/Account.tsx
 msgid "Your account and your data (including your messages and friends list) will be erased after you confirm by email and a waiting period. Some records we must keep by law, such as payments, stay for the time the law requires. You can cancel before then by writing to {0}. Download a copy of your data first: after you confirm, you can no longer sign in."
-msgstr "Votre compte et vos données (y compris vos messages et votre liste d'amis) seront effacés après votre confirmation par e-mail et un délai d'attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée requise. Vous pouvez annuler avant en écrivant à {0}. Téléchargez d'abord une copie de vos données : après confirmation, vous ne pourrez plus vous connecter."
+msgstr "Ton compte et tes données (y compris tes messages et ta liste d'amis) seront effacés après ta confirmation par e-mail et un délai d'attente. Certains enregistrements que nous devons conserver par la loi, comme les paiements, sont gardés pendant la durée requise. Tu peux annuler avant en écrivant à {0}. Télécharge d'abord une copie de tes données : après confirmation, tu ne pourras plus te connecter."
 
 #: src/app/delete/[token].tsx
 msgid "Your account has been queued for deletion."
@@ -20590,7 +20590,7 @@ msgstr "Ton compte a été mis en file pour suppression."
 
 #: src/app/(auth)/verify/[token].tsx
 msgid "Your account has been verified!"
-msgstr "Votre compte a bien été vérifié !"
+msgstr "Ton compte a bien été vérifié !"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Your account has existed for full calendar years, counted in UTC from its creation; your profile shows the highest year, up to ten."
@@ -20606,7 +20606,7 @@ msgstr "Ton compte est fermé"
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Your account is limited"
-msgstr "Votre compte est limité"
+msgstr "Ton compte est limité"
 
 #: src/ui/auth/JoinByLink.tsx
 msgid "Your account is ready, but you couldn't join"
@@ -20618,15 +20618,15 @@ msgstr "Ton compte est suspendu"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account is suspended."
-msgstr "Votre compte est suspendu."
+msgstr "Ton compte est suspendu."
 
 #: src/ui/auth/FlowRestricted.tsx
 msgid "Your account is waiting to be deleted"
-msgstr "Votre compte est en attente de suppression"
+msgstr "Ton compte est en attente de suppression"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your account standing couldn't be loaded."
-msgstr "L'état de votre compte n'a pas pu être chargé."
+msgstr "L'état de ton compte n'a pas pu être chargé."
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Your account was created before 1 March 2027, 00:00 UTC."
@@ -20643,7 +20643,7 @@ msgstr "Ton âge ne peut pas être modifié de cette façon. S’il est erroné,
 #: src/ui/events/EventScreen.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your answer"
-msgstr "Votre réponse"
+msgstr "Ta réponse"
 
 #: src/ui/settings/programs/ApplicationsSection.tsx
 msgid "Your appeal"
@@ -20655,7 +20655,7 @@ msgstr "Tes candidatures"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Your badges"
-msgstr "Vos badges"
+msgstr "Tes badges"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your BattleTag, and nothing else, and keep it in the EU."
@@ -20692,7 +20692,7 @@ msgstr "Ton code :"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Your collection"
-msgstr "Votre collection"
+msgstr "Ta collection"
 
 #: src/ui/app/ConversationList.tsx
 #: src/ui/home/HomeSidebar.tsx
@@ -20701,11 +20701,11 @@ msgstr "Tes conversations apparaîtront ici. Crée un groupe ou trouve un ami po
 
 #: src/ui/settings/user/MyData.tsx
 msgid "Your copy is being prepared. This page updates by itself."
-msgstr "Votre copie est en préparation. Cette page se met à jour toute seule."
+msgstr "Ta copie est en préparation. Cette page se met à jour toute seule."
 
 #: src/ui/settings/user/MyData.tsx
 msgid "Your copy is ready"
-msgstr "Votre copie est prête"
+msgstr "Ta copie est prête"
 
 #: src/ui/settings/user/lookShelf.tsx
 msgid "Your design"
@@ -20717,11 +20717,11 @@ msgstr "Ton design pourrait être ici"
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Your device allows full motion."
-msgstr "Votre appareil autorise tous les mouvements."
+msgstr "Ton appareil autorise tous les mouvements."
 
 #: src/ui/settings/user/Appearance.tsx
 msgid "Your device asks for less motion."
-msgstr "Votre appareil demande moins de mouvement."
+msgstr "Ton appareil demande moins de mouvement."
 
 #: src/ui/notices/SaveDataOffer.tsx
 msgid "Your device asks to use less data. Turn on Save data?"
@@ -20737,11 +20737,11 @@ msgstr "La police de ton appareil"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been denied"
-msgstr "Votre demande à découvrir a été refusée"
+msgstr "Ta demande à découvrir a été refusée"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your discover request has been removed"
-msgstr "Votre demande à découvrir a été supprimée"
+msgstr "Ta demande à découvrir a été supprimée"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Your e-mail address is confirmed"
@@ -20749,7 +20749,7 @@ msgstr "Ton adresse e-mail est confirmée"
 
 #: src/app/(auth)/verify/[token].tsx
 msgid "Your email is confirmed once you choose a password. You'll use it to log in on other devices."
-msgstr "Votre e-mail est confirmé dès que vous choisissez un mot de passe. Il vous servira à vous connecter sur d'autres appareils."
+msgstr "Ton e-mail est confirmé dès que tu choisis un mot de passe. Il te servira à te connecter sur d'autres appareils."
 
 #: src/ui/settings/user/StoreParts.tsx
 msgid "Your Feather counts towards this server's level for everyone. Move it to another server any time."
@@ -20761,7 +20761,7 @@ msgstr "Ta Plume est prête."
 
 #: src/app/(app)/friends.tsx
 msgid "Your friends list is empty"
-msgstr "Votre liste d'amis est vide"
+msgstr "Ta liste d'amis est vide"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your gamertag, and nothing else, and keep it in the EU."
@@ -20798,11 +20798,11 @@ msgstr "ton identifiant, son ID de compte, ton nom d’affichage et ta photo, et
 
 #: src/ui/server/ServerSheet.tsx
 msgid "Your interests"
-msgstr "Vos centres d'intérêt"
+msgstr "Tes centres d'intérêt"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Your login email has been changed."
-msgstr "Votre e-mail de connexion a été modifié."
+msgstr "Ton e-mail de connexion a été modifié."
 
 #: src/ui/designs/Dock.tsx
 msgid "Your look"
@@ -20811,11 +20811,11 @@ msgstr "Ton look"
 #: src/ui/settings/user/Support.tsx
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your message"
-msgstr "Votre message"
+msgstr "Ton message"
 
 #: src/auth/errorText.ts
 msgid "Your message is too long, please remove some characters and try again."
-msgstr "Votre message est trop long, veuillez supprimer certains caractères et réessayer."
+msgstr "Ton message est trop long, supprime certains caractères et réessaie."
 
 #: src/chat/Composer.tsx
 msgid "Your message was turned into the file message.txt."
@@ -20868,19 +20868,19 @@ msgstr "Ta question"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Your recovery codes"
-msgstr "Vos codes de récupération"
+msgstr "Tes codes de récupération"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your reports"
-msgstr "Vos signalements"
+msgstr "Tes signalements"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "Your reports couldn't be loaded."
-msgstr "Vos signalements n'ont pas pu être chargés."
+msgstr "Tes signalements n'ont pas pu être chargés."
 
 #: src/auth/errorText.ts
 msgid "Your role ranking is too low to take this action."
-msgstr "Le classement de votre rôle est trop bas pour effectuer cette action."
+msgstr "Le classement de ton rôle est trop bas pour effectuer cette action."
 
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Your room"
@@ -20904,15 +20904,15 @@ msgstr "Ton serveur est le foyer officiel authentique d'un vrai jeu, développeu
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server is under review"
-msgstr "Votre serveur est en cours d'examen"
+msgstr "Ton serveur est en cours d'examen"
 
 #: src/ui/invite/CreateServer.tsx
 msgid "Your server is where you and your friends hang out. Start from scratch or pick a ready-made one."
-msgstr "Votre serveur est l'endroit où vous et vos amis vous retrouvez. Partez de zéro ou choisissez-en un tout prêt."
+msgstr "Ton serveur est l'endroit où toi et tes amis vous retrouvez. Pars de zéro ou choisis-en un tout prêt."
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Your server isn't on Discover"
-msgstr "Votre serveur n'est pas dans Découvrir"
+msgstr "Ton serveur n'est pas dans Découvrir"
 
 #: src/ui/home/HomePage.tsx
 msgid "Your servers"
@@ -20920,7 +20920,7 @@ msgstr "Tes serveurs"
 
 #: src/app/(auth)/login.tsx
 msgid "Your session ended, possibly because you logged out on another device. Log in again to continue."
-msgstr "Votre session a pris fin, peut-être parce que vous vous êtes déconnecté(e) sur un autre appareil. Connectez-vous à nouveau pour continuer."
+msgstr "Ta session a pris fin, peut-être parce que tu t'es déconnecté(e) sur un autre appareil. Connecte-toi à nouveau pour continuer."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "your Spotify display name, picture and profile link, and nothing about what you listen to, and keep them in the EU."
@@ -20940,7 +20940,7 @@ msgstr "Ton nom, tes jeux et tes succès Steam."
 
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Your stickers"
-msgstr "Vos stickers"
+msgstr "Tes stickers"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."
@@ -20952,7 +20952,7 @@ msgstr "Tes tickets"
 
 #: src/ui/settings/user/Support.tsx
 msgid "Your tickets couldn't be loaded. Try again later."
-msgstr "Vos tickets n'ont pas pu être chargés. Réessayez plus tard."
+msgstr "Tes tickets n'ont pas pu être chargés. Réessaie plus tard."
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Your Twitch channel, and when you are live."
@@ -20964,7 +20964,7 @@ msgstr "ton nom, ta photo, ta bio et le lien de ta chaîne Twitch, si tu es part
 
 #: src/auth/errorText.ts
 msgid "Your user has already been created? Try logging in again or refreshing the app."
-msgstr "Votre compte utilisateur a déjà été créé ? Essayez de vous reconnecter ou d'actualiser l'application."
+msgstr "Ton compte utilisateur a déjà été créé ? Essaie de te reconnecter ou d'actualiser l'application."
 
 #: src/ui/settings/user/Account.tsx
 msgid "Your username is yours alone, and friends use it to find you. Enter your current password to confirm."
@@ -20972,11 +20972,11 @@ msgstr "Ton nom d'utilisateur est à toi seul et tes amis l'utilisent pour te tr
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Your welcome text."
-msgstr "Votre texte d'accueil."
+msgstr "Ton texte d'accueil."
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Your work or brand used without permission"
-msgstr "Votre travail ou votre marque utilisés sans autorisation"
+msgstr "Ton travail ou ta marque utilisés sans autorisation"
 
 #: src/ui/designs/labels.ts
 msgid "Yusuf"
@@ -20996,7 +20996,7 @@ msgstr "Zrzur fonctionne aussi avec :"
 
 #: src/ui/settings/user/Account.tsx
 msgid "Zrzur asks you to agree to these changes to your profile. Nothing changes unless you accept."
-msgstr "Zrzur vous demande d'accepter ces modifications de votre profil. Rien ne change tant que vous n'acceptez pas."
+msgstr "Zrzur te demande d'accepter ces modifications de ton profil. Rien ne change tant que tu n'acceptes pas."
 
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Assistant.tsx
@@ -21091,7 +21091,7 @@ msgstr "Zrzur a besoin de la caméra pour lire le code. Autorise-la dans les ré
 
 #: src/ui/onboarding/AgeGate.tsx
 msgid "Zrzur now asks everyone for this, to keep younger people safe. We keep only the month and year. Until you add it, content marked as mature stays closed."
-msgstr "Zrzur le demande désormais à tout le monde, pour protéger les plus jeunes. Nous ne gardons que le mois et l'année. Tant que vous ne l'avez pas ajouté, les contenus pour adultes restent fermés."
+msgstr "Zrzur le demande désormais à tout le monde, pour protéger les plus jeunes. Nous ne gardons que le mois et l'année. Tant que tu ne l'as pas ajouté, les contenus pour adultes restent fermés."
 
 #: src/ui/settings/programs/useProgramText.ts
 #: src/ui/settings/user/profile-badge-text.ts
