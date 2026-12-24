@@ -3,7 +3,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { Platform, useWindowDimensions, View } from "react-native";
 
 import { Card, SheetHeader } from "@/ui/kit/Layout";
 import { Loading } from "@/ui/kit/States";
@@ -552,6 +552,8 @@ function ReportsTab() {
     </View>
   );
   const current = standing.data;
+  // a narrow phone: five labels broke mid-word (German, Russian); the bars alone, the chosen name follows in bold
+  const stepLabels = useWindowDimensions().width >= 380;
   const levelIndex = current ? STANDING_LEVELS.indexOf(current.level) : -1;
 
   return (
@@ -573,9 +575,11 @@ function ReportsTab() {
               {STANDING_LEVELS.map((level, i) => (
                 <View key={level} style={{ flex: 1, gap: 4 }}>
                   <View style={{ height: 6, borderRadius: radius.full, backgroundColor: i === levelIndex ? (i === 0 ? palette.online : i >= 3 ? palette.danger : palette.idle) : palette.borderStrong }} />
-                  <AText variant="micro" color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
-                    {labels.standing[level].name}
-                  </AText>
+                  {stepLabels ? (
+                    <AText variant="micro" color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
+                      {labels.standing[level].name}
+                    </AText>
+                  ) : null}
                 </View>
               ))}
             </View>

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { errorText } from "@/auth/errorText";
@@ -11,6 +11,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { ScreenHeader } from "@/ui/app/parts";
+import { Button } from "@/ui/kit/Button";
 import { AuthButton, BackButton, ErrorBox, FIELD_HEIGHT, TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
 import { EmojiPicker } from "@/ui/emoji/EmojiPicker";
@@ -24,6 +25,7 @@ import { TagEmoji } from "@/ui/threads/StartThreadSheet";
 export default function StatusSettings() {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const { width } = useWindowDimensions();
   const client = useClient();
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
   // a snapshot on open: presence events must not replace the draft
@@ -130,12 +132,20 @@ export default function StatusSettings() {
           <SelectField testID="status-expiry" label={t`Clear after`} value={expiryLabel(expiry)} onPress={() => setChoosing(true)} />
         </View>
         {error ? <ErrorBox message={errorText(i18n, error)} details={error.technical} /> : null}
-        <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
-          <BackButton label={t`Clear status`} icon="x" testID="status-clear" onPress={() => void save(true)} />
-          <AuthButton status={busy ? "submitting" : "ready"} onPress={() => void save(false)}>
-            {t`Save`}
-          </AuthButton>
-        </View>
+        {width < 380 ? (
+          // a narrow phone (German, Russian at 320 pt): Save full width, Clear status under it, both whole
+          <View style={{ gap: 8 }}>
+            <Button label={t`Save`} status={busy ? "submitting" : "ready"} onPress={() => void save(false)} fill />
+            <Button label={t`Clear status`} variant="ghost" icon="x" testID="status-clear" onPress={() => void save(true)} fill />
+          </View>
+        ) : (
+          <View style={{ flexDirection: "row", gap: 12, alignItems: "center" }}>
+            <BackButton label={t`Clear status`} icon="x" testID="status-clear" onPress={() => void save(true)} />
+            <AuthButton status={busy ? "submitting" : "ready"} onPress={() => void save(false)}>
+              {t`Save`}
+            </AuthButton>
+          </View>
+        )}
       </View>
       <PickerSheet
         visible={choosing}
