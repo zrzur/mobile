@@ -1,0 +1,106 @@
+{
+  "{0} asked you to be their substitute.": {
+    "ar": "طلب منك {0} أن تكون لاعبًا احتياطيًا لديهم.",
+    "de": "{0} hat dich gebeten, ihr Ersatzspieler zu sein.",
+    "es": "{0} te ha pedido que seas su suplente.",
+    "fr": "{0} vous a demandé d'être son remplaçant.",
+    "ru": "{0} приглашает вас в запасные.",
+    "zh-Hans": "{0} 邀请你担任替补。"
+  },
+  "An invited substitute joins once they accept on the tournament's page.": {
+    "ar": "ينضم اللاعب الاحتياطي المدعو بعد أن يقبل الدعوة في صفحة البطولة.",
+    "de": "Ein eingeladener Ersatzspieler kommt dazu, sobald er auf der Turnierseite annimmt.",
+    "es": "Un suplente invitado se une cuando acepta en la página del torneo.",
+    "fr": "Un remplaçant invité rejoint l'équipe dès qu'il accepte sur la page du tournoi.",
+    "ru": "Приглашённый запасной присоединится, когда примет приглашение на странице турнира.",
+    "zh-Hans": "受邀替补在赛事页面接受后即加入。"
+  },
+  "An organiser switched the commentary off.": {
+    "ar": "أوقف أحد المنظمين التعليق.",
+    "de": "Ein Organisator hat den Kommentar ausgeschaltet.",
+    "es": "Un organizador ha desactivado los comentarios.",
+    "fr": "Un organisateur a désactivé les commentaires.",
+    "ru": "Организатор выключил комментарий.",
+    "zh-Hans": "组织者已关闭解说。"
+  },
+  "Change the result": {
+    "ar": "تغيير النتيجة",
+    "de": "Ergebnis ändern",
+    "es": "Cambiar el resultado",
+    "fr": "Modifier le résultat",
+    "ru": "Изменить результат",
+    "zh-Hans": "更改结果"
+  },
+  "Change the result as referee": {
+    "ar": "تغيير النتيجة بصفتك حكمًا",
+    "de": "Ergebnis als Schiedsrichter ändern",
+    "es": "Cambiar el resultado como árbitro",
+    "fr": "Modifier le résultat en tant qu'arbitre",
+    "ru": "Изменить результат как судья",
+    "zh-Hans": "以裁判身份更改结果"
+  },
+  "Invite a substitute": {
+    "ar": "دعوة لاعب احتياطي",
+    "de": "Ersatzspieler einladen",
+    "es": "Invitar a un suplente",
+    "fr": "Inviter un remplaçant",
+    "ru": "Пригласить запасного",
+    "zh-Hans": "邀请替补"
+  },
+  "The match rooms for this many places would not fit in the server's channel limit. Choose fewer places.": {
+    "ar": "غرف المباريات لهذا العدد من الأماكن لا تتسع ضمن حد القنوات في السيرفر. اختر عددًا أقل من الأماكن.",
+    "de": "Die Matchräume für so viele Plätze passen nicht in das Kanallimit des Servers. Wähle weniger Plätze.",
+    "es": "Las salas de partida para tantas plazas no caben en el límite de canales del servidor. Elige menos plazas.",
+    "fr": "Les salons de match pour autant de places dépasseraient la limite de salons du serveur. Choisissez moins de places.",
+    "ru": "Комнаты матчей для такого числа мест не поместятся в лимит каналов сервера. Выберите меньше мест.",
+    "zh-Hans": "这么多名额所需的比赛房间超出了服务器的频道上限。请减少名额。"
+  },
+  "The new result replaces the old one and is logged. The next matches are filled again, as long as none of them has started.": {
+    "ar": "تحل النتيجة الجديدة محل القديمة وتُسجَّل في السجل. تُملأ المباريات التالية من جديد ما دامت لم تبدأ أي منها.",
+    "de": "Das neue Ergebnis ersetzt das alte und wird protokolliert. Die nächsten Matches werden neu besetzt, solange keines davon begonnen hat.",
+    "es": "El nuevo resultado sustituye al anterior y queda registrado. Las siguientes partidas se vuelven a rellenar mientras ninguna haya empezado.",
+    "fr": "Le nouveau résultat remplace l'ancien et est consigné. Les matchs suivants sont réattribués tant qu'aucun n'a commencé.",
+    "ru": "Новый результат заменяет старый и записывается в журнал. Следующие матчи заполняются заново, пока ни один из них не начался.",
+    "zh-Hans": "新结果将替换旧结果并记入日志。只要后续比赛都尚未开始，它们会重新排定。"
+  },
+  "The tournament is over, so the commentary room has closed.": {
+    "ar": "انتهت البطولة، لذا أُغلقت غرفة التعليق.",
+    "de": "Das Turnier ist vorbei, daher wurde der Kommentarraum geschlossen.",
+    "es": "El torneo ha terminado, así que la sala de comentarios se ha cerrado.",
+    "fr": "Le tournoi est terminé, le salon de commentaires est donc fermé.",
+    "ru": "Турнир окончен, поэтому комната комментария закрыта.",
+    "zh-Hans": "赛事已结束，解说房间已关闭。"
+  },
+  "This result can't be changed any more: a match it leads to has already started or been decided.": {
+    "ar": "لم يعد بالإمكان تغيير هذه النتيجة: فقد بدأت أو حُسمت مباراة تقود إليها.",
+    "de": "Dieses Ergebnis lässt sich nicht mehr ändern: Ein Match, zu dem es führt, hat bereits begonnen oder ist entschieden.",
+    "es": "Este resultado ya no se puede cambiar: una partida a la que conduce ya ha empezado o está decidida.",
+    "fr": "Ce résultat ne peut plus être modifié : un match auquel il mène a déjà commencé ou est décidé.",
+    "ru": "Этот результат больше нельзя изменить: матч, к которому он ведёт, уже начался или решён.",
+    "zh-Hans": "此结果已无法更改：其后续的比赛已经开始或已有结果。"
+  },
+  "This team has too many open invitations. Withdraw one first.": {
+    "ar": "لدى هذا الفريق دعوات معلّقة كثيرة. اسحب إحداها أولًا.",
+    "de": "Dieses Team hat zu viele offene Einladungen. Ziehe zuerst eine zurück.",
+    "es": "Este equipo tiene demasiadas invitaciones pendientes. Retira una primero.",
+    "fr": "Cette équipe a trop d'invitations en attente. Retirez-en une d'abord.",
+    "ru": "У команды слишком много открытых приглашений. Сначала отзовите одно.",
+    "zh-Hans": "该队伍的待处理邀请过多。请先撤回一个。"
+  },
+  "Withdraw the invitation to {0}": {
+    "ar": "سحب الدعوة الموجهة إلى {0}",
+    "de": "Einladung an {0} zurückziehen",
+    "es": "Retirar la invitación a {0}",
+    "fr": "Retirer l'invitation de {0}",
+    "ru": "Отозвать приглашение для {0}",
+    "zh-Hans": "撤回对 {0} 的邀请"
+  },
+  "You play in this match, so another referee has to decide it.": {
+    "ar": "أنت تلعب في هذه المباراة، لذا يجب أن يحسمها حكم آخر.",
+    "de": "Du spielst in diesem Match, daher muss ein anderer Schiedsrichter entscheiden.",
+    "es": "Juegas en esta partida, así que debe decidirla otro árbitro.",
+    "fr": "Vous jouez dans ce match, un autre arbitre doit donc le trancher.",
+    "ru": "Вы играете в этом матче, поэтому решать должен другой судья.",
+    "zh-Hans": "你参与了这场比赛，因此须由其他裁判裁定。"
+  }
+}

@@ -7,6 +7,8 @@
 import type { I18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
+import { tournamentLine } from "@/chat/tournamentLine";
+
 import { pushTarget } from "./links";
 
 /** Android notification channels (Settings > Apps > Zrzur > Notifications) */
@@ -126,4 +128,37 @@ export function messageBody(i18n: I18n, input: { content?: string; attachments: 
   // same words as the web (msgid "Sent {0} attachments")
   if (input.attachments > 0) return i18n._(msg`Sent ${input.attachments} attachments`);
   return undefined;
+}
+
+/**
+ * The words of a tournament announcement for a notification shown while
+ * the app is open (proposal 0006: registration open, started, match ready
+ * and its reminder, match result, champion). The API's own system object;
+ * undefined for anything else. Pushes from the server carry its own text.
+ */
+export function tournamentPushText(i18n: I18n, raw: Record<string, unknown> | undefined): string | undefined {
+  if (!raw || typeof raw.type !== "string" || !raw.type.startsWith("tournament_")) return undefined;
+  const line = tournamentLine(raw);
+  if (!line) return undefined;
+  const name = line.name;
+  switch (line.type) {
+    case "tournament_registration_open":
+      return i18n._(msg`Registration for ${name} is open.`);
+    case "tournament_started":
+      return i18n._(msg`${name} has started. Good luck to everyone!`);
+    case "tournament_match_ready":
+      return i18n._(msg`Your match in ${name} is ready. Say you are here on the match page.`);
+    case "tournament_match_result": {
+      const winner = line.winner ?? "…";
+      const loser = line.loser ?? "…";
+      const score = `${line.scoreWinner ?? 0}–${line.scoreLoser ?? 0}`;
+      return i18n._(msg`${winner} beat ${loser} ${score} in ${name}.`);
+    }
+    case "tournament_champion": {
+      const champion = line.champion ?? "…";
+      return i18n._(msg`${champion} won ${name}!`);
+    }
+    default:
+      return undefined;
+  }
 }

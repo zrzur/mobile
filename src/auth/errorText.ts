@@ -5,6 +5,7 @@ import { i18n as appI18n } from "@/i18n/i18n";
 
 import { type AuthError, toAuthError } from "./flow";
 import { teamErrorText } from "./teamErrors";
+import { tournamentErrorText } from "./tournamentErrors";
 
 /** The web app's wording for each server error type (`i18n/errors.tsx`) */
 const BY_TYPE = {
@@ -90,6 +91,7 @@ const BY_PERMISSION = {
   CreateForumPosts: msg`You can't start posts in this forum.`,
   SendMessageInThreads: msg`You can't write in this thread.`,
   CreatePolls: msg`You can't start polls in this channel.`,
+  ManageTournaments: msg`You can't run tournaments in this server.`,
 } as const;
 
 const FALLBACK = msg`Something went wrong. Try again in a moment.`;
@@ -250,6 +252,8 @@ export function errorText(i18n: I18n, error: AuthError): string {
   if (error.type === "ApplicationConflict") return applicationConflict(i18n, error.body.reason);
   if (error.type === "ApplicationInvalid") return applicationInvalid(i18n, error.body);
   if (error.type === "TournamentsDisabled") return i18n._(msg`Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.`);
+  const tournament = tournamentErrorText(error.type, error.body);
+  if (tournament) return i18n._(tournament);
   if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
   // proposal 0008: teams

@@ -20,7 +20,7 @@ import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
 import { followScreenShare } from "@/ui/settings/user/localPrefs";
 
-import { screenScale, videoPixelLimit } from "./videoLimits";
+import { type ScreenQuality, screenMaxBitrateOf, screenQualityOf, screenScale, screenShareSpec, videoPixelLimit } from "./videoLimits";
 
 import {
   allowedVoiceUrl,
@@ -100,6 +100,8 @@ export type CallSnapshot = {
   justConnected: boolean;
   /** How this phone's connection holds up (web: voice.network()) */
   network: NetworkLevel;
+  /** The room sends this listener sound only (a commentary room with too many watching) */
+  voiceOnly: boolean;
   /** Per-person and per-stream volume, kept on this device */
   volumes: PersonVolumes;
 };
@@ -124,6 +126,7 @@ const IDLE: CallSnapshot = {
   canVideo: true,
   justConnected: false,
   network: "good",
+  voiceOnly: false,
   volumes: NO_VOLUMES,
 };
 
@@ -142,7 +145,13 @@ function patch(change: Partial<CallSnapshot>) {
   callStore.set((s) => ({ ...s, ...change }));
 }
 
-type Auth = { url: string; token: string };
+/**
+ * A join answer. A tournament's commentary room adds `screen_quality` and
+ * `screen_max_bitrate` for a commentator, and `video: false` for a listener
+ * when too many watch (sound only; organisers, referees and commentators
+ * always get video).
+ */
+type Auth = { url: string; token: string; screen_quality?: unknown; screen_max_bitrate?: unknown; video?: unknown };
 
 /** Sounds of the server the call is in, for sounds others play */
 type SoundEntry = Pick<SoundboardSound, "_id" | "volume">;
@@ -185,7 +194,9 @@ class CallController {
         this.leave();
         return;
       }
-      void this.join(channel, { auth: { url: node.public_url, token: move.token } });
+      // a move keeps what the room's join gave: the screen cap and sound-only (the move's token carries no answer of its own)
+      const auth = { url: node.public_url, token: move.token, screen_quality: this.#screenQuality, screen_max_bitrate: this.#screenMaxBitrate, video: !this.#voiceOnly };
+      void this.join(channel, { auth, listenOnly: this.#listenOnly });
       this.onRoomMade?.(channel);
     };
     const onLeave = (channelId: string, userId: string) => {
@@ -233,10 +244,12 @@ class CallController {
    * @param options.auth Token already issued (a move)
    * @param options.roomMaker The channel hands out rooms: ask for one first
    * @param options.video Camera on once connected (accept with video)
+   * @param options.listenOnly Join only to listen (a tournament's commentary):
+   *   the microphone is never asked for, and a rejoin keeps it that way
    */
   async join(
     target: Channel,
-    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean } = {},
+    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean; listenOnly?: boolean } = {},
   ): Promise<void> {
     const client = this.#client;
     if (!client) return;
@@ -303,7 +316,9 @@ class CallController {
     if (this.#prefs.pushToTalk) patch({ pushToTalk: true, micOn: false });
     else if (callStore.get().pushToTalk) patch({ pushToTalk: false, micOn: true });
 
-    const micRefused = !(await this.#askMicrophone());
+    // a listener (commentary audience) is never asked for the microphone
+    if (!options.previousSession) this.#listenOnly = !!options.listenOnly;
+    const micRefused = this.#listenOnly ? true : !(await this.#askMicrophone());
     if (micRefused) {
       // no microphone: join to listen, muted; the person's own choice comes
       // back after the call, so allowing the microphone later is enough
@@ -358,7 +373,15 @@ class CallController {
       if (attempt !== this.#attempt) return;
       if (!auth.token || !auth.url) throw new Error("Missing voice connection token");
       if (!allowedVoiceUrl(auth.url, __DEV__)) throw new Error("Voice server address not allowed");
-      await room.connect(auth.url, auth.token, { autoSubscribe: true });
+      // a commentator's screen share is capped at what the server's level gives (none: as before)
+      this.#screenQuality = screenQualityOf(auth);
+      this.#screenMaxBitrate = screenMaxBitrateOf(auth);
+      // too many watching: sound only, no video is fetched at all
+      const voiceOnly = auth.video === false;
+      this.#voiceOnly = voiceOnly;
+      if (callStore.get().voiceOnly !== voiceOnly) patch({ voiceOnly });
+      await room.connect(auth.url, auth.token, { autoSubscribe: !voiceOnly });
+      if (voiceOnly) this.#subscribeSound(room);
       if (attempt !== this.#attempt) return;
       this.#connected();
       // the microphone was refused: the line above the bar says how to allow it (web: the browser's NotAllowedError)
@@ -419,7 +442,7 @@ class CallController {
   rejoin() {
     const channel = this.#channel;
     const s = callStore.get();
-    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel);
+    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel, { listenOnly: this.#listenOnly });
   }
 
   /** Leave the call */
@@ -589,7 +612,9 @@ class CallController {
     // streamer mode before the capture starts (web shareWithStreamerMode)
     if (!on) followScreenShare(true);
     try {
+      const capped = this.#screenSpec();
       if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
+      else if (!on && capped) await room.localParticipant.setScreenShareEnabled(true, { resolution: capped.resolution }, { screenShareEncoding: capped.encoding });
       else await room.localParticipant.setScreenShareEnabled(!on);
       patch({ screenshare: room.localParticipant.isScreenShareEnabled });
       this.#rebuild();
@@ -614,7 +639,8 @@ class CallController {
     if (!rt) return;
     const screen = Dimensions.get("screen");
     const ratio = PixelRatio.get();
-    const limit = videoPixelLimit(this.#client?.configuration?.features);
+    const capped = this.#screenSpec();
+    const limit = capped ? capped.pixels : videoPixelLimit(this.#client?.configuration?.features);
     const scale = screenScale(screen.width * ratio, screen.height * ratio, limit);
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const webrtc = require("@livekit/react-native-webrtc") as {
@@ -627,7 +653,7 @@ class CallController {
     track.source = rt.lk.Track.Source.ScreenShare;
     await room.localParticipant.publishTrack(track, {
       source: rt.lk.Track.Source.ScreenShare,
-      videoEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
+      videoEncoding: capped ? capped.encoding : rt.lk.ScreenSharePresets.h720fps15.encoding,
       simulcast: false,
     });
   }
@@ -642,7 +668,10 @@ class CallController {
   /** After a rejoin: the same screen, shared again in the new room */
   async #resumeShare(room: Room, carried: Carried<LocalTrack>) {
     try {
-      const shared = await resumeShare(carried, (track) => room.localParticipant.publishTrack(track, { source: track.source }));
+      const capped = this.#screenSpec();
+      const shared = await resumeShare(carried, (track) =>
+        room.localParticipant.publishTrack(track, capped && track.source === "screen_share" ? { source: track.source, videoEncoding: capped.encoding } : { source: track.source }),
+      );
       if (this.#room !== room) return;
       if (shared) {
         patch({ screenshare: room.localParticipant.isScreenShareEnabled });
@@ -850,6 +879,37 @@ class CallController {
    * will not ask again. Android 12+ also asks for nearby devices, so
    * Bluetooth headsets can be listed and used.
    */
+  /** The call was joined only to listen (no microphone, also after a rejoin) */
+  #listenOnly = false;
+  /** the commentator's screen quality the join answered (undefined: not capped by a tournament) */
+  #screenQuality: ScreenQuality | undefined;
+  /** the commentator's screen bitrate cap the join answered (bps) */
+  #screenMaxBitrate: number | undefined;
+  /** the join answered `video: false`: subscribe to sound only */
+  #voiceOnly = false;
+
+  /** Sound only: subscribe to every voice already in the room, never to video */
+  #subscribeSound(room: Room) {
+    for (const participant of room.remoteParticipants.values()) {
+      for (const publication of participant.trackPublications.values()) this.#subscribeIfSound(publication);
+    }
+  }
+
+  #subscribeIfSound(publication: RemoteTrackPublication | undefined) {
+    if (!this.#voiceOnly || !publication) return;
+    try {
+      publication.setSubscribed(publication.kind === "audio");
+    } catch {
+      // a track that just ended
+    }
+  }
+
+  /** The capped screen share for this call (the commentary room's own size) */
+  #screenSpec() {
+    const quality = this.#screenQuality;
+    return quality ? screenShareSpec(quality, this.#screenMaxBitrate) : undefined;
+  }
+
   async #askMicrophone(): Promise<boolean> {
     let outcome: PermissionOutcome;
     try {
@@ -930,7 +990,10 @@ class CallController {
     room.on(E.TrackUnsubscribed, rebuild);
     room.on(E.TrackMuted, rebuild);
     room.on(E.TrackUnmuted, rebuild);
-    room.on(E.TrackPublished, rebuild);
+    room.on(E.TrackPublished, (publication?: RemoteTrackPublication) => {
+      this.#subscribeIfSound(publication);
+      rebuild();
+    });
     room.on(E.TrackUnpublished, rebuild);
     room.on(E.LocalTrackPublished, rebuild);
     room.on(E.LocalTrackUnpublished, () => {

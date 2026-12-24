@@ -14,6 +14,7 @@ import { API_URL } from "@/lib/apiUrl";
 import { secureStorage } from "@/lib/secureStorage";
 import { clearCache as clearNotificationCache } from "@/notifications/store";
 import { forgetRecentPlaces } from "@/ui/find/recentPlaces";
+import { forgetAccountData } from "@/lib/signOut";
 
 import {
   type AccountStep,
@@ -117,6 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // the last lines asked for belong to this account: the next one asks again
         resetPreviewQueue();
         forgetRecentPlaces();
+        forgetAccountData();
         setSessionEnded(true);
         setState({ status: "signedOut" });
         return;
@@ -206,6 +208,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // the last lines asked for belong to this account: the next one asks again
         resetPreviewQueue();
         forgetRecentPlaces();
+        // tournaments, the settings asked for and the servers' perks belong to this account (lib/signOut.ts)
+        forgetAccountData();
         setMfa(null);
         setState({ status: "signedOut" });
       },

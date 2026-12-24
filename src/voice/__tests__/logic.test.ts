@@ -49,6 +49,10 @@ describe("voice errors", () => {
   it("maps every type to a message kind", () => {
     expect(voiceErrorKind({ type: "VoiceUnavailable" })).toBe("unavailable");
     expect(voiceErrorKind({ type: "CannotJoinCall" })).toBe("full");
+    // a tournament's commentary room, or every live room of the instance (no level helps there)
+    expect(voiceErrorKind({ type: "CommentaryRoomFull", max: 25 })).toBe("commentaryFull");
+    expect(voiceErrorKind({ type: "CommentaryRoomFull", body: { type: "CommentaryRoomFull", instance: true } })).toBe("liveRoomsFull");
+    expect(voiceErrorKind({ type: "CommentaryRoomFull", instance: true })).toBe("liveRoomsFull");
     expect(voiceErrorKind({ type: "NotFriends" })).toBe("notFriends");
     expect(voiceErrorKind({ type: "UnknownChannel" })).toBe("gone");
     expect(voiceErrorKind({ type: "NotAVoiceChannel" })).toBe("gone");

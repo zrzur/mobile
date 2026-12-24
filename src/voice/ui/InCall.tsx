@@ -329,16 +329,18 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
 
 /**
  * The "weak connection" sign (web: WeakNetworkSign): what the app did to
- * keep the call going. Nothing shows on a good connection.
+ * keep the call going. Nothing shows on a good connection. A commentary
+ * room that sends this listener sound only (too many watching) says so in
+ * the same place.
  */
 function WeakNetworkSign() {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const { network } = useStoreFields(callStore, ["network"] as const);
-  if (network === "good") return null;
+  const { network, voiceOnly } = useStoreFields(callStore, ["network", "voiceOnly"] as const);
+  if (network === "good" && !voiceOnly) return null;
   return (
     <View
-      testID="voice-weak-network"
+      testID={voiceOnly ? "voice-only-sign" : "voice-weak-network"}
       accessibilityRole="text"
       accessibilityLiveRegion="polite"
       style={{
@@ -356,9 +358,13 @@ function WeakNetworkSign() {
         backgroundColor: palette.floating,
       }}
     >
-      <Icon name="wifi-slash" size="menu" color={palette.warningText} />
+      <Icon name={voiceOnly ? "video-camera-slash" : "wifi-slash"} size="menu" color={palette.warningText} />
       <AText variant="smallLoose" weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
-        {network === "bad" ? t`Very weak connection. Video is paused, sound stays on.` : t`Weak connection. Video is lowered to keep the call.`}
+        {voiceOnly
+          ? t`Zrzur is showing the voice only right now: too many people are watching.`
+          : network === "bad"
+            ? t`Very weak connection. Video is paused, sound stays on.`
+            : t`Weak connection. Video is lowered to keep the call.`}
       </AText>
     </View>
   );

@@ -1,0 +1,554 @@
+{
+  "{0, plural, one {{joined} of # player} other {{joined} of # players}}": {
+    "ar": "{0, plural, zero {{joined} من # لاعبين} one {{joined} من لاعب واحد} two {{joined} من لاعبَين} few {{joined} من # لاعبين} many {{joined} من # لاعبًا} other {{joined} من # لاعب}}",
+    "de": "{0, plural, one {{joined} von # Spieler} other {{joined} von # Spielern}}",
+    "es": "{0, plural, one {{joined} de # jugador} other {{joined} de # jugadores}}",
+    "fr": "{0, plural, one {{joined} sur # joueur} other {{joined} sur # joueurs}}",
+    "ru": "{0, plural, one {{joined} из # игрока} few {{joined} из # игроков} many {{joined} из # игроков} other {{joined} из # игрока}}",
+    "zh-Hans": "{0, plural, other {{joined} / # 名玩家}}"
+  },
+  "{0, plural, one {{taken} of # place} other {{taken} of # places}}": {
+    "ar": "{0, plural, zero {{taken} من # أماكن} one {{taken} من مكان واحد} two {{taken} من مكانَين} few {{taken} من # أماكن} many {{taken} من # مكانًا} other {{taken} من # مكان}}",
+    "de": "{0, plural, one {{taken} von # Platz} other {{taken} von # Plätzen}}",
+    "es": "{0, plural, one {{taken} de # plaza} other {{taken} de # plazas}}",
+    "fr": "{0, plural, one {{taken} sur # place} other {{taken} sur # places}}",
+    "ru": "{0, plural, one {{taken} из # места} few {{taken} из # мест} many {{taken} из # мест} other {{taken} из # места}}",
+    "zh-Hans": "{0, plural, other {{taken} / # 个名额}}"
+  },
+  "{0, plural, one {# day; the captains agree a time} other {# days; the captains agree a time}}": {
+    "ar": "{0, plural, zero {# أيام؛ يتّفق القائدان على موعد} one {يوم واحد؛ يتّفق القائدان على موعد} two {يومان؛ يتّفق القائدان على موعد} few {# أيام؛ يتّفق القائدان على موعد} many {# يومًا؛ يتّفق القائدان على موعد} other {# يوم؛ يتّفق القائدان على موعد}}",
+    "de": "{0, plural, one {# Tag; die Kapitäne vereinbaren eine Zeit} other {# Tage; die Kapitäne vereinbaren eine Zeit}}",
+    "es": "{0, plural, one {# día; los capitanes acuerdan una hora} other {# días; los capitanes acuerdan una hora}}",
+    "fr": "{0, plural, one {# jour ; les capitaines conviennent d'une heure} other {# jours ; les capitaines conviennent d'une heure}}",
+    "ru": "{0, plural, one {# день; капитаны договариваются о времени} few {# дня; капитаны договариваются о времени} many {# дней; капитаны договариваются о времени} other {# дня; капитаны договариваются о времени}}",
+    "zh-Hans": "{0, plural, other {# 天；由队长商定时间}}"
+  },
+  "{0, plural, one {# group} other {# groups}}": {
+    "ar": "{0, plural, zero {# مجموعات} one {مجموعة واحدة} two {مجموعتان} few {# مجموعات} many {# مجموعة} other {# مجموعة}}",
+    "de": "{0, plural, one {# Gruppe} other {# Gruppen}}",
+    "es": "{0, plural, one {# grupo} other {# grupos}}",
+    "fr": "{0, plural, one {# groupe} other {# groupes}}",
+    "ru": "{0, plural, one {# группа} few {# группы} many {# групп} other {# группы}}",
+    "zh-Hans": "{0, plural, other {# 个小组}}"
+  },
+  "{0, plural, one {# minute before the start} other {# minutes before the start}}": {
+    "ar": "{0, plural, zero {# دقائق قبل البداية} one {دقيقة واحدة قبل البداية} two {دقيقتان قبل البداية} few {# دقائق قبل البداية} many {# دقيقة قبل البداية} other {# دقيقة قبل البداية}}",
+    "de": "{0, plural, one {# Minute vor dem Start} other {# Minuten vor dem Start}}",
+    "es": "{0, plural, one {# minuto antes del inicio} other {# minutos antes del inicio}}",
+    "fr": "{0, plural, one {# minute avant le début} other {# minutes avant le début}}",
+    "ru": "{0, plural, one {за # минуту до начала} few {за # минуты до начала} many {за # минут до начала} other {за # минуты до начала}}",
+    "zh-Hans": "{0, plural, other {开始前 # 分钟}}"
+  },
+  "{0, plural, one {# on the waiting list} other {# on the waiting list}}": {
+    "ar": "{0, plural, zero {لا أحد على قائمة الانتظار} one {واحد على قائمة الانتظار} two {اثنان على قائمة الانتظار} few {# على قائمة الانتظار} many {# على قائمة الانتظار} other {# على قائمة الانتظار}}",
+    "de": "{0, plural, one {# auf der Warteliste} other {# auf der Warteliste}}",
+    "es": "{0, plural, one {# en lista de espera} other {# en lista de espera}}",
+    "fr": "{0, plural, one {# en liste d'attente} other {# en liste d'attente}}",
+    "ru": "{0, plural, one {# в листе ожидания} few {# в листе ожидания} many {# в листе ожидания} other {# в листе ожидания}}",
+    "zh-Hans": "{0, plural, other {候补名单上有 # 个}}"
+  },
+  "{waiting, plural, one {# on the waiting list} other {# on the waiting list}}": {
+    "ar": "{waiting, plural, zero {لا أحد على قائمة الانتظار} one {واحد على قائمة الانتظار} two {اثنان على قائمة الانتظار} few {# على قائمة الانتظار} many {# على قائمة الانتظار} other {# على قائمة الانتظار}}",
+    "de": "{waiting, plural, one {# auf der Warteliste} other {# auf der Warteliste}}",
+    "es": "{waiting, plural, one {# en lista de espera} other {# en lista de espera}}",
+    "fr": "{waiting, plural, one {# en liste d'attente} other {# en liste d'attente}}",
+    "ru": "{waiting, plural, one {# в листе ожидания} few {# в листе ожидания} many {# в листе ожидания} other {# в листе ожидания}}",
+    "zh-Hans": "{waiting, plural, other {候补名单上有 # 个}}"
+  },
+  "{0, plural, one {Accounts older than # day} other {Accounts older than # days}}": {
+    "ar": "{0, plural, zero {حسابات عمرها أكثر من # أيام} one {حسابات عمرها أكثر من يوم واحد} two {حسابات عمرها أكثر من يومين} few {حسابات عمرها أكثر من # أيام} many {حسابات عمرها أكثر من # يومًا} other {حسابات عمرها أكثر من # يوم}}",
+    "de": "{0, plural, one {Konten älter als # Tag} other {Konten älter als # Tage}}",
+    "es": "{0, plural, one {Cuentas con más de # día} other {Cuentas con más de # días}}",
+    "fr": "{0, plural, one {Comptes de plus de # jour} other {Comptes de plus de # jours}}",
+    "ru": "{0, plural, one {Аккаунты старше # дня} few {Аккаунты старше # дней} many {Аккаунты старше # дней} other {Аккаунты старше # дня}}",
+    "zh-Hans": "{0, plural, other {注册超过 # 天的账号}}"
+  },
+  "{0, plural, one {The team is not complete: # more player has to join before it can be approved.} other {The team is not complete: # more players have to join before it can be approved.}}": {
+    "ar": "{0, plural, zero {الفريق غير مكتمل: يجب أن ينضمّ # لاعبين آخرين قبل أن تمكن الموافقة عليه.} one {الفريق غير مكتمل: يجب أن ينضمّ لاعب آخر قبل أن تمكن الموافقة عليه.} two {الفريق غير مكتمل: يجب أن ينضمّ لاعبان آخران قبل أن تمكن الموافقة عليه.} few {الفريق غير مكتمل: يجب أن ينضمّ # لاعبين آخرين قبل أن تمكن الموافقة عليه.} many {الفريق غير مكتمل: يجب أن ينضمّ # لاعبًا آخر قبل أن تمكن الموافقة عليه.} other {الفريق غير مكتمل: يجب أن ينضمّ # لاعب آخر قبل أن تمكن الموافقة عليه.}}",
+    "de": "{0, plural, one {Das Team ist nicht vollständig: Es muss noch # Spieler beitreten, bevor es bestätigt werden kann.} other {Das Team ist nicht vollständig: Es müssen noch # Spieler beitreten, bevor es bestätigt werden kann.}}",
+    "es": "{0, plural, one {El equipo no está completo: falta que se una # jugador más antes de poder aprobarlo.} other {El equipo no está completo: faltan # jugadores más antes de poder aprobarlo.}}",
+    "fr": "{0, plural, one {L'équipe n'est pas complète : encore # joueur doit la rejoindre avant qu'elle puisse être approuvée.} other {L'équipe n'est pas complète : encore # joueurs doivent la rejoindre avant qu'elle puisse être approuvée.}}",
+    "ru": "{0, plural, one {Команда неполная: должен присоединиться ещё # игрок, прежде чем её можно одобрить.} few {Команда неполная: должны присоединиться ещё # игрока, прежде чем её можно одобрить.} many {Команда неполная: должны присоединиться ещё # игроков, прежде чем её можно одобрить.} other {Команда неполная: должны присоединиться ещё # игрока, прежде чем её можно одобрить.}}",
+    "zh-Hans": "{0, plural, other {队伍还不完整：还需要 # 名玩家加入才能批准。}}"
+  },
+  "{0, plural, one {the top # goes on} other {the top # go on}}": {
+    "ar": "{0, plural, zero {يتأهّل أفضل #} one {يتأهّل الأول} two {يتأهّل الأولان} few {يتأهّل أفضل #} many {يتأهّل أفضل #} other {يتأهّل أفضل #}}",
+    "de": "{0, plural, one {der Beste kommt weiter} other {die besten # kommen weiter}}",
+    "es": "{0, plural, one {pasa el primero} other {pasan los # primeros}}",
+    "fr": "{0, plural, one {le premier se qualifie} other {les # premiers se qualifient}}",
+    "ru": "{0, plural, one {проходит # лучший} few {проходят # лучших} many {проходят # лучших} other {проходят # лучших}}",
+    "zh-Hans": "{0, plural, other {前 # 名晋级}}"
+  },
+  "{0, plural, one {Your team is not complete yet: # more player has to join. Then it takes a place.} other {Your team is not complete yet: # more players have to join. Then it takes a place.}}": {
+    "ar": "{0, plural, zero {فريقك غير مكتمل بعد: يجب أن ينضمّ # لاعبين آخرين. بعدها يأخذ مكانًا.} one {فريقك غير مكتمل بعد: يجب أن ينضمّ لاعب آخر. بعدها يأخذ مكانًا.} two {فريقك غير مكتمل بعد: يجب أن ينضمّ لاعبان آخران. بعدها يأخذ مكانًا.} few {فريقك غير مكتمل بعد: يجب أن ينضمّ # لاعبين آخرين. بعدها يأخذ مكانًا.} many {فريقك غير مكتمل بعد: يجب أن ينضمّ # لاعبًا آخر. بعدها يأخذ مكانًا.} other {فريقك غير مكتمل بعد: يجب أن ينضمّ # لاعب آخر. بعدها يأخذ مكانًا.}}",
+    "de": "{0, plural, one {Dein Team ist noch nicht vollständig: Es muss noch # Spieler beitreten. Dann bekommt es einen Platz.} other {Dein Team ist noch nicht vollständig: Es müssen noch # Spieler beitreten. Dann bekommt es einen Platz.}}",
+    "es": "{0, plural, one {Tu equipo aún no está completo: falta que se una # jugador más. Después ocupa una plaza.} other {Tu equipo aún no está completo: faltan # jugadores más. Después ocupa una plaza.}}",
+    "fr": "{0, plural, one {Ton équipe n'est pas encore complète : encore # joueur doit la rejoindre. Elle prendra ensuite une place.} other {Ton équipe n'est pas encore complète : encore # joueurs doivent la rejoindre. Elle prendra ensuite une place.}}",
+    "ru": "{0, plural, one {Ваша команда ещё неполная: должен присоединиться ещё # игрок. Тогда она займёт место.} few {Ваша команда ещё неполная: должны присоединиться ещё # игрока. Тогда она займёт место.} many {Ваша команда ещё неполная: должны присоединиться ещё # игроков. Тогда она займёт место.} other {Ваша команда ещё неполная: должны присоединиться ещё # игрока. Тогда она займёт место.}}",
+    "zh-Hans": "{0, plural, other {你的队伍还不完整：还需要 # 名玩家加入，之后才会占据名额。}}"
+  },
+  "{0}. {1}: {2, plural, one {# win} other {# wins}}, {3, plural, one {# loss} other {# losses}}, difference {4}": {
+    "ar": "{0}. {1}: {2, plural, zero {لا انتصارات} one {انتصار واحد} two {انتصاران} few {# انتصارات} many {# انتصارًا} other {# انتصار}}، {3, plural, zero {لا هزائم} one {هزيمة واحدة} two {هزيمتان} few {# هزائم} many {# هزيمة} other {# هزيمة}}، الفارق {4}",
+    "de": "{0}. {1}: {2, plural, one {# Sieg} other {# Siege}}, {3, plural, one {# Niederlage} other {# Niederlagen}}, Differenz {4}",
+    "es": "{0}. {1}: {2, plural, one {# victoria} other {# victorias}}, {3, plural, one {# derrota} other {# derrotas}}, diferencia {4}",
+    "fr": "{0}. {1} : {2, plural, one {# victoire} other {# victoires}}, {3, plural, one {# défaite} other {# défaites}}, différence {4}",
+    "ru": "{0}. {1}: {2, plural, one {# победа} few {# победы} many {# побед} other {# победы}}, {3, plural, one {# поражение} few {# поражения} many {# поражений} other {# поражения}}, разница {4}",
+    "zh-Hans": "{0}. {1}：{2, plural, other {# 胜}}，{3, plural, other {# 负}}，净胜 {4}"
+  },
+  "{days, plural, one {This tournament ended more than # day ago. Only its summary, standings and trophies are kept.} other {This tournament ended more than # days ago. Only its summary, standings and trophies are kept.}}": {
+    "ar": "{days, plural, zero {انتهت هذه البطولة قبل أكثر من # أيام. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.} one {انتهت هذه البطولة قبل أكثر من يوم واحد. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.} two {انتهت هذه البطولة قبل أكثر من يومين. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.} few {انتهت هذه البطولة قبل أكثر من # أيام. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.} many {انتهت هذه البطولة قبل أكثر من # يومًا. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.} other {انتهت هذه البطولة قبل أكثر من # يوم. لا يُحفظ منها إلا ملخّصها وترتيبها وكؤوسها.}}",
+    "de": "{days, plural, one {Dieses Turnier endete vor mehr als # Tag. Nur Zusammenfassung, Tabellen und Trophäen bleiben erhalten.} other {Dieses Turnier endete vor mehr als # Tagen. Nur Zusammenfassung, Tabellen und Trophäen bleiben erhalten.}}",
+    "es": "{days, plural, one {Este torneo terminó hace más de # día. Solo se conservan su resumen, clasificación y trofeos.} other {Este torneo terminó hace más de # días. Solo se conservan su resumen, clasificación y trofeos.}}",
+    "fr": "{days, plural, one {Ce tournoi s'est terminé il y a plus de # jour. Seuls son résumé, son classement et ses trophées sont conservés.} other {Ce tournoi s'est terminé il y a plus de # jours. Seuls son résumé, son classement et ses trophées sont conservés.}}",
+    "ru": "{days, plural, one {Этот турнир закончился более # дня назад. Сохранены только итоги, таблица и трофеи.} few {Этот турнир закончился более # дней назад. Сохранены только итоги, таблица и трофеи.} many {Этот турнир закончился более # дней назад. Сохранены только итоги, таблица и трофеи.} other {Этот турнир закончился более # дня назад. Сохранены только итоги, таблица и трофеи.}}",
+    "zh-Hans": "{days, plural, other {此锦标赛已结束超过 # 天，只保留摘要、积分榜和奖杯。}}"
+  },
+  "{listeners, plural, one {# listening} other {# listening}}": {
+    "ar": "{listeners, plural, zero {لا مستمعين} one {مستمع واحد} two {مستمعان} few {# مستمعين} many {# مستمعًا} other {# مستمع}}",
+    "de": "{listeners, plural, one {# hört zu} other {# hören zu}}",
+    "es": "{listeners, plural, one {# escuchando} other {# escuchando}}",
+    "fr": "{listeners, plural, one {# à l'écoute} other {# à l'écoute}}",
+    "ru": "{listeners, plural, one {# слушает} few {# слушают} many {# слушают} other {# слушают}}",
+    "zh-Hans": "{listeners, plural, other {# 人在听}}"
+  },
+  "With {0} · {listeners, plural, one {# listening} other {# listening}}": {
+    "ar": "مع {0} · {listeners, plural, zero {لا مستمعين} one {مستمع واحد} two {مستمعان} few {# مستمعين} many {# مستمعًا} other {# مستمع}}",
+    "de": "Mit {0} · {listeners, plural, one {# hört zu} other {# hören zu}}",
+    "es": "Con {0} · {listeners, plural, one {# escuchando} other {# escuchando}}",
+    "fr": "Avec {0} · {listeners, plural, one {# à l'écoute} other {# à l'écoute}}",
+    "ru": "С {0} · {listeners, plural, one {# слушает} few {# слушают} many {# слушают} other {# слушают}}",
+    "zh-Hans": "{0} 解说 · {listeners, plural, other {# 人在听}}"
+  },
+  "{max, plural, one {The commentary room is full (# listener). Try again in a moment.} other {The commentary room is full (# listeners). Try again in a moment.}}": {
+    "ar": "{max, plural, zero {غرفة التعليق ممتلئة (# مستمعين). حاول بعد لحظة.} one {غرفة التعليق ممتلئة (مستمع واحد). حاول بعد لحظة.} two {غرفة التعليق ممتلئة (مستمعان). حاول بعد لحظة.} few {غرفة التعليق ممتلئة (# مستمعين). حاول بعد لحظة.} many {غرفة التعليق ممتلئة (# مستمعًا). حاول بعد لحظة.} other {غرفة التعليق ممتلئة (# مستمع). حاول بعد لحظة.}}",
+    "de": "{max, plural, one {Der Kommentarraum ist voll (# Zuhörer). Versuche es gleich noch einmal.} other {Der Kommentarraum ist voll (# Zuhörer). Versuche es gleich noch einmal.}}",
+    "es": "{max, plural, one {La sala de comentarios está llena (# oyente). Inténtalo de nuevo en un momento.} other {La sala de comentarios está llena (# oyentes). Inténtalo de nuevo en un momento.}}",
+    "fr": "{max, plural, one {Le salon des commentaires est plein (# auditeur). Réessaie dans un instant.} other {Le salon des commentaires est plein (# auditeurs). Réessaie dans un instant.}}",
+    "ru": "{max, plural, one {Комната комментариев заполнена (# слушатель). Попробуйте чуть позже.} few {Комната комментариев заполнена (# слушателя). Попробуйте чуть позже.} many {Комната комментариев заполнена (# слушателей). Попробуйте чуть позже.} other {Комната комментариев заполнена (# слушателя). Попробуйте чуть позже.}}",
+    "zh-Hans": "{max, plural, other {解说室已满（# 名听众），请稍后再试。}}"
+  },
+  "{max, plural, one {The room is full (# listener). Try again in a moment.} other {The room is full (# listeners). Try again in a moment.}}": {
+    "ar": "{max, plural, zero {الغرفة ممتلئة (# مستمعين). حاول بعد لحظة.} one {الغرفة ممتلئة (مستمع واحد). حاول بعد لحظة.} two {الغرفة ممتلئة (مستمعان). حاول بعد لحظة.} few {الغرفة ممتلئة (# مستمعين). حاول بعد لحظة.} many {الغرفة ممتلئة (# مستمعًا). حاول بعد لحظة.} other {الغرفة ممتلئة (# مستمع). حاول بعد لحظة.}}",
+    "de": "{max, plural, one {Der Raum ist voll (# Zuhörer). Versuche es gleich noch einmal.} other {Der Raum ist voll (# Zuhörer). Versuche es gleich noch einmal.}}",
+    "es": "{max, plural, one {La sala está llena (# oyente). Inténtalo de nuevo en un momento.} other {La sala está llena (# oyentes). Inténtalo de nuevo en un momento.}}",
+    "fr": "{max, plural, one {Le salon est plein (# auditeur). Réessaie dans un instant.} other {Le salon est plein (# auditeurs). Réessaie dans un instant.}}",
+    "ru": "{max, plural, one {Комната заполнена (# слушатель). Попробуйте чуть позже.} few {Комната заполнена (# слушателя). Попробуйте чуть позже.} many {Комната заполнена (# слушателей). Попробуйте чуть позже.} other {Комната заполнена (# слушателя). Попробуйте чуть позже.}}",
+    "zh-Hans": "{max, plural, other {房间已满（# 名听众），请稍后再试。}}"
+  },
+  "{n, plural, one {Teams of #} other {Teams of #}}": {
+    "ar": "{n, plural, zero {فرق من # لاعبين} one {فرق من لاعب واحد} two {فرق من لاعبَين} few {فرق من # لاعبين} many {فرق من # لاعبًا} other {فرق من # لاعب}}",
+    "de": "{n, plural, one {Teams mit # Spieler} other {Teams mit # Spielern}}",
+    "es": "{n, plural, one {Equipos de #} other {Equipos de #}}",
+    "fr": "{n, plural, one {Équipes de #} other {Équipes de #}}",
+    "ru": "{n, plural, one {Команды по # игроку} few {Команды по # игрока} many {Команды по # игроков} other {Команды по # игрока}}",
+    "zh-Hans": "{n, plural, other {# 人一队}}"
+  },
+  "{position, plural, one {Number # on the waiting list. You move in when a place frees up.} other {Number # on the waiting list. You move in when a place frees up.}}": {
+    "ar": "{position, plural, other {رقم # على قائمة الانتظار. تدخل حين يتحرّر مكان.}}",
+    "de": "{position, plural, other {Platz # auf der Warteliste. Du rückst nach, sobald ein Platz frei wird.}}",
+    "es": "{position, plural, other {Número # en la lista de espera. Entras cuando se libere una plaza.}}",
+    "fr": "{position, plural, other {Numéro # sur la liste d'attente. Tu entres dès qu'une place se libère.}}",
+    "ru": "{position, plural, other {Номер # в листе ожидания. Вы войдёте, когда освободится место.}}",
+    "zh-Hans": "{position, plural, other {候补名单第 # 位。有名额空出时你就会补上。}}"
+  },
+  "{position, plural, one {Number # on the waiting list} other {Number # on the waiting list}}": {
+    "ar": "{position, plural, other {رقم # على قائمة الانتظار}}",
+    "de": "{position, plural, other {Platz # auf der Warteliste}}",
+    "es": "{position, plural, other {Número # en la lista de espera}}",
+    "fr": "{position, plural, other {Numéro # sur la liste d'attente}}",
+    "ru": "{position, plural, other {Номер # в листе ожидания}}",
+    "zh-Hans": "{position, plural, other {候补名单第 # 位}}"
+  },
+  "{0} is here": {
+    "ar": "{0} حاضر",
+    "de": "{0} ist da",
+    "es": "{0} está aquí",
+    "fr": "{0} est là",
+    "ru": "{0} на месте",
+    "zh-Hans": "{0} 已到"
+  },
+  "{0}, reported by {1}": {
+    "ar": "{0}، أبلغ عنها {1}",
+    "de": "{0}, gemeldet von {1}",
+    "es": "{0}, informado por {1}",
+    "fr": "{0}, signalé par {1}",
+    "ru": "{0}, сообщил {1}",
+    "zh-Hans": "{0}，由 {1} 报告"
+  },
+  "A referee is on the list twice.": {
+    "ar": "حَكَم مذكور في القائمة مرتين.",
+    "de": "Ein Schiedsrichter steht zweimal auf der Liste.",
+    "es": "Un árbitro aparece dos veces en la lista.",
+    "fr": "Un arbitre figure deux fois dans la liste.",
+    "ru": "Судья указан в списке дважды.",
+    "zh-Hans": "有裁判在名单中出现了两次。"
+  },
+  "A side not here loses in": {
+    "ar": "يخسر الطرف الغائب خلال",
+    "de": "Eine Seite, die nicht da ist, verliert in",
+    "es": "Un lado ausente pierde en",
+    "fr": "Un camp absent perd dans",
+    "ru": "Неявившаяся сторона проиграет через",
+    "zh-Hans": "未到场的一方将在以下时间后判负"
+  },
+  "Agreed a match time": {
+    "ar": "اتّفق على موعد مباراة",
+    "de": "Hat eine Spielzeit vereinbart",
+    "es": "Acordó la hora de un partido",
+    "fr": "A convenu d'une heure de match",
+    "ru": "Согласовал время матча",
+    "zh-Hans": "商定了比赛时间"
+  },
+  "An organiser looks at your entry. You get a place once it is approved.": {
+    "ar": "ينظر أحد المنظّمين في مشاركتك. تحصل على مكان بعد الموافقة عليها.",
+    "de": "Ein Organisator prüft deine Anmeldung. Du bekommst einen Platz, sobald sie bestätigt ist.",
+    "es": "Un organizador revisa tu inscripción. Obtienes una plaza cuando se apruebe.",
+    "fr": "Un organisateur examine ton inscription. Tu obtiens une place une fois qu'elle est approuvée.",
+    "ru": "Организатор рассматривает вашу заявку. Вы получите место после одобрения.",
+    "zh-Hans": "组织者正在审核你的报名，批准后你将获得名额。"
+  },
+  "Approved an entry": {
+    "ar": "وافق على مشاركة",
+    "de": "Hat eine Anmeldung bestätigt",
+    "es": "Aprobó una inscripción",
+    "fr": "A approuvé une inscription",
+    "ru": "Одобрил заявку",
+    "zh-Hans": "批准了一个报名"
+  },
+  "Cancelled the tournament": {
+    "ar": "ألغى البطولة",
+    "de": "Hat das Turnier abgesagt",
+    "es": "Canceló el torneo",
+    "fr": "A annulé le tournoi",
+    "ru": "Отменил турнир",
+    "zh-Hans": "取消了锦标赛"
+  },
+  "Changed a team's substitutes": {
+    "ar": "غيّر بدلاء فريق",
+    "de": "Hat die Ersatzspieler eines Teams geändert",
+    "es": "Cambió los suplentes de un equipo",
+    "fr": "A modifié les remplaçants d'une équipe",
+    "ru": "Изменил запасных команды",
+    "zh-Hans": "更改了队伍的替补"
+  },
+  "Changed the commentary": {
+    "ar": "غيّر التعليق",
+    "de": "Hat den Kommentar geändert",
+    "es": "Cambió los comentarios",
+    "fr": "A modifié les commentaires",
+    "ru": "Изменил комментирование",
+    "zh-Hans": "更改了解说"
+  },
+  "Changed the referees": {
+    "ar": "غيّر الحكّام",
+    "de": "Hat die Schiedsrichter geändert",
+    "es": "Cambió los árbitros",
+    "fr": "A modifié les arbitres",
+    "ru": "Изменил судей",
+    "zh-Hans": "更改了裁判"
+  },
+  "Check in on the waiting list too: it keeps you ready to move up if a place frees up at the start.": {
+    "ar": "سجّل حضورك وأنت على قائمة الانتظار أيضًا: يبقيك مستعدًا للصعود إن تحرّر مكان عند البداية.",
+    "de": "Checke auch auf der Warteliste ein: So bist du bereit nachzurücken, wenn beim Start ein Platz frei wird.",
+    "es": "Haz el check-in también en la lista de espera: así estás listo para subir si se libera una plaza al inicio.",
+    "fr": "Pointe aussi depuis la liste d'attente : tu restes prêt à monter si une place se libère au début.",
+    "ru": "Отметьтесь и в листе ожидания: так вы сможете подняться, если на старте освободится место.",
+    "zh-Hans": "候补也请签到：如果开始时有名额空出，你就能递补。"
+  },
+  "Created the tournament": {
+    "ar": "أنشأ البطولة",
+    "de": "Hat das Turnier erstellt",
+    "es": "Creó el torneo",
+    "fr": "A créé le tournoi",
+    "ru": "Создал турнир",
+    "zh-Hans": "创建了锦标赛"
+  },
+  "Decided a no-show": {
+    "ar": "حكم بعدم الحضور",
+    "de": "Hat ein Nichterscheinen entschieden",
+    "es": "Decidió una incomparecencia",
+    "fr": "A tranché une absence",
+    "ru": "Засчитал неявку",
+    "zh-Hans": "判定了未到场"
+  },
+  "Disqualified an entry": {
+    "ar": "استبعد مشاركة",
+    "de": "Hat eine Anmeldung disqualifiziert",
+    "es": "Descalificó una inscripción",
+    "fr": "A disqualifié une inscription",
+    "ru": "Дисквалифицировал заявку",
+    "zh-Hans": "取消了一个报名的资格"
+  },
+  "Edited the tournament": {
+    "ar": "عدّل البطولة",
+    "de": "Hat das Turnier bearbeitet",
+    "es": "Editó el torneo",
+    "fr": "A modifié le tournoi",
+    "ru": "Изменил турнир",
+    "zh-Hans": "编辑了锦标赛"
+  },
+  "Every commentator has to be a member of this server.": {
+    "ar": "يجب أن يكون كل معلّق عضوًا في هذا السيرفر.",
+    "de": "Jeder Kommentator muss Mitglied dieses Servers sein.",
+    "es": "Cada comentarista tiene que ser miembro de este servidor.",
+    "fr": "Chaque commentateur doit être membre de ce serveur.",
+    "ru": "Каждый комментатор должен быть участником этого сервера.",
+    "zh-Hans": "每位解说都必须是此服务器的成员。"
+  },
+  "Every match has to be decided first. The champion is named from the results.": {
+    "ar": "يجب حسم كل المباريات أولًا. يُسمّى البطل من النتائج.",
+    "de": "Zuerst muss jedes Spiel entschieden sein. Der Sieger ergibt sich aus den Ergebnissen.",
+    "es": "Primero hay que decidir todos los partidos. El campeón sale de los resultados.",
+    "fr": "Chaque match doit d'abord être décidé. Le champion est désigné d'après les résultats.",
+    "ru": "Сначала должны быть решены все матчи. Чемпион определяется по результатам.",
+    "zh-Hans": "必须先决出所有比赛，冠军根据结果产生。"
+  },
+  "Every referee has to be a member of this server.": {
+    "ar": "يجب أن يكون كل حَكَم عضوًا في هذا السيرفر.",
+    "de": "Jeder Schiedsrichter muss Mitglied dieses Servers sein.",
+    "es": "Cada árbitro tiene que ser miembro de este servidor.",
+    "fr": "Chaque arbitre doit être membre de ce serveur.",
+    "ru": "Каждый судья должен быть участником этого сервера.",
+    "zh-Hans": "每位裁判都必须是此服务器的成员。"
+  },
+  "Finished the tournament": {
+    "ar": "أنهى البطولة",
+    "de": "Hat das Turnier beendet",
+    "es": "Terminó el torneo",
+    "fr": "A terminé le tournoi",
+    "ru": "Завершил турнир",
+    "zh-Hans": "结束了锦标赛"
+  },
+  "It finishes on its own once the last match is decided.": {
+    "ar": "تنتهي تلقائيًا بعد حسم آخر مباراة.",
+    "de": "Es endet von selbst, sobald das letzte Spiel entschieden ist.",
+    "es": "Termina solo cuando se decide el último partido.",
+    "fr": "Il se termine tout seul une fois le dernier match décidé.",
+    "ru": "Турнир завершится сам, когда решится последний матч.",
+    "zh-Hans": "最后一场比赛决出后会自动结束。"
+  },
+  "It has started: the format, players, dates, questions and map veto stay as they are.": {
+    "ar": "لقد بدأت: يبقى النظام واللاعبون والمواعيد والأسئلة وحظر الخرائط كما هي.",
+    "de": "Es hat begonnen: Format, Spieler, Termine, Fragen und Map-Veto bleiben, wie sie sind.",
+    "es": "Ya ha empezado: el formato, los jugadores, las fechas, las preguntas y el veto de mapas se quedan como están.",
+    "fr": "Il a commencé : le format, les joueurs, les dates, les questions et le veto des cartes restent tels quels.",
+    "ru": "Турнир начался: формат, игроки, даты, вопросы и вето карт остаются как есть.",
+    "zh-Hans": "已经开始：赛制、玩家、日期、问题和地图禁选保持不变。"
+  },
+  "Made a change": {
+    "ar": "أجرى تغييرًا",
+    "de": "Hat etwas geändert",
+    "es": "Hizo un cambio",
+    "fr": "A fait une modification",
+    "ru": "Внёс изменение",
+    "zh-Hans": "做了更改"
+  },
+  "Made the next edition": {
+    "ar": "أنشأ النسخة التالية",
+    "de": "Hat die nächste Ausgabe erstellt",
+    "es": "Creó la siguiente edición",
+    "fr": "A créé l'édition suivante",
+    "ru": "Создал следующий выпуск",
+    "zh-Hans": "创建了下一届"
+  },
+  "Marked as here.": {
+    "ar": "سُجّل الحضور.",
+    "de": "Als anwesend markiert.",
+    "es": "Marcado como presente.",
+    "fr": "Marqué comme présent.",
+    "ru": "Отмечено: на месте.",
+    "zh-Hans": "已标记为到场。"
+  },
+  "Marked as here. A side that is not here by {0} loses the match.": {
+    "ar": "سُجّل الحضور. الطرف الذي لا يحضر قبل {0} يخسر المباراة.",
+    "de": "Als anwesend markiert. Eine Seite, die bis {0} nicht da ist, verliert das Spiel.",
+    "es": "Marcado como presente. El lado que no esté aquí antes de {0} pierde el partido.",
+    "fr": "Marqué comme présent. Un camp qui n'est pas là avant {0} perd le match.",
+    "ru": "Отмечено: на месте. Сторона, которой не будет к {0}, проиграет матч.",
+    "zh-Hans": "已标记为到场。{0} 前未到场的一方判负。"
+  },
+  "Moved an entry up from the waiting list": {
+    "ar": "رفع مشاركة من قائمة الانتظار",
+    "de": "Hat eine Anmeldung von der Warteliste nachrücken lassen",
+    "es": "Subió una inscripción de la lista de espera",
+    "fr": "A fait monter une inscription de la liste d'attente",
+    "ru": "Перевёл заявку из листа ожидания",
+    "zh-Hans": "将一个报名从候补名单递补"
+  },
+  "Named the MVP": {
+    "ar": "سمّى أفضل لاعب",
+    "de": "Hat den MVP benannt",
+    "es": "Nombró al MVP",
+    "fr": "A désigné le MVP",
+    "ru": "Назвал MVP",
+    "zh-Hans": "评出了 MVP"
+  },
+  "Not placed yet": {
+    "ar": "لم تأخذ مكانًا بعد",
+    "de": "Noch ohne Platz",
+    "es": "Aún sin plaza",
+    "fr": "Pas encore placés",
+    "ru": "Ещё без места",
+    "zh-Hans": "尚未获得名额"
+  },
+  "Opened check-in": {
+    "ar": "فتح تسجيل الحضور",
+    "de": "Hat den Check-in geöffnet",
+    "es": "Abrió el check-in",
+    "fr": "A ouvert le pointage",
+    "ru": "Открыл отметку",
+    "zh-Hans": "开启了签到"
+  },
+  "Opened registration": {
+    "ar": "فتح التسجيل",
+    "de": "Hat die Anmeldung geöffnet",
+    "es": "Abrió la inscripción",
+    "fr": "A ouvert les inscriptions",
+    "ru": "Открыл регистрацию",
+    "zh-Hans": "开启了报名"
+  },
+  "Set a match result": {
+    "ar": "حدّد نتيجة مباراة",
+    "de": "Hat ein Spielergebnis festgelegt",
+    "es": "Fijó el resultado de un partido",
+    "fr": "A fixé le résultat d'un match",
+    "ru": "Установил результат матча",
+    "zh-Hans": "设定了比赛结果"
+  },
+  "Set a stream link": {
+    "ar": "حدّد رابط بثّ",
+    "de": "Hat einen Stream-Link gesetzt",
+    "es": "Puso un enlace de stream",
+    "fr": "A mis un lien de stream",
+    "ru": "Указал ссылку на трансляцию",
+    "zh-Hans": "设置了直播链接"
+  },
+  "Set the seeding": {
+    "ar": "حدّد ترتيب البذور",
+    "de": "Hat die Setzliste festgelegt",
+    "es": "Fijó el sembrado",
+    "fr": "A fixé les têtes de série",
+    "ru": "Установил посев",
+    "zh-Hans": "设定了种子顺序"
+  },
+  "Show more tournaments": {
+    "ar": "اعرض مزيدًا من البطولات",
+    "de": "Mehr Turniere zeigen",
+    "es": "Ver más torneos",
+    "fr": "Voir plus de tournois",
+    "ru": "Показать больше турниров",
+    "zh-Hans": "显示更多锦标赛"
+  },
+  "Show older": {
+    "ar": "اعرض الأقدم",
+    "de": "Ältere zeigen",
+    "es": "Ver anteriores",
+    "fr": "Voir les plus anciens",
+    "ru": "Показать более ранние",
+    "zh-Hans": "显示更早的"
+  },
+  "Started the tournament": {
+    "ar": "بدأ البطولة",
+    "de": "Hat das Turnier gestartet",
+    "es": "Inició el torneo",
+    "fr": "A lancé le tournoi",
+    "ru": "Начал турнир",
+    "zh-Hans": "开始了锦标赛"
+  },
+  "Team not complete yet": {
+    "ar": "الفريق غير مكتمل بعد",
+    "de": "Team noch nicht vollständig",
+    "es": "Equipo aún incompleto",
+    "fr": "Équipe pas encore complète",
+    "ru": "Команда ещё неполная",
+    "zh-Hans": "队伍尚不完整"
+  },
+  "The time to show up is over: Zrzur decides the no-show shortly.": {
+    "ar": "انتهى وقت الحضور: يحسم زرزور عدم الحضور بعد قليل.",
+    "de": "Die Zeit zum Erscheinen ist vorbei: Zrzur entscheidet das Nichterscheinen gleich.",
+    "es": "Se acabó el tiempo para presentarse: Zrzur decide la incomparecencia en breve.",
+    "fr": "Le temps pour se présenter est écoulé : Zrzur tranche l'absence sous peu.",
+    "ru": "Время явки вышло: Zrzur скоро засчитает неявку.",
+    "zh-Hans": "到场时间已过：Zrzur 将很快判定未到场。"
+  },
+  "This server's level no longer has the commentary room: you can only switch it off. Level 3 has it.": {
+    "ar": "لم يعد مستوى هذا السيرفر يشمل غرفة التعليق: يمكنك إيقافها فقط. المستوى 3 يشملها.",
+    "de": "Die Stufe dieses Servers hat keinen Kommentarraum mehr: Du kannst ihn nur noch ausschalten. Stufe 3 hat ihn.",
+    "es": "El nivel de este servidor ya no incluye la sala de comentarios: solo puedes desactivarla. El nivel 3 la tiene.",
+    "fr": "Le niveau de ce serveur n'inclut plus le salon des commentaires : tu peux seulement le désactiver. Le niveau 3 l'inclut.",
+    "ru": "Уровень этого сервера больше не включает комнату комментариев: её можно только выключить. На уровне 3 она есть.",
+    "zh-Hans": "此服务器的等级已不再包含解说室：你只能将其关闭。等级 3 包含此功能。"
+  },
+  "This tournament was deleted.": {
+    "ar": "حُذفت هذه البطولة.",
+    "de": "Dieses Turnier wurde gelöscht.",
+    "es": "Este torneo se ha eliminado.",
+    "fr": "Ce tournoi a été supprimé.",
+    "ru": "Этот турнир удалён.",
+    "zh-Hans": "此锦标赛已被删除。"
+  },
+  "Too many groups for the places: each group needs at least two players.": {
+    "ar": "عدد المجموعات كبير بالنسبة إلى الأماكن: تحتاج كل مجموعة إلى لاعبَين على الأقل.",
+    "de": "Zu viele Gruppen für die Plätze: Jede Gruppe braucht mindestens zwei Spieler.",
+    "es": "Demasiados grupos para las plazas: cada grupo necesita al menos dos jugadores.",
+    "fr": "Trop de groupes pour les places : chaque groupe a besoin d'au moins deux joueurs.",
+    "ru": "Слишком много групп для мест: в каждой группе нужно минимум два игрока.",
+    "zh-Hans": "小组数量超过名额：每个小组至少需要两名玩家。"
+  },
+  "Took a map veto step": {
+    "ar": "نفّذ خطوة في حظر الخرائط",
+    "de": "Hat einen Map-Veto-Schritt gemacht",
+    "es": "Hizo un paso del veto de mapas",
+    "fr": "A fait une étape du veto des cartes",
+    "ru": "Сделал шаг вето карт",
+    "zh-Hans": "进行了一步地图禁选"
+  },
+  "Turned down an entry": {
+    "ar": "رفض مشاركة",
+    "de": "Hat eine Anmeldung abgelehnt",
+    "es": "Rechazó una inscripción",
+    "fr": "A refusé une inscription",
+    "ru": "Отклонил заявку",
+    "zh-Hans": "拒绝了一个报名"
+  },
+  "Waiting for {0}": {
+    "ar": "بانتظار {0}",
+    "de": "Warten auf {0}",
+    "es": "Esperando a {0}",
+    "fr": "En attente de {0}",
+    "ru": "Ждём {0}",
+    "zh-Hans": "等待 {0}"
+  },
+  "You are checked in on the waiting list: if a place frees up at the start, you can move up.": {
+    "ar": "سجّلت حضورك على قائمة الانتظار: إن تحرّر مكان عند البداية يمكنك الصعود.",
+    "de": "Du bist auf der Warteliste eingecheckt: Wird beim Start ein Platz frei, kannst du nachrücken.",
+    "es": "Has hecho el check-in en la lista de espera: si se libera una plaza al inicio, puedes subir.",
+    "fr": "Tu as pointé depuis la liste d'attente : si une place se libère au début, tu peux monter.",
+    "ru": "Вы отметились в листе ожидания: если на старте освободится место, вы сможете подняться.",
+    "zh-Hans": "你已在候补名单上签到：如果开始时有名额空出，你就能递补。"
+  },
+  "You have already voted for the MVP. The vote can't be changed.": {
+    "ar": "لقد صوّتّ لأفضل لاعب من قبل. لا يمكن تغيير التصويت.",
+    "de": "Du hast schon für den MVP abgestimmt. Die Stimme lässt sich nicht ändern.",
+    "es": "Ya has votado al MVP. El voto no se puede cambiar.",
+    "fr": "Tu as déjà voté pour le MVP. Le vote ne peut pas être modifié.",
+    "ru": "Вы уже проголосовали за MVP. Голос нельзя изменить.",
+    "zh-Hans": "你已经投过 MVP 票，投票无法更改。"
+  },
+  "You voted for {0}.": {
+    "ar": "صوّتّ لـ{0}.",
+    "de": "Du hast für {0} gestimmt.",
+    "es": "Votaste por {0}.",
+    "fr": "Tu as voté pour {0}.",
+    "ru": "Вы проголосовали за {0}.",
+    "zh-Hans": "你投给了 {0}。"
+  },
+  "Zrzur's live rooms are all in use right now. Try opening it again in a while.": {
+    "ar": "كل غرف البث في زرزور مشغولة الآن. حاول فتحها مجددًا بعد قليل.",
+    "de": "Zrzurs Live-Räume sind gerade alle belegt. Versuche es in einer Weile noch einmal.",
+    "es": "Todas las salas en directo de Zrzur están ocupadas ahora. Intenta abrirla de nuevo dentro de un rato.",
+    "fr": "Tous les salons en direct de Zrzur sont occupés pour le moment. Réessaie de l'ouvrir dans un moment.",
+    "ru": "Все эфирные комнаты Zrzur сейчас заняты. Попробуйте открыть её снова чуть позже.",
+    "zh-Hans": "Zrzur 的直播房间目前都在使用中，请稍后再试着打开。"
+  }
+}

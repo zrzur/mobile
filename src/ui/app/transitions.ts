@@ -74,6 +74,7 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   "team-edit/[id]": "modal",
   find: "modal",
   "application-form/[serverId]": "modal",
+  "tournament-edit/[serverId]": "modal",
 };
 
 /**
