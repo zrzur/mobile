@@ -580,7 +580,7 @@ function AccountInformation({ user, onOpen, onSaved }: { user: User; onOpen: (op
           icon="envelope"
           title={t`Email`}
           description={
-            <AText variant="small" color={palette.muted} testID="account-email" selectable={!!email && !streamer}>
+            <AText variant="small" color={palette.muted} testID="account-email" selectable={!!email && !streamer} numberOfLines={1} ellipsizeMode="middle">
               {shownEmail}
             </AText>
           }
