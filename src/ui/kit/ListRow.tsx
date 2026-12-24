@@ -68,6 +68,8 @@ export type ListRowProps = {
    * title into a column of syllables (German and Russian at 320 pt)
    */
   stackNarrow?: boolean;
+  /** the end goes under the text at any width (a wide control, e.g. a choice and a button) */
+  stackAlways?: boolean;
   /** top-aligned (a long note), not centred */
   alignTop?: boolean;
   disabled?: boolean;
@@ -105,6 +107,7 @@ export function ListRow({
   quiet,
   wrap,
   stackNarrow,
+  stackAlways,
   alignTop,
   disabled,
   accessibilityRole,
@@ -115,7 +118,7 @@ export function ListRow({
 }: ListRowProps) {
   const { palette } = useTheme();
   const { width: windowWidth } = useWindowDimensions();
-  const stacked = stacksUnder(windowWidth, { wrap, stackNarrow, hasEnd: !!end });
+  const stacked = (!!stackAlways && !!end) || stacksUnder(windowWidth, { wrap, stackNarrow, hasEnd: !!end });
   const large = size === "lg";
   const ink = danger ? palette.danger : (titleColor ?? (quiet ? palette.fg2 : palette.fg));
   const chevronIcon: IconName | undefined =

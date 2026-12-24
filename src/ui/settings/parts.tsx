@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useRef, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -145,12 +145,15 @@ export function SettingsSection({
 }) {
   const { palette } = useTheme();
   const { t } = useLingui();
+  // a phone: the aside (a button) under the words; Yoga shrank the words to a column of lines instead of wrapping
+  const windowWidth = useWindowDimensions().width;
+  const asideUnder = windowWidth < 600 && isValidElement(aside) && aside.type === Button;
   return (
     <View style={{ gap: 8 }}>
-      {/* a wide aside (a button) moves under the title on a narrow phone; nothing to show: no header row (and no gap) */}
+      {/* nothing to show: no header row (and no gap) */}
       {title || description || aside ? (
-      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
+      <View style={asideUnder ? { gap: 12, alignItems: "flex-start" } : { flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={asideUnder ? { alignSelf: "stretch", gap: 4, paddingHorizontal: 2 } : { flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
           {/* an empty title: a section without a header (web: no title) */}
           {title ? (
             <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
@@ -254,9 +257,9 @@ const TOGGLE_EASE = { duration: 180, easing: Easing.out(Easing.cubic) };
  * SettingsRow). A wide control drops under the words on a narrow phone, and
  * a row whose control is a Toggle toggles from a tap anywhere on it.
  */
-export function ControlRow({ title, description, control, icon, first }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean }) {
+export function ControlRow({ title, description, control, icon, first, stack }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean; /** the control under the text at any width */ stack?: boolean }) {
   const toggle = isValidElement<ComponentProps<typeof Toggle>>(control) && control.type === Toggle ? control.props : null;
-  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap stackNarrow={!(isValidElement(control) && control.type === Icon)} />;
+  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap stackNarrow={!(isValidElement(control) && control.type === Icon)} stackAlways={stack} />;
   // a switch row: the whole row flips it (the switch itself is hidden from screen readers)
   return (
     <ListRow

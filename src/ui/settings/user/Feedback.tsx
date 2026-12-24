@@ -25,6 +25,7 @@ import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { radius } from "@/theme/tokens";
 import { standingLabelsFit } from "./standingLabels";
+import { EmptyCard } from "@/ui/settings/server/controls";
 
 type Picked = { uri: string; name: string; type: string };
 type Bug = { _id: string; kind: string; title: string; status: string; reviewer_note?: string | null; created_at: number };
@@ -614,7 +615,8 @@ function ReportsTab() {
             })}
           </View>
         ) : null}
-        {reports.data && reports.data.length === 0 ? muted(t`You haven't reported anything.`) : null}
+        {/* the same empty box as the other settings lists */}
+        {reports.data && reports.data.length === 0 ? <EmptyCard icon="flag" title={t`You haven't reported anything.`} /> : null}
         {reports.data?.length ? (
           <RowGroup>
             {reports.data.map((r, i) => (

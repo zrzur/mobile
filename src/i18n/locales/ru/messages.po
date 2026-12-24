@@ -2632,7 +2632,7 @@ msgstr "заблокировал(а) {user}"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Banned members"
-msgstr "Заблокированные участники"
+msgstr "Забаненные участники"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Banned people can't rejoin until they're unbanned, even with an invite."
@@ -2782,7 +2782,7 @@ msgstr "Блокируйте слова, спам упоминаниями, сс
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked"
-msgstr "Заблокированный"
+msgstr "Заблокированные"
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked people can't message you or send requests."
@@ -2943,7 +2943,7 @@ msgstr "Охотник за багами"
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Bug Hunter comes with your first verified report. Security reports stay private and never appear on your profile."
-msgstr "Bug Hunter выдаётся за первый подтверждённый отчёт. Отчёты о безопасности остаются приватными и не отображаются в профиле."
+msgstr "Значок «Охотник за багами» выдаётся за первый подтверждённый отчёт. Отчёты о безопасности остаются приватными и не отображаются в профиле."
 
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Bug reports"
@@ -3420,7 +3420,7 @@ msgstr "Менять баннер сервера"
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Change server icon"
-msgstr "Менять значок сервера"
+msgstr "Изменить значок сервера"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Change the cover"
@@ -4734,7 +4734,7 @@ msgstr "Я в деле. Дайте мне десять минут."
 
 #: src/ui/settings/server/Insights.tsx
 msgid "Counted since {date}."
-msgstr "Считается с {date}."
+msgstr "Считается с {date}"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Counters"
@@ -5006,7 +5006,7 @@ msgstr "Опасная зона"
 #: src/ui/settings/server/Roles.tsx
 #: src/ui/settings/user/Appearance.tsx
 msgid "Dark"
-msgstr "Тёмные"
+msgstr "Тёмная"
 
 #: src/ui/settings/server/assistantWords.ts
 msgid "Data and retention"
@@ -5872,7 +5872,7 @@ msgstr "Редактировать название и описание груп
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/server/ServerInfo.tsx
 msgid "Edit identity"
-msgstr "Изменить личность"
+msgstr "Профиль на сервере"
 
 #: src/ui/lobby/LobbyScreen.tsx
 msgid "Edit lobby"
@@ -9646,7 +9646,7 @@ msgstr "Упоминать конкретные роли"
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/permissions.ts
 msgid "Mentions"
-msgstr "Упоминает"
+msgstr "Упоминания"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -10922,7 +10922,7 @@ msgstr "Шумоподавление"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "None"
-msgstr "Ничего"
+msgstr "Нет"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "None chosen"
@@ -12700,7 +12700,7 @@ msgstr "Нарушение конфиденциальности"
 #: src/ui/settings/server/Joining.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Private"
-msgstr "Закрытый"
+msgstr "По заявке"
 
 #: src/ui/settings/user/Privacy.tsx
 msgid "Private account"
@@ -14894,7 +14894,7 @@ msgstr "С засечками"
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
 msgid "Server"
-msgstr "Серверы"
+msgstr "Сервер"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Server and bot marks"
@@ -15043,7 +15043,7 @@ msgstr "Серверы: {0}"
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/userSections.ts
 msgid "Sessions"
-msgstr "Сессии"
+msgstr "Сеансы"
 
 #: src/ui/events/EventEditor.tsx
 msgid "Set an end time"
@@ -15146,7 +15146,7 @@ msgstr "Демонстрация экрана"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share what you are doing"
-msgstr "Показывайте, чем вы заняты"
+msgstr "Показывать, чем вы заняты"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share your activity"
@@ -15467,7 +15467,7 @@ msgstr "Медленный режим в {channelName}"
 
 #: src/ui/settings/server/Channels.tsx
 msgid "Slow mode off"
-msgstr "Медленный режим выключен"
+msgstr "Без замедления"
 
 #: src/chat/scheduled/ScheduledListSheet.tsx
 msgid "Slow mode was on at that moment."
@@ -15489,7 +15489,7 @@ msgstr "Включен медленный режим."
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Slowmode off"
-msgstr "Медленный режим выключен"
+msgstr "Без замедления"
 
 #: src/ui/emoji/EmojiPicker.tsx
 msgid "Smileys & people"

@@ -2632,11 +2632,11 @@ msgstr "bloqueó a {user}"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Banned members"
-msgstr "Miembros vetados"
+msgstr "Miembros baneados"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Banned people can't rejoin until they're unbanned, even with an invite."
-msgstr "Las personas vetadas no pueden volver a unirse hasta que se les quite el veto, ni siquiera con una invitación."
+msgstr "Las personas baneadas no pueden volver a unirse hasta que se les quite el baneo, ni siquiera con una invitación."
 
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
@@ -2655,7 +2655,7 @@ msgstr "Baneos"
 
 #: src/ui/settings/server/Bans.tsx
 msgid "Bans couldn't be loaded"
-msgstr "No se pudieron cargar los vetos"
+msgstr "No se pudieron cargar los baneos"
 
 #: src/ui/settings/user/Connections.tsx
 msgid "Battle.net lets us keep it for 30 days. Confirm on Battle.net before then to keep it; otherwise we delete it. We keep no Battle.net sign-in."
@@ -2782,7 +2782,7 @@ msgstr "Bloquea palabras, spam de menciones, enlaces de miembros nuevos o el mis
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked"
-msgstr "Bloqueado"
+msgstr "Bloqueados"
 
 #: src/app/(app)/friends.tsx
 msgid "Blocked people can't message you or send requests."
@@ -9039,7 +9039,7 @@ msgstr "Bloquear hilo"
 #: src/ui/settings/server/Joining.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Locked"
-msgstr "Bloqueado"
+msgstr "Cerrado"
 
 #: src/ui/settings/server/Assistant.tsx
 #: src/ui/settings/server/assistantWords.ts
@@ -9463,7 +9463,7 @@ msgstr "Acciones de miembros"
 
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Member banned"
-msgstr "Miembro vetado"
+msgstr "Miembro baneado"
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Member count"
@@ -9646,7 +9646,7 @@ msgstr "Mencionar roles específicos"
 #: src/ui/app/SideMenu.tsx
 #: src/ui/settings/permissions.ts
 msgid "Mentions"
-msgstr "Menciona"
+msgstr "Menciones"
 
 #: src/ui/search/searchLabels.ts
 msgctxt "search filter"
@@ -9690,7 +9690,7 @@ msgstr "Enviar mensaje"
 #: src/ui/threads/ThreadScreen.tsx
 #: src/voice/ui/CallChatSheet.tsx
 msgid "Message {0}"
-msgstr "Mensage {0}"
+msgstr "Mensaje para {0}"
 
 #: src/ui/profile/ProfileView.tsx
 msgid "Message @{name}"
@@ -11371,7 +11371,7 @@ msgstr "Códigos de respaldo de un solo uso para cuando no puedas usar tu autent
 #: src/ui/home/HomeSidebar.tsx
 #: src/ui/profile/MemberList.tsx
 msgid "Online"
-msgstr "Conectado"
+msgstr "En línea"
 
 #: src/app/(app)/discover/[id].tsx
 msgid "Online now"
@@ -12083,7 +12083,7 @@ msgstr "Pagos y Plus"
 
 #: src/app/(app)/friends.tsx
 msgid "Pending"
-msgstr "Pendiente"
+msgstr "Pendientes"
 
 #: src/ui/find/FindScreen.tsx
 #: src/ui/settings/channel/Visibility.tsx
@@ -15146,7 +15146,7 @@ msgstr "Transmitir pantalla"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share what you are doing"
-msgstr "Comparte lo que estás haciendo"
+msgstr "Compartir lo que estás haciendo"
 
 #: src/ui/settings/user/Activity.tsx
 msgid "Share your activity"
@@ -18333,7 +18333,7 @@ msgstr "Contenido no autorizado"
 #: src/ui/settings/server/assistantWords.ts
 #: src/ui/settings/server/Bans.tsx
 msgid "Unban"
-msgstr "Quitar el veto"
+msgstr "Quitar el baneo"
 
 #: src/ui/settings/auditText.ts
 msgid "unbanned {user}"
@@ -20066,7 +20066,7 @@ msgstr "Tienes 16 años o más"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Members.tsx
 msgid "You are about to ban {username}"
-msgstr "Estás a punto de vetar a {username}"
+msgstr "Estás a punto de banear a {username}"
 
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx

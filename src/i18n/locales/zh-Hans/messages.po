@@ -10922,7 +10922,7 @@ msgstr "降噪"
 #: src/ui/settings/user/profile-look.tsx
 #: src/ui/settings/user/Profile.tsx
 msgid "None"
-msgstr "不通知"
+msgstr "无"
 
 #: src/ui/settings/user/Feedback.tsx
 msgid "None chosen"
@@ -14291,7 +14291,7 @@ msgstr "已保存"
 
 #: src/app/(app)/notifications.tsx
 msgid "Saved list"
-msgstr "保存列表"
+msgstr "已保存"
 
 #: src/ui/app/YouSheet.tsx
 #: src/ui/inbox/SavedScreen.tsx
@@ -21054,7 +21054,7 @@ msgstr "Zrzur 网页版（{os} 上的 {name}）"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Zrzur Founder"
-msgstr "Zrzur Founder"
+msgstr "Zrzur 创始人"
 
 #: src/ui/badgeGuide/useBadgeGuide.ts
 msgid "Zrzur is built by volunteers. Reviews happen when a volunteer is available; we do not promise a review time."

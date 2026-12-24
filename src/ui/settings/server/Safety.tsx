@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { clock } from "@/chat/time";
@@ -49,6 +49,7 @@ type Hours = 0 | 1 | 6 | 12 | 24;
 
 /** Emergency (web: ServerEmergency): pauses, auto-saved */
 function Emergency({ server }: { server: Server }) {
+  const narrow = useWindowDimensions().width < 600;
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const s = useFields(server, (v) => ({ invites: v.invitesPausedUntil?.getTime() ?? 0, dms: v.dmsPausedUntil?.getTime() ?? 0, level: v.verificationLevel }));
@@ -109,11 +110,13 @@ function Emergency({ server }: { server: Server }) {
                   icon={r.icon}
                   title={r.title}
                   description={active ? t`Paused until ${time}.` : r.text}
+                  // a phone: the duration and the button under the text (long languages squeezed it to five lines)
+                  stack={!active && narrow}
                   control={
                     active ? (
                       <SmallButton label={t`End now`} accessibilityLabel={t`End now: ${label}`} disabled={!manage || pending} onPress={() => pause(r.kind, 0)} />
                     ) : (
-                      <View style={{ alignItems: "flex-end" }}>
+                      <View style={narrow ? { flexDirection: "row", alignItems: "center", gap: 8 } : { alignItems: "flex-end" }}>
                         <SelectPill label={t`Duration: ${label}`} value={duration} disabled={!manage || pending} onPress={() => setPicker(r.kind)} testID={`pause-${r.kind}-duration`} />
                         <SmallButton label={t`Pause`} accessibilityLabel={label} testID={`pause-${r.kind}`} disabled={!manage || pending} onPress={() => pause(r.kind, hours[r.kind])} />
                       </View>
