@@ -3,7 +3,7 @@ import type { Server, User } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { useClient } from "@/client/ClientProvider";
@@ -605,14 +605,16 @@ function ServerRow({ id, first, onOpen }: { id: string; first: boolean; onOpen: 
 /** One picture row (web MediaRow): the picture and its bin, then what it should be */
 function MediaRow({ first, title, lines, slot, remove }: { first?: boolean; title: string; lines: string[]; slot: React.ReactNode; remove: React.ReactNode }) {
   const { palette } = useTheme();
+  // a small phone: the words under the picture (beside it they were squeezed and broke mid-word)
+  const under = useWindowDimensions().width < 400;
   return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 16, padding: 14 }}>
+    <View style={under ? { alignItems: "flex-start", gap: 12, padding: 14 } : { flexDirection: "row", alignItems: "center", gap: 16, padding: 14 }}>
       {first ? null : <View style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} />}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         {slot}
         {remove}
       </View>
-      <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 180, minWidth: 0, gap: 2 }}>
+      <View style={under ? { alignSelf: "stretch", gap: 2 } : { flexGrow: 1, flexShrink: 1, flexBasis: 180, minWidth: 0, gap: 2 }}>
         <AText variant="label" weight="medium" color={palette.fg}>
           {title}
         </AText>

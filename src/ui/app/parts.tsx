@@ -370,7 +370,7 @@ export function GroupRow({
           {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : (rowInk?.icon ?? palette.iconNeutral)} />}
         </View>
       ) : null}
-      <AText variant="label" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="label" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={2}>
         {label}
       </AText>
       {value ? (

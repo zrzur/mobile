@@ -386,7 +386,8 @@ export default function ChannelScreen() {
   const mentionsAll = useMentionsBadge();
   const mentionsHere = useFields(channel, (c) => c.mentions?.size ?? 0) ?? 0;
   const mentionsElsewhere = Math.max(0, mentionsAll - mentionsHere);
-  const placeholder = head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
+  // a small phone: the short word, the long one wrapped to two lines and made the box twice as tall (German, Russian)
+  const placeholder = screen.width < 380 ? t`Message` : head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
   const unseen = away ? countNewer(ids, seen) : 0;
   const selecting = !!selection;
   // the "New messages" strip over the top of the list (not while jump-to-present shows)
@@ -432,7 +433,8 @@ export default function ChannelScreen() {
             >
               {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
               {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
-              {layoutKind === "phone" && head?.type === "DirectMessage" ? (
+              {/* a small phone leaves the name its room: no picture (it cut the name to "sara…") */}
+              {layoutKind === "phone" && head?.type === "DirectMessage" && screen.width >= 360 ? (
                 <Avatar url={head.avatar} name={title} size={32} presence={(head.presence ?? "Invisible") as never} ring={palette.frame} />
               ) : null}
               {layoutKind === "phone" ? (
