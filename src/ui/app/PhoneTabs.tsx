@@ -25,7 +25,7 @@ import { CountBadge } from "./parts";
 import { radius } from "@/theme/tokens";
 import { ON_PHONE } from "@/ui/phoneScope";
 
-export type Tab = "servers" | "messages" | "discover" | "mentions";
+export type Tab = "servers" | "messages" | "friends" | "discover" | "mentions";
 
 const SHADOW = {
   shadowOpacity: 0.45,
@@ -50,10 +50,10 @@ function TabButton({
   testID: string;
 }) {
   const { palette } = useTheme();
-  // a narrow phone (under 360 pt) has no room for a word beside the rail: the
-  // tab is a lit pill around its icon, as "N…" read like a fault
+  // a narrow phone (under 400 pt, four tabs) has no room for a word beside the
+  // others: the tab is a lit pill around its icon, as "N…" read like a fault
   const { width } = useWindowDimensions();
-  const named = active && width >= 360;
+  const named = active && width >= 400;
   return (
     <PressScale
       testID={testID}
@@ -201,7 +201,8 @@ export function useMentionsBadge() {
 
 /**
  * The floating tab bar (web: PhoneTabs): the round "You" picture, then a
- * capsule with Servers, Messages, Discover and Mentions. The open tab is a
+ * capsule with Servers, Messages, Friends and Mentions (Discover only where
+ * the phone has it, K44). The open tab is a
  * pill with its name. Steps aside while the keyboard is open.
  */
 export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void }) {
@@ -265,6 +266,9 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             height: 56,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
+            // the desktop dock's edge
+            borderWidth: 1,
+            borderColor: palette.dockBorder,
             alignItems: "center",
             justifyContent: "center",
             shadowColor: palette.shadow,
@@ -280,6 +284,9 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             paddingHorizontal: 6,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
+            // the desktop dock's edge
+            borderWidth: 1,
+            borderColor: palette.dockBorder,
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
@@ -296,6 +303,8 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             badge={messages}
             onPress={go("messages", () => router.replace("/home"))}
           />
+          {/* the desktop's main page; incoming requests count on Mentions, never twice */}
+          <TabButton testID="tab-friends" icon="users" label={t`Friends`} active={current === "friends"} onPress={go("friends", () => router.replace("/friends"))} />
           {ON_PHONE.discover ? <TabButton testID="tab-discover" icon="compass" label={t`Discover`} active={current === "discover"} onPress={go("discover", () => router.replace("/discover"))} /> : null}
           <TabButton
             testID="tab-mentions"

@@ -56,6 +56,8 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   // a phone: Mentions is a tab like the other three (its tab bar stays);
   // a tablet opens it beside the side menu, with a close X
   notifications: "tab",
+  // a phone: Friends is the fourth tab (a tablet opens it in the page pane)
+  friends: "tab",
   "server/[id]": "tab",
   "add-server": "modal",
   "new-group": "modal",

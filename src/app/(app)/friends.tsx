@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { FlashList } from "@shopify/flash-list";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { User } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { SvgXml } from "react-native-svg";
@@ -15,6 +15,10 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { showError } from "@/ui/kit/toast";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { CountBadge, ScreenHeader, SearchField } from "@/ui/app/parts";
+import { PhoneTabs } from "@/ui/app/PhoneTabs";
+import { useWide } from "@/ui/app/useWide";
+import { YouSheet } from "@/ui/app/YouSheet";
+import { useScrollToTop } from "@/ui/kit/scrollToTop";
 import { Sheet } from "@/ui/kit/Sheet";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -237,6 +241,11 @@ export default function Friends() {
   const [query, setQuery] = useState("");
   const [adding, setAdding] = useState(add === "1");
   const [linkError, setLinkError] = useState(false);
+  // a phone: Friends is a tab (its bar stays, no back arrow); a tablet opens it in the page pane
+  const wide = useWide();
+  const [you, setYou] = useState(false);
+  const list = useRef<FlashListRef<Row>>(null);
+  useScrollToTop("friends", list);
 
   // `/friends?profile=<id>`, the link of a friend-request notification
   useEffect(() => {
@@ -315,13 +324,23 @@ export default function Friends() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ScreenHeader back>
-        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
-          {t`Friends`}
-        </AText>
-        {/* the action in words, not an icon in a coloured square */}
-        <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
-      </ScreenHeader>
+      {wide ? (
+        <ScreenHeader back>
+          <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+            {t`Friends`}
+          </AText>
+          {/* the action in words, not an icon in a coloured square */}
+          <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
+        </ScreenHeader>
+      ) : (
+        // a tab's title, as Notifications and Messages
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, paddingEnd: 16, paddingStart: 16 }}>
+          <AText variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1} style={{ flex: 1 }}>
+            {t`Friends`}
+          </AText>
+          <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
+        </View>
+      )}
       {/* phones: the filters and the search take their own rows under the title */}
       <View style={{ gap: 8, paddingTop: 8, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>
         <ScrollView
@@ -349,6 +368,7 @@ export default function Friends() {
       <KeyboardSafeScreen inset={insets.bottom}>
       {rows.length ? (
         <FlashList<Row>
+          ref={list}
           data={rows}
           refreshControl={pull.control}
           onScroll={pull.onScroll}
@@ -383,13 +403,16 @@ export default function Friends() {
               <PersonById id={item.id} kind={item.kind} first={item.first} last={item.last} />
             )
           }
-          contentContainerStyle={{ paddingBottom: 24 }}
+          // a phone: the last row ends above the floating tab bar
+          contentContainerStyle={{ paddingBottom: wide ? 24 : 96 }}
         />
       ) : (
         empty
       )}
       </KeyboardSafeScreen>
       <AddFriendSheet visible={adding} onClose={() => setAdding(false)} />
+      {wide ? null : <PhoneTabs current="friends" onYou={() => setYou(true)} />}
+      {wide ? null : <YouSheet visible={you} onClose={() => setYou(false)} />}
     </SafeAreaView>
   );
 }

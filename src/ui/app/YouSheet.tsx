@@ -359,7 +359,14 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
       </RowGroup>
 
       <RowGroup ink={rowInk}>
-        <GroupRow first icon="users" label={t`Friends`} value={friends ? String(friends) : undefined} chevron onPress={() => go("/friends")} testID="you-friends" />
+        <GroupRow first icon="users" label={t`Friends`} value={friends ? String(friends) : undefined} chevron
+          onPress={() => {
+            // Friends is a tab: switch to it, as its tab does (no second copy in the history)
+            onClose();
+            router.replace("/friends");
+          }}
+          testID="you-friends"
+        />
         {events ? (
           <GroupRow
             icon="calendar"
