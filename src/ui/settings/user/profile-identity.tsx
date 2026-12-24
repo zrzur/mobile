@@ -28,7 +28,7 @@ export async function pickImage(aspect: [number, number]): Promise<Picked | unde
 
 /** Dialog "Change identity on {serverName}" (web ServerIdentity, own member) */
 export function ServerIdentitySheet({ server, onClose }: { server: Server; onClose: () => void }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
   const member = server.member;
@@ -51,7 +51,7 @@ export function ServerIdentitySheet({ server, onClose }: { server: Server; onClo
   const pro = pronouns ?? m?.pronouns ?? "";
   const ownAvatar = avatar === null ? undefined : avatar ? avatar.uri : m?.avatar;
   const limit = client.limits?.file_upload_size_limits?.avatars;
-  const size = limit ? humanSize(limit) : "";
+  const size = limit ? humanSize(limit, i18n.locale) : "";
 
   const save = async () => {
     if (!member || !m) return;

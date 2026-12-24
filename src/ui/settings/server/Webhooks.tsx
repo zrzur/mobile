@@ -27,6 +27,7 @@ import { PickerSheet, SelectField as SelectBox } from "@/ui/kit/Select";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
+import { humanSize } from "@/ui/settings/user/profile-logic";
 
 /* ------------------------------------------------------------------ */
 /* Shared pieces (also used by Apps)                                    */
@@ -182,7 +183,7 @@ function WebhookRow({
  * made: the server stores a hash, so a lost address can only be replaced.
  */
 export function WebhooksPanel({ server, channel }: { server: Server; channel?: Channel }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
 
@@ -303,7 +304,7 @@ export function WebhooksPanel({ server, channel }: { server: Server; channel?: C
     if (result.canceled) return;
     const a = result.assets[0];
     if (iconLimit && a.fileSize && a.fileSize > iconLimit) {
-      const size = `${Math.round((iconLimit / 1_000_000) * 10) / 10} MB`;
+      const size = humanSize(iconLimit, i18n.locale);
       setIconError(t`File must be smaller than ${size}`);
       return;
     }

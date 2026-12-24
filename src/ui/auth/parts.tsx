@@ -4,7 +4,7 @@ import { Pressable, type StyleProp, TextInput, type TextInputInstance, type Text
 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
 
 import { useTheme } from "@/theme/ThemeProvider";
 
@@ -268,10 +268,11 @@ export const TextField = forwardRef<
               flex: 1,
               minWidth: 0,
               minHeight: FIELD_HEIGHT,
-              paddingVertical: 12,
+              // the Arabic face needs a taller line; the padding shrinks so the field stays 44 and the text centred
+              paddingVertical: (FIELD_HEIGHT - lineHeightFor(i18n.locale, 20, 16)) / 2,
               paddingHorizontal: 0,
               fontSize: 16,
-              lineHeight: 20,
+              lineHeight: lineHeightFor(i18n.locale, 20, 16),
               color: palette.fg,
               fontFamily: fontFamily(i18n.locale),
               // empty: the placeholder follows the language (the full stop stays at the end in Arabic); typed: the text's own direction

@@ -4895,7 +4895,7 @@ msgstr "أنشأ الدور {role}"
 
 #: src/ui/settings/auditText.ts
 msgid "created webhook {name} in {channel}"
-msgstr "أنشأ خطاف الويب {name} في {channel}"
+msgstr "أنشأ الويب هوك {name} في {channel}"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Creative production"
@@ -5347,7 +5347,7 @@ msgstr "حذف الدور {name}"
 
 #: src/ui/settings/auditText.ts
 msgid "deleted webhook {name}"
-msgstr "حذف خطاف الويب {name}"
+msgstr "حذف الويب هوك {name}"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Deleting this emoji will disallow future use. All past uses will remain."
@@ -5937,7 +5937,7 @@ msgstr "عدّل الدور {role}"
 
 #: src/ui/settings/auditText.ts
 msgid "edited webhook {name}"
-msgstr "عدّل خطاف الويب {name}"
+msgstr "عدّل الويب هوك {name}"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/programs/useProgramText.ts
@@ -8141,7 +8141,7 @@ msgstr "الدعوات والمشاركة"
 
 #: src/ui/settings/server/AuditLog.tsx
 msgid "Invites and webhooks"
-msgstr "الدعوات وخطافات الويب"
+msgstr "الدعوات والويب هوك"
 
 #: src/chat/SystemLine.tsx
 msgid "Invites are paused for 1 hour."
@@ -9149,7 +9149,7 @@ msgstr "صنعت بوتاً؟"
 
 #: src/ui/settings/auditText.ts
 msgid "made a new address for webhook {name}"
-msgstr "أنشأ عنوانًا جديدًا لخطاف الويب {name}"
+msgstr "أنشأ عنوانًا جديدًا للويب هوك {name}"
 
 #: src/ui/designs/DesignPage.tsx
 msgid "Made by"
@@ -10865,7 +10865,7 @@ msgstr "لا يوجد ويب هوك يطابق هذه التصفية."
 
 #: src/ui/settings/server/Webhooks.tsx
 msgid "No webhooks yet."
-msgstr "لا توجد خطافات بعد."
+msgstr "لا يوجد ويب هوك بعد."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "No Wings yet"

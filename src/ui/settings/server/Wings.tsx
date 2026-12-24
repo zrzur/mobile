@@ -19,6 +19,7 @@ import { Loading } from "@/ui/kit/States";
 import { useStore } from "../user/storeIap";
 import { ServerFeatherOffer, StoreFooter } from "../user/StoreParts";
 import { radius } from "@/theme/tokens";
+import { humanSize } from "@/ui/settings/user/profile-logic";
 
 type ApiClient = ReturnType<typeof useClient>;
 
@@ -120,7 +121,7 @@ export function WingsPage({ server }: { server: Server }) {
         const lv = l.level;
         const supercharges = n(l.supercharges);
         const slots = n(l.server_emoji);
-        const uploads = `${n(megabytes(l.attachments))} MB`;
+        const uploads = humanSize(megabytes(l.attachments) * 1_000_000, i18n.locale);
         const voice = n(kbps(l.voice_bitrate));
         const stream = streamQuality(l.video_resolution, l.video_framerate);
         const perks = [t`${slots} emoji slots`, t`${uploads} uploads for everyone`, t`${voice} kbps voice`, t`${stream} streams`, ...(l.vanity_invite ? [t`Custom invite link zrzur.cc/your-name`] : [])];

@@ -96,7 +96,7 @@ function useSelf(): User | undefined {
 }
 
 function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const client = useClient();
   const self = useSelf();
   const labels = useLookLabels();
@@ -188,8 +188,8 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
   };
 
   const limits = client.limits?.file_upload_size_limits;
-  const avatarSize = humanSize(limits?.avatars ?? 0);
-  const bannerSize = humanSize(limits?.backgrounds ?? 0);
+  const avatarSize = humanSize(limits?.avatars ?? 0, i18n.locale);
+  const bannerSize = humanSize(limits?.backgrounds ?? 0, i18n.locale);
   const avatarUrl = avatar === null ? undefined : avatar ? avatar.uri : me.avatar;
   const bannerUrl = banner === null ? undefined : banner ? banner.uri : profile?.bannerURL;
   const shownName = draft.displayName.trim() || me.username;

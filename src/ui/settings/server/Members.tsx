@@ -25,6 +25,7 @@ import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle } from "@/ui/settings/accountLogic";
+import { isolate } from "@/ui/kit/bidi";
 
 
 const PAGE = 60;
@@ -221,13 +222,15 @@ function Invites({ server }: { server: Server }) {
             const max = v.maxUses;
             const usesText = max ? t`${uses} of ${max} uses` : t`${uses} uses`;
             return (
-              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
+              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56 }}>
+                {i ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
                 <View style={{ flex: 1, paddingVertical: 8 }}>
                   <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }}>
                     {v.id}
                   </AText>
                   <AText variant="small" color={palette.muted} numberOfLines={2}>
-                    {[v.channel ? `#${v.channel.name}` : null, v.creator?.displayName ?? v.creator?.username, usesText, left(v.expires)].filter(Boolean).join(" · ")}
+                    {/* names isolated: a Latin channel or person no longer scrambles the Arabic counts beside it */}
+                    {[v.channel ? isolate(`#${v.channel.name}`) : null, v.creator ? isolate(v.creator.displayName ?? v.creator.username) : null, usesText, left(v.expires)].filter(Boolean).join(" · ")}
                   </AText>
                 </View>
                 <RowTool icon="copy" label={t`Copy invite link`} onPress={() => void copyToClipboard(`https://zrzur.cc/${v.id}`)} />
