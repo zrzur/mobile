@@ -27,6 +27,7 @@ import { FADE_DURATION } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useBrowserTheme } from "@/ui/kit/openLink";
 import { installNavGuard } from "@/ui/kit/navGuard";
+import { attachMemoryRelief } from "@/lib/memoryRelief";
 
 // development builds: prove the Rust core answers across the bridge (proposal 0046)
 if (__DEV__) {
@@ -75,6 +76,9 @@ export default function RootLayout() {
   useEffect(() => {
     void fontsAtStart(CHOSEN_FONT_WAIT_MS).then(() => setChosenFontsReady(true));
   }, []);
+
+  // low RAM: picture memory is let go in the background and on a memory warning
+  useEffect(() => attachMemoryRelief(), []);
 
   useEffect(() => {
     initI18n()
