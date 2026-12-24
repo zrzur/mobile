@@ -47,11 +47,13 @@ describe("user settings list", () => {
     expect(all.some((s) => s.id === "developers")).toBe(false);
   });
 
-  it("shows no subscriptions on the phone, even where billing is on", () => {
+  it("shows Zrzur Feather only where billing applies (K44, K45: bought through the stores)", () => {
     const on = userSections(i18n, { billing: true, video: true });
-    expect(userSectionAllowed(on, "plus")).toBe(false);
-    expect(userSectionAllowed(on, "subscriptions")).toBe(false);
-    expect(userSectionGroups(on).map(([c]) => c)).not.toContain("Subscriptions");
+    expect(userSectionAllowed(on, "plus")).toBe(true);
+    expect(userSectionGroups(on).map(([c]) => c)).toContain("Subscriptions");
+    const off = userSections(i18n, { billing: false, video: true });
+    expect(userSectionAllowed(off, "plus")).toBe(false);
+    expect(userSectionGroups(off).map(([c]) => c)).not.toContain("Subscriptions");
   });
 
 
@@ -103,13 +105,10 @@ describe("event notices (synced)", () => {
     expect(eventNoticesValue(parseEventNotices(undefined))).toBe("{}");
   });
 
-  it("shows Zrzur Feather only where billing applies (K44, K45: bought through the stores)", () => {
-    const on = userSections(i18n, { billing: true, video: true });
-    expect(userSectionAllowed(on, "plus")).toBe(true);
-    expect(userSectionGroups(on).map(([c]) => c)).toContain("Subscriptions");
-    const off = userSections(i18n, { billing: false, video: true });
-    expect(userSectionAllowed(off, "plus")).toBe(false);
-    expect(userSectionGroups(off).map(([c]) => c)).not.toContain("Subscriptions");
+  it("reads the value out of the sync answer", () => {
+    expect(syncedValue({ event_notices: [123, '{"seats":false}'] }, "event_notices")).toBe('{"seats":false}');
+    expect(syncedValue({}, "event_notices")).toBeUndefined();
+    expect(syncedValue(null, "event_notices")).toBeUndefined();
   });
 });
 
