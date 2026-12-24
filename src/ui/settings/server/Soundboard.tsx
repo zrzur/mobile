@@ -367,7 +367,7 @@ export function SoundboardPage({ server }: { server: Server }) {
                 {t`Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like.`}
               </AText>
               <View style={{ gap: 8 }}>
-                <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
                   {t`Category`}
                 </AText>
                 <SelectField testID="library-category" label={t`Category`} value={categories.find((c) => c.value === category)?.label ?? t`All sounds`} onPress={() => setCategoryPicker(true)} />

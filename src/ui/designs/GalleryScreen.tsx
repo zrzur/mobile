@@ -10,7 +10,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { Pressable, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -214,12 +214,13 @@ function Kinds({
   const { palette } = useTheme();
   const labels = useKindLabels();
   const vibeText = useVibeText();
-  return (
+  const row = (
     <View
       accessibilityLabel={t`Kinds of designs`}
       style={{
         flexDirection: "row",
-        flexWrap: "wrap",
+        // a phone keeps the kinds on one line that scrolls sideways, like other tab rows
+        flexWrap: wide ? "wrap" : "nowrap",
         alignItems: "center",
         columnGap: wide ? 24 : 16,
         marginTop: 8,
@@ -281,6 +282,12 @@ function Kinds({
         </Pressable>
       ) : null}
     </View>
+  );
+  if (wide) return row;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+      {row}
+    </ScrollView>
   );
 }
 

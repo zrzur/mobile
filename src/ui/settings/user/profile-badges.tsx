@@ -23,6 +23,7 @@ import { useBadgeText } from "./profile-badge-text";
 import { type BadgeMeta, type OwnBadge, badgeMeta, collectable, earnable, endReason, heldBadges, pastBadges } from "./profile-logic";
 import { Pill, TextButton, useLoad } from "./profile-parts";
 import { radius } from "@/theme/tokens";
+import { RowDivider } from "@/ui/kit/ListRow";
 
 type MyBadges = {
   badges: OwnBadge[];
@@ -50,7 +51,8 @@ function BadgeMark({ meta, size, quiet }: { meta: BadgeMeta | undefined; size: n
 function BadgeRow({ meta, title, pills, description, control, first }: { meta?: BadgeMeta; title: string; pills: string[]; description: string; control?: React.ReactNode; first?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, paddingHorizontal: 16 }}>
+      {first ? null : <RowDivider />}
       <BadgeMark meta={meta} size={32} />
       <View style={{ flex: 1, gap: 4 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>

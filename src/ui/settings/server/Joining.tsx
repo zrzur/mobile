@@ -447,7 +447,7 @@ export function JoiningPage({ server }: { server: Server }) {
             ]}
           />
           <View style={{ gap: 8 }}>
-            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
               {t`Invites`}
             </AText>
             <RowGroup>

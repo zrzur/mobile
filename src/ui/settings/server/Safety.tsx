@@ -89,9 +89,10 @@ function Emergency({ server }: { server: Server }) {
   const levelName = { None: t`None`, Low: t`Low`, Medium: t`Medium`, High: t`High` }[s.level as "None"] ?? s.level;
   return (
     <>
-      <SettingsSection title={t`Emergency`} description={t`Pause invites or messages during a raid.`}>
+      {/* the page says this sentence itself unless it carries the phone's wider line: never twice */}
+      <SettingsSection title={t`Emergency`} description={ON_PHONE.serverBuilders ? t`Pause invites or messages during a raid.` : undefined}>
         <View style={{ gap: 8 }}>
-          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
             {t`Pauses`}
           </AText>
           <RowGroup>
@@ -123,7 +124,7 @@ function Emergency({ server }: { server: Server }) {
             })}
           </RowGroup>
           <InlineError message={error} />
-          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ marginTop: 8 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ marginTop: 8, paddingHorizontal: 2 }}>
             {t`Lasting protection`}
           </AText>
           <RowGroup>
@@ -403,7 +404,7 @@ function Filters({ server }: { server: Server }) {
     <SettingsSection title={t`Filters`} description={t`Rules that stop spam, bad words and unwanted links.`}>
       <View style={{ gap: 8 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, paddingHorizontal: 2 }}>
             <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Rules`}
             </AText>

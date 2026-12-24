@@ -147,7 +147,8 @@ export function SettingsSection({
   const { t } = useLingui();
   return (
     <View style={{ gap: 8 }}>
-      {/* a wide aside (a button) moves under the title on a narrow phone */}
+      {/* a wide aside (a button) moves under the title on a narrow phone; nothing to show: no header row (and no gap) */}
+      {title || description || aside ? (
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
         <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
           {/* an empty title: a section without a header (web: no title) */}
@@ -164,6 +165,7 @@ export function SettingsSection({
         </View>
         {aside}
       </View>
+      ) : null}
       {readOnly ? (
         <AText variant="small" color={palette.fg2}>
           {t`You can see this but not change it. It needs the permission "${readOnly}".`}

@@ -105,8 +105,8 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
           </View>
         </RowGroup>
 
-        <View style={{ gap: 12 }}>
-          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
+        <View style={{ gap: 8 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
             {t`About`}
           </AText>
           <Card>
@@ -120,8 +120,8 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
           </Card>
         </View>
 
-        <View style={{ gap: 12 }}>
-          <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
+        <View style={{ gap: 8 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
             {t`Server details`}
           </AText>
           <RowGroup>
@@ -159,8 +159,8 @@ export function ServerInfoScreen({ serverId }: { serverId: string }) {
         </View>
 
         {f.roles.length ? (
-          <View style={{ gap: 12 }}>
-            <AText variant="subheadingTight" weight="semibold" color={palette.header} accessibilityRole="header">
+          <View style={{ gap: 8 }}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
               {t`Roles`}
             </AText>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>

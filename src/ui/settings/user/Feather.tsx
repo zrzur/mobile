@@ -106,7 +106,7 @@ export function FeatherPage() {
   })();
 
   const plusSection = overview ? (
-    <SettingsSection title={t`Zrzur Feather`}>
+    <SettingsSection title="">
       <RowGroup>
         {active && plus && plusActiveSubscription(plus, now) ? (
           <>

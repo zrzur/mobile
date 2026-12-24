@@ -230,7 +230,7 @@ export function AuditLogPage({ server }: { server: Server }) {
 
   return (
     <SettingsPage title={t`Audit log`} description={t`Who changed what, and when.`} testID="server-log">
-      <SettingsSection title={t`Audit log`} description={t`Everything that changed in this server, who did it and when.`}>
+      <SettingsSection title="" description={t`Everything that changed in this server, who did it and when.`}>
         <View style={{ gap: 12 }}>
           <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, marginVertical: -4 }}>
             {[

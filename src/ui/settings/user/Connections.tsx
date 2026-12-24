@@ -360,7 +360,7 @@ function ConnectCard({ service, available, onLinked }: { service: ServiceId; ava
       <Card padding={0} gap={0} testID={`connect-card-${service}`}>
         <AccountRow
           service={service}
-          title={steam ? t`Connect Steam` : t`Not linked`}
+          title={t`Not linked`}
           description={description}
           control={available && !open ? <SmallButton primary label={connect} onPress={() => setOpen(true)} testID={`connect-${service}`} /> : null}
         />

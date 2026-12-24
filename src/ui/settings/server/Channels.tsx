@@ -231,7 +231,7 @@ export function ChannelsPage({ server }: { server: Server }) {
               [t`Voice rooms`, stats.voice],
               [t`Categories`, stats.categories],
             ].map(([label, value]) => (
-              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 4 }}>
+              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, gap: 4 }}>
                 <AText variant="titleTight" weight="bold" color={palette.header}>
                   {String(value)}
                 </AText>

@@ -8,7 +8,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
+import { layout, radius } from "@/theme/tokens";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
@@ -81,7 +81,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const lit = menu ? userListRow(selected) : undefined;
 
   return (
-    <ScrollView testID="user-settings-list" contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }}>
+    <ScrollView testID="user-settings-list" contentContainerStyle={{ paddingHorizontal: layout.gutter, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }}>
       {/* web BackCard + AccountCard: flat rows 4 apart, no box around the account */}
       <View style={{ gap: 4 }}>
         {/* the kit row (pressed tint, haptics, RTL arrow) in the web BackCard's place */}
@@ -91,7 +91,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
           highlight={palette.navHover}
           delay={0}
           onPress={onBack}
-          style={{ minHeight: 48, paddingHorizontal: 12, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
+          style={{ minHeight: 48, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
         >
           <Icon name="arrow-left" size="lg" color={palette.fg2} />
           <AText variant="bodyTight" weight="medium" color={palette.fg2}>
@@ -112,6 +112,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
             gap: 12,
             minHeight: 56,
             padding: 8,
+            // the avatar on the page gutter, under the Back arrow
+            marginHorizontal: -8,
             borderRadius: radius.md,
             backgroundColor: lit === "account" ? palette.navSelected : "transparent",
           }}
@@ -162,7 +164,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
       </ListCategory>
 
       {/* web: the version lines, compact (label 12/16, the names bold), Beta beside the app's */}
-      <View style={{ paddingHorizontal: 8 }}>
+      <View style={{ paddingHorizontal: 2 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 4 }}>
           <AText variant="caption" weight="medium" color={palette.fg2} selectable>
             <AText variant="caption" weight="bold" color={palette.fg2}>

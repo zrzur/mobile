@@ -214,7 +214,7 @@ export const TextField = forwardRef<
   return (
     <View style={[{ gap: 8 }, containerStyle]}>
       {hideLabel ? null : (
-        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2} style={{ paddingHorizontal: 2 }}>
           {label}
         </AText>
       )}
