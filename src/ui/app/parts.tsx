@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { router, useNavigation, useRoute } from "expo-router";
+import { router, useCanGoBack, useRoute } from "expo-router";
+import { useNavigationState } from "expo-router/react-navigation";
 import { createContext, type ReactNode, useContext, useState } from "react";
 import { TextInput, View } from "react-native";
 
@@ -193,13 +194,14 @@ export function HeaderButton({
  * the web, where the sidebar is the way between pages.
  */
 function PaneBack({ children }: { children: ReactNode }) {
-  const navigation = useNavigation();
   const route = useRoute();
-  const state = navigation.getState();
-  const index = state ? state.routes.findIndex((r) => r.key === route.key) : -1;
-  const previous = index > 0 ? state?.routes[index - 1] : undefined;
+  // read through hooks, not during render (a stale value, and React Navigation warned on every header)
+  const routes = useNavigationState((state) => state?.routes);
+  const canGoBack = useCanGoBack();
+  const index = routes ? routes.findIndex((r) => r.key === route.key) : -1;
+  const previous = index > 0 ? routes?.[index - 1] : undefined;
   // the (app) stack is the only one: the first page in it has nothing behind it
-  const show = index < 0 ? router.canGoBack() : !!previous && SCREEN_KINDS[previous.name] !== "tab";
+  const show = index < 0 ? canGoBack : !!previous && SCREEN_KINDS[previous.name] !== "tab";
   return show ? children : null;
 }
 

@@ -48,6 +48,7 @@ import {
 import { Button } from "@/ui/kit";
 
 import { ControlRow, InlineError, SettingsSection, SmallButton, Toggle } from "../parts";
+import { ListRow } from "@/ui/kit/ListRow";
 import { FieldLabel as Label, Note, Notice as Banner } from "./controls";
 import { Loading } from "@/ui/kit/States";
 import { SelectField as SelectButton } from "@/ui/kit/Select";
@@ -595,18 +596,20 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
         <View testID="vanity-why" style={{ gap: 12 }}>
           <RowGroup>
             <ControlRow first title={t`This server can't have a custom link yet`} control={null} />
-            <ControlRow
-              icon={met.members ? "check-circle" : "x-circle"}
-              control={null}
+            <ListRow
+              wrap
+              // met or not: a small coloured dot, as every status (no circled marks)
+              leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: met.members ? palette.online : palette.danger }} />}
               title={(() => {
                 const have = number(eligibility?.members ?? 0);
                 const need = number(eligibility?.minMembers ?? 1000);
                 return t`Members: ${have} of ${need}`;
               })()}
             />
-            <ControlRow
-              icon={met.activity ? "check-circle" : "x-circle"}
-              control={null}
+            <ListRow
+              wrap
+              // met or not: a small coloured dot, as every status (no circled marks)
+              leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: met.activity ? palette.online : palette.danger }} />}
               title={(() => {
                 const messages = number(eligibility?.messages ?? 0);
                 const minMessages = number(eligibility?.minMessages ?? 100);
