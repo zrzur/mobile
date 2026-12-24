@@ -94,6 +94,8 @@ export function ConnectionPill() {
           flexDirection: "row",
           flexWrap: "wrap",
           alignItems: "center",
+          // a wrapping row: centre its lines too, or one line sits at the top of the pill (tablet)
+          alignContent: "center",
           justifyContent: "center",
           columnGap: 8,
           backgroundColor: mixHex(palette.idle, palette.frame, 18),

@@ -655,7 +655,7 @@ function Word({ label, on, clear, wide, onPress, accessibilityLabel, testID }: {
       onPress={onPress}
       style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
     >
-      <AText autoDir={clear ? label : undefined} variant={wide ? "title" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
+      <AText autoDir={clear ? label : undefined} variant={wide ? "heading" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
         {label}
       </AText>
       {clear ? <Icon name="x" size="md" color={colour} /> : null}

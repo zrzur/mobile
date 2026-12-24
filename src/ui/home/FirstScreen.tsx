@@ -17,10 +17,13 @@ import { AText } from "@/ui/kit/Text";
 import { greetingKind } from "./greeting";
 import { radius } from "@/theme/tokens";
 import { ON_PHONE } from "@/ui/phoneScope";
+import { isolate } from "@/ui/kit/bidi";
 
 /** The words at the top, by the time of day (web: useGreeting; the variable name is part of the msgid) */
-export function useGreeting(name: string) {
+export function useGreeting(raw: string) {
   const { t } = useLingui();
+  // the name isolated: a Latin name no longer moves the Arabic question mark to the wrong side
+  const name = isolate(raw);
   switch (greetingKind(new Date().getHours())) {
     case "late":
       return t`Up late, ${name}?`;

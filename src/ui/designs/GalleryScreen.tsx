@@ -245,7 +245,7 @@ function Kinds({
             })}
           >
             <AText
-              variant={wide ? "heading" : "subheadingTight"}
+              variant="subheadingTight"
               weight="bold"
               color={on ? palette.fg : palette.muted}
             >
@@ -270,7 +270,7 @@ function Kinds({
           })}
         >
           <AText
-            variant={wide ? "heading" : "subheadingTight"}
+            variant="subheadingTight"
             weight="bold"
             color={palette.fg}
           >
