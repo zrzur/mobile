@@ -128,7 +128,7 @@ export function ListRow({
       </View>
     ) : null;
   const text = (
-    <View style={wrap ? { flexGrow: 1, flexShrink: 1, flexBasis: stacked ? "80%" : 160, gap: 2 } : { flex: 1, minWidth: 0, gap: 2 }}>
+    <View style={stacked ? { flex: 1, minWidth: 0, gap: 2 } : wrap ? { flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 } : { flex: 1, minWidth: 0, gap: 2 }}>
       <View style={titleEnd ? { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 } : undefined}>
         <AText autoDir={autoDir} variant={large ? "bodyLarge" : "label"} weight={quiet ? "regular" : "medium"} color={ink} numberOfLines={titleLines}>
           {title}
@@ -146,9 +146,10 @@ export function ListRow({
     </View>
   );
   const style = {
-    flexDirection: "row" as const,
-    flexWrap: wrap ? ("wrap" as const) : undefined,
-    alignItems: alignTop ? ("flex-start" as const) : ("center" as const),
+    // stacked: two lines drawn as such (a wrapping row let the words shrink instead of breaking the line)
+    flexDirection: stacked ? ("column" as const) : ("row" as const),
+    flexWrap: wrap && !stacked ? ("wrap" as const) : undefined,
+    alignItems: stacked ? ("stretch" as const) : alignTop ? ("flex-start" as const) : ("center" as const),
     columnGap: 12,
     rowGap: 8,
     minHeight: large ? 56 : 52,
@@ -159,10 +160,24 @@ export function ListRow({
   const content = (
     <>
       {first ? null : <RowDivider />}
-      {start}
-      {text}
-      {end}
-      {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+      {stacked ? (
+        <>
+          <View style={{ flexDirection: "row", alignItems: alignTop ? "flex-start" : "center", columnGap: 12, alignSelf: "stretch" }}>
+            {start}
+            {text}
+            {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+          </View>
+          {/* under the words, lined up with them (past the 24 px icon slot and its 12 px gap) */}
+          <View style={{ alignSelf: "stretch", alignItems: "flex-start", paddingStart: start ? 36 : 0 }}>{end}</View>
+        </>
+      ) : (
+        <>
+          {start}
+          {text}
+          {end}
+          {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+        </>
+      )}
     </>
   );
   if (!onPress) {
