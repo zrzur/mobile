@@ -421,6 +421,7 @@ export function MessageBox({ user, name, onLeave }: { user: User; name: string; 
         }}
       >
         <TextInput
+          disableFullscreenUI
           testID="profile-message-input"
           value={value}
           editable={!busy}

@@ -468,6 +468,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
           <CardTitle look={look}>{t`Questions and answers`}</CardTitle>
           {lobby.faq.length > 6 ? (
             <TextInput
+              disableFullscreenUI
               ref={faqField}
               value={faqQuery}
               onChangeText={setFaqQuery}

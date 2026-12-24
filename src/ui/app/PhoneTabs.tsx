@@ -225,7 +225,10 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
   }, []);
 
   const wide = useWide();
+  // a phone on its side (Apple's compact tab bar): a lower bar, closer to the edge, more page in view
+  const short = useWindowDimensions().height < 500;
   if (keyboard || wide) return null;
+  const bar = short ? 48 : 56;
 
   // tabs replace each other (no history, a cross-fade: see transitions.ts);
   // a tap on the open tab scrolls its list to the top
@@ -249,8 +252,8 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           position: "absolute",
           start: 8 + insets.left,
           end: 12 + insets.right,
-          bottom: 8 + insets.bottom,
-          minHeight: 56,
+          bottom: (short ? 4 : 8) + insets.bottom,
+          minHeight: bar,
           flexDirection: "row",
           alignItems: "center",
           gap: 16,
@@ -262,8 +265,8 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           accessibilityLabel={t`You`}
           onPress={onYou}
           style={{
-            width: 56,
-            height: 56,
+            width: bar,
+            height: bar,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
             // the desktop dock's edge
@@ -275,12 +278,12 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             ...SHADOW,
           }}
         >
-          <UserAvatar user={self} size={44} />
+          <UserAvatar user={self} size={short ? 36 : 44} />
         </PressScale>
         <View
           style={{
             flex: 1,
-            minHeight: 56,
+            minHeight: bar,
             paddingHorizontal: 6,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,

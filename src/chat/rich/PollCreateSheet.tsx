@@ -212,6 +212,7 @@ export function PollCreateSheet({
                   {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : <Icon name="smiley" size="lg" color={palette.fg2} />}
                 </Pressable>
                 <TextInput
+                  disableFullscreenUI
                   ref={(input) => {
                     answerField(answer.key).current = input;
                     if (input && focusKey === answer.key) {

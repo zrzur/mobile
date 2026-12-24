@@ -213,8 +213,10 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
 /** Calm empty state (kit EmptyState): the mood, one line of context, one action */
 function Empty({ mood, title, description, action, onAction }: { mood: Mood; title: string; description?: string; action?: string; onAction?: () => void }) {
   const { palette } = useTheme();
+  const wide = useWide();
   return (
-    <View style={{ flexGrow: 1, justifyContent: "center" }}>
+    // a phone on its side is short: the note scrolls and its button ends above the floating tab bar
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingBottom: wide ? 0 : 72 }}>
       <EmptyState
         testID="friends-empty"
         art={
@@ -226,7 +228,7 @@ function Empty({ mood, title, description, action, onAction }: { mood: Mood; tit
         text={description}
         action={action && onAction ? <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} /> : undefined}
       />
-    </View>
+    </ScrollView>
   );
 }
 

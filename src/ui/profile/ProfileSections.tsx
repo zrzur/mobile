@@ -832,6 +832,7 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
   return (
     <Section first={first} title={t`Note`}>
       <TextInput
+        disableFullscreenUI
         ref={field}
         testID="profile-note"
         multiline

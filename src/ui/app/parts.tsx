@@ -97,6 +97,7 @@ export function SearchField({
         <Icon name="magnifying-glass" size={compact ? 20 : 18} color={palette.muted} />
       </View>
       <TextInput
+        disableFullscreenUI
         testID={testID}
         autoFocus={autoFocus}
         value={value}

@@ -255,6 +255,7 @@ function SearchPage({ channel, initialQuery, initialScope }: { channel: Channel;
         >
           <Icon name="magnifying-glass" size="lg" color={palette.muted} />
           <TextInput
+            disableFullscreenUI
             ref={input}
             testID="search-input"
             value={text}
