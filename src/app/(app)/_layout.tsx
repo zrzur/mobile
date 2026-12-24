@@ -99,6 +99,9 @@ function Pages() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: palette.frame },
+        // pages under the one on top stop rendering until they are shown again: a new message or a
+        // presence change no longer redraws every chat and list left in the stack (speed, battery)
+        freezeOnBlur: true,
         ...screenMotion("push", { reduce, wide }),
       }}
       // a modal card is its own native window on iOS: give it its own safe
