@@ -124,3 +124,17 @@ export function channelsChanges(channels: unknown[]): RequestChange[] {
     return change ? [change] : [];
   });
 }
+
+/**
+ * A conversation list split the Shield way: the conversations, the message
+ * requests waiting above them, and the Spam folder under those. Every list
+ * of conversations uses it (the phone's Messages list, the tablet side menu),
+ * so a request or spam never shows as an ordinary conversation.
+ */
+export function splitShield(ids: string[], requests: ReadonlySet<string>, spam: ReadonlySet<string>): { shown: string[]; requestIds: string[]; spamIds: string[] } {
+  return {
+    shown: ids.filter((id) => !requests.has(id)),
+    requestIds: ids.filter((id) => requests.has(id) && !spam.has(id)),
+    spamIds: ids.filter((id) => requests.has(id) && spam.has(id)),
+  };
+}

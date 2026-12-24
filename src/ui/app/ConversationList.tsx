@@ -18,6 +18,7 @@ import { Decorated, StyledName } from "@/ui/designs/parts";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { Icon } from "@/ui/kit";
+import { splitShield } from "@/ui/shield/logic";
 import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
 import { noteDirectMessages, useRequestIds, useSpamIds } from "@/ui/shield/store";
 
@@ -350,11 +351,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const [shown, requestIds, spamIds] = useMemo(() => {
     const waiting = new Set(requestKey ? requestKey.split(",") : []);
     const spam = new Set(spamKey ? spamKey.split(",") : []);
-    return [
-      matched.filter((id) => !waiting.has(id)),
-      matched.filter((id) => waiting.has(id) && !spam.has(id)),
-      matched.filter((id) => waiting.has(id) && spam.has(id)),
-    ];
+    const split = splitShield(matched, waiting, spam);
+    return [split.shown, split.requestIds, split.spamIds];
   }, [matched, requestKey, spamKey]);
 
   // what the groups need from each conversation; read reactively, kept as one
