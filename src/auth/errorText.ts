@@ -4,6 +4,7 @@ import { msg, plural } from "@lingui/core/macro";
 import { i18n as appI18n } from "@/i18n/i18n";
 
 import { type AuthError, toAuthError } from "./flow";
+import { teamErrorText } from "./teamErrors";
 
 /** The web app's wording for each server error type (`i18n/errors.tsx`) */
 const BY_TYPE = {
@@ -251,6 +252,9 @@ export function errorText(i18n: I18n, error: AuthError): string {
   if (error.type === "TournamentsDisabled") return i18n._(msg`Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "server_events_server") return i18n._(msg`Events are off in this server.`);
   if (error.type === "FeatureDisabled" && error.body.feature === "steam") return i18n._(msg`Steam can't be linked on this server yet.`);
+  // proposal 0008: teams
+  const team = teamErrorText(error.type, error.body);
+  if (team) return i18n._(team);
   const known = BY_TYPE[error.type as keyof typeof BY_TYPE];
   if (known) return i18n._(known);
   if (error.code === "RateLimited" && error.retryAfter) {

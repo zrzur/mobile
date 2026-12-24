@@ -70,6 +70,8 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   "qr-sign-in/approve": "modal",
   saved: "modal",
   reminders: "modal",
+  "team-new": "modal",
+  "team-edit/[id]": "modal",
   find: "modal",
   "application-form/[serverId]": "modal",
 };

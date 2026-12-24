@@ -1,0 +1,154 @@
+{
+  "{count} of {0} members": {
+    "ar": "{count} من {0} أعضاء",
+    "de": "{count} von {0} Mitgliedern",
+    "es": "{count} de {0} miembros",
+    "fr": "{count} membres sur {0}",
+    "ru": "{count} из {0} участников",
+    "zh-Hans": "{count}/{0} 名成员"
+  },
+  "Invited by {0}": {
+    "ar": "دعاك {0}",
+    "de": "Eingeladen von {0}",
+    "es": "Invitación de {0}",
+    "fr": "Invité par {0}",
+    "ru": "Приглашение от {0}",
+    "zh-Hans": "由 {0} 邀请"
+  },
+  "Invites, applications and roles are managed on the web for now.": {
+    "ar": "تُدار الدعوات وطلبات الانضمام والأدوار من موقع الويب حاليًا.",
+    "de": "Einladungen, Bewerbungen und Rollen verwaltest du vorerst im Web.",
+    "es": "Por ahora, las invitaciones, solicitudes y roles se gestionan en la web.",
+    "fr": "Pour l'instant, les invitations, candidatures et rôles se gèrent sur le web.",
+    "ru": "Приглашения, заявки и роли пока настраиваются в веб-версии.",
+    "zh-Hans": "目前邀请、申请和角色需在网页版中管理。"
+  },
+  "Place {place}": {
+    "ar": "المركز {place}",
+    "de": "Platz {place}",
+    "es": "Puesto {place}",
+    "fr": "{place}e place",
+    "ru": "{place}-е место",
+    "zh-Hans": "第 {place} 名"
+  },
+  "This team is full: it has {max} members.": {
+    "ar": "هذا الفريق مكتمل: فيه {max} أعضاء.",
+    "de": "Dieses Team ist voll: Es hat {max} Mitglieder.",
+    "es": "Este equipo está completo: tiene {max} miembros.",
+    "fr": "Cette équipe est complète : elle compte {max} membres.",
+    "ru": "Команда заполнена: в ней {max} участников.",
+    "zh-Hans": "此队伍已满：共有 {max} 名成员。"
+  },
+  "Trophies": {
+    "ar": "الألقاب",
+    "de": "Trophäen",
+    "es": "Trofeos",
+    "fr": "Trophées",
+    "ru": "Трофеи",
+    "zh-Hans": "奖杯"
+  },
+  "You can be in up to {max} teams.": {
+    "ar": "يمكنك أن تكون في {max} فرق كحد أقصى.",
+    "de": "Du kannst in bis zu {max} Teams sein.",
+    "es": "Puedes estar en hasta {max} equipos.",
+    "fr": "Tu peux être dans {max} équipes au maximum.",
+    "ru": "Вы можете состоять не более чем в {max} командах.",
+    "zh-Hans": "你最多可加入 {max} 个队伍。"
+  },
+  "{0} of {cap}": {
+    "ar": "{0} من {cap}",
+    "de": "{0} von {cap}",
+    "es": "{0} de {cap}",
+    "fr": "{0} sur {cap}",
+    "ru": "{0} из {cap}",
+    "zh-Hans": "{0}/{cap}"
+  },
+  "Asked when someone applies.": {
+    "ar": "تُطرح عند تقديم أي طلب انضمام.",
+    "de": "Wird bei jeder Bewerbung gefragt.",
+    "es": "Se pregunta cuando alguien se postula.",
+    "fr": "Posée lors de chaque candidature.",
+    "ru": "Задаётся при подаче заявки.",
+    "zh-Hans": "有人申请时会被问到。"
+  },
+  "Cancel invite": {
+    "ar": "إلغاء الدعوة",
+    "de": "Einladung zurückziehen",
+    "es": "Cancelar invitación",
+    "fr": "Annuler l'invitation",
+    "ru": "Отменить приглашение",
+    "zh-Hans": "取消邀请"
+  },
+  "Co-captains: {coCount} of {coCap}.": {
+    "ar": "نواب القائد: {coCount} من {coCap}.",
+    "de": "Co-Kapitäne: {coCount} von {coCap}.",
+    "es": "Cocapitanes: {coCount} de {coCap}.",
+    "fr": "Co-capitaines : {coCount} sur {coCap}.",
+    "ru": "Сокапитаны: {coCount} из {coCap}.",
+    "zh-Hans": "副队长：{coCount}/{coCap}。"
+  },
+  "Make co-captain": {
+    "ar": "تعيينه نائبًا للقائد",
+    "de": "Zum Co-Kapitän machen",
+    "es": "Hacer cocapitán",
+    "fr": "Nommer co-capitaine",
+    "ru": "Сделать сокапитаном",
+    "zh-Hans": "设为副队长"
+  },
+  "Make member": {
+    "ar": "إرجاعه عضوًا",
+    "de": "Zum Mitglied machen",
+    "es": "Hacer miembro",
+    "fr": "Repasser membre",
+    "ru": "Сделать участником",
+    "zh-Hans": "设为成员"
+  },
+  "Manage team": {
+    "ar": "إدارة الفريق",
+    "de": "Team verwalten",
+    "es": "Gestionar equipo",
+    "fr": "Gérer l'équipe",
+    "ru": "Управление командой",
+    "zh-Hans": "管理队伍"
+  },
+  "No invites are waiting.": {
+    "ar": "لا توجد دعوات بانتظار الرد.",
+    "de": "Keine offenen Einladungen.",
+    "es": "No hay invitaciones pendientes.",
+    "fr": "Aucune invitation en attente.",
+    "ru": "Нет ожидающих приглашений.",
+    "zh-Hans": "没有待处理的邀请。"
+  },
+  "This logo is too large. A team logo can be at most {size}.": {
+    "ar": "هذا الشعار كبير جدًا. يمكن أن يكون حجم شعار الفريق {size} على الأكثر.",
+    "de": "Dieses Logo ist zu groß. Ein Teamlogo darf höchstens {size} groß sein.",
+    "es": "Este logo es demasiado grande. El logo de un equipo puede ocupar como máximo {size}.",
+    "fr": "Ce logo est trop lourd. Le logo d'une équipe peut faire au plus {size}.",
+    "ru": "Этот логотип слишком большой. Логотип команды может весить не больше {size}.",
+    "zh-Hans": "此标志过大。队伍标志最大为 {size}。"
+  },
+  "This logo is too large.": {
+    "ar": "هذا الشعار كبير جدًا.",
+    "de": "Dieses Logo ist zu groß.",
+    "es": "Este logo es demasiado grande.",
+    "fr": "Ce logo est trop lourd.",
+    "ru": "Этот логотип слишком большой.",
+    "zh-Hans": "此标志过大。"
+  },
+  "This logo is {size}. A team logo can be at most {max}.": {
+    "ar": "حجم هذا الشعار {size}. يمكن أن يكون حجم شعار الفريق {max} على الأكثر.",
+    "de": "Dieses Logo ist {size} groß. Ein Teamlogo darf höchstens {max} groß sein.",
+    "es": "Este logo ocupa {size}. El logo de un equipo puede ocupar como máximo {max}.",
+    "fr": "Ce logo fait {size}. Le logo d'une équipe peut faire au plus {max}.",
+    "ru": "Этот логотип весит {size}. Логотип команды может весить не больше {max}.",
+    "zh-Hans": "此标志大小为 {size}。队伍标志最大为 {max}。"
+  },
+  "Larger logos with Feather": {
+    "ar": "شعارات أكبر مع ريشة",
+    "de": "Größere Logos mit Feather",
+    "es": "Logos más grandes con Feather",
+    "fr": "Logos plus lourds avec Feather",
+    "ru": "Логотипы побольше с Feather",
+    "zh-Hans": "使用 Feather 可上传更大的标志"
+  }
+}

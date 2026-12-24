@@ -19,6 +19,7 @@ import { Button } from "@/ui/kit/Button";
 import { IconButton } from "@/ui/kit/IconButton";
 
 import { InlineError, SaveBar, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
+import { TeamTagSetting } from "@/ui/teams/TeamTagSetting";
 import { DesignPickerSheet, useDesignName } from "./lookShelf";
 import { isCommunityRef } from "./profile-catalog";
 import { pickImage, ServerIdentitySheet } from "./profile-identity";
@@ -319,6 +320,8 @@ function ProfileTab({ onTab }: { onTab: (tab: Tab) => void }) {
       {profileError ? <InlineError message={describeError(profileError)} /> : null}
       {profile ? <SectionsBlock key={`s-${(profile.sections ?? []).join(",")}-${profile.hiddenSections.join(",")}`} self={self} profile={profile} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
       {profile ? <LinksBlock key={`l-${profile.links.join(",")}`} self={self} links={profile.links} onSaved={(text) => { showToast(text); void loadProfile(); }} /> : null}
+      {/* proposal 0008: the team tag beside your name */}
+      <TeamTagSetting />
 
       {!me.bot ? <ServerTagSetting /> : null}
       <ServerProfiles onOpen={setIdentity} />

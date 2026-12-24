@@ -291,6 +291,12 @@ msgstr "Участников: {0}"
 msgid "{0} months"
 msgstr "{0} мес."
 
+#. placeholder {0}: teams.length
+#. placeholder {1}: FREE.teamsPerUser
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "{0} of {1}"
+msgstr "{0} из {1}"
+
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
 #. placeholder {1}: number(game.achievements_total ?? 0)
@@ -317,6 +323,11 @@ msgstr "Выбрано: {0} из {1}"
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "{0} of {1} waiting."
 msgstr "Ожидают: {0} из {1}."
+
+#. placeholder {0}: members.length
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "{0} of {cap}"
+msgstr "{0} из {cap}"
 
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
@@ -399,6 +410,11 @@ msgstr "{count, plural, one {# правило} few {# правила} many {# п
 #: src/app/(app)/channel/[id].tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
 msgstr "{count, plural, one {Выбран #} few {Выбрано #} many {Выбрано #} other {Выбрано #}}"
+
+#. placeholder {0}: memberCap(team)
+#: src/ui/teams/TeamScreen.tsx
+msgid "{count} of {0} members"
+msgstr "{count} из {0} участников"
 
 #: src/chat/JumpToPresent.tsx
 #: src/ui/app/ConversationList.tsx
@@ -1121,6 +1137,23 @@ msgstr "Квадратное изображение, затем имя из ст
 msgid "A staff thread and direct messages"
 msgstr "Ветка для сотрудников и личные сообщения"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A still picture."
+msgstr "Статичное изображение."
+
+#: src/ui/teams/labels.ts
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "Тег — от 2 до 4 букв (A–Z или арабских) или цифр."
+
+#: src/ui/teams/labels.ts
+msgid "A team lists at most 5 games."
+msgstr "Команда указывает не более 5 игр."
+
+#: src/ui/teams/labels.ts
+msgid "A team name has 2 to 32 characters."
+msgstr "Название команды — от 2 до 32 символов."
+
 #: src/ui/events/EventCard.tsx
 msgid "A text channel"
 msgstr "Текстовый канал"
@@ -1200,6 +1233,11 @@ msgstr "О нас"
 msgid "About me"
 msgstr "Обо мне"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "About the team"
+msgstr "О команде"
+
 #: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/BotSections.tsx
 msgid "About this bot"
@@ -1235,6 +1273,7 @@ msgstr "Акцентный цвет"
 #: src/app/(app)/notifications.tsx
 #: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "Принять"
@@ -1412,6 +1451,7 @@ msgstr "Реклама"
 #: src/app/(app)/new-group.tsx
 #: src/chat/Composer.tsx
 #: src/ui/settings/server/Soundboard.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add"
 msgstr "Добавить"
 
@@ -1454,6 +1494,10 @@ msgstr "Добавить файл в «{label}»."
 msgid "Add a friend"
 msgstr "Добавить друга"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Add a game"
+msgstr "Добавить игру"
+
 #: src/ui/events/EventEditor.tsx
 msgid "Add a helper"
 msgstr "Добавить помощника"
@@ -1481,6 +1525,7 @@ msgstr "Добавить фото профиля"
 
 #: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add a question"
 msgstr "Добавить вопрос"
 
@@ -1905,6 +1950,11 @@ msgstr "Всё перечисленное выше и 10 минут на это�
 msgid "All permissions are in place"
 msgstr "Все разрешения выданы"
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "All regions"
+msgstr "Все регионы"
+
 #: src/ui/settings/server/Members.tsx
 msgid "All roles"
 msgstr "Все роли"
@@ -2114,6 +2164,10 @@ msgstr "Другая платформа"
 msgid "Another reason, written below."
 msgstr "Другая причина, указана ниже."
 
+#: src/auth/teamErrors.ts
+msgid "Another team already has this name or tag."
+msgstr "Это название или тег уже заняты другой командой."
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answer"
 msgstr "Ответ"
@@ -2173,6 +2227,15 @@ msgstr "Ответы на то, что новые участники спраш�
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Anti-spam, anti-raid or account-security measures are missing."
 msgstr "Нет мер против спама, рейдов или для защиты аккаунтов."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Any language"
+msgstr "Любой язык"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Any region"
+msgstr "Любой регион"
 
 #: src/chat/DeleteRecentSheet.tsx
 msgid "Anyone"
@@ -2267,12 +2330,17 @@ msgstr "Внешний вид"
 msgid "Application"
 msgstr "Заявка"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Application sent"
+msgstr "Заявка отправлена"
+
 #: src/ui/applications/ApplySheet.tsx
 msgid "Application sent. You'll hear back here."
 msgstr "Заявка отправлена. Ответ придёт сюда."
 
 #: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/settings/server/Applications.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Applications"
 msgstr "Заявки"
 
@@ -2289,6 +2357,10 @@ msgstr "Заявки недоступны на этом сервере Zrzur."
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "Applications are off in this server."
 msgstr "Заявки на этом сервере выключены."
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Applications sent"
+msgstr "Отправленные заявки"
 
 #: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/applications/ApplyHost.tsx
@@ -2313,6 +2385,15 @@ msgstr "Повторная заявка — с {0}"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Apply for {0}"
 msgstr "Подать заявку: {0}"
+
+#. placeholder {0}: team.name
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to {0}"
+msgstr "Подать заявку в {0}"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to join"
+msgstr "Подать заявку"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Applying…"
@@ -2474,6 +2555,10 @@ msgstr "Попросить слово"
 #: src/ui/settings/server/Joining.tsx
 msgid "Asked {when}"
 msgstr "Запрошено {when}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Asked when someone applies."
+msgstr "Задаётся при подаче заявки."
 
 #: src/chat/interactions/CommandBar.tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2748,6 +2833,10 @@ msgstr "Заблокированные не смогут вернуться, п�
 msgid "Banner"
 msgstr "Баннер"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "Баннер и цвет тега с Feather"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Banner height"
 msgstr "Высота баннера"
@@ -2797,6 +2886,10 @@ msgstr "Ниже порога другие слышат тишину."
 #: src/ui/settings/user/ServerTagSetting.tsx
 msgid "Beside your name everywhere."
 msgstr "Рядом с вашим именем везде."
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Beside your name:"
+msgstr "Рядом с вашим именем:"
 
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
@@ -3299,6 +3392,7 @@ msgstr "Не удаётся войти"
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -3319,6 +3413,10 @@ msgstr "Отменить событие"
 #: src/ui/profile/UserMenu.tsx
 msgid "Cancel friend request"
 msgstr "Отменить заявку в друзья"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Cancel invite"
+msgstr "Отменить приглашение"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel or delete"
@@ -3390,6 +3488,11 @@ msgstr "Невозможно отредактировать это сообще�
 msgid "Capricorn"
 msgstr "Козерог"
 
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Captain"
+msgstr "Капитан"
+
 #: src/ui/designs/packLabels.ts
 msgid "Caravan"
 msgstr "Караван"
@@ -3454,6 +3557,10 @@ msgstr "Название категории"
 #: src/ui/settings/server/Channels.tsx
 msgid "Category settings"
 msgstr "Настройки категории"
+
+#: src/ui/teams/labels.ts
+msgid "Champion"
+msgstr "Чемпион"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/user/Account.tsx
@@ -4179,6 +4286,15 @@ msgstr "Облачные наушники"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clouds"
 msgstr "Облака"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "Сокапитан"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Co-captains: {coCount} of {coCap}."
+msgstr "Сокапитаны: {coCount} из {coCap}."
 
 #: src/ui/designs/packLabels.ts
 msgid "Coast Cruise"
@@ -4908,6 +5024,11 @@ msgstr "Создать новую каатегорию"
 msgid "Create a new group"
 msgstr "Создать новую группу"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create a team"
+msgstr "Создать команду"
+
 #: src/app/(auth)/signup.tsx
 #: src/ui/auth/AuthPage.tsx
 msgid "Create account"
@@ -4985,6 +5106,10 @@ msgstr "Создать роль"
 #: src/ui/settings/permissions.ts
 msgid "Create server emoji"
 msgstr "Создать эмодзи сервера"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create team"
+msgstr "Создать команду"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -5219,6 +5344,8 @@ msgstr "Решение принято {0}"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "Отклонить"
@@ -5261,6 +5388,10 @@ msgstr "По умолчанию"
 #: src/ui/settings/PermissionEditor.tsx
 msgid "Default (inherit)"
 msgstr "По умолчанию (наследовать)"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Default colour"
+msgstr "Цвет по умолчанию"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Default font"
@@ -5526,6 +5657,7 @@ msgstr "Опишите расписание стримов — не больше
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Overview.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Description"
 msgstr "Описание"
 
@@ -5683,6 +5815,14 @@ msgstr "Отключить"
 msgid "Disable account"
 msgstr "Отключить аккаунт"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband"
+msgstr "Распустить"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband the team"
+msgstr "Распустить команду"
+
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
@@ -5823,6 +5963,10 @@ msgstr "Нет аккаунта?"
 msgid "Don't notify others that you've left"
 msgstr "Не уведомлять других о вашем выходе"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "Не показывать тег"
+
 #: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
@@ -5915,6 +6059,11 @@ msgstr "Длительность"
 msgid "Duration: {label}"
 msgstr "Длительность: {label}"
 
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "например, EA SPORTS FC, Valorant, шахматы"
+
 #: src/ui/settings/user/Profile.tsx
 msgid "e.g. she/her, they/them"
 msgstr "напр. она, он"
@@ -5923,6 +6072,10 @@ msgstr "напр. она, он"
 #: src/ui/settings/user/profile-identity.tsx
 msgid "e.g. they/them"
 msgstr "напр. они"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "например, играем по будним вечерам, нужен вратарь."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
@@ -6055,6 +6208,11 @@ msgstr "Изменить правило"
 msgid "Edit status"
 msgstr "Изменить статус"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Edit team"
+msgstr "Изменить команду"
+
 #: src/ui/settings/permissions.ts
 msgid "Edit the server's information and settings"
 msgstr "Редактировать настройки и информацию сервера"
@@ -6113,6 +6271,11 @@ msgstr "Эффекты"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Effort: the works show little real effort, for example repetitive content made to collect views."
 msgstr "Усилия: в работах мало реального труда, например однообразный контент ради просмотров."
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Egypt"
+msgstr "Египет"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Eight Years on Zrzur"
@@ -6622,6 +6785,10 @@ msgstr "Избранное"
 msgid "Feathers"
 msgstr "Перья"
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Featured"
+msgstr "Избранное"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Features"
 msgstr "Возможности"
@@ -6758,6 +6925,10 @@ msgstr "Найти участника"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member of this server"
 msgstr "Найти участника этого сервера"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Find a team"
+msgstr "Найти команду"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -7232,6 +7403,7 @@ msgstr "Gamertag"
 #: src/ui/discover/labels.ts
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Games"
 msgstr "Игры"
 
@@ -7622,6 +7794,11 @@ msgstr "Группы участников и то, что им разрешен�
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Guidelines"
 msgstr "Правила"
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Gulf"
+msgstr "Залив"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Hacking"
@@ -8258,6 +8435,7 @@ msgstr "Приглашения на события"
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Invite"
 msgstr "Пригласить"
 
@@ -8292,9 +8470,18 @@ msgstr "Пригласить людей"
 msgid "Invite people button"
 msgstr "Кнопка «Пригласить людей»"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invite players"
+msgstr "Пригласить игроков"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Invited"
 msgstr "Приглашён"
+
+#. placeholder {0}: nameOf(r.by)
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Invited by {0}"
+msgstr "Приглашение от {0}"
 
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventEditor.tsx
@@ -8320,6 +8507,10 @@ msgstr "Приглашения приостановлены на 1 час."
 #: src/ui/settings/server/Members.tsx
 msgid "Invites couldn't be loaded"
 msgstr "Не удалось загрузить приглашения"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invites sent"
+msgstr "Отправленные приглашения"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Involves a minor"
@@ -8420,6 +8611,8 @@ msgid "Jasmine Ring"
 msgstr "Жасминовое кольцо"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Join"
 msgstr "Присоединиться"
 
@@ -8448,6 +8641,10 @@ msgstr "Присоединиться к звонку"
 #: src/voice/ui/Lobby.tsx
 msgid "Join muted"
 msgstr "Войти без звука"
+
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "Вступите в команду или создайте её, чтобы показывать тег."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Join requests"
@@ -8691,6 +8888,8 @@ msgstr "Язык, время и кто считается персоналом."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Languages"
 msgstr "Языки"
 
@@ -8713,6 +8912,10 @@ msgstr "Фонарики"
 #: src/ui/settings/user/SaveData.tsx
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "Большие изображения ждут нажатия. Маленькие загружаются как обычно."
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "Логотипы побольше с Feather"
 
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
@@ -8794,6 +8997,10 @@ msgstr "Покинуть группу"
 msgid "Leave server"
 msgstr "Покинуть сервер"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Leave team"
+msgstr "Покинуть команду"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Leave the beta"
 msgstr "Выйти из беты"
@@ -8863,6 +9070,11 @@ msgstr "Позволяет боту менять сервер или удаля�
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Letters, numbers and single hyphens. 3–32 characters."
 msgstr "Буквы, цифры и одиночные дефисы. От 3 до 32 символов."
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Levant"
+msgstr "Левант"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Level"
@@ -9101,6 +9313,7 @@ msgid "Load file ({0})"
 msgstr "Загрузить файл ({0})"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Load more"
 msgstr "Загрузить ещё"
 
@@ -9186,6 +9399,7 @@ msgstr "При загрузке устанавливается соединен�
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Loading…"
 msgstr "Загрузка…"
 
@@ -9352,6 +9566,11 @@ msgstr "Созданы людьми"
 msgid "Made for the late shift."
 msgstr "Создана для поздних часов."
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "Магриб"
+
 #: src/ui/designs/packLabels.ts
 msgid "Magma Flow"
 msgstr "Поток магмы"
@@ -9406,13 +9625,31 @@ msgstr "Создать ссылку"
 msgid "Make all follow"
 msgstr "Синхронизировать все"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Make captain"
+msgstr "Сделать капитаном"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make co-captain"
+msgstr "Сделать сокапитаном"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Make it yours"
 msgstr "Сделайте его своим"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make member"
+msgstr "Сделать участником"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Make new address"
 msgstr "Создать новый адрес"
+
+#: src/auth/teamErrors.ts
+msgid "Make someone else captain before you leave."
+msgstr "Перед уходом назначьте другого капитана."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Make the lobby yours. Everything here shows in the lobby after saving."
@@ -9522,6 +9759,10 @@ msgstr "Управлять стикерами"
 msgid "Manage subscription"
 msgstr "Управление подпиской"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Manage team"
+msgstr "Управление командой"
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/user/oauthScopes.ts
@@ -9598,6 +9839,14 @@ msgstr "Табличка «Мастер»"
 msgid "Master Rank"
 msgstr "Ранг «Мастер»"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches lost"
+msgstr "Проиграно матчей"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches won"
+msgstr "Выиграно матчей"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Mature channels are paused: nobody can open mature content until Zrzur offers an age check."
 msgstr "Каналы 18+ приостановлены: пока Zrzur не предложит проверку возраста, открыть такой контент нельзя."
@@ -9650,6 +9899,11 @@ msgstr "Мелодия"
 #: src/ui/settings/channel/ChannelPermissions.tsx
 #: src/ui/settings/channel/Visibility.tsx
 #: src/ui/settings/server/Overview.tsx
+msgid "Member"
+msgstr "Участник"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
 msgid "Member"
 msgstr "Участник"
 
@@ -9723,6 +9977,8 @@ msgstr "Участник с {0}"
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/serverSections.ts
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Members"
 msgstr "Участники"
 
@@ -9902,6 +10158,11 @@ msgstr "Меню и панели, которые открываются сниз
 #: src/ui/settings/user/Feedback.tsx
 msgid "Message"
 msgstr "Сообщение"
+
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Message (optional)"
+msgstr "Сообщение (необязательно)"
 
 #. placeholder {0}: fields.name
 #. placeholder {0}: head ? head.name : ""
@@ -10380,6 +10641,11 @@ msgstr "Моя проблема решена"
 msgid "My reports"
 msgstr "Мои жалобы"
 
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "My teams"
+msgstr "Мои команды"
+
 #: src/ui/designs/labels.ts
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/RailFolders.tsx
@@ -10396,6 +10662,10 @@ msgstr "Имя"
 #: src/ui/settings/server/Members.tsx
 msgid "Name A–Z"
 msgstr "Имя А–Я"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Name and tag"
+msgstr "Название и тег"
 
 #: src/ui/events/EventShare.tsx
 msgid "Name in the link"
@@ -10731,6 +11001,10 @@ msgstr "Нет ответа"
 msgid "No answers."
 msgstr "Ответов нет."
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No applications are waiting."
+msgstr "Нет ожидающих заявок."
+
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "No applications here"
 msgstr "Здесь нет заявок"
@@ -10894,6 +11168,10 @@ msgstr "GIF-файлы не найдены"
 msgid "No history is kept"
 msgstr "История не хранится"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No invites are waiting."
+msgstr "Нет ожидающих приглашений."
+
 #: src/ui/settings/user/Language.tsx
 msgid "No language matches “{query}”."
 msgstr "Нет языков, подходящих под «{query}»."
@@ -10956,6 +11234,10 @@ msgstr "Подходящих участников нет"
 msgid "No members found."
 msgstr "Участники не найдены."
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "No members yet."
+msgstr "Пока нет участников."
+
 #: src/ui/search/MessageSearch.tsx
 msgid "No messages in this channel match your search."
 msgstr "В этом канале нет сообщений по вашему запросу."
@@ -10975,6 +11257,10 @@ msgstr "Сообщений пока нет"
 #: src/ui/settings/user/Profile.tsx
 msgid "No nameplates match your search."
 msgstr "Нет шильдиков, подходящих под ваш поиск."
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "Никого не найдено. Здесь можно найти только тех, с кем у вас общий сервер или чат."
 
 #: src/ui/settings/server/Bans.tsx
 msgid "No one is banned"
@@ -11120,6 +11406,14 @@ msgstr "Нет подходящих подсказок. Вы всё равно �
 msgid "No tags yet."
 msgstr "Тегов пока нет."
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team is recruiting right now."
+msgstr "Сейчас ни одна команда не набирает игроков."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team matches these filters."
+msgstr "Нет команд, подходящих под эти фильтры."
+
 #: src/ui/threads/ThreadsList.tsx
 msgid "No threads yet"
 msgstr "Веток пока нет"
@@ -11127,6 +11421,10 @@ msgstr "Веток пока нет"
 #: src/voice/ui/StagePanel.tsx
 msgid "No topic yet"
 msgstr "Темы пока нет"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "No trophies yet."
+msgstr "Пока нет трофеев."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -11323,6 +11621,10 @@ msgstr "Заметка"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Note (optional)"
 msgstr "Заметка (необязательно)"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Note for players (optional)"
+msgstr "Заметка для игроков (необязательно)"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Note from {giverName}"
@@ -11780,6 +12082,15 @@ msgstr "Использовать это могут только определё
 msgid "Only some roles see it"
 msgstr "Видно только некоторым ролям"
 
+#: src/auth/teamErrors.ts
+msgid "Only the captain can do this."
+msgstr "Это может только капитан."
+
+#: src/auth/teamErrors.ts
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "Это может только капитан или сокапитан."
+
 #: src/ui/search/MessageSearch.tsx
 msgid "Only the first 64 characters are searched."
 msgstr "Поиск идёт только по первым 64 символам."
@@ -11966,6 +12277,10 @@ msgstr "Открыто на"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Open for {0}"
 msgstr "Открыто на {0}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Open for applications"
+msgstr "Принимает заявки"
 
 #: src/chat/rich/Embed.tsx
 msgid "Open image"
@@ -12660,6 +12975,10 @@ msgstr "Выберите, какой у вас сервер; модули вкл
 msgid "Picnic Ring"
 msgstr "Кольцо для пикника"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Pictures"
+msgstr "Изображения"
+
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "Здесь появятся картинки и видео, отправленные в этом канале."
@@ -12798,6 +13117,10 @@ msgstr "Пиксельная долина"
 #: src/ui/settings/user/Feather.tsx
 msgid "Place"
 msgstr "Разместить"
+
+#: src/ui/teams/labels.ts
+msgid "Place {place}"
+msgstr "{place}-е место"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Plan a game night, a tournament or a meetup. Members answer once and keep their place."
@@ -13010,9 +13333,19 @@ msgstr "Очень мощное право: давайте его только �
 msgid "Presets"
 msgstr "Шаблоны"
 
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Press again to confirm"
+msgstr "Нажмите ещё раз для подтверждения"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Press again to remove"
 msgstr "Нажмите ещё раз, чтобы убрать"
+
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "Нажмите ещё раз: {0} станет капитаном"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Pretending to be you, someone else or Zrzur"
@@ -13276,8 +13609,11 @@ msgstr "Рамка «Задание»"
 msgid "Question"
 msgstr "Вопрос"
 
+#. placeholder {0}: i + 1
 #. placeholder {0}: index + 1
 #: src/ui/applications/FormEditor.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Question {0}"
 msgstr "Вопрос {0}"
 
@@ -13299,6 +13635,7 @@ msgid "Question {n} needs its words."
 msgstr "У вопроса {n} нет текста."
 
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Questions"
 msgstr "Вопросы"
 
@@ -13467,6 +13804,7 @@ msgstr "Причина"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Members.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Reason (optional)"
 msgstr "Причина (необязательно)"
 
@@ -13512,6 +13850,11 @@ msgstr "Переподключение…"
 msgid "Record"
 msgstr "Записать"
 
+#: src/ui/teams/TeamScreen.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "Статистика"
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Record a voice message"
 msgstr "Записать голосовое сообщение"
@@ -13536,6 +13879,15 @@ msgstr "Код восстановления"
 #: src/ui/settings/user/Account.tsx
 msgid "Recovery codes"
 msgstr "Коды восстановления"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Recruiting"
+msgstr "Набирает игроков"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Recruiting now"
+msgstr "Набирают сейчас"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Redeem"
@@ -13573,6 +13925,7 @@ msgid "Refresh"
 msgstr "Обновить"
 
 #: src/ui/applications/ApplicationScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Refuse"
 msgstr "Отклонить"
 
@@ -13585,6 +13938,11 @@ msgstr "Отклонить эту заявку?"
 msgctxt "application status"
 msgid "Refused"
 msgstr "Отклонена"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Region"
+msgstr "Регион"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
@@ -13671,6 +14029,7 @@ msgstr "Напоминания об этом событии"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Remove"
 msgstr "Удалить"
 
@@ -13687,6 +14046,7 @@ msgstr "Убрать «{0}»?"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/settings/server/Assistant.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Remove {0}"
 msgstr "Убрать {0}"
 
@@ -13841,6 +14201,11 @@ msgstr "Убрать тему профиля"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove question"
 msgstr "Убрать вопрос"
+
+#. placeholder {0}: i + 1
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Remove question {0}"
+msgstr "Удалить вопрос {0}"
 
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove reaction"
@@ -14076,6 +14441,11 @@ msgstr "Пожаловаться на сообщение"
 #: src/ui/server/ServerSheet.tsx
 msgid "Report server"
 msgstr "Пожаловаться на сервер"
+
+#: src/ui/profile/ReportFlow.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Report team"
+msgstr "Пожаловаться на команду"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -14363,6 +14733,11 @@ msgstr "Выдаваемая роль"
 msgid "Role name"
 msgstr "Название роли"
 
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Role of {0}"
+msgstr "Роль: {0}"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Role overrides"
@@ -14564,6 +14939,10 @@ msgstr "Ведётся командой Zrzur."
 msgid "Rune Circle"
 msgstr "Рунический круг"
 
+#: src/ui/teams/labels.ts
+msgid "Runner-up"
+msgstr "Второе место"
+
 #: src/ui/designs/packLabels.ts
 msgid "Sadu Ring"
 msgstr "Кольцо «Саду»"
@@ -14634,6 +15013,7 @@ msgstr "Сара"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Connections.tsx
 #: src/ui/settings/user/profile-identity.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Save"
@@ -14794,6 +15174,10 @@ msgstr "Поздоровайтесь в #{name}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Say hi"
 msgstr "Поздороваться"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Say who you are and what you play."
+msgstr "Расскажите, кто вы и во что играете."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Scale"
@@ -14994,6 +15378,10 @@ msgstr "Поиск звуков"
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Search stickers"
 msgstr "Поиск стикеров"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Search your friends and people you know"
+msgstr "Поиск среди друзей и знакомых"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -15764,6 +16152,10 @@ msgstr "Показать результаты"
 msgid "Show spam requests ({0})"
 msgstr "Показать спам-запросы ({0})"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "Показывать тег"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "Подтвердите, что канал ваш"
@@ -16130,6 +16522,7 @@ msgid "Something went wrong. Try again."
 msgstr "Что-то пошло не так. Попробуйте ещё раз."
 
 #: src/auth/errorText.ts
+#: src/auth/teamErrors.ts
 msgid "Something you entered isn't valid. Check it and try again."
 msgstr "Введённые данные недопустимы. Проверьте их и попробуйте ещё раз."
 
@@ -16768,6 +17161,14 @@ msgstr "Системные сообщения"
 msgid "Table of Damascus"
 msgstr "Дамасский стол"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag"
+msgstr "Тег"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag colour"
+msgstr "Цвет тега"
+
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Tag name"
 msgstr "Название тега"
@@ -16861,6 +17262,50 @@ msgstr "Направлено против меня или другого чел�
 #: src/ui/settings/user/profile-labels.ts
 msgid "Taurus"
 msgstr "Телец"
+
+#: src/ui/profile/ReportFlow.tsx
+msgid "Team"
+msgstr "Команда"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team banner"
+msgstr "Баннер команды"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Team chat"
+msgstr "Чат команды"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Team invite"
+msgstr "Приглашение в команду"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team name"
+msgstr "Название команды"
+
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "Тег команды"
+
+#. placeholder {0}: shown.tag
+#: src/ui/teams/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "Тег команды {0}"
+
+#: src/app/(app)/discover.tsx
+#: src/ui/teams/ProfileTeams.tsx
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Teams"
+msgstr "Команды"
+
+#: src/auth/teamErrors.ts
+msgid "Teams are off at the moment."
+msgstr "Команды сейчас отключены."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "Команды, которые ищут игроков. Откройте любую, чтобы подать заявку."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -17190,6 +17635,10 @@ msgstr "Текущий адрес сразу перестанет работат
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The date you entered is under 16"
 msgstr "Введённая дата означает возраст младше 16 лет"
+
+#: src/ui/teams/labels.ts
+msgid "The description is too long."
+msgstr "Описание слишком длинное."
 
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
@@ -17586,6 +18035,14 @@ msgstr "Самые грубые ругательства; лёгкая бран�
 msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
 msgstr "Тег одного из ваших серверов после вашего имени — в чатах, списках участников и профиле."
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "Тег одной из ваших команд рядом с именем — в чатах, списках участников и профиле."
+
+#: src/auth/teamErrors.ts
+msgid "The team chat couldn't be changed."
+msgstr "Не удалось изменить чат команды."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
 msgstr "Команда не смогла подтвердить, что сервер официально представляет эту организацию."
@@ -17610,6 +18067,10 @@ msgstr "Команда нашла признаки купленных участ
 msgid "The team looks at the servers that count: your own never do, and one owner's count at most twice."
 msgstr "Команда проверяет засчитываемые серверы: ваши собственные не учитываются никогда, а серверы одного владельца — не более двух раз."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "Команда появится в разделе «Набирают сейчас» в «Обзоре», и игроки смогут подать заявку на её странице."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team took the badge away."
 msgstr "Команда отозвала значок."
@@ -17621,6 +18082,10 @@ msgstr "Команда отозвала отметку."
 #: src/ui/settings/user/profile-badges.tsx
 msgid "The team will let you know when you are in."
 msgstr "Команда сообщит вам, когда вас примут."
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "Команда, её тег и статистика исчезнут для всех. Это нельзя отменить."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
@@ -17666,6 +18131,10 @@ msgstr "Основной аватар участника"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/auth/teamErrors.ts
+msgid "There are too many of these."
+msgstr "Их слишком много."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "There are unresolved serious safety violations."
 msgstr "Есть нерешённые серьёзные нарушения безопасности."
@@ -17681,6 +18150,10 @@ msgstr "Нет канала, в котором вы можете управля�
 #: src/chat/DeleteRecentSheet.tsx
 msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
 msgstr "Удалять нечего: вместе можно удалить только сообщения за последние 7 дней."
+
+#: src/auth/teamErrors.ts
+msgid "There's already a request waiting."
+msgstr "Уже есть ожидающий запрос."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
@@ -17819,6 +18292,10 @@ msgstr "Этот бот приватный и может быть добавле
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "Этого бота нет в «Обзоре»."
+
+#: src/auth/teamErrors.ts
+msgid "This can't be done right now."
+msgstr "Сейчас это невозможно."
 
 #: src/auth/errorText.ts
 msgid "This can't be done right now. Check what you entered and try again."
@@ -17997,6 +18474,10 @@ msgstr "Эта группа достигла своего лимита в {max} 
 msgid "This has already been sent."
 msgstr "Это уже было отправлено."
 
+#: src/auth/teamErrors.ts
+msgid "This has characters a team can't use."
+msgstr "Содержит символы, недоступные для команды."
+
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
 msgstr "Срок действия истёк."
@@ -18070,6 +18551,10 @@ msgstr "Это начало вашей беседы."
 msgid "This is the start of your notes."
 msgstr "Это начало ваших заметок."
 
+#: src/auth/teamErrors.ts
+msgid "This is too long or too short."
+msgstr "Слишком длинно или слишком коротко."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This is what will be built"
 msgstr "Вот что будет создано"
@@ -18116,6 +18601,18 @@ msgstr "Эта ссылка больше не работает"
 msgid "This list couldn't be loaded"
 msgstr "Не удалось загрузить этот список"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "Этот логотип весит {size}. Логотип команды может весить не больше {max}."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "Этот логотип слишком большой."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "Этот логотип слишком большой. Логотип команды может весить не больше {size}."
+
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
 msgstr "Это сообщение уже закреплено."
@@ -18142,9 +18639,17 @@ msgstr "Данные этого модуля будут удалены {0}."
 msgid "This morning"
 msgstr "Сегодня утром"
 
+#: src/auth/teamErrors.ts
+msgid "This name or tag can't be used. Choose another one."
+msgstr "Это название или тег нельзя использовать. Выберите другое."
+
 #: src/auth/errorText.ts
 msgid "This needs a Level {level} server. Wings on the website unlock it; everything saved stays as it is."
 msgstr "Для этого нужен сервер {level}-го уровня. Крылья на сайте открывают его; всё сохранённое останется как есть."
+
+#: src/auth/teamErrors.ts
+msgid "This needs the captain's Feather."
+msgstr "Для этого капитану нужен Feather."
 
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -18167,6 +18672,10 @@ msgstr "Этот человек сейчас не может получать в
 msgid "This person is no longer in the server."
 msgstr "Этого человека больше нет на сервере."
 
+#: src/auth/teamErrors.ts
+msgid "This person isn't in the team."
+msgstr "Этот человек не состоит в команде."
+
 #: src/auth/errorText.ts
 msgid "This person's privacy settings don't let you add them to group chats."
 msgstr "Настройки приватности этого человека не позволяют добавлять его в групповые чаты."
@@ -18182,6 +18691,14 @@ msgstr "Настройки приватности этого человека н
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "Не удалось открыть этот профиль. Возможно, аккаунта больше нет."
+
+#: src/auth/teamErrors.ts
+msgid "This request has expired."
+msgstr "Срок действия запроса истёк."
+
+#: src/auth/teamErrors.ts
+msgid "This request was already answered."
+msgstr "На этот запрос уже ответили."
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -18339,6 +18856,22 @@ msgstr "Этот аккаунт Steam или данные об играх скр
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "этот тег"
+
+#: src/auth/teamErrors.ts
+msgid "This team is full: it has {max} members."
+msgstr "Команда заполнена: в ней {max} участников."
+
+#: src/auth/teamErrors.ts
+msgid "This team is full."
+msgstr "Команда заполнена."
+
+#: src/auth/teamErrors.ts
+msgid "This team isn't looking for players right now."
+msgstr "Сейчас эта команда не набирает игроков."
+
+#: src/auth/teamErrors.ts
+msgid "This team said no recently. Try again later."
+msgstr "Эта команда недавно отказала. Попробуйте позже."
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This template has no channels or roles to copy."
@@ -18677,8 +19210,17 @@ msgid "Topic"
 msgstr "Тема"
 
 #: src/ui/events/EventEditor.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Tournament"
 msgstr "Турнир"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournament wins"
+msgstr "Победы в турнирах"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournaments"
+msgstr "Турниры"
 
 #: src/auth/errorText.ts
 msgid "Tournaments are off in this server. Someone with Manage server can turn them on in Server settings."
@@ -18715,6 +19257,10 @@ msgstr "Рассортировано"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Tries Zrzur features before everyone else."
 msgstr "Пробует функции Zrzur раньше всех."
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Trophies"
+msgstr "Трофеи"
 
 #: src/ui/designs/packLabels.ts
 msgid "Tropical Leaves"
@@ -18754,6 +19300,9 @@ msgstr "Попробуйте другое слово или откройте к�
 #: src/ui/settings/server/Tickets.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
 #: src/voice/ui/CallHero.tsx
@@ -18859,6 +19408,14 @@ msgstr "Тип"
 #: src/ui/settings/server/Overview.tsx
 msgid "Type a name"
 msgstr "Введите имя"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Type the team's name to confirm"
+msgstr "Введите название команды для подтверждения"
+
+#: src/auth/teamErrors.ts
+msgid "Type the team's name to confirm."
+msgstr "Введите название команды для подтверждения."
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Type words, or choose filters with the button beside the field."
@@ -19075,6 +19632,22 @@ msgstr "Нежелательный сексуальный контент или 
 msgid "Up late, {name}?"
 msgstr "Не спится, {name}?"
 
+#. placeholder {0}: LIMITS.games
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} games."
+msgstr "До {0} игр."
+
+#. placeholder {0}: PLUS.members
+#. placeholder {1}: PLUS.cocaptains
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "До {0} участников и {1} сокапитанов с Feather"
+
+#. placeholder {0}: PLUS.questions
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "До {0} вопросов с Feather"
+
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
 msgstr "До {BULK_DELETE_MAX} сообщений за раз."
@@ -19166,6 +19739,10 @@ msgstr "Загрузить картинку"
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
 msgstr "Загрузите свою картинку; она обрежется до 16:9. Если её нет, есть готовые обложки."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload banner"
+msgstr "Загрузить баннер"
+
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload emoji"
 msgstr "Загрузить эмодзи"
@@ -19175,6 +19752,10 @@ msgstr "Загрузить эмодзи"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "Upload files"
 msgstr "Загружать файлы"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload logo"
+msgstr "Загрузить логотип"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload one above to get started."
@@ -19676,6 +20257,12 @@ msgstr "Ожидание после отказа (дни)"
 msgid "Waiting"
 msgstr "Ожидание"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "Ожидает"
+
 #: src/ui/applications/FormEditor.tsx
 msgid "Waiting applications at most"
 msgstr "Максимум заявок в ожидании"
@@ -20156,6 +20743,10 @@ msgstr "Что у вас общего"
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
 msgstr "То, во что вы играете или что публикуете там, может говорить о ваших убеждениях, здоровье или сексуальной ориентации."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "Во что вы играете, когда и кого ищете."
+
 #: src/ui/notices/ChangelogSheet.tsx
 msgid "What's new"
 msgstr "Что нового"
@@ -20499,6 +21090,8 @@ msgstr "Если лимит один, повторное открытие вед
 
 #: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Withdraw"
 msgstr "Отозвать"
 
@@ -20746,6 +21339,11 @@ msgstr "У вас тайм-аут. Самое время сделать пере
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."
 msgstr "Вы попросили нас удалить этот аккаунт. Сохраните его, и всё останется как было."
 
+#. placeholder {0}: FREE.teamsPerUser
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "Вы станете капитаном. Человек может состоять не более чем в {0} командах."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "Вы также можете обратиться в выбранный вами сертифицированный орган по внесудебному урегулированию споров (статья 21 Закона о цифровых услугах). Это не влияет на ваше право обратиться в суд."
@@ -20775,6 +21373,10 @@ msgstr "Подать заявку по этой форме снова можно
 #: src/ui/settings/user/MyData.tsx
 msgid "You can ask again in {h} h {m} min."
 msgstr "Повторить запрос можно через {h} ч {m} мин."
+
+#: src/auth/teamErrors.ts
+msgid "You can be in up to {max} teams."
+msgstr "Вы можете состоять не более чем в {max} командах."
 
 #: src/voice/ui/text.ts
 msgid "You can call once they accept your message."
@@ -21170,6 +21772,10 @@ msgstr "Вы присоединитесь, как только модерато�
 msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "Вы вступите на сервер, как только администрация вас одобрит."
 
+#: src/auth/teamErrors.ts
+msgid "You're already in this team."
+msgstr "Вы уже в этой команде."
+
 #: src/auth/errorText.ts
 msgid "You're already part of this group."
 msgstr "Вы уже в этой группе."
@@ -21177,6 +21783,14 @@ msgstr "Вы уже в этой группе."
 #: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "Вы уже на этом сервере."
+
+#: src/auth/teamErrors.ts
+msgid "You're in as many teams as you can be."
+msgstr "Вы уже состоите в максимальном числе команд."
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "Вы пока не в команде. Создайте свою или найдите ту, что набирает игроков."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "You're not in any servers yet"
@@ -21608,6 +22222,11 @@ msgstr "Ваше имя, игры и достижения в Steam."
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Your stickers"
 msgstr "Ваши стикеры"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "Ваши команды"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."

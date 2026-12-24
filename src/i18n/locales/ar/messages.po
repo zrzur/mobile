@@ -291,6 +291,12 @@ msgstr "{0} أعضاء"
 msgid "{0} months"
 msgstr "{0} أشهر"
 
+#. placeholder {0}: teams.length
+#. placeholder {1}: FREE.teamsPerUser
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "{0} of {1}"
+msgstr "{0} من {1}"
+
 #. placeholder {0}: number(game.achievements_unlocked ?? 0)
 #. placeholder {0}: number(item.achievements_unlocked ?? 0)
 #. placeholder {1}: number(game.achievements_total ?? 0)
@@ -317,6 +323,11 @@ msgstr "تم اختيار {0} من {1}"
 #: src/ui/inbox/RemindersScreen.tsx
 msgid "{0} of {1} waiting."
 msgstr "{0} من {1} بالانتظار."
+
+#. placeholder {0}: members.length
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "{0} of {cap}"
+msgstr "{0} من {cap}"
 
 #. placeholder {0}: String(count)
 #. placeholder {0}: String(room.count)
@@ -399,6 +410,11 @@ msgstr "{count, plural, zero {# قواعد} one {قاعدة واحدة} two {ق�
 #: src/app/(app)/channel/[id].tsx
 msgid "{count, plural, one {# selected} other {# selected}}"
 msgstr "{count, plural, one {محدد واحد} two {محددان} few {# محددة} many {# محدداً} other {# محدد}}"
+
+#. placeholder {0}: memberCap(team)
+#: src/ui/teams/TeamScreen.tsx
+msgid "{count} of {0} members"
+msgstr "{count} من {0} أعضاء"
 
 #: src/chat/JumpToPresent.tsx
 #: src/ui/app/ConversationList.tsx
@@ -1121,6 +1137,23 @@ msgstr "صورة مربعة، ثم اسم بأحرف لاتينية صغيرة �
 msgid "A staff thread and direct messages"
 msgstr "موضوع للفريق ورسائل خاصة"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A still picture."
+msgstr "صورة ثابتة."
+
+#: src/ui/teams/labels.ts
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "A tag has 2 to 4 letters (A–Z or Arabic) or digits."
+msgstr "الوسم من 2 إلى 4 أحرف (A–Z أو عربية) أو أرقام."
+
+#: src/ui/teams/labels.ts
+msgid "A team lists at most 5 games."
+msgstr "يذكر الفريق 5 ألعاب كحد أقصى."
+
+#: src/ui/teams/labels.ts
+msgid "A team name has 2 to 32 characters."
+msgstr "اسم الفريق من 2 إلى 32 حرفًا."
+
 #: src/ui/events/EventCard.tsx
 msgid "A text channel"
 msgstr "قناة نصية"
@@ -1200,6 +1233,11 @@ msgstr "نبذة"
 msgid "About me"
 msgstr "نبذة عني"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "About the team"
+msgstr "عن الفريق"
+
 #: src/ui/discover/BotDetail.tsx
 #: src/ui/profile/BotSections.tsx
 msgid "About this bot"
@@ -1235,6 +1273,7 @@ msgstr "لون التمييز"
 #: src/app/(app)/notifications.tsx
 #: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Accept"
 msgstr "قبول"
@@ -1412,6 +1451,7 @@ msgstr "إعلان"
 #: src/app/(app)/new-group.tsx
 #: src/chat/Composer.tsx
 #: src/ui/settings/server/Soundboard.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add"
 msgstr "إضافة"
 
@@ -1454,6 +1494,10 @@ msgstr "أضف ملفاً إلى «{label}»."
 msgid "Add a friend"
 msgstr "إضافة صديق"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Add a game"
+msgstr "أضف لعبة"
+
 #: src/ui/events/EventEditor.tsx
 msgid "Add a helper"
 msgstr "أضف مساعدًا"
@@ -1481,6 +1525,7 @@ msgstr "أضف صورة شخصية"
 
 #: src/ui/applications/FormEditor.tsx
 #: src/ui/settings/server/LobbyDesign.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Add a question"
 msgstr "إضافة سؤال"
 
@@ -1905,6 +1950,11 @@ msgstr "كل ما سبق، و10 دقائق في هذا السيرفر."
 msgid "All permissions are in place"
 msgstr "الصلاحيات كلها متوفرة"
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "All regions"
+msgstr "كل المناطق"
+
 #: src/ui/settings/server/Members.tsx
 msgid "All roles"
 msgstr "كل الأدوار"
@@ -2114,6 +2164,10 @@ msgstr "منصة أخرى"
 msgid "Another reason, written below."
 msgstr "سبب آخر، مكتوب أدناه."
 
+#: src/auth/teamErrors.ts
+msgid "Another team already has this name or tag."
+msgstr "يستخدم فريق آخر هذا الاسم أو الوسم."
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Answer"
 msgstr "الجواب"
@@ -2173,6 +2227,15 @@ msgstr "أجوبة عمّا يسأل عنه الأعضاء الجدد أكثر �
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Anti-spam, anti-raid or account-security measures are missing."
 msgstr "تنقص إجراءات الحماية من السبام والغارات أو إجراءات أمان الحسابات."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Any language"
+msgstr "أي لغة"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Any region"
+msgstr "أي منطقة"
 
 #: src/chat/DeleteRecentSheet.tsx
 msgid "Anyone"
@@ -2267,12 +2330,17 @@ msgstr "المظهر"
 msgid "Application"
 msgstr "تطبيق"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Application sent"
+msgstr "أُرسل الطلب"
+
 #: src/ui/applications/ApplySheet.tsx
 msgid "Application sent. You'll hear back here."
 msgstr "أُرسل الطلب. ستصلك الإجابة هنا."
 
 #: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/settings/server/Applications.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Applications"
 msgstr "الطلبات"
 
@@ -2289,6 +2357,10 @@ msgstr "الطلبات غير متاحة على خادم زرزور هذا."
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "Applications are off in this server."
 msgstr "الطلبات معطّلة في هذا السيرفر."
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Applications sent"
+msgstr "الطلبات المرسلة"
 
 #: src/ui/applications/ApplicationsScreen.tsx
 #: src/ui/applications/ApplyHost.tsx
@@ -2313,6 +2385,15 @@ msgstr "التقديم من جديد ابتداءً من {0}"
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Apply for {0}"
 msgstr "التقديم على {0}"
+
+#. placeholder {0}: team.name
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to {0}"
+msgstr "قدّم طلبًا للانضمام إلى {0}"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Apply to join"
+msgstr "اطلب الانضمام"
 
 #: src/voice/ui/ParticipantSheet.tsx
 msgid "Applying…"
@@ -2474,6 +2555,10 @@ msgstr "اطلب الكلمة"
 #: src/ui/settings/server/Joining.tsx
 msgid "Asked {when}"
 msgstr "طُلب {when}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Asked when someone applies."
+msgstr "تُطرح عند تقديم أي طلب انضمام."
 
 #: src/chat/interactions/CommandBar.tsx
 #: src/chat/interactions/CommandForm.tsx
@@ -2748,6 +2833,10 @@ msgstr "لا يستطيع المحظورون الانضمام مجددًا حت�
 msgid "Banner"
 msgstr "البانر"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Banner and tag colour with Feather"
+msgstr "اللافتة ولون الوسم مع ريشة"
+
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Banner height"
 msgstr "ارتفاع البانر"
@@ -2797,6 +2886,10 @@ msgstr "تحت العتبة يسمع الآخرون صمتًا."
 #: src/ui/settings/user/ServerTagSetting.tsx
 msgid "Beside your name everywhere."
 msgstr "بجانب اسمك في كل مكان."
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Beside your name:"
+msgstr "بجانب اسمك:"
 
 #: src/ui/app/Rail.tsx
 #: src/ui/settings/UserSettingsList.tsx
@@ -3299,6 +3392,7 @@ msgstr "تعذّر تسجيل الدخول"
 #: src/ui/settings/user/Sessions.tsx
 #: src/ui/settings/user/Support.tsx
 #: src/ui/shield/MessageRequestBar.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/OfficialBanner.tsx
 #: src/ui/threads/StartThreadSheet.tsx
 #: src/voice/ui/CallPill.tsx
@@ -3319,6 +3413,10 @@ msgstr "إلغاء الفعالية"
 #: src/ui/profile/UserMenu.tsx
 msgid "Cancel friend request"
 msgstr "إلغاء طلب الصداقة"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Cancel invite"
+msgstr "إلغاء الدعوة"
 
 #: src/ui/events/EventScreen.tsx
 msgid "Cancel or delete"
@@ -3390,6 +3488,11 @@ msgstr "لا يمكن تعديل هذه الرسالة."
 msgid "Capricorn"
 msgstr "الجدي"
 
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Captain"
+msgstr "القائد"
+
 #: src/ui/designs/packLabels.ts
 msgid "Caravan"
 msgstr "القافلة"
@@ -3454,6 +3557,10 @@ msgstr "اسم الفئة"
 #: src/ui/settings/server/Channels.tsx
 msgid "Category settings"
 msgstr "إعدادات الفئة"
+
+#: src/ui/teams/labels.ts
+msgid "Champion"
+msgstr "البطل"
 
 #: src/ui/settings/channel/ChannelOverview.tsx
 #: src/ui/settings/user/Account.tsx
@@ -4179,6 +4286,15 @@ msgstr "سمّاعات بيضاء"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Clouds"
 msgstr "غيوم"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Co-captain"
+msgstr "نائب القائد"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Co-captains: {coCount} of {coCap}."
+msgstr "نواب القائد: {coCount} من {coCap}."
 
 #: src/ui/designs/packLabels.ts
 msgid "Coast Cruise"
@@ -4908,6 +5024,11 @@ msgstr "إنشاء فئة جديدة"
 msgid "Create a new group"
 msgstr "إنشاء مجموعة جديدة"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create a team"
+msgstr "أنشئ فريقًا"
+
 #: src/app/(auth)/signup.tsx
 #: src/ui/auth/AuthPage.tsx
 msgid "Create account"
@@ -4985,6 +5106,10 @@ msgstr "إنشاء دور"
 #: src/ui/settings/permissions.ts
 msgid "Create server emoji"
 msgstr "إنشاء إيموجي للسيرفر"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Create team"
+msgstr "إنشاء الفريق"
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
@@ -5219,6 +5344,8 @@ msgstr "صدر القرار في {0}"
 #: src/app/(app)/notifications.tsx
 #: src/app/confirm-change/[token].tsx
 #: src/ui/settings/user/Account.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/voice/ui/CallOverlay.tsx
 msgid "Decline"
 msgstr "رفض"
@@ -5261,6 +5388,10 @@ msgstr "افتراضي"
 #: src/ui/settings/PermissionEditor.tsx
 msgid "Default (inherit)"
 msgstr "افتراضي (موروث)"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Default colour"
+msgstr "اللون الافتراضي"
 
 #: src/ui/settings/user/Profile.tsx
 msgid "Default font"
@@ -5526,6 +5657,7 @@ msgstr "صف جدول بثك في 500 حرف على الأكثر."
 #: src/ui/settings/server/AuditLog.tsx
 #: src/ui/settings/server/Overview.tsx
 #: src/ui/settings/server/WelcomeQuestions.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Description"
 msgstr "الوصف"
 
@@ -5683,6 +5815,14 @@ msgstr "تعطيل"
 msgid "Disable account"
 msgstr "تعطيل الحساب"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband"
+msgstr "حلّ الفريق"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Disband the team"
+msgstr "حلّ الفريق"
+
 #: src/ui/kit/leaveGuard.ts
 #: src/ui/settings/server/Joining.tsx
 msgid "Discard"
@@ -5823,6 +5963,10 @@ msgstr "ليس لديك حساب؟"
 msgid "Don't notify others that you've left"
 msgstr "عدم إعلام الآخرين بمغادرتك"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Don't show a tag"
+msgstr "لا تُظهر وسمًا"
+
 #: src/app/(app)/qr-sign-in/approve.tsx
 #: src/chat/interactions/SelectSheet.tsx
 #: src/ui/onboarding/InterestsSheet.tsx
@@ -5915,6 +6059,11 @@ msgstr "المدة"
 msgid "Duration: {label}"
 msgstr "المدة: {label}"
 
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. EA SPORTS FC, Valorant, Chess"
+msgstr "مثلًا: EA SPORTS FC أو Valorant أو الشطرنج"
+
 #: src/ui/settings/user/Profile.tsx
 msgid "e.g. she/her, they/them"
 msgstr "مثلًا: هي، هو"
@@ -5923,6 +6072,10 @@ msgstr "مثلًا: هي، هو"
 #: src/ui/settings/user/profile-identity.tsx
 msgid "e.g. they/them"
 msgstr "مثلًا: هي، هو"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "e.g. We play weekday evenings and need a goalkeeper."
+msgstr "مثلًا: نلعب مساء أيام الأسبوع ونحتاج إلى حارس مرمى."
 
 #: src/ui/settings/server/Overview.tsx
 msgid "Each member can still choose their own setting."
@@ -6055,6 +6208,11 @@ msgstr "عدّل القاعدة"
 msgid "Edit status"
 msgstr "تعديل الحالة"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Edit team"
+msgstr "تعديل الفريق"
+
 #: src/ui/settings/permissions.ts
 msgid "Edit the server's information and settings"
 msgstr "تعديل معلومات السيرفر وإعداداته"
@@ -6113,6 +6271,11 @@ msgstr "التأثيرات"
 #: src/ui/settings/programs/useProgramText.ts
 msgid "Effort: the works show little real effort, for example repetitive content made to collect views."
 msgstr "الجهد: لا تُظهر الأعمال جهدًا حقيقيًا، مثل محتوى متكرر لجمع المشاهدات."
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Egypt"
+msgstr "مصر"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Eight Years on Zrzur"
@@ -6622,6 +6785,10 @@ msgstr "المفضلة"
 msgid "Feathers"
 msgstr "ريش"
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Featured"
+msgstr "مختارات"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Features"
 msgstr "الميزات"
@@ -6758,6 +6925,10 @@ msgstr "ابحث عن عضو"
 #: src/voice/ui/RoomControlsSheet.tsx
 msgid "Find a member of this server"
 msgstr "ابحث عن عضو في هذا السيرفر"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Find a team"
+msgstr "ابحث عن فريق"
 
 #: src/ui/app/Rail.tsx
 msgid "Find new servers to join"
@@ -7232,6 +7403,7 @@ msgstr "Gamertag"
 #: src/ui/discover/labels.ts
 #: src/ui/profile/ProfileSections.tsx
 #: src/ui/settings/user/Profile.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Games"
 msgstr "ألعاب"
 
@@ -7622,6 +7794,11 @@ msgstr "مجموعات الأعضاء وما يحق لهم فعله."
 #: src/ui/settings/UserSettingsList.tsx
 msgid "Guidelines"
 msgstr "المبادئ التوجيهية"
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Gulf"
+msgstr "الخليج"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Hacking"
@@ -8258,6 +8435,7 @@ msgstr "الدعوات إلى الفعاليات"
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/server/ServerSheet.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Invite"
 msgstr "دعوة"
 
@@ -8292,9 +8470,18 @@ msgstr "دعوة أشخاص"
 msgid "Invite people button"
 msgstr "زر دعوة الأشخاص"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invite players"
+msgstr "ادعُ لاعبين"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Invited"
 msgstr "مدعو"
+
+#. placeholder {0}: nameOf(r.by)
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Invited by {0}"
+msgstr "دعاك {0}"
 
 #: src/ui/events/EventCard.tsx
 #: src/ui/events/EventEditor.tsx
@@ -8320,6 +8507,10 @@ msgstr "الدعوات متوقفة لمدة ساعة."
 #: src/ui/settings/server/Members.tsx
 msgid "Invites couldn't be loaded"
 msgstr "تعذّر تحميل الدعوات"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Invites sent"
+msgstr "الدعوات المرسلة"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Involves a minor"
@@ -8420,6 +8611,8 @@ msgid "Jasmine Ring"
 msgstr "طوق الياسمين"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Join"
 msgstr "انضمام"
 
@@ -8448,6 +8641,10 @@ msgstr "الانضمام إلى المكالمة"
 #: src/voice/ui/Lobby.tsx
 msgid "Join muted"
 msgstr "انضم مكتوم الصوت"
+
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Join or create a team to show its tag."
+msgstr "انضم إلى فريق أو أنشئ فريقًا لإظهار وسمه."
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Join requests"
@@ -8691,6 +8888,8 @@ msgstr "اللغة والوقت ومن يُعد من الفريق."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Languages"
 msgstr "لغات"
 
@@ -8713,6 +8912,10 @@ msgstr "فوانيس"
 #: src/ui/settings/user/SaveData.tsx
 msgid "Large pictures wait for a tap. Small ones load as usual."
 msgstr "الصور الكبيرة تنتظر ضغطة منك. الصور الصغيرة تُحمَّل كالمعتاد."
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Larger logos with Feather"
+msgstr "شعارات أكبر مع ريشة"
 
 #: src/ui/designs/packLabels.ts
 msgid "Laser Run"
@@ -8794,6 +8997,10 @@ msgstr "مغادرة المجموعة"
 msgid "Leave server"
 msgstr "مغادرة السيرفر"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Leave team"
+msgstr "مغادرة الفريق"
+
 #: src/ui/settings/user/profile-badges.tsx
 msgid "Leave the beta"
 msgstr "غادر البرنامج التجريبي"
@@ -8863,6 +9070,11 @@ msgstr "يتيح للبوت تغيير السيرفر أو إزالة الأشخ
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Letters, numbers and single hyphens. 3–32 characters."
 msgstr "أحرف وأرقام وشرطات مفردة، من 3 إلى 32 حرفًا."
+
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Levant"
+msgstr "بلاد الشام"
 
 #: src/ui/settings/server/Joining.tsx
 msgid "Level"
@@ -9101,6 +9313,7 @@ msgid "Load file ({0})"
 msgstr "تحميل الملف ({0})"
 
 #: src/app/(app)/discover.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Load more"
 msgstr "عرض المزيد"
 
@@ -9186,6 +9399,7 @@ msgstr "يؤدي التحميل إلى الاتصال بـ {0}. يتلقّى {0}
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/controls.tsx
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/DiscoverTeams.tsx
 msgid "Loading…"
 msgstr "جارٍ التحميل…"
 
@@ -9352,6 +9566,11 @@ msgstr "أنشأها أشخاص"
 msgid "Made for the late shift."
 msgstr "صُنعت للسهرات الطويلة."
 
+#: src/ui/teams/labels.ts
+msgctxt "team region"
+msgid "Maghreb"
+msgstr "المغرب العربي"
+
 #: src/ui/designs/packLabels.ts
 msgid "Magma Flow"
 msgstr "نهر الحمم"
@@ -9406,13 +9625,31 @@ msgstr "أنشئ رابط مشاركة"
 msgid "Make all follow"
 msgstr "اجعل الكل يتبع"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Make captain"
+msgstr "اجعله القائد"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make co-captain"
+msgstr "تعيينه نائبًا للقائد"
+
 #: src/ui/invite/CreateServer.tsx
 msgid "Make it yours"
 msgstr "اجعله سيرفرك"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team role"
+msgid "Make member"
+msgstr "إرجاعه عضوًا"
+
 #: src/ui/settings/server/Webhooks.tsx
 msgid "Make new address"
 msgstr "إنشاء عنوان جديد"
+
+#: src/auth/teamErrors.ts
+msgid "Make someone else captain before you leave."
+msgstr "اجعل شخصًا آخر القائد قبل أن تغادر."
 
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Make the lobby yours. Everything here shows in the lobby after saving."
@@ -9522,6 +9759,10 @@ msgstr "إدارة الملصقات"
 msgid "Manage subscription"
 msgstr "إدارة الاشتراك"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Manage team"
+msgstr "إدارة الفريق"
+
 #: src/ui/discover/labels.ts
 #: src/ui/settings/permissions.ts
 #: src/ui/settings/user/oauthScopes.ts
@@ -9598,6 +9839,14 @@ msgstr "لوحة أسطوري"
 msgid "Master Rank"
 msgstr "رتبة أسطوري"
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches lost"
+msgstr "المباريات الخاسرة"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Matches won"
+msgstr "المباريات الرابحة"
+
 #: src/ui/settings/channel/ChannelOverview.tsx
 msgid "Mature channels are paused: nobody can open mature content until Zrzur offers an age check."
 msgstr "القنوات المخصصة للبالغين متوقفة مؤقتاً: لا يمكن لأحد فتح المحتوى المخصص للبالغين حتى يوفّر زرزور التحقق من العمر."
@@ -9652,6 +9901,11 @@ msgstr "لحن"
 #: src/ui/settings/server/Overview.tsx
 msgid "Member"
 msgstr "العضو"
+
+#: src/ui/teams/labels.ts
+msgctxt "team role"
+msgid "Member"
+msgstr "عضو"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Member actions"
@@ -9723,6 +9977,8 @@ msgstr "عضو منذ {0}"
 #: src/ui/settings/server/Members.tsx
 #: src/ui/settings/server/OverviewExtras.tsx
 #: src/ui/settings/serverSections.ts
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Members"
 msgstr "الأعضاء"
 
@@ -9902,6 +10158,11 @@ msgstr "القوائم واللوحات التي تنفتح من أسفل الش
 #: src/ui/settings/user/Feedback.tsx
 msgid "Message"
 msgstr "مراسلة"
+
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Message (optional)"
+msgstr "رسالة (اختياري)"
 
 #. placeholder {0}: fields.name
 #. placeholder {0}: head ? head.name : ""
@@ -10380,6 +10641,11 @@ msgstr "حُلّت مشكلتي"
 msgid "My reports"
 msgstr "بلاغاتي"
 
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "My teams"
+msgstr "فرقي"
+
 #: src/ui/designs/labels.ts
 #: src/ui/server/CreateSheets.tsx
 #: src/ui/server/RailFolders.tsx
@@ -10396,6 +10662,10 @@ msgstr "الاسم"
 #: src/ui/settings/server/Members.tsx
 msgid "Name A–Z"
 msgstr "الاسم أ–ي"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Name and tag"
+msgstr "الاسم والوسم"
 
 #: src/ui/events/EventShare.tsx
 msgid "Name in the link"
@@ -10731,6 +11001,10 @@ msgstr "لا إجابة"
 msgid "No answers."
 msgstr "لا توجد إجابات."
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No applications are waiting."
+msgstr "لا توجد طلبات انضمام بانتظار الرد."
+
 #: src/ui/applications/ApplicationsScreen.tsx
 msgid "No applications here"
 msgstr "لا توجد طلبات هنا"
@@ -10894,6 +11168,10 @@ msgstr "لم يُعثر على صور GIF"
 msgid "No history is kept"
 msgstr "لا يُحفظ أي سجل"
 
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No invites are waiting."
+msgstr "لا توجد دعوات بانتظار الرد."
+
 #: src/ui/settings/user/Language.tsx
 msgid "No language matches “{query}”."
 msgstr "لا توجد لغة تطابق “{query}”."
@@ -10956,6 +11234,10 @@ msgstr "لا يوجد عضو مطابق"
 msgid "No members found."
 msgstr "لم يُعثر على أعضاء."
 
+#: src/ui/teams/TeamScreen.tsx
+msgid "No members yet."
+msgstr "لا يوجد أعضاء بعد."
+
 #: src/ui/search/MessageSearch.tsx
 msgid "No messages in this channel match your search."
 msgstr "لا توجد رسائل في هذه القناة تطابق بحثك."
@@ -10975,6 +11257,10 @@ msgstr "لا رسائل بعد"
 #: src/ui/settings/user/Profile.tsx
 msgid "No nameplates match your search."
 msgstr "لا توجد لوحات أسماء تطابق بحثك."
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "No one found. Only people you share a server or a chat with can be found here."
+msgstr "لم يُعثر على أحد. لا يظهر هنا إلا من تشاركه سيرفرًا أو محادثة."
 
 #: src/ui/settings/server/Bans.tsx
 msgid "No one is banned"
@@ -11120,6 +11406,14 @@ msgstr "لا اقتراحات مطابقة. ما زال بإمكانك كتاب�
 msgid "No tags yet."
 msgstr "لا توجد وسوم بعد."
 
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team is recruiting right now."
+msgstr "لا يوجد فريق يبحث عن لاعبين حاليًا."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "No team matches these filters."
+msgstr "لا يوجد فريق يطابق هذه المرشحات."
+
 #: src/ui/threads/ThreadsList.tsx
 msgid "No threads yet"
 msgstr "لا خيوط بعد"
@@ -11127,6 +11421,10 @@ msgstr "لا خيوط بعد"
 #: src/voice/ui/StagePanel.tsx
 msgid "No topic yet"
 msgstr "لا يوجد موضوع بعد"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "No trophies yet."
+msgstr "لا توجد ألقاب بعد."
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/settings/user/Feedback.tsx
@@ -11323,6 +11621,10 @@ msgstr "ملاحظة"
 #: src/ui/settings/channel/CategorySettings.tsx
 msgid "Note (optional)"
 msgstr "ملاحظة (اختيارية)"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Note for players (optional)"
+msgstr "ملاحظة للاعبين (اختياري)"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Note from {giverName}"
@@ -11780,6 +12082,15 @@ msgstr "هذا الخيار متاح لأشخاص محددين فقط."
 msgid "Only some roles see it"
 msgstr "تراها أدوار محددة فقط"
 
+#: src/auth/teamErrors.ts
+msgid "Only the captain can do this."
+msgstr "لا يستطيع ذلك إلا القائد."
+
+#: src/auth/teamErrors.ts
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Only the captain or a co-captain can do this."
+msgstr "لا يستطيع ذلك إلا القائد أو نائبه."
+
 #: src/ui/search/MessageSearch.tsx
 msgid "Only the first 64 characters are searched."
 msgstr "يُبحث في أول 64 حرفًا فقط."
@@ -11966,6 +12277,10 @@ msgstr "مفتوح لمدة"
 #: src/chat/rich/PollCreateSheet.tsx
 msgid "Open for {0}"
 msgstr "مفتوح لمدة {0}"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Open for applications"
+msgstr "مفتوح لطلبات الانضمام"
 
 #: src/chat/rich/Embed.tsx
 msgid "Open image"
@@ -12660,6 +12975,10 @@ msgstr "اختر ما يشبه سيرفرك، وستُفعّل الوحدات ا
 msgid "Picnic Ring"
 msgstr "حلقة النزهة"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Pictures"
+msgstr "صور"
+
 #: src/ui/search/FindsList.tsx
 msgid "Pictures and videos sent in this channel show here."
 msgstr "تظهر هنا الصور والفيديوهات المرسلة في هذه القناة."
@@ -12798,6 +13117,10 @@ msgstr "وادي البكسل"
 #: src/ui/settings/user/Feather.tsx
 msgid "Place"
 msgstr "وضع"
+
+#: src/ui/teams/labels.ts
+msgid "Place {place}"
+msgstr "المركز {place}"
 
 #: src/ui/events/EventsScreen.tsx
 msgid "Plan a game night, a tournament or a meetup. Members answer once and keep their place."
@@ -13010,9 +13333,19 @@ msgstr "صلاحية قوية: امنحها فقط لمن تثق به."
 msgid "Presets"
 msgstr "القوالب"
 
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Press again to confirm"
+msgstr "اضغط مرة أخرى للتأكيد"
+
 #: src/ui/settings/server/OverviewExtras.tsx
 msgid "Press again to remove"
 msgstr "اضغط مرة أخرى للإزالة"
+
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Press again: {0} becomes captain"
+msgstr "اضغط مرة أخرى ليصبح {0} القائد"
 
 #: src/ui/profile/ReportFlow.tsx
 msgid "Pretending to be you, someone else or Zrzur"
@@ -13276,8 +13609,11 @@ msgstr "إطار المغامرة"
 msgid "Question"
 msgstr "السؤال"
 
+#. placeholder {0}: i + 1
 #. placeholder {0}: index + 1
 #: src/ui/applications/FormEditor.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Question {0}"
 msgstr "السؤال {0}"
 
@@ -13299,6 +13635,7 @@ msgid "Question {n} needs its words."
 msgstr "السؤال {n} يحتاج إلى نص."
 
 #: src/ui/settings/user/Feedback.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Questions"
 msgstr "للاستفسار"
 
@@ -13467,6 +13804,7 @@ msgstr "السبب"
 #: src/ui/profile/UserMenu.tsx
 #: src/ui/settings/server/Apps.tsx
 #: src/ui/settings/server/Members.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Reason (optional)"
 msgstr "السبب (اختياري)"
 
@@ -13512,6 +13850,11 @@ msgstr "جارٍ إعادة الاتصال…"
 msgid "Record"
 msgstr "سجّل"
 
+#: src/ui/teams/TeamScreen.tsx
+msgctxt "team record"
+msgid "Record"
+msgstr "السجل"
+
 #: src/chat/rich/VoiceRecorder.tsx
 msgid "Record a voice message"
 msgstr "سجّل رسالة صوتية"
@@ -13536,6 +13879,15 @@ msgstr "رمز الاسترداد"
 #: src/ui/settings/user/Account.tsx
 msgid "Recovery codes"
 msgstr "رموز الاسترداد"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Recruiting"
+msgstr "يبحث عن لاعبين"
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Recruiting now"
+msgstr "تبحث عن لاعبين الآن"
 
 #: src/ui/gift/GiftLinkCard.tsx
 msgid "Redeem"
@@ -13573,6 +13925,7 @@ msgid "Refresh"
 msgstr "تحديث"
 
 #: src/ui/applications/ApplicationScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Refuse"
 msgstr "رفض"
 
@@ -13585,6 +13938,11 @@ msgstr "أترفض هذا الطلب؟"
 msgctxt "application status"
 msgid "Refused"
 msgstr "مرفوض"
+
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Region"
+msgstr "المنطقة"
 
 #: src/app/(app)/bot/[id].tsx
 #: src/app/(app)/oauth2/authorize.tsx
@@ -13671,6 +14029,7 @@ msgstr "تذكيرات هذه الفعالية"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/profile-identity.tsx
 #: src/ui/settings/user/profile-look.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 msgid "Remove"
 msgstr "إزالة"
 
@@ -13687,6 +14046,7 @@ msgstr "إزالة «{0}»؟"
 #: src/ui/events/EventEditor.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/settings/server/Assistant.tsx
+#: src/ui/teams/TeamManageScreen.tsx
 msgid "Remove {0}"
 msgstr "إزالة {0}"
 
@@ -13841,6 +14201,11 @@ msgstr "إزالة سمة الملف الشخصي"
 #: src/ui/settings/server/WelcomeQuestions.tsx
 msgid "Remove question"
 msgstr "إزالة السؤال"
+
+#. placeholder {0}: i + 1
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Remove question {0}"
+msgstr "إزالة السؤال {0}"
 
 #: src/chat/reactions/WhoReactedSheet.tsx
 msgid "Remove reaction"
@@ -14076,6 +14441,11 @@ msgstr "الإبلاغ عن الرسالة"
 #: src/ui/server/ServerSheet.tsx
 msgid "Report server"
 msgstr "الإبلاغ عن السيرفر"
+
+#: src/ui/profile/ReportFlow.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Report team"
+msgstr "الإبلاغ عن الفريق"
 
 #: src/ui/profile/ReportFlow.tsx
 #: src/ui/profile/UserMenu.tsx
@@ -14363,6 +14733,11 @@ msgstr "الدور الذي يمنحه"
 msgid "Role name"
 msgstr "اسم الدور"
 
+#. placeholder {0}: nameOf(m.user)
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Role of {0}"
+msgstr "دور {0}"
+
 #: src/ui/settings/channel/CategorySettings.tsx
 #: src/ui/settings/channel/ChannelPermissions.tsx
 msgid "Role overrides"
@@ -14564,6 +14939,10 @@ msgstr "يديره فريق زرزور."
 msgid "Rune Circle"
 msgstr "دائرة الرموز"
 
+#: src/ui/teams/labels.ts
+msgid "Runner-up"
+msgstr "الوصيف"
+
 #: src/ui/designs/packLabels.ts
 msgid "Sadu Ring"
 msgstr "حلقة السدو"
@@ -14634,6 +15013,7 @@ msgstr "سارة"
 #: src/ui/settings/user/Account.tsx
 #: src/ui/settings/user/Connections.tsx
 #: src/ui/settings/user/profile-identity.tsx
+#: src/ui/teams/TeamCreateScreen.tsx
 #: src/voice/ui/RoomControlsSheet.tsx
 #: src/voice/ui/StagePanel.tsx
 msgid "Save"
@@ -14794,6 +15174,10 @@ msgstr "قل مرحبًا في #{name}"
 #: src/ui/settings/server/LobbyDesign.tsx
 msgid "Say hi"
 msgstr "قل مرحباً"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Say who you are and what you play."
+msgstr "عرّف بنفسك وبما تلعبه."
 
 #: src/ui/settings/user/AnimationEditor.tsx
 msgid "Scale"
@@ -14994,6 +15378,10 @@ msgstr "ابحث في الأصوات"
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Search stickers"
 msgstr "ابحث في الملصقات"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Search your friends and people you know"
+msgstr "ابحث في أصدقائك ومن تعرفهم"
 
 #: src/ui/settings/server/Members.tsx
 msgid "Search, change roles, time out, kick or ban."
@@ -15764,6 +16152,10 @@ msgstr "عرض النتائج"
 msgid "Show spam requests ({0})"
 msgstr "إظهار الطلبات المزعجة ({0})"
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Show tag"
+msgstr "إظهار الوسم"
+
 #: src/ui/settings/programs/ProgramSheet.tsx
 msgid "Show that the channel is yours"
 msgstr "أثبت أن القناة لك"
@@ -16130,6 +16522,7 @@ msgid "Something went wrong. Try again."
 msgstr "حدث خطأ ما. حاول مرة أخرى."
 
 #: src/auth/errorText.ts
+#: src/auth/teamErrors.ts
 msgid "Something you entered isn't valid. Check it and try again."
 msgstr "بعض ما أدخلته غير صالح. راجعه ثم حاول مجددًا."
 
@@ -16768,6 +17161,14 @@ msgstr "رسائل النظام"
 msgid "Table of Damascus"
 msgstr "سفرة الشام"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag"
+msgstr "الوسم"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Tag colour"
+msgstr "لون الوسم"
+
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "Tag name"
 msgstr "اسم الوسم"
@@ -16861,6 +17262,50 @@ msgstr "موجّهة إليّ أو إلى شخص آخر"
 #: src/ui/settings/user/profile-labels.ts
 msgid "Taurus"
 msgstr "الثور"
+
+#: src/ui/profile/ReportFlow.tsx
+msgid "Team"
+msgstr "الفريق"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team banner"
+msgstr "لافتة الفريق"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Team chat"
+msgstr "محادثة الفريق"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "Team invite"
+msgstr "دعوة إلى فريق"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Team name"
+msgstr "اسم الفريق"
+
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Team tag"
+msgstr "وسم الفريق"
+
+#. placeholder {0}: shown.tag
+#: src/ui/teams/TeamTag.tsx
+msgid "Team tag {0}"
+msgstr "وسم الفريق {0}"
+
+#: src/app/(app)/discover.tsx
+#: src/ui/teams/ProfileTeams.tsx
+#: src/ui/teams/TeamManageScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
+msgid "Teams"
+msgstr "الفرق"
+
+#: src/auth/teamErrors.ts
+msgid "Teams are off at the moment."
+msgstr "الفرق متوقفة حاليًا."
+
+#: src/ui/teams/DiscoverTeams.tsx
+msgid "Teams looking for players. Open one to apply."
+msgstr "فرق تبحث عن لاعبين. افتح أحدها لتقديم طلب."
 
 #: src/ui/discover/labels.ts
 #: src/ui/settings/server/OverviewExtras.tsx
@@ -17190,6 +17635,10 @@ msgstr "يتوقف العنوان الحالي عن العمل فورًا، وك
 #: src/ui/onboarding/AgeGate.tsx
 msgid "The date you entered is under 16"
 msgstr "التاريخ الذي أدخلته يعني أن عمرك أقل من 16 عاماً"
+
+#: src/ui/teams/labels.ts
+msgid "The description is too long."
+msgstr "الوصف طويل جدًا."
 
 #: src/ui/designs/DesignPage.tsx
 msgid "The design and its image are deleted for good. It leaves Designs, and everyone wearing it loses it. This can't be undone; download your copy first if you want to keep it."
@@ -17586,6 +18035,14 @@ msgstr "أقسى الشتائم والألفاظ النابية؛ الألفاظ
 msgid "The tag of one of your servers after your name, in chats, member lists and your profile."
 msgstr "وسم أحد سيرفراتك بعد اسمك، في المحادثات وقوائم الأعضاء وملفك الشخصي."
 
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "The tag of one of your teams beside your name, in chats, member lists and your profile."
+msgstr "وسم أحد فرقك بجانب اسمك في المحادثات وقوائم الأعضاء وملفك الشخصي."
+
+#: src/auth/teamErrors.ts
+msgid "The team chat couldn't be changed."
+msgstr "تعذّر تغيير محادثة الفريق."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team could not confirm that the server officially represents the entity."
 msgstr "لم يتمكن الفريق من التأكد من أن السيرفر يمثّل الجهة رسميًا."
@@ -17610,6 +18067,10 @@ msgstr "وجد الفريق مؤشرات على أعضاء مشتراة أو ن�
 msgid "The team looks at the servers that count: your own never do, and one owner's count at most twice."
 msgstr "يطّلع الفريق على السيرفرات التي تُحسب: سيرفراتك لا تُحسب أبدًا، وسيرفرات المالك الواحد تُحسب مرتين على الأكثر."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "The team shows in \"Recruiting now\" on Discover, and players can apply from its page."
+msgstr "يظهر الفريق في «تبحث عن لاعبين الآن» في «اكتشف»، ويمكن للاعبين التقديم من صفحته."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team took the badge away."
 msgstr "سحب الفريق الشارة."
@@ -17621,6 +18082,10 @@ msgstr "أزال الفريق العلامة."
 #: src/ui/settings/user/profile-badges.tsx
 msgid "The team will let you know when you are in."
 msgstr "سيُعلمك الفريق عند قبولك."
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "The team, its tag and its record are gone for everyone. This can't be undone."
+msgstr "سيُحذف الفريق ووسمه وسجله لدى الجميع. لا يمكن التراجع عن ذلك."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "The team's quality review: originality, effort, consistency, authenticity, safety, honesty, rights"
@@ -17666,6 +18131,10 @@ msgstr "صورته الرئيسية"
 msgid "Theme"
 msgstr "السمة"
 
+#: src/auth/teamErrors.ts
+msgid "There are too many of these."
+msgstr "العدد كبير جدًا."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "There are unresolved serious safety violations."
 msgstr "توجد مخالفات أمان جسيمة لم تُعالج."
@@ -17681,6 +18150,10 @@ msgstr "لا توجد قناة يمكنك فيها إدارة الويب هوك.
 #: src/chat/DeleteRecentSheet.tsx
 msgid "There is nothing to delete: only messages from the last 7 days can be deleted together."
 msgstr "لا يوجد ما يُحذف: لا يمكن حذف الرسائل معًا إلا إذا كانت من آخر 7 أيام."
+
+#: src/auth/teamErrors.ts
+msgid "There's already a request waiting."
+msgstr "هناك طلب بانتظار الرد بالفعل."
 
 #: src/ui/settings/channel/Visibility.tsx
 msgid "These people can't see it, whatever their roles allow."
@@ -17819,6 +18292,10 @@ msgstr "هذا البوت خاص، ولا يستطيع إضافته إلا من 
 #: src/app/(app)/discover/bots/[id].tsx
 msgid "This bot isn't on Discover."
 msgstr "هذا البوت غير موجود في الاستكشاف."
+
+#: src/auth/teamErrors.ts
+msgid "This can't be done right now."
+msgstr "لا يمكن فعل ذلك حاليًا."
 
 #: src/auth/errorText.ts
 msgid "This can't be done right now. Check what you entered and try again."
@@ -17997,6 +18474,10 @@ msgstr "هذه المجموعة كبيرة جدًا، الحد الأقصى {max
 msgid "This has already been sent."
 msgstr "أُرسل هذا بالفعل."
 
+#: src/auth/teamErrors.ts
+msgid "This has characters a team can't use."
+msgstr "يحتوي على أحرف لا يمكن للفريق استخدامها."
+
 #: src/chat/interactions/errorText.ts
 msgid "This has expired."
 msgstr "انتهت صلاحية هذا."
@@ -18070,6 +18551,10 @@ msgstr "هذه بداية محادثتكم."
 msgid "This is the start of your notes."
 msgstr "هذه بداية ملاحظاتك."
 
+#: src/auth/teamErrors.ts
+msgid "This is too long or too short."
+msgstr "هذا طويل جدًا أو قصير جدًا."
+
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This is what will be built"
 msgstr "هذا ما سيُبنى"
@@ -18116,6 +18601,18 @@ msgstr "هذا الرابط لم يعد يعمل"
 msgid "This list couldn't be loaded"
 msgstr "تعذّر تحميل هذه القائمة"
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "This logo is {size}. A team logo can be at most {max}."
+msgstr "حجم هذا الشعار {size}. يمكن أن يكون حجم شعار الفريق {max} على الأكثر."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large."
+msgstr "هذا الشعار كبير جدًا."
+
+#: src/auth/teamErrors.ts
+msgid "This logo is too large. A team logo can be at most {size}."
+msgstr "هذا الشعار كبير جدًا. يمكن أن يكون حجم شعار الفريق {size} على الأكثر."
+
 #: src/auth/errorText.ts
 msgid "This message is already pinned."
 msgstr "هذه الرسالة مثبتة بالفعل."
@@ -18142,9 +18639,17 @@ msgstr "ستُحذف بيانات هذه الوحدة في {0}."
 msgid "This morning"
 msgstr "هذا الصباح"
 
+#: src/auth/teamErrors.ts
+msgid "This name or tag can't be used. Choose another one."
+msgstr "لا يمكن استخدام هذا الاسم أو الوسم. اختر غيره."
+
 #: src/auth/errorText.ts
 msgid "This needs a Level {level} server. Wings on the website unlock it; everything saved stays as it is."
 msgstr "يتطلب هذا سيرفرًا من المستوى {level}. تفتحه الأجنحة عبر الموقع، وكل ما حُفظ يبقى كما هو."
+
+#: src/auth/teamErrors.ts
+msgid "This needs the captain's Feather."
+msgstr "يتطلب هذا اشتراك القائد في ريشة."
 
 #: src/app/(app)/discover/[id].tsx
 #: src/app/(app)/discover/bots/[id].tsx
@@ -18167,6 +18672,10 @@ msgstr "لا يستطيع هذا الشخص استلام رسائلك الآن."
 msgid "This person is no longer in the server."
 msgstr "هذا الشخص لم يعد في السيرفر."
 
+#: src/auth/teamErrors.ts
+msgid "This person isn't in the team."
+msgstr "هذا الشخص ليس في الفريق."
+
 #: src/auth/errorText.ts
 msgid "This person's privacy settings don't let you add them to group chats."
 msgstr "لا تسمح إعدادات الخصوصية لدى هذا الشخص بإضافته إلى المجموعات."
@@ -18182,6 +18691,14 @@ msgstr "إعدادات الخصوصية لدى هذا الشخص لا تسمح �
 #: src/app/(app)/friends.tsx
 msgid "This profile could not be opened. The account may no longer exist."
 msgstr "تعذّر فتح هذا الملف الشخصي. ربما لم يعد الحساب موجودًا."
+
+#: src/auth/teamErrors.ts
+msgid "This request has expired."
+msgstr "انتهت صلاحية هذا الطلب."
+
+#: src/auth/teamErrors.ts
+msgid "This request was already answered."
+msgstr "تم الرد على هذا الطلب بالفعل."
 
 #: src/voice/ui/Lobby.tsx
 msgid "This room is locked. Its owner can let you in."
@@ -18339,6 +18856,22 @@ msgstr "حساب Steam هذا أو تفاصيل ألعابه خاصة. اجعل�
 #: src/ui/settings/channel/ForumTags.tsx
 msgid "this tag"
 msgstr "هذا الوسم"
+
+#: src/auth/teamErrors.ts
+msgid "This team is full: it has {max} members."
+msgstr "هذا الفريق مكتمل: فيه {max} أعضاء."
+
+#: src/auth/teamErrors.ts
+msgid "This team is full."
+msgstr "هذا الفريق مكتمل."
+
+#: src/auth/teamErrors.ts
+msgid "This team isn't looking for players right now."
+msgstr "هذا الفريق لا يبحث عن لاعبين حاليًا."
+
+#: src/auth/teamErrors.ts
+msgid "This team said no recently. Try again later."
+msgstr "رفض هذا الفريق طلبك مؤخرًا. حاول مرة أخرى لاحقًا."
 
 #: src/ui/invite/ServerImportFlow.tsx
 msgid "This template has no channels or roles to copy."
@@ -18677,8 +19210,17 @@ msgid "Topic"
 msgstr "الموضوع"
 
 #: src/ui/events/EventEditor.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Tournament"
 msgstr "بطولة"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournament wins"
+msgstr "البطولات المحرزة"
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Tournaments"
+msgstr "البطولات"
 
 #: src/auth/errorText.ts
 msgid "Tournaments are off in this server. Someone with Manage server can turn them on in Server settings."
@@ -18715,6 +19257,10 @@ msgstr "تم الفرز"
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Tries Zrzur features before everyone else."
 msgstr "يجرّب ميزات زرزور قبل الجميع."
+
+#: src/ui/teams/TeamScreen.tsx
+msgid "Trophies"
+msgstr "الألقاب"
 
 #: src/ui/designs/packLabels.ts
 msgid "Tropical Leaves"
@@ -18754,6 +19300,9 @@ msgstr "جرّب كلمة أخرى أو تصفّح الفئات."
 #: src/ui/settings/server/Tickets.tsx
 #: src/ui/settings/user/Feedback.tsx
 #: src/ui/settings/user/MyData.tsx
+#: src/ui/teams/DiscoverTeams.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 #: src/ui/threads/ThreadScreen.tsx
 #: src/ui/threads/ThreadsList.tsx
 #: src/voice/ui/CallHero.tsx
@@ -18859,6 +19408,14 @@ msgstr "النوع"
 #: src/ui/settings/server/Overview.tsx
 msgid "Type a name"
 msgstr "اكتب اسمًا"
+
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Type the team's name to confirm"
+msgstr "اكتب اسم الفريق للتأكيد"
+
+#: src/auth/teamErrors.ts
+msgid "Type the team's name to confirm."
+msgstr "اكتب اسم الفريق للتأكيد."
 
 #: src/ui/search/MessageSearch.tsx
 msgid "Type words, or choose filters with the button beside the field."
@@ -19075,6 +19632,22 @@ msgstr "محتوى جنسي غير مرغوب فيه، أو أي شيء يتعل
 msgid "Up late, {name}?"
 msgstr "ساهر حتى الآن يا {name}؟"
 
+#. placeholder {0}: LIMITS.games
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} games."
+msgstr "حتى {0} ألعاب."
+
+#. placeholder {0}: PLUS.members
+#. placeholder {1}: PLUS.cocaptains
+#: src/ui/teams/TeamManageScreen.tsx
+msgid "Up to {0} members and {1} co-captains with Feather"
+msgstr "حتى {0} أعضاء و{1} نواب للقائد مع ريشة"
+
+#. placeholder {0}: PLUS.questions
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Up to {0} questions with Feather"
+msgstr "حتى {0} أسئلة مع ريشة"
+
 #: src/app/(app)/channel/[id].tsx
 msgid "Up to {BULK_DELETE_MAX} messages at a time."
 msgstr "حتى {BULK_DELETE_MAX} رسالة في المرة الواحدة."
@@ -19166,6 +19739,10 @@ msgstr "ارفع صورة"
 msgid "Upload a picture of your own; it is cropped to 16:9. The ready covers are there if you have none."
 msgstr "ارفع صورة خاصة بك، وتُقَصّ بنسبة 16:9. والأغلفة الجاهزة متاحة إن لم تكن لديك صورة."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload banner"
+msgstr "رفع لافتة"
+
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload emoji"
 msgstr "رفع إيموجي"
@@ -19175,6 +19752,10 @@ msgstr "رفع إيموجي"
 #: src/ui/settings/user/oauthScopes.ts
 msgid "Upload files"
 msgstr "رفع الملفات"
+
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "Upload logo"
+msgstr "رفع شعار"
 
 #: src/ui/settings/server/Emoji.tsx
 msgid "Upload one above to get started."
@@ -19676,6 +20257,12 @@ msgstr "مدة الانتظار بعد الرفض (بالأيام)"
 msgid "Waiting"
 msgstr "ينتظرون"
 
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamManageScreen.tsx
+msgctxt "team request"
+msgid "Waiting"
+msgstr "بانتظار الرد"
+
 #: src/ui/applications/FormEditor.tsx
 msgid "Waiting applications at most"
 msgstr "الحد الأقصى للطلبات المنتظرة"
@@ -20156,6 +20743,10 @@ msgstr "ما تشتركون فيه"
 msgid "What you play or post there can say something about your beliefs, health or sexuality."
 msgstr "وقد يكشف ما تلعبه أو تنشره هناك شيئًا عن معتقداتك أو صحتك أو ميولك الجنسية."
 
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "What you play, when you play and what you are looking for."
+msgstr "ماذا تلعبون، ومتى تلعبون، وما الذي تبحثون عنه."
+
 #: src/ui/notices/ChangelogSheet.tsx
 msgid "What's new"
 msgstr "ما الجديد"
@@ -20499,6 +21090,8 @@ msgstr "مع واحدة، الفتح مرة أخرى يأخذه إلى تذكر�
 
 #: src/ui/applications/ApplicationScreen.tsx
 #: src/ui/settings/programs/ApplicationsSection.tsx
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamScreen.tsx
 msgid "Withdraw"
 msgstr "سحب"
 
@@ -20746,6 +21339,11 @@ msgstr "أنت موقوف مؤقتًا ولا يمكنك إرسال الرسائ
 msgid "You asked us to delete this account. Keep it, and everything stays as it was."
 msgstr "طلبت منا حذف هذا الحساب. أبقِ عليه، ويبقى كل شيء كما كان."
 
+#. placeholder {0}: FREE.teamsPerUser
+#: src/ui/teams/TeamCreateScreen.tsx
+msgid "You become the captain. A person can be in up to {0} teams."
+msgstr "ستصبح القائد. يمكن للشخص أن يكون في {0} فرق كحد أقصى."
+
 #: src/ui/settings/user/Feedback.tsx
 msgid "You can also take this to a certified out-of-court dispute settlement body of your choice (Article 21 of the Digital Services Act). It does not affect your right to go to court."
 msgstr "يمكنك أيضاً عرض هذا على هيئة معتمدة لتسوية النزاعات خارج المحكمة تختارها بنفسك (المادة 21 من قانون الخدمات الرقمية). ولا يمس ذلك حقك في اللجوء إلى القضاء."
@@ -20775,6 +21373,10 @@ msgstr "يمكنك التقديم من خلال هذا النموذج مجددً
 #: src/ui/settings/user/MyData.tsx
 msgid "You can ask again in {h} h {m} min."
 msgstr "يمكنك الطلب مجددًا بعد {h} س {m} د."
+
+#: src/auth/teamErrors.ts
+msgid "You can be in up to {max} teams."
+msgstr "يمكنك أن تكون في {max} فرق كحد أقصى."
 
 #: src/voice/ui/text.ts
 msgid "You can call once they accept your message."
@@ -21170,6 +21772,10 @@ msgstr "ستنضم فور موافقة أحد المشرفين."
 msgid "You'll join this server as soon as someone who runs it approves you."
 msgstr "ستنضم إلى هذا السيرفر حالما يوافق عليك أحد القائمين عليه."
 
+#: src/auth/teamErrors.ts
+msgid "You're already in this team."
+msgstr "أنت في هذا الفريق بالفعل."
+
 #: src/auth/errorText.ts
 msgid "You're already part of this group."
 msgstr "أنت عضو في هذه المجموعة بالفعل."
@@ -21177,6 +21783,14 @@ msgstr "أنت عضو في هذه المجموعة بالفعل."
 #: src/auth/errorText.ts
 msgid "You're already part of this server."
 msgstr "أنت عضو في هذا السيرفر بالفعل."
+
+#: src/auth/teamErrors.ts
+msgid "You're in as many teams as you can be."
+msgstr "أنت في العدد الأقصى من الفرق."
+
+#: src/ui/teams/MyTeamsScreen.tsx
+msgid "You're not in a team yet. Create one, or find one that is recruiting."
+msgstr "لست في أي فريق بعد. أنشئ فريقًا أو ابحث عن فريق يبحث عن لاعبين."
 
 #: src/ui/settings/user/Profile.tsx
 msgid "You're not in any servers yet"
@@ -21608,6 +22222,11 @@ msgstr "اسمك على Steam وألعابك وإنجازاتك."
 #: src/chat/rich/StickerPickerSheet.tsx
 msgid "Your stickers"
 msgstr "ملصقاتك"
+
+#: src/ui/teams/MyTeamsScreen.tsx
+#: src/ui/teams/TeamTagSetting.tsx
+msgid "Your teams"
+msgstr "فرقك"
 
 #: src/ui/threads/OfficialBanner.tsx
 msgid "Your ticket was sent. The answer comes to Support in your settings."

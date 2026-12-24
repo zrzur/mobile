@@ -28,6 +28,7 @@ import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
 import { BotAbout, BotCommands } from "./BotSections";
 import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
 import { ProfileActivity, useActivities } from "./ProfileActivity";
+import { ProfileTeams, useProfileTeams } from "@/ui/teams/ProfileTeams";
 import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
 import { useFormScope } from "@/ui/kit/keyboard";
@@ -924,6 +925,8 @@ export function ProfileBody({
   const { t } = useLingui();
   const ink = useInk();
   const activities = useActivities(user);
+  // proposal 0008: the teams they are in (people only; the server keeps to their privacy)
+  const teams = useProfileTeams(user.id, !user.bot && state === "ready");
   if (state === "loading") return <ProfileSkeleton />;
   const sections = visibleSections(profile?.sections);
   const interests = interestsAt(sections);
@@ -960,6 +963,7 @@ export function ProfileBody({
   }
   if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
   if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} card={card} /> });
+  if (teams) parts.push({ key: "teams", draw: (first) => <ProfileTeams data={teams} first={first} onLeave={onLeave} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
   // the facts about the account: what a bot is and who made it, then since when they are here
   if (user.bot) parts.push({ key: "bot", draw: (first) => <BotAbout user={user} first={first} /> });
