@@ -19,6 +19,7 @@ import { Icon } from "@/ui/Icon";
 import { ConfirmDialog, SettingsPage, SettingsSection } from "../parts";
 import { EmptyCard, RowTool } from "./controls";
 import { radius } from "@/theme/tokens";
+import { isolateWithin } from "@/ui/kit/bidi";
 
 const NAME = /^[a-z0-9_]{1,32}$/;
 const LIMIT = 100;
@@ -67,7 +68,7 @@ export function EmojiPage({ server }: { server: Server }) {
 
   return (
     <SettingsPage title={t`Emoji`} description={t`The server's own emoji.`} testID="server-emoji">
-      <SettingsSection title={t`Upload emoji`} description={t`${left} of ${limit} slots left. Members use them as :name:.`} readOnly={manage ? undefined : t`Manage customisation`}>
+      <SettingsSection title={t`Upload emoji`} description={isolateWithin(t`${left} of ${limit} slots left. Members use them as :name:.`, ":name:")} readOnly={manage ? undefined : t`Manage customisation`}>
         <View style={{ gap: 12 }}>
           <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
             <Pressable

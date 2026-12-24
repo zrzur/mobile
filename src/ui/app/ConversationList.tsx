@@ -3,7 +3,7 @@ import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Channel } from "@zrzur/sdk/solid";
 import { useFocusEffect, usePathname } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 
 import { listTime } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -304,6 +304,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   useFocusEffect(useCallback(() => () => closeSwipeRows(), []));
   const { t } = useLingui();
   const { palette } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
   const client = useClient();
   const selfId = useSelfId();
   const ids = useConversationIds();
@@ -387,6 +388,7 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   const groupTitle = (group: ConversationGroup) =>
     group === "pinned" ? t`Pinned` : group === "unread" ? t`Unread` : group === "recent" ? t`Past 30 days` : t`Earlier`;
 
+  const narrow = windowWidth < 380;
   const header = (
     <View>
       {/* the title, and "Add friend" in words beside it: what the button does, not only an icon */}
@@ -394,11 +396,13 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
         <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1} style={{ flex: 1 }}>
           {t`Messages`}
         </AText>
-        <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="md" onPress={onAddFriend} testID="conversations-add-friend" />
+        {narrow ? null : <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="md" onPress={onAddFriend} testID="conversations-add-friend" />}
       </View>
       {/* the search first and wide; a new group beside it (44 px tap boxes) */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
         <SearchField value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
+        {/* a narrow phone (German, Russian at 320 pt): "Add friend" joins the tools, so the title keeps its word */}
+        {narrow ? <ToolButton icon="user-plus" label={t`Add friend`} onPress={onAddFriend} testID="conversations-add-friend" /> : null}
         <ToolButton icon="users-three" label={t`Create a new group`} onPress={onCreateGroup} testID="conversations-new-group" />
       </View>
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}

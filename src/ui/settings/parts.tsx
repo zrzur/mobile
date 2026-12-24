@@ -237,14 +237,14 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
   );
 }
 
-/** The switch: a 40×24 track with a 1 px ring and an 18 px knob, 2 px from every inner edge (centred both ways) */
-const TRACK_WIDTH = 40;
-const TRACK_HEIGHT = 24;
-const KNOB = 18;
+/** The switch, as the desktop's: a 38×22 track with a 1 px ring and a 16 px knob, 2 px from every inner edge (centred both ways) */
+const TRACK_WIDTH = 38;
+const TRACK_HEIGHT = 22;
+const KNOB = 16;
 const KNOB_INSET = (TRACK_HEIGHT - 2 - KNOB) / 2;
 const KNOB_TRAVEL = TRACK_WIDTH - 2 - KNOB - KNOB_INSET * 2;
 /** quick and firm, no bounce: it lands as the finger lifts */
-const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
+const TOGGLE_EASE = { duration: 180, easing: Easing.out(Easing.cubic) };
 
 
 /**
@@ -254,7 +254,7 @@ const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
  */
 export function ControlRow({ title, description, control, icon, first }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean }) {
   const toggle = isValidElement<ComponentProps<typeof Toggle>>(control) && control.type === Toggle ? control.props : null;
-  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap />;
+  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap stackNarrow={!(isValidElement(control) && control.type === Icon)} />;
   // a switch row: the whole row flips it (the switch itself is hidden from screen readers)
   return (
     <ListRow

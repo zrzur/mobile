@@ -259,7 +259,8 @@ export function ChannelsPage({ server }: { server: Server }) {
             key={cat.id}
             title={title}
             aside={
-              canManage ? (
+              // channels without a category have no heading: a lone "+" floated on an empty line ("New channel" is above)
+              canManage && cat.id !== "default" ? (
                 <View style={{ flexDirection: "row" }}>
                   <Tool icon="plus" label={t`Add a channel here`} onPress={() => setCreating({ category: cat.id })} />
                   {cat.id !== "default" ? (

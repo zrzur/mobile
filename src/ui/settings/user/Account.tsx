@@ -127,6 +127,7 @@ export function AccountRow({
       description={description}
       danger={danger}
       wrap
+      stackNarrow
       end={controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : undefined}
       chevron={!!onPress}
       onPress={onPress}
