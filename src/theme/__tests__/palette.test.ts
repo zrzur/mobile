@@ -7,13 +7,13 @@ const ratio = (a: string, b: string) => {
 };
 
 describe("Night Raspberry on the phone (the default dark palette)", () => {
-  it("draws every box as the text colour mixed into the frame, as the web does on phones", () => {
-    const step = (n: number) => mix(DARK.frame, DARK.fg, n);
-    expect(DARK.frame).toBe("#0A0B12");
-    expect(DARK.field).toBe(step(0.05));
-    expect(DARK.floating).toBe(step(0.02));
-    expect(DARK.navSelected).toBe(step(0.11));
-    expect(DARK.fg2).toBe(step(0.74));
+  it("uses the desktop app's surfaces: pages on a darker rail, boxes in the dock colour", () => {
+    expect(DARK.rail).toBe("#0A0B12");
+    expect(DARK.frame).toBe("#11121C");
+    expect(DARK.field).toBe("#161826");
+    expect(DARK.navSelected).toBe("#1D1F31");
+    expect(DARK.fg2).toBe("#A1A5B8");
+    expect(DARK.muted).toBe("#979BB1");
   });
 
   it("keeps raspberry the one mention colour", () => {
@@ -26,7 +26,7 @@ describe("Night Raspberry on the phone (the default dark palette)", () => {
     ["LIGHT", LIGHT],
   ] as const)("%s: every text level reads at 4.5:1 on every surface", (_name, p) => {
     // LIGHT: raspberry and red text on a chosen row are at 4.4 and 4.2:1 (known, BUGS.md); dark holds everywhere
-    const surfaces = p.dark ? [p.frame, p.field, p.floating, p.navSelected, p.barFill] : [p.frame, p.field, p.floating, p.barFill];
+    const surfaces = p.dark ? [p.rail, p.frame, p.field, p.floating, p.navSelected, p.barFill] : [p.rail, p.frame, p.field, p.floating, p.barFill];
     for (const text of [p.fg, p.fg2, p.muted, p.accentText, p.link, p.danger]) {
       for (const surface of surfaces) expect(ratio(text, surface)).toBeGreaterThanOrEqual(4.5);
     }

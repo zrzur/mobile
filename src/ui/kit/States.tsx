@@ -71,7 +71,7 @@ export function NoteBox({
       testID={testID}
       accessibilityRole={alert ? "alert" : undefined}
       accessibilityLiveRegion={alert ? "polite" : undefined}
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder }}
     >
       {mark ? (
         <View style={{ marginTop: 2 }}>
@@ -131,7 +131,7 @@ export function Loading({ text, testID }: { text?: string; testID?: string }) {
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={text ?? t`Loading…`}
-      style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}
+      style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, flexDirection: "row", alignItems: "center", gap: 12 }}
     >
       <View style={{ width: 24, alignItems: "center" }}>
         <ActivityIndicator size="small" color={palette.iconNeutral} />
@@ -151,7 +151,7 @@ export function LoadError({ text, detail, onRetry, testID }: { text: string; det
     <View
       testID={testID}
       accessibilityRole="alert"
-      style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}
+      style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}
     >
       <View style={{ width: 24, alignItems: "center" }}>
         <Icon name="warning-circle" size="lg" color={palette.danger} />

@@ -47,7 +47,7 @@ export function PickerSheet<T extends string | number>({
         {title}
       </AText>
       {/* the settings row box (app/parts RowGroup), drawn here so the kit needs no screen code */}
-      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View style={{ borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden" }}>
         <View accessibilityRole="radiogroup">
           {options.map((o, i) => {
             const on = o.value === value;

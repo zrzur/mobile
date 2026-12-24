@@ -329,9 +329,10 @@ export function Choices<T extends string>({
                 minHeight: hit.min,
                 paddingVertical: 14,
                 paddingHorizontal: 16,
-                borderRadius: radius.lg,
+                borderRadius: radius.box,
                 borderWidth: border.hairline,
-                borderColor: on ? palette.borderStrong : palette.tonalBorder,
+                // the desktop's chosen tile: an accent edge (selection is an accent border, never a tick)
+                borderColor: on ? palette.accent : palette.cardBorder,
                 backgroundColor: on || pressed ? palette.navSelected : palette.field,
               })}
             >

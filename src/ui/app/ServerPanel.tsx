@@ -158,7 +158,8 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
         <View
           style={{
             minHeight: wide ? 32 : 36,
-            borderRadius: radius.md,
+            // the desktop's channel row: 8 px corners
+            borderRadius: radius.row,
             paddingStart: 14,
             // the tools take the end of the row (web paddingInlineEnd 64px)
             paddingEnd: showTools ? 64 : 8,
@@ -169,6 +170,10 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
             backgroundColor: selected ? palette.navSelected : pressed || hovered ? palette.navHover : "transparent",
           }}
         >
+          {selected ? (
+            // the desktop's selected mark: a 3×16 accent pill flush at the start edge
+            <View pointerEvents="none" style={{ position: "absolute", start: 0, top: "50%", marginTop: -8, width: 3, height: 16, borderRadius: radius.full, backgroundColor: palette.accent }} />
+          ) : null}
           <View>
             {fields.custom ? (
               <Image source={{ uri: fields.custom }} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
@@ -197,7 +202,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
               </View>
             ) : null}
           </View>
-          <AText autoDir variant="bodyTight" weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
+          <AText autoDir variant="bodyLargeTight" weight={selected ? "semibold" : "medium"} color={text} numberOfLines={1} style={{ flex: 1 }}>
             {fields.name}
           </AText>
           {fields.voice && !showTools ? <VoiceOccupancy channel={channel} /> : null}
@@ -612,7 +617,8 @@ export function ServerPanel({ serverId, onServerMenu, onInvite }: { serverId: st
                 <Icon name="lock-simple" size="xs" color={palette.muted} />
               </View>
             ) : null}
-            <AText autoDir variant="caption" weight="semibold" color={palette.muted} numberOfLines={1}>
+            {/* the desktop's category head: 14/18 medium, muted */}
+            <AText autoDir variant="labelTight" weight="medium" color={palette.muted} numberOfLines={1}>
               {item.title}
             </AText>
           </PressableRow>

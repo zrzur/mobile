@@ -292,10 +292,11 @@ export function RowGroup({ children, ink }: { children: ReactNode; ink?: RowInk 
     <RowInkContext.Provider value={ink}>
       <View
         style={{
-          borderRadius: radii.lg,
+          // the desktop's settings box: 16 corners and a 1 px card edge
+          borderRadius: radii.box,
           backgroundColor: ink?.fill ?? palette.field,
-          borderWidth: ink?.edge ? 1 : 0,
-          borderColor: ink?.edge,
+          borderWidth: 1,
+          borderColor: ink?.edge ?? (ink?.fill ? "transparent" : palette.cardBorder),
           overflow: "hidden",
         }}
       >
@@ -306,9 +307,9 @@ export function RowGroup({ children, ink }: { children: ReactNode; ink?: RowInk 
 }
 
 /**
- * The one list row inside a RowGroup (web phone settings list, SidebarButton
- * `_phone`): 50 px, 14 px side padding, 20 px icon in a 24 px slot, 10 px to
- * a 15/500 label, value and a muted 16 px chevron (or another end icon).
+ * The one list row inside a RowGroup, as the desktop's settings row: 52 px,
+ * 16 px side padding, 20 px icon in a 24 px slot, 12 px to a 14/500 label,
+ * value and a muted 16 px chevron (or another end icon).
  */
 export function GroupRow({
   icon,
@@ -352,23 +353,24 @@ export function GroupRow({
       highlight={rowInk?.pressed ?? palette.navSelected}
       onPress={onPress}
       style={{
-        minHeight: 50,
+        // the desktop's settings row: 52 px, 12/16 padding, 12 px gap
+        minHeight: 52,
         paddingVertical: 12,
-        paddingHorizontal: 14,
+        paddingHorizontal: 16,
         flexDirection: "row",
         alignItems: "center",
-        gap: 10,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: rowInk?.line ?? palette.divider,
+        gap: 12,
         backgroundColor: selected ? palette.navSelected : "transparent",
       }}
     >
+      {/* rows part with a hairline inset 16 px from each end (desktop), not a full-width rule */}
+      {first ? null : <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: rowInk?.line ?? palette.borderSubtle }} />}
       {icon || leading ? (
         <View style={{ width: 24, alignItems: "center", justifyContent: "center" }}>
           {leading ?? <Icon name={icon!} size="lg" color={danger ? palette.danger : (rowInk?.icon ?? palette.iconNeutral)} />}
         </View>
       ) : null}
-      <AText variant="bodyTight" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
+      <AText variant="label" weight="medium" color={colour} style={{ flex: 1 }} numberOfLines={1}>
         {label}
       </AText>
       {value ? (

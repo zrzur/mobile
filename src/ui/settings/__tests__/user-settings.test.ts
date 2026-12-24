@@ -145,7 +145,9 @@ describe("appearance presets", () => {
 
   it("recolours the other presets from their surfaces", () => {
     const amoled = presetPalette(PRESETS.find((p) => p.id === "amoled")!);
-    expect(amoled.frame).toBe("#000000");
+    // as the desktop: the app colour is the rail, the sidebar colour the page
+    expect(amoled.rail).toBe("#000000");
+    expect(amoled.frame).toBe("#070708");
     expect(amoled.dark).toBe(true);
     const paper = presetPalette(PRESETS.find((p) => p.id === "paper")!);
     expect(paper.dark).toBe(false);
@@ -157,7 +159,7 @@ describe("appearance presets", () => {
   it("falls back to the default of the chosen mode", () => {
     expect(resolvePalette({ preset: "graphite", mode: "light", accent: null }, true)).toBe(LIGHT);
     expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, true)).toBe(DARK);
-    expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, false).frame).toBe("#EDE6DA");
+    expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, false).rail).toBe("#EDE6DA");
     expect(resolvePalette({ preset: "nope", mode: "dark", accent: null }, false)).toBe(DARK);
   });
 

@@ -707,7 +707,8 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
       under={ink.under}
       gradient={ink.colours}
       autoDir
-      variant="label"
+      // the desktop's author line: 16/20 medium in the role colour
+      variant="bodyLargeTight"
       weight="medium"
       color={ink.color}
       numberOfLines={1}

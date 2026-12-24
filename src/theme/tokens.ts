@@ -26,8 +26,10 @@ export const radius = {
   md: 10,
   /** segmented controls, cards inside a box, media */
   card: 12,
-  /** boxes and setting groups on a phone page (web `--z-box-radius` 14 px) */
+  /** rail tiles, conversation rows and other icon-sized tiles (desktop rail: size·14/48) */
   lg: 14,
+  /** boxes of rows, cards, notes and dialogs (desktop card and box radius, 2026-12-24) */
+  box: 16,
   /** server icons, big tiles, folders */
   tile: 16,
   /** sheets, dialogs and floating bars */

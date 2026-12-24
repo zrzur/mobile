@@ -42,9 +42,11 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
   // The server rail belongs to the Servers tab only: Messages is the list alone,
   // full width (the tab bar already reaches every server)
   const rail = tab === "servers";
+  // as the desktop: the rail's darker strip runs behind the channel panel's rounded corner
+  const back = rail ? palette.rail : palette.frame;
   return (
-    <View style={{ flex: 1, backgroundColor: palette.frame }}>
-    <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
+    <View style={{ flex: 1, backgroundColor: back }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: back }} edges={["top", "left", "right", "bottom"]}>
       <View style={{ flex: 1, flexDirection: "row" }}>
         {rail ? <Rail selected={serverId} /> : null}
         <View
@@ -57,6 +59,7 @@ export function MenuScreen({ serverId, tab, children }: { serverId?: string; tab
                   borderTopWidth: 1,
                   borderStartWidth: 1,
                   borderColor: palette.borderSubtle,
+                  backgroundColor: palette.frame,
                   overflow: "hidden",
                 }
               : { flex: 1, overflow: "hidden" }

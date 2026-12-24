@@ -119,11 +119,15 @@ export function presetPalette(preset: Preset): Palette {
   const base = preset.mode === "dark" ? DARK : LIGHT;
   const c = preset.colours;
   if (!c) return base;
-  const step = (n: number) => mix(c.frame, c.fg, n);
+  // as the desktop app: the app colour is the rail, the sidebar colour the pages beside it
+  const page = preset.swatches[1];
+  const step = (n: number) => mix(page, c.fg, n);
   return withAccent(
     {
       ...base,
-      frame: c.frame,
+      rail: c.frame,
+      frame: page,
+      cardBorder: step(0.08),
       field: step(0.05),
       floating: c.floating,
       fg: c.fg,

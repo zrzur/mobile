@@ -220,7 +220,7 @@ export function Rail({ selected }: { selected?: string }) {
   return (
     <ChromeScale>
       <RailDragProvider value={drag}>
-        <View style={{ width: 72, height: "100%", backgroundColor: palette.frame }}>
+        <View style={{ width: 72, height: "100%", backgroundColor: palette.rail }}>
           <Animated.ScrollView
             ref={scroll}
             testID="rail"
