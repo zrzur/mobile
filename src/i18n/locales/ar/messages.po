@@ -3256,7 +3256,7 @@ msgstr "أُلغيت، تنتهي في {0}"
 #. placeholder {0}: date(plus.current_period_end)
 #: src/ui/settings/user/Feather.tsx
 msgid "Cancelled. You keep Feather until {0}."
-msgstr "أُلغي الاشتراك. يبقى اشتراك ريشة معك حتى {0}."
+msgstr "أُلغي الاشتراك. يبقى بلس معك حتى {0}."
 
 #: src/ui/settings/user/profile-labels.ts
 msgid "Cancer"
@@ -7995,7 +7995,7 @@ msgstr "in: يعمل في السيرفرات فقط."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Included with Feather"
-msgstr "مشمول مع ريشة"
+msgstr "مشمول مع بلس"
 
 #: src/app/(app)/friends.tsx
 msgid "Incoming"
@@ -15232,7 +15232,7 @@ msgstr "العرض على شكل بطاقة"
 
 #: src/ui/settings/user/Feather.tsx
 msgid "Show Feather badge"
-msgstr "إظهار شارة ريشة"
+msgstr "إظهار شارة بلس"
 
 #: src/chat/rich/Embed.tsx
 #: src/ui/lobby/LobbyScreen.tsx
@@ -16248,7 +16248,7 @@ msgstr "وشاح المشجّعين"
 
 #: src/ui/settings/user/profile-badge-text.ts
 msgid "Supports Zrzur with an active Feather subscription."
-msgstr "يدعم زرزور باشتراك ريشة فعّال."
+msgstr "يدعم زرزور باشتراك بلس فعّال."
 
 #: src/notifications/NotificationRows.tsx
 msgid "Suppress @everyone and @here"
@@ -16750,7 +16750,7 @@ msgstr "تعذّر تحميل الفعاليات."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "The Feather badge next to your name on your profile."
-msgstr "شارة ريشة بجانب اسمك في ملفك الشخصي."
+msgstr "شارة بلس بجانب اسمك في ملفك الشخصي."
 
 #: src/chat/interactions/CommandForm.tsx
 #: src/chat/interactions/InteractionModal.tsx
@@ -20319,7 +20319,7 @@ msgstr "لا تملك صلاحية القيام بذلك."
 
 #: src/ui/settings/user/Feather.tsx
 msgid "You don't have Feather"
-msgstr "ليس لديك اشتراك ريشة"
+msgstr "ليس لديك بلس"
 
 #: src/voice/ui/Lobby.tsx
 msgid "You don't have permission to join."
