@@ -50,10 +50,11 @@ export type UserSectionGates = {
 };
 
 /**
- * Subscriptions live on the website only (owner, 2026-12-02): the phone
- * shows no Feather, Wings or payment pages.
+ * Feathers and Zrzur Plus stay on the phone, bought through the stores
+ * (K44, K45, 2026-12-17): the row shows where billing applies, as the You
+ * sheet already does. (Before, 2026-12-02: website only.)
  */
-export const FEATHER_ON_PHONE = false;
+export const FEATHER_ON_PHONE = true;
 
 /**
  * Every user settings page in web order (UserSettings.tsx `list`). Left out
