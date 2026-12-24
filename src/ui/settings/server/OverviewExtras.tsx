@@ -599,7 +599,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
             <ListRow
               wrap
               // met or not: a small coloured dot, as every status (no circled marks)
-              leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: met.members ? palette.online : palette.danger }} />}
+              leading={<View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: met.members ? palette.online : palette.danger }} />}
               title={(() => {
                 const have = number(eligibility?.members ?? 0);
                 const need = number(eligibility?.minMembers ?? 1000);
@@ -609,7 +609,7 @@ function VanityInvite({ server, free, required }: { server: Server; free: boolea
             <ListRow
               wrap
               // met or not: a small coloured dot, as every status (no circled marks)
-              leading={<View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: met.activity ? palette.online : palette.danger }} />}
+              leading={<View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: met.activity ? palette.online : palette.danger }} />}
               title={(() => {
                 const messages = number(eligibility?.messages ?? 0);
                 const minMessages = number(eligibility?.minMessages ?? 100);
