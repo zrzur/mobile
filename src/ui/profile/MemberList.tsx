@@ -243,10 +243,11 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
 }
 
 /**
- * In the channel details the list sits in one filled box (web
- * ChannelDetailsPhone `Members`: radius 14, the box fill, 8 px under the last
- * person), 12 px in from the screen's sides. The box is drawn a row at a time
- * so the list stays virtual.
+ * In the channel details the list sits in one box of rows (the desktop's box:
+ * radius 16, the box fill, a 1 px card edge, 8 px under the last person),
+ * 16 px in from the screen's sides. The box is drawn a row at a time so the
+ * list stays virtual: the sides on every part, the top on the first, the
+ * bottom on the last.
  */
 function BoxPart({ boxed, first, last, children }: { boxed: boolean; first: boolean; last: boolean; children: ReactElement }) {
   const { palette } = useTheme();
@@ -254,12 +255,17 @@ function BoxPart({ boxed, first, last, children }: { boxed: boolean; first: bool
   return (
     <View
       style={{
-        marginHorizontal: 12,
+        marginHorizontal: 16,
         backgroundColor: palette.field,
-        borderTopStartRadius: first ? 14 : 0,
-        borderTopEndRadius: first ? 14 : 0,
-        borderBottomStartRadius: last ? 14 : 0,
-        borderBottomEndRadius: last ? 14 : 0,
+        borderColor: palette.cardBorder,
+        borderStartWidth: 1,
+        borderEndWidth: 1,
+        borderTopWidth: first ? 1 : 0,
+        borderBottomWidth: last ? 1 : 0,
+        borderTopStartRadius: first ? radius.box : 0,
+        borderTopEndRadius: first ? radius.box : 0,
+        borderBottomStartRadius: last ? radius.box : 0,
+        borderBottomEndRadius: last ? radius.box : 0,
         paddingBottom: last ? 8 : 0,
         overflow: "hidden",
       }}

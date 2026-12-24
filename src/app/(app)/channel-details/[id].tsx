@@ -17,25 +17,57 @@ import { type DetailsTab, centredScrollX, detailsTabs, pickTab, stripOffset } fr
 import { FindsList } from "@/ui/search/FindsList";
 import { PinsList } from "@/ui/search/PinsList";
 import { GroupMemberList, MemberList } from "@/ui/profile/MemberList";
-import { SearchBox } from "@/ui/threads/ChannelHeaderActions";
 import { ThreadsList } from "@/ui/threads/ThreadsList";
 import { radius } from "@/theme/tokens";
 
 /**
- * The invite row (web ChannelDetailsPhone `Group` + `Row`): a filled box,
- * 52 px, 22 px icon, 16/500 words, a caret at the end.
+ * The way in to message search, drawn as the app's search field (SearchField:
+ * 44 px, the field frame, the magnifier at the start); a tap opens the search page.
+ */
+function SearchEntry({ label, onPress, testID }: { label: string; onPress: () => void; testID: string }) {
+  const { palette } = useTheme();
+  return (
+    <Pressable testID={testID} accessibilityRole="search" accessibilityLabel={label} onPress={onPress}>
+      {({ pressed }) => (
+        <View
+          style={{
+            minHeight: 44,
+            paddingHorizontal: 12,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            borderRadius: radius.lg,
+            backgroundColor: palette.input,
+            borderWidth: 1,
+            borderColor: pressed ? palette.fieldBorderHover : palette.fieldBorder,
+          }}
+        >
+          <Icon name="magnifying-glass" size="menu" color={palette.muted} />
+          <AText variant="body" color={palette.muted} numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
+            {label}
+          </AText>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+/**
+ * The invite row (web ChannelDetailsPhone `Group` + `Row`): a box of one row
+ * (the desktop's box: radius 16, the box fill, a 1 px card edge), 52 px,
+ * 22 px icon, 16/500 words, a caret at the end.
  */
 function InviteRow({ testID, label, onPress }: { testID: string; label: string; onPress: () => void }) {
   const { palette } = useTheme();
   return (
-    <View style={{ borderRadius: radius.lg, overflow: "hidden", backgroundColor: palette.field }}>
+    <View style={{ borderRadius: radius.box, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden", backgroundColor: palette.field }}>
       <PressableRow
         testID={testID}
         accessibilityRole="button"
         highlight={palette.navSelected}
         delay={0}
         onPress={onPress}
-        style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 14 }}
+        style={{ minHeight: 52, paddingVertical: 8, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 14 }}
       >
         <Icon name="user-plus" size="xl" color={palette.iconNeutral} />
         <AText variant="bodyLarge" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
@@ -60,11 +92,11 @@ function MembersTab({ channelId, header }: { channelId: string; header: ReactEle
     invite: !!c.server && c.havePermission("InviteOthers"),
     addToGroup: c.type === "Group" && c.havePermission("InviteOthers"),
   }));
-  // web Body: 12 px round the content, 12 px between the invite row and the list
+  // 16 px in from the sides (the page's side padding), 12 px between the invite row and the list
   const top = (
     <View>
       {header}
-      <View style={{ paddingTop: 12, paddingHorizontal: 12, paddingBottom: info?.invite || info?.addToGroup ? 12 : 0 }}>
+      <View style={{ paddingTop: 12, paddingHorizontal: 16, paddingBottom: info?.invite || info?.addToGroup ? 12 : 0 }}>
         {info?.invite && info.serverId ? (
           <InviteRow testID="details-invite" label={t`Invite members`} onPress={() => router.push({ pathname: "/invite/[serverId]", params: { serverId: info.serverId! } })} />
         ) : info?.addToGroup ? (
@@ -149,8 +181,8 @@ export default function ChannelDetails() {
   const header = (
     <View>
       {/* the way in to message search: the phone header's Search opens this page */}
-      <View style={{ paddingHorizontal: 14, paddingTop: 4, paddingBottom: 10 }}>
-        <SearchBox full testID="details-search" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id } })} />
+      <View style={{ paddingHorizontal: 16, paddingTop: 4, paddingBottom: 10 }}>
+        <SearchEntry testID="details-search" label={t`Search messages`} onPress={() => router.push({ pathname: "/search/[id]", params: { id } })} />
       </View>
       {/* web Head: 4 px under the top bar, 18 px in, 14 px above the tabs */}
       <View style={{ paddingTop: 4, paddingHorizontal: 18, paddingBottom: 14, gap: 4 }}>
@@ -186,7 +218,9 @@ export default function ChannelDetails() {
           </ParagraphText>
         ) : null}
       </View>
-      {/* web Tabs: 10 px in, 4 px apart, each 10 px across; the chosen one in the primary ink with the accent bar over the line */}
+      {/* web Tabs: 4 px apart, each 10 px across; the chosen one in the primary ink with the accent bar over the line.
+          The row keeps 16 px at both ends inside one view (an end padding on a horizontal
+          content container is not kept on Android, so the last tab met the screen edge). */}
       <ScrollView
         ref={tabsRef}
         horizontal
@@ -201,36 +235,37 @@ export default function ChannelDetails() {
           strip.current.content = w;
           showStrip(false);
         }}
-        contentContainerStyle={{ paddingHorizontal: 10, gap: 4 }}
         style={{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}
       >
-        {tabs.map((item) => {
-          const on = item === tab;
-          return (
-            <Pressable
-              key={item}
-              testID={`details-tab-${item}`}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
-              onLayout={(e) => {
-                tabX.current[item] = { x: e.nativeEvent.layout.x, width: e.nativeEvent.layout.width };
-              }}
-              onPress={() => {
-                setChosen(item);
-                const at = tabX.current[item];
-                if (!at) return;
-                stripX.current = centredScrollX(at.x, at.width, strip.current.width, strip.current.content);
-                showStrip(true);
-              }}
-              style={{ minHeight: 44, paddingHorizontal: 10, justifyContent: "center" }}
-            >
-              <AText variant="bodyTight" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.muted} numberOfLines={1}>
-                {labels[item]}
-              </AText>
-              {on ? <View style={{ position: "absolute", start: 10, end: 10, bottom: -1, height: 2, borderRadius: radius.bar, backgroundColor: palette.accent }} /> : null}
-            </Pressable>
-          );
-        })}
+        <View style={{ flexDirection: "row", paddingHorizontal: 16, gap: 4 }}>
+          {tabs.map((item) => {
+            const on = item === tab;
+            return (
+              <Pressable
+                key={item}
+                testID={`details-tab-${item}`}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+                onLayout={(e) => {
+                  tabX.current[item] = { x: e.nativeEvent.layout.x, width: e.nativeEvent.layout.width };
+                }}
+                onPress={() => {
+                  setChosen(item);
+                  const at = tabX.current[item];
+                  if (!at) return;
+                  stripX.current = centredScrollX(at.x, at.width, strip.current.width, strip.current.content);
+                  showStrip(true);
+                }}
+                style={{ minHeight: 44, paddingHorizontal: 10, justifyContent: "center" }}
+              >
+                <AText variant="bodyTight" weight={on ? "semibold" : "medium"} color={on ? palette.fg : palette.muted} numberOfLines={1}>
+                  {labels[item]}
+                </AText>
+                {on ? <View style={{ position: "absolute", start: 10, end: 10, bottom: -1, height: 2, borderRadius: radius.bar, backgroundColor: palette.accent }} /> : null}
+              </Pressable>
+            );
+          })}
+        </View>
       </ScrollView>
     </View>
   );
