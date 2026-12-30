@@ -100,7 +100,27 @@ npm run i18n:compile                       # write messages.ts (needed before ru
 
 Arabic is Modern Standard Arabic, and every screen is checked right to left.
 
-## Layout
+## What is where
+
+| Folder or file | What it is |
+| --- | --- |
+| [`src/`](./src) | The app: screens, chat, calls and translations |
+| [`assets/`](./assets) | Pictures and the logo |
+| [`modules/`](./modules) | Our own Android and iOS code for calls |
+| [`ios-extension/`](./ios-extension) | Screen sharing on iPhone and iPad |
+| [`plugins/`](./plugins) | Adds the screen sharing part to the iOS project |
+| [`scripts/`](./scripts) | Icons, translations, local start and the check of published files |
+| [`docs/`](./docs) | Rules for publishing, and the licence of the Expo template |
+| [`.github/`](./.github) | Checks that run on GitHub, how to contribute, and how to report a security problem |
+| [`app.json`](./app.json), [`eas.json`](./eas.json) | The app's name, permissions and build profiles |
+| [`package.json`](./package.json), [`package-lock.json`](./package-lock.json) | The packages and their exact versions |
+| [`babel.config.js`](./babel.config.js), [`metro.config.js`](./metro.config.js), [`tsconfig.json`](./tsconfig.json), [`lingui.config.ts`](./lingui.config.ts), [`eslint.config.js`](./eslint.config.js), [`jest.config.js`](./jest.config.js), [`jest.setup.js`](./jest.setup.js) | Settings of the build, translation and test tools |
+| [`AGENTS.md`](./AGENTS.md) | Notes for AI assistants |
+| [`PUBLIC_SOURCE_MANIFEST.json`](./PUBLIC_SOURCE_MANIFEST.json) | The list of reviewed files; `scripts/publication_guard.py` checks it |
+| [`CHANGELOG.md`](./CHANGELOG.md) | What changed in every version |
+| [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE) | The licence, and where the code comes from |
+
+### Inside `src/`
 
 | Folder | What is inside |
 | --- | --- |
@@ -138,11 +158,11 @@ Android release signing reads these repository secrets. Without them the APK is 
 
 ## Contributing
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md) first. Open pull requests into `beta`, keep changes focused and keep the attribution. This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+Read [CONTRIBUTING.md](./.github/CONTRIBUTING.md) first. Open pull requests into `beta`, keep changes focused and keep the attribution. This project follows the [Code of Conduct](https://github.com/zrzur/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Security
 
-Do not open a public issue for a security problem. Follow [SECURITY.md](./SECURITY.md).
+Do not open a public issue for a security problem. Follow [SECURITY.md](./.github/SECURITY.md).
 
 ## License
 

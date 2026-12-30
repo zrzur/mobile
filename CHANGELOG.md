@@ -4,6 +4,10 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- The repository's front page is shorter and its README says what is where: how to contribute and the security policy are in `.github/`, the publication policy and the licence of the Expo template in `docs/`.
+
 ## [26.4.0] - 2026-12-09
 
 ### Added
