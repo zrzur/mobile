@@ -23,7 +23,7 @@
 
 ## What is this
 
-This repository is the phone app of [Zrzur](https://zrzur.com), an open-source chat platform for friends and communities. It is a native app built with [Expo](https://expo.dev) and React Native, with the same design as the phone layout of the [web app](https://github.com/zrzur/web). It talks to the [backend](https://github.com/zrzur/backend) at `https://api.zrzur.com` through [`@zrzur/sdk`](https://github.com/zrzur/sdk-js). The computer app is [desktop](https://github.com/zrzur/desktop).
+This repository is the phone app of [Zrzur](https://zrzur.com), an open-source chat platform for friends and communities. It is a native app built with [Expo](https://expo.dev) and React Native, with the same design as the phone layout of the [web app](https://github.com/zrzur/web). It talks to the [backend](https://github.com/zrzur/backend) at `https://api.zrzur.com` through [`@zrzur/sdk`](https://github.com/zrzur/sdk-js). The computer app is [native](https://github.com/zrzur/native).
 
 ## Features
 
@@ -156,4 +156,4 @@ Zrzur is not affiliated with Stoat, stoat.chat or Revolt Platforms Ltd. Please d
 - Web app: https://app.zrzur.com
 - Developers: https://developers.zrzur.com
 - Official server: https://zrzur.cc/zrzur
-- Other repositories: [backend](https://github.com/zrzur/backend) · [web](https://github.com/zrzur/web) · [desktop](https://github.com/zrzur/desktop) · [voice](https://github.com/zrzur/voice) · [sdk-js](https://github.com/zrzur/sdk-js) · [self-hosted](https://github.com/zrzur/self-hosted) · [website](https://github.com/zrzur/website)
+- Other repositories: [backend](https://github.com/zrzur/backend) · [web](https://github.com/zrzur/web) · [native](https://github.com/zrzur/native) · [voice](https://github.com/zrzur/voice) · [sdk-js](https://github.com/zrzur/sdk-js) · [self-hosted](https://github.com/zrzur/self-hosted) · [website](https://github.com/zrzur/website)
