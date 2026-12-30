@@ -18,7 +18,7 @@ License: GNU Affero General Public License, version 3 only (AGPL-3.0-only); see 
 and are not covered by the source code license.
 
 Started from the Expo "default" template (create-expo-app, SDK 58),
-MIT License, © 650 Industries, Inc. (Expo): see LICENSE-expo-template.
+MIT License, © 650 Industries, Inc. (Expo): see docs/LICENSE-expo-template.
 
 Parts that come from Stoat Frontend (AGPL-3.0) through the web app:
 the emoji shortcode table (src/ui/emoji/emojiMapping.json), some
