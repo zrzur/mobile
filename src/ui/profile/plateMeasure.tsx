@@ -195,7 +195,7 @@ function MeasureView({ pending }: { pending: number }) {
         onError={() => {
           for (const uri of [...queue]) answer(uri, null);
         }}
-        onShouldStartLoadWithRequest={(req) => req.url.startsWith("about:") || req.url.startsWith(ORIGIN) || req.url.startsWith("data:")}
+        onShouldStartLoadWithRequest={(req) => req.url.startsWith("about:") || req.url === ORIGIN || req.url.startsWith(`${ORIGIN}/`) || req.url.startsWith("data:")}
         javaScriptEnabled
         scrollEnabled={false}
         setSupportMultipleWindows={false}
