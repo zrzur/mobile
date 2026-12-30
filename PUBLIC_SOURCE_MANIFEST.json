@@ -94,8 +94,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "1cc1e596c65a0f9fa8c28df54b3deee76a171fbd4b4532f9e48b4240a1798ac6",
-      "bytes": 7910,
+      "sha256": "23fc237e3dd44fb606a35cde88942db30f2f7b9f3b79112959a8e266e0e0a65f",
+      "bytes": 8037,
       "category": "public-documentation"
     },
     {
@@ -4390,8 +4390,8 @@
     },
     {
       "path": "src/ui/profile/parts.tsx",
-      "sha256": "ae8bf4d4cc8eb837e9df1ef803154b4809728fea09c7906fe14be5f6fd0b599e",
-      "bytes": 14218,
+      "sha256": "d9d05203820e4a8dff6b726d0befa8591d55d8a02dfab6ee09cfda459c970b61",
+      "bytes": 14361,
       "category": "product-source-or-build-manifest"
     },
     {
