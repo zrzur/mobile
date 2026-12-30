@@ -316,8 +316,8 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "6e200da13a3af4d5ac7f96bedcd9c65d6cfae146d4cb4a4d4cf0fe013eaff86d",
-      "bytes": 822615,
+      "sha256": "52220d29d8e1be76c220fabf82354d1a88222a25151188039190666ba630df79",
+      "bytes": 822613,
       "category": "product-source-or-build-manifest"
     },
     {
@@ -4402,8 +4402,8 @@
     },
     {
       "path": "src/ui/profile/plateMeasure.tsx",
-      "sha256": "bb4bcf651026ae470a2a2f52a6052d293eb003590b5fa103f2d94fcb4c00ddfe",
-      "bytes": 7695,
+      "sha256": "b34cd5e59871bf5fc7786ec61c647789c28663b58be407ad8224e7001929990a",
+      "bytes": 7723,
       "category": "product-source-or-build-manifest"
     },
     {
