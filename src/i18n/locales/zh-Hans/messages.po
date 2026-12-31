@@ -20209,6 +20209,14 @@ msgstr "此频道使用自己的权限。"
 msgid "This chat is end-to-end encrypted"
 msgstr "此聊天已端到端加密"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "此聊天已端到端加密。请在网页版或电脑版 Zrzur 中发送消息。"
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "此通话已端到端加密，而手机应用暂时还无法加密通话。请在网页版或电脑版 Zrzur 中加入。"
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "此代码已过期。请获取新代码。"

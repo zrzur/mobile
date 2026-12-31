@@ -20209,6 +20209,14 @@ msgstr "Dieser Kanal nutzt seine eigenen Berechtigungen."
 msgid "This chat is end-to-end encrypted"
 msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "Dieser Chat ist Ende-zu-Ende-verschlüsselt. Schreib hier mit Zrzur im Web oder auf deinem Computer."
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "Dieser Anruf ist Ende-zu-Ende-verschlüsselt, und die Handy-App kann Anrufe noch nicht verschlüsseln. Tritt mit Zrzur im Web oder auf deinem Computer bei."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "Dieser Code ist abgelaufen. Fordere einen neuen an."

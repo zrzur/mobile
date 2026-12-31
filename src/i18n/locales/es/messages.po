@@ -20209,6 +20209,14 @@ msgstr "Este canal usa sus propios permisos."
 msgid "This chat is end-to-end encrypted"
 msgstr "Este chat está cifrado de extremo a extremo"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "Este chat está cifrado de extremo a extremo. Escribe aquí desde Zrzur en la web o en tu ordenador."
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "Esta llamada está cifrada de extremo a extremo y la app del móvil todavía no puede cifrar llamadas. Únete desde Zrzur en la web o en tu ordenador."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "Este código ha caducado. Pide uno nuevo."

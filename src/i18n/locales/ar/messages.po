@@ -20209,6 +20209,14 @@ msgstr "تستعمل هذه القناة صلاحياتها الخاصة."
 msgid "This chat is end-to-end encrypted"
 msgstr "هذه المحادثة مشفّرة من طرف إلى طرف"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. اكتب هنا من زرزور على الويب أو على حاسوبك."
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "هذه المكالمة مشفّرة من طرف إلى طرف، وتطبيق الهاتف لا يستطيع تشفير المكالمات بعد. انضم من زرزور على الويب أو على حاسوبك."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا."

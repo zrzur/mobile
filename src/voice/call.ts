@@ -14,6 +14,7 @@ import type { LocalTrack, LocalVideoTrack, Participant, RemoteParticipant, Remot
 import { Dimensions, PermissionsAndroid, PixelRatio, Platform } from "react-native";
 import { createComputed, createRoot } from "solid-js";
 
+import { encryptedChatsLoaded, isEncryptedChat, markEncryptedChat } from "@/chat/encryptedChats";
 import { explainForCall, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
@@ -158,7 +159,7 @@ function patch(change: Partial<CallSnapshot>) {
  * when too many watch (sound only; organisers, referees and commentators
  * always get video).
  */
-type Auth = { url: string; token: string; screen_quality?: unknown; screen_max_bitrate?: unknown; video?: unknown };
+type Auth = { url: string; token: string; screen_quality?: unknown; screen_max_bitrate?: unknown; video?: unknown; e2ee?: unknown };
 
 /** Sounds of the server the call is in, for sounds others play */
 type SoundEntry = Pick<SoundboardSound, "_id" | "volume">;
@@ -328,6 +329,14 @@ class CallController {
     else this.#droppedAt = undefined;
     this.#held = false;
 
+    // a chat known to be encrypted: refused before the server is asked, so nobody is rung
+    const dm = channel.type === "DirectMessage" || channel.type === "Group";
+    if (dm && isEncryptedChat(channel.id)) {
+      this.leave();
+      patch({ channelId: channel.id, error: "encrypted" });
+      return;
+    }
+
     const prefs = await secureStorage
       .get(VOICE_KEY)
       .then((raw) => readPrefs(raw, VOICE_DEFAULTS))
@@ -368,7 +377,6 @@ class CallController {
     authRequest.catch(() => undefined);
     const bitrate = this.#findBitrate(channel);
 
-    const dm = channel.type === "DirectMessage" || channel.type === "Group";
     const route = rejoining ? callStore.get().output : defaultRoute(dm);
     try {
       await this.#configureAudio(rt, route);
@@ -409,6 +417,14 @@ class CallController {
       if (attempt !== this.#attempt) return;
       if (!auth.token || !auth.url) throw new Error("Missing voice connection token");
       if (!allowedVoiceUrl(auth.url, __DEV__)) throw new Error("Voice server address not allowed");
+      // the server says the call is encrypted, or the chat turned out to be: this
+      // phone cannot encrypt, so its microphone and camera stay out
+      await encryptedChatsLoaded();
+      if (attempt !== this.#attempt) return;
+      if (auth.e2ee === true || (dm && isEncryptedChat(channel.id))) {
+        if (dm) markEncryptedChat(channel.id);
+        throw JSON.stringify({ type: "E2eeCallUnsupported" });
+      }
       // a commentator's screen share is capped at what the server's level gives (none: as before)
       this.#screenQuality = screenQualityOf(auth);
       this.#screenMaxBitrate = screenMaxBitrateOf(auth);

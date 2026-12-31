@@ -47,6 +47,8 @@ export function useVoiceText() {
         return t`No media device was found. Check your device settings.`;
       case "notFriends":
         return t`You can call once they accept your message.`;
+      case "encrypted":
+        return t`This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer.`;
       case "failed":
         return t`Voice connection failed. Check your connection and try again.`;
     }

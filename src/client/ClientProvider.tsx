@@ -5,6 +5,7 @@ import { addNetworkStateListener } from "expo-network";
 import { AppState } from "react-native";
 
 import type { Session } from "@/auth/session";
+import { attachEncryptedChats } from "@/chat/encryptedDoor";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
 // before any message is built: keeps the API's system objects (call `missed`)
 import "@/sdk/rawSystem";
@@ -49,6 +50,8 @@ function newClient(session: Session): Client {
   const kept = cachedConfig(session.apiUrl) as ConstructorParameters<typeof Client>[1];
   const client = new Client({ baseURL: session.apiUrl, autoReconnect: true, syncUnreads: true }, kept);
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
+  // nothing readable leaves for a chat known to be encrypted (encryptedDoor.ts)
+  attachEncryptedChats(client, session.userId);
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
   // the team tag beside names (shown_team) and the team events, proposal 0008

@@ -23,6 +23,7 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 
 ### Changed
 
+- Encrypted chats: the phone remembers which chats are encrypted (until you sign out). It cannot encrypt yet, so nothing is sent or forwarded there and their calls are not joined; the app says to use Zrzur on the web or on a computer.
 - Calls sound better: 64 kbps, or more by the server's level, always sending (the first sound of a word is no longer cut), with redundant packets against loss. Music mode sends at 128 kbps without any voice processing, as it says.
 - A dropped call tries to come back for ten minutes, with growing pauses, also when the room closed without warning.
 - The output volume and a person's volume really go up to 300 %.

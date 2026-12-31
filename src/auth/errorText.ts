@@ -63,6 +63,7 @@ const BY_TYPE = {
   DiscriminatorChangeRatelimited: msg`You changed your username twice today. Try again tomorrow.`,
   DuplicateNonce: msg`This has already been sent.`,
   EmptyMessage: msg`This message is empty and has not been sent.`,
+  E2eeRequired: msg`This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer.`,
   FileTypeNotAllowed: msg`This file type is not allowed.`,
   ImageProcessingFailed: msg`Failed to process the image you provided.`,
   NoEffect: msg`That action had no effect.`,

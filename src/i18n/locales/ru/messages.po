@@ -20209,6 +20209,14 @@ msgstr "Этот канал использует собственные прав
 msgid "This chat is end-to-end encrypted"
 msgstr "Этот чат защищён сквозным шифрованием"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "Этот чат защищён сквозным шифрованием. Пишите сюда из Zrzur в браузере или на компьютере."
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "Этот звонок защищён сквозным шифрованием, а приложение на телефоне пока не умеет шифровать звонки. Присоединитесь из Zrzur в браузере или на компьютере."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "Срок действия кода истёк. Запросите новый."
