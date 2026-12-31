@@ -4018,8 +4018,8 @@
     },
     {
       "path": "src/ui/events/EventLinkCard.tsx",
-      "sha256": "7d8512da9f741709dbe42faaff5d4f3527e434015090b3b26f85f3fc76c4173e",
-      "bytes": 9179,
+      "sha256": "d0cd6aa511b72b600ecccc90629d4096c89134bd5842a9bd03ff900a97f00c9f",
+      "bytes": 9218,
       "category": "product-source-or-build-manifest"
     },
     {
