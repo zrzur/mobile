@@ -67,7 +67,7 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
         onPress={() => onOpen(item.messageId)}
         style={{ width: size, height: size, padding: 2 }}
       >
-        <Image source={{ uri: item.preview }} style={{ flex: 1, borderRadius: radius.xs, backgroundColor: palette.field }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
+        <Image source={{ uri: item.preview }} style={{ flex: 1, borderRadius: radius.xs, backgroundColor: palette.field }} contentFit="cover" cachePolicy="memory-disk" key={item.key} recyclingKey={item.key} />
         {item.video ? (
           <View pointerEvents="none" style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, alignItems: "center", justifyContent: "center" }}>
             <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: palette.scrim, alignItems: "center", justifyContent: "center" }}>
@@ -88,7 +88,7 @@ const Tile = memo(function Tile({ item, size, onOpen }: { item: Item; size: numb
       >
         {item.kind === "link" ? (
           item.image ? (
-            <Image source={{ uri: item.image }} style={{ width: "100%", height: 84 }} contentFit="cover" cachePolicy="memory-disk" recyclingKey={item.key} />
+            <Image source={{ uri: item.image }} style={{ width: "100%", height: 84 }} contentFit="cover" cachePolicy="memory-disk" key={item.key} recyclingKey={item.key} />
           ) : (
             <View style={{ height: 84, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
               <Icon name="link" size="xxl" color={palette.iconMuted} />

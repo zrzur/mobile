@@ -176,7 +176,7 @@ const ChannelRow = memo(function ChannelRow({ id, serverId, rulesId, selected, o
           ) : null}
           <View>
             {fields.custom ? (
-              <Image source={{ uri: fields.custom }} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
+              <Image source={{ uri: fields.custom }} key={fields.custom} recyclingKey={fields.custom} style={{ width: 20, height: 20, borderRadius: radius.xs }} cachePolicy="memory-disk" />
             ) : (
               <Icon name={glyph} size="lg" color={selected ? palette.iconHover : palette.iconMuted} />
             )}

@@ -663,6 +663,7 @@ function ImageSlot({ url, round, label, onPress, testID }: { url?: string; round
       {shown ? (
         <Image
           source={{ uri: shown }}
+          key={shown}
           recyclingKey={shown}
           cachePolicy="memory-disk"
           contentFit="cover"

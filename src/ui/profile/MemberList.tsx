@@ -238,7 +238,7 @@ function Title({ name, count, icon, boxed }: { name: string; count: number; icon
       accessibilityRole="header"
       style={{ height: MEMBER_TITLE_ROW, flexDirection: "row", alignItems: "flex-end", gap: 4, paddingBottom: 6, paddingStart: boxed ? 14 : 16, paddingEnd: boxed ? 14 : 8 }}
     >
-      {icon ? <Image source={{ uri: icon }} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
+      {icon ? <Image source={{ uri: icon }} key={icon} recyclingKey={icon} cachePolicy="memory-disk" style={{ width: 16, height: 16, borderRadius: radius.xs, marginBottom: 1 }} contentFit="cover" accessibilityIgnoresInvertColors /> : null}
       <AText autoDir variant={boxed ? "small" : "caption"} weight="semibold" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {`${name} – ${count}`}
       </AText>

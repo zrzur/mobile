@@ -97,6 +97,7 @@ export function StickerPickerSheet({ channel, visible, onClose, onSend }: { chan
             style={{ flex: 1 }}
             contentFit="contain"
             cachePolicy="memory-disk"
+            key={s._id}
             recyclingKey={s._id}
           />
         </Pressable>

@@ -1,7 +1,16 @@
 import { useLingui } from "@lingui/react/macro";
 import { Image } from "expo-image";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, type ScrollViewInstance, useWindowDimensions, View } from "react-native";
+import {
+  AccessibilityInfo,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  Pressable,
+  ScrollView,
+  type ScrollViewInstance,
+  useWindowDimensions,
+  View,
+} from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -28,7 +37,12 @@ import { RText, RichSheet, withAlpha } from "./parts";
 import { radius } from "@/theme/tokens";
 
 type Results = { key: string; pages: KlipyPage[]; error?: boolean };
-type Categories = { key: string; list: KlipyCategory[]; cover?: string; error?: boolean };
+type Categories = {
+  key: string;
+  list: KlipyCategory[];
+  cover?: string;
+  error?: boolean;
+};
 
 /** Our session token, only to prove to our own GIF service who asks (never forwarded) */
 function useGifToken() {
@@ -41,7 +55,19 @@ function useGifToken() {
   }
 }
 
-function CategoryTile({ label, image, width, trending, onPress }: { label: ReactNode; image?: string; width: number; trending?: boolean; onPress: () => void }) {
+function CategoryTile({
+  label,
+  image,
+  width,
+  trending,
+  onPress,
+}: {
+  label: ReactNode;
+  image?: string;
+  width: number;
+  trending?: boolean;
+  onPress: () => void;
+}) {
   const { palette } = useTheme();
   const [failed, setFailed] = useState(false);
   return (
@@ -55,7 +81,9 @@ function CategoryTile({ label, image, width, trending, onPress }: { label: React
         overflow: "hidden",
         borderWidth: 1,
         borderColor: pressed ? palette.accent : "transparent",
-        backgroundColor: trending ? withAlpha(palette.accent, 0.55) : palette.field,
+        backgroundColor: trending
+          ? withAlpha(palette.accent, 0.55)
+          : palette.field,
         alignItems: "center",
         justifyContent: "center",
         padding: 8,
@@ -67,12 +95,31 @@ function CategoryTile({ label, image, width, trending, onPress }: { label: React
           style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
           contentFit="cover"
           cachePolicy="memory-disk"
+          key={image}
           recyclingKey={image}
           onError={() => setFailed(true)}
         />
       ) : null}
-      <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: trending && !image ? palette.overlayShadeFaint : palette.overlayShadeStrong }} />
-      <RText variant="label" weight="bold" color={palette.onOverlay} style={{ textAlign: "center" }} numberOfLines={2}>
+      <View
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor:
+            trending && !image
+              ? palette.overlayShadeFaint
+              : palette.overlayShadeStrong,
+        }}
+      />
+      <RText
+        variant="label"
+        weight="bold"
+        color={palette.onOverlay}
+        style={{ textAlign: "center" }}
+        numberOfLines={2}
+      >
         {label}
       </RText>
     </Pressable>
@@ -80,7 +127,17 @@ function CategoryTile({ label, image, width, trending, onPress }: { label: React
 }
 
 /** A still shows at once; the small animated preview plays unless motion is reduced */
-function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number; still: boolean; onPress: () => void }) {
+function GifTile({
+  gif,
+  width,
+  still,
+  onPress,
+}: {
+  gif: KlipyGif;
+  width: number;
+  still: boolean;
+  onPress: () => void;
+}) {
   const { palette } = useTheme();
   const { t } = useLingui();
   const [failed, setFailed] = useState(false);
@@ -88,7 +145,10 @@ function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number;
   const stillSrc = mediaSrc(GIF_URL, stillOf(gif));
   const animated = mediaSrc(GIF_URL, media);
   const src = still ? (stillSrc ?? animated) : (animated ?? stillSrc);
-  const height = Math.max(72, Math.round((width * (media?.height ?? 1)) / Math.max(1, media?.width ?? 1)));
+  const height = Math.max(
+    72,
+    Math.round((width * (media?.height ?? 1)) / Math.max(1, media?.width ?? 1)),
+  );
   return (
     <Pressable
       testID="gif-tile"
@@ -115,6 +175,7 @@ function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number;
           style={{ width: "100%", height: "100%" }}
           contentFit="cover"
           cachePolicy="memory-disk"
+          key={String(gif.id)}
           recyclingKey={String(gif.id)}
           autoplay={!still}
           onError={() => setFailed(true)}
@@ -132,7 +193,15 @@ function GifTile({ gif, width, still, onPress }: { gif: KlipyGif; width: number;
  * scroll. All through Zrzur's own GIF service; a press sends the GIF's
  * address through `onSend`, as the web does.
  */
-export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean; onClose: () => void; onSend: (url: string) => void }) {
+export function GifPickerSheet({
+  visible,
+  onClose,
+  onSend,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  onSend: (url: string) => void;
+}) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const token = useGifToken();
@@ -156,7 +225,9 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
 
   useEffect(() => {
     let alive = true;
-    void AccessibilityInfo.isReduceMotionEnabled().then((value) => alive && setReduceMotion(value));
+    void AccessibilityInfo.isReduceMotionEnabled().then(
+      (value) => alive && setReduceMotion(value),
+    );
     return () => {
       alive = false;
     };
@@ -169,33 +240,71 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     const controller = new AbortController();
     Promise.all([
       klipyCategories(GIF_URL, locale, token, controller.signal),
-      klipyGifs(GIF_URL, { query: "", page: 1, locale }, token, controller.signal).catch(() => undefined),
+      klipyGifs(
+        GIF_URL,
+        { query: "", page: 1, locale },
+        token,
+        controller.signal,
+      ).catch(() => undefined),
     ])
       .then(([list, first]) => {
         const top = first?.data?.[0];
-        setCategories({ key: catKey, list, cover: top ? mediaSrc(GIF_URL, previewOf(top)) : undefined });
+        setCategories({
+          key: catKey,
+          list,
+          cover: top ? mediaSrc(GIF_URL, previewOf(top)) : undefined,
+        });
       })
-      .catch(() => !controller.signal.aborted && setCategories({ key: catKey, list: [], error: true }));
+      .catch(
+        () =>
+          !controller.signal.aborted &&
+          setCategories({ key: catKey, list: [], error: true }),
+      );
     return () => controller.abort();
   }, [visible, enabled, browsing, locale, token, catKey]);
 
   useEffect(() => {
     if (!visible || !enabled || browsing) return;
     const controller = new AbortController();
-    klipyGifs(GIF_URL, { query: trending ? "" : query, page: 1, locale }, token, controller.signal)
+    klipyGifs(
+      GIF_URL,
+      { query: trending ? "" : query, page: 1, locale },
+      token,
+      controller.signal,
+    )
       .then((page) => setResults({ key: resKey, pages: [page] }))
-      .catch(() => !controller.signal.aborted && setResults({ key: resKey, pages: [], error: true }));
+      .catch(
+        () =>
+          !controller.signal.aborted &&
+          setResults({ key: resKey, pages: [], error: true }),
+      );
     scroller.current?.scrollTo({ y: 0, animated: false });
     return () => controller.abort();
   }, [visible, enabled, browsing, trending, query, locale, token, resKey]);
 
   const loadMore = () => {
     const last = results?.pages[results.pages.length - 1];
-    if (loadingMore.current || !results || results.key !== resKey || !last?.has_next) return;
+    if (
+      loadingMore.current ||
+      !results ||
+      results.key !== resKey ||
+      !last?.has_next
+    )
+      return;
     loadingMore.current = true;
     const key = results.key;
-    klipyGifs(GIF_URL, { query: trending ? "" : query, page: last.current_page + 1, locale }, token)
-      .then((page) => setResults((current) => (current && current.key === key ? { ...current, pages: [...current.pages, page] } : current)))
+    klipyGifs(
+      GIF_URL,
+      { query: trending ? "" : query, page: last.current_page + 1, locale },
+      token,
+    )
+      .then((page) =>
+        setResults((current) =>
+          current && current.key === key
+            ? { ...current, pages: [...current.pages, page] }
+            : current,
+        ),
+      )
       .catch(() => {})
       .finally(() => {
         loadingMore.current = false;
@@ -204,7 +313,8 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
 
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
-    if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 240) loadMore();
+    if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 240)
+      loadMore();
   };
 
   const type = (value: string) => {
@@ -228,23 +338,45 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     onClose();
   };
 
-  const loading = browsing ? categories?.key !== catKey : results?.key !== resKey;
-  const failed = browsing ? !!categories?.error && !loading : !!results?.error && !loading;
-  const gifs = !browsing && results?.key === resKey ? mergePages(results.pages) : [];
+  const loading = browsing
+    ? categories?.key !== catKey
+    : results?.key !== resKey;
+  const failed = browsing
+    ? !!categories?.error && !loading
+    : !!results?.error && !loading;
+  const gifs =
+    !browsing && results?.key === resKey ? mergePages(results.pages) : [];
   const [left, right] = balanceColumns(gifs);
   const column = Math.floor((Math.min(screen, 600) - 16 * 2 - 8) / 2);
-  const more = !browsing && !!results?.pages[results.pages.length - 1]?.has_next;
+  const more =
+    !browsing && !!results?.pages[results.pages.length - 1]?.has_next;
 
   let body: ReactNode;
   if (!enabled) {
     body = (
-      <EmptyState icon="gif" title={t`GIFs aren't available yet`} text={t`You can still send emoji in the meantime.`} />
+      <EmptyState
+        icon="gif"
+        title={t`GIFs aren't available yet`}
+        text={t`You can still send emoji in the meantime.`}
+      />
     );
   } else if (loading) {
     body = (
-      <View accessibilityRole="progressbar" accessibilityLabel={t`Loading GIFs`} style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel={t`Loading GIFs`}
+        style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}
+      >
         {Array.from({ length: 8 }, (_, i) => (
-          <View key={i} style={{ width: column, height: 112, borderRadius: radius.row, backgroundColor: palette.field }} />
+          <View
+            key={i}
+            style={{
+              width: column,
+              height: 112,
+              borderRadius: radius.row,
+              backgroundColor: palette.field,
+            }}
+          />
         ))}
       </View>
     );
@@ -255,13 +387,21 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
         icon="arrow-clockwise"
         title={t`Couldn't load GIFs`}
         text={t`The GIF service couldn't be reached. Please try again.`}
-        action={<Button label={t`Try again`} onPress={() => setNonce((n) => n + 1)} />}
+        action={
+          <Button label={t`Try again`} onPress={() => setNonce((n) => n + 1)} />
+        }
       />
     );
   } else if (browsing) {
     body = (
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        <CategoryTile label={t`Trending GIFs`} image={categories?.cover} width={column} trending onPress={() => setTrending(true)} />
+        <CategoryTile
+          label={t`Trending GIFs`}
+          image={categories?.cover}
+          width={column}
+          trending
+          onPress={() => setTrending(true)}
+        />
         {(categories?.list ?? []).map((category) => (
           <CategoryTile
             key={category.query}
@@ -279,35 +419,80 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
     );
   } else if (!gifs.length) {
     body = (
-      <EmptyState icon="magnifying-glass" title={t`No GIFs found`} text={t`Try a different word or explore the categories.`} action={<Button label={t`Browse categories`} onPress={reset} />} />
+      <EmptyState
+        icon="magnifying-glass"
+        title={t`No GIFs found`}
+        text={t`Try a different word or explore the categories.`}
+        action={<Button label={t`Browse categories`} onPress={reset} />}
+      />
     );
   } else {
     body = (
       <>
-        <View style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}>
+        <View
+          style={{ flexDirection: "row", gap: 8, alignItems: "flex-start" }}
+        >
           {[left, right].map((list, c) => (
             <View key={c} style={{ width: column }}>
               {list.map((gif) => (
-                <GifTile key={String(gif.id)} gif={gif} width={column} still={reduceMotion} onPress={() => send(gif)} />
+                <GifTile
+                  key={String(gif.id)}
+                  gif={gif}
+                  width={column}
+                  still={reduceMotion}
+                  onPress={() => send(gif)}
+                />
               ))}
             </View>
           ))}
         </View>
-        {more ? <View style={{ height: 112, borderRadius: radius.row, backgroundColor: palette.field }} /> : null}
+        {more ? (
+          <View
+            style={{
+              height: 112,
+              borderRadius: radius.row,
+              backgroundColor: palette.field,
+            }}
+          />
+        ) : null}
       </>
     );
   }
 
   return (
-    <RichSheet visible={visible} onClose={onClose} height={0.72} testID="gif-picker">
+    <RichSheet
+      visible={visible}
+      onClose={onClose}
+      height={0.72}
+      testID="gif-picker"
+    >
       <View accessibilityLabel={t`GIF picker`} style={{ flex: 1 }}>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingBottom: 8 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
+            paddingHorizontal: 16,
+            paddingBottom: 8,
+          }}
+        >
           {!browsing ? (
             <View style={{ marginStart: -8 }}>
-              <IconButton icon="arrow-left" size="menu" color={palette.fg2} label={t`Back to categories`} onPress={reset} />
+              <IconButton
+                icon="arrow-left"
+                size="menu"
+                color={palette.fg2}
+                label={t`Back to categories`}
+                onPress={reset}
+              />
             </View>
           ) : null}
-          <SearchField testID="gif-search" value={filter} onChange={type} placeholder={t`Search KLIPY`} />
+          <SearchField
+            testID="gif-search"
+            value={filter}
+            onChange={type}
+            placeholder={t`Search KLIPY`}
+          />
         </View>
         <ScrollView
           ref={scroller}
@@ -321,7 +506,11 @@ export function GifPickerSheet({ visible, onClose, onSend }: { visible: boolean;
           {body}
         </ScrollView>
         {enabled ? (
-          <RText variant="microLoose" color={palette.muted} style={{ textAlign: "center", paddingTop: 8 }}>
+          <RText
+            variant="microLoose"
+            color={palette.muted}
+            style={{ textAlign: "center", paddingTop: 8 }}
+          >
             Powered by KLIPY
           </RText>
         ) : null}

@@ -35,6 +35,7 @@ function SmallIcon({ uri, size }: { uri: string; size: number }) {
       style={{ width: size, height: size, borderRadius: size === 20 ? radius.full : radius.xs }}
       contentFit="cover"
       cachePolicy="memory-disk"
+      key={uri}
       recyclingKey={uri}
       onError={() => setFailed(true)}
     />

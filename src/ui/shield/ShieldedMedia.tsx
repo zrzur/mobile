@@ -44,6 +44,7 @@ function Blurred({ source, uri }: { source: React.ComponentProps<typeof Image>["
       accessibilityIgnoresInvertColors
       contentFit="cover"
       cachePolicy="memory-disk"
+      key={`shield-${uri}`}
       recyclingKey={`shield-${uri}`}
       style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}
     />

@@ -12,7 +12,7 @@ Zrzur is a volunteer project. It is built in free time, alongside work and schoo
 
 ## Before you open a pull request
 
-- Run `npm run check` (type check, lint and tests, see [README.md](./README.md)).
+- Run `npm run check` (type check, lint and tests, see [README.md](../README.md)).
 - New user-facing text goes through Lingui: run `npm run i18n:extract`, translate it in every catalog under `src/i18n/locales/` (English, Arabic in Modern Standard Arabic, and German at least), then `npm run i18n:compile` and commit the `.po` and `messages.ts` files together.
 - Check new screens right to left (Arabic) and on a tablet width.
 - Do not add `android/` or `ios/` folders: native settings belong in `app.json` and config plugins.
@@ -41,7 +41,7 @@ change, or have the right to submit it under this repository's licence.
 git commit -s -m "Short description of the change"
 ```
 
-Your contribution is published under the licence in [LICENSE](./LICENSE).
+Your contribution is published under the licence in [LICENSE](../LICENSE).
 
 ## Issues
 
@@ -53,4 +53,4 @@ Please do not report Zrzur issues to the Stoat team.
 
 ## Conduct
 
-This project follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
+This project follows the [Code of Conduct](https://github.com/zrzur/.github/blob/main/CODE_OF_CONDUCT.md).

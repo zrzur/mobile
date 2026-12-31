@@ -33,7 +33,10 @@ function packAst(xml: string): JsxAST | null {
 type Presence = "Online" | "Idle" | "Focus" | "Busy" | "Invisible" | undefined;
 
 /** Presence dot colours from the theme (light themes use darker dots that keep 3:1) */
-export function presenceColour(palette: Palette, presence: string | undefined): string {
+export function presenceColour(
+  palette: Palette,
+  presence: string | undefined,
+): string {
   switch (presence) {
     case "Online":
       return palette.online;
@@ -68,7 +71,15 @@ export function presenceDotSize(avatar: number) {
  * in the avatar's bottom end corner, touching its edges, on a disc of the
  * surface `gap` wider (the web's cut-out).
  */
-export const PresenceDot = memo(function PresenceDot({ presence, avatar, ring }: { presence: string; avatar: number; ring: string }) {
+export const PresenceDot = memo(function PresenceDot({
+  presence,
+  avatar,
+  ring,
+}: {
+  presence: string;
+  avatar: number;
+  ring: string;
+}) {
   const { diameter: d, gap } = presenceDotSize(avatar);
   const outer = d + gap * 2;
   return (
@@ -95,7 +106,15 @@ export const PresenceDot = memo(function PresenceDot({ presence, avatar, ring }:
  * The presence shape alone, `size` across (web UserStatus at a size: the
  * status rows of the You sheet); `ring` is the surface its holes show.
  */
-export function PresenceMark({ presence, size: d, ring }: { presence: string; size: number; ring: string }) {
+export function PresenceMark({
+  presence,
+  size: d,
+  ring,
+}: {
+  presence: string;
+  size: number;
+  ring: string;
+}) {
   const { palette } = useTheme();
   const colour = presenceColour(palette, presence);
   const hole = (size: number, offset = 0) => ({
@@ -108,32 +127,77 @@ export function PresenceMark({ presence, size: d, ring }: { presence: string; si
   });
   switch (presence) {
     case "Online":
-      return <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour }} />;
+      return (
+        <View
+          style={{
+            width: d,
+            height: d,
+            borderRadius: d / 2,
+            backgroundColor: colour,
+          }}
+        />
+      );
     case "Idle":
       // web: the disc less a 4-in-10 circle 2 up and 2 back (a moon)
       return (
-        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour, overflow: "hidden" }}>
+        <View
+          style={{
+            width: d,
+            height: d,
+            borderRadius: d / 2,
+            backgroundColor: colour,
+            overflow: "hidden",
+          }}
+        >
           <View style={[hole(d * 0.8, -d * 0.2), { backgroundColor: ring }]} />
         </View>
       );
     case "Busy":
       // web: a 6-by-2 bar across the middle
       return (
-        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour, alignItems: "center", justifyContent: "center" }}>
-          <View style={{ width: d * 0.6, height: d * 0.2, backgroundColor: ring }} />
+        <View
+          style={{
+            width: d,
+            height: d,
+            borderRadius: d / 2,
+            backgroundColor: colour,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <View
+            style={{ width: d * 0.6, height: d * 0.2, backgroundColor: ring }}
+          />
         </View>
       );
     case "Focus":
       // web: a 1-in-10 ring round a 4-in-10 dot
       return (
-        <View style={{ width: d, height: d, borderRadius: d / 2, backgroundColor: colour }}>
+        <View
+          style={{
+            width: d,
+            height: d,
+            borderRadius: d / 2,
+            backgroundColor: colour,
+          }}
+        >
           <View style={[hole(d * 0.8), { backgroundColor: ring }]} />
           <View style={[hole(d * 0.4), { backgroundColor: colour }]} />
         </View>
       );
     default:
       // offline and invisible: a 2-in-10 ring, hollow
-      return <View style={{ width: d, height: d, borderRadius: d / 2, borderWidth: d * 0.2, borderColor: colour }} />;
+      return (
+        <View
+          style={{
+            width: d,
+            height: d,
+            borderRadius: d / 2,
+            borderWidth: d * 0.2,
+            borderColor: colour,
+          }}
+        />
+      );
   }
 }
 
@@ -167,13 +231,34 @@ export const Avatar = memo(function Avatar({
   return (
     <View style={{ width: size, height: size }}>
       {pack ? (
-        <View testID="avatar-pack" style={{ width: size, height: size, borderRadius: radius, overflow: "hidden" }} accessibilityIgnoresInvertColors>
-          <SvgAst ast={packAst(pack)} override={{ width: size, height: size }} />
+        <View
+          testID="avatar-pack"
+          style={{
+            width: size,
+            height: size,
+            borderRadius: radius,
+            overflow: "hidden",
+          }}
+          accessibilityIgnoresInvertColors
+        >
+          <SvgAst
+            ast={packAst(pack)}
+            override={{ width: size, height: size }}
+          />
         </View>
       ) : url ? (
         <Image
+          // a fresh view for each picture: FlashList hands a row's views to
+          // another message, and on Android a reused view kept drawing the
+          // previous person's picture (two avatars seen swapped, 2026-12-10)
+          key={url}
           source={{ uri: url }}
-          style={{ width: size, height: size, borderRadius: radius, backgroundColor: palette.field }}
+          style={{
+            width: size,
+            height: size,
+            borderRadius: radius,
+            backgroundColor: palette.field,
+          }}
           cachePolicy="memory-disk"
           recyclingKey={url}
           transition={120}
@@ -192,7 +277,10 @@ export const Avatar = memo(function Avatar({
           }}
         >
           <AText
-            size={Math.max(10, Math.round(size * (letters.length > 1 ? 0.34 : 0.4)))}
+            size={Math.max(
+              10,
+              Math.round(size * (letters.length > 1 ? 0.34 : 0.4)),
+            )}
             line={Math.round(size * 0.5)}
             weight="semibold"
             color={palette.fg}
@@ -203,7 +291,13 @@ export const Avatar = memo(function Avatar({
           </AText>
         </View>
       )}
-      {presence ? <PresenceDot presence={presence} avatar={size} ring={ring ?? palette.frame} /> : null}
+      {presence ? (
+        <PresenceDot
+          presence={presence}
+          avatar={size}
+          ring={ring ?? palette.frame}
+        />
+      ) : null}
     </View>
   );
 });
@@ -214,7 +308,14 @@ export function UserAvatar({
   size,
   showPresence,
 }: {
-  user: { avatarURL?: string; displayName?: string; username?: string; presence?: string } | undefined;
+  user:
+    | {
+        avatarURL?: string;
+        displayName?: string;
+        username?: string;
+        presence?: string;
+      }
+    | undefined;
   size: number;
   showPresence?: boolean;
 }) {

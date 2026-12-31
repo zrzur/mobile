@@ -31,6 +31,10 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 - The conversation list kept an empty second line after signing out and in again, or when the newest message was a call line.
 - Gift and other errors say what happened (a used gift link, all Wings given, an action that can't be done right now) instead of a general error.
 
+### Changed
+
+- The repository's front page is shorter and its README says what is where: how to contribute and the security policy are in `.github/`, the publication policy and the licence of the Expo template in `docs/`.
+
 ## [26.4.0] - 2026-12-09
 ### Added
 

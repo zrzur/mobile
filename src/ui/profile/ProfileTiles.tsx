@@ -165,7 +165,7 @@ function WornPlate({ look, wearer, width }: { look: UserStyle; wearer: Wearer; w
   return (
     <View style={{ width, aspectRatio: NAMEPLATE_RATIO, borderRadius: radius.md, overflow: "hidden", paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 12 }}>
       {plate ? (
-        <Image source={{ uri: plate }} contentFit="fill" cachePolicy="memory-disk" recyclingKey={plate} accessibilityIgnoresInvertColors style={[StyleSheet.absoluteFill, isRTL() ? { transform: [{ scaleX: -1 }] } : null]} />
+        <Image source={{ uri: plate }} contentFit="fill" cachePolicy="memory-disk" key={plate} recyclingKey={plate} accessibilityIgnoresInvertColors style={[StyleSheet.absoluteFill, isRTL() ? { transform: [{ scaleX: -1 }] } : null]} />
       ) : null}
       <ProfileAvatar url={wearer.avatar} name={wearer.name} size={40} decorationUri={decorationUrl(look, cdn, motion)} />
       <AText
@@ -192,7 +192,7 @@ function WornPlateTile({ look, size }: { look: UserStyle; size: number }) {
   const url = isCommunityRef(look.nameplate) ? (motion ? communityFileUrl(cdn, look.nameplate_file) : communityStillUrl(cdn, look.nameplate_file)) : nameplateUrl(look, cdn);
   return (
     <Stage size={size}>
-      {url ? <Image source={{ uri: url }} contentFit="contain" cachePolicy="memory-disk" recyclingKey={url} accessibilityIgnoresInvertColors style={{ width: size, aspectRatio: NAMEPLATE_RATIO, borderRadius: radius.row, transform: isRTL() ? [{ scaleX: -1 }] : undefined }} /> : null}
+      {url ? <Image source={{ uri: url }} contentFit="contain" cachePolicy="memory-disk" key={url} recyclingKey={url} accessibilityIgnoresInvertColors style={{ width: size, aspectRatio: NAMEPLATE_RATIO, borderRadius: radius.row, transform: isRTL() ? [{ scaleX: -1 }] : undefined }} /> : null}
     </Stage>
   );
 }

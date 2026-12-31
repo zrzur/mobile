@@ -59,6 +59,7 @@ export const StickerView = memo(function StickerView({ message, onLongPress }: {
         contentFit="contain"
         autoplay={!still}
         transition={120}
+        key={sticker.id}
         recyclingKey={sticker.id}
         onError={() => setFailed(true)}
       />

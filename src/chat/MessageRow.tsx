@@ -258,6 +258,7 @@ function Attachments({ files: current, source, message, onHold }: { files: Attac
                   contentFit="contain"
                   // fades in once loaded (web arrivingPicture, 280 ms)
                   transition={reduce || isPictureReady(f.url) ? null : 280}
+                  key={f.url}
                   recyclingKey={f.url}
                   onLoad={() => markPictureReady(f.url)}
                 />
@@ -731,6 +732,7 @@ export const MessageRow = memo(function MessageRow({ id, tail, selfId, serverId,
         accessibilityLabel={f.roleIcon.name}
         accessibilityIgnoresInvertColors
         cachePolicy="memory-disk"
+        key={f.roleIcon.url}
         recyclingKey={f.roleIcon.url}
         style={{ width: 16, height: 16, borderRadius: radius.xs }}
       />
