@@ -8484,6 +8484,7 @@ msgid "Goes off again when the share ends, unless you turned it on yourself."
 msgstr "Goes off again when the share ends, unless you turned it on yourself."
 
 #: src/ui/events/EventAnswer.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 msgctxt "event answer"
@@ -9250,6 +9251,10 @@ msgstr "Insults, slurs and hateful names for people."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Insults, targeting someone, unwanted contact or raids"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Interested"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -20145,6 +20150,10 @@ msgstr "This bot is private and can only be added by the creator."
 msgid "This bot isn't on Discover."
 msgstr "This bot isn't on Discover."
 
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+
 #: src/auth/teamErrors.ts
 msgid "This can't be done right now."
 msgstr "This can't be done right now."
@@ -20212,10 +20221,6 @@ msgstr "This chat is end-to-end encrypted"
 #: src/auth/errorText.ts
 msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
 msgstr "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
-
-#: src/voice/ui/text.ts
-msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
-msgstr "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
@@ -21086,6 +21091,10 @@ msgctxt "calendar"
 msgid "Today"
 msgstr "Today"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "Today, {time}"
+msgstr "Today, {time}"
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Toggle colour theme"
 msgstr "Toggle colour theme"
@@ -21094,6 +21103,10 @@ msgstr "Toggle colour theme"
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "Tomorrow morning"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Tomorrow, {time}"
+msgstr "Tomorrow, {time}"
 
 #: src/chat/RemindSheet.tsx
 #: src/chat/scheduled/ScheduleSheet.tsx

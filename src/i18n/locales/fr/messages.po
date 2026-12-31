@@ -8484,6 +8484,7 @@ msgid "Goes off again when the share ends, unless you turned it on yourself."
 msgstr "Se désactive à la fin du partage, sauf si tu l’as activé toi-même."
 
 #: src/ui/events/EventAnswer.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 msgctxt "event answer"
@@ -9250,6 +9251,10 @@ msgstr "Insultes, injures et termes haineux visant des personnes."
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "Insultes, harcèlement ciblé, contact non désiré ou raids"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "Ça m’intéresse"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -20145,6 +20150,10 @@ msgstr "Ce bot est privé et ne peut être ajouté que par son créateur."
 msgid "This bot isn't on Discover."
 msgstr "Ce bot n'est pas dans Découvrir."
 
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "Cet appel est chiffré de bout en bout, et l'application mobile ne sait pas encore chiffrer les appels. Rejoins-le depuis Zrzur sur le web ou sur ton ordinateur."
+
 #: src/auth/teamErrors.ts
 msgid "This can't be done right now."
 msgstr "Impossible pour le moment."
@@ -20212,10 +20221,6 @@ msgstr "Cette discussion est chiffrée de bout en bout"
 #: src/auth/errorText.ts
 msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
 msgstr "Cette discussion est chiffrée de bout en bout. Écris ici depuis Zrzur sur le web ou sur ton ordinateur."
-
-#: src/voice/ui/text.ts
-msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
-msgstr "Cet appel est chiffré de bout en bout, et l'application mobile ne sait pas encore chiffrer les appels. Rejoins-le depuis Zrzur sur le web ou sur ton ordinateur."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
@@ -21086,6 +21091,10 @@ msgctxt "calendar"
 msgid "Today"
 msgstr "Aujourd’hui"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "Today, {time}"
+msgstr "Aujourd’hui, {time}"
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Toggle colour theme"
 msgstr "Basculer le thème de couleurs"
@@ -21094,6 +21103,10 @@ msgstr "Basculer le thème de couleurs"
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "Demain matin"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Tomorrow, {time}"
+msgstr "Demain, {time}"
 
 #: src/chat/RemindSheet.tsx
 #: src/chat/scheduled/ScheduleSheet.tsx

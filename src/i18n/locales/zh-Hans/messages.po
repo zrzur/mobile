@@ -8484,6 +8484,7 @@ msgid "Goes off again when the share ends, unless you turned it on yourself."
 msgstr "共享结束时会自动关闭，除非是你自己打开的。"
 
 #: src/ui/events/EventAnswer.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 msgctxt "event answer"
@@ -9250,6 +9251,10 @@ msgstr "侮辱、歧视性称呼以及针对他人的仇恨称谓。"
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "侮辱、针对他人、骚扰或突袭"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "感兴趣"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -20145,6 +20150,10 @@ msgstr "该机器人是私有的，只有创建者可以添加。"
 msgid "This bot isn't on Discover."
 msgstr "此机器人未上架“发现”。"
 
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "此通话已端到端加密，而手机应用暂时还无法加密通话。请在网页版或电脑版 Zrzur 中加入。"
+
 #: src/auth/teamErrors.ts
 msgid "This can't be done right now."
 msgstr "目前无法执行此操作。"
@@ -20212,10 +20221,6 @@ msgstr "此聊天已端到端加密"
 #: src/auth/errorText.ts
 msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
 msgstr "此聊天已端到端加密。请在网页版或电脑版 Zrzur 中发送消息。"
-
-#: src/voice/ui/text.ts
-msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
-msgstr "此通话已端到端加密，而手机应用暂时还无法加密通话。请在网页版或电脑版 Zrzur 中加入。"
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
@@ -21086,6 +21091,10 @@ msgctxt "calendar"
 msgid "Today"
 msgstr "今天"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "Today, {time}"
+msgstr "今天 {time}"
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Toggle colour theme"
 msgstr "切换颜色主题"
@@ -21094,6 +21103,10 @@ msgstr "切换颜色主题"
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "明天早上"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Tomorrow, {time}"
+msgstr "明天 {time}"
 
 #: src/chat/RemindSheet.tsx
 #: src/chat/scheduled/ScheduleSheet.tsx

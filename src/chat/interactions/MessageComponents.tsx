@@ -9,6 +9,7 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText, Card, haptics, Icon, NoteBox, PressScale } from "@/ui/kit";
 
 import { MessageContent } from "../MessageContent";
+import { STRIPE, StartStripe } from "../rich/parts";
 import { openLink, openViewer } from "../overlays";
 import type { MessageBlockProps } from "../slots";
 import { EmojiMark, useEmojiLabel } from "./EmojiMark";
@@ -201,7 +202,8 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
     case "Container": {
       const accent = safeColour(block.accent ?? undefined);
       return (
-        <Card padding={12} style={{ borderStartWidth: accent ? 4 : 0, borderStartColor: accent }}>
+        <Card padding={12} style={accent ? { overflow: "hidden", paddingStart: STRIPE + 12 } : undefined}>
+          {accent ? <StartStripe colour={accent} /> : null}
           <Veil hidden={block.spoiler}>
             <View style={{ gap: 8 }}>
               {/* a card in a card is not drawn (web) */}

@@ -8484,6 +8484,7 @@ msgid "Goes off again when the share ends, unless you turned it on yourself."
 msgstr "يتوقف من جديد عند انتهاء المشاركة، إلا إذا شغّلته بنفسك."
 
 #: src/ui/events/EventAnswer.tsx
+#: src/ui/events/EventLinkCard.tsx
 #: src/ui/events/EventScreen.tsx
 #: src/ui/events/EventStats.tsx
 msgctxt "event answer"
@@ -9250,6 +9251,10 @@ msgstr "الشتائم والإهانات والألقاب التي تحقّر �
 #: src/ui/profile/ReportFlow.tsx
 msgid "Insults, targeting someone, unwanted contact or raids"
 msgstr "إهانات، أو استهداف شخص ما، أو تواصل غير مرغوب فيه، أو غارات"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Interested"
+msgstr "مهتم"
 
 #: src/ui/profile/ProfileSections.tsx
 msgid "Interests"
@@ -20145,6 +20150,10 @@ msgstr "هذا البوت خاص، ولا يستطيع إضافته إلا من 
 msgid "This bot isn't on Discover."
 msgstr "هذا البوت غير موجود في الاستكشاف."
 
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "هذه المكالمة مشفّرة من طرف إلى طرف، وتطبيق الهاتف لا يستطيع تشفير المكالمات بعد. انضم من زرزور على الويب أو على حاسوبك."
+
 #: src/auth/teamErrors.ts
 msgid "This can't be done right now."
 msgstr "لا يمكن فعل ذلك حاليًا."
@@ -20212,10 +20221,6 @@ msgstr "هذه المحادثة مشفّرة من طرف إلى طرف"
 #: src/auth/errorText.ts
 msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
 msgstr "هذه المحادثة مشفّرة من طرف إلى طرف. اكتب هنا من زرزور على الويب أو على حاسوبك."
-
-#: src/voice/ui/text.ts
-msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
-msgstr "هذه المكالمة مشفّرة من طرف إلى طرف، وتطبيق الهاتف لا يستطيع تشفير المكالمات بعد. انضم من زرزور على الويب أو على حاسوبك."
 
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
@@ -21086,6 +21091,10 @@ msgctxt "calendar"
 msgid "Today"
 msgstr "اليوم"
 
+#: src/ui/events/EventLinkCard.tsx
+msgid "Today, {time}"
+msgstr "اليوم، {time}"
+
 #: src/ui/auth/AuthPage.tsx
 msgid "Toggle colour theme"
 msgstr "تبديل الوضع اللوني"
@@ -21094,6 +21103,10 @@ msgstr "تبديل الوضع اللوني"
 #: src/chat/scheduled/ScheduleSheet.tsx
 msgid "Tomorrow morning"
 msgstr "صباح الغد"
+
+#: src/ui/events/EventLinkCard.tsx
+msgid "Tomorrow, {time}"
+msgstr "غدًا، {time}"
 
 #: src/chat/RemindSheet.tsx
 #: src/chat/scheduled/ScheduleSheet.tsx
