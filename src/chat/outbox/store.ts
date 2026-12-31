@@ -3,6 +3,7 @@
  * a time in the order written. See rules.ts for the behaviour.
  */
 import { markEncryptedChat } from "../encryptedChats";
+import { assertNotEncrypted } from "../encryptedDoor";
 import { SILENT_FLAG } from "../scheduled/silent";
 import type { Channel, Client } from "@zrzur/sdk/solid";
 import { File, Paths } from "expo-file-system";
@@ -123,6 +124,8 @@ async function uploadAll(client: Client, entry: OutboxEntry): Promise<string[]> 
 async function attempt(client: Client, channel: Channel, entry: OutboxEntry): Promise<"sent" | "wait" | "failed"> {
   set(patchEntry(outbox, entry.channelId, entry.key, { status: "sending", error: undefined }));
   try {
+    // an encrypted chat: its files are not even uploaded
+    await assertNotEncrypted(entry.channelId);
     const attachments = entry.files?.length ? await uploadAll(client, entry) : [];
     const message = await channel.sendMessage(
       {

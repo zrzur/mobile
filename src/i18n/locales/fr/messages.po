@@ -20209,6 +20209,14 @@ msgstr "Ce salon utilise ses propres permissions."
 msgid "This chat is end-to-end encrypted"
 msgstr "Cette discussion est chiffrée de bout en bout"
 
+#: src/auth/errorText.ts
+msgid "This chat is end-to-end encrypted. Write here from Zrzur on the web or on your computer."
+msgstr "Cette discussion est chiffrée de bout en bout. Écris ici depuis Zrzur sur le web ou sur ton ordinateur."
+
+#: src/voice/ui/text.ts
+msgid "This call is end-to-end encrypted, and the phone app can't encrypt calls yet. Join from Zrzur on the web or on your computer."
+msgstr "Cet appel est chiffré de bout en bout, et l'application mobile ne sait pas encore chiffrer les appels. Rejoins-le depuis Zrzur sur le web ou sur ton ordinateur."
+
 #: src/ui/settings/programs/useProgramText.ts
 msgid "This code has expired. Ask for a new one."
 msgstr "Ce code a expiré. Demandes-en un nouveau."

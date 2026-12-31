@@ -26,6 +26,8 @@ jest.mock("@zrzur/sdk/solid/voiceExtras", () => ({
 }));
 
 // eslint-disable-next-line import/first
+import { forgetEncryptedChats } from "@/chat/encryptedChats";
+// eslint-disable-next-line import/first
 import { call, callStore } from "../call";
 // eslint-disable-next-line import/first
 import { rings, resetRings } from "../ringing";
@@ -178,6 +180,24 @@ describe("call controller", () => {
     expect(callStore.get().tiles.map((t) => t.id)).toEqual(["me"]);
     // the mute state goes to the API for people outside the call
     expect(client.api.patch).toHaveBeenCalledWith("/channels/ch1/voice_state", { muted: false, deafened: false });
+  });
+
+  it("never joins an encrypted chat's call: this phone cannot encrypt it", async () => {
+    FakeRoom.last = undefined;
+    // the server says so in its answer: no connection, no microphone
+    const channel = fakeChannel("DirectMessage", { joinCall: jest.fn(async () => ({ url: "wss://voice.example", token: "tok", e2ee: true })) });
+    await call.join(channel as never);
+    const room = FakeRoom.last as FakeRoom | undefined;
+    expect(room!.connect).not.toHaveBeenCalled();
+    expect(room!.localParticipant.setMicrophoneEnabled).not.toHaveBeenCalled();
+    expect(callStore.get()).toMatchObject({ status: "idle", channelId: "ch1", error: "encrypted" });
+
+    // known from then on: not even asked, though the server now says nothing
+    const again = fakeChannel("DirectMessage");
+    await call.join(again as never);
+    expect(again.joinCall).not.toHaveBeenCalled();
+    expect(callStore.get()).toMatchObject({ status: "idle", channelId: "ch1", error: "encrypted" });
+    forgetEncryptedChats();
   });
 
   it("mutes, deafens and silences the voices", async () => {

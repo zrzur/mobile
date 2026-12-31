@@ -1,6 +1,7 @@
 import type { Client } from "@zrzur/sdk/solid";
 import { useSyncExternalStore } from "react";
 
+import { assertNotEncrypted } from "../encryptedDoor";
 import type { ScheduledMessage } from "./model";
 
 /**
@@ -62,6 +63,9 @@ export async function scheduleMessage(
 }
 
 export async function editScheduled(client: Client, id: string, data: { content?: string; send_at?: number; silent?: boolean }) {
+  // the server keeps the words readable until their time; the other calls name their chat
+  const channel = data.content ? snapshot.list.find((m) => m._id === id)?.channel : undefined;
+  if (channel) await assertNotEncrypted(channel);
   const edited = (await raw(client).patch(`/users/@me/scheduled_messages/${id}`, data)) as ScheduledMessage;
   set({ list: snapshot.list.map((m) => (m._id === id ? edited : m)) });
   return edited;

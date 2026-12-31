@@ -51,6 +51,7 @@ export type VoiceErrorKind =
   | "notFriends"
   | "commentaryFull"
   | "liveRoomsFull"
+  | "encrypted"
   | "failed";
 
 export function voiceErrorKind(error: unknown): VoiceErrorKind {
@@ -88,6 +89,9 @@ export function voiceErrorKind(error: unknown): VoiceErrorKind {
     // a tournament's commentary room (proposal 0006): this room, or every live room of the instance
     case "CommentaryRoomFull":
       return commentaryFullOfInstance(error) ? "liveRoomsFull" : "commentaryFull";
+    // this phone cannot encrypt a call: never joined in plain
+    case "E2eeCallUnsupported":
+      return "encrypted";
     default:
       return "failed";
   }
@@ -103,7 +107,7 @@ function commentaryFullOfInstance(error: unknown): boolean {
 /** Whether a failed rejoin may be tried again (a server refusal is final) */
 export function canRetryRejoin(error: unknown): boolean {
   const type = voiceErrorType(error);
-  return type !== "AlreadyConnected" && type !== "VoiceRejoinRefused";
+  return type !== "AlreadyConnected" && type !== "VoiceRejoinRefused" && type !== "E2eeCallUnsupported";
 }
 
 /** Waits between the first rejoin attempts after a drop (desktop: rejoin.rs) */
