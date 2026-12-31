@@ -3676,8 +3676,8 @@
     },
     {
       "path": "src/ui/defaultAvatars.generated.ts",
-      "sha256": "c20d2fa375b63d648190326131e84a270c28e874db0a1f3ec4fe7b37c355e906",
-      "bytes": 25366,
+      "sha256": "698f99684d24c5d9ed7f03832fb2ec6cd3eb4b74ddec10afb8b7618a576653ed",
+      "bytes": 25406,
       "category": "product-source-or-build-manifest"
     },
     {
