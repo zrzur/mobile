@@ -51,6 +51,12 @@
       "category": "product-source-or-build-manifest"
     },
     {
+      "path": ".gitleaksignore",
+      "sha256": "04722049c6bec9972323941bb095f0bcafe7f28cb188149529aa460ceed2da9f",
+      "bytes": 167,
+      "category": "product-source-or-build-manifest"
+    },
+    {
       "path": ".vscode/extensions.json",
       "sha256": "f54cd822dce0af53953015f71ce04f91d4fcec4ac02ecb28658d636004c4bbce",
       "bytes": 50,
