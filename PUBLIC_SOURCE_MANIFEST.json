@@ -472,7 +472,7 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "49388ccb2da3fc9ece0a900b53a7b1f2101d283b0d57df9ccbe56516b7716c92",
+      "sha256": "cfcde5fb0930eec2fc96ab0069430f21bc4632a2cebf3ff7f1e16f1d82cbb3e9",
       "bytes": 827414,
       "category": "product-source-or-build-manifest"
     },
