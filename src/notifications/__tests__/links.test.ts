@@ -145,4 +145,18 @@ describe("event links (26.4.0)", () => {
     // the events page of a server stays the server
     expect(parseDeepLink(`https://app.zrzur.com/server/${S}/events`)).toEqual({ kind: "server", serverId: S });
   });
+
+  it("opens tournaments, a tournament and one of its matches (proposal 0006)", () => {
+    const T = "01HTOURNAMENT0000000000000";
+    const MT = "01HMATCH000000000000000000";
+    const list = parseDeepLink(`https://app.zrzur.com/server/${S}/tournaments`);
+    expect(list).toEqual({ kind: "tournaments", serverId: S });
+    expect(linkHref(list!)).toBe(`/tournaments/${S}`);
+    expect(parseDeepLink(`https://app.zrzur.com/server/${S}/tournaments/new`)).toEqual({ kind: "tournaments", serverId: S });
+    const one = parseDeepLink(`zrzur://server/${S}/tournaments/${T}/bracket`);
+    expect(one).toEqual({ kind: "tournaments", serverId: S, tournamentId: T });
+    expect(linkHref(one!)).toBe(`/tournament/${T}?server=${S}`);
+    const match = parseDeepLink(`https://app.zrzur.com/server/${S}/tournaments/${T}/matches/${MT}`);
+    expect(linkHref(match!)).toBe(`/tournament-match/${MT}?server=${S}&tournament=${T}`);
+  });
 });

@@ -8,6 +8,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useChannel, useConversationIds, useFields, useServer, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { conversationName } from "@/ui/app/ConversationList";
@@ -30,7 +31,7 @@ import { useRailEntries } from "@/ui/server/RailFolders";
 
 import { useFirstRun, useGreeting } from "./FirstScreen";
 import { autoFill } from "./grid";
-import { haptics } from "@/ui/kit/haptics";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** web Content: 808 px at most, 24 px round it (32 under), 32 px between the sections */
 const MAX = 808;
@@ -114,7 +115,8 @@ function Hero({ firstRun, friendsOnline }: { firstRun: boolean; friendsOnline: b
         </Decorated>
         <View style={{ flex: 1, minWidth: 0 }}>
           <AText autoDir variant="headline" weight="bold" color={text} accessibilityRole="header">
-            {greeting}
+            {/* while connecting the name is not known yet: no "Good morning, " with nothing after it (the line keeps its height) */}
+            {me?.name ? greeting : " "}
           </AText>
           {/* full ink, not the secondary tint (web: anything less fell under 4.5:1 on a light profile colour) */}
           <AText variant="label" color={text} style={{ marginTop: 4 }}>
@@ -175,7 +177,7 @@ function Start() {
       <Button testID="home-create-server" icon="plus" label={t`Create your server`} onPress={() => router.push("/add-server")} />
       <View style={{ alignSelf: "stretch", flexDirection: three ? "row" : "column", gap: three ? 12 : 8 }}>
         <Way testID="home-join-invite" caret={!three} icon="link" title={t`Join with an invite`} line={t`A friend sent you a link? Paste it here.`} onPress={() => router.push("/add-server")} />
-        <Way testID="home-find-community" caret={!three} icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => openFromMenu("/discover")} />
+        {ON_PHONE.discover ? <Way testID="home-find-community" caret={!three} icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => openFromMenu("/discover")} /> : null}
         <Way testID="home-add-friend" caret={!three} icon="user-plus" title={t`Add a friend`} line={t`Send a request by username.`} onPress={() => router.push("/friends?add=1")} />
       </View>
     </View>
@@ -304,7 +306,7 @@ const FriendChip = memo(function FriendChip({ user }: { user: User }) {
         void user
           .openDM()
           .then((dm) => openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } }))
-          .catch(() => haptics.error())
+          .catch(showError)
       }
       style={({ pressed, hovered }) => ({
         flexDirection: "row",
@@ -530,7 +532,7 @@ export function HomePage() {
             <FooterLink testID="home-settings" icon="gear-six" label={t`Open settings`} onPress={() => router.push("/settings")} />
           </View>
 
-          <DesignsStrip width={inner} />
+          {ON_PHONE.designs ? <DesignsStrip width={inner} /> : null}
         </View>
       </ScrollView>
     </View>

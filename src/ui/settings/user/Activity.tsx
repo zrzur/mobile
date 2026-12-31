@@ -14,6 +14,7 @@ import { InkProvider, useProfileInkFor } from "@/ui/profile/parts";
 import { ProfileActivity, useActivities } from "@/ui/profile/ProfileActivity";
 
 import { ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
+import { RowDivider } from "@/ui/kit/ListRow";
 
 type Privacy = {
   share_activity?: boolean | null;
@@ -136,7 +137,8 @@ export function ActivityPage() {
           />
           {open ? (
             // the same words as the privacy policy (legal RP-04), one tap away
-            <View style={{ gap: 8, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }} testID="activity-privacy">
+            <View style={{ gap: 8, paddingVertical: 12, paddingHorizontal: 16 }} testID="activity-privacy">
+              <RowDivider />
               {[
                 t`On your computer: when sharing and "Detect games and apps" are on, the Zrzur desktop app reads the names of running programs every 15 seconds and compares them with its list and the programs you added. This happens only on your computer: only the name of a matched program is sent to Zrzur, the list of running programs never leaves your computer, and window titles, files and tabs are never read. Your choices (programs turned off, renamed or added, blocked apps, the paired browser extension) are stored only on your computer. Games, apps and the Zrzur extensions for browsers and VS Code report to the desktop app on your computer; they learn nothing about your account from Zrzur. With sharing off, the desktop app reads nothing and listens for nothing.`,
                 t`Your activity is shown to the people who can see that you are online: your friends and people in your Servers, and bots with access to presence in those Servers. Nobody sees it while you are invisible or offline, and people you blocked never see it. On accounts of people aged 16 or 17, and accounts with no stated age, only friends see it.`,
@@ -173,7 +175,8 @@ function Preview({ user, shares }: { user: User; shares: boolean }) {
   const ink = useProfileInkFor(undefined);
   const shown = shares && activities.length > 0;
   return (
-    <View style={{ gap: 8, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ gap: 8, paddingVertical: 12, paddingHorizontal: 16 }}>
+      <RowDivider />
       <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">
         {t`What others see now`}
       </AText>

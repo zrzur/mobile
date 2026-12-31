@@ -15,6 +15,11 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { lobbyShown, serverEventsOn } from "./home";
 import { canManageEvents } from "@/ui/events/permission";
 import { radius } from "@/theme/tokens";
+import { TournamentsRow } from "@/ui/tournaments/TournamentsRow";
+import { useTournamentsOn } from "@/ui/tournaments/hooks";
+
+/** One row pinned above the channels (also the Tournaments row's) */
+export type PinnedRowProps = { icon: IconName; label: string; onPress: () => void; aside?: ReactNode; testID: string };
 
 /** One row pinned above the channels: the same row as a channel (44 px on a phone) */
 function PinnedRow({ icon, label, onPress, aside, testID }: { icon: IconName; label: string; onPress: () => void; aside?: ReactNode; testID: string }) {
@@ -78,11 +83,12 @@ export function PinnedRows({ serverId }: { serverId: string }) {
   const loaded = useEventsLoaded(serverId);
   const on = !!f?.events;
   const manage = !!f?.manage;
+  const tournaments = useTournamentsOn(serverId);
   useEffect(() => {
     // load once per server; the gateway keeps the list current afterwards
     if (on && !loaded) void fetchServerEvents(client, serverId, manage).catch(() => undefined);
   }, [on, loaded, client, serverId, manage]);
-  if (!f || (!f.lobby && !f.events)) return null;
+  if (!f || (!f.lobby && !f.events && !tournaments)) return null;
   const list = ids ? ids.split(",") : [];
   return (
     <View style={{ paddingTop: 8 }}>
@@ -106,7 +112,8 @@ export function PinnedRows({ serverId }: { serverId: string }) {
           {live ? <LiveBanner serverId={serverId} eventId={live} /> : null}
         </>
       ) : null}
-      {f.lobby ? <PinnedRow testID="lobby-link" icon="house" label={t`Lobby`} onPress={() => router.push({ pathname: "/lobby/[id]", params: { id: serverId } })} /> : null}
+      {tournaments ? <TournamentsRow serverId={serverId} Row={PinnedRow} /> : null}
+      {f.lobby ? <PinnedRow testID="lobby-link" icon="hand-waving" label={t`Lobby`} onPress={() => router.push({ pathname: "/lobby/[id]", params: { id: serverId } })} /> : null}
     </View>
   );
 }

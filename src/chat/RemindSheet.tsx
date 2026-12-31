@@ -14,6 +14,7 @@ import { PressableRow } from "@/ui/kit/Press";
 import { SheetModal } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/kit/Text";
 import { describeError } from "@/auth/errorText";
+import type { ToastKind } from "@/ui/kit/toast";
 
 import { createReminder, dueProblem, moveReminder, presetTimes, type Reminder, type ReminderPreset, suggestedCustomTime } from "./keep";
 import { clock, dateLocale, messageTime } from "./time";
@@ -43,7 +44,7 @@ export function RemindSheet({
   message: Message;
   reminder?: Reminder;
   onClose: () => void;
-  onToast: (text: string) => void;
+  onToast: (text: string, kind?: ToastKind) => void;
 }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
@@ -82,7 +83,7 @@ export function RemindSheet({
       if (reminder) await moveReminder(client, reminder._id, time);
       else await createReminder(client, message.id, time);
       haptics.success();
-      onToast(t`Reminder set for ${messageTime(i18n, time)}.`);
+      onToast(t`Reminder set for ${messageTime(i18n, time)}.`, "success");
       onClose();
     } catch (err) {
       haptics.error();

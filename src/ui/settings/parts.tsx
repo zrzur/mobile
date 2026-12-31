@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { router } from "expo-router";
 import { type ComponentProps, type ReactNode, createContext, isValidElement, useContext, useEffect, useRef, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import Animated, { Easing, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -145,11 +145,16 @@ export function SettingsSection({
 }) {
   const { palette } = useTheme();
   const { t } = useLingui();
+  // a phone: the aside (a button) under the words; Yoga shrank the words to a column of lines instead of wrapping
+  const windowWidth = useWindowDimensions().width;
+  const asideUnder = windowWidth < 600 && isValidElement(aside) && aside.type === Button;
   return (
-    <View style={{ gap: 8 }}>
-      {/* a wide aside (a button) moves under the title on a narrow phone */}
-      <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
+    // a button beside the words is taller than them: 12 px keeps it off the box below (it touched "Create role")
+    <View style={{ gap: aside ? 12 : 8 }}>
+      {/* nothing to show: no header row (and no gap) */}
+      {title || description || aside ? (
+      <View style={asideUnder ? { gap: 12, alignItems: "flex-start" } : { flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={asideUnder ? { alignSelf: "stretch", gap: 4, paddingHorizontal: 2 } : { flexGrow: 1, flexShrink: 1, flexBasis: 200, gap: 4, paddingHorizontal: 2 }}>
           {/* an empty title: a section without a header (web: no title) */}
           {title ? (
             <AText variant="smallLoose" weight="semibold" color={palette.fg2} accessibilityRole="header">
@@ -164,6 +169,7 @@ export function SettingsSection({
         </View>
         {aside}
       </View>
+      ) : null}
       {readOnly ? (
         <AText variant="small" color={palette.fg2}>
           {t`You can see this but not change it. It needs the permission "${readOnly}".`}
@@ -237,14 +243,14 @@ export function Toggle({ value, onChange, label, disabled, testID }: { value: bo
   );
 }
 
-/** The switch: a 40×24 track with a 1 px ring and an 18 px knob, 2 px from every inner edge (centred both ways) */
-const TRACK_WIDTH = 40;
-const TRACK_HEIGHT = 24;
-const KNOB = 18;
+/** The switch, as the desktop's: a 38×22 track with a 1 px ring and a 16 px knob, 2 px from every inner edge (centred both ways) */
+const TRACK_WIDTH = 38;
+const TRACK_HEIGHT = 22;
+const KNOB = 16;
 const KNOB_INSET = (TRACK_HEIGHT - 2 - KNOB) / 2;
 const KNOB_TRAVEL = TRACK_WIDTH - 2 - KNOB - KNOB_INSET * 2;
 /** quick and firm, no bounce: it lands as the finger lifts */
-const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
+const TOGGLE_EASE = { duration: 180, easing: Easing.out(Easing.cubic) };
 
 
 /**
@@ -252,9 +258,9 @@ const TOGGLE_EASE = { duration: 150, easing: Easing.out(Easing.cubic) };
  * SettingsRow). A wide control drops under the words on a narrow phone, and
  * a row whose control is a Toggle toggles from a tap anywhere on it.
  */
-export function ControlRow({ title, description, control, icon, first }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean }) {
+export function ControlRow({ title, description, control, icon, first, stack }: { title: string; description?: string; control: ReactNode; icon?: IconName; first?: boolean; /** the control under the text at any width */ stack?: boolean }) {
   const toggle = isValidElement<ComponentProps<typeof Toggle>>(control) && control.type === Toggle ? control.props : null;
-  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap />;
+  if (!toggle) return <ListRow first={first} icon={icon} title={title} description={description} end={control} wrap stackNarrow={!(isValidElement(control) && control.type === Icon)} stackAlways={stack} />;
   // a switch row: the whole row flips it (the switch itself is hidden from screen readers)
   return (
     <ListRow
@@ -329,9 +335,10 @@ export function Choices<T extends string>({
                 minHeight: hit.min,
                 paddingVertical: 14,
                 paddingHorizontal: 16,
-                borderRadius: radius.lg,
+                borderRadius: radius.box,
                 borderWidth: border.hairline,
-                borderColor: on ? palette.borderStrong : palette.tonalBorder,
+                // the desktop's chosen tile: an accent edge (selection is an accent border, never a tick)
+                borderColor: on ? palette.accent : palette.cardBorder,
                 backgroundColor: on || pressed ? palette.navSelected : palette.field,
               })}
             >

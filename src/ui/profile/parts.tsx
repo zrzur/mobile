@@ -6,6 +6,7 @@ import {
   useContext,
   useId,
   useMemo,
+  useState,
 } from "react";
 import { ActivityIndicator, Platform, Pressable, View } from "react-native";
 import Svg, {
@@ -27,7 +28,7 @@ import {
 import { badgeMeta } from "@/ui/settings/user/profile-logic";
 
 import { BADGE_ART } from "./badgeArt";
-import { HEX, mixColours, profileColours } from "./theme";
+import { mixColours, profileColours } from "./theme";
 import { radius } from "@/theme/tokens";
 
 /**
@@ -85,14 +86,13 @@ export function useProfileInkFor(theme: string[] | undefined): ProfileInk {
         button: c.button,
         buttonPressed: c.chipPressed,
       };
-    // web: accent 55 % over the raised surface, to accent 18 % over the app
-    const raised = HEX.test(palette.tonal) ? palette.tonal : palette.frame;
+    // no picture and no theme: one flat deep raspberry (Maher 2026-12-11: no
+    // gradients, one flat colour), from the accent so another accent follows
     return {
       themed: false,
       surface: palette.frame,
       ring: palette.frame,
-      bannerBg: mixColours(raised, palette.accent, 0.55),
-      bannerTo: mixColours(palette.frame, palette.accent, 0.18),
+      bannerBg: mixColours(palette.frame, palette.accent, 0.32),
       ink: palette.fg,
       ink2: palette.fg2,
       muted: palette.muted,
@@ -133,14 +133,17 @@ export function Gradient({
   diagonal?: boolean;
 }) {
   const id = `g${useId().replace(/[^A-Za-z0-9]/g, "")}`;
+  // a "100%" svg can size itself from a padded parent's inside and leave a band: give it the measured box
+  const [size, setSize] = useState({ w: 0, h: 0 });
   return (
     <View
       pointerEvents="none"
+      onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={{ position: "absolute", top: 0, start: 0, end: 0, bottom: 0 }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Svg width="100%" height="100%" preserveAspectRatio="none">
+      <Svg width={size.w} height={size.h}>
         <Defs>
           <LinearGradient
             id={id}
@@ -153,7 +156,7 @@ export function Gradient({
             <Stop offset="1" stopColor={to} />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect x="0" y="0" width={size.w} height={size.h} fill={`url(#${id})`} />
       </Svg>
     </View>
   );

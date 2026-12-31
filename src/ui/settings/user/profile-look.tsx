@@ -153,11 +153,6 @@ export function LookPickerSheet({
         <AText variant="caption" weight="medium" color={palette.fg} numberOfLines={2} style={{ textAlign: "center" }}>
           {label}
         </AText>
-        {on ? (
-          <View style={{ position: "absolute", top: 4, end: 4 }}>
-            <Icon name="check-circle" size="menu" color={palette.accentText} />
-          </View>
-        ) : null}
       </Pressable>
     );
   };
@@ -444,16 +439,24 @@ function midColour(a: string, b: string): string {
 
 /** A two-colour wash (the profile theme preview tiles) */
 function Wash({ colours, id }: { colours: [string, string]; id: string }) {
+  // a "100%" svg sizes itself from the tile's padded inside: measure the tile's whole box and give it numbers
+  const [size, setSize] = useState({ w: 0, h: 0 });
   return (
-    <Svg style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} width="100%" height="100%" preserveAspectRatio="none">
-      <Defs>
-        <LinearGradient id={`wash-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={colours[0]} />
-          <Stop offset="1" stopColor={colours[1]} />
-        </LinearGradient>
-      </Defs>
-      <Rect x="0" y="0" width="100%" height="100%" fill={`url(#wash-${id})`} />
-    </Svg>
+    <View
+      pointerEvents="none"
+      onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+      style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+    >
+      <Svg width={size.w} height={size.h}>
+        <Defs>
+          <LinearGradient id={`wash-${id}`} x1="0" y1="0" x2="1" y2="1">
+            <Stop offset="0" stopColor={colours[0]} />
+            <Stop offset="1" stopColor={colours[1]} />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width={size.w} height={size.h} fill={`url(#wash-${id})`} />
+      </Svg>
+    </View>
   );
 }
 
@@ -534,10 +537,11 @@ export function ThemeEditor({ value, onChange }: { value: string[] | undefined; 
                 borderRadius: radius.row,
                 overflow: "hidden",
                 justifyContent: "flex-end",
-                paddingHorizontal: 8,
-                paddingVertical: 4,
-                borderWidth: 2,
-                borderColor: on ? palette.accent : "transparent",
+                // only the chosen tile has its 2 px ring; the others take the same room as padding (no rim of flat colour)
+                paddingHorizontal: on ? 8 : 10,
+                paddingVertical: on ? 4 : 6,
+                borderWidth: on ? 2 : 0,
+                borderColor: palette.accent,
                 // the flat middle colour under the wash (what the ink is measured against)
                 backgroundColor: midColour(p.colours[0], p.colours[1]),
                 opacity: pressed ? 0.85 : 1,

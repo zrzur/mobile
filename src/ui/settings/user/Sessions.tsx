@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { router } from "expo-router";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 
@@ -195,11 +196,20 @@ export function SessionsPage() {
               testID="session-current"
             />
             {open === "current" && current ? children(current) : null}
+            <NavRow
+              icon="desktop"
+              title={t`Sign in on a computer`}
+              titleLines={2}
+              description={t`Scan the code the Zrzur app shows on your computer.`}
+              onPress={() => router.push("/qr-sign-in" as never)}
+              testID="sessions-qr-sign-in"
+            />
             {others.length ? (
               <NavRow
                 icon="sign-out"
                 danger
                 title={t`Log out other sessions`}
+                titleLines={2}
                 onPress={() => {
                   setOutError(null);
                   setSigningOut({ kind: "all" });
@@ -227,7 +237,7 @@ export function SessionsPage() {
                 </View>
               ))
             ) : (
-              <EmptyRow icon="check-circle">{t`No other device is signed in.`}</EmptyRow>
+              <EmptyRow icon="device-mobile">{t`No other device is signed in.`}</EmptyRow>
             )}
             </RowGroup>
           </SettingsSection>

@@ -45,11 +45,13 @@ export function readVolumes(raw: string | null | undefined): PersonVolumes {
   return out;
 }
 
-/** The volume a voice plays at: the call's output volume times the person's own */
+/** The loudest a voice plays: Android and iOS amplify a call's track up to ten times (setVolume) */
+export const LOUDEST = 10;
+
+/** The volume a voice plays at: the call's output volume (0 to 3) times the person's own (0 to 3) */
 export function personVolume(options: { outputVolume: number; person?: number; muted?: boolean; deafened: boolean }): number {
   if (options.deafened || options.muted) return 0;
-  const output = Math.min(1, Math.max(0, Number.isFinite(options.outputVolume) ? options.outputVolume : 1));
-  return Math.round(output * clampVolume(options.person ?? 1) * 100) / 100;
+  return Math.min(LOUDEST, Math.round(clampVolume(options.outputVolume) * clampVolume(options.person ?? 1) * 100) / 100);
 }
 
 /** "150%" (web: the volume slider's output) */

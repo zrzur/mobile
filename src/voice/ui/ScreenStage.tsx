@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { memo, useMemo, useState } from "react";
-import { Modal, ScrollView, View } from "react-native";
+import { Modal, Platform, ScrollView, View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
@@ -15,12 +15,15 @@ import { haptics } from "@/ui/kit/haptics";
 import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore, type Tile } from "../call";
-import { tileTint } from "../layout";
 import { tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { chooseScreen, NO_SCREEN_FOCUS, nextScreenFocus, remoteShares, type ScreenFocus } from "../screenFocus";
 import { useStore } from "../store";
 import { useScreenInsets } from "@/ui/kit/screenInsets";
+
+import { pipActiveStore, useTellShownLarge } from "../pip";
+import { pipShape } from "../pipLogic";
+import { TileReaction, useWatching, Watchers } from "./LiveParts";
 
 /** A face in the strip under a shared screen (web dmCall.css: 64 px squares, 8 apart) */
 export const STRIP_FACE = 64;
@@ -69,6 +72,9 @@ export function ScreenStage({
     selfId,
   );
   const byId = new Map(tiles.map((tile) => [tile.id, tile]));
+  // the small window (leaving the app) shows the share shown large here
+  useTellShownLarge(focus);
+  const inPip = useStore(pipActiveStore, (s) => s);
 
   return (
     <View testID="voice-screen-stage" style={{ flex: 1, gap: 8, paddingHorizontal: 16, paddingVertical: 8 }}>
@@ -80,19 +86,20 @@ export function ScreenStage({
         scale={0.99}
         haptic="light"
         onPress={() => setFull(true)}
-        style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: tileTint(focus) }}
+        // a screen letterboxes on a dark, neutral box one step over the page (web: a video darkens its tile)
+        style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.field }}
       >
-        <SharedScreen id={focus} />
-        <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 64, flexDirection: "row" }}>
+        <SharedScreen id={focus} pip />
+        <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 10, flexDirection: "row" }}>
           <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.row, backgroundColor: palette.overlayScrim }}>
             <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} />
             <AText autoDir variant="small" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
+            <Watchers sharer={focus} names />
+            {/* the whole picture opens it: the mark belongs to the plate, not to a tile of its own */}
+            <Icon name="arrows-out" size="md" color={palette.onOverlay} />
           </View>
-        </View>
-        <View pointerEvents="none" style={{ position: "absolute", end: 6, bottom: 6, width: 44, height: 44, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.overlayScrim }}>
-          <Icon name="arrows-out" size="lg" color={palette.onOverlay} />
         </View>
       </PressScale>
 
@@ -111,18 +118,34 @@ export function ScreenStage({
         })}
       </ScrollView>
 
-      <FullScreen id={focus} name={name} visible={full} onClose={() => setFull(false)} />
+      <FullScreen id={focus} name={name} visible={full && !inPip} onClose={() => setFull(false)} />
     </View>
   );
 }
 
 /** Someone's shared screen, letterboxed (its own shape kept) */
-function SharedScreen({ id }: { id: string }) {
-  const VideoView = voiceRuntime()?.rn.VideoView;
+function SharedScreen({ id, pip }: { id: string; pip?: boolean }) {
+  const runtime = voiceRuntime();
+  const VideoView = runtime?.rn.VideoView;
   // the tile list changes when the share's track arrives or goes
   useStore(callStore, (s) => s.tiles);
   const track = call.videoTrack(id, "screen");
+  useWatching(id, !!VideoView && !!track);
   if (!VideoView || !track) return null;
+  // iOS: this view goes on as a small window when the app is left (LiveKit's iosPIP)
+  const ref = pip && Platform.OS === "ios" ? call.videoTrackRef(id, "screen") : undefined;
+  const VideoTrackView = runtime?.rn.VideoTrack;
+  if (ref && VideoTrackView) {
+    const shape = pipShape(call.videoSize(id, "screen"));
+    return (
+      <VideoTrackView
+        trackRef={ref as never}
+        objectFit="contain"
+        iosPIP={{ enabled: true, startAutomatically: true, preferredSize: shape }}
+        style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }}
+      />
+    );
+  }
   return <VideoView videoTrack={track} objectFit="contain" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} />;
 }
 
@@ -166,14 +189,15 @@ const StripFace = memo(function StripFace({ tile, onPress }: { tile: Tile; onPre
       ) : (
         <UserAvatar user={user} size={STRIP_AVATAR} />
       )}
+      <TileReaction id={tile.id} height={STRIP_FACE} />
       {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.online }} /> : null}
       {tile.screen ? (
-        <View pointerEvents="none" style={{ position: "absolute", top: 3, end: 3, padding: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", top: 3, end: 3, padding: 2, borderRadius: radius.xs, backgroundColor: palette.overlayScrim }}>
           <Icon name="monitor-arrow-up" size="sm" color={palette.onOverlay} />
         </View>
       ) : null}
       {tile.micMuted ? (
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 3, end: 3, padding: 2, borderRadius: radius.full, backgroundColor: palette.overlayScrim }}>
+        <View pointerEvents="none" style={{ position: "absolute", bottom: 3, end: 3, padding: 2, borderRadius: radius.xs, backgroundColor: palette.overlayScrim }}>
           <Icon name="microphone-slash" size="sm" color={palette.danger} />
         </View>
       ) : null}
@@ -207,7 +231,7 @@ function FullScreen({ id, name, visible, onClose }: { id: string; name: string; 
             testID="voice-screen-full-close"
             icon="arrows-in"
             tone="overlay"
-            shape="round"
+           
             label={t`Exit full screen`}
             onPress={() => {
               haptics.light();

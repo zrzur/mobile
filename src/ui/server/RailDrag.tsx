@@ -404,9 +404,9 @@ export function RailDropIndicator() {
   return (
     <>
       {/* the frame-coloured edge keeps the line readable over an icon (web: railDropLine) */}
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 4, end: 4, height: 8, borderRadius: radius.full, borderWidth: 2, borderColor: palette.frame, backgroundColor: palette.accent }, line]} />
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 4, end: 4, height: 8, borderRadius: radius.full, borderWidth: 2, borderColor: palette.rail, backgroundColor: palette.accent }, line]} />
       {/* web railFoldRing: 2 px accent, then 2 px of frame, an accent tint inside */}
-      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 8, width: 56, height: 56, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.frame }, ring]}>
+      <Animated.View pointerEvents="none" style={[{ position: "absolute", top: -2, start: 8, width: 56, height: 56, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.rail }, ring]}>
         <View style={{ flex: 1, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.accent, backgroundColor: alpha(palette.accent, 0.22) }} />
       </Animated.View>
     </>

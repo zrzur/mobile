@@ -7,7 +7,7 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from "re
 import Animated, { FadeOut, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { describeError } from "@/auth/errorText";
+import { showError } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -127,7 +127,6 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
   const effect = useEffectUrl(f?.profileEffect, f?.profileEffectFile);
   const { bot: publicBot } = usePublicBot(f?.bot && !f.self ? userId : undefined);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string>();
   if (!user || !f) {
     return (
       <InkProvider ink={ink}>
@@ -138,13 +137,12 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
   const name = mf?.name ?? f.name;
   const openDm = async () => {
     setBusy(true);
-    setError(undefined);
     try {
       const dm = await user.openDM();
       closeProfile();
       router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
     } catch (err) {
-      setError(describeError(err));
+      showError(err);
     } finally {
       setBusy(false);
     }
@@ -163,7 +161,7 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
         <ScrollView style={{ flexGrow: 0 }} bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <CardHeader user={user} member={member} f={f} bannerURL={locked ? undefined : profile.data?.bannerURL} userId={userId} serverId={serverId} />
           <View style={{ gap: 12, paddingTop: 4, paddingHorizontal: INSET, paddingBottom: INSET }}>
-            <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} card onOpenFull={openFull} />
+            <Identity f={f} memberName={mf?.name} memberPronouns={locked ? undefined : mf?.pronouns} card onOpenFull={openFull} teamUser={locked ? undefined : userId} />
             {/* a bot's main action, under the name (web Profile.Actions compact) */}
             {publicBot ? <Button testID="profile-add-bot" size="md" label={t`Add bot`} icon="plus" fill onPress={addBot} /> : null}
             <ProfileBody card user={user} member={member} profile={profile.data} state={profile.state} self={f.self} onLeave={closeProfile} onRetry={profile.reload} />
@@ -175,11 +173,6 @@ function CardContent({ userId, serverId }: { userId: string; serverId?: string }
               ) : (
                 <MessageBox user={user} name={name} onLeave={closeProfile} />
               )}
-              {error ? (
-                <AText variant="caption" color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
-                  {error}
-                </AText>
-              ) : null}
             </View>
           ) : null}
         </ScrollView>
@@ -231,7 +224,6 @@ function CardHeader({ user, member, f, bannerURL, userId, serverId }: { user: Us
   const cdn = useCdn();
   const motion = useDesignMotion();
   const m = useFields(member, (x) => ({ avatar: x.avatarURL }));
-  const [error, setError] = useState<string>();
   const avatar = m?.avatar ?? f.avatar;
   const worn = { decoration: f.decoration, decoration_file: f.decorationFile };
   const decoration = f.decoration ? decorationUrl(worn, cdn, motion) : undefined;
@@ -276,18 +268,12 @@ function CardHeader({ user, member, f, bannerURL, userId, serverId }: { user: Us
               icon="user-plus"
               label={t`Add friend`}
               onPress={() => {
-                setError(undefined);
-                user.addFriend().catch((err: unknown) => setError(describeError(err)));
+                user.addFriend().catch(showError);
               }}
             />
           </View>
         ) : null}
       </View>
-      {error ? (
-        <AText variant="caption" color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite" style={{ paddingHorizontal: INSET }}>
-          {error}
-        </AText>
-      ) : null}
     </View>
   );
 }

@@ -16,6 +16,12 @@ import { shareText } from "@/ui/kit/share";
 import type { ReportStep } from "@/ui/profile/logic";
 
 import { GroupRow, RowGroup } from "./parts";
+import { PINS_MAX, togglePin, usePins } from "./pins";
+import { useClient } from "@/client/ClientProvider";
+import { describeError } from "@/auth/errorText";
+import { NoteBox } from "@/ui/kit";
+import { showError } from "@/ui/kit/toast";
+import { RoomStatusDialog, useRoomStatus } from "@/voice/ui/LiveParts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
 
@@ -26,17 +32,21 @@ import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
  * `startPage: "level"` opens straight on the notification levels (the
  * chat header's bell); `"mute"` on the mute times and `"close"` on the
  * leave / close / delete question (the conversation row's swipe actions).
+ * `onCreate` (the server's channel list): Create channel in this channel's
+ * category, Create category, for people who may manage channels.
  */
 export function ChannelMenu({
   channelId,
   visible,
   onClose: close,
   startPage = "main",
+  onCreate,
 }: {
   channelId: string;
   visible: boolean;
   onClose: () => void;
   startPage?: MenuPage | "close";
+  onCreate?: (what: "channel" | "category", category?: string) => void;
 }) {
   const { t } = useLingui();
   const channel = useChannel(channelId);
@@ -48,6 +58,12 @@ export function ChannelMenu({
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
   const [confirming, setConfirming] = useState(startPage === "close");
   const [blocking, setBlocking] = useState(false);
+  const [statusOpen, setStatusOpen] = useState(false);
+  const roomStatus = useRoomStatus(visible ? channel : undefined);
+  const client = useClient();
+  const pins = usePins();
+  const pinned = pins.includes(channelId);
+  const [pinNote, setPinNote] = useState<string>();
   const { store, options, now } = useNotificationOptions();
   const mutedUntil = useMutedUntil();
   const levelText = useLevelText();
@@ -61,6 +77,9 @@ export function ChannelMenu({
     addToGroup: c.type === "Group" && c.havePermission("InviteOthers"),
     // a DM is closed, never managed; a group's settings are its own (web: group wording)
     manage: c.type !== "DirectMessage" && c.type !== "SavedMessages" && c.havePermission("ManageChannel"),
+    // web: the server's Manage Channels, not this channel's
+    create: !!c.server?.havePermission("ManageChannel"),
+    category: c.server?.categories?.find((cat) => cat.channels.includes(c.id))?.id,
     icon: c.iconURL,
     recipientId: c.type === "DirectMessage" ? c.recipient?.id : undefined,
     recipientName: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : "",
@@ -74,7 +93,24 @@ export function ChannelMenu({
     setPage(firstPage);
     setReportStep("reason");
     setConfirming(startPage === "close");
+    setPinNote(undefined);
+    setStatusOpen(false);
     close();
+  };
+  // web PinContextMenuButton: pins are an account setting, so they follow the person to every device
+  const togglePinned = async () => {
+    try {
+      const done = await togglePin(client, channelId);
+      if (!done) {
+        haptics.error();
+        setPinNote(t`You can pin up to ${PINS_MAX} chats and channels. Unpin one first.`);
+        return;
+      }
+      haptics.selection();
+      onClose();
+    } catch (err) {
+      showError(err);
+    }
   };
   const group = fields.type === "Group";
   const dm = fields.type === "DirectMessage";
@@ -135,6 +171,8 @@ export function ChannelMenu({
     );
   }
 
+  if (statusOpen) return <RoomStatusDialog channel={channel} visible={visible} onClose={onClose} />;
+
   // block the person in this DM: asked first (it cannot be undone with a tap)
   if (blocking) {
     const who = fields.recipientName;
@@ -175,49 +213,52 @@ export function ChannelMenu({
     );
   }
 
-  const firstGroup = fields.unread || fields.invite || fields.addToGroup;
   return (
     <Sheet visible={visible} onClose={onClose} testID="channel-menu">
-      {firstGroup ? (
-        <RowGroup>
-          {fields.unread ? (
-            <GroupRow
-              first
-              icon="check-circle"
-              label={t`Mark as read`}
-              testID="channel-mark-read"
-              onPress={() => {
-                onClose();
-                void channel.ack();
-              }}
-            />
-          ) : null}
-          {fields.invite && fields.serverId ? (
-            <GroupRow
-              first={!fields.unread}
-              icon="user-plus"
-              label={t`Create invite`}
-              testID="channel-invite"
-              onPress={() => {
-                onClose();
-                router.push({ pathname: "/invite/[serverId]", params: { serverId: fields.serverId! } });
-              }}
-            />
-          ) : null}
-          {fields.addToGroup ? (
-            <GroupRow
-              first={!fields.unread}
-              icon="user-plus"
-              label={t`Add friends to group`}
-              testID="channel-add-to-group"
-              onPress={() => {
-                onClose();
-                router.push({ pathname: "/new-group", params: { group: channelId } });
-              }}
-            />
-          ) : null}
-        </RowGroup>
-      ) : null}
+      {pinNote ? <NoteBox>{pinNote}</NoteBox> : null}
+      <RowGroup>
+        <GroupRow
+          first
+          icon="push-pin"
+          label={pinned ? t`Unpin` : t`Pin to top`}
+          testID="pin-toggle"
+          onPress={() => void togglePinned()}
+        />
+        {fields.unread ? (
+          <GroupRow
+            icon="check-circle"
+            label={t`Mark as read`}
+            testID="channel-mark-read"
+            onPress={() => {
+              onClose();
+              void Promise.resolve(channel.ack()).catch(showError);
+            }}
+          />
+        ) : null}
+        {roomStatus.maySet ? <GroupRow icon="pencil-simple" label={t`Set room status`} testID="channel-room-status" onPress={() => setStatusOpen(true)} /> : null}
+        {fields.invite && fields.serverId ? (
+          <GroupRow
+            icon="user-plus"
+            label={t`Create invite`}
+            testID="channel-invite"
+            onPress={() => {
+              onClose();
+              router.push({ pathname: "/invite/[serverId]", params: { serverId: fields.serverId! } });
+            }}
+          />
+        ) : null}
+        {fields.addToGroup ? (
+          <GroupRow
+            icon="user-plus"
+            label={t`Add friends to group`}
+            testID="channel-add-to-group"
+            onPress={() => {
+              onClose();
+              router.push({ pathname: "/new-group", params: { group: channelId } });
+            }}
+          />
+        ) : null}
+      </RowGroup>
       <RowGroup>
         {muted ? (
           <DetailRow
@@ -247,6 +288,12 @@ export function ChannelMenu({
       {dmBot ? (
         <RowGroup>
           <BotMenuRows channel={channel} onDone={onClose} first />
+        </RowGroup>
+      ) : null}
+      {onCreate && fields.create ? (
+        <RowGroup>
+          <GroupRow first icon="plus" label={t`Create channel`} testID="channel-create-channel" onPress={() => onCreate("channel", fields.category)} />
+          <GroupRow icon="folder-plus" label={t`Create category`} testID="channel-create-category" onPress={() => onCreate("category")} />
         </RowGroup>
       ) : null}
       {fields.manage ? (
@@ -324,7 +371,7 @@ export function ChannelMenu({
               testID="channel-unblock"
               onPress={() => {
                 onClose();
-                void channel.recipient?.unblockUser().then(() => haptics.success());
+                void channel.recipient?.unblockUser().then(() => haptics.success(), showError);
               }}
             />
           ) : (

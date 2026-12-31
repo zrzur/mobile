@@ -1,4 +1,6 @@
 import {
+  CLOCK_MAX_SLEEP_MS,
+  nextClockTick,
   MENTIONS_EVERYONE,
   MUTE_MINUTES,
   channelMuted,
@@ -152,5 +154,25 @@ describe("pushAllowed (closed app)", () => {
     expect(pushAllowed({ options: withEntry(o, "channel_mutes", "c", {}), channelId: "c", now: NOW })).toBe(false);
     expect(pushAllowed({ options: withEntry(o, "server", "s", "none"), channelId: "c", serverId: "s", now: NOW })).toBe(false);
     expect(pushAllowed({ options: withEntry(o, "channel", "dm", "none"), channelId: "dm", now: NOW })).toBe(false);
+  });
+});
+
+describe("nextClockTick", () => {
+  const at = (h: number, m = 0) => new Date(2026, 11, 22, h, m).getTime();
+
+  it("sleeps until midnight or an hour, with no timed mute", () => {
+    const options = defaultOptions();
+    expect(nextClockTick(options, at(10))).toBe(at(10) + CLOCK_MAX_SLEEP_MS);
+    expect(nextClockTick(options, at(23, 30))).toBe(new Date(2026, 11, 23).getTime());
+  });
+
+  it("wakes when the first timed mute ends", () => {
+    const options = {
+      ...defaultOptions(),
+      server_mutes: { s: { until: at(10, 40) }, forever: {} },
+      channel_mutes: { c: { until: at(10, 15) }, old: { until: at(9) } },
+    };
+    expect(nextClockTick(options, at(10))).toBe(at(10, 15));
+    expect(nextClockTick(options, at(10, 20))).toBe(at(10, 40));
   });
 });

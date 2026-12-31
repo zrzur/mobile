@@ -425,7 +425,7 @@ function DesignTile({
             backgroundColor: palette.accent,
           }}
         >
-          <Icon name="check" size="xs" color={palette.onAccent} />
+          <View style={{ width: 6, height: 6, borderRadius: radius.full, backgroundColor: palette.onAccent }} />
           <AText variant="microLoose" weight="bold" color={palette.onAccent}>
             {t`You wear this`}
           </AText>
@@ -577,9 +577,9 @@ function EffectStill({ tile }: { tile: Tile }) {
         height: "100%",
         alignItems: "center",
         justifyContent: "center",
+        backgroundColor: ART.ground,
       }}
     >
-      <Gradient from={ART.ground} to="#242638" />
       <Icon name="sparkle" size="art" color={ART.inkMuted} />
     </View>
   );

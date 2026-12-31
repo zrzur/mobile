@@ -3,10 +3,11 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as ImagePicker from "expo-image-picker";
 import { useEffect, useState } from "react";
-import { Platform, View } from "react-native";
+import { Platform, useWindowDimensions, View } from "react-native";
 
 import { Card, SheetHeader } from "@/ui/kit/Layout";
 import { Loading } from "@/ui/kit/States";
+import { RowDivider } from "@/ui/kit/ListRow";
 import { describeError } from "@/auth/errorText";
 import { intlLocale } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -23,6 +24,8 @@ import { NavRow, Pill } from "./userParts";
 import { Tabs } from "@/ui/kit/Tabs";
 import { SAFETY_CONTACT, STANDING_LEVELS, bugReady, decisionReference } from "./userPrefs";
 import { radius } from "@/theme/tokens";
+import { standingLabelsFit } from "./standingLabels";
+import { EmptyCard } from "@/ui/settings/server/controls";
 
 type Picked = { uri: string; name: string; type: string };
 type Bug = { _id: string; kind: string; title: string; status: string; reviewer_note?: string | null; created_at: number };
@@ -453,7 +456,7 @@ function StandingRow({ entry, outOfCourt, onAppealed }: { entry: Entry; outOfCou
 }
 
 /** One report the person sent, with the answer box when a reviewer asks */
-function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => void }) {
+function ReportRow({ report, onReplied, first }: { report: Receipt; onReplied: () => void; first?: boolean }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -476,7 +479,9 @@ function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => vo
   };
   const tone = report.status === "InReview" ? "accent" : report.status === "NeedsInfo" ? "warn" : report.status === "ActionTaken" ? "ok" : undefined;
   return (
-    <Card testID={`report-${report._id}`} gap={8}>
+    // a row of the reports box: the box's 16 px padding, parted by the inset hairline
+    <View testID={`report-${report._id}`} style={{ gap: 8, paddingVertical: 12, paddingHorizontal: 16 }}>
+      {first ? null : <RowDivider />}
       <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
         <AText variant="label" weight="semibold" color={palette.fg} style={{ writingDirection: "ltr" }} selectable>
           {report.reference}
@@ -507,7 +512,7 @@ function ReportRow({ report, onReplied }: { report: Receipt; onReplied: () => vo
           </View>
         </View>
       ) : null}
-    </Card>
+    </View>
   );
 }
 
@@ -552,6 +557,10 @@ function ReportsTab() {
     </View>
   );
   const current = standing.data;
+  // the five labels only when each word fits its column (German "Eingeschränkt" broke mid-word at 412 dp);
+  // otherwise the bars alone, the chosen name follows in bold. Columns: screen less page and card padding, 5 bars.
+  const screenWidth = useWindowDimensions().width;
+  const stepLabels = standingLabelsFit(STANDING_LEVELS.map((level) => labels.standing[level].name), (screenWidth - 64 - 16) / 5);
   const levelIndex = current ? STANDING_LEVELS.indexOf(current.level) : -1;
 
   return (
@@ -569,25 +578,29 @@ function ReportsTab() {
         ) : null}
         {current ? (
           <View style={{ gap: 12 }}>
-            <View accessibilityRole="progressbar" accessibilityLabel={t`Standing`} accessibilityValue={{ min: 1, max: 5, now: levelIndex + 1, text: labels.standing[current.level].name }} style={{ flexDirection: "row", gap: 4 }}>
-              {STANDING_LEVELS.map((level, i) => (
-                <View key={level} style={{ flex: 1, gap: 4 }}>
-                  <View style={{ height: 6, borderRadius: radius.full, backgroundColor: i === levelIndex ? (i === 0 ? palette.online : i >= 3 ? palette.danger : palette.idle) : palette.borderStrong }} />
-                  <AText variant="micro" color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
-                    {labels.standing[level].name}
-                  </AText>
-                </View>
-              ))}
-            </View>
-            <AText variant="label" color={palette.fg}>
-              <AText variant="label" weight="semibold" color={palette.fg}>
-                {labels.standing[current.level].name}
+            {/* the standing bars and what they mean in one box, as every settings page */}
+            <Card testID="standing-summary">
+              <View accessibilityRole="progressbar" accessibilityLabel={t`Standing`} accessibilityValue={{ min: 1, max: 5, now: levelIndex + 1, text: labels.standing[current.level].name }} style={{ flexDirection: "row", gap: 4 }}>
+                {STANDING_LEVELS.map((level, i) => (
+                  <View key={level} style={{ flex: 1, gap: 4 }}>
+                    <View style={{ height: 6, borderRadius: radius.full, backgroundColor: i === levelIndex ? (i === 0 ? palette.online : i >= 3 ? palette.danger : palette.idle) : palette.borderStrong }} />
+                    {stepLabels ? (
+                      <AText variant="micro" color={i === levelIndex ? palette.fg : palette.muted} numberOfLines={2}>
+                        {labels.standing[level].name}
+                      </AText>
+                    ) : null}
+                  </View>
+                ))}
+              </View>
+              <AText variant="label" color={palette.fg}>
+                <AText variant="label" weight="semibold" color={palette.fg}>
+                  {labels.standing[current.level].name}
+                </AText>
+                {` — ${labels.standing[current.level].description}`}
               </AText>
-              {` — ${labels.standing[current.level].description}`}
-            </AText>
-            {current.entries.length === 0
-              ? muted(t`No actions have been taken on your account.`)
-              : current.entries.map((entry) => <StandingRow key={entry.action_id} entry={entry} outOfCourt={current.out_of_court_body} onAppealed={() => setStandingTick((n) => n + 1)} />)}
+              {current.entries.length === 0 ? muted(t`No actions have been taken on your account.`) : null}
+            </Card>
+            {current.entries.map((entry) => <StandingRow key={entry.action_id} entry={entry} outOfCourt={current.out_of_court_body} onAppealed={() => setStandingTick((n) => n + 1)} />)}
           </View>
         ) : null}
       </SettingsSection>
@@ -602,13 +615,14 @@ function ReportsTab() {
             })}
           </View>
         ) : null}
-        {reports.data && reports.data.length === 0 ? muted(t`You haven't reported anything.`) : null}
+        {/* the same empty box as the other settings lists */}
+        {reports.data && reports.data.length === 0 ? <EmptyCard icon="flag" title={t`You haven't reported anything.`} /> : null}
         {reports.data?.length ? (
-          <View style={{ gap: 8 }}>
-            {reports.data.map((r) => (
-              <ReportRow key={r._id} report={r} onReplied={() => setReportsTick((n) => n + 1)} />
+          <RowGroup>
+            {reports.data.map((r, i) => (
+              <ReportRow key={r._id} first={i === 0} report={r} onReplied={() => setReportsTick((n) => n + 1)} />
             ))}
-          </View>
+          </RowGroup>
         ) : null}
       </SettingsSection>
     </>

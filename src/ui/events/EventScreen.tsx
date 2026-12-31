@@ -36,7 +36,7 @@ import { cancelEvent, deleteEvent, eventAction, fetchAttendees, fetchEvent, remo
 import type { Attendee, AttendeeFilter, ServerEvent } from "./types";
 import { canManageEvents } from "./permission";
 import { copyToClipboard, shareTextFile } from "@/ui/kit/share";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { eventIcs, icsFileName } from "./eventIcs";
 import { radius } from "@/theme/tokens";
 
@@ -277,7 +277,7 @@ function Detail({ event, serverId }: { event: ServerEvent; serverId: string }) {
                 onPress={() => {
                   // web addToCalendar: the event as a calendar file, opened by the phone's calendar
                   void shareTextFile(eventIcs(event, place.name, link()), icsFileName(event.title), "text/calendar", "public.calendar-event").then((ok) => {
-                    if (!ok) showToast(t`Couldn't open the calendar file.`);
+                    if (!ok) showToast(t`Couldn't open the calendar file.`, "error");
                   });
                 }}
               />

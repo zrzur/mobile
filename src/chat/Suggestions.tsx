@@ -101,7 +101,7 @@ export function useBuiltinDetail() {
 export function BuiltinMark({ command }: { command: BuiltinCommand }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: 28, height: 28, borderRadius: radius.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+    <View style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}>
       <Icon name={command.name === "me" ? "pencil-simple" : command.name === "spoiler" ? "eye-slash" : "smiley"} size="menu" color={palette.fg2} />
     </View>
   );

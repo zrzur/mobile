@@ -21,14 +21,25 @@ import { AText } from "@/ui/kit/Text";
 
 /**
  * The connection pill (web: the phone Titlebar status, since 2026-11-18): a
- * floating pill at the top centre, safe area + 8, with the popover lift; it
- * moves nothing. Hidden while connected; "Connecting…" shows only after
+ * floating pill at the top centre, just under the screen header (safe area +
+ * header + 8), with the popover lift; it moves nothing. Under the header, not
+ * over it: on the header it hid the conversation's name, the call buttons and
+ * Add friend (K43). Hidden while connected; "Connecting…" shows only after
  * 1.5 s so a quick start never flashes it; a lasting problem shows at once
  * with "Reconnect now". When the phone itself says it has no network
  * (expo-network), "Device is offline" shows at once. Mounted once, in the
  * signed-in layout.
  */
-export function ConnectionPill() {
+/** ScreenHeader's height on a phone (src/ui/app/parts.tsx) */
+const HEADER_HEIGHT = 64;
+/** a page header inside a tablet's pane (ScreenHeader in a wide pane) */
+const PANE_HEADER_HEIGHT = 56;
+
+/**
+ * `inPane`: drawn inside a tablet's page pane (below its top safe area, under its 56 px header),
+ * so the pill is centred over the page, not across the pane divider.
+ */
+export function ConnectionPill({ inPane = false }: { inPane?: boolean } = {}) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
@@ -68,7 +79,7 @@ export function ConnectionPill() {
       pointerEvents="box-none"
       style={{
         position: "absolute",
-        top: insets.top + 8,
+        top: inPane ? PANE_HEADER_HEIGHT + 8 : insets.top + HEADER_HEIGHT + 8,
         start: 12,
         end: 12,
         alignItems: "center",
@@ -89,6 +100,8 @@ export function ConnectionPill() {
           flexDirection: "row",
           flexWrap: "wrap",
           alignItems: "center",
+          // a wrapping row: centre its lines too, or one line sits at the top of the pill (tablet)
+          alignContent: "center",
           justifyContent: "center",
           columnGap: 8,
           backgroundColor: mixHex(palette.idle, palette.frame, 18),

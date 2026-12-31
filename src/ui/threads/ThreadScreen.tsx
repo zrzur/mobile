@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
@@ -7,7 +8,7 @@ import { ActivityIndicator, Pressable, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Divider } from "@/ui/kit";
-import { ChatToast } from "@/chat/ChatOverlays";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -20,7 +21,7 @@ import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
 import { chatKeyboardDismissMode, useChatPin } from "@/chat/keyboardPin";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RichComposer } from "@/chat/RichComposer";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
 import { useIgnoredFolding } from "@/client/ignored";
@@ -104,7 +105,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,
@@ -310,7 +311,6 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
             />
           )}
           {away || !atEnd ? <JumpToPresent unseen={unseen} onPress={() => void toPresent()} testID="thread-jump-to-present" /> : null}
-          <ChatToast />
         </View>
 
         <ComposerInfo channel={channel} onToast={showToast} />
@@ -348,7 +348,7 @@ export function ThreadScreen({ id, jump }: { id: string; jump?: string }) {
         onPick={(entry) => {
           const target = reactTo;
           setReactTo(null);
-          if (target) void target.react(entryReaction(entry));
+          if (target) settleReaction(target.react(entryReaction(entry)));
         }}
       />
       </PaneWidthProvider>

@@ -5,7 +5,7 @@
  * players (web: `common/lib/gifs.ts`, `channels/text/linkPreviews.ts`,
  * `messaging/elements/{Embed,TextEmbed,SpecialEmbed,embedSettings}`).
  */
-import { loneEventLink, type OwnLinkOptions, parseOwnLink } from "./ownLink";
+import { loneEventLink, loneGiftLink, type OwnLinkOptions, parseOwnLink } from "./ownLink";
 
 /** The parts of an SDK embed these rules read */
 export type EmbedLike = {
@@ -74,7 +74,7 @@ export function isOnlyGifLink(content: string | undefined, embeds: readonly Embe
 /** Web Message `isOnlyGIF()`: the message text is not drawn, only its media */
 export function hidesContent(content: string | undefined, embeds: readonly EmbedLike[] | undefined): boolean {
   // an event link sent alone: its card takes the link's place (web RenderAnchor)
-  return isOnlyGifLink(content, embeds) || isOnlyMediaLink(content, embeds) || !!loneEventLink(content);
+  return isOnlyGifLink(content, embeds) || isOnlyMediaLink(content, embeds) || !!loneEventLink(content) || !!loneGiftLink(content);
 }
 
 /** A website preview of one of our own invite, bot or event links (the link shows its card instead) */

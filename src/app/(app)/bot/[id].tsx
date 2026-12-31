@@ -163,7 +163,7 @@ function AddBot() {
             </AText>
             <BotLabel verified={bot.verified} />
           </View>
-          <AText variant="label" color={palette.fg2} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {step === "place" ? (
               t`wants to join one of your servers`
             ) : (
@@ -181,7 +181,10 @@ function AddBot() {
             </AText>
             {[t`Join the server you choose`, t`Add its commands there`].map((line) => (
               <View key={line} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Icon name="check-circle" size="menu" color={palette.onlineText} />
+                {/* a small dot, never a check mark (design rules) */}
+                <View style={{ width: 20, alignItems: "center" }}>
+                  <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
+                </View>
                 <AText variant="label" color={palette.fg} style={{ flexShrink: 1 }}>
                   {line}
                 </AText>
@@ -222,10 +225,9 @@ function AddBot() {
                     })}
                   >
                     <Avatar url={p.icon} name={p.name} size={24} square={!p.server} />
-                    <AText autoDir variant="bodyTight" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                    <AText autoDir variant="bodyTight" weight={chosen === p.id ? "semibold" : "regular"} color={chosen === p.id ? palette.accentText : palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                       {p.name}
                     </AText>
-                    {chosen === p.id ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
                   </Pressable>
                 ))}
               </View>

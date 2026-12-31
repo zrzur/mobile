@@ -401,7 +401,7 @@ export const MessageContent = memo(function MessageContent({
     if (b.t === "item") {
       // web lists: the mark outside the text, 1.5em in per level; disc, then circle; numbers count on from the first
       const dir = textDirection(directionText(b.c), layout);
-      const sameSide = dir === layout;
+      const sameSide = startsAtLayoutStart(dir);
       const mark = b.ordered ? `${b.n ?? 1}.` : b.depth === 0 ? "\u2022" : "\u25E6";
       return (
         <View key={i} style={{ flexDirection: sameSide ? "row" : "row-reverse", ...(sameSide ? { paddingStart: b.depth * LIST_INDENT } : { paddingEnd: b.depth * LIST_INDENT }) }}>
@@ -444,7 +444,7 @@ export const MessageContent = memo(function MessageContent({
       );
     }
     if (b.t === "quote") {
-      // web: the blockquote has dir="auto", so its bar sits on the side the quote starts from
+      // the bar sits on the interface's start side, whatever the quote's language (one side, 2026-12-18)
       const dir = textDirection(directionText(b.c), layout);
       const atStart = startsAtLayoutStart(dir);
       return (
@@ -459,7 +459,7 @@ export const MessageContent = memo(function MessageContent({
         </View>
       );
     }
-    // each line reads in its own direction (an Arabic line on the right in the English app); lines in one direction share a Text
+    // each line reads in its own direction but starts on the interface's side (one side, 2026-12-18); lines in one direction share a Text
     const runs = paragraphRuns(b.c, layout);
     if (runs.length === 1) {
       return (

@@ -8,6 +8,7 @@ import { Pressable, View } from "react-native";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { RowGroup } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { Button } from "@/ui/kit";
@@ -63,7 +64,9 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
       ? t`Slow mode off`
       : t`Slow mode: ${duration(f.slowmode, i18n.locale)}`;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4 }}>
+      {/* the divider inset 16 like every box of rows */}
+      {!first ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Icon name={f.icon} size="lg" color={palette.iconNeutral} />
         <View style={{ flex: 1 }}>
@@ -93,7 +96,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
           value={f.max}
           onClose={() => setPicker(false)}
           // 0 takes the limit away (null would mean "no change")
-          onPick={(v) => void channel.edit({ voice: { max_users: v } } as never).catch(() => {})}
+          onPick={(v) => void channel.edit({ voice: { max_users: v } } as never).catch(showError)}
           options={(ROOM.includes(f.max) ? ROOM : [...ROOM, f.max].sort((a, b) => a - b)).map((n) => ({
             value: n,
             label: n === 0 ? t`No limit` : t`${plural(n, { one: "# person", other: "# people" })}`,
@@ -105,7 +108,7 @@ function ChannelRow({ channel, first, canManage }: { channel: Channel; first: bo
           title={t`Slow mode in ${channelName}`}
           value={f.slowmode}
           onClose={() => setPicker(false)}
-          onPick={(v) => void channel.edit({ slowmode: v } as never).catch(() => {})}
+          onPick={(v) => void channel.edit({ slowmode: v } as never).catch(showError)}
           options={SLOWMODE.map((n) => ({ value: n, label: n === 0 ? t`Slow mode off` : t`Slow mode: ${duration(n, i18n.locale)}` }))}
         />
       )}
@@ -230,7 +233,7 @@ export function ChannelsPage({ server }: { server: Server }) {
               [t`Voice rooms`, stats.voice],
               [t`Categories`, stats.categories],
             ].map(([label, value]) => (
-              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, gap: 4 }}>
+              <View key={String(label)} style={{ flexBasis: "40%", flexGrow: 1, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, gap: 4 }}>
                 <AText variant="titleTight" weight="bold" color={palette.header}>
                   {String(value)}
                 </AText>
@@ -258,7 +261,8 @@ export function ChannelsPage({ server }: { server: Server }) {
             key={cat.id}
             title={title}
             aside={
-              canManage ? (
+              // channels without a category have no heading: a lone "+" floated on an empty line ("New channel" is above)
+              canManage && cat.id !== "default" ? (
                 <View style={{ flexDirection: "row" }}>
                   <Tool icon="plus" label={t`Add a channel here`} onPress={() => setCreating({ category: cat.id })} />
                   {cat.id !== "default" ? (

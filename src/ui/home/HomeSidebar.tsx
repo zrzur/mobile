@@ -1,7 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList } from "@shopify/flash-list";
 import { type Href, usePathname } from "expo-router";
-import { memo, type ReactNode, useCallback, useState } from "react";
+import { memo, type ReactNode, useCallback, useMemo, useState } from "react";
+import { splitShield } from "@/ui/shield/logic";
+import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
+import { useRequestIds, useSpamIds } from "@/ui/shield/store";
 import { View } from "react-native";
 
 import { useClient } from "@/client/ClientProvider";
@@ -27,6 +30,7 @@ import { statusLine } from "@/ui/profile/logic";
 import { eventsEnabled } from "@/ui/server/home";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /**
  * The web's tablet and desktop sizes (MenuButton size "normal"): a 34 px row
@@ -256,7 +260,14 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
-  const ids = useConversationIds();
+  const all = useConversationIds();
+  // Zrzur Shield, as the phone's Messages list: requests and spam wait in their own groups, never among the conversations
+  const requestKey = [...useRequestIds(all)].join(",");
+  const spamKey = [...useSpamIds(all)].join(",");
+  const { shown: ids, requestIds, spamIds } = useMemo(
+    () => splitShield(all, new Set(requestKey ? requestKey.split(",") : []), new Set(spamKey ? spamKey.split(",") : [])),
+    [all, requestKey, spamKey],
+  );
   const pathname = usePathname();
   const openId = routeChannelId(pathname);
   const [menuFor, setMenuFor] = useState<string>();
@@ -280,17 +291,21 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
           {gap}
         </>
       ) : null}
-      <NavRow
-        icon="palette"
-        title={t`Designs`}
-        selected={inDesigns}
-        onPress={() => {
-          startDesigns(client);
-          go("/designs");
-        }}
-        testID="home-nav-designs"
-      />
-      {gap}
+      {ON_PHONE.designs ? (
+        <>
+          <NavRow
+            icon="palette"
+            title={t`Designs`}
+            selected={inDesigns}
+            onPress={() => {
+              startDesigns(client);
+              go("/designs");
+            }}
+            testID="home-nav-designs"
+          />
+          {gap}
+        </>
+      ) : null}
       <NavRow
         icon="notebook"
         title={t`Saved notes`}
@@ -316,7 +331,17 @@ export function HomeSidebar({ onCreateGroup }: { onCreateGroup: () => void }) {
           {({ hovered, pressed }) => <Icon name="plus" size="lg" color={hovered || pressed ? palette.fg : palette.muted} />}
         </HoverPress>
       </View>
-      {ready && ids.length === 0 ? (
+      <MessageRequestsGroup count={requestIds.length}>
+        {requestIds.map((id) => (
+          <Entry key={id} id={id} active={id === openId} onMenu={setMenuFor} />
+        ))}
+      </MessageRequestsGroup>
+      <MessageRequestsGroup count={spamIds.length} spam>
+        {spamIds.map((id) => (
+          <Entry key={id} id={id} active={id === openId} onMenu={setMenuFor} />
+        ))}
+      </MessageRequestsGroup>
+      {ready && ids.length === 0 && requestIds.length === 0 && spamIds.length === 0 ? (
         <AText variant="captionLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 18 }}>
           {t`Your conversations will appear here. Start a group or find a friend to begin.`}
         </AText>

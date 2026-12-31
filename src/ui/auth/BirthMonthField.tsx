@@ -89,6 +89,7 @@ export function BirthMonthField({
         <View style={{ flex: 2 }}>
           {/* the field is the box itself: 44 px to the finger, not 42 inside a border */}
           <TextInput
+            disableFullscreenUI
             testID="birth-year"
             accessibilityLabel={t`Year of birth`}
             value={year}

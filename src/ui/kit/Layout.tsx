@@ -49,7 +49,7 @@ export function Card({
       testID={testID}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel}
-      style={[{ padding, gap, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: edge ? 1 : 0, borderColor: edge, overflow: padding === 0 ? "hidden" : undefined }, style]}
+      style={[{ padding, gap, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: edge ?? palette.cardBorder, overflow: padding === 0 ? "hidden" : undefined }, style]}
     >
       {children}
     </View>

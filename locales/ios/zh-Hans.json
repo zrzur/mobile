@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Zrzur",
+  "NSCameraUsageDescription": "Zrzur 使用相机为聊天拍照、进行视频通话，以及扫描在电脑上登录所用的二维码。",
+  "NSMicrophoneUsageDescription": "Zrzur 使用麦克风发送语音消息和进行通话。",
+  "NSPhotoLibraryUsageDescription": "Zrzur 会打开你的照片图库，以便你选择要在聊天中分享的照片和视频。",
+  "NSPhotoLibraryAddUsageDescription": "Zrzur 会将你选择的照片和视频保存到你的照片图库。"
+}

@@ -19,11 +19,32 @@ import { webDir } from "@/ui/kit/direction";
 import { needsRedirect, redirectReady } from "@/auth/redirect";
 import { SystemAppearance } from "@/ui/SystemAppearance";
 import { GestureRoot } from "@/ui/kit/GestureRoot";
+import { ToastLayer } from "@/ui/kit/toast";
 import { loadHapticsPref } from "@/ui/kit/haptics";
+import { coreSelfCheck, coreVersion } from "@/lib/rustCore";
+import { notifyCases, notifyParity } from "@/notifications/decide";
 import { FADE_DURATION } from "@/ui/app/transitions";
 import { useReduceMotion } from "@/ui/kit/motion";
 import { useBrowserTheme } from "@/ui/kit/openLink";
 import { installNavGuard } from "@/ui/kit/navGuard";
+import { attachMemoryRelief } from "@/lib/memoryRelief";
+
+// development builds: prove the Rust core answers across the bridge (proposal 0046)
+if (__DEV__) {
+  const failures = coreSelfCheck();
+  if (failures) console.log(failures.length ? `[core] self-check failed: ${failures.join("; ")}` : `[core] ${coreVersion()} self-check ok`);
+  // the core and the TypeScript rules give the same notification answers (after start: ~1 s)
+  setTimeout(() => {
+    const started = Date.now();
+    const mismatches = notifyParity();
+    if (mismatches)
+      console.log(
+        mismatches.length
+          ? `[core] notifications differ in ${mismatches.length} of ${notifyCases().length} cases, first: ${JSON.stringify(mismatches[0])}`
+          : `[core] notifications agree in ${notifyCases().length} cases (${Date.now() - started} ms)`,
+      );
+  }, 5000);
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 void loadHapticsPref();
@@ -56,6 +77,9 @@ export default function RootLayout() {
     void fontsAtStart(CHOSEN_FONT_WAIT_MS).then(() => setChosenFontsReady(true));
   }, []);
 
+  // low RAM: picture memory is let go in the background and on a memory warning
+  useEffect(() => attachMemoryRelief(), []);
+
   useEffect(() => {
     initI18n()
       // a reload that cannot happen (no updates module) shows the app as it is
@@ -71,7 +95,7 @@ export default function RootLayout() {
     <AuthProvider>
       {ready ? (
         // one gesture root for the whole app (swipe rows, sheets, viewers)
-        <GestureRoot>
+        <GestureRoot toasts={false}>
           <I18nProvider i18n={i18n}>
             {/* the insets known from the first frame: without them the first screen drew
                 under the status bar until the native insets came in */}
@@ -153,6 +177,8 @@ function Routes() {
         <Stack.Screen name="(app)" options={{ headerShown: false }} />
       </Stack.Protected>
     </Stack>
+    {/* the app's toasts (kit/toast): above every screen, under the Modals */}
+    <ToastLayer />
     </View>
   );
 }

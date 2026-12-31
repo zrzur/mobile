@@ -1,6 +1,6 @@
 import { setupI18n } from "@lingui/core";
 
-import { callDuration, callLine, durationParts } from "../callMessage";
+import { callDuration, callLine, durationParts, hiddenCallLine } from "../callMessage";
 import { dayjsFormat, messageTime } from "../time";
 
 const ME = "01ME";
@@ -97,6 +97,15 @@ describe("messageTime (dayjs calendar with the web's formats)", () => {
   });
 
   it("fills dddd with the weekday of the app's language (the Arabic format puts it first)", () => {
-    expect(dayjsFormat("dddd [الماضي الساعة] LT", at(-2), "ar")).toMatch(/^الاثنين الماضي الساعة /);
+    expect(dayjsFormat("[يوم] dddd [الماضي الساعة] LT", at(-2), "ar")).toMatch(/^يوم الاثنين الماضي الساعة /);
+  });
+});
+
+describe("hiddenCallLine (26.5)", () => {
+  it("hides call lines in servers only", () => {
+    expect(hiddenCallLine({ server: {}, systemMessage: { type: "call_started" } })).toBe(true);
+    expect(hiddenCallLine({ server: undefined, systemMessage: { type: "call_started" } })).toBe(false);
+    expect(hiddenCallLine({ server: {}, systemMessage: { type: "user_joined" } })).toBe(false);
+    expect(hiddenCallLine({ server: {}, systemMessage: null })).toBe(false);
   });
 });

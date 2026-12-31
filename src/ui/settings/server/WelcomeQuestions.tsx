@@ -260,10 +260,9 @@ export function WelcomeQuestions({ server, state }: { server: Server; state: Wel
                 style={({ pressed }) => ({ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle, backgroundColor: pressed ? palette.navSelected : "transparent" })}
               >
                 {r.id ? <Dot colour={r.colour} /> : null}
-                <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={r.id ? palette.fg : palette.muted} style={{ flex: 1 }}>
+                <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={on ? palette.accentText : r.id ? palette.fg : palette.muted} style={{ flex: 1 }}>
                   {r.name}
                 </AText>
-                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );
           })}

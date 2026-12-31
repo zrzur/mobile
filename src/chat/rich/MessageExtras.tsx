@@ -5,20 +5,22 @@ import { Platform, View } from "react-native";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { EventLinkCard } from "@/ui/events/EventLinkCard";
+import { GiftLinkCard } from "@/ui/gift/GiftLinkCard";
 import { MediaShieldContext } from "@/ui/shield/ShieldedMedia";
 import { useMediaShieldFor } from "@/ui/shield/store";
 
 import { canRemoveLinkPreviews, shownEmbeds } from "./embeds";
 import { MessageEmbeds } from "./MessageEmbeds";
-import { loneEventLink } from "./ownLink";
+import { loneEventLink, loneGiftLink } from "./ownLink";
 import { PollCard } from "./PollCard";
+import { StickerView } from "./StickerView";
 import { isAudioTrack, isVoiceAttachment, playableVoiceSrc } from "./voice";
 import { VoiceMessage } from "./VoiceMessage";
 
 /**
  * Everything under a message's text and files, in the web's order:
  * voice notes and audio files (drawn here, so the chat's own attachment
- * list leaves out `isAudioAttachment` files), then embeds and link
+ * list leaves out `isAudioAttachment` files), a sticker, then embeds and link
  * previews, then the poll. Re-renders only when these parts change.
  */
 export const MessageExtras = memo(function MessageExtras({
@@ -43,8 +45,11 @@ export const MessageExtras = memo(function MessageExtras({
   const shield = useMediaShieldFor(message);
   const f = useFields(message, (m) => ({
     poll: !!m.poll,
+    sticker: !!m.sticker,
     // an event link sent alone shows the event (web EventLinkCard)
     event: loneEventLink(m.content) ?? null,
+    // a gift link sent alone shows the gift, with Redeem (web GiftLink)
+    gift: loneGiftLink(m.content)?.code ?? null,
     canRemove: canRemoveLinkPreviews({
       embeds: m.embeds,
       author: m.author ? { self: m.author.relationship === "User" || m.author.self, official: m.author.official } : null,
@@ -65,11 +70,12 @@ export const MessageExtras = memo(function MessageExtras({
 
   // our own invite and bot links show their card in the text instead
   const shown = shownEmbeds(embeds);
-  if (!f.files.length && !shown.length && !f.poll && !f.event) return null;
+  if (!f.files.length && !shown.length && !f.poll && !f.event && !f.gift && !f.sticker) return null;
 
   return (
     <MediaShieldContext.Provider value={shield}>
     <View testID={`message-extras-${message.id}`}>
+      {f.sticker ? <StickerView message={message} onLongPress={onLongPress} /> : null}
       {f.files.map((file) =>
         file.voice ? (
           <VoiceMessage key={file.id} src={file.url} onLongPress={onLongPress} />
@@ -78,6 +84,7 @@ export const MessageExtras = memo(function MessageExtras({
         ),
       )}
       {f.event ? <EventLinkCard link={f.event} /> : null}
+      {f.gift ? <GiftLinkCard code={f.gift} /> : null}
       {shown.length ? (
         <MessageEmbeds message={message} embeds={shown} canRemove={f.canRemove} onOpenLink={onOpenLink} onOpenImage={onOpenImage} onLongPress={onLongPress} />
       ) : null}

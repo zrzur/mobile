@@ -81,6 +81,7 @@ class FakeRoom extends EventEmitter {
 
 const AudioSession = {
   configureAudio: jest.fn(async () => undefined),
+  setAppleAudioConfiguration: jest.fn(async () => undefined),
   startAudioSession: jest.fn(async () => undefined),
   stopAudioSession: jest.fn(async () => undefined),
   getAudioOutputs: jest.fn(async () => ["speaker", "earpiece", "bluetooth"]),
@@ -173,7 +174,7 @@ describe("call controller", () => {
     expect(AudioSession.startAudioSession).toHaveBeenCalled();
     expect(callStore.get().status).toBe("connected");
     expect(callStore.get().channelId).toBe("ch1");
-    expect(room.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(true, expect.anything());
+    expect(room.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(true, expect.anything(), { audioPreset: { maxBitrate: 64_000 }, dtx: false, red: true });
     expect(callStore.get().tiles.map((t) => t.id)).toEqual(["me"]);
     // the mute state goes to the API for people outside the call
     expect(client.api.patch).toHaveBeenCalledWith("/channels/ch1/voice_state", { muted: false, deafened: false });
@@ -189,7 +190,7 @@ describe("call controller", () => {
 
     await call.toggleMute();
     expect(callStore.get().micOn).toBe(false);
-    expect(room.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(false, expect.anything());
+    expect(room.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(false, expect.anything(), expect.anything());
 
     await call.toggleDeafen();
     expect(callStore.get().deafen).toBe(true);
@@ -227,7 +228,7 @@ describe("call controller", () => {
     await call.toggleMute();
     expect(callStore.get().micOn).toBe(false);
     await call.join(fakeChannel("VoiceChannel") as never);
-    expect(FakeRoom.last!.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(false, expect.anything());
+    expect(FakeRoom.last!.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(false, expect.anything(), expect.anything());
     await call.toggleMute();
   });
 
@@ -262,6 +263,66 @@ describe("call controller", () => {
 
     // leaving lets the kept screen go
     call.leave();
+  });
+
+  it("caps a commentator's shared screen at the quality the join answered", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const old = FakeRoom.last!;
+    const live = { readyState: "live" };
+    const screen = { source: "screen_share", mediaStreamTrack: live, stop: jest.fn() };
+    const screenSound = { source: "screen_share_audio", mediaStreamTrack: live, stop: jest.fn() };
+    old.localParticipant.trackPublications.set("s", { track: screen });
+    old.localParticipant.trackPublications.set("sa", { track: screenSound });
+    // a Level 3 commentator: 1080p at 60 fps (voice-ingress allows the commentary size)
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok2", screen_quality: 1080, screen_max_bitrate: 3_000_000 } as never);
+
+    old.emit("Reconnecting");
+    for (let i = 0; i < 30 && (FakeRoom.last === old || callStore.get().status !== "connected" || !callStore.get().screenshare); i++)
+      await new Promise((resolve) => setImmediate(resolve));
+
+    const fresh = FakeRoom.last!;
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(1, screen, { source: "screen_share", videoEncoding: { maxBitrate: 3_000_000, maxFramerate: 60 } });
+    // the screen's sound is not video: as before
+    expect(fresh.localParticipant.publishTrack).toHaveBeenNthCalledWith(2, screenSound, { source: "screen_share_audio" });
+    call.leave();
+  });
+
+  it("a listener the room sends no video subscribes to sound only", async () => {
+    const remote = new FakeParticipant("caster");
+    const voice = { kind: "audio", setSubscribed: jest.fn() };
+    const screen = { kind: "video", setSubscribed: jest.fn() };
+    remote.trackPublications.set("v", voice as never);
+    remote.trackPublications.set("s", screen as never);
+    const channel = fakeChannel("VoiceChannel", { joinCall: jest.fn(async () => ({ url: "wss://voice.example", token: "tok", video: false })) });
+    // the caster is already in the room when this listener connects
+    runtime.lk.Room = class extends FakeRoom {
+      constructor(options: unknown) {
+        super(options);
+        this.remoteParticipants.set("caster", remote);
+      }
+    };
+    try {
+      await call.join(channel as never, { listenOnly: true });
+    } finally {
+      runtime.lk.Room = FakeRoom;
+    }
+    const room = FakeRoom.last!;
+    expect(room.connect).toHaveBeenCalledWith("wss://voice.example", "tok", { autoSubscribe: false });
+    expect(callStore.get().voiceOnly).toBe(true);
+    expect(voice.setSubscribed).toHaveBeenCalledWith(true);
+    expect(screen.setSubscribed).toHaveBeenCalledWith(false);
+    // a track published later: sound yes, video no
+    const later = { kind: "video", setSubscribed: jest.fn() };
+    room.emit("TrackPublished", later, remote);
+    expect(later.setSubscribed).toHaveBeenCalledWith(false);
+    call.leave();
+    expect(callStore.get().voiceOnly).toBe(false);
+  });
+
+  it("a join that says nothing about video subscribes as before", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "tok", { autoSubscribe: true });
+    expect(callStore.get().voiceOnly).toBe(false);
   });
 
   it("turns the camera on and off", async () => {
@@ -328,5 +389,169 @@ describe("call controller", () => {
     await new Promise((r) => setTimeout(r, 0));
     expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "t2", { autoSubscribe: true });
     expect(callStore.get().channelId).toBe("ch2");
+  });
+
+  it("lets the room, the audio session and the timers go when the call drops", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const room = FakeRoom.last!;
+    AudioSession.stopAudioSession.mockClear();
+    room.emit("Disconnected", 1);
+    expect(callStore.get().status).toBe("disconnected");
+    expect(callStore.get().canRejoin).toBe(true);
+    expect(AudioSession.stopAudioSession).toHaveBeenCalled();
+    expect(room.listenerCount("Disconnected")).toBe(0);
+    // Rejoin still knows the room
+    call.rejoin();
+    for (let i = 0; i < 20 && callStore.get().status !== "connected"; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("connected");
+    expect(FakeRoom.last).not.toBe(room);
+  });
+
+  it("keeps a push-to-talk microphone closed when undeafening", async () => {
+    const { secureStorage } = jest.requireMock("@/lib/secureStorage") as { secureStorage: { get: jest.Mock } };
+    secureStorage.get.mockResolvedValueOnce(JSON.stringify({ pushToTalk: true }));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(callStore.get().pushToTalk).toBe(true);
+    await call.toggleDeafen();
+    await call.toggleMute();
+    expect(callStore.get().deafen).toBe(false);
+    expect(callStore.get().micOn).toBe(false);
+    await call.holdToTalk(true);
+    expect(callStore.get().micOn).toBe(true);
+    await call.holdToTalk(false);
+  });
+
+  it("push to talk: undeafening never opens the microphone, even when the button was let go while deafened", async () => {
+    const { secureStorage } = jest.requireMock("@/lib/secureStorage") as { secureStorage: { get: jest.Mock } };
+    secureStorage.get.mockResolvedValueOnce(JSON.stringify({ pushToTalk: true }));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const mic = FakeRoom.last!.localParticipant.setMicrophoneEnabled;
+    expect(mic.mock.calls.every(([on]) => on === false)).toBe(true);
+    await call.holdToTalk(true);
+    expect(mic).toHaveBeenLastCalledWith(true, expect.anything(), expect.anything());
+    await call.toggleDeafen();
+    await call.holdToTalk(false);
+    mic.mockClear();
+    await call.toggleDeafen();
+    await call.toggleMute();
+    expect(mic.mock.calls.every(([on]) => on === false)).toBe(true);
+    expect(callStore.get().micOn).toBe(false);
+  });
+
+  it("push to talk: the mute chosen before the call comes back after it", async () => {
+    const { secureStorage } = jest.requireMock("@/lib/secureStorage") as { secureStorage: { get: jest.Mock } };
+    await call.toggleMute();
+    secureStorage.get.mockResolvedValueOnce(JSON.stringify({ pushToTalk: true }));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    call.leave();
+    expect(callStore.get().micOn).toBe(false);
+    await call.toggleMute();
+    expect(callStore.get().micOn).toBe(true);
+  });
+
+  it("joins muted when the voice settings can't be read (push to talk may be on)", async () => {
+    const { secureStorage } = jest.requireMock("@/lib/secureStorage") as { secureStorage: { get: jest.Mock } };
+    const fresh = new (Object.getPrototypeOf(call).constructor)();
+    const off = fresh.attach(client as never);
+    secureStorage.get.mockRejectedValueOnce(new Error("locked"));
+    await fresh.join(fakeChannel("VoiceChannel") as never);
+    const mic = FakeRoom.last!.localParticipant.setMicrophoneEnabled;
+    expect(mic).toHaveBeenCalled();
+    expect(mic.mock.calls.every(([on]) => on === false)).toBe(true);
+    fresh.leave();
+    off();
+    await call.toggleMute();
+  });
+
+  it("goes back into the room after a lost connection LiveKit did not retry", async () => {
+    await call.join(fakeChannel("VoiceChannel") as never);
+    const room = FakeRoom.last!;
+    client.api.post.mockResolvedValue({ url: "wss://voice.example", token: "tok2" } as never);
+    room.emit("Disconnected", 9);
+    expect(callStore.get().status).toBe("reconnecting");
+    for (let i = 0; i < 40 && callStore.get().status !== "connected"; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("connected");
+    expect(client.api.post).toHaveBeenCalledWith("/channels/ch1/join_call", { node: "n1", force_disconnect: true, previous_session: "PA_1" });
+    expect(FakeRoom.last).not.toBe(room);
+  });
+
+  it("sends at the rate the server's level gives", async () => {
+    (client.api as unknown as { get: jest.Mock }).get = jest.fn(async () => ({ available: true, levels: [{ level: 2, voice_bitrate: 256_000 }] }));
+    await call.join(fakeChannel("VoiceChannel", { server: { supercharge: { level: 2 } } }) as never);
+    expect(FakeRoom.last!.localParticipant.setMicrophoneEnabled).toHaveBeenLastCalledWith(true, expect.anything(), { audioPreset: { maxBitrate: 256_000 }, dtx: false, red: true });
+  });
+
+  it("tells the server whose screens are open here once it settles", async () => {
+    jest.useFakeTimers({ doNotFake: ["setImmediate", "queueMicrotask", "nextTick"] });
+    try {
+      await call.join(fakeChannel("VoiceChannel") as never);
+      const stop = call.watchScreen("friend");
+      jest.advanceTimersByTime(1300);
+      expect(client.api.patch).toHaveBeenCalledWith("/channels/ch1/voice_state", { watching: ["friend"] });
+      stop();
+      jest.advanceTimersByTime(1300);
+      expect(client.api.patch).toHaveBeenLastCalledWith("/channels/ch1/voice_state", { watching: [] });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it("makes one room for two quick taps on a room maker", async () => {
+    let made: (value: unknown) => void = () => undefined;
+    client.api.post.mockImplementationOnce(() => new Promise((resolve) => (made = resolve)) as never);
+    (client.channels as unknown as { getOrCreate: () => unknown }).getOrCreate = () => fakeChannel("VoiceChannel", { id: "room2" });
+    const maker = fakeChannel("VoiceChannel");
+    const first = call.join(maker as never, { roomMaker: true });
+    await call.join(maker as never, { roomMaker: true });
+    made({ _id: "room2" });
+    await first;
+    expect((client.api.post.mock.calls as unknown as string[][]).filter(([path]) => path === "/channels/ch1/rooms")).toHaveLength(1);
+  });
+
+  it("stops waiting to rejoin when the call is left, and rejoins at once when the network is back", async () => {
+    const channel = fakeChannel("VoiceChannel");
+    await call.join(channel as never);
+    const old = FakeRoom.last!;
+    // the first rejoin fails: the controller waits before the next
+    client.api.post.mockRejectedValueOnce(new TypeError("Network request failed") as never);
+    old.emit("Reconnecting");
+    for (let i = 0; i < 20 && client.api.post.mock.calls.length === 0; i++) await new Promise((r) => setImmediate(r));
+    for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("reconnecting");
+    client.api.post.mockResolvedValueOnce({ url: "wss://voice.example", token: "tok3" } as never);
+    call.networkBack();
+    for (let i = 0; i < 30 && callStore.get().status !== "connected"; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("connected");
+
+    // waiting again, then Leave: back to idle for good
+    client.api.post.mockRejectedValueOnce(new TypeError("Network request failed") as never);
+    FakeRoom.last!.emit("Reconnecting");
+    for (let i = 0; i < 40; i++) await new Promise((r) => setImmediate(r));
+    call.leave();
+    for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
+    expect(callStore.get().status).toBe("idle");
+    expect(callStore.get().channelId).toBeUndefined();
+  });
+
+  it("gives back the microphone choice after a call it was refused for", async () => {
+    const audio = jest.requireMock("expo-audio") as { requestRecordingPermissionsAsync: jest.Mock };
+    audio.requestRecordingPermissionsAsync.mockRejectedValueOnce(new Error("no microphone"));
+    await call.join(fakeChannel("VoiceChannel") as never);
+    expect(callStore.get().micOn).toBe(false);
+    call.leave();
+    expect(callStore.get().micOn).toBe(true);
+  });
+
+  it("a move keeps what the room's join gave: sound only stays sound only", async () => {
+    const target = fakeChannel("VoiceChannel", { id: "ch2" });
+    (client.channels as unknown as { get: (id: string) => unknown }).get = (id: string) => (id === "ch2" ? target : undefined);
+    await call.join(fakeChannel("VoiceChannel", { joinCall: jest.fn(async () => ({ url: "wss://voice.example", token: "tok", video: false, screen_quality: 720 })) }) as never);
+    expect(callStore.get().voiceOnly).toBe(true);
+    client.emit("userMoveVoiceChannel", { node: "n1", from: "ch1", to: "ch2", token: "t2" });
+    await new Promise((r) => setTimeout(r, 0));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(FakeRoom.last!.connect).toHaveBeenCalledWith("wss://voice.example", "t2", { autoSubscribe: false });
+    expect(callStore.get().voiceOnly).toBe(true);
+    call.leave();
   });
 });

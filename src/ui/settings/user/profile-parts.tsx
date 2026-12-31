@@ -1,6 +1,5 @@
 
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-import { View } from "react-native";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 
 import { describeError } from "@/auth/errorText";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -10,7 +9,6 @@ import { Button } from "@/ui/kit/Button";
 import { Checkbox } from "@/ui/kit/Checkbox";
 
 import { Tabs } from "@/ui/kit/Tabs";
-import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
 import { Pill as KitPill } from "@/ui/kit/Pill";
 import { LoadError as KitLoadError, Loading as KitLoading } from "@/ui/kit/States";
@@ -114,6 +112,7 @@ export function NavRow({
   first,
   danger,
   expanded,
+  titleLines = 1,
   testID,
 }: {
   icon?: IconName;
@@ -125,6 +124,8 @@ export function NavRow({
   danger?: boolean;
   /** collapsible row (web): caret down while closed, up while open */
   expanded?: boolean;
+  /** an action that must be read whole wraps instead of ending in "…" */
+  titleLines?: number;
   testID?: string;
 }) {
   return (
@@ -133,7 +134,7 @@ export function NavRow({
       icon={icon}
       leading={leading}
       title={title}
-      titleLines={1}
+      titleLines={titleLines}
       description={description}
       danger={danger}
       chevron={expanded === undefined ? true : expanded ? "up" : "down"}
@@ -147,58 +148,6 @@ export function NavRow({
 /** The empty line inside a row group ("No other device is signed in.") */
 export function EmptyRow({ children, icon }: { children: string; icon?: IconName }) {
   return <ListRow first icon={icon} title={children} quiet />;
-}
-
-/**
- * A short note at the bottom of the page (web snackbar / toast). `bottomInset`:
- * the system bar's height, for a toast whose parent reaches the screen's edge
- * (an absolute view ignores a SafeAreaView's padding)
- */
-export function Toast({ text, testID = "settings-toast", bottomInset = 0 }: { text: string | null; testID?: string; bottomInset?: number }) {
-  const { palette } = useTheme();
-  if (!text) return null;
-  return (
-    <View
-      testID={testID}
-      accessibilityRole="alert"
-      accessibilityLiveRegion="polite"
-      pointerEvents="none"
-      style={{
-        position: "absolute",
-        start: 16,
-        end: 16,
-        bottom: 16 + bottomInset,
-        borderRadius: radius.md,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        backgroundColor: palette.floating,
-        borderWidth: 1,
-        borderColor: palette.popoverBorder,
-        shadowColor: palette.shadow,
-        shadowOpacity: 0.45,
-        shadowRadius: 16,
-        shadowOffset: { width: 0, height: 12 },
-        elevation: 12,
-      }}
-    >
-      <AText variant="label" weight="medium" color={palette.fg}>
-        {text}
-      </AText>
-    </View>
-  );
-}
-
-/** Show a toast for 3.2 s: `[text, show]` */
-export function useToast(): [string | null, (text: string) => void] {
-  const [text, setText] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const show = useCallback((next: string) => {
-    setText(next);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setText(null), 3200);
-  }, []);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  return [text, show];
 }
 
 /**

@@ -13,7 +13,7 @@ import { Avatar } from "@/ui/Avatar";
 import { AText, copyToClipboard, GroupRow, haptics, Icon, type IconName, MENU_DELAY, PressableRow, PressScale, RowGroup, Sheet, useReduceMotion } from "@/ui/kit";
 
 import { MessageContent } from "../MessageContent";
-import { showToast } from "../overlays";
+import { showToast } from "@/ui/kit/toast";
 import type { OutboxEntry } from "./rules";
 import { cancelSend, retrySend, useOutboxProgress } from "./store";
 import { hit, radius } from "@/theme/tokens";
@@ -123,7 +123,7 @@ export const OutboxRow = memo(function OutboxRow({ entry, channel, tail }: { ent
     haptics.light();
     retrySend(client, channel, entry.key);
   };
-  const copy = () => void copyToClipboard(entry.content).then(() => showToast(t`Copied`));
+  const copy = () => void copyToClipboard(entry.content).then(() => showToast(t`Copied`, "success"));
   const remove = () => cancelSend(channel.id, entry.key);
 
   return (

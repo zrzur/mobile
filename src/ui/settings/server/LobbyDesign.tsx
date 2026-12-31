@@ -214,7 +214,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           <RowGroup>
             <ControlRow
               first
-              icon="house"
+              icon="hand-waving"
               title={t`Show the lobby`}
               description={t`On: everyone sees a Lobby row and the server opens on it. Off: nobody sees it; you can still edit and preview it here.`}
               control={<Toggle label={t`Show the lobby`} value={base.enabled} disabled={enabling || !manage} onChange={(on) => void toggleEnabled(on)} testID="lobby-enabled" />}
@@ -263,11 +263,6 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
               ) : (
                 <View style={{ height: 40, borderRadius: radius.row, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.fieldBorder }} />
               )}
-              {p.on ? (
-                <View style={{ position: "absolute", top: 12, end: 12, width: 20, height: 20, borderRadius: radius.full, backgroundColor: palette.frame, alignItems: "center", justifyContent: "center" }}>
-                  <Icon name="check-circle" size="lg" color={palette.accentText} />
-                </View>
-              ) : null}
               <AText variant="smallLoose" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 4 }}>
                 {p.name}
               </AText>

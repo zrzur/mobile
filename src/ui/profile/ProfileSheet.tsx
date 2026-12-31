@@ -13,6 +13,7 @@ import { useReduceMotion } from "@/ui/kit/motion";
 import { KeyboardSafeScreen, KeyboardScrollView } from "@/ui/kit/keyboard";
 import { useWide } from "@/ui/app/useWide";
 import { ServerIdentitySheet } from "@/ui/settings/user/profile-identity";
+import { IdentitySheet } from "@/ui/server/IdentitySheet";
 
 import { attachActivities } from "./activity";
 import { useTargetMember, useTargetUser } from "./data";
@@ -199,7 +200,17 @@ export function ProfileSheetHost() {
         </KeyboardSafeScreen>
         </GestureRoot>
       </Modal>
-      {showIdentity ? (
+      {showIdentity && target && target.userId !== client.user?.id ? (
+        // a moderator editing someone else's identity
+        <IdentitySheet
+          serverId={identityServer.id}
+          userId={target.userId}
+          onClose={() => {
+            setGone(null);
+            leaveLayer();
+          }}
+        />
+      ) : showIdentity ? (
         <ServerIdentitySheet
           server={identityServer}
           onClose={() => {

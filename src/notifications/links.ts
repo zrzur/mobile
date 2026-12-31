@@ -11,6 +11,7 @@
  *   /channel/{c}/{message}             a direct message, group or any channel
  *   /server/{s}                        a server (also /server/{s}/lobby, /events)
  *   /server/{s}/events/{e}             one event of a server
+ *   /server/{s}/tournaments[/{t}[/matches/{m}]]  tournaments, one, one match
  *   /friends?profile={user}            someone's profile (friend request pushes)
  *   /e/{path}                          an event link (also zrzur.cc/e/{path})
  *   /discover/{link or id}             a listed server's page (/discover/bots/{id}: a bot)
@@ -47,6 +48,7 @@ export type DeepLink =
   | { kind: "user"; userId: string }
   | { kind: "event"; path: string }
   | { kind: "server-event"; serverId: string; eventId: string }
+  | { kind: "tournaments"; serverId: string; tournamentId?: string; matchId?: string }
   | { kind: "discover"; slug: string }
   | { kind: "designs"; href: string }
   | { kind: "page"; page: "home" | "friends" | "discover" | "settings" | "notifications" };
@@ -163,6 +165,12 @@ function readAppPath(segments: string[], query: Record<string, string>): DeepLin
     case "server": {
       if (!isId(second)) return undefined;
       if (third === "events" && isId(fourth)) return { kind: "server-event", serverId: second, eventId: fourth };
+      if (third === "tournaments") {
+        // /tournaments/{t}/matches/{m}, /tournaments/{t}[/{tab}], /tournaments (also /tournaments/new)
+        if (!isId(fourth) || fourth === "new") return { kind: "tournaments", serverId: second };
+        const match = fifth === "matches" && isId(segments[5]) ? segments[5] : undefined;
+        return { kind: "tournaments", serverId: second, tournamentId: fourth, ...(match ? { matchId: match } : {}) };
+      }
       if (third === "channel" && isId(fourth)) {
         return { kind: "channel", serverId: second, channelId: fourth, ...(isId(fifth) ? { messageId: fifth } : {}) };
       }
@@ -253,6 +261,10 @@ export function linkHref(link: DeepLink): string {
       return `/e/${link.path.split("/").map(encodeURIComponent).join("/")}`;
     case "server-event":
       return `/event/${link.eventId}?server=${link.serverId}`;
+    case "tournaments":
+      if (link.tournamentId && link.matchId) return `/tournament-match/${link.matchId}?server=${link.serverId}&tournament=${link.tournamentId}`;
+      if (link.tournamentId) return `/tournament/${link.tournamentId}?server=${link.serverId}`;
+      return `/tournaments/${link.serverId}`;
     case "discover":
       return `/discover/${encodeURIComponent(link.slug)}`;
     case "designs":

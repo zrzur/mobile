@@ -102,10 +102,10 @@ export function MenuRow({ icon, label, onPress, danger, first, testID }: { icon:
         flexDirection: "row",
         alignItems: "center",
         gap: 14,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.divider,
       }}
     >
+      {/* the divider inset 16 like every box of rows */}
+      {first ? null : <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.divider }} />}
       <View style={{ width: 20, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="menu" color={danger ? palette.danger : palette.iconNeutral} />
       </View>

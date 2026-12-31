@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "zrzur",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#0D0E16",
+    "backgroundColor": "#0A0B12",
     "ios": {
       "bundleIdentifier": "cc.zrzur.app",
       "supportsTablet": true,
@@ -35,7 +35,7 @@
     "android": {
       "package": "cc.zrzur.app",
       "adaptiveIcon": {
-        "backgroundColor": "#1D1F2D",
+        "backgroundColor": "#0A0B12",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -118,7 +118,31 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "ar",
+              "de",
+              "fr",
+              "es",
+              "ru",
+              "zh-Hans"
+            ],
+            "android": [
+              "en",
+              "ar",
+              "de",
+              "fr",
+              "es",
+              "ru",
+              "zh-Hans"
+            ]
+          }
+        }
+      ],
       [
         "expo-font",
         {
@@ -139,7 +163,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0D0E16",
+          "backgroundColor": "#0A0B12",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
@@ -155,8 +179,16 @@
         "expo-image-picker",
         {
           "photosPermission": "Zrzur opens your photo library so you can choose photos and videos to share in chats.",
-          "cameraPermission": "Zrzur uses the camera to take photos for your chats and for video calls.",
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
+          "microphonePermission": "Zrzur uses the microphone for voice messages and calls.",
+          "recordAudioAndroid": false
         }
       ],
       "expo-task-manager",
@@ -180,10 +212,11 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Zrzur uses the camera to take photos for your chats and for video calls.",
+          "cameraPermission": "Zrzur uses the camera to take photos for your chats, for video calls, and to scan the code that signs you in on a computer.",
           "microphonePermission": "Zrzur uses the microphone for voice messages and calls."
         }
       ],
+      "./plugins/withPictureInPicture",
       [
         "./plugins/withScreenShareExtension",
         {
@@ -202,7 +235,8 @@
           "isAccessMediaLocationEnabled": false,
           "granularPermissions": []
         }
-      ]
+      ],
+      "expo-iap"
     ],
     "extra": {
       "supportsRTL": true,
@@ -230,6 +264,15 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "locales": {
+      "en": "./locales/ios/en.json",
+      "ar": "./locales/ios/ar.json",
+      "de": "./locales/ios/de.json",
+      "fr": "./locales/ios/fr.json",
+      "es": "./locales/ios/es.json",
+      "ru": "./locales/ios/ru.json",
+      "zh-Hans": "./locales/ios/zh-Hans.json"
     }
   }
 }

@@ -25,7 +25,7 @@ export default function ProfilePage() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]} onLayout={(e) => setRoom(Math.round(e.nativeEvent.layout.width))}>
       <ScreenHeader back>
-        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }}>
+        <AText accessibilityRole="header" variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }}>
           {t`Profile`}
         </AText>
       </ScreenHeader>

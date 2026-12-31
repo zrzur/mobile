@@ -154,7 +154,7 @@ export function PollCreateSheet({
     <RichSheet visible={visible} onClose={close} dismissable={!dirty && !sending} testID="create-poll">
       <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={32} {...keyboardScrollProps} contentContainerStyle={{ paddingHorizontal: 16, gap: 16, paddingBottom: 4 }}>
         <FormScope reveal={reveal}>
-        <SheetHeader icon="list-checks" title={t`Create poll`} subtitle={t`Ask a question and let people vote. Results update live.`} />
+        <SheetHeader icon="poll" title={t`Create poll`} subtitle={t`Ask a question and let people vote. Results update live.`} />
 
         <View>
           <TextField
@@ -212,6 +212,7 @@ export function PollCreateSheet({
                   {answer.emoji ? <PollEmoji emoji={answer.emoji} /> : <Icon name="smiley" size="lg" color={palette.fg2} />}
                 </Pressable>
                 <TextInput
+                  disableFullscreenUI
                   ref={(input) => {
                     answerField(answer.key).current = input;
                     if (input && focusKey === answer.key) {

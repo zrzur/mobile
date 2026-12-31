@@ -33,6 +33,7 @@ import { CallControls } from "./CallControls";
 import { CallHero } from "./CallHero";
 import { DmTiles } from "./DmTiles";
 import { CallMoreSheet } from "./CallMoreSheet";
+import { RoomStatusLine } from "./LiveParts";
 import { OutputSheet } from "./OutputSheet";
 import { ParticipantGrid } from "./ParticipantGrid";
 import { ParticipantSheet } from "./ParticipantSheet";
@@ -264,6 +265,11 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {fields.chat ? <TopButton icon="chat-circle" label={t`Room chat`} testID="call-chat" onPress={() => setCallChat(!chat)} /> : null}
             </View>
           )}
+          {fields.server ? (
+            <View style={{ paddingHorizontal: CALL_EDGE + 12, paddingBottom: 6 }}>
+              <RoomStatusLine channel={channel} />
+            </View>
+          ) : null}
 
           {hero ? (
             <CallHero channel={channel} phase={phase} error={s.error} />
@@ -284,7 +290,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {phase === "alone" && waiting.length === 0 ? <CallAlone channel={channel} selfId={selfId} /> : null}
               {mine && room ? (
                 <View style={{ alignItems: "center", paddingTop: 8, paddingBottom: 8 }}>
-                  <PillButton icon={room.locked ? "lock-simple" : "lock-simple-open"} label={t`Room controls`} testID="voice-room-controls" onPress={() => setSheet("room")} />
+                  <PillButton icon={room.locked ? "call-lock" : "call-lock-open"} label={t`Room controls`} testID="voice-room-controls" onPress={() => setSheet("room")} />
                 </View>
               ) : null}
               <CallStatus />
@@ -329,16 +335,18 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
 
 /**
  * The "weak connection" sign (web: WeakNetworkSign): what the app did to
- * keep the call going. Nothing shows on a good connection.
+ * keep the call going. Nothing shows on a good connection. A commentary
+ * room that sends this listener sound only (too many watching) says so in
+ * the same place.
  */
 function WeakNetworkSign() {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const { network } = useStoreFields(callStore, ["network"] as const);
-  if (network === "good") return null;
+  const { network, voiceOnly } = useStoreFields(callStore, ["network", "voiceOnly"] as const);
+  if (network === "good" && !voiceOnly) return null;
   return (
     <View
-      testID="voice-weak-network"
+      testID={voiceOnly ? "voice-only-sign" : "voice-weak-network"}
       accessibilityRole="text"
       accessibilityLiveRegion="polite"
       style={{
@@ -356,9 +364,13 @@ function WeakNetworkSign() {
         backgroundColor: palette.floating,
       }}
     >
-      <Icon name="wifi-slash" size="menu" color={palette.warningText} />
+      <Icon name={voiceOnly ? "video-camera-slash" : "wifi-slash"} size="menu" color={palette.warningText} />
       <AText variant="smallLoose" weight="medium" color={palette.fg} style={{ flexShrink: 1 }}>
-        {network === "bad" ? t`Very weak connection. Video is paused, sound stays on.` : t`Weak connection. Video is lowered to keep the call.`}
+        {voiceOnly
+          ? t`Zrzur is showing the voice only right now: too many people are watching.`
+          : network === "bad"
+            ? t`Very weak connection. Video is paused, sound stays on.`
+            : t`Weak connection. Video is lowered to keep the call.`}
       </AText>
     </View>
   );

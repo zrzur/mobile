@@ -190,6 +190,28 @@ describe("second step (MFA)", () => {
   });
 });
 
+describe("Keep my account (26.5)", () => {
+  it("asks to keep the account only when chosen, in both steps", async () => {
+    const server = fakeServer({ "POST /auth/session/login": () => ({ body: SUCCESS }) });
+    await login(server.api(), { email: "a@b.co", password: "x", friendlyName: "n" });
+    expect(server.calls[0].body).not.toHaveProperty("keep_account");
+    await login(server.api(), { email: "a@b.co", password: "x", friendlyName: "n", keepAccount: true });
+    expect(server.calls[1].body).toMatchObject({ keep_account: true });
+    await submitMfa(server.api(), { ticket: "T", method: "Totp", value: "123456", friendlyName: "n", keepAccount: true });
+    expect(server.calls[2].body).toMatchObject({ mfa_ticket: "T", keep_account: true });
+  });
+
+  it("reads a scheduled deletion as a closed account with its date", async () => {
+    const server = fakeServer({
+      "POST /auth/session/login": () => ({
+        body: { result: "Disabled", user_id: "U", restriction: { kind: "DeletionScheduled", until: "2027-01-10T00:00:00Z" } },
+      }),
+    });
+    const result = await login(server.api(), { email: "a@b.co", password: "x", friendlyName: "n" });
+    expect(result).toEqual({ kind: "disabled", restriction: { kind: "DeletionScheduled", until: "2027-01-10T00:00:00Z" } });
+  });
+});
+
 describe("sign up and email", () => {
   it("creates the account with the captcha token and no empty invite", async () => {
     const server = fakeServer({ "POST /auth/account/create": () => ({ status: 204 }) });

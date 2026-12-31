@@ -152,6 +152,29 @@ export function muteActive(mute: MuteState | undefined, now: number): boolean {
   return !!mute && (mute.until === undefined || mute.until > now);
 }
 
+/** The longest the store's clock sleeps, so a changed device clock is caught within the hour */
+export const CLOCK_MAX_SLEEP_MS = 60 * 60 * 1000;
+
+/**
+ * When the store's clock next has to move (ms since 1970): the first timed
+ * mute that ends after `now`, or the next local midnight (the Messages list
+ * groups by day), whichever is first, and at most an hour away. Between
+ * those nothing on screen depends on the time, so the app sleeps instead of
+ * waking every minute.
+ */
+export function nextClockTick(options: NotificationOptions, now: number): number {
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  let next = Math.min(midnight.getTime(), now + CLOCK_MAX_SLEEP_MS);
+  for (const mutes of [options.server_mutes, options.channel_mutes]) {
+    for (const mute of Object.values(mutes)) {
+      const until = mute?.until;
+      if (until !== undefined && until > now && until < next) next = until;
+    }
+  }
+  return next;
+}
+
 /** A channel is muted on its own or through its server (web: isMuted) */
 export function channelMuted(options: NotificationOptions, channelId: string, serverId: string | undefined, now: number): boolean {
   if (serverId && muteActive(options.server_mutes[serverId], now)) return true;

@@ -9,7 +9,7 @@ import { Icon, type IconName } from "@/ui/Icon";
 import { snap } from "./userPrefs";
 
 import { radius } from "@/theme/tokens";
-import { ListRow } from "@/ui/kit/ListRow";
+import { ListRow, RowDivider } from "@/ui/kit/ListRow";
 import { Pill as KitPill } from "@/ui/kit/Pill";
 import { Loading, LoadError } from "@/ui/kit/States";
 
@@ -59,7 +59,9 @@ export function Pill({ children, tone }: { children: string; tone?: "accent" | "
 export function StackRow({ icon, title, description, children, first }: { icon?: IconName; title: string; description?: string; children: ReactNode; first?: boolean }) {
   const { palette } = useTheme();
   return (
-    <View style={{ gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ gap: 12, paddingVertical: 12, paddingHorizontal: 16 }}>
+      {/* rows part with the inset hairline, as every row in a box */}
+      {first ? null : <RowDivider />}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         {icon ? (
           <View style={{ width: 24, alignItems: "center" }}>

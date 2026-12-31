@@ -9,6 +9,7 @@ import { Pressable, View } from "react-native";
 import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { RowGroup } from "@/ui/app/parts";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -22,9 +23,11 @@ import { Choices, ConfirmDialog, ControlRow, SaveBar, SettingsPage, SettingsSect
 import { Button } from "@/ui/kit";
 import { DiscoverySection, FeaturesSection, InvitesSharingSection } from "./OverviewExtras";
 import { TicketsSection } from "./Tickets";
+import { ApplicationsSection } from "./Applications";
 import { VerifiedServerSection } from "../programs/VerifiedServerSection";
 import { editServer } from "@/ui/server/serverEdit";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 type Picked = { uri: string; name: string; type: string } | null | undefined;
 
@@ -104,7 +107,8 @@ export function OverviewPage({ server }: { server: Server }) {
   };
 
   const auto = (fn: () => Promise<unknown>) => () => {
-    fn().catch(() => {});
+    // the switch snaps back on its own; say why
+    fn().catch(showError);
   };
 
   const iconUrl = icon === null ? undefined : icon ? icon.uri : s.icon;
@@ -180,9 +184,9 @@ export function OverviewPage({ server }: { server: Server }) {
       </SettingsSection>
 
       {/* web order: profile, discovery, invites, features, then the switches */}
-      <DiscoverySection server={server} />
+      {ON_PHONE.discover ? <DiscoverySection server={server} /> : null}
       {/* web Discovery page: the Verified Server check, owner only while applications are open */}
-      <VerifiedServerSection server={server} />
+      {ON_PHONE.serverBuilders ? <VerifiedServerSection server={server} /> : null}
       <InvitesSharingSection server={server} />
       <FeaturesSection server={server} />
 
@@ -224,7 +228,9 @@ export function OverviewPage({ server }: { server: Server }) {
         </AText>
       </SettingsSection>
 
-      <TicketsSection server={server} />
+      {ON_PHONE.serverBuilders ? <TicketsSection server={server} /> : null}
+
+      <ApplicationsSection server={server} />
 
       <SettingsSection title={t`Default notifications`} description={t`What members are notified about until they choose for themselves.`} readOnly={manage ? undefined : t`Manage server`}>
         <Choices

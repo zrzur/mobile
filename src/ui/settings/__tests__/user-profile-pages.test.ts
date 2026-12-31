@@ -94,6 +94,11 @@ describe("server identity", () => {
   it("writes sizes like the web", () => {
     expect(humanSize(8_000_000)).toBe("8 MB");
     expect(humanSize(2_500_000)).toBe("2.5 MB");
+    // with the language: its own unit and order, Latin digits as elsewhere in the app
+    expect(humanSize(4_000_000, "en")).toBe("4 MB");
+    const ar = humanSize(4_000_000, "ar");
+    expect(ar).toContain("4");
+    expect(ar).not.toContain("MB");
     expect(humanSize(500_000)).toBe("500 KB");
   });
 });

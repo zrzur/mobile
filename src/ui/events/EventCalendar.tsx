@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 /**
  * Events on a month or a week (web: events/EventCalendar, its phone form):
  * a compact grid of day numbers with a mark for each event (accent for
@@ -172,7 +173,7 @@ export function EventCalendar({ load, day, filter }: { load: (from: string, to: 
                     testID="calendar-day"
                     accessibilityRole="button"
                     accessibilityState={{ selected: on }}
-                    accessibilityLabel={list.length ? t`${longDay(key)}, ${String(list.length)} events` : longDay(key)}
+                    accessibilityLabel={list.length ? t`${longDay(key)}, ${plural(list.length, { one: "# event", other: "# events" })}` : longDay(key)}
                     onPress={() => {
                       haptics.selection();
                       setChosen(key);

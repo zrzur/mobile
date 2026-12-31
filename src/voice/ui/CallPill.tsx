@@ -59,7 +59,9 @@ export function CallPill() {
   const onCallPage = useOnCallPage(channelId);
   const visible = pillVisible({ phase, expanded: view.expanded, onCallPage });
   const timer = useCallTimer(visible && phaseInCall(phase));
-  const s = useStoreFields(callStore, ["micOn", "deafen", "canSpeak", "serverMuted", "tiles"] as const);
+  const s = useStoreFields(callStore, ["micOn", "deafen", "canSpeak", "serverMuted", "tiles", "pushToTalk"] as const);
+  // push to talk: the pill's microphone is held to talk, as the bar's
+  const talk = s.pushToTalk && s.canSpeak && !s.deafen;
   const unmuted = s.micOn && !s.deafen && s.canSpeak;
   const mic = micLabel({ serverMuted: s.serverMuted, canSpeak: s.canSpeak, unmuted });
   const selfId = useSelfId();
@@ -167,7 +169,7 @@ export function CallPill() {
             paddingStart: 10,
             paddingEnd: 6,
             borderRadius: radius.full,
-            backgroundColor: palette.field,
+            backgroundColor: palette.barFill,
             borderWidth: 1,
             borderColor: palette.popoverBorder,
             shadowColor: palette.shadow,
@@ -202,12 +204,22 @@ export function CallPill() {
           size={34}
           iconSize="menu"
           testID="call-pill-microphone"
-          icon={unmuted ? "microphone" : "microphone-slash"}
-          tone={unmuted ? "neutral" : "off"}
-          pressed={!unmuted}
+          icon={unmuted ? "call-mic" : "call-mic-off"}
+          tone={talk ? (unmuted ? "on" : "neutral") : unmuted ? "neutral" : "off"}
+          pressed={talk ? unmuted : !unmuted}
           disabled={!s.canSpeak}
-          label={mic === "serverMuted" ? t`Server muted` : mic === "missing" ? t`Missing permission` : mic === "mute" ? t`Mute` : t`Unmute`}
+          onPressIn={
+            talk
+              ? () => {
+                  haptics.light();
+                  void call.holdToTalk(true);
+                }
+              : undefined
+          }
+          onPressOut={talk ? () => void call.holdToTalk(false) : undefined}
+          label={talk ? t`Hold to talk` : mic === "serverMuted" ? t`Server muted` : mic === "missing" ? t`Missing permission` : mic === "mute" ? t`Mute` : t`Unmute`}
           onPress={() => {
+            if (talk) return;
             haptics.light();
             void call.toggleMute();
           }}
@@ -217,7 +229,7 @@ export function CallPill() {
           width={44}
           iconSize="menu"
           testID="call-pill-disconnect"
-          icon="phone-disconnect"
+          icon="call-end"
           tone="danger"
           label={phase === "ringing" ? t`Cancel` : t`Disconnect`}
           onPress={() => {

@@ -5,7 +5,7 @@
  *
  *   <IconButton icon="x" label={t`Close`} onPress={close} />                 // plain: headers, bars, rows
  *   <IconButton icon="pencil-simple" label={t`Edit`} tone="field" onPress={edit} />  // a filled 36 square
- *   <IconButton icon="microphone-slash" label={t`Mute`} tone="overlay" shape="round" onPress={mute} />
+ *   <IconButton icon="microphone-slash" label={t`Mute`} tone="overlay" onPress={mute} />
  *
  * tones:
  *   plain    transparent, tinted while pressed (HeaderButton, RowTool)
@@ -33,8 +33,6 @@ export type IconButtonProps = {
   onPress: () => void;
   onLongPress?: () => void;
   tone?: "plain" | "field" | "tonal" | "primary" | "overlay";
-  /** round instead of the rounded square */
-  shape?: "square" | "round";
   /** the drawn box: 44 (default), a smaller 36 or 28 (on a small picture), a larger 52; the tap box stays 44 */
   box?: 28 | 36 | 44 | 52;
   /** the icon's size (default lg, xl on filled tones) */
@@ -50,11 +48,14 @@ export type IconButtonProps = {
   testID?: string;
 };
 
-export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", shape = "square", box, size, color, danger, active, dot, disabled, testID }: IconButtonProps) {
+export function IconButton({ icon, label, onPress, onLongPress, tone = "plain", box, size, color, danger, active, dot, disabled, testID }: IconButtonProps) {
   const { palette } = useTheme();
   const filled = tone !== "plain";
   const drawn = box ?? (filled && tone !== "overlay" ? 36 : 44);
-  const corner = shape === "round" ? radius.full : filled ? radius.card : radius.sm;
+  // always a rounded square: an icon never sits on a round disc (design rules)
+  // a small filled box (28 px over a picture) with the card corner would read as a
+  // disc: Maher's rule is no icon in a circle, so it stays a rounded square
+  const corner = filled ? (drawn <= 32 ? radius.md - 2 : radius.card) : radius.sm;
   const fill = (pressed: boolean, hovered: boolean) => {
     // over a picture the scrim stays (the icon lights up instead)
     if (active && tone !== "overlay") return palette.navSelected;

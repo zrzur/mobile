@@ -21,6 +21,9 @@ import { compareNames } from "@/ui/profile/logic";
 
 import { ControlRow, InlineError, SettingsPage, SettingsSection, SmallButton, Toggle } from "../parts";
 import { type BillingOverview, type FeatherItem, featherList, plusActive, useBilling } from "./billing";
+import { buyState } from "./store";
+import { useStore } from "./storeIap";
+import { GiftLinks, GiftOffer, PlusOffer, StoreFooter } from "./StoreParts";
 import { LoadLine } from "./userParts";
 
 type Api = {
@@ -29,11 +32,12 @@ type Api = {
 };
 
 /**
- * Zrzur Plus and your Feathers (web Subscriptions), status only on the
- * phone: what you have, who gave it, when it ends, the badge, and where your
- * Feathers sit. No prices and nothing to buy, renew or cancel here, and no
- * way to a store or a payment page (app store rules). Placing a Feather
- * costs nothing, so Place, Move and Take off are here.
+ * Zrzur Plus and your Feathers (web Subscriptions): what you have, who gave
+ * it, when it ends, the badge, and where your Feathers sit. Buying goes
+ * through the App Store or Google Play (proposal 0049, `StoreParts.tsx`),
+ * with the store's own prices; the phone never shows a web price or a way to
+ * buy on the website (store rules). Placing a Feather costs nothing, so
+ * Place, Move and Take off are here.
  *
  * (In English the msgid "Zrzur Feather" reads "Zrzur Plus" and "Wings"
  * reads "Feathers": the catalog keeps the old ids.)
@@ -47,6 +51,10 @@ export function FeatherPage() {
   const [error, setError] = useState<string>();
   const [pending, setPending] = useState(false);
   const [moving, setMoving] = useState<FeatherItem>();
+  const [buying, setBuying] = useState(false);
+  const shop = useStore(client, billing.reload);
+  const featherPrice = shop.offer ? shop.products[shop.offer.feathers]?.displayPrice : undefined;
+  const canBuyFeather = shop.state === "ready" && buyState(shop.offer, "feathers", shop.store) === "buy" && !!featherPrice;
   const [now] = useState(() => Date.now());
 
   const plus = overview?.plus ?? undefined;
@@ -98,7 +106,7 @@ export function FeatherPage() {
   })();
 
   const plusSection = overview ? (
-    <SettingsSection title={t`Zrzur Feather`}>
+    <SettingsSection title="">
       <RowGroup>
         {active && plus && plusActiveSubscription(plus, now) ? (
           <>
@@ -115,6 +123,7 @@ export function FeatherPage() {
           <ControlRow first icon="seal" title={t`You don't have Feather`} control={null} />
         )}
       </RowGroup>
+      <PlusOffer shop={shop} hasPlus={active && !!plus && plusActiveSubscription(plus, now)} />
     </SettingsSection>
   ) : null;
 
@@ -122,14 +131,14 @@ export function FeatherPage() {
     <SettingsSection title={t`Wings`} description={t`Each Wing counts towards a server's level. Move them any time; they leave a server with you.`}>
       <RowGroup>
         {feathers.length === 0 ? (
-          <ControlRow first icon="lightning" title={t`No Wings yet`} control={null} />
+          <ControlRow first icon="feather" title={t`No Wings yet`} control={null} />
         ) : (
           feathers.map((item, i) => {
             const server = item.server_id ? client.servers.get(item.server_id) : undefined;
             return (
               <View key={item._id} testID={`feather-${item._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="lightning" size="lg" color={palette.iconNeutral} />}
+                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="feather" size="lg" color={palette.iconNeutral} />}
                   <View style={{ flex: 1, gap: 2 }}>
                     <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
                       {server ? server.name : t`Not on a server yet`}
@@ -163,6 +172,20 @@ export function FeatherPage() {
           })
         )}
       </RowGroup>
+      {canBuyFeather ? (
+        <View style={{ flexDirection: "row" }}>
+          <Button
+            label={t`Get a Feather for ${featherPrice} a month`}
+            variant="tonal"
+            size="sm"
+            icon="feather"
+            status={shop.busy === "feathers" ? "submitting" : "ready"}
+            disabled={!!shop.busy}
+            onPress={() => setBuying(true)}
+            testID="store-buy-feather"
+          />
+        </View>
+      ) : null}
     </SettingsSection>
   ) : null;
 
@@ -177,17 +200,30 @@ export function FeatherPage() {
       ) : null}
       {plusSection}
       {feathersSection}
+      <GiftOffer shop={shop} />
+      <GiftLinks shop={shop} />
       {billing.state === "ready" ? (
         <View style={{ flexDirection: "row" }}>
           <Button variant="tonal" size="sm" label={t`Refresh`} disabled={pending} onPress={billing.reload} testID="feather-refresh" />
         </View>
       ) : null}
+      <StoreFooter shop={shop} />
       <PlaceSheet
         item={moving}
         onClose={() => setMoving(undefined)}
         onPlace={(item, server) => run(() => api.post("/billing/supercharges", { server, supercharge: item._id }))}
         pending={pending}
         error={error}
+      />
+      <PlaceSheet
+        item={buying ? BUY_NEW : undefined}
+        buyLabel={featherPrice ? t`Buy for ${featherPrice} a month` : undefined}
+        onClose={() => setBuying(false)}
+        onPlace={async (_item, server) => {
+          void shop.buy("feathers", server);
+          return true;
+        }}
+        pending={!!shop.busy}
       />
     </SettingsPage>
   );
@@ -198,8 +234,14 @@ function plusActiveSubscription(plus: { current_period_end: string }, now: numbe
   return new Date(plus.current_period_end).getTime() > now;
 }
 
-/** Put a Feather on a server you're in, or move it (web MoveSupercharge) */
-function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: FeatherItem; onClose: () => void; onPlace: (item: FeatherItem, server: string) => Promise<boolean>; pending: boolean; error?: string }) {
+/** Stands in for the Feather being bought, while its server is picked */
+const BUY_NEW: FeatherItem = { _id: "", source: "Purchase", cancel_at_period_end: false };
+
+/**
+ * Put a Feather on a server you're in, or move it (web MoveSupercharge);
+ * with `buyLabel`, pick the server a Feather being bought goes to
+ */
+function PlaceSheet({ item, onClose, onPlace, pending, error, buyLabel }: { item?: FeatherItem; onClose: () => void; onPlace: (item: FeatherItem, server: string) => Promise<boolean>; pending: boolean; error?: string; buyLabel?: string }) {
   const { t } = useLingui();
   const { palette } = useTheme();
   const client = useClient();
@@ -221,7 +263,7 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
   };
   return (
     <SheetModal visible={!!item} onClose={close} testID="feather-place-sheet" handleOnly maxShare={0.88} panelStyle={{ padding: 16, paddingTop: 24, gap: 12 }}>
-      <SheetHeader title={item?.server_id ? t`Move wing` : t`Give wing`} subtitle={t`Pick a server you're in.`} />
+      <SheetHeader title={buyLabel ? t`Get a Feather` : item?.server_id ? t`Move wing` : t`Give wing`} subtitle={t`Pick a server you're in.`} />
       <View style={{ flexDirection: "row" }}>
         <SearchField value={filter} onChange={setFilter} placeholder={t`Search servers`} testID="feather-place-search" />
       </View>
@@ -240,13 +282,12 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
                 accessibilityState={{ checked: on }}
                 onPress={() => setTarget(server.id)}
                 testID={`feather-place-server-${server.id}`}
-                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: radius.row, backgroundColor: on ? palette.navSelected : "transparent" }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 8, borderRadius: radius.row, borderWidth: 1, borderColor: on ? palette.accent : "transparent", backgroundColor: on ? palette.navSelected : "transparent" }}
               >
                 <Avatar url={server.iconURL} name={server.name} size={28} square />
                 <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                   {server.name}
                 </AText>
-                {on ? <Icon name="check" size="md" color={palette.accentText} /> : null}
               </Pressable>
             );
           })
@@ -254,7 +295,7 @@ function PlaceSheet({ item, onClose, onPlace, pending, error }: { item?: Feather
       </ScrollView>
       <InlineError message={error} />
       <View style={{ gap: 8 }}>
-        <Button label={t`Give`} variant="primary" fill disabled={!target || pending} status={pending ? "submitting" : "ready"} onPress={() => item && target && void onPlace(item, target).then((done) => done && close())} testID="feather-place-give" />
+        <Button label={buyLabel ?? t`Give`} variant="primary" fill disabled={!target || pending} status={pending ? "submitting" : "ready"} onPress={() => item && target && void onPlace(item, target).then((done) => done && close())} testID="feather-place-give" />
         <Button label={t`Cancel`} variant="tonal" fill onPress={close} />
       </View>
     </SheetModal>

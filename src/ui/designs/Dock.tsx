@@ -123,7 +123,14 @@ export function Dock() {
                 paddingHorizontal: 8,
               }}
             >
-              <Icon name="check-circle" size="md" color={palette.onlineText} />
+              <View
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: radius.full,
+                  backgroundColor: palette.online,
+                }}
+              />
               <AText
                 variant="smallLoose"
                 color={palette.onlineText}

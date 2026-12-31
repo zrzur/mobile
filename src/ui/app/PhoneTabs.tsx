@@ -10,6 +10,7 @@ import { useConversationIds, useServerIds, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { applyUpdate, watchForUpdates } from "@/ui/home/updateCheck";
+import { isSpamFriendNow, isSpamNow, useShieldTick } from "@/ui/shield/store";
 import { callStore } from "@/voice/call";
 
 import { UserAvatar } from "../Avatar";
@@ -22,8 +23,9 @@ import { lastServer } from "./lastServer";
 import { useWide } from "./useWide";
 import { CountBadge } from "./parts";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
-export type Tab = "servers" | "messages" | "discover" | "mentions";
+export type Tab = "servers" | "messages" | "friends" | "discover" | "mentions";
 
 const SHADOW = {
   shadowOpacity: 0.45,
@@ -48,10 +50,10 @@ function TabButton({
   testID: string;
 }) {
   const { palette } = useTheme();
-  // a narrow phone (under 360 pt) has no room for a word beside the rail: the
-  // tab is a lit pill around its icon, as "N…" read like a fault
+  // a narrow phone (under 400 pt, four tabs) has no room for a word beside the
+  // others: the tab is a lit pill around its icon, as "N…" read like a fault
   const { width } = useWindowDimensions();
-  const named = active && width >= 360;
+  const named = active && width >= 400;
   return (
     <PressScale
       testID={testID}
@@ -155,29 +157,51 @@ function UpdateRow() {
   );
 }
 
+type AppClient = ReturnType<typeof useClient>;
+
+/*
+ * The Shield's tick is an argument, not a bare `void tick` read: the React
+ * Compiler drops that, and the count would never follow the Spam folder.
+ */
+
+/** A request in the Spam folder never shows as unread (proposal 0026) */
+function unreadCount(client: AppClient, ids: string[], tick: number): number {
+  if (tick < 0) return 0;
+  return ids.filter((id) => {
+    const channel = client.channels.get(id);
+    return !!channel?.unread && !isSpamNow(client, channel);
+  }).length;
+}
+
+function mentionsCount(client: AppClient, tick: number): number {
+  if (tick < 0) return 0;
+  let count = 0;
+  for (const channel of client.channels.values()) if (!isSpamNow(client, channel)) count += channel.mentions?.size ?? 0;
+  for (const user of client.users.values()) if (user.relationship === "Incoming" && !isSpamFriendNow(client, user.id)) count++;
+  return count;
+}
+
 /** Conversations with something new (Messages badge) */
 function useMessagesBadge() {
   const client = useClient();
   const ids = useConversationIds();
-  return useSolid(useCallback(() => ids.filter((id) => client.channels.get(id)?.unread).length, [client, ids]));
+  const tick = useShieldTick();
+  return useSolid(useCallback(() => unreadCount(client, ids, tick), [client, ids, tick]));
 }
 
-/** Mentions in every channel plus incoming friend requests (Mentions badge) */
+/**
+ * Mentions in every channel plus incoming friend requests (Mentions badge);
+ * nothing in the Spam folder counts (proposal 0026)
+ */
 export function useMentionsBadge() {
   const client = useClient();
-  return useSolid(
-    useCallback(() => {
-      let count = 0;
-      for (const channel of client.channels.values()) count += channel.mentions?.size ?? 0;
-      for (const user of client.users.values()) if (user.relationship === "Incoming") count++;
-      return count;
-    }, [client]),
-  );
+  const tick = useShieldTick();
+  return useSolid(useCallback(() => mentionsCount(client, tick), [client, tick]));
 }
 
 /**
  * The floating tab bar (web: PhoneTabs): the round "You" picture, then a
- * capsule with Servers, Messages, Discover and Mentions. The open tab is a
+ * capsule with Servers, Messages, Friends, Discover and Mentions. The open tab is a
  * pill with its name. Steps aside while the keyboard is open.
  */
 export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void }) {
@@ -200,7 +224,10 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
   }, []);
 
   const wide = useWide();
+  // a phone on its side (Apple's compact tab bar): a lower bar, closer to the edge, more page in view
+  const short = useWindowDimensions().height < 500;
   if (keyboard || wide) return null;
+  const bar = short ? 48 : 56;
 
   // tabs replace each other (no history, a cross-fade: see transitions.ts);
   // a tap on the open tab scrolls its list to the top
@@ -224,8 +251,8 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           position: "absolute",
           start: 8 + insets.left,
           end: 12 + insets.right,
-          bottom: 8 + insets.bottom,
-          minHeight: 56,
+          bottom: (short ? 4 : 8) + insets.bottom,
+          minHeight: bar,
           flexDirection: "row",
           alignItems: "center",
           gap: 16,
@@ -237,25 +264,31 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
           accessibilityLabel={t`You`}
           onPress={onYou}
           style={{
-            width: 56,
-            height: 56,
+            width: bar,
+            height: bar,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
+            // the desktop dock's edge
+            borderWidth: 1,
+            borderColor: palette.dockBorder,
             alignItems: "center",
             justifyContent: "center",
             shadowColor: palette.shadow,
             ...SHADOW,
           }}
         >
-          <UserAvatar user={self} size={44} />
+          <UserAvatar user={self} size={short ? 36 : 44} />
         </PressScale>
         <View
           style={{
             flex: 1,
-            minHeight: 56,
+            minHeight: bar,
             paddingHorizontal: 6,
             borderRadius: radius.sheet,
             backgroundColor: palette.barFill,
+            // the desktop dock's edge
+            borderWidth: 1,
+            borderColor: palette.dockBorder,
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
@@ -272,14 +305,16 @@ export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void 
             badge={messages}
             onPress={go("messages", () => router.replace("/home"))}
           />
-          <TabButton testID="tab-discover" icon="compass" label={t`Discover`} active={current === "discover"} onPress={go("discover", () => router.replace("/discover"))} />
+          {/* the desktop's main page; incoming requests count on Mentions, never twice */}
+          <TabButton testID="tab-friends" icon="users" label={t`Friends`} active={current === "friends"} onPress={go("friends", () => router.replace("/friends"))} />
+          {ON_PHONE.discover ? <TabButton testID="tab-discover" icon="compass" label={t`Discover`} active={current === "discover"} onPress={go("discover", () => router.replace("/discover"))} /> : null}
           <TabButton
             testID="tab-mentions"
             icon="at"
             label={t`Mentions`}
             active={current === "mentions"}
             badge={mentions}
-            onPress={go("mentions", () => router.push("/notifications"))}
+            onPress={go("mentions", () => router.replace("/notifications"))}
           />
         </View>
       </View>

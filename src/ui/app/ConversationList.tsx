@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
-import type { Channel, User } from "@zrzur/sdk/solid";
+import type { Channel } from "@zrzur/sdk/solid";
 import { useFocusEffect, usePathname } from "expo-router";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 
 import { listTime } from "@/chat/time";
 import { useClient } from "@/client/ClientProvider";
@@ -18,28 +18,33 @@ import { Decorated, StyledName } from "@/ui/designs/parts";
 import { decorationUrl, userStyleOf } from "@/ui/designs/style";
 import { useCdn } from "@/ui/invite/media";
 import { Icon } from "@/ui/kit";
+import { splitShield } from "@/ui/shield/logic";
 import { MessageRequestsGroup } from "@/ui/shield/MessageRequestsGroup";
-import { noteDirectMessages, useRequestIds } from "@/ui/shield/store";
+import { noteDirectMessages, useRequestIds, useSpamIds } from "@/ui/shield/store";
 
 import { Avatar } from "../Avatar";
 import { AText } from "../kit/Text";
 import { MENU_DELAY } from "../kit/ContextMenu";
-import { PressableRow, PressScale } from "../kit/Press";
+import { PressableRow } from "../kit/Press";
 import { usePullRefresh } from "../kit/PullRefresh";
 import { useScrollToTop } from "../kit/scrollToTop";
 import { SkeletonRows } from "../kit/Skeleton";
 import { closeSwipeRows, type SwipeAction, swipeA11y, SwipeRow } from "../kit/SwipeRow";
 import { ChannelMenu } from "./ChannelMenu";
+import { usePins } from "./pins";
 import { lastOpened, useLastOpened } from "./lastServer";
 import { routeChannelId } from "@/ui/server/routeChannel";
 import { SearchField, ToolButton } from "./parts";
+import { Button } from "../kit/Button";
 import { statusLine } from "@/ui/profile/logic";
 import { openFromMenu } from "./openFromMenu";
+import { previewLine } from "./previewLine";
 import { requestPreview } from "./previewQueue";
 import { keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
-import { haptics } from "@/ui/kit/haptics";
+
+import { type ConversationEntry, type ConversationGroup, groupConversations } from "./conversationGroups";
 
 /**
  * Arabic-aware match text (web: arabicFold foldText): case, accents,
@@ -52,41 +57,6 @@ export const foldSearch = foldText;
 export function conversationName(c: Channel) {
   return c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.name;
 }
-
-const OnlineFriend = memo(function OnlineFriend({ user }: { user: User }) {
-  const { palette } = useTheme();
-  const fields = useFields(user, (u) => ({ name: u.displayName ?? u.username, url: u.avatarURL, presence: u.presence }));
-  if (!fields) return null;
-  return (
-    <PressScale
-      accessibilityRole="button"
-      accessibilityLabel={fields.name}
-      scale={0.97}
-      onPress={() =>
-        void user
-          .openDM()
-          .then((dm) => openFromMenu({ pathname: "/channel/[id]", params: { id: dm.id } }))
-          .catch(() => haptics.error())
-      }
-      style={({ pressed }) => ({
-        // 8 px inside the tile: the name never touches the tile's edge
-        width: 76,
-        alignItems: "center",
-        gap: 6,
-        paddingTop: 12,
-        paddingHorizontal: 6,
-        paddingBottom: 8,
-        borderRadius: radius.lg,
-        backgroundColor: pressed ? palette.navSelected : palette.field,
-      })}
-    >
-      <Avatar url={fields.url} name={fields.name} size={44} presence={fields.presence as never} />
-      <AText autoDir variant="caption" color={palette.fg2} numberOfLines={1}>
-        {fields.name}
-      </AText>
-    </PressScale>
-  );
-});
 
 /**
  * Marks an official account next to its name (web OfficialLabel, BadgeTag):
@@ -129,6 +99,7 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const channel = useChannel(id);
+  const pins = usePins();
   const store = useNotificationStore();
   const cdn = useCdn();
   // only this row's mute, and the day for the time label: the store's
@@ -143,8 +114,9 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
   );
   const fields = useFields(channel, (c) => {
     const last = c.lastMessage;
-    const plain = last?.contentPlain?.trim();
-    const text = plain || (last?.attachments?.length ? t`Sent an attachment` : "");
+    const plain = last?.contentPlain ? previewLine(last.contentPlain) : "";
+    const sticker = last?.sticker;
+    const text = plain || (last?.attachments?.length ? t`Sent an attachment` : sticker ? t`Sticker: ${sticker.name}` : last?.e2ee ? t`Encrypted message` : "");
     const user = c.recipient;
     return {
       dm: c.type === "DirectMessage",
@@ -207,13 +179,28 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
       : { key: "mute", label: t`Mute`, icon: "bell-slash", color: palette.tonal, ink: palette.fg, onPress: () => onMenu(id, "mute"), testID: `conversation-swipe-mute-${id}` },
   ];
   const leading = markRead ? [markRead] : [];
+  const time = listTime(i18n, new Date(fields.time), new Date(today));
+  // a pinned conversation keeps a small pin by its time (web PinMark), also in a search
+  const pinned = pins.includes(id);
+  // a screen reader hears the whole row, not the name alone: the badges inside
+  // a button are not read on their own
+  const count = fields.mentions;
+  const spoken = [
+    fields.name,
+    pinned ? t`Pinned` : "",
+    count > 0 ? t`${count} unread` : fields.unread ? t`Unread` : "",
+    secondLine,
+    time,
+  ]
+    .filter(Boolean)
+    .join(", ");
   return (
     // keyed by id: a recycled list cell never comes back with its buttons open
     <SwipeRow key={id} start={leading} end={trailing} fullStart={!!markRead}>
     <PressableRow
       testID={`conversation-${id}`}
       accessibilityRole="button"
-      accessibilityLabel={fields.name}
+      accessibilityLabel={spoken}
       highlight={palette.field}
       accessibilityState={{ selected: !!active }}
       onPress={() => {
@@ -261,45 +248,55 @@ const ConversationRow = memo(function ConversationRow({ id, selfId, active, onMe
               {fields.name}
             </AText>
           )}
+          {pinned ? <Icon name="push-pin" size="xs" color={palette.muted} /> : null}
           <AText variant="caption" color={palette.muted}>
-            {listTime(i18n, new Date(fields.time), new Date(today))}
+            {time}
           </AText>
         </View>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
-          <View style={{ flex: 1, minWidth: 0 }}>
-            <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
-              {secondLine}
-            </StatusText>
+        {/* nothing to say under the name (no message, no status, nothing unread): the name centres on the picture */}
+        {secondLine || (!fields.preview && fields.dm && fields.statusCustom) || fields.unread ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 20 }}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <StatusText custom={!fields.preview && fields.dm ? fields.statusCustom : undefined} autoDir autoAlign variant="label" color={strong ? palette.fg : palette.muted} numberOfLines={1}>
+                {secondLine}
+              </StatusText>
+            </View>
+            {fields.unread ? (
+              fields.mentions > 0 ? (
+                <ConversationCount count={fields.mentions} />
+              ) : (
+                <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
+              )
+            ) : null}
           </View>
-          {fields.unread ? (
-            fields.mentions > 0 ? (
-              <ConversationCount count={fields.mentions} />
-            ) : (
-              <View accessibilityLabel={t`Unread`} style={{ width: 10, height: 10, borderRadius: radius.full, backgroundColor: palette.mentionBadge }} />
-            )
-          ) : null}
-        </View>
+        ) : null}
       </View>
     </PressableRow>
     </SwipeRow>
   );
 });
 
-/** Friends online now, first twelve */
-function useOnlineFriends() {
-  const client = useClient();
-  const ids = useSolid(
-    useCallback(
-      () =>
-        client.users
-          .filter((u) => u.relationship === "Friend" && u.online)
-          .slice(0, 12)
-          .map((u) => u.id)
-          .join(","),
-      [client],
-    ),
+/** Older conversations folded behind one button (44 px, says what it does and how many) */
+function OlderToggle({ count, open, onPress }: { count: number; open: boolean; onPress: () => void }) {
+  const { t } = useLingui();
+  const { palette } = useTheme();
+  const label = open ? t`Hide older conversations` : t`Show older conversations (${count})`;
+  return (
+    <PressableRow
+      testID="conversations-older"
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ expanded: open }}
+      highlight={palette.field}
+      onPress={onPress}
+      style={{ flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48, marginHorizontal: 8, marginTop: 8, paddingHorizontal: 8, borderRadius: radius.lg }}
+    >
+      <Icon name={open ? "caret-up" : "caret-down"} size="md" color={palette.muted} />
+      <AText variant="label" weight="semibold" color={palette.fg2}>
+        {label}
+      </AText>
+    </PressableRow>
   );
-  return useMemo(() => (ids ? ids.split(",").map((id) => client.users.get(id)!).filter(Boolean) : []), [ids, client]);
 }
 
 /** The Messages list on the menu side (web: HomeSidebarPhone) */
@@ -308,14 +305,18 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   useFocusEffect(useCallback(() => () => closeSwipeRows(), []));
   const { t } = useLingui();
   const { palette } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
   const client = useClient();
   const selfId = useSelfId();
   const ids = useConversationIds();
-  const online = useOnlineFriends();
+  const pinList = usePins();
+  const pinKey = pinList.join(",");
+  const pins = useMemo(() => (pinKey ? pinKey.split(",") : []), [pinKey]);
   const [query, setQuery] = useState("");
+  const [showOlder, setShowOlder] = useState(false);
   const [menuFor, setMenuFor] = useState<{ id: string; page?: "mute" | "close" }>();
   const openMenu = useCallback((id: string, page?: "mute" | "close") => setMenuFor({ id, page }), []);
-  const list = useRef<FlashListRef<string>>(null);
+  const list = useRef<FlashListRef<ConversationEntry>>(null);
   // the conversation opened last from this list
   // the conversation on screen (an iPad shows it beside the list), else the one opened last from here
   const pathname = usePathname();
@@ -337,6 +338,8 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
   // Zrzur Shield: requests wait in their own group above the conversations
   const requests = useRequestIds(ids);
   const requestKey = [...requests].join(",");
+  // and the Spam folder under them (proposal 0026)
+  const spamKey = [...useSpamIds(ids)].join(",");
   const matched = useMemo(() => {
     const q = foldSearch(query.trim());
     if (!q) return ids;
@@ -345,46 +348,74 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       return c ? foldSearch(conversationName(c)).includes(q) : false;
     });
   }, [ids, query, client]);
-  const [shown, requestIds] = useMemo(() => {
+  const [shown, requestIds, spamIds] = useMemo(() => {
     const waiting = new Set(requestKey ? requestKey.split(",") : []);
-    return [matched.filter((id) => !waiting.has(id)), matched.filter((id) => waiting.has(id))];
-  }, [matched, requestKey]);
+    const spam = new Set(spamKey ? spamKey.split(",") : []);
+    const split = splitShield(matched, waiting, spam);
+    return [split.shown, split.requestIds, split.spamIds];
+  }, [matched, requestKey, spamKey]);
 
+  // what the groups need from each conversation; read reactively, kept as one
+  // string so the list only regroups when a conversation moves between groups
+  const factsKey = useSolid(
+    useCallback(() => {
+      return shown
+        .map((id) => {
+          const c = client.channels.get(id);
+          const unread = !!c?.unread || (c?.mentions?.size ?? 0) > 0;
+          const at = (c?.lastMessageAt ?? c?.createdAt)?.getTime() ?? 0;
+          return `${id}|${unread ? 1 : 0}|${at}`;
+        })
+        .join(",");
+    }, [client, shown]),
+  );
+  // today, to the minute: a conversation slips into "older" after 30 days
+  const store = useNotificationStore();
+  const now = useSolid(useCallback(() => store.now(), [store]));
+  const entries = useMemo<ConversationEntry[]>(() => {
+    // a search shows every match in one list: the groups are for browsing
+    if (query.trim()) return shown.map((id) => ({ kind: "row", key: id, id }));
+    const facts = factsKey
+      ? factsKey.split(",").map((part) => {
+          const [id, unread, at] = part.split("|");
+          return { id, unread: unread === "1", at: Number(at) };
+        })
+      : [];
+    return groupConversations(facts, now, showOlder, pins);
+  }, [factsKey, now, showOlder, query, shown, pins]);
+  const groupTitle = (group: ConversationGroup) =>
+    group === "pinned" ? t`Pinned` : group === "unread" ? t`Unread` : group === "recent" ? t`Past 30 days` : t`Earlier`;
+
+  const narrow = windowWidth < 380;
   const header = (
     <View>
-      {/* web HomeSidebarPhone Title: the title alone, 16 px above and at the sides */}
-      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ paddingTop: 16, paddingHorizontal: 16 }}>
-        {t`Messages`}
-      </AText>
-      {/* web: 36 px search and tools, 12/16 padding; each keeps a 44 px tap box */}
+      {/* the title, and "Add friend" in words beside it: what the button does, not only an icon */}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingTop: 12, paddingStart: 16, paddingEnd: 12 }}>
+        <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1} style={{ flex: 1 }}>
+          {t`Messages`}
+        </AText>
+        {narrow ? null : <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="md" onPress={onAddFriend} testID="conversations-add-friend" />}
+      </View>
+      {/* the search first and wide; a new group beside it (44 px tap boxes) */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8, paddingHorizontal: 16 }}>
-        <SearchField compact value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
-        <ToolButton icon="user-plus" label={t`Add friend`} onPress={onAddFriend} testID="conversations-add-friend" />
-        <ToolButton icon="plus" label={t`Create a new group`} onPress={onCreateGroup} primary testID="conversations-new-group" />
+        <SearchField value={query} onChange={setQuery} placeholder={t`Search conversations`} testID="search-conversations" />
+        {/* a narrow phone (German, Russian at 320 pt): "Add friend" joins the tools, so the title keeps its word */}
+        {narrow ? <ToolButton icon="user-plus" label={t`Add friend`} onPress={onAddFriend} testID="conversations-add-friend" /> : null}
+        <ToolButton icon="users-three" label={t`Create a new group`} onPress={onCreateGroup} testID="conversations-new-group" />
       </View>
       {!query && firstRun ? <FirstScreen onAddFriend={onAddFriend} /> : null}
-      {!query && online.length > 0 ? (
-        <>
-          <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
-            {t`Online now`}
-          </AText>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16, paddingBottom: 10 }}>
-            {online.map((user) => (
-              <OnlineFriend key={user.id} user={user} />
-            ))}
-          </ScrollView>
-        </>
-      ) : null}
       <MessageRequestsGroup count={requestIds.length}>
         {requestIds.map((id) => (
           <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
         ))}
       </MessageRequestsGroup>
-      <AText variant="smallLoose" weight="semibold" color={palette.muted} style={{ paddingVertical: 6, paddingHorizontal: 16 }}>
-        {t`Conversations`}
-      </AText>
+      <MessageRequestsGroup count={spamIds.length} spam>
+        {spamIds.map((id) => (
+          <ConversationRow key={id} id={id} selfId={selfId} active={id === opened} onMenu={openMenu} />
+        ))}
+      </MessageRequestsGroup>
       {/* not while the list is still coming: the placeholders below say that */}
-      {shown.length === 0 && requestIds.length === 0 && !(firstRun && !query) && (ready || query) ? (
+      {shown.length === 0 && requestIds.length === 0 && spamIds.length === 0 && !(firstRun && !query) && (ready || query) ? (
         <AText variant="labelLoose" color={palette.muted} style={{ paddingVertical: 4, paddingHorizontal: 16 }}>
           {query
             ? t`No conversation matches your search.`
@@ -399,9 +430,20 @@ export function ConversationList({ onAddFriend, onCreateGroup }: { onAddFriend: 
       <FlashList
         ref={list}
         testID="conversation-list"
-        data={shown}
-        keyExtractor={(id) => id}
-        renderItem={({ item }) => <ConversationRow id={item} selfId={selfId} active={item === opened} onMenu={openMenu} />}
+        data={entries}
+        keyExtractor={(entry) => entry.key}
+        getItemType={(entry) => entry.kind}
+        renderItem={({ item }) =>
+          item.kind === "row" ? (
+            <ConversationRow id={item.id} selfId={selfId} active={item.id === opened} onMenu={openMenu} />
+          ) : item.kind === "label" ? (
+            <AText testID={`conversations-group-${item.group}`} variant="smallLoose" weight="semibold" color={palette.muted} accessibilityRole="header" style={{ paddingTop: 12, paddingBottom: 6, paddingHorizontal: 16 }}>
+              {groupTitle(item.group)}
+            </AText>
+          ) : (
+            <OlderToggle count={item.count} open={item.open} onPress={() => setShowOlder((v) => !v)} />
+          )
+        }
         extraData={opened}
         ListHeaderComponent={header}
         ListEmptyComponent={!ready ? <SkeletonRows count={8} testID="conversation-list-loading" /> : null}

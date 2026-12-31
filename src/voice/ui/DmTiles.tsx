@@ -18,6 +18,7 @@ import { call, callStore, type Tile } from "../call";
 import { tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { useStore } from "../store";
+import { TileReaction, useWatching, Watchers } from "./LiveParts";
 
 /** Someone of the conversation who is not in the call; `ringing` while their phone rings */
 export type Waiting = { id: string; ringing: boolean };
@@ -92,7 +93,7 @@ function useTileStyle(dashed?: boolean) {
 function useFaceSize() {
   const [height, setHeight] = useState(0);
   const face = height ? Math.round(Math.max(FACE_MIN, Math.min(FACE_MAX, height * 0.52))) : FACE_MAX;
-  return { face, onLayout: (e: { nativeEvent: { layout: { height: number } } }) => setHeight(Math.round(e.nativeEvent.layout.height)) };
+  return { face, height, onLayout: (e: { nativeEvent: { layout: { height: number } } }) => setHeight(Math.round(e.nativeEvent.layout.height)) };
 }
 
 /** A ring that grows and fades around a face (speaking: online, 1.2 s; ringing: muted, 1.6 s); still with reduce motion */
@@ -140,10 +141,11 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
   const facing = useStore(callStore, (s) => s.facing);
   const frame = useTileStyle();
   const deafened = useDeafened(tile);
-  const { face, onLayout } = useFaceSize();
+  const { face, height, onLayout } = useFaceSize();
   const VideoView = voiceRuntime()?.rn.VideoView;
   const source = tile.screen ? "screen" : tile.camera ? "camera" : undefined;
   const track = source ? call.videoTrack(tile.id, source) : undefined;
+  useWatching(tile.id, tile.screen && !tile.local && !!VideoView && !!track);
   const pressable = !!onOpen && !tile.local;
   const label = tile.local ? `${name} (${t`You`})` : name;
 
@@ -175,11 +177,12 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
               </AText>
               {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.danger} /> : null}
               {deafened ? <Icon name="headphones-slash" size="md" color={palette.danger} /> : null}
+              {tile.screen ? <Watchers sharer={tile.id} /> : null}
             </View>
           </View>
           {tile.local && tile.camera ? (
             <View style={{ position: "absolute", end: 6, bottom: 6 }}>
-              <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" shape="round" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
+              <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
             </View>
           ) : null}
         </>
@@ -199,6 +202,7 @@ const PersonTile = memo(function PersonTile({ tile, connecting, onOpen }: { tile
           ) : null}
         </>
       )}
+      <TileReaction id={tile.id} height={height} />
     </PressScale>
   );
 });

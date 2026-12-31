@@ -1,0 +1,850 @@
+{
+  "{0} (optional)": {
+    "ar": "{0} (اختياري)",
+    "de": "{0} (optional)",
+    "es": "{0} (opcional)",
+    "fr": "{0} (facultatif)",
+    "ru": "{0} (необязательно)",
+    "zh-Hans": "{0}（可选）"
+  },
+  "{0} bans a map.": {
+    "ar": "{0} يحظر خريطة.",
+    "de": "{0} bannt eine Map.",
+    "es": "{0} veta un mapa.",
+    "fr": "{0} bannit une carte.",
+    "ru": "{0} запрещает карту.",
+    "zh-Hans": "{0} 禁用一张地图。"
+  },
+  "{0} days; the captains agree a time": {
+    "ar": "{0} أيام؛ يتّفق القائدان على موعد",
+    "de": "{0} Tage; die Kapitäne vereinbaren eine Zeit",
+    "es": "{0} días; los capitanes acuerdan una hora",
+    "fr": "{0} jours ; les capitaines conviennent d'une heure",
+    "ru": "{0} дн.; капитаны договариваются о времени",
+    "zh-Hans": "{0} 天；由队长商定时间"
+  },
+  "{0} of 2–15": {
+    "ar": "{0} من 2–15",
+    "de": "{0} von 2–15",
+    "es": "{0} de 2–15",
+    "fr": "{0} sur 2–15",
+    "ru": "{0} из 2–15",
+    "zh-Hans": "{0} / 2–15"
+  },
+  "{0} picks a map.": {
+    "ar": "{0} يختار خريطة.",
+    "de": "{0} wählt eine Map.",
+    "es": "{0} elige un mapa.",
+    "fr": "{0} choisit une carte.",
+    "ru": "{0} выбирает карту.",
+    "zh-Hans": "{0} 选择一张地图。"
+  },
+  "{0} plays for {1}": {
+    "ar": "{0} يلعب بدلًا من {1}",
+    "de": "{0} spielt für {1}",
+    "es": "{0} juega en lugar de {1}",
+    "fr": "{0} joue à la place de {1}",
+    "ru": "{0} играет вместо {1}",
+    "zh-Hans": "{0} 替换 {1} 上场"
+  },
+  "{0} proposes": {
+    "ar": "{0} يقترح",
+    "de": "{0} schlägt vor",
+    "es": "{0} propone",
+    "fr": "{0} propose",
+    "ru": "{0} предлагает",
+    "zh-Hans": "{0} 提议"
+  },
+  "0 to 6, side A first.": {
+    "ar": "من 0 إلى 6، يبدأ الطرف A.",
+    "de": "0 bis 6, Seite A zuerst.",
+    "es": "De 0 a 6, empieza el lado A.",
+    "fr": "De 0 à 6, le côté A commence.",
+    "ru": "От 0 до 6, сторона A первая.",
+    "zh-Hans": "0 到 6，A 方先开始。"
+  },
+  "A round lasts 1 to 14 days, in league and group play only.": {
+    "ar": "تدوم الجولة من يوم إلى 14 يومًا، في الدوري ودور المجموعات فقط.",
+    "de": "Eine Runde dauert 1 bis 14 Tage, nur in Liga und Gruppenphase.",
+    "es": "Una ronda dura de 1 a 14 días, solo en liga y fase de grupos.",
+    "fr": "Un tour dure de 1 à 14 jours, uniquement en championnat et en phase de groupes.",
+    "ru": "Раунд длится от 1 до 14 дней, только в лиге и групповом этапе.",
+    "zh-Hans": "每轮持续 1 到 14 天，仅适用于联赛和小组赛。"
+  },
+  "A round lasts 1 to 14 days.": {
+    "ar": "تدوم الجولة من يوم إلى 14 يومًا.",
+    "de": "Eine Runde dauert 1 bis 14 Tage.",
+    "es": "Una ronda dura de 1 a 14 días.",
+    "fr": "Un tour dure de 1 à 14 jours.",
+    "ru": "Раунд длится от 1 до 14 дней.",
+    "zh-Hans": "每轮持续 1 到 14 天。"
+  },
+  "Accept this time": {
+    "ar": "اقبل هذا الموعد",
+    "de": "Diese Zeit annehmen",
+    "es": "Aceptar esta hora",
+    "fr": "Accepter cette heure",
+    "ru": "Принять это время",
+    "zh-Hans": "接受这个时间"
+  },
+  "Accepted the rules {0}": {
+    "ar": "وافق على القواعد {0}",
+    "de": "Regeln akzeptiert {0}",
+    "es": "Aceptó las reglas {0}",
+    "fr": "A accepté le règlement {0}",
+    "ru": "Принял(а) правила {0}",
+    "zh-Hans": "已于 {0} 接受规则"
+  },
+  "Add a substitute": {
+    "ar": "أضف لاعبًا احتياطيًا",
+    "de": "Ersatzspieler hinzufügen",
+    "es": "Añadir un suplente",
+    "fr": "Ajouter un remplaçant",
+    "ru": "Добавить запасного",
+    "zh-Hans": "添加替补"
+  },
+  "Agreed time": {
+    "ar": "الموعد المتّفق عليه",
+    "de": "Vereinbarte Zeit",
+    "es": "Hora acordada",
+    "fr": "Heure convenue",
+    "ru": "Согласованное время",
+    "zh-Hans": "约定时间"
+  },
+  "An answer can be up to 100 characters.": {
+    "ar": "يمكن أن تصل الإجابة إلى 100 حرف.",
+    "de": "Eine Antwort kann bis zu 100 Zeichen lang sein.",
+    "es": "Una respuesta puede tener hasta 100 caracteres.",
+    "fr": "Une réponse peut compter jusqu'à 100 caractères.",
+    "ru": "Ответ может содержать до 100 символов.",
+    "zh-Hans": "回答最多 100 个字符。"
+  },
+  "Answer needed": {
+    "ar": "الإجابة مطلوبة",
+    "de": "Antwort nötig",
+    "es": "Respuesta obligatoria",
+    "fr": "Réponse obligatoire",
+    "ru": "Ответ обязателен",
+    "zh-Hans": "必须回答"
+  },
+  "As referee, the time you set counts at once.": {
+    "ar": "بصفتك حكمًا، يُعتمد الموعد الذي تحدّده فورًا.",
+    "de": "Als Schiedsrichter gilt die Zeit, die du festlegst, sofort.",
+    "es": "Como árbitro, la hora que fijes cuenta de inmediato.",
+    "fr": "En tant qu'arbitre, l'heure que vous fixez s'applique aussitôt.",
+    "ru": "Как судья, вы устанавливаете время сразу.",
+    "zh-Hans": "作为裁判，你设定的时间立即生效。"
+  },
+  "Asked when registering. Captains, organisers and referees see the answers.": {
+    "ar": "تُطرح عند التسجيل. يرى القادة والمنظّمون والحكّام الإجابات.",
+    "de": "Wird bei der Anmeldung gefragt. Kapitäne, Organisatoren und Schiedsrichter sehen die Antworten.",
+    "es": "Se pregunta al inscribirse. Los capitanes, organizadores y árbitros ven las respuestas.",
+    "fr": "Posée à l'inscription. Les capitaines, organisateurs et arbitres voient les réponses.",
+    "ru": "Задаётся при регистрации. Ответы видят капитаны, организаторы и судьи.",
+    "zh-Hans": "报名时提问。队长、组织者和裁判可以看到回答。"
+  },
+  "Ban": {
+    "ar": "حظر",
+    "de": "Bann",
+    "es": "Veto",
+    "fr": "Ban",
+    "ru": "Бан",
+    "zh-Hans": "禁用"
+  },
+  "Ban {chosen}": {
+    "ar": "احظر {chosen}",
+    "de": "{chosen} bannen",
+    "es": "Vetar {chosen}",
+    "fr": "Bannir {chosen}",
+    "ru": "Запретить {chosen}",
+    "zh-Hans": "禁用 {chosen}"
+  },
+  "Bans before the picks": {
+    "ar": "عدد الحظر قبل الاختيار",
+    "de": "Banns vor der Wahl",
+    "es": "Vetos antes de elegir",
+    "fr": "Bans avant les choix",
+    "ru": "Баны до выбора",
+    "zh-Hans": "选图前的禁用次数"
+  },
+  "Before each match the captains ban maps in turn, then pick one per game; the last map left is the decider.": {
+    "ar": "قبل كل مباراة يحظر القائدان الخرائط بالتناوب، ثم يختاران خريطة لكل لعبة؛ وآخر خريطة متبقية هي الحاسمة.",
+    "de": "Vor jedem Match bannen die Kapitäne abwechselnd Maps und wählen dann eine pro Spiel; die letzte übrige Map ist der Decider.",
+    "es": "Antes de cada partida los capitanes vetan mapas por turnos y luego eligen uno por juego; el último mapa que queda es el decisivo.",
+    "fr": "Avant chaque match, les capitaines bannissent des cartes à tour de rôle, puis en choisissent une par manche ; la dernière carte restante est la décisive.",
+    "ru": "Перед каждым матчем капитаны по очереди запрещают карты, затем выбирают по одной на игру; последняя оставшаяся карта — решающая.",
+    "zh-Hans": "每场比赛前，队长轮流禁用地图，然后每局各选一张；最后剩下的地图为决胜图。"
+  },
+  "Change your vote": {
+    "ar": "غيّر صوتك",
+    "de": "Stimme ändern",
+    "es": "Cambiar tu voto",
+    "fr": "Modifier votre vote",
+    "ru": "Изменить голос",
+    "zh-Hans": "更改投票"
+  },
+  "Choose a map to ban": {
+    "ar": "اختر خريطة لحظرها",
+    "de": "Map zum Bannen wählen",
+    "es": "Elige un mapa para vetar",
+    "fr": "Choisissez une carte à bannir",
+    "ru": "Выберите карту для бана",
+    "zh-Hans": "选择要禁用的地图"
+  },
+  "Choose a map to pick": {
+    "ar": "اختر خريطة",
+    "de": "Map zum Wählen auswählen",
+    "es": "Elige un mapa",
+    "fr": "Choisissez une carte",
+    "ru": "Выберите карту",
+    "zh-Hans": "选择一张地图"
+  },
+  "Choose a time in the future.": {
+    "ar": "اختر موعدًا في المستقبل.",
+    "de": "Wähle eine Zeit in der Zukunft.",
+    "es": "Elige una hora en el futuro.",
+    "fr": "Choisissez une heure à venir.",
+    "ru": "Выберите время в будущем.",
+    "zh-Hans": "请选择将来的时间。"
+  },
+  "Choose a time inside this round's days.": {
+    "ar": "اختر موعدًا ضمن أيام هذه الجولة.",
+    "de": "Wähle eine Zeit innerhalb der Tage dieser Runde.",
+    "es": "Elige una hora dentro de los días de esta ronda.",
+    "fr": "Choisissez une heure pendant les jours de ce tour.",
+    "ru": "Выберите время в пределах дней этого раунда.",
+    "zh-Hans": "请选择本轮期间的时间。"
+  },
+  "Choose who sits out": {
+    "ar": "اختر من سيجلس على الدكة",
+    "de": "Wähle, wer aussetzt",
+    "es": "Elige quién se queda fuera",
+    "fr": "Choisissez qui sort",
+    "ru": "Выберите, кто садится на скамейку",
+    "zh-Hans": "选择谁下场"
+  },
+  "Days per round (optional)": {
+    "ar": "أيام كل جولة (اختياري)",
+    "de": "Tage pro Runde (optional)",
+    "es": "Días por ronda (opcional)",
+    "fr": "Jours par tour (facultatif)",
+    "ru": "Дней на раунд (необязательно)",
+    "zh-Hans": "每轮天数（可选）"
+  },
+  "Decider": {
+    "ar": "الحاسمة",
+    "de": "Decider",
+    "es": "Decisivo",
+    "fr": "Décisive",
+    "ru": "Решающая",
+    "zh-Hans": "决胜图"
+  },
+  "Each question needs a text of up to 48 characters, and there can be up to 5.": {
+    "ar": "يحتاج كل سؤال إلى نص حتى 48 حرفًا، ويمكن أن تصل الأسئلة إلى 5.",
+    "de": "Jede Frage braucht einen Text mit bis zu 48 Zeichen, und es kann bis zu 5 geben.",
+    "es": "Cada pregunta necesita un texto de hasta 48 caracteres, y puede haber hasta 5.",
+    "fr": "Chaque question demande un texte de 48 caractères maximum, et il peut y en avoir jusqu'à 5.",
+    "ru": "У каждого вопроса должен быть текст до 48 символов, всего вопросов — до 5.",
+    "zh-Hans": "每个问题需要不超过 48 个字符的文字，最多 5 个问题。"
+  },
+  "Each question needs a text of up to 48 characters.": {
+    "ar": "يحتاج كل سؤال إلى نص حتى 48 حرفًا.",
+    "de": "Jede Frage braucht einen Text mit bis zu 48 Zeichen.",
+    "es": "Cada pregunta necesita un texto de hasta 48 caracteres.",
+    "fr": "Chaque question demande un texte de 48 caractères maximum.",
+    "ru": "У каждого вопроса должен быть текст до 48 символов.",
+    "zh-Hans": "每个问题需要不超过 48 个字符的文字。"
+  },
+  "Each round": {
+    "ar": "كل جولة",
+    "de": "Jede Runde",
+    "es": "Cada ronda",
+    "fr": "Chaque tour",
+    "ru": "Каждый раунд",
+    "zh-Hans": "每轮"
+  },
+  "Everyone who played votes for another player until {0}.": {
+    "ar": "يصوّت كل من لعب لصالح لاعب آخر حتى {0}.",
+    "de": "Alle, die gespielt haben, stimmen bis {0} für einen anderen Spieler ab.",
+    "es": "Todos los que jugaron votan por otro jugador hasta {0}.",
+    "fr": "Tous ceux qui ont joué votent pour un autre joueur jusqu'au {0}.",
+    "ru": "Все, кто играл, голосуют за другого игрока до {0}.",
+    "zh-Hans": "所有参赛者可在 {0} 前投票给另一名玩家。"
+  },
+  "I accept the rules": {
+    "ar": "أوافق على القواعد",
+    "de": "Ich akzeptiere die Regeln",
+    "es": "Acepto las reglas",
+    "fr": "J'accepte le règlement",
+    "ru": "Я принимаю правила",
+    "zh-Hans": "我接受规则"
+  },
+  "I have read the rules and accept them.": {
+    "ar": "قرأت القواعد وأوافق عليها.",
+    "de": "Ich habe die Regeln gelesen und akzeptiere sie.",
+    "es": "He leído las reglas y las acepto.",
+    "fr": "J'ai lu le règlement et je l'accepte.",
+    "ru": "Я прочитал(а) правила и принимаю их.",
+    "zh-Hans": "我已阅读并接受规则。"
+  },
+  "In-game name, rank, platform…": {
+    "ar": "الاسم في اللعبة، الرتبة، المنصة…",
+    "de": "Ingame-Name, Rang, Plattform …",
+    "es": "Nombre en el juego, rango, plataforma…",
+    "fr": "Pseudo en jeu, rang, plateforme…",
+    "ru": "Ник в игре, ранг, платформа…",
+    "zh-Hans": "游戏内昵称、段位、平台……"
+  },
+  "List 2 to 15 different maps, one per line: enough for the bans and the longest series.": {
+    "ar": "اكتب من 2 إلى 15 خريطة مختلفة، كل خريطة في سطر: بما يكفي للحظر ولأطول سلسلة.",
+    "de": "Gib 2 bis 15 verschiedene Maps an, eine pro Zeile: genug für die Banns und die längste Serie.",
+    "es": "Escribe de 2 a 15 mapas distintos, uno por línea: suficientes para los vetos y la serie más larga.",
+    "fr": "Indiquez de 2 à 15 cartes différentes, une par ligne : assez pour les bans et la série la plus longue.",
+    "ru": "Укажите от 2 до 15 разных карт, по одной в строке: достаточно для банов и самой длинной серии.",
+    "zh-Hans": "列出 2 到 15 张不同的地图，每行一张：数量需足够禁用和最长的系列赛。"
+  },
+  "List 2 to 15 different maps: enough for the bans and the longest series.": {
+    "ar": "اكتب من 2 إلى 15 خريطة مختلفة: بما يكفي للحظر ولأطول سلسلة.",
+    "de": "Gib 2 bis 15 verschiedene Maps an: genug für die Banns und die längste Serie.",
+    "es": "Escribe de 2 a 15 mapas distintos: suficientes para los vetos y la serie más larga.",
+    "fr": "Indiquez de 2 à 15 cartes différentes : assez pour les bans et la série la plus longue.",
+    "ru": "Укажите от 2 до 15 разных карт: достаточно для банов и самой длинной серии.",
+    "zh-Hans": "列出 2 到 15 张不同的地图：数量需足够禁用和最长的系列赛。"
+  },
+  "Map veto": {
+    "ar": "حظر الخرائط",
+    "de": "Map-Veto",
+    "es": "Veto de mapas",
+    "fr": "Veto des cartes",
+    "ru": "Вето карт",
+    "zh-Hans": "地图禁选"
+  },
+  "Maps in play order: {0}": {
+    "ar": "الخرائط بترتيب اللعب: {0}",
+    "de": "Maps in Spielreihenfolge: {0}",
+    "es": "Mapas en orden de juego: {0}",
+    "fr": "Cartes dans l'ordre de jeu : {0}",
+    "ru": "Карты в порядке игры: {0}",
+    "zh-Hans": "按比赛顺序的地图：{0}"
+  },
+  "Maps, one per line": {
+    "ar": "الخرائط، كل خريطة في سطر",
+    "de": "Maps, eine pro Zeile",
+    "es": "Mapas, uno por línea",
+    "fr": "Cartes, une par ligne",
+    "ru": "Карты, по одной в строке",
+    "zh-Hans": "地图，每行一张"
+  },
+  "Match time": {
+    "ar": "موعد المباراة",
+    "de": "Matchzeit",
+    "es": "Hora de la partida",
+    "fr": "Heure du match",
+    "ru": "Время матча",
+    "zh-Hans": "比赛时间"
+  },
+  "Most valuable player": {
+    "ar": "أفضل لاعب",
+    "de": "Wertvollster Spieler",
+    "es": "Jugador más valioso",
+    "fr": "Meilleur joueur",
+    "ru": "Самый ценный игрок",
+    "zh-Hans": "最有价值玩家"
+  },
+  "Most valuable player of {0}": {
+    "ar": "أفضل لاعب في {0}",
+    "de": "Wertvollster Spieler von {0}",
+    "es": "Jugador más valioso de {0}",
+    "fr": "Meilleur joueur de {0}",
+    "ru": "Самый ценный игрок {0}",
+    "zh-Hans": "{0} 最有价值玩家"
+  },
+  "No time agreed yet.": {
+    "ar": "لم يُتّفق على موعد بعد.",
+    "de": "Noch keine Zeit vereinbart.",
+    "es": "Aún no hay hora acordada.",
+    "fr": "Aucune heure convenue pour l'instant.",
+    "ru": "Время ещё не согласовано.",
+    "zh-Hans": "尚未约定时间。"
+  },
+  "Only a player of the team other than the captain can sit out.": {
+    "ar": "يمكن فقط للاعب من الفريق غير القائد أن يجلس على الدكة.",
+    "de": "Nur ein Spieler des Teams außer dem Kapitän kann aussetzen.",
+    "es": "Solo puede quedarse fuera un jugador del equipo que no sea el capitán.",
+    "fr": "Seul un joueur de l'équipe autre que le capitaine peut sortir.",
+    "ru": "На скамейку может сесть только игрок команды, кроме капитана.",
+    "zh-Hans": "只有队长以外的队员可以下场。"
+  },
+  "Only league and group matches get a time agreed.": {
+    "ar": "يُتّفق على موعد لمباريات الدوري والمجموعات فقط.",
+    "de": "Nur für Liga- und Gruppenspiele wird eine Zeit vereinbart.",
+    "es": "Solo las partidas de liga y de grupos tienen hora acordada.",
+    "fr": "Seuls les matchs de championnat et de groupes ont une heure convenue.",
+    "ru": "Время согласуется только для матчей лиги и групп.",
+    "zh-Hans": "只有联赛和小组赛需要约定时间。"
+  },
+  "Only one of the team's substitutes can come in.": {
+    "ar": "يمكن فقط لأحد احتياطيي الفريق أن يدخل.",
+    "de": "Nur ein Ersatzspieler des Teams kann eingewechselt werden.",
+    "es": "Solo puede entrar uno de los suplentes del equipo.",
+    "fr": "Seul un des remplaçants de l'équipe peut entrer.",
+    "ru": "Выйти на замену может только запасной этой команды.",
+    "zh-Hans": "只有该队的替补可以上场。"
+  },
+  "Only players of this tournament can be chosen.": {
+    "ar": "يمكن اختيار لاعبي هذه البطولة فقط.",
+    "de": "Nur Spieler dieses Turniers können gewählt werden.",
+    "es": "Solo se puede elegir a jugadores de este torneo.",
+    "fr": "Seuls les joueurs de ce tournoi peuvent être choisis.",
+    "ru": "Можно выбрать только игроков этого турнира.",
+    "zh-Hans": "只能选择本赛事的玩家。"
+  },
+  "Only you, the organisers and the referees see your answers.": {
+    "ar": "لا يرى إجاباتك إلا أنت والمنظّمون والحكّام.",
+    "de": "Nur du, die Organisatoren und die Schiedsrichter sehen deine Antworten.",
+    "es": "Solo tú, los organizadores y los árbitros ven tus respuestas.",
+    "fr": "Seuls vous, les organisateurs et les arbitres voyez vos réponses.",
+    "ru": "Ваши ответы видите только вы, организаторы и судьи.",
+    "zh-Hans": "只有你、组织者和裁判能看到你的回答。"
+  },
+  "Pick": {
+    "ar": "اختيار",
+    "de": "Wahl",
+    "es": "Elección",
+    "fr": "Choix",
+    "ru": "Пик",
+    "zh-Hans": "选择"
+  },
+  "Pick {chosen}": {
+    "ar": "اختر {chosen}",
+    "de": "{chosen} wählen",
+    "es": "Elegir {chosen}",
+    "fr": "Choisir {chosen}",
+    "ru": "Выбрать {chosen}",
+    "zh-Hans": "选择 {chosen}"
+  },
+  "Players accept the rules": {
+    "ar": "يوافق اللاعبون على القواعد",
+    "de": "Spieler akzeptieren die Regeln",
+    "es": "Los jugadores aceptan las reglas",
+    "fr": "Les joueurs acceptent le règlement",
+    "ru": "Игроки принимают правила",
+    "zh-Hans": "玩家需接受规则"
+  },
+  "Propose a time": {
+    "ar": "اقترح موعدًا",
+    "de": "Zeit vorschlagen",
+    "es": "Proponer una hora",
+    "fr": "Proposer une heure",
+    "ru": "Предложить время",
+    "zh-Hans": "提议时间"
+  },
+  "Propose this time": {
+    "ar": "اقترح هذا الموعد",
+    "de": "Diese Zeit vorschlagen",
+    "es": "Proponer esta hora",
+    "fr": "Proposer cette heure",
+    "ru": "Предложить это время",
+    "zh-Hans": "提议这个时间"
+  },
+  "Question {0}": {
+    "ar": "السؤال {0}",
+    "de": "Frage {0}",
+    "es": "Pregunta {0}",
+    "fr": "Question {0}",
+    "ru": "Вопрос {0}",
+    "zh-Hans": "问题 {0}"
+  },
+  "Registering needs \"I accept the rules\".": {
+    "ar": "يتطلّب التسجيل «أوافق على القواعد».",
+    "de": "Die Anmeldung braucht „Ich akzeptiere die Regeln“.",
+    "es": "Para inscribirse hay que marcar «Acepto las reglas».",
+    "fr": "L'inscription demande « J'accepte le règlement ».",
+    "ru": "Для регистрации нужно отметить «Я принимаю правила».",
+    "zh-Hans": "报名时需勾选“我接受规则”。"
+  },
+  "Registration questions": {
+    "ar": "أسئلة التسجيل",
+    "de": "Anmeldefragen",
+    "es": "Preguntas de inscripción",
+    "fr": "Questions d'inscription",
+    "ru": "Вопросы при регистрации",
+    "zh-Hans": "报名问题"
+  },
+  "Remove question {0}": {
+    "ar": "احذف السؤال {0}",
+    "de": "Frage {0} entfernen",
+    "es": "Quitar la pregunta {0}",
+    "fr": "Retirer la question {0}",
+    "ru": "Удалить вопрос {0}",
+    "zh-Hans": "删除问题 {0}"
+  },
+  "Repeat weekly": {
+    "ar": "تكرار أسبوعي",
+    "de": "Wöchentlich wiederholen",
+    "es": "Repetir cada semana",
+    "fr": "Répéter chaque semaine",
+    "ru": "Повторять еженедельно",
+    "zh-Hans": "每周重复"
+  },
+  "Repeats": {
+    "ar": "التكرار",
+    "de": "Wiederholung",
+    "es": "Se repite",
+    "fr": "Répétition",
+    "ru": "Повтор",
+    "zh-Hans": "重复"
+  },
+  "Run again": {
+    "ar": "أعد تنظيمها",
+    "de": "Erneut veranstalten",
+    "es": "Organizar de nuevo",
+    "fr": "Organiser à nouveau",
+    "ru": "Провести снова",
+    "zh-Hans": "再办一次"
+  },
+  "Search players": {
+    "ar": "ابحث عن لاعبين",
+    "de": "Spieler suchen",
+    "es": "Buscar jugadores",
+    "fr": "Rechercher des joueurs",
+    "ru": "Поиск игроков",
+    "zh-Hans": "搜索玩家"
+  },
+  "See the next edition": {
+    "ar": "اعرض النسخة التالية",
+    "de": "Nächste Ausgabe ansehen",
+    "es": "Ver la próxima edición",
+    "fr": "Voir la prochaine édition",
+    "ru": "Следующий выпуск",
+    "zh-Hans": "查看下一届"
+  },
+  "Set a time": {
+    "ar": "حدّد موعدًا",
+    "de": "Zeit festlegen",
+    "es": "Fijar una hora",
+    "fr": "Fixer une heure",
+    "ru": "Установить время",
+    "zh-Hans": "设定时间"
+  },
+  "Set the time": {
+    "ar": "حدّد الموعد",
+    "de": "Zeit festlegen",
+    "es": "Fijar la hora",
+    "fr": "Fixer l'heure",
+    "ru": "Установить время",
+    "zh-Hans": "设定时间"
+  },
+  "Step down": {
+    "ar": "انسحب",
+    "de": "Zurücktreten",
+    "es": "Retirarme",
+    "fr": "Me retirer",
+    "ru": "Выйти",
+    "zh-Hans": "退出"
+  },
+  "Step down as substitute": {
+    "ar": "انسحب من الاحتياط",
+    "de": "Als Ersatzspieler zurücktreten",
+    "es": "Dejar de ser suplente",
+    "fr": "Ne plus être remplaçant",
+    "ru": "Перестать быть запасным",
+    "zh-Hans": "不再担任替补"
+  },
+  "Substitutes ({0} of {1})": {
+    "ar": "الاحتياطيون ({0} من {1})",
+    "de": "Ersatzspieler ({0} von {1})",
+    "es": "Suplentes ({0} de {1})",
+    "fr": "Remplaçants ({0} sur {1})",
+    "ru": "Запасные ({0} из {1})",
+    "zh-Hans": "替补（{0}/{1}）"
+  },
+  "Substitutes: {0}": {
+    "ar": "الاحتياطيون: {0}",
+    "de": "Ersatzspieler: {0}",
+    "es": "Suplentes: {0}",
+    "fr": "Remplaçants : {0}",
+    "ru": "Запасные: {0}",
+    "zh-Hans": "替补：{0}"
+  },
+  "Swap in": {
+    "ar": "أدخله",
+    "de": "Einwechseln",
+    "es": "Hacer entrar",
+    "fr": "Faire entrer",
+    "ru": "Выпустить",
+    "zh-Hans": "换上"
+  },
+  "That map is no longer in the choice.": {
+    "ar": "لم تعد هذه الخريطة ضمن الخيارات.",
+    "de": "Diese Map steht nicht mehr zur Wahl.",
+    "es": "Ese mapa ya no está disponible.",
+    "fr": "Cette carte n'est plus disponible.",
+    "ru": "Эта карта больше недоступна.",
+    "zh-Hans": "这张地图已不可选。"
+  },
+  "The captains agree a time for each match inside its round. Empty: matches are played when they open.": {
+    "ar": "يتّفق القائدان على موعد كل مباراة ضمن جولتها. إن تُرك فارغًا: تُلعب المباريات عند فتحها.",
+    "de": "Die Kapitäne vereinbaren für jedes Match eine Zeit innerhalb seiner Runde. Leer: Matches werden gespielt, sobald sie öffnen.",
+    "es": "Los capitanes acuerdan una hora para cada partida dentro de su ronda. Vacío: las partidas se juegan cuando se abren.",
+    "fr": "Les capitaines conviennent d'une heure pour chaque match pendant son tour. Vide : les matchs se jouent dès leur ouverture.",
+    "ru": "Капитаны согласуют время каждого матча в пределах раунда. Пусто: матчи играются, как только открываются.",
+    "zh-Hans": "队长在每轮期间为每场比赛商定时间。留空：比赛开放后即进行。"
+  },
+  "The other captain accepts the same time. Both sides are reminded 10 minutes before.": {
+    "ar": "يقبل القائد الآخر الموعد نفسه. يُذكَّر الطرفان قبل 10 دقائق.",
+    "de": "Der andere Kapitän nimmt dieselbe Zeit an. Beide Seiten werden 10 Minuten vorher erinnert.",
+    "es": "El otro capitán acepta la misma hora. Se avisa a ambos lados 10 minutos antes.",
+    "fr": "L'autre capitaine accepte la même heure. Les deux équipes reçoivent un rappel 10 minutes avant.",
+    "ru": "Другой капитан принимает то же время. Обеим сторонам придёт напоминание за 10 минут.",
+    "zh-Hans": "另一方队长接受同一时间。双方会在开始前 10 分钟收到提醒。"
+  },
+  "The questions changed in the meantime. Open the tournament again.": {
+    "ar": "تغيّرت الأسئلة في هذه الأثناء. افتح البطولة من جديد.",
+    "de": "Die Fragen haben sich inzwischen geändert. Öffne das Turnier erneut.",
+    "es": "Las preguntas cambiaron mientras tanto. Vuelve a abrir el torneo.",
+    "fr": "Les questions ont changé entre-temps. Rouvrez le tournoi.",
+    "ru": "Вопросы тем временем изменились. Откройте турнир заново.",
+    "zh-Hans": "问题已更改。请重新打开赛事。"
+  },
+  "The vote is closed.": {
+    "ar": "انتهى التصويت.",
+    "de": "Die Abstimmung ist beendet.",
+    "es": "La votación está cerrada.",
+    "fr": "Le vote est clos.",
+    "ru": "Голосование закрыто.",
+    "zh-Hans": "投票已结束。"
+  },
+  "This round": {
+    "ar": "هذه الجولة",
+    "de": "Diese Runde",
+    "es": "Esta ronda",
+    "fr": "Ce tour",
+    "ru": "Этот раунд",
+    "zh-Hans": "本轮"
+  },
+  "Up to {0} questions": {
+    "ar": "حتى {0} أسئلة",
+    "de": "Bis zu {0} Fragen",
+    "es": "Hasta {0} preguntas",
+    "fr": "Jusqu'à {0} questions",
+    "ru": "До {0} вопросов",
+    "zh-Hans": "最多 {0} 个问题"
+  },
+  "Vote": {
+    "ar": "صوّت",
+    "de": "Abstimmen",
+    "es": "Votar",
+    "fr": "Voter",
+    "ru": "Голосовать",
+    "zh-Hans": "投票"
+  },
+  "Vote for the most valuable player": {
+    "ar": "صوّت لأفضل لاعب",
+    "de": "Für den wertvollsten Spieler abstimmen",
+    "es": "Vota por el jugador más valioso",
+    "fr": "Votez pour le meilleur joueur",
+    "ru": "Голосуйте за самого ценного игрока",
+    "zh-Hans": "投票选出最有价值玩家"
+  },
+  "When it finishes, the next edition is made for a week later.": {
+    "ar": "عند انتهائها تُنشأ النسخة التالية بعد أسبوع.",
+    "de": "Wenn es endet, wird die nächste Ausgabe eine Woche später angelegt.",
+    "es": "Al terminar, se crea la próxima edición para una semana después.",
+    "fr": "À la fin, la prochaine édition est créée une semaine plus tard.",
+    "ru": "Когда турнир завершится, следующий выпуск создаётся через неделю.",
+    "zh-Hans": "结束后会自动创建一周后的下一届。"
+  },
+  "Who sits out? They become a substitute.": {
+    "ar": "من سيجلس على الدكة؟ يصبح احتياطيًا.",
+    "de": "Wer setzt aus? Er wird Ersatzspieler.",
+    "es": "¿Quién se queda fuera? Pasa a ser suplente.",
+    "fr": "Qui sort ? Il devient remplaçant.",
+    "ru": "Кто садится на скамейку? Он становится запасным.",
+    "zh-Hans": "谁下场？下场者成为替补。"
+  },
+  "Write the rules first: players accept them when they register.": {
+    "ar": "اكتب القواعد أولًا: يوافق عليها اللاعبون عند التسجيل.",
+    "de": "Schreib zuerst die Regeln: Spieler akzeptieren sie bei der Anmeldung.",
+    "es": "Escribe primero las reglas: los jugadores las aceptan al inscribirse.",
+    "fr": "Rédigez d'abord le règlement : les joueurs l'acceptent à l'inscription.",
+    "ru": "Сначала напишите правила: игроки принимают их при регистрации.",
+    "zh-Hans": "请先填写规则：玩家报名时需接受规则。"
+  },
+  "You are a substitute for {0}.": {
+    "ar": "أنت لاعب احتياطي في {0}.",
+    "de": "Du bist Ersatzspieler bei {0}.",
+    "es": "Eres suplente de {0}.",
+    "fr": "Vous êtes remplaçant de {0}.",
+    "ru": "Вы запасной в команде {0}.",
+    "zh-Hans": "你是 {0} 的替补。"
+  },
+  "You can't vote for yourself.": {
+    "ar": "لا يمكنك التصويت لنفسك.",
+    "de": "Du kannst nicht für dich selbst stimmen.",
+    "es": "No puedes votarte a ti mismo.",
+    "fr": "Vous ne pouvez pas voter pour vous-même.",
+    "ru": "Нельзя голосовать за себя.",
+    "zh-Hans": "不能投给自己。"
+  },
+  "Your team is in a match right now. Swap players between matches.": {
+    "ar": "فريقك في مباراة الآن. بدّل اللاعبين بين المباريات.",
+    "de": "Dein Team spielt gerade ein Match. Wechsle Spieler zwischen den Matches.",
+    "es": "Tu equipo está en una partida ahora. Cambia jugadores entre partidas.",
+    "fr": "Votre équipe est en plein match. Changez de joueurs entre les matchs.",
+    "ru": "Ваша команда сейчас в матче. Меняйте игроков между матчами.",
+    "zh-Hans": "你的队伍正在比赛中。请在比赛之间换人。"
+  },
+  "Your turn: ban a map.": {
+    "ar": "دورك: احظر خريطة.",
+    "de": "Du bist dran: Banne eine Map.",
+    "es": "Tu turno: veta un mapa.",
+    "fr": "À vous : bannissez une carte.",
+    "ru": "Ваш ход: запретите карту.",
+    "zh-Hans": "轮到你：禁用一张地图。"
+  },
+  "Your turn: pick a map.": {
+    "ar": "دورك: اختر خريطة.",
+    "de": "Du bist dran: Wähle eine Map.",
+    "es": "Tu turno: elige un mapa.",
+    "fr": "À vous : choisissez une carte.",
+    "ru": "Ваш ход: выберите карту.",
+    "zh-Hans": "轮到你：选择一张地图。"
+  },
+  "Your answers": {
+    "ar": "إجاباتك",
+    "de": "Deine Antworten",
+    "es": "Tus respuestas",
+    "fr": "Vos réponses",
+    "ru": "Ваши ответы",
+    "zh-Hans": "你的回答"
+  },
+  "A Level 3 server keeps the whole history: matches, log and votes.": {
+    "ar": "يحتفظ سيرفر المستوى 3 بالسجل الكامل: المباريات والسجل والتصويتات.",
+    "de": "Ein Level-3-Server behält den ganzen Verlauf: Spiele, Protokoll und Abstimmungen.",
+    "es": "Un servidor de nivel 3 conserva todo el historial: partidas, registro y votos.",
+    "fr": "Un serveur de niveau 3 garde tout l'historique : matchs, journal et votes.",
+    "ru": "Сервер 3-го уровня хранит всю историю: матчи, журнал и голоса.",
+    "zh-Hans": "3 级服务器会保留完整记录：比赛、日志和投票。"
+  },
+  "On a Level 3 server up to {most} people can listen at once.": {
+    "ar": "على سيرفر من المستوى 3 يمكن أن يستمع حتى {most} شخص في وقت واحد.",
+    "de": "Auf einem Level-3-Server können bis zu {most} Personen gleichzeitig zuhören.",
+    "es": "En un servidor de nivel 3 pueden escuchar hasta {most} personas a la vez.",
+    "fr": "Sur un serveur de niveau 3, jusqu'à {most} personnes peuvent écouter en même temps.",
+    "ru": "На сервере 3-го уровня одновременно могут слушать до {most} человек.",
+    "zh-Hans": "3 级服务器最多可同时有 {most} 人收听。"
+  },
+  "On air {0}": {
+    "ar": "على الهواء {0}",
+    "de": "Auf Sendung {0}",
+    "es": "En directo {0}",
+    "fr": "À l'antenne {0}",
+    "ru": "В эфире {0}",
+    "zh-Hans": "已直播 {0}"
+  },
+  "Only the summary, standings and trophies of this tournament are kept.": {
+    "ar": "لم يبقَ من هذه البطولة إلا الملخص والترتيب والكؤوس.",
+    "de": "Von diesem Turnier bleiben nur die Übersicht, die Tabelle und die Trophäen.",
+    "es": "De este torneo solo se conservan el resumen, la clasificación y los trofeos.",
+    "fr": "De ce tournoi, seuls le résumé, le classement et les trophées sont conservés.",
+    "ru": "От этого турнира сохранены только сводка, таблица и трофеи.",
+    "zh-Hans": "该锦标赛仅保留概要、排名和奖杯。"
+  },
+  "Open again": {
+    "ar": "افتح من جديد",
+    "de": "Wieder öffnen",
+    "es": "Abrir de nuevo",
+    "fr": "Rouvrir",
+    "ru": "Открыть снова",
+    "zh-Hans": "重新开启"
+  },
+  "The broadcast ended": {
+    "ar": "انتهى البث",
+    "de": "Die Übertragung ist beendet",
+    "es": "La emisión ha terminado",
+    "fr": "La diffusion est terminée",
+    "ru": "Трансляция завершена",
+    "zh-Hans": "直播已结束"
+  },
+  "This tournament ended more than {days} days ago. Only its summary, standings and trophies are kept.": {
+    "ar": "انتهت هذه البطولة منذ أكثر من {days} يومًا. لم يبقَ منها إلا الملخص والترتيب والكؤوس.",
+    "de": "Dieses Turnier endete vor mehr als {days} Tagen. Nur die Übersicht, die Tabelle und die Trophäen bleiben.",
+    "es": "Este torneo terminó hace más de {days} días. Solo se conservan el resumen, la clasificación y los trofeos.",
+    "fr": "Ce tournoi s'est terminé il y a plus de {days} jours. Seuls le résumé, le classement et les trophées sont conservés.",
+    "ru": "Этот турнир закончился больше {days} дней назад. Сохранены только сводка, таблица и трофеи.",
+    "zh-Hans": "该锦标赛已结束超过 {days} 天，仅保留概要、排名和奖杯。"
+  },
+  "The commentary room isn't there right now.": {
+    "ar": "غرفة التعليق غير موجودة الآن.",
+    "de": "Den Kommentarraum gibt es gerade nicht.",
+    "es": "La sala de comentarios no existe ahora mismo.",
+    "fr": "Le salon de commentaires n'existe pas pour le moment.",
+    "ru": "Комнаты комментариев сейчас нет.",
+    "zh-Hans": "解说房间目前不存在。"
+  },
+  "{minutes, plural, one {Today's broadcast time ends in # minute. Level 3 has no limit.} other {Today's broadcast time ends in # minutes. Level 3 has no limit.}}": {
+    "ar": "{minutes, plural, one {ينتهي وقت البث لهذا اليوم خلال دقيقة واحدة. لا حدّ في المستوى 3.} two {ينتهي وقت البث لهذا اليوم خلال دقيقتين. لا حدّ في المستوى 3.} few {ينتهي وقت البث لهذا اليوم خلال # دقائق. لا حدّ في المستوى 3.} many {ينتهي وقت البث لهذا اليوم خلال # دقيقة. لا حدّ في المستوى 3.} other {ينتهي وقت البث لهذا اليوم خلال # دقيقة. لا حدّ في المستوى 3.}}",
+    "de": "{minutes, plural, one {Die Sendezeit für heute endet in # Minute. Level 3 hat kein Limit.} other {Die Sendezeit für heute endet in # Minuten. Level 3 hat kein Limit.}}",
+    "es": "{minutes, plural, one {El tiempo de emisión de hoy termina en # minuto. El nivel 3 no tiene límite.} other {El tiempo de emisión de hoy termina en # minutos. El nivel 3 no tiene límite.}}",
+    "fr": "{minutes, plural, one {Le temps de diffusion d'aujourd'hui se termine dans # minute. Le niveau 3 n'a pas de limite.} other {Le temps de diffusion d'aujourd'hui se termine dans # minutes. Le niveau 3 n'a pas de limite.}}",
+    "ru": "{minutes, plural, one {Время трансляций на сегодня закончится через # минуту. На 3-м уровне ограничения нет.} few {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.} many {Время трансляций на сегодня закончится через # минут. На 3-м уровне ограничения нет.} other {Время трансляций на сегодня закончится через # минуты. На 3-м уровне ограничения нет.}}",
+    "zh-Hans": "{minutes, plural, other {今天的直播时长将在 # 分钟后用完。3 级没有限制。}}"
+  },
+  "Level 3 has no limit.": {
+    "ar": "لا حدّ في المستوى 3.",
+    "de": "Level 3 hat kein Limit.",
+    "es": "El nivel 3 no tiene límite.",
+    "fr": "Le niveau 3 n'a pas de limite.",
+    "ru": "На 3-м уровне ограничения нет.",
+    "zh-Hans": "3 级没有限制。"
+  },
+  "On air {0} · {1} left today": {
+    "ar": "على الهواء {0} · متبقٍّ اليوم {1}",
+    "de": "Auf Sendung {0} · heute noch {1}",
+    "es": "En directo {0} · quedan {1} hoy",
+    "fr": "À l'antenne {0} · encore {1} aujourd'hui",
+    "ru": "В эфире {0} · сегодня осталось {1}",
+    "zh-Hans": "已直播 {0} · 今天剩余 {1}"
+  },
+  "The broadcast time for today is used up; it opens again tomorrow.": {
+    "ar": "استُنفد وقت البث لهذا اليوم؛ يُفتح من جديد غدًا.",
+    "de": "Die Sendezeit für heute ist aufgebraucht; morgen geht es wieder.",
+    "es": "El tiempo de emisión de hoy se ha agotado; vuelve a abrirse mañana.",
+    "fr": "Le temps de diffusion d'aujourd'hui est épuisé ; il rouvre demain.",
+    "ru": "Время трансляций на сегодня исчерпано; завтра снова можно.",
+    "zh-Hans": "今天的直播时长已用完，明天会重新开放。"
+  },
+  "The broadcast time for today is used up; it opens again tomorrow. Level 3 has no limit.": {
+    "ar": "استُنفد وقت البث لهذا اليوم؛ يُفتح من جديد غدًا. لا حدّ في المستوى 3.",
+    "de": "Die Sendezeit für heute ist aufgebraucht; morgen geht es wieder. Level 3 hat kein Limit.",
+    "es": "El tiempo de emisión de hoy se ha agotado; vuelve a abrirse mañana. El nivel 3 no tiene límite.",
+    "fr": "Le temps de diffusion d'aujourd'hui est épuisé ; il rouvre demain. Le niveau 3 n'a pas de limite.",
+    "ru": "Время трансляций на сегодня исчерпано; завтра снова можно. На 3-м уровне ограничения нет.",
+    "zh-Hans": "今天的直播时长已用完，明天会重新开放。3 级没有限制。"
+  },
+  "Zrzur is busy right now. Try again later.": {
+    "ar": "زرزور مشغول الآن. حاول مرة أخرى لاحقًا.",
+    "de": "Zrzur ist gerade ausgelastet. Versuch es später noch einmal.",
+    "es": "Zrzur está ocupado ahora mismo. Inténtalo más tarde.",
+    "fr": "Zrzur est très sollicité en ce moment. Réessaie plus tard.",
+    "ru": "Zrzur сейчас перегружен. Попробуйте позже.",
+    "zh-Hans": "Zrzur 目前繁忙，请稍后再试。"
+  },
+  "Zrzur's live rooms are full right now. Try again later.": {
+    "ar": "غرف البث المباشر في زرزور ممتلئة الآن. حاول مرة أخرى لاحقًا.",
+    "de": "Die Live-Räume von Zrzur sind gerade voll. Versuch es später noch einmal.",
+    "es": "Las salas en directo de Zrzur están llenas ahora mismo. Inténtalo más tarde.",
+    "fr": "Les salons en direct de Zrzur sont pleins en ce moment. Réessaie plus tard.",
+    "ru": "Все эфирные комнаты Zrzur сейчас заняты. Попробуйте позже.",
+    "zh-Hans": "Zrzur 的直播房间目前已满，请稍后再试。"
+  },
+  "Zrzur is showing the voice only right now: too many people are watching.": {
+    "ar": "يعرض زرزور الصوت فقط الآن: عدد المشاهدين كبير جدًا.",
+    "de": "Zrzur zeigt gerade nur den Ton: Es schauen zu viele Leute zu.",
+    "es": "Zrzur solo muestra el audio ahora mismo: hay demasiadas personas mirando.",
+    "fr": "Zrzur ne diffuse que le son pour le moment : trop de personnes regardent.",
+    "ru": "Сейчас Zrzur передаёт только звук: смотрят слишком много людей.",
+    "zh-Hans": "Zrzur 目前只提供声音：观看的人太多了。"
+  }
+}

@@ -9,7 +9,9 @@ export type OwnLink =
   | { kind: "invite"; code: string; path: string }
   | { kind: "bot"; id: string; permissions?: number; path: string }
   /** An event: by its address in the app, or by its share link (`share`) */
-  | { kind: "event"; server?: string; id?: string; share?: string; path: string };
+  | { kind: "event"; server?: string; id?: string; share?: string; path: string }
+  /** A gift link (Zrzur 26.5): `/gift/{code}` on the app */
+  | { kind: "gift"; code: string; path: string };
 
 export type OwnLinkOptions = {
   /** Short invite origin besides zrzur.cc (web: VITE_INVITE_ORIGIN) */
@@ -20,6 +22,8 @@ export type OwnLinkOptions = {
 
 const SHORT_ORIGIN = "https://zrzur.cc";
 const APP_ORIGINS = ["https://app.zrzur.com", "https://beta.zrzur.com"];
+/** A gift code: 16 letters without 0/O/1/I/l (as the server makes them) */
+export const RE_GIFT_CODE = /^[2-9A-HJKMNP-Za-hjkmnp-z]{16}$/;
 const RE_BOT_ID = /^[0-9A-HJKMNP-TV-Z]{26}$/;
 const RE_CODE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i;
 
@@ -40,6 +44,7 @@ const APP_PAGES = new Set([
   "developers",
   "discover",
   "friends",
+  "gift",
   "home",
   "i",
   "invite",
@@ -156,8 +161,17 @@ export function parseOwnLink(href: string, options: OwnLinkOptions = {}): OwnLin
   if (rest.length !== 2) return null;
   if (rest[0] === "e") return eventShareLink(rest[1]);
   if (rest[0] === "invite") return inviteLink(rest[1]);
+  if (rest[0] === "gift" && !trailingSlash && RE_GIFT_CODE.test(rest[1])) return { kind: "gift", code: rest[1], path: `/gift/${rest[1]}` };
   if (rest[0] === "bot" || rest[0] === "b") return botLink(rest[1], url.searchParams);
   return null;
+}
+
+/** The gift a message points at when it is nothing but one gift link (web: its card) */
+export function loneGiftLink(content: string | null | undefined, options: OwnLinkOptions = {}): Extract<OwnLink, { kind: "gift" }> | undefined {
+  const text = content?.trim();
+  if (!text || /\s/.test(text)) return undefined;
+  const own = parseOwnLink(text, options);
+  return own?.kind === "gift" ? own : undefined;
 }
 
 /**

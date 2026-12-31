@@ -21,6 +21,7 @@ import { gridColumns, tileOrder } from "../logic";
 import { voiceRuntime } from "../native";
 import { useStore } from "../store";
 import { radius } from "@/theme/tokens";
+import { TileReaction, useWatching, Watchers } from "./LiveParts";
 
 /** Tile sizes: the phone layout below 600 px, an even grid on a tablet */
 function tileBoxes(count: number, width: number): TileBox[] {
@@ -65,6 +66,7 @@ export function ParticipantGrid({ selfId, onOpen }: { selfId: string | undefined
       accessibilityRole="button"
       accessibilityState={{ selected: hideOthers }}
       onPress={() => setHideOthers((on) => !on)}
+      hitSlop={{ top: 4, bottom: 4 }}
       style={({ pressed }) => ({ alignSelf: "center", flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36, paddingHorizontal: 14, marginBottom: 6, borderRadius: radius.full, backgroundColor: pressed ? palette.navHover : palette.overlayScrim })}
     >
       <Icon name={hideOthers ? "users" : "video-camera"} size="md" color={palette.onOverlay} />
@@ -130,6 +132,7 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
   const VideoView = runtime?.rn.VideoView;
   const source = tile.screen ? "screen" : tile.camera ? "camera" : undefined;
   const track = source ? call.videoTrack(tile.id, source) : undefined;
+  useWatching(tile.id, tile.screen && !tile.local && !!VideoView && !!track);
   // web: the avatar is 30 % of the tile's height, 48 to 112 px
   const avatar = compact ? Math.round(Math.max(36, box.height * 0.42)) : Math.round(Math.min(112, Math.max(48, box.height * 0.3)));
   const pressable = !!onOpen && !tile.local;
@@ -183,12 +186,14 @@ const ParticipantTile = memo(function ParticipantTile({ tile, box, connecting, o
             {tile.micMuted ? <Icon name="microphone-slash" size="md" color={palette.onOverlay} /> : null}
             {tile.camera ? <Icon name="video-camera" size="md" color={palette.onOverlay} /> : null}
             {tile.screen ? <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} /> : null}
+            {tile.screen ? <Watchers sharer={tile.id} /> : null}
           </View>
         </View>
+        <TileReaction id={tile.id} height={box.height} />
       </PressScale>
       {tile.local && tile.camera && !compact ? (
         <View style={{ position: "absolute", end: 6, bottom: 6 }}>
-          <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" shape="round" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
+          <IconButton testID="voice-flip-camera" icon="arrows-clockwise" tone="overlay" label={t`Flip camera`} onPress={() => void call.flipCamera()} />
         </View>
       ) : null}
     </View>

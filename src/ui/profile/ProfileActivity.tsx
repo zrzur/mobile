@@ -38,9 +38,10 @@ function useNow() {
 export function useActivities(user: User): Activity[] {
   const client = useClient();
   useEffect(() => attachActivities(client), [client]);
-  useSyncExternalStore(activityStore.subscribe, activityStore.version, activityStore.version);
+  // the version in the expression: the React Compiler would keep an old list keyed on the id alone
+  const version = useSyncExternalStore(activityStore.subscribe, activityStore.version, activityStore.version);
   const seen = useFields(user, (u) => ({ visible: u.relationship === "User" || u.self || (!!u.online && u.status?.presence !== "Invisible") }));
-  return seen?.visible ? shownActivities(activityStore.get(user.id)) : [];
+  return seen?.visible && version >= 0 ? shownActivities(activityStore.get(user.id)) : [];
 }
 
 function useActivityKind() {

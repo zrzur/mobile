@@ -4,8 +4,8 @@ import { Pressable, type StyleProp, TextInput, type TextInputInstance, type Text
 
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
-import { fontFamily } from "@/theme/fonts";
-import { RADIUS } from "@/theme/palette";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
+
 import { useTheme } from "@/theme/ThemeProvider";
 
 import { Icon, type IconName } from "../Icon";
@@ -18,6 +18,9 @@ import { useReduceMotion } from "../kit/motion";
 import { AText } from "../kit/Text";
 import { radius } from "@/theme/tokens";
 import { NoteBox } from "../kit/States";
+
+/** the desktop field frame: clamp(h·0.32, 6, 16), 14 px at 44 px */
+const FIELD_RADIUS = radius.lg;
 
 
 /** h1 22/30 bold, optional subtitle 15/24 */
@@ -211,7 +214,7 @@ export const TextField = forwardRef<
   return (
     <View style={[{ gap: 8 }, containerStyle]}>
       {hideLabel ? null : (
-        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2}>
+        <AText variant="smallLoose" weight="semibold" color={focused ? palette.fg : palette.fg2} style={{ paddingHorizontal: 2 }}>
           {label}
         </AText>
       )}
@@ -222,11 +225,12 @@ export const TextField = forwardRef<
           flexDirection: "row",
           alignItems: multiline ? "flex-start" : "center",
           gap: 10,
-          borderRadius: RADIUS,
-          backgroundColor: palette.field,
+          borderRadius: FIELD_RADIUS,
+          backgroundColor: palette.input,
         }}
       >
         <TextInput
+          disableFullscreenUI
           ref={setRef}
           accessibilityLabel={label}
           aria-invalid={!!error || !!invalid}
@@ -265,10 +269,11 @@ export const TextField = forwardRef<
               flex: 1,
               minWidth: 0,
               minHeight: FIELD_HEIGHT,
-              paddingVertical: 12,
+              // the Arabic face needs a taller line; the padding shrinks so the field stays 44 and the text centred
+              paddingVertical: (FIELD_HEIGHT - lineHeightFor(i18n.locale, 20, 16)) / 2,
               paddingHorizontal: 0,
               fontSize: 16,
-              lineHeight: 20,
+              lineHeight: lineHeightFor(i18n.locale, 20, 16),
               color: palette.fg,
               fontFamily: fontFamily(i18n.locale),
               // empty: the placeholder follows the language (the full stop stays at the end in Arabic); typed: the text's own direction
@@ -292,7 +297,7 @@ export const TextField = forwardRef<
             bottom: 0,
             start: 0,
             end: 0,
-            borderRadius: RADIUS,
+            borderRadius: FIELD_RADIUS,
             borderWidth: 1,
             borderColor: border,
             // the web's 1 px focus shadow: a second ring drawn outside

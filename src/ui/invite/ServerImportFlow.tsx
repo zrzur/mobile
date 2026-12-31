@@ -354,7 +354,8 @@ export function ServerImportFlow() {
           </AText>
         ) : null}
       </KeyboardScrollView>
-      <KeyboardFooter style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, paddingHorizontal: 16, paddingBottom: insets.bottom ? 0 : 12, borderTopWidth: 1, borderTopColor: palette.borderSubtle, backgroundColor: palette.frame }}>
+      {/* the page's SafeAreaView already ends above the navigation bar (inset): the footer adds only its 12 px */}
+      <KeyboardFooter inset={insets.bottom} style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: palette.borderSubtle, backgroundColor: palette.frame }}>
         {stage === "preview" && !busy ? <BackButton onPress={() => setStage("link")} /> : null}
         {stage === "link" ? (
           <AuthButton testID="import-read" status={busy ? "submitting" : "ready"} onPress={() => void read()}>

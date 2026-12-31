@@ -4,11 +4,71 @@ All notable changes to Zrzur Mobile are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts out.
+
+### Added
+
+- Everything the desktop app has a screen for is on the phone: Discover, Designs, copying a server's setup, your data export, and the server builders (lobby, welcome questions, tickets, insights, audit log, apps, emoji, soundboard, safety filters).
+- Calls: a room's status line (under its name, in the channel list, and "Set room status" in the call and the channel's menu), reactions over people's tiles, and who is watching a shared screen. A server that does not know them leaves them out.
+- Stickers: send them from the emoji panel, see them in chat, and manage a server's stickers (the "Manage stickers" permission). Up to ten attachments per message, as the server allows.
+- Silent messages (no notification) and scheduled messages, with a list of the ones waiting to be sent.
+- Pinned chats and channels at the top of their list.
+- Server tags: wear a server's tag next to your name, and see the tags others wear.
+- Spam folders: message requests the server marks as spam wait in their own "Spam requests" group, and spam friend requests sit behind "Show spam requests" on the Pending tab. Neither counts in the badges.
+- Connections to Spotify, Xbox, PlayStation and Bluesky (Bluesky with a code you put in your profile), and on profiles.
+- Linked roles: in a role's settings, the service a member must link to take it; in Change identity on a server, Take and Drop for the server's linked roles.
+- Gift links: a gift link sent alone in a message shows the gift (what it gives, from whom, the note) with Redeem; opening one goes to its own page.
+- "Keep my account" when you sign in to an account you asked to delete: it shows the date and cancels the deletion, through the two-step code too.
+- Discovery: "Show the server's page in search engines", off by default.
+
+### Changed
+
+- Calls sound better: 64 kbps, or more by the server's level, always sending (the first sound of a word is no longer cut), with redundant packets against loss. Music mode sends at 128 kbps without any voice processing, as it says.
+- A dropped call tries to come back for ten minutes, with growing pauses, also when the room closed without warning.
+- The output volume and a person's volume really go up to 300 %.
+- The desktop app's icons: solid ones in calls, a house with a door, bars for Insights and polls, a waving hand for the lobby, a trophy for tournaments, a feather for Feathers, and the Zrzur mark for bots. Every call button has one shape and size.
+- Colours as on the desktop: boxes take its card colour, light pages are white. Icons no longer sit on discs or tiles, and Designs and Discover lost their glow.
+- A failed action (pin, unpin, react, remove reactions, add a friend, unblock) says why in the same short note everywhere.
+- Profile notes are kept with your account, the same on every device; a note from this phone moves to the account once. A server without notes keeps it on the phone.
+- An end-to-end encrypted chat says "Encrypted message" (in the chat and in the list) instead of showing nothing. Phones can't read or write them yet.
+- Server channels no longer show "started a call" lines.
+
+### Fixed
+
+- Push to talk: the microphone could open by itself after undeafening, when the talk button had been let go while deafened, and the mute buttons outside the call bar opened it. Now only holding the talk button does. If the voice settings can't be read, a call starts muted.
+- Message requests did not show up, and some counts and switches (server tags, saved messages, profile activity, events) did not update until the screen was opened again.
+- The conversation list kept an empty second line after signing out and in again, or when the newest message was a call line.
+- Gift and other errors say what happened (a used gift link, all Wings given, an action that can't be done right now) instead of a general error.
+
 ### Changed
 
 - The repository's front page is shorter and its README says what is where: how to contribute and the security policy are in `.github/`, the publication policy and the licence of the Expo template in `docs/`.
 
+### Removed
+
+- The input volume and input sensitivity settings: they never changed anything on a phone.
+
 ## [26.4.0] - 2026-12-09
+### Added
+
+- Applications (when the server turns them on): members apply to a server's forms (staff, a team, verification) from the server menu or a panel's Apply button, and follow their own applications. Reviewers see the waiting applications oldest first, filter by form and status, vote and leave private notes (Level 3), and accept or refuse with a reason; accepting gives the form's roles. People with Manage server make and edit forms (short and long answers, one or several choices, a check box) with a preview of what applicants see, set who may apply, the wait after a refusal and how many may wait, and post the panel in a channel with their own button words. Server settings has an Applications section (on/off, reviewer roles, log channel).
+- Server limits come from the server's level: where a Level 3 server allows more, the screen says so, and what is past the limit stays saved and paused.
+### Added
+
+- Teams (proposal 0008): a team's tag shows before a person's name in chats, member lists and the profile, and reads left to right inside Arabic. A team's page has its logo, name, tag, region, members with their roles, record and trophies, with Join or Decline for an invite, Apply (with the team's questions), Withdraw, Team chat, Leave and Report team. My teams lists invites, your teams and the applications you sent; Create a team takes the name, tag, description, games, region and languages. Profiles list a person's teams and Discover has a Teams tab ("Recruiting now", by game, region and language).
+- Teams: leaders manage their team on the phone too. Manage team changes roles (co-captain, member), hands over the captaincy and removes members (both ask twice), invites people with an optional message, lists and cancels sent invites, and accepts or refuses applications with an optional reason. Edit team changes the name, tag, description, games, region, languages, logo, recruiting (open, note, questions) and, with Feather, the banner, the tag colour and up to three questions. The captain disbands a team by typing its name. "Show tag" moved to the profile settings, as on the web. Teams are hidden when the server turns them off (`features.teams`), and trophies show the tournament and server names.
+- Teams: a logo larger than the team's limit (`team_logo_size`, 1 MB without Feather) is refused before it uploads, with the limit named and the Feather hint; the server's `TeamLogoTooLarge` says the same.
+### Added
+
+- Tournaments, in servers that turn them on (Server settings → Tournaments). See a server's tournaments by upcoming, live and finished. Register alone or as a team's captain, invite players, check in with a countdown, and see your next match. Follow the live bracket (single and double elimination, round robin, groups then knockout) and the league tables. Match pages have "We're here", score reports with a screenshot, disputes and referee decisions. Organisers and referees can approve entries, disqualify with a reason, set the seeding and read the log, and the editor has every option. Limits come from the server's level, and options above it carry a "Level 3" lock.
+- Features communities asked for: registration questions and "I accept the rules", a map veto on the match page, agreed times for league and group matches, Add to my calendar, the most valuable player vote after the final, team substitutes, and Run again for organisers.
+- Live commentary: in a commentary room one or two commentators talk and everyone else listens. Joining to listen never asks for the microphone, and a full room says "Room full".
+- Server cost limits (proposal 0007): a commentator's shared screen is capped at the quality the voice join answers (`screen_quality`: 720p at 30 fps, or 1080p at 60 fps on Level 3). The commentary card shows the time on air and, on a server with a daily limit (3 hours per server per day, UTC), the time left today from the server's `closes_at`, a notice with the Level 3 hint ten minutes before the close (also from `TournamentCommentaryClosing`) and, after it, that today's broadcast time is used up, with Open again for organisers, referees and commentators (its `daily_limit` and `instance_busy` refusals have their sentences). When every live room of Zrzur is in use, a listener is told so, with no Level 3 hint. A listener the room sends no video (`video: false`, too many watching) subscribes to sound only and is told so; a commentator's screen encoding is capped at the join's `screen_max_bitrate`. Listener limits come only from the perks (free 25, Level 3 500 per room); without the route's `top` the full room shows no Level 3 number. A full room names its limit (25 free) and the Level 3 one from the perks. An archived tournament keeps its summary, champion, trophies and final tables (a league's, or one per group), with a line about the history days and the Level 3 hint; the bracket, matches and log are hidden without errors.
+- Tournaments follow the backend more closely: every list is read page by page (a server's tournaments, entries, the log, Discover with its `next` cursor and a profile's tournaments), roles come from the server's answer (Manage server counts as organiser), Finish is gone while a tournament runs (it ends on its own), joining a team accepts the rules, a waitlisted entry can check in, an incomplete team is told apart from one waiting for approval, the MVP vote shows whom you voted for, and the match page shows who is here with the no-show countdown. The log is written in words, the editor keeps the structure of a running tournament fixed, a deleted tournament closes its page with a note, the app fetches what it shows again when it reconnects or comes back, and signing out forgets the tournaments and the servers' levels. Big brackets draw only the rounds on screen, and counts and names read right in every language.
+- Tournament invitations: a captain invites substitutes (they count toward the two and show as invited until they accept with the rules, or decline, also while the tournament runs) and can withdraw any pending invitation; an invited player can decline. A referee can change a decided match while the matches it led to are undecided. A closed commentary room says why (the day's time, Zrzur busy, switched off by an organiser, or the tournament is over), and a finished tournament's room stays live for its last hour. New refusals (`own_match`, `too_many_invites`, `channel_budget`) are said in words.
+- Discover › Tournaments: public tournaments by game, region and status, with today's numbers. Profiles show tournament trophies and the latest tournaments played. Tournament announcements in chat, and their notifications, open the tournament or the match.
+
+## [26.4.0] - 2026-12-06
 
 ### Added
 

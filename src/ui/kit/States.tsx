@@ -13,7 +13,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, I18nManager, Pressable, Text, useWindowDimensions, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -71,7 +71,7 @@ export function NoteBox({
       testID={testID}
       accessibilityRole={alert ? "alert" : undefined}
       accessibilityLiveRegion={alert ? "polite" : undefined}
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.lg, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder }}
     >
       {mark ? (
         <View style={{ marginTop: 2 }}>
@@ -100,7 +100,9 @@ export function NoteBox({
               style={{ minHeight: 44, minWidth: 44, justifyContent: "center", alignSelf: "flex-start" }}
             >
               <AText variant="caption" color={palette.muted}>
-                {(open ? "▾ " : "▸ ") + t`Details`}
+                {/* the marker leads the word and a closed one points along the reading
+                    direction; the RLM keeps it on the right in right-to-left */}
+                {(I18nManager.isRTL ? "\u200F" : "") + (open ? "▾ " : I18nManager.isRTL ? "◂ " : "▸ ") + t`Details`}
               </AText>
             </Pressable>
             {open ? (
@@ -129,7 +131,7 @@ export function Loading({ text, testID }: { text?: string; testID?: string }) {
       testID={testID}
       accessibilityRole="progressbar"
       accessibilityLabel={text ?? t`Loading…`}
-      style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}
+      style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, flexDirection: "row", alignItems: "center", gap: 12 }}
     >
       <View style={{ width: 24, alignItems: "center" }}>
         <ActivityIndicator size="small" color={palette.iconNeutral} />
@@ -149,7 +151,7 @@ export function LoadError({ text, detail, onRetry, testID }: { text: string; det
     <View
       testID={testID}
       accessibilityRole="alert"
-      style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}
+      style={{ minHeight: 52, paddingVertical: 10, paddingHorizontal: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, rowGap: 8 }}
     >
       <View style={{ width: 24, alignItems: "center" }}>
         <Icon name="warning-circle" size="lg" color={palette.danger} />
@@ -195,12 +197,15 @@ export function EmptyState({
   testID?: string;
 }) {
   const { palette } = useTheme();
+  // a phone on its side (compact height): the words and the action, without the picture and the air
+  const short = useWindowDimensions().height < 500;
+  const pad = short ? 16 : 48;
   if (!title) {
     return (
-      <View testID={testID} accessibilityRole={alert ? "alert" : undefined} style={{ paddingVertical: 48, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
-        {art ?? (icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null)}
+      <View testID={testID} accessibilityRole={alert ? "alert" : undefined} style={{ paddingVertical: pad, paddingHorizontal: 24, alignItems: "center", gap: 12 }}>
+        {short ? null : (art ?? (icon ? <Icon name={icon} size="xxl" color={palette.muted} /> : null))}
         {text ? (
-          <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="labelLoose" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {text}
           </AText>
         ) : null}
@@ -209,13 +214,13 @@ export function EmptyState({
     );
   }
   return (
-    <View testID={testID} accessibilityRole={alert ? "alert" : "text"} style={{ paddingVertical: 48, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
-      {art ?? (icon ? <Icon name={icon} size="art" color={palette.iconMuted} /> : null)}
-      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, textAlign: "center" }}>
+    <View testID={testID} accessibilityRole={alert ? "alert" : "text"} style={{ paddingVertical: pad, paddingHorizontal: 32, alignItems: "center", gap: 8 }}>
+      {short ? null : (art ?? (icon ? <Icon name={icon} size="art" color={palette.iconMuted} /> : null))}
+      <AText variant="subheadingTight" weight="semibold" color={palette.fg} style={{ marginTop: 4, alignSelf: "stretch", textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText variant="labelLoose" color={palette.muted} style={{ textAlign: "center" }}>
+        <AText variant="labelLoose" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {text}
         </AText>
       ) : null}

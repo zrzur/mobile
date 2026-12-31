@@ -114,10 +114,7 @@ export function formatPattern(pattern: string, date: Date): string {
 
 export const VOICE_KEY = "zrzur.prefs.voice";
 export const VOICE_DEFAULTS = {
-  inputVolume: 1,
   outputVolume: 1,
-  autoSensitivity: true,
-  threshold: -50,
   highQuality: false,
   noiseSuppression: true,
   echoCancellation: true,

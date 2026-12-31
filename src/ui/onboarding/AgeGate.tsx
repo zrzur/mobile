@@ -116,14 +116,14 @@ export function AgeGate({ channelId, children }: { channelId: string; children: 
   return (
     <ScrollView testID="age-gate" contentContainerStyle={{ flexGrow: 1, alignItems: "center", justifyContent: "center", padding: 24, gap: 16 }}>
       <Icon name="warning" size="artLarge" color={palette.warningText} />
-      <AText variant="heading" weight="bold" color={palette.header} style={{ textAlign: "center" }} accessibilityRole="header">
+      <AText variant="heading" weight="bold" color={palette.header} style={{ alignSelf: "stretch", textAlign: "center" }} accessibilityRole="header">
         {f?.name ?? ""}
       </AText>
-      <AText variant="bodyLarge" color={palette.fg} style={{ textAlign: "center" }}>
+      <AText variant="bodyLarge" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
         {text}
       </AText>
       {state === "notice" ? (
-        <AText variant="small" color={palette.fg2} style={{ textAlign: "center" }}>
+        <AText variant="small" color={palette.fg2} style={{ alignSelf: "stretch", textAlign: "center" }}>
           {t`It is open to you because you stated that you are 18 or over. Zrzur does not verify ages.`}
         </AText>
       ) : null}

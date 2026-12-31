@@ -13,9 +13,11 @@ import { VoiceMicTest } from "./VoiceMicTest";
 /**
  * Voice & Video (web: VoiceSettings), the parts that make sense on a phone,
  * kept on this device like the web `voice` store. Left out (spec §15):
- * device pickers, push to talk and its key, game keys, screen share options,
+ * device pickers, the push to talk key, game keys, screen share options,
  * the live input meter (needs microphone access while the page is open) and
- * the AI noise filters. The microphone test records and plays back a take;
+ * the AI noise filters. Input volume and input sensitivity are left out too:
+ * a phone's call sends the microphone as the system gives it, so neither did
+ * anything here; stereo music for the same reason. The microphone test records and plays back a take;
  * the camera test shows the front camera at the size a call sends.
  */
 export function VoicePage() {
@@ -30,10 +32,7 @@ export function VoicePage() {
     <SettingsPage title={video ? t`Voice & Video` : t`Voice`} testID="user-voice">
       <SettingsSection title={t`Volume`}>
         <RowGroup>
-          <StackRow first icon="microphone" title={t`Input volume`}>
-            <Slider label={t`Input volume`} value={voice.inputVolume} min={0} max={3} step={0.1} valueText={percent(voice.inputVolume)} disabled={!ready} onChange={(inputVolume) => setVoice({ inputVolume })} testID="voice-input-volume" />
-          </StackRow>
-          <StackRow icon="speaker-high" title={t`Output volume`}>
+          <StackRow first icon="speaker-high" title={t`Output volume`}>
             <Slider label={t`Output volume`} value={voice.outputVolume} min={0} max={3} step={0.1} valueText={percent(voice.outputVolume)} disabled={!ready} onChange={(outputVolume) => setVoice({ outputVolume })} testID="voice-output-volume" />
           </StackRow>
         </RowGroup>
@@ -51,31 +50,6 @@ export function VoicePage() {
           onChange={(mode) => setVoice({ pushToTalk: mode === "ptt" })}
         />
       </SettingsSection>
-      <SettingsSection title={t`Input sensitivity`} description={t`Below the threshold, others hear silence.`}>
-        <RowGroup>
-          <ControlRow
-            first
-            icon="sparkle"
-            title={t`Automatic`}
-            control={<Toggle label={t`Automatic`} value={voice.autoSensitivity} disabled={!ready} onChange={(autoSensitivity) => setVoice({ autoSensitivity })} testID="voice-auto-sensitivity" />}
-          />
-          {voice.autoSensitivity ? null : (
-            <StackRow icon="waveform" title={t`Threshold`}>
-              <Slider
-                label={t`Input sensitivity threshold`}
-                value={voice.threshold}
-                min={-80}
-                max={0}
-                step={1}
-                valueText={t`${voice.threshold} dB`}
-                onChange={(threshold) => setVoice({ threshold })}
-                testID="voice-threshold"
-              />
-            </StackRow>
-          )}
-        </RowGroup>
-      </SettingsSection>
-
       <SettingsSection title={t`Voice processing`}>
         <RowGroup>
           <ControlRow
@@ -101,7 +75,7 @@ export function VoicePage() {
           <ControlRow
             icon="music-note"
             title={t`Music mode`}
-            description={t`For music and instruments: stereo at 128 kbps, without voice processing.`}
+            description={t`For music and instruments: 128 kbps, without voice processing.`}
             control={<Toggle label={t`Music mode`} value={voice.highQuality} disabled={!ready} onChange={(highQuality) => setVoice({ highQuality })} testID="voice-high-quality" />}
           />
         </RowGroup>

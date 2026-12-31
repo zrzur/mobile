@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
@@ -8,7 +9,7 @@ import Animated, { Easing, FadeIn, FadeOut, Keyframe } from "react-native-reanim
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ChatToast } from "@/chat/ChatOverlays";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { DeleteRecentSheet } from "@/chat/DeleteRecentSheet";
@@ -23,7 +24,7 @@ import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
 import { afterSheet, MessageSheet } from "@/chat/MessageSheet";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RemindSheet } from "@/chat/RemindSheet";
 import { RichComposer } from "@/chat/RichComposer";
 import { BotStartBar, BotStopped, useBotStopped } from "@/ui/botdm/BotStart";
@@ -50,6 +51,8 @@ import { EmojiPicker, entryReaction } from "@/ui/emoji/EmojiPicker";
 import { Icon } from "@/ui/Icon";
 import { Button, Divider, IconButton } from "@/ui/kit";
 import { AgeGate } from "@/ui/onboarding/AgeGate";
+import { EncryptedChatNote } from "@/chat/EncryptedLine";
+import { useEncryptedChat } from "@/chat/encryptedChats";
 import { RulesGate, useMustAcceptRules } from "@/ui/onboarding/RulesGate";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { ChannelHeaderActions } from "@/ui/threads/ChannelHeaderActions";
@@ -201,6 +204,8 @@ export default function ChannelScreen() {
     type: c.type,
     name: c.type === "DirectMessage" ? (c.recipient?.displayName ?? c.recipient?.username ?? "") : c.type === "SavedMessages" ? "" : c.name,
     icon: channelIcon(c),
+    // a voice room's own chat: its speaker, not a "#"
+    voice: !!c.isVoice,
     presence: c.recipient?.presence,
     canSend: c.type === "SavedMessages" || c.type === "DirectMessage" || c.type === "Group" || c.havePermission("SendMessage"),
     canManage: c.type === "SavedMessages" || c.havePermission("ManageMessages"),
@@ -256,7 +261,7 @@ export default function ChannelScreen() {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,
@@ -359,6 +364,8 @@ export default function ChannelScreen() {
   }, [atEnd, present]);
 
   const canSend = !!head?.canSend;
+  // end-to-end encrypted (26.5): the phone can neither read nor write there yet
+  const encrypted = useEncryptedChat(id);
   const canReact = !!head?.canReact;
   const mustAcceptRules = useMustAcceptRules(head?.serverId || undefined);
   const callable = head?.type === "DirectMessage" || head?.type === "Group";
@@ -381,7 +388,8 @@ export default function ChannelScreen() {
   const mentionsAll = useMentionsBadge();
   const mentionsHere = useFields(channel, (c) => c.mentions?.size ?? 0) ?? 0;
   const mentionsElsewhere = Math.max(0, mentionsAll - mentionsHere);
-  const placeholder = head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
+  // a small phone: the short word, the long one wrapped to two lines and made the box twice as tall (German, Russian)
+  const placeholder = screen.width < 380 ? t`Message` : head?.type === "SavedMessages" ? t`Save to your notes` : t`Message ${head ? head.name : ""}`;
   const unseen = away ? countNewer(ids, seen) : 0;
   const selecting = !!selection;
   // the "New messages" strip over the top of the list (not while jump-to-present shows)
@@ -427,15 +435,17 @@ export default function ChannelScreen() {
             >
               {/* web HeaderIcon: a phone shows the back arrow alone, no type glyph before the name; wider layouts keep it */}
               {head && head.type === "TextChannel" && layoutKind !== "phone" ? <Icon name={head.icon} size="menu" color={palette.iconMuted} /> : null}
-              {layoutKind === "phone" && head?.type === "DirectMessage" ? (
+              {/* a small phone leaves the name its room: no picture (it cut the name to "sara…") */}
+              {layoutKind === "phone" && head?.type === "DirectMessage" && screen.width >= 360 ? (
                 <Avatar url={head.avatar} name={title} size={32} presence={(head.presence ?? "Invisible") as never} ring={palette.frame} />
               ) : null}
               {layoutKind === "phone" ? (
                 // a phone (Discord's phone app): the name and a chevron (the details are a tap away), the topic or server under it
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
+                    {head?.voice ? <View style={{ marginEnd: 4 }}><Icon name={head.icon} size="sm" color={palette.iconMuted} /></View> : null}
                     <AText autoDir variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flexShrink: 1 }} testID="chat-title">
-                      {head?.type === "TextChannel" ? `# ${title}` : title}
+                      {head?.type === "TextChannel" && !head.voice ? `# ${title}` : title}
                     </AText>
                     <Icon name="caret-right" size="sm" color={palette.iconMuted} />
                   </View>
@@ -603,7 +613,8 @@ export default function ChannelScreen() {
                       // web ConversationStart: margin 32 16 24 (the list pads 12), gap 4, no title for your notes
                       <View style={{ marginTop: 32, marginBottom: 24, marginHorizontal: 4, gap: 4 }}>
                         {head?.type === "SavedMessages" ? null : (
-                          <AText autoDir variant="title" weight="bold" color={palette.header}>
+                          // a heading keeps the interface's side (with the Arabic line under it); its letters keep their own direction
+                          <AText autoDir autoAlign={false} variant="title" weight="bold" color={palette.header}>
                             {title}
                           </AText>
                         )}
@@ -668,7 +679,6 @@ export default function ChannelScreen() {
                 <JumpToPresent unseen={unseen} onPress={() => void toPresent()} />
               </Animated.View>
             ) : null}
-            <ChatToast />
           </View>
           </VisibleRowsProvider>
 
@@ -694,6 +704,8 @@ export default function ChannelScreen() {
                 <RulesGate serverId={head.serverId} />
               ) : channel && botStopped ? (
                 <BotStopped channel={channel} />
+              ) : channel && encrypted ? (
+                <EncryptedChatNote />
               ) : channel ? (
                 <RichComposer
                   key={mode?.kind === "edit" ? `edit-${mode.message.id}` : `compose-${id}`}
@@ -704,6 +716,7 @@ export default function ChannelScreen() {
                   onEditLast={editLast}
                   pin={pin}
                   onToggleMention={() => setMode((m) => (m?.kind === "reply" ? { ...m, mention: !m.mention } : m))}
+                  onToast={showToast}
                   onSent={() => {
                     markStarted(id);
                     setLastRead({ known: true });
@@ -744,7 +757,7 @@ export default function ChannelScreen() {
           onPick={(entry) => {
             const target = reactTo;
             setReactTo(null);
-            if (target) void target.react(entryReaction(entry));
+            if (target) settleReaction(target.react(entryReaction(entry)));
           }}
         />
         {remind ? <RemindSheet message={remind} onClose={() => setRemind(null)} onToast={showToast} /> : null}

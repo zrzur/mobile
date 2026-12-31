@@ -67,28 +67,14 @@ export function ChannelSettings({ channel }: { channel: Channel }) {
         sub={isGroup ? t`Group` : data.voice ? t`Voice channel settings` : t`Channel settings`}
       />
 
-      <ListCategory title={t`General`}>
+      {/* the pages and Delete in one box, as the user settings list ends with Log out in its last card */}
+      <ListCategory>
         <ListRow first testID="channel-settings-overview" icon="info" title={t`Overview`} selected={lit("overview")} onPress={() => open("overview")} />
         {data.forum && data.manageChannel ? <ListRow testID="channel-settings-tags" icon="bookmark-simple" title={t`Tags`} selected={lit("tags")} onPress={() => open("tags")} /> : null}
+        {showPermissions ? <ListRow testID="channel-settings-permissions" icon="shield-check" title={t`Permissions`} selected={lit("permissions")} onPress={() => open("permissions")} /> : null}
+        {showWebhooks ? <ListRow testID="channel-settings-webhooks" icon="webhooks-logo" title={t`Webhooks`} selected={lit("webhooks")} onPress={() => open("webhooks")} /> : null}
+        {showDelete ? <ListRow danger testID="channel-settings-delete" icon="trash" title={t`Delete channel`} onPress={() => setDeleting(true)} /> : null}
       </ListCategory>
-
-      {showPermissions ? (
-        <ListCategory title={t`User management`}>
-          <ListRow first testID="channel-settings-permissions" icon="shield-check" title={t`Permissions`} selected={lit("permissions")} onPress={() => open("permissions")} />
-        </ListCategory>
-      ) : null}
-
-      {showWebhooks ? (
-        <ListCategory title={t`Integrations`}>
-          <ListRow first testID="channel-settings-webhooks" icon="webhooks-logo" title={t`Webhooks`} selected={lit("webhooks")} onPress={() => open("webhooks")} />
-        </ListCategory>
-      ) : null}
-
-      {showDelete ? (
-        <ListCategory>
-          <ListRow first danger testID="channel-settings-delete" icon="trash" title={t`Delete channel`} onPress={() => setDeleting(true)} />
-        </ListCategory>
-      ) : null}
     </ListScreen>
   ) : null;
   useSideMenuSlot(wide ? list : null, { cover: true });

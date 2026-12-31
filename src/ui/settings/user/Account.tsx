@@ -3,7 +3,7 @@ import type { MFA, MFATicket, User } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import QRCode from "react-native-qrcode-svg";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import { Linking, Text, View } from "react-native";
 
 import { Pill } from "@/ui/kit/Pill";
@@ -39,6 +39,7 @@ import { DialogSheet, useMfaTicket } from "../MfaFlow";
 import { InlineError, SettingsPage, SettingsSection, Toggle } from "../parts";
 import { setLocalPrefs, useLocalPrefs } from "./localPrefs";
 import { copyToClipboard } from "@/ui/kit/share";
+import { showToast } from "@/ui/kit/toast";
 import { radius } from "@/theme/tokens";
 import { ListRow } from "@/ui/kit/ListRow";
 
@@ -126,6 +127,7 @@ export function AccountRow({
       description={description}
       danger={danger}
       wrap
+      stackNarrow
       end={controls ? <View style={{ flexDirection: "row", gap: 8, alignItems: "center", marginStart: "auto" }}>{controls}</View> : undefined}
       chevron={!!onPress}
       onPress={onPress}
@@ -139,41 +141,6 @@ export function AccountRow({
 function StatusPill({ state }: { state: "loading" | "on" | "off" }) {
   const { t } = useLingui();
   return <Pill label={state === "loading" ? t`Checking…` : state === "on" ? t`Enabled` : t`Not set up`} tone={state === "on" ? "success" : "neutral"} dot={state !== "loading"} />;
-}
-
-/** Short note at the bottom (web snackbar / toast) */
-function Toast({ text }: { text: string | null }) {
-  const { palette } = useTheme();
-  if (!text) return null;
-  return (
-    <View
-      testID="account-toast"
-      accessibilityRole="alert"
-      accessibilityLiveRegion="polite"
-      pointerEvents="none"
-      style={{
-        position: "absolute",
-        start: 16,
-        end: 16,
-        bottom: 16,
-        borderRadius: radius.md,
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        backgroundColor: palette.floating,
-        borderWidth: 1,
-        borderColor: palette.popoverBorder,
-        shadowColor: palette.shadow,
-        shadowOpacity: 0.45,
-        shadowRadius: 16,
-        shadowOffset: { width: 0, height: 12 },
-        elevation: 12,
-      }}
-    >
-      <AText variant="label" weight="medium" color={palette.fg}>
-        {text}
-      </AText>
-    </View>
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -191,14 +158,7 @@ export function AccountPage() {
   const user = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
 
   const [open, setOpen] = useState<Open>(null);
-  const [toast, setToast] = useState<string | null>(null);
-  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const say = useCallback((text: string) => {
-    setToast(text);
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 3200);
-  }, []);
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
+  const say = showToast;
 
   // MFA status (GET /auth/mfa/), reloaded after each change
   const [mfa, setMfa] = useState<MfaState | null>(null);
@@ -283,10 +243,10 @@ export function AccountPage() {
   if (!user) return null;
 
   return (
-    <SettingsPage title={t`My account`} testID="settings-account" footer={<Toast text={toast} />}>
+    <SettingsPage title={t`My account`} testID="settings-account">
       <UserSummary user={user} />
       <ChangeRequests />
-      <AccountInformation user={user} onOpen={setOpen} onSaved={() => say(t`Saved`)} />
+      <AccountInformation user={user} onOpen={setOpen} onSaved={() => say(t`Saved`, "success")} />
       <StreamerSection />
       <SettingsSection title={t`Security`} description={t`Two-factor authentication protects your account even if your password leaks.`}>
         <RowGroup>
@@ -333,7 +293,7 @@ export function AccountPage() {
 
       <UsernameDialog user={user} visible={open === "username"} onClose={() => setOpen(null)} />
       <EmailDialog visible={open === "email"} setVisible={(v) => setOpen(v ? "email" : null)} request={request} />
-      <PasswordDialog visible={open === "password"} onClose={() => setOpen(null)} onDone={() => say(t`Password changed successfully.`)} />
+      <PasswordDialog visible={open === "password"} onClose={() => setOpen(null)} onDone={() => say(t`Password changed successfully.`, "success")} />
       <TotpDialog
         visible={open === "totp"}
         setup={totp}
@@ -620,7 +580,7 @@ function AccountInformation({ user, onOpen, onSaved }: { user: User; onOpen: (op
           icon="envelope"
           title={t`Email`}
           description={
-            <AText variant="small" color={palette.muted} testID="account-email" selectable={!!email && !streamer}>
+            <AText variant="small" color={palette.muted} testID="account-email" selectable={!!email && !streamer} numberOfLines={1} ellipsizeMode="middle">
               {shownEmail}
             </AText>
           }

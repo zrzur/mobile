@@ -27,9 +27,14 @@ import { openProfile, ProfileSheetHost } from "@/ui/profile/ProfileSheet";
 import { setProfileOpener } from "@/ui/server/home";
 import { CallOverlay } from "@/voice/ui/CallOverlay";
 import { CallKeepAlive } from "@/voice/keepAlive";
+import { PipController } from "@/voice/pip";
 import { useHasSideMenuSlot } from "@/ui/app/sideMenuSlot";
 import { prefetchLatest } from "@/chat/useHistory";
 import { onChatOpening } from "@/ui/kit/navGuard";
+import { StoreCatchUp } from "@/ui/settings/user/storeIap";
+import { ApplyHost } from "@/ui/applications/ApplyHost";
+import { useApplicationsGateway } from "@/ui/applications/hooks";
+import { useTournamentsGateway } from "@/ui/tournaments/hooks";
 
 /** A chat page asked for: its newest messages start loading while it slides in */
 function useChatHeadStart() {
@@ -55,7 +60,7 @@ function useCurrentServer(): string | undefined {
       // pages whose id is the server
       if (page === "server" || page === "lobby" || page === "server-info" || page === "server-settings" || page === "server-section") return id;
       // pages that name the server in another parameter
-      if (page === "members" || page === "events" || page === "invite" || page === "event") return serverParam;
+      if (page === "members" || page === "events" || page === "invite" || page === "event" || page === "applications" || page === "application" || page === "application-form" || page === "tournaments" || page === "tournament" || page === "tournament-match" || page === "tournament-edit") return serverParam;
       // pages whose id is a channel (threads and forum posts belong to the parent's server)
       if (
         (page === "channel" || page === "channel-details" || page === "channel-pins" || page === "channel-settings" || page === "thread" || page === "forum" || page === "search" || page === "voice") &&
@@ -80,6 +85,10 @@ function Pages() {
   const screenInsets = useSafeAreaInsets();
   const serverId = useCurrentServer();
   useChatHeadStart();
+  // applications: the gateway's application events and the servers' settings (proposal 0011)
+  useApplicationsGateway();
+  // tournaments: the gateway's tournament events and the servers' settings (proposal 0006)
+  useTournamentsGateway();
   // a full page whose own menu fills the list slot is laid out like any other page
   const hasPageMenu = useHasSideMenuSlot();
   const fullPage = useFullPage() && !hasPageMenu;
@@ -97,6 +106,9 @@ function Pages() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: palette.frame },
+        // pages under the one on top stop rendering until they are shown again: a new message or a
+        // presence change no longer redraws every chat and list left in the stack (speed, battery)
+        freezeOnBlur: true,
         ...screenMotion("push", { reduce, wide }),
       }}
       // a modal card is its own native window on iOS: give it its own safe
@@ -155,9 +167,16 @@ function Pages() {
             <WidePaneContext.Provider value={wide}>{stack}</WidePaneContext.Provider>
           </PaneEdges>
         </SafeAreaProvider>
+        {/* a tablet: the connection state over the page pane, not across the divider */}
+        {wide ? <ConnectionPill inPane /> : null}
       </View>
     </SafeAreaView>
   );
+}
+
+/** The connection state over a phone's whole screen (a tablet draws it inside its page pane) */
+function PhoneConnectionPill() {
+  return useWide() ? null : <ConnectionPill />;
 }
 
 /** Signed in: one live SDK client for every screen below */
@@ -181,11 +200,16 @@ export default function AppLayout() {
       {/* Expo Go on Android has no push and throws when it is used (local testing only) */}
       {pushAvailable ? <NotificationsController /> : null}
       <ProfileSheetHost />
+      {/* an application form opened from a panel message's Apply button (proposal 0011) */}
+      <ApplyHost />
       <CallOverlay />
       {/* Android: the call goes on in the background, with its "in a call" notification */}
       <CallKeepAlive />
+      <PipController />
+      {/* App Store / Google Play purchases not reported yet (proposal 0049) */}
+      <StoreCatchUp />
       {/* the connection state, floating over every screen (web phone Titlebar status) */}
-      <ConnectionPill />
+      <PhoneConnectionPill />
       {/* the link warning and the attachment viewer, for every screen */}
       <ChatOverlays />
       {/* team notices, policy changes, due reminders, Save data offer, session watch */}

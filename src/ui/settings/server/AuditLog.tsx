@@ -19,7 +19,7 @@ import { SettingsPage, SettingsSection, SmallButton } from "../parts";
 import { EmptyCard } from "./controls";
 import { LoadError, Loading } from "@/ui/kit/States";
 import { PickerSheet, SelectPill } from "@/ui/kit/Select";
-import { radius } from "@/theme/tokens";
+import { isolate } from "@/ui/kit/bidi";
 
 const PAGE = 50;
 
@@ -80,19 +80,17 @@ function EntryRow({ entry, first, names, users, avatarOf }: { entry: Entry; firs
       accessibilityState={{ expanded: keys.length ? open : undefined, disabled: !keys.length }}
       disabled={!keys.length}
       onPress={() => setOpen(!open)}
-      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
+      style={({ pressed }) => ({ paddingVertical: 12, paddingHorizontal: 16, gap: 8, backgroundColor: pressed && keys.length ? palette.navSelected : "transparent" })}
     >
+      {/* the divider inset 16 like every box of rows */}
+      {!first ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
-        <View style={{ width: 28, height: 28 }}>
-          <Avatar url={avatarOf(actor)} name={names.user(entry.user)} size={28} />
-          <View style={{ position: "absolute", bottom: -4, end: -4, width: 16, height: 16, borderRadius: radius.full, backgroundColor: kindColour(d.kind, palette), alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: palette.field }}>
-            <Icon name={d.icon} size="xxs" color={palette.onAccent} />
-          </View>
-        </View>
+        <Avatar url={avatarOf(actor)} name={names.user(entry.user)} size={28} />
         <View style={{ flex: 1, gap: 2 }}>
           <AText variant="label" color={palette.fg}>
+            {/* the name isolated: a Latin name first no longer turns an Arabic sentence around (Android takes the first strong letter) */}
             <AText variant="label" weight="semibold" color={palette.header}>
-              {names.user(entry.user)}
+              {isolate(names.user(entry.user))}
             </AText>
             {` ${d.text}`}
           </AText>
@@ -102,6 +100,8 @@ function EntryRow({ entry, first, names, users, avatarOf }: { entry: Entry; firs
             </AText>
           ) : null}
         </View>
+        {/* what kind of change, as a coloured line icon beside the time (no disc under it) */}
+        <Icon name={d.icon} size="sm" color={kindColour(d.kind, palette)} />
         <AText variant="caption" color={palette.muted}>
           {clock(time, i18n.locale)}
         </AText>
@@ -232,7 +232,7 @@ export function AuditLogPage({ server }: { server: Server }) {
 
   return (
     <SettingsPage title={t`Audit log`} description={t`Who changed what, and when.`} testID="server-log">
-      <SettingsSection title={t`Audit log`} description={t`Everything that changed in this server, who did it and when.`}>
+      <SettingsSection title="" description={t`Everything that changed in this server, who did it and when.`}>
         <View style={{ gap: 12 }}>
           <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 8, marginVertical: -4 }}>
             {[

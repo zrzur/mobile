@@ -26,11 +26,15 @@ import { CATEGORIES, type DiscoverKind, type DiscoverQuery, type Listing, PAGE_S
 import { type IconName } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Chip, HeaderButton, Icon, SearchField, openExternal, usePullRefresh, useScrollToTop } from "@/ui/kit";
-import { DesignsSky, Glow } from "@/ui/designs/parts";
+import { DesignsSky } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
-import { mix } from "@/theme/presets";
+import { useWide } from "@/ui/app/useWide";
+import { DiscoverTeams } from "@/ui/teams/DiscoverTeams";
+import { useTeamsAvailable } from "@/ui/teams/hooks";
+import { DiscoverTournaments } from "@/ui/tournaments/DiscoverTournaments";
+import { useTournamentsAvailable } from "@/ui/tournaments/hooks";
 
 type Filters = { q?: string; category?: string; tag?: string; sort: "popular" | "new"; all?: boolean };
 type Row =
@@ -94,6 +98,14 @@ export default function Discover() {
   const pane = usePaneWidth();
 
   const [kind, setKind] = useState<DiscoverKind>("servers");
+  // proposal 0008: a third tab, the teams that are recruiting
+  const teamsHere = useTeamsAvailable();
+  // proposal 0006: and the public tournaments (when this node has them)
+  const tournamentsHere = useTournamentsAvailable();
+  const [extraPicked, setExtra] = useState<"teams" | "tournaments" | null>(null);
+  const extra = extraPicked === "teams" && teamsHere ? "teams" : extraPicked === "tournaments" && tournamentsHere ? "tournaments" : null;
+  // a teams or tournaments tab is open: no server grid, topics or search
+  const sideTab = extra !== null;
   const [filters, setFilters] = useState<Filters>({ sort: "popular" });
   const [typed, setTyped] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -216,6 +228,7 @@ export default function Discover() {
   const page = useMemo(() => browsePage({ popular, featured, fresh, topRow }), [popular, featured, fresh, topRow]);
 
   const switchTab = (next: DiscoverKind) => {
+    setExtra(null);
     if (next === kind) return;
     setKind(next);
     setTyped("");
@@ -312,6 +325,8 @@ export default function Discover() {
   const { width: windowWidth } = useWindowDimensions();
   const columns = discoverColumns(windowWidth);
   const gutter = columns > 1 ? 24 : 16;
+  /** a phone of 375 pt or less: the tabs sit closer */
+  const narrow = windowWidth <= 375;
   const heroHeight = columns > 1 ? HERO_HEIGHT_WIDE : HERO_HEIGHT;
   const grid = useMemo(() => inColumns(rows, columns), [rows, columns]);
 
@@ -320,6 +335,7 @@ export default function Discover() {
   // a server of yours not on Discover yet (follows joins, leaves and the setting)
   const unlistedId = useSolid(useCallback(() => client.servers.toList().find((s) => s.ownerId === client.user?.id && !s.discoverable)?.id, [client]));
   const unlisted = unlistedId ? client.servers.get(unlistedId) : undefined;
+  const wide = useWide();
 
   // a wide window: Servers, Bots and the topics in the side panel (web Discover sidebar)
   useSideMenuSlot(
@@ -329,8 +345,12 @@ export default function Discover() {
       groups={[
         {
           rows: [
-            { id: "servers", icon: "users-three", label: t`Servers`, selected: kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
-            { id: "bots", icon: "robot", label: t`Bots`, selected: kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+            { id: "servers", icon: "users-three", label: t`Servers`, selected: !sideTab && kind === "servers", onPress: () => switchTab("servers"), testID: "discover-menu-servers" },
+            { id: "bots", icon: "robot", label: t`Bots`, selected: !sideTab && kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
+            ...(teamsHere ? [{ id: "teams", icon: "users" as IconName, label: t`Teams`, selected: extra === "teams", onPress: () => setExtra("teams"), testID: "discover-menu-teams" }] : []),
+            ...(tournamentsHere
+              ? [{ id: "tournaments", icon: "trophy" as IconName, label: t`Tournaments`, selected: extra === "tournaments", onPress: () => setExtra("tournaments"), testID: "discover-menu-tournaments" }]
+              : []),
           ],
         },
         {
@@ -352,26 +372,37 @@ export default function Discover() {
     { minWidth: FULL_PAGE_MENU_MIN_WIDTH },
   );
 
-  const tabs = [
+  const tabs: { id: DiscoverKind | "teams" | "tournaments"; icon: IconName; label: string }[] = [
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
-  ] as const;
-  const hero = !showResults;
+    ...(teamsHere ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }] : []),
+    ...(tournamentsHere ? [{ id: "tournaments" as const, icon: "trophy" as IconName, label: t`Tournaments` }] : []),
+  ];
+  const hero = !showResults && !sideTab;
 
   // the one bar (Servers and Bots, the search at its end) and, without a
   // search or a filter, the sky of birds with the title on its lower part
   const header = (
     <View testID="discover-top" style={{ marginHorizontal: -gutter, paddingHorizontal: gutter, paddingTop: 8, minHeight: hero ? heroHeight : undefined }}>
       {hero ? (
-        <>
-          <Glow height={heroHeight} />
+        // under the tabs, so no bird crosses their words
+        <View pointerEvents="none" style={{ position: "absolute", top: 56, bottom: 0, start: 0, end: 0, overflow: "hidden" }}>
           <DesignsSky lit={popular.length + featured.length} />
-        </>
+        </View>
       ) : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
-        <View accessibilityRole="tablist" accessibilityLabel={t`Discover`} style={{ flexDirection: "row", alignSelf: "stretch", gap: 4, flex: 1 }}>
+        {/* three tabs do not fit a narrow phone (320–375 pt): the row scrolls, like Friends' filters */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          accessibilityRole="tablist"
+          accessibilityLabel={t`Discover`}
+          testID="discover-tabs"
+          style={{ flex: 1, alignSelf: "stretch" }}
+          contentContainerStyle={{ flexDirection: "row", gap: narrow ? 0 : 4 }}
+        >
           {tabs.map((tab) => {
-            const on = kind === tab.id;
+            const on = tab.id === "teams" || tab.id === "tournaments" ? extra === tab.id : !sideTab && kind === tab.id;
             return (
               <Pressable
                 key={tab.id}
@@ -379,7 +410,7 @@ export default function Discover() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: on }}
                 aria-selected={on}
-                onPress={() => switchTab(tab.id)}
+                onPress={() => (tab.id === "teams" || tab.id === "tournaments" ? setExtra(tab.id) : switchTab(tab.id))}
                 style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 12, flexDirection: "row", alignItems: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
               >
                 <Icon name={tab.icon} size="lg" color={on ? palette.header : palette.muted} />
@@ -387,22 +418,24 @@ export default function Discover() {
                   {tab.label}
                 </AText>
                 {/* the open tab: a short underline in the accent */}
-                <View style={{ position: "absolute", start: 12, end: 12, bottom: 0, height: 3, borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs, backgroundColor: on ? palette.accent : "transparent" }} />
+                <View style={{ position: "absolute", start: narrow ? 8 : 12, end: narrow ? 8 : 12, bottom: 0, height: 3, borderTopLeftRadius: radius.xs, borderTopRightRadius: radius.xs, backgroundColor: on ? palette.accent : "transparent" }} />
               </Pressable>
             );
           })}
-        </View>
-        <HeaderButton
-          icon={searchOpen ? "x" : "magnifying-glass"}
-          label={searchLabel}
-          testID="discover-search-toggle"
-          onPress={() => {
-            if (searchOpen) setTyped("");
-            setSearchOpen((v) => !v);
-          }}
-        />
+        </ScrollView>
+        {sideTab ? null : (
+          <HeaderButton
+            icon={searchOpen ? "x" : "magnifying-glass"}
+            label={searchLabel}
+            testID="discover-search-toggle"
+            onPress={() => {
+              if (searchOpen) setTyped("");
+              setSearchOpen((v) => !v);
+            }}
+          />
+        )}
       </View>
-      {searchOpen ? (
+      {searchOpen && !sideTab ? (
         <View style={{ flexDirection: "row", paddingBottom: 8 }}>
           <SearchField value={typed} onChange={setTyped} placeholder={searchLabel} testID="search-discover" />
         </View>
@@ -491,7 +524,7 @@ export default function Discover() {
     <View style={{ gap: 16, paddingTop: 12 }}>
       {failed ? (
         <View testID="discover-error" style={{ alignItems: "center", gap: 12, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Discover couldn't be loaded right now.`}
           </AText>
           {failed.type !== "Network" ? <ErrorBox message={errorText(i18n, failed)} details={errorDetails(failed)} /> : null}
@@ -501,10 +534,10 @@ export default function Discover() {
 
       {showResults && !waiting && !failed && !shown.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Nothing matches your search.`}
           </AText>
-          <AText variant="label" color={palette.muted} style={{ textAlign: "center" }}>
+          <AText variant="label" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {t`Try another word, tag or category.`}
           </AText>
           <Button variant="tonal" label={t`Clear filters`} onPress={clearAll} testID="discover-clear" />
@@ -524,7 +557,7 @@ export default function Discover() {
 
       {!showResults && !loading && !failed && !popular.length && !featured.length ? (
         <View testID="discover-empty" style={{ alignItems: "center", gap: 8, paddingVertical: 24 }}>
-          <AText variant="body" weight="semibold" color={palette.fg} style={{ textAlign: "center" }}>
+          <AText variant="body" weight="semibold" color={palette.fg} style={{ alignSelf: "stretch", textAlign: "center" }}>
             {kind === "servers" ? t`No servers are listed yet.` : t`No bots are listed yet.`}
           </AText>
         </View>
@@ -532,8 +565,9 @@ export default function Discover() {
 
       {/* bot makers list their bots from the Developer Portal, a computer tool: servers only on the phone */}
       {!showResults && kind === "servers" ? (
-        // for owners: how to get listed (web Owners: the accent's tint, one column on a phone)
-        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.lg, borderWidth: 1, borderColor: mix(palette.frame, palette.accent, 0.4), backgroundColor: mix(palette.frame, palette.accent, 0.12) }}>
+        // for owners: how to get listed (web Owners, one column on a phone). A plain box: a raspberry tint on
+        // the dark frame turns a muddy purple; the raspberry button is the one colour in it (Maher 2026-12-13)
+        <View testID="discover-owners" style={{ gap: 16, padding: 16, borderRadius: radius.box, borderWidth: 1, borderColor: palette.cardBorder, backgroundColor: palette.field }}>
           <Icon name={kind === "servers" ? "users-three" : "robot"} size="xxl" color={palette.header} />
           <View style={{ gap: 4 }}>
             <AText variant="subheading" weight="bold" color={palette.header}>
@@ -548,9 +582,11 @@ export default function Discover() {
               testID="discover-owners-add"
               accessibilityRole="button"
               onPress={() => router.push({ pathname: "/server-section/[id]/[section]", params: { id: unlisted.id, section: "overview" } })}
-              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
+              // as wide as its words on a tablet (it stretched 1200 px across the pane)
+              style={({ pressed }) => ({ minHeight: 44, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.md, alignItems: "center", justifyContent: "center", alignSelf: wide ? "flex-start" : "stretch", backgroundColor: pressed ? palette.accentPressed : palette.accent })}
             >
-              <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={1}>
+              {/* two lines when the server's name is long: a cut-off action does not say what it does */}
+              <AText variant="bodyTight" weight="semibold" color={palette.onAccent} numberOfLines={2} style={{ textAlign: "center" }}>
                 <Trans>
                   Add <AText variant="bodyTight" weight="semibold" color={palette.onAccent}>{unlisted.name}</AText> to Discover
                 </Trans>
@@ -588,7 +624,7 @@ export default function Discover() {
         onScroll={pull.onScroll}
         scrollEventThrottle={16}
         {...keyboardScrollProps}
-        data={grid}
+        data={sideTab ? [] : grid}
         keyExtractor={(row) => row.key}
         getItemType={(row) => row.kind}
         // phones: room under the last cards for the floating tab bar (as the conversation list)
@@ -596,9 +632,9 @@ export default function Discover() {
         // outside the list's padding and lost it
         contentContainerStyle={{ paddingBottom: columns > 1 ? 24 : 96 }}
         ListHeaderComponent={<View style={{ paddingHorizontal: gutter }}>{header}</View>}
-        ListFooterComponent={<View style={{ paddingHorizontal: gutter }}>{footer}</View>}
+        ListFooterComponent={<View style={{ paddingHorizontal: gutter }}>{extra === "teams" ? <DiscoverTeams /> : extra === "tournaments" ? <DiscoverTournaments /> : footer}</View>}
         // the topics stay at the top while the page scrolls (web Words, sticky on a phone)
-        stickyHeaderIndices={columns > 1 ? undefined : [0]}
+        stickyHeaderIndices={columns > 1 || sideTab ? undefined : [0]}
         renderItem={({ item: row }) => (
           <View style={{ paddingHorizontal: gutter, backgroundColor: row.kind === "words" ? palette.frame : undefined }}>
           {row.kind === "words" ? (
@@ -652,9 +688,11 @@ function Word({ label, on, clear, wide, onPress, accessibilityLabel, testID }: {
       accessibilityState={{ selected: on }}
       aria-current={on ? "true" : undefined}
       onPress={onPress}
-      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
+      // a short word ("All") starts at the column's edge like the rows under it, not centred in its 44 px target
+      style={({ pressed }) => ({ minHeight: 44, minWidth: 44, flexDirection: "row", alignItems: "center", justifyContent: "flex-start", gap: 8, opacity: pressed ? 0.7 : 1 })}
     >
-      <AText autoDir={clear ? label : undefined} variant={wide ? "title" : "subheading"} weight="bold" color={colour} numberOfLines={1}>
+      {/* a tablet keeps the phone's size: the heading size read as shouting across a wide pane */}
+      <AText autoDir={clear ? label : undefined} variant="subheading" weight="bold" color={colour} numberOfLines={1}>
         {label}
       </AText>
       {clear ? <Icon name="x" size="md" color={colour} /> : null}

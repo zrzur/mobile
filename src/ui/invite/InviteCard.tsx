@@ -12,7 +12,7 @@ import { useClient } from "@/client/ClientProvider";
 import { MessageContent } from "@/chat/MessageContent";
 import { useServerIds } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
-import { AuthButton, ErrorBox } from "@/ui/auth/parts";
+import { ErrorBox } from "@/ui/auth/parts";
 import { Avatar } from "@/ui/Avatar";
 import { Icon, type IconName } from "@/ui/Icon";
 import { AText, Button, Skeleton } from "@/ui/kit";
@@ -20,6 +20,7 @@ import { AText, Button, Skeleton } from "@/ui/kit";
 import { type DeadReason, type ServerInviteInfo, deadReason, isInviteCode, memberCount } from "./inviteLogic";
 import { fileUrl, useCdn } from "./media";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** the description shows at most five lines of message text (24 px each) */
 const DESCRIPTION_LINES = 5;
@@ -60,6 +61,10 @@ export function useInvite(code: string) {
   return { load, retry };
 }
 
+/** The box around the "Inside" rows and the approval note: the desktop's box of rows */
+const INSIDE_BOX = (palette: { field: string; cardBorder: string }) =>
+  ({ backgroundColor: palette.field, borderRadius: radius.box, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden" }) as const;
+
 /** One line of the "Inside" list or the approval note (web Inside li) */
 function InsideRow({ icon, title, note, end, first }: { icon: IconName; title: string; note?: string; end?: string; first?: boolean }) {
   const { palette } = useTheme();
@@ -72,10 +77,10 @@ function InsideRow({ icon, title, note, end, first }: { icon: IconName; title: s
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
-        borderTopWidth: first ? 0 : 1,
-        borderTopColor: palette.borderSoft,
       }}
     >
+      {/* rows in a box part with a hairline inset 16 px from each end, as GroupRow */}
+      {first ? null : <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} />}
       <Icon name={icon} size="lg" color={palette.muted} />
       <View style={{ flex: 1, minWidth: 0 }}>
         <AText autoDir variant="body" weight="medium" color={palette.fg} numberOfLines={note ? undefined : 1}>
@@ -119,11 +124,11 @@ function DeadNotice({ reason, error, onRetry }: { reason: DeadReason | "group"; 
   return (
     <View testID={`invite-dead-${reason}`} style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 24, paddingHorizontal: 16, gap: 12 }}>
       <Icon name={reason === "offline" ? "wifi-slash" : "link"} size="art" color={palette.muted} />
-      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ textAlign: "center" }}>
+      <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header" style={{ alignSelf: "stretch", textAlign: "center" }}>
         {title}
       </AText>
       {text ? (
-        <AText variant="body" color={palette.fg2} style={{ textAlign: "center", maxWidth: 320 }}>
+        <AText variant="body" color={palette.fg2} style={{ alignSelf: "center", width: "100%", maxWidth: 320, textAlign: "center" }}>
           {text}
         </AText>
       ) : null}
@@ -135,9 +140,9 @@ function DeadNotice({ reason, error, onRetry }: { reason: DeadReason | "group"; 
       <View style={{ width: "100%", maxWidth: 320, marginTop: 12 }}>
         {reason === "offline" ? (
           <Button testID="invite-retry" label={t`Try again`} onPress={onRetry} fill />
-        ) : (
+        ) : ON_PHONE.discover ? (
           <Button testID="invite-discover" label={t`Find servers in Discover`} onPress={() => router.replace("/discover")} fill />
-        )}
+        ) : null}
       </View>
     </View>
   );
@@ -244,15 +249,15 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
             </View>
           ) : null}
           {asksFirst && step === "server" && !member ? (
-            <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: radius.md }}>
+            <View style={INSIDE_BOX(palette)}>
               <InsideRow first icon="lock-simple" title={t`This server asks before letting people in`} note={t`Someone who runs it will look at your request.`} />
             </View>
           ) : !asksFirst && data.inside?.length ? (
             <View style={{ gap: 8 }}>
               <AText variant="smallLoose" weight="medium" color={palette.muted}>
-                {t`Inside`}
+                {t`Channels`}
               </AText>
-              <View style={{ borderWidth: 1, borderColor: palette.borderSoft, borderRadius: radius.md }}>
+              <View style={INSIDE_BOX(palette)}>
                 {data.inside.map((channel, i) => (
                   <InsideRow key={`${channel.name}-${i}`} first={i === 0} icon={channel.voice ? "speaker-high" : "hash"} title={channel.name} end={channel.voice ? t`Voice` : undefined} />
                 ))}
@@ -262,7 +267,10 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
         </View>
       </ScrollView>
 
-      {/* fixed to the foot of the screen, like the web's phone invite page */}
+      {/* fixed to the foot of the screen, like the web's phone invite page. A column: the
+          button is a plain filled Button, not AuthButton (flex: 1, for a row of actions),
+          which collapsed to no height here, so the footer was laid out without it and the
+          button hung below its own padding, under the navigation bar. */}
       <View
         style={{
           paddingTop: 12,
@@ -286,13 +294,15 @@ export function InviteCard({ code, onJoined }: { code: string; onJoined?: (serve
         ) : null}
         {error ? <ErrorBox message={errorText(i18n, error)} details={errorDetails(error)} /> : null}
         {step === "requested" ? (
-          <AuthButton onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} testID="invite-close">
-            {t`Close`}
-          </AuthButton>
+          <Button fill label={t`Close`} onPress={() => (router.canGoBack() ? router.back() : router.replace("/home"))} testID="invite-close" />
         ) : (
-          <AuthButton status={busy ? "submitting" : "ready"} onPress={join} testID="invite-join">
-            {member ? t`Open ${data.server_name}` : asksFirst ? t`Ask to join` : t`Join ${data.server_name}`}
-          </AuthButton>
+          <Button
+            fill
+            status={busy ? "submitting" : "ready"}
+            onPress={join}
+            testID="invite-join"
+            label={member ? t`Open ${data.server_name}` : asksFirst ? t`Ask to join` : t`Join ${data.server_name}`}
+          />
         )}
       </View>
     </View>

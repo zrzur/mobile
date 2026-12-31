@@ -4,7 +4,15 @@
  */
 export type Palette = {
   dark: boolean;
+  /** the server rail's strip, a step darker than the pages beside it (desktop app #0A0B12) */
+  rail: string;
   frame: string;
+  /** the 1 px edge of a box of rows or a card (desktop card border) */
+  cardBorder: string;
+  /** the edge of the floating dock: the tab bar and the composer (desktop dock border, text at 9 %) */
+  dockBorder: string;
+  /** a text field's fill (desktop field_bg, a step above the boxes) */
+  input: string;
   field: string;
   floating: string;
   fg: string;
@@ -113,65 +121,95 @@ const OVERLAY = {
   glassTextShadow: "rgba(0,0,0,0.35)",
 } as const;
 
+/*
+ * "توت ليلي" (Night Raspberry), chosen by Maher 2026-12-08
+ * (docs/design/palette/tut-layli-colours.md, web zrzurTheme.ts on release/26.5)
+ * as the web draws it on a phone (styles.css, ≤600 px, Maher 2026-11-17:
+ * "the boxes and colours of server settings, everywhere"): the page is the
+ * frame #0A0B12; every box, field and row is the text colour mixed into it
+ * (box 5 %, sheet 2 %, chosen 11 %, secondary text 74 %). Everything else
+ * neutral is the same family, so no two greys fight (Maher 2026-12-13, "the
+ * colours don't go together"): muted text 60 %, offline 50 %, lines 9-15 %,
+ * secondary buttons 13 % (hover 18 %), hairlines the text colour at low
+ * alpha. Raspberry is the one brand colour. Every text level is 4.5:1 or more
+ * on every surface (palette.test).
+ */
+/*
+ * 2026-12-24 (Maher: "the same designs and colours as my desktop app"): the
+ * surfaces and greys are now the desktop app's own (native-trial
+ * crates/zrzur-design tokens.rs, the web's zrzurTheme.ts): pages #11121C on
+ * a #0A0B12 rail, boxes the dock colour #161826 with a card edge, blue-slate
+ * secondary text and lines. Raspberry stays the one brand colour.
+ *
+ * 2026-12-31: boxes and cards take the desktop's card colour (dark #141522,
+ * light #EEF0F7 on white pages); the dock colour stays on the tab bar and
+ * the composer. Light keeps darker muted, link, warning and online text than
+ * the desktop: on a phone they are read small and outdoors (palette.test).
+ */
 export const DARK: Palette = {
   dark: true,
-  frame: "#0D0E16",
-  field: "#181921",
-  floating: "#12131B",
+  rail: "#0A0B12",
+  cardBorder: "rgba(160,170,255,0.08)",
+  dockBorder: "rgba(240,241,248,0.09)",
+  input: "#1D1F31",
+  frame: "#11121C",
+  field: "#141522",
+  floating: "#191B2A",
   fg: "#F0F1F8",
   header: "#F7F8FC",
-  fg2: "#B5B6BD",
+  fg2: "#A1A5B8",
   muted: "#979BB1",
-  iconMuted: "#989CB2",
+  iconMuted: "#9A9EB3",
   accent: "#E0195F",
   accentHover: "#C8155A",
   accentPressed: "#B0124F",
   onAccent: "#FFFFFF",
   accentText: "#FF7AA8",
-  focus: "#EC3D78",
+  focus: "#F03C78",
   link: "#64A9FF",
   danger: "#F27488",
-  navHover: "rgba(255,255,255,0.06)",
-  navSelected: "#26272F",
+  navHover: "#181A27",
+  navSelected: "#1D1F31",
   outlineBorder: "rgba(240,241,248,0.16)",
-  fieldBorder: "rgba(240,241,248,0.09)",
-  fieldBorderHover: "rgba(240,241,248,0.18)",
-  borderStrong: "#3B3F58",
-  borderSoft: "#303348",
-  popoverBorder: "#2E3145",
+  fieldBorder: "rgba(160,170,255,0.10)",
+  fieldBorderHover: "rgba(160,170,255,0.16)",
+  borderStrong: "#2E3249",
+  borderSoft: "#22253A",
+  popoverBorder: "#212335",
   online: "#55DCC8",
   onlineText: "#55DCC8",
   warningText: "#F3B96B",
-  // web --z-danger-strong (dark): destructive buttons in a clear red, white words
-  dangerFill: "#D92D2D",
-  dangerFillPressed: "#BF2424",
-  onSuccess: "#0D0E16",
+  // Night dangerFill (Maher, round 20): a clear red, white words 4.5:1
+  dangerFill: "#D93A40",
+  dangerFillPressed: "#C4313A",
+  onSuccess: "#0A0B12",
   onDanger: "#FFFFFF",
-  tonal: "#303348",
-  tonalHover: "#3B3F58",
-  tonalBorder: "rgba(240,241,248,0.10)",
-  scrim: "rgba(6,8,12,0.7)",
+  // secondary buttons: flat, a step of the same grey as the boxes (13 % text in the frame), not a navy
+  tonal: "#20233A",
+  tonalHover: "#292D45",
+  tonalBorder: "#2E3249",
+  scrim: "rgba(3,4,8,0.72)",
   mark: "#FFFFFF",
-  barFill: "#1F2028",
-  pill: "#34353D",
-  mentionBadge: "#C2337A",
-  mentionBg: "rgba(255,91,168,0.10)",
-  mentionBar: "#FF5BA8",
+  barFill: "#161826",
+  pill: "#292D45",
+  mentionBadge: "#E0195F",
+  mentionBg: "rgba(224,25,95,0.09)",
+  mentionBar: "#E0195F",
   unread: "#F7F8FC",
   borderSubtle: "rgba(255,255,255,0.06)",
-  divider: "#33364D",
-  iconNeutral: "#B3B4BC",
+  divider: "#22253A",
+  iconNeutral: "#A1A5B8",
   iconHover: "#E5E6EF",
   idle: "#F3B96B",
   busy: "#F27488",
   focusPresence: "#5B9BFF",
   offline: "#7E8299",
-  sheetScrim: "rgba(6,8,12,0.6)",
+  sheetScrim: "rgba(3,4,8,0.6)",
   knob: "#FFFFFF",
-  toggleBorder: "rgba(240,241,248,0.12)",
-  mentionPill: "rgba(255,91,168,0.28)",
-  mentionText: "#FFADD4",
-  codeBg: "#0D1117",
+  toggleBorder: "rgba(160,170,255,0.16)",
+  mentionPill: "rgba(255,122,168,0.20)",
+  mentionText: "#FFC4DA",
+  codeBg: "#0D0E17",
   codeFg: "#C9D1D9",
   accentWash: "rgba(224,25,95,0.07)",
   shadow: "#000000",
@@ -180,12 +218,16 @@ export const DARK: Palette = {
 
 export const LIGHT: Palette = {
   dark: false,
-  frame: "#E4E6F0",
-  field: "#DADCE6",
-  floating: "#E0E2EC",
+  rail: "#E4E6F0",
+  cardBorder: "rgba(23,25,37,0.08)",
+  dockBorder: "rgba(23,25,37,0.09)",
+  input: "#E8EAF3",
+  frame: "#FFFFFF",
+  field: "#EEF0F7",
+  floating: "#FFFFFF",
   fg: "#171925",
   header: "#171925",
-  fg2: "#4C4E5A",
+  fg2: "#454A62",
   // muted text reaches 4.5:1 on every light surface incl. the field, pill and
   // pressed rows (#5E6379 was 4.34:1 on the field)
   muted: "#50556B",
@@ -200,7 +242,7 @@ export const LIGHT: Palette = {
   link: "#2F5A8F",
   danger: "#B4233B",
   navHover: "rgba(0,0,0,0.045)",
-  navSelected: "#CDCFDA",
+  navSelected: "#E4E6F0",
   outlineBorder: "rgba(23,25,37,0.16)",
   fieldBorder: "rgba(23,25,37,0.09)",
   fieldBorderHover: "rgba(23,25,37,0.18)",
@@ -219,23 +261,23 @@ export const LIGHT: Palette = {
   tonal: "#E7E8F2",
   tonalHover: "#DADCEA",
   tonalBorder: "rgba(23,25,37,0.10)",
-  scrim: "rgba(6,8,12,0.7)",
+  scrim: "rgba(28,23,36,0.45)",
   mark: "#191B27",
-  barFill: "#D8DAE4",
-  pill: "#C9CBD6",
+  barFill: "#EFF0F7",
+  pill: "#DADCEA",
   mentionBadge: "#B03C73",
-  mentionBg: "rgba(176,60,115,0.10)",
+  mentionBg: "rgba(255,91,168,0.08)",
   mentionBar: "#B03C73",
   unread: "#171925",
-  borderSubtle: "rgba(0,0,0,0.06)",
-  divider: "#CFD1DC",
-  iconNeutral: "#4C4E5A",
+  borderSubtle: "rgba(28,23,36,0.09)",
+  divider: "#DADCEA",
+  iconNeutral: "#454A62",
   iconHover: "#171925",
   idle: "#926400",
   busy: "#B4233B",
   focusPresence: "#2F5A8F",
   offline: "#5E6379",
-  sheetScrim: "rgba(6,8,12,0.45)",
+  sheetScrim: "rgba(28,23,36,0.45)",
   knob: "#FFFFFF",
   toggleBorder: "rgba(23,25,37,0.12)",
   mentionPill: "rgba(255,91,168,0.16)",

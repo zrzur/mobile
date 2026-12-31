@@ -14,6 +14,7 @@ import { API_URL } from "@/lib/apiUrl";
 import { secureStorage } from "@/lib/secureStorage";
 import { clearCache as clearNotificationCache } from "@/notifications/store";
 import { forgetRecentPlaces } from "@/ui/find/recentPlaces";
+import { forgetAccountData } from "@/lib/signOut";
 
 import {
   type AccountStep,
@@ -30,6 +31,10 @@ import {
   loadSession,
   saveSession,
 } from "./session";
+import { forgetEncryptedChats } from "@/chat/encryptedChats";
+import { resetScheduled } from "@/chat/scheduled/store";
+import { resetServerTags } from "@/ui/tags/serverTags";
+import { resetPreviewQueue } from "@/ui/app/previewQueue";
 import { clearMessageCache } from "@/chat/messageCache";
 
 export type AuthState =
@@ -107,7 +112,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await clearSession(secureStorage);
         clearNotificationCache();
         clearMessageCache();
+        forgetEncryptedChats();
+        resetScheduled();
+        resetServerTags();
+        // the last lines asked for belong to this account: the next one asks again
+        resetPreviewQueue();
         forgetRecentPlaces();
+        forgetAccountData();
         setSessionEnded(true);
         setState({ status: "signedOut" });
         return;
@@ -191,7 +202,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         clearNotificationCache();
         // the saved messages of recent channels belong to this account
         clearMessageCache();
+        forgetEncryptedChats();
+        resetScheduled();
+        resetServerTags();
+        // the last lines asked for belong to this account: the next one asks again
+        resetPreviewQueue();
         forgetRecentPlaces();
+        // tournaments, the settings asked for and the servers' perks belong to this account (lib/signOut.ts)
+        forgetAccountData();
         setMfa(null);
         setState({ status: "signedOut" });
       },

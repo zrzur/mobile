@@ -8,13 +8,14 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
+import { layout, radius } from "@/theme/tokens";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { openExternal } from "@/ui/kit/openLink";
 import { PressableRow } from "@/ui/kit/Press";
 import { Logo } from "@/ui/Logo";
+import { coreVersion } from "@/lib/rustCore";
 
 import { ListCategory, ListRow } from "./server/controls";
 import { useBillingShown } from "./user/billing";
@@ -49,6 +50,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const { signOut } = useAuth();
   const client = useClient();
   const version = Constants.expoConfig?.version ?? "";
+  // the shared Rust core (proposal 0046); null in builds without it
+  const core = useMemo(() => coreVersion(), []);
 
   const self = useSolid(useCallback(() => (client.ready() ? client.user : undefined), [client]));
   const me = useFields(self, (u) => ({ name: u.displayName ?? u.username, url: u.avatarURL, presence: u.presence }));
@@ -78,7 +81,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
   const lit = menu ? userListRow(selected) : undefined;
 
   return (
-    <ScrollView testID="user-settings-list" contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }}>
+    <ScrollView testID="user-settings-list" contentContainerStyle={{ paddingHorizontal: layout.gutter, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }}>
       {/* web BackCard + AccountCard: flat rows 4 apart, no box around the account */}
       <View style={{ gap: 4 }}>
         {/* the kit row (pressed tint, haptics, RTL arrow) in the web BackCard's place */}
@@ -88,7 +91,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
           highlight={palette.navHover}
           delay={0}
           onPress={onBack}
-          style={{ minHeight: 48, paddingHorizontal: 12, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
+          style={{ minHeight: 48, paddingHorizontal: 8, marginHorizontal: -8, borderRadius: radius.md, flexDirection: "row", alignItems: "center", gap: 12 }}
         >
           <Icon name="arrow-left" size="lg" color={palette.fg2} />
           <AText variant="bodyTight" weight="medium" color={palette.fg2}>
@@ -109,6 +112,8 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
             gap: 12,
             minHeight: 56,
             padding: 8,
+            // the avatar on the page gutter, under the Back arrow
+            marginHorizontal: -8,
             borderRadius: radius.md,
             backgroundColor: lit === "account" ? palette.navSelected : "transparent",
           }}
@@ -159,11 +164,11 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
       </ListCategory>
 
       {/* web: the version lines, compact (label 12/16, the names bold), Beta beside the app's */}
-      <View style={{ paddingHorizontal: 8 }}>
+      <View style={{ paddingHorizontal: 2 }}>
         <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 4 }}>
           <AText variant="caption" weight="medium" color={palette.fg2} selectable>
             <AText variant="caption" weight="bold" color={palette.fg2}>
-              {`${t`Zrzur`} ${t`Version:`}`}
+              {t`Zrzur version:`}
             </AText>{" "}
             <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="app-version">
               {BUILD_COMMIT ? `${version} (${BUILD_COMMIT})` : version}
@@ -176,7 +181,7 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
               accessibilityRole="text"
               accessibilityLabel={t`Beta version: some things may still change.`}
               testID="release-badge"
-              style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}
+              style={{ minHeight: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}
             >
               <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
                 {t`Beta`}
@@ -184,11 +189,21 @@ export function UserSettingsList({ onOpen, onBack, selected }: { onOpen: (sectio
             </View>
           ) : null}
         </View>
+        {core ? (
+          <AText variant="caption" weight="medium" color={palette.fg2} selectable>
+            <AText variant="caption" weight="bold" color={palette.fg2}>
+              {t`Core version:`}
+            </AText>{" "}
+            <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }} testID="core-version">
+              {core}
+            </AText>
+          </AText>
+        ) : null}
         {server ? (
           <Pressable accessibilityRole="link" testID="server-source-link" hitSlop={{ top: 6, bottom: 6 }} onPress={() => link(server.sourceUrl)} style={{ alignSelf: "flex-start" }}>
             <AText variant="caption" weight="medium" color={palette.fg2}>
               <AText variant="caption" weight="bold" color={palette.fg2}>
-                {`${t`Server`} ${t`Version:`}`}
+                {t`Server version:`}
               </AText>{" "}
               <AText variant="caption" weight="medium" color={palette.fg2} style={{ writingDirection: "ltr" }}>
                 {server.commit ? `${server.version} (${server.commit.slice(0, 7)})` : server.version}

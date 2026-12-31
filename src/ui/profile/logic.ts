@@ -92,7 +92,14 @@ export function linkName(host: string) {
 
 /** A linked service's own page only (web linkedServices `serviceUrl`) */
 export function serviceUrl(service: string, url?: string): string | undefined {
-  const hosts: Record<string, string> = { twitch: "www.twitch.tv", github: "github.com", steam: "steamcommunity.com" };
+  const hosts: Record<string, string> = {
+    twitch: "www.twitch.tv",
+    github: "github.com",
+    steam: "steamcommunity.com",
+    spotify: "open.spotify.com",
+    xbox: "www.xbox.com",
+    bluesky: "bsky.app",
+  };
   const link = parseHttps(url);
   if (!link || !hosts[service] || link.host !== hosts[service] || /^https:\/\/[^/?#]+:\d+/i.test(link.href)) return undefined;
   return link.href;

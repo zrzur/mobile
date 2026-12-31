@@ -18,6 +18,8 @@ import { isSelect, menuOptions, type SelectComponent, SelectSheet } from "./Sele
 import { pressComponent, useInteractionState } from "./store";
 import type { ButtonStyle, Component, ComponentBlock, MediaItem } from "./types";
 import { radius } from "@/theme/tokens";
+import { applyButtonForm } from "@/ui/applications/logic";
+import { openApplyForm } from "@/ui/applications/store";
 
 type Context = { channelId: string; messageId: string; serverId?: string; files: { id: string; url?: string; name?: string }[] };
 
@@ -165,7 +167,7 @@ function BlockView({ block, context }: { block: ComponentBlock; context: Context
               </Pressable>
             ) : (
               <View key={i} style={{ width: 136, height: 136, borderRadius: radius.row, backgroundColor: palette.field, alignItems: "center", justifyContent: "center", padding: 8 }}>
-                <AText variant="caption" color={palette.muted} style={{ textAlign: "center" }}>
+                <AText variant="caption" color={palette.muted} style={{ alignSelf: "stretch", textAlign: "center" }}>
                   {t`Image not available`}
                 </AText>
               </View>
@@ -282,6 +284,13 @@ function ComponentView({ component, context }: { component: Component; context: 
   const use = (values?: string[]) => {
     if (!customId) return;
     haptics.light();
+    // a server's application panel (proposal 0011): the app opens the form itself, nothing goes to a bot
+    const applyForm = applyButtonForm(customId);
+    const applyServer = applyForm ? context.serverId || client.channels.get(context.channelId)?.serverId : undefined;
+    if (applyForm && applyServer) {
+      openApplyForm(applyServer, applyForm);
+      return;
+    }
     pressComponent(client, context.channelId, context.messageId, customId, values).catch(() => {
       // the failure shows under this component (componentErrors)
     });
@@ -289,7 +298,9 @@ function ComponentView({ component, context }: { component: Component; context: 
 
   let control = null;
   if (component.type === "Button") {
-    const label = component.label?.trim();
+    // an application panel's default "Apply" in the reader's language (proposal 0011)
+    const given = component.label?.trim();
+    const label = given === "Apply" && applyButtonForm(customId) ? t({ message: "Apply", context: "applications" }) : given;
     const square = isSquareButton(label);
     const name = label || emojiLabel;
     if (component.style === "Link") {

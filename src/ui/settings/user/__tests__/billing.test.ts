@@ -106,8 +106,11 @@ describe("firstUnplacedGrant", () => {
 });
 
 describe("billingShown", () => {
-  it("hides Plus from someone with nothing, store open or not", () => {
-    expect(billingShown(store, overview(), NOW)).toBe(false);
+  it("shows Plus while the store is open, so it can be bought (proposal 0049)", () => {
+    expect(billingShown(store, overview(), NOW)).toBe(true);
+  });
+
+  it("hides Plus from someone with nothing while the store is closed", () => {
     expect(billingShown(perksOnly, overview(), NOW)).toBe(false);
     expect(billingShown(store, undefined, NOW)).toBe(false);
   });

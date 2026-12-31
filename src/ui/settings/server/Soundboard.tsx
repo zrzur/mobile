@@ -282,10 +282,10 @@ export function SoundboardPage({ server }: { server: Server }) {
     return (
       <View key={s.id}>
         <SoundRow first={i === 0} glyph={s.emoji} name={label} detail={t`${secs} s`}>
-          <IconButton icon={playing === key ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
+          <IconButton icon={playing === key ? "speaker-high" : "play"} color={palette.iconNeutral} label={t`Listen to ${label}`} onPress={() => listen(key, soundLibraryPreviewUrl(client, s), 1)} testID={`library-listen-${s.id}`} />
           {added.has(s.id) ? (
             <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 12 }}>
-              <Icon name="check-circle" size="md" color={palette.onlineText} />
+              <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
               <AText variant="label" color={palette.fg2}>
                 {t`Added`}
               </AText>
@@ -367,7 +367,7 @@ export function SoundboardPage({ server }: { server: Server }) {
                 {t`Ready-made sounds, free for everyone (CC0, from Kenney). Listen, then add the ones you like.`}
               </AText>
               <View style={{ gap: 8 }}>
-                <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+                <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
                   {t`Category`}
                 </AText>
                 <SelectField testID="library-category" label={t`Category`} value={categories.find((c) => c.value === category)?.label ?? t`All sounds`} onPress={() => setCategoryPicker(true)} />
@@ -434,9 +434,9 @@ export function SoundboardPage({ server }: { server: Server }) {
                     ) : (
                       <>
                         {mediaUrl ? (
-                          <IconButton icon={playing === s._id ? "speaker-high" : "play"} shape="round" color={palette.iconNeutral} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
+                          <IconButton icon={playing === s._id ? "speaker-high" : "play"} color={palette.iconNeutral} label={t`Listen to ${soundName}`} testID={`sound-listen-${s._id}`} onPress={() => listen(s._id, `${mediaUrl}/sounds/${s._id}/original`, (s.volume ?? 100) / 100)} />
                         ) : null}
-                        <IconButton icon="trash" shape="round" danger label={t`Remove ${soundName}`} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
+                        <IconButton icon="trash" danger label={t`Remove ${soundName}`} testID={`sound-remove-${s._id}`} onPress={() => setRemoving(s._id)} />
                       </>
                     )}
                   </SoundRow>

@@ -276,7 +276,8 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         style={({ pressed }) => ({
           width: track ? 40 : 32,
           height: track ? 40 : 32,
-          borderRadius: radius.xl,
+          // a rounded square like the composer's send button: no icon on a disc
+          borderRadius: radius.md,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: pressed ? palette.accentPressed : palette.accent,
@@ -309,7 +310,7 @@ export const VoiceMessage = memo(function VoiceMessage({ src, title, detail, dow
         {failed ? t`Try again` : shown}
       </RText>
       {download && onOpenLink ? (
-        <IconButton icon="download-simple" size="menu" shape="round" label={t`Download`} onPress={() => onOpenLink(download)} />
+        <IconButton icon="download-simple" size="menu" label={t`Download`} onPress={() => onOpenLink(download)} />
       ) : null}
     </Pressable>
   );

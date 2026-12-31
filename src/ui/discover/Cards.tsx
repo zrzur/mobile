@@ -9,7 +9,7 @@ import { Avatar } from "@/ui/Avatar";
 import { type IconName } from "@/ui/Icon";
 import { fileUrl } from "@/ui/invite/media";
 import { AText, Icon, PressableRow, Sheet, SheetHeader, Skeleton } from "@/ui/kit";
-import { BadgeMark, BotLabel, Gradient } from "@/ui/profile/parts";
+import { BadgeMark, BotLabel } from "@/ui/profile/parts";
 import { mixColours } from "@/ui/profile/theme";
 
 import { useDiscoverLabels, useTierName } from "./labels";
@@ -36,12 +36,11 @@ export function ListingBanner({ listing, cdn, height }: { listing: Listing; cdn?
   const { palette } = useTheme();
   const url = fileUrl(cdn, "banners", listing.banner);
   return (
-    <View style={{ height, backgroundColor: palette.tonal, overflow: "hidden" }}>
+    // no banner: one flat deep raspberry, as a profile without one (no gradients)
+    <View style={{ height, backgroundColor: url ? palette.tonal : mixColours(palette.frame, palette.accent, 0.32), overflow: "hidden" }}>
       {url ? (
         <Image source={{ uri: url }} style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0 }} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
-      ) : (
-        <Gradient from={mixColours(palette.tonal, palette.accent, 0.55)} to={mixColours(palette.frame, palette.accent, 0.18)} diagonal />
-      )}
+      ) : null}
     </View>
   );
 }

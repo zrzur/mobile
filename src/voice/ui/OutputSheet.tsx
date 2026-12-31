@@ -66,10 +66,9 @@ export function OutputSheet({ visible, onClose }: { visible: boolean; onClose: (
                 }}
               >
                 <Icon name={ROUTE_ICON[route]} size="xl" color={selected ? palette.accentText : palette.iconNeutral} />
-                <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                <AText variant="bodyLarge" weight={selected ? "semibold" : "medium"} color={selected ? palette.accentText : palette.fg} style={{ flex: 1 }}>
                   {text.route(route)}
                 </AText>
-                {selected ? <Icon name="check" size="lg" color={palette.accentText} /> : null}
               </PressableRow>
             );
           })}

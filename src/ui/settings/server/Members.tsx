@@ -8,6 +8,7 @@ import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { foldSearch } from "@/ui/app/ConversationList";
 import { GroupRow, RowGroup, SearchField } from "@/ui/app/parts";
+import { shortDate } from "@/chat/time";
 import { Sheet } from "@/ui/kit/Sheet";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -24,6 +25,7 @@ import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { userHandle } from "@/ui/settings/accountLogic";
+import { isolate } from "@/ui/kit/bidi";
 
 
 const PAGE = 60;
@@ -31,7 +33,7 @@ const PAGE = 60;
 type Sort = "newest" | "oldest" | "name";
 
 function MemberRow({ member, first, onActions }: { member: ServerMember; first: boolean; onActions: (m: ServerMember) => void }) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const f = useFields(member, (m) => ({
     name: m.displayName ?? m.user?.displayName ?? "",
@@ -39,10 +41,14 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
     avatar: m.avatarURL ?? m.user?.avatarURL,
     timedOut: !!m.timeout && m.timeout > new Date(),
     roles: m.orderedRoles.map((r) => ({ id: r.id, name: r.name, colour: r.colour })),
+    // web ListMembers: when they joined this server
+    since: shortDate(m.joinedAt, i18n.locale),
   }));
   if (!f) return null;
   return (
-    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4, borderTopWidth: first ? 0 : 1, borderTopColor: palette.borderSubtle }}>
+    <View style={{ paddingVertical: 8, paddingStart: 16, paddingEnd: 4, gap: 4 }}>
+      {/* the divider inset 16 like every box of rows */}
+      {!first ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Avatar url={f.avatar} name={f.name} size={36} />
         <View style={{ flex: 1 }}>
@@ -52,6 +58,9 @@ function MemberRow({ member, first, onActions }: { member: ServerMember; first: 
           <AText autoDir variant="small" color={palette.muted} numberOfLines={1}>
             {f.handle}
             {f.timedOut ? ` · ${t`Timed out`}` : ""}
+          </AText>
+          <AText variant="caption" color={palette.muted} numberOfLines={1}>
+            {t`Member since ${f.since}`}
           </AText>
         </View>
         <RowTool testID="member-actions" icon="dots-three" label={t`Member actions`} onPress={() => onActions(member)} />
@@ -215,13 +224,15 @@ function Invites({ server }: { server: Server }) {
             const max = v.maxUses;
             const usesText = max ? t`${uses} of ${max} uses` : t`${uses} uses`;
             return (
-              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
+              <View key={v.id} style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingStart: 16, paddingEnd: 4, minHeight: 56 }}>
+                {i ? <View pointerEvents="none" style={{ position: "absolute", top: 0, start: 16, end: 16, height: 1, backgroundColor: palette.borderSubtle }} /> : null}
                 <View style={{ flex: 1, paddingVertical: 8 }}>
                   <AText variant="bodyLarge" weight="medium" color={palette.fg} style={{ writingDirection: "ltr" }}>
                     {v.id}
                   </AText>
                   <AText variant="small" color={palette.muted} numberOfLines={2}>
-                    {[v.channel ? `#${v.channel.name}` : null, v.creator?.displayName ?? v.creator?.username, usesText, left(v.expires)].filter(Boolean).join(" · ")}
+                    {/* names isolated: a Latin channel or person no longer scrambles the Arabic counts beside it */}
+                    {[v.channel ? isolate(`#${v.channel.name}`) : null, v.creator ? isolate(v.creator.displayName ?? v.creator.username) : null, usesText, left(v.expires)].filter(Boolean).join(" · ")}
                   </AText>
                 </View>
                 <RowTool icon="copy" label={t`Copy invite link`} onPress={() => void copyToClipboard(`https://zrzur.cc/${v.id}`)} />

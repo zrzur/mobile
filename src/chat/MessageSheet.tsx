@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { useAdvancedPrefs } from "@/ui/settings/user/advancedPrefs";
 import type { Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
@@ -15,6 +16,7 @@ import { IconButton } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ProfileSheet";
+import { errorType } from "@/ui/profile/logic";
 import { ConfirmDialog } from "@/ui/settings/parts";
 import { ThreadMenuCard } from "@/ui/threads/ThreadChip";
 
@@ -23,10 +25,13 @@ import { saveMessage, savedRemindersEnabled, unsaveMessage, useKnownSaved } from
 import { canEndThisPoll, canRemoveLinkPreviews, EndPollDialog, RemovePreviewsDialog } from "./rich";
 import { haptics } from "@/ui/kit/haptics";
 import { copyImage, saveToPhotos, shareFile, shareText } from "@/ui/kit/share";
+import { showError, showToast, type ToastKind } from "@/ui/kit/toast";
 import { openExternal } from "@/ui/kit/openLink";
 import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFile";
 
 import { sheetFiles } from "./rich/sheetFiles";
+import { forgetOwnStickers } from "./rich/stickers";
+import { saveStickerFromMessage } from "@zrzur/sdk/solid/stickers";
 import { MessageApps } from "@/chat/interactions";
 import { radius } from "@/theme/tokens";
 import { UnicodeEmoji } from "@/ui/emoji/UnicodeEmoji";
@@ -48,7 +53,7 @@ export type MessageSheetActions = {
   onMarkUnread?: (message: Message) => void;
   /** Start selection mode with this message */
   onSelect?: (message: Message) => void;
-  onToast?: (text: string) => void;
+  onToast?: (text: string, kind?: ToastKind) => void;
 };
 
 /**
@@ -68,6 +73,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const [confirm, setConfirm] = useState<Message | null>(null);
   const [previews, setPreviews] = useState<Message | null>(null);
   const [endPoll, setEndPoll] = useState<Message | null>(null);
+  const [clearAll, setClearAll] = useState<Message | null>(null);
   const [report, setReport] = useState<ReportSpec | null>(null);
 
   const deleteDialog = (
@@ -84,6 +90,16 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
       ) : null}
       {previews ? <RemovePreviewsDialog message={previews} visible onClose={() => setPreviews(null)} /> : null}
       {endPoll ? <EndPollDialog message={endPoll} visible onClose={() => setEndPoll(null)} /> : null}
+      {clearAll ? (
+        <ConfirmDialog
+          visible
+          title={t`Remove all reactions?`}
+          text={t`Everyone's reactions on this message go away. This can't be undone.`}
+          confirm={t`Remove all`}
+          onConfirm={() => clearAll.clearReactions().catch(showError)}
+          onClose={() => setClearAll(null)}
+        />
+      ) : null}
       <ReportSheet spec={report} onClose={() => setReport(null)} />
     </>
   );
@@ -109,7 +125,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const text = message.content ?? "";
   const canForward = !!actions.onForward && forwardingEnabled(client) && canForwardMessage(message);
   const keep = savedRemindersEnabled(client) && !message.systemMessage;
-  const toast = actions.onToast ?? (() => {});
+  const toast = actions.onToast ?? showToast;
   const saved = savedNow;
 
   const close = (fn: () => void) => () => {
@@ -119,8 +135,8 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
 
   const toggleSaved = () =>
     void (saved ? unsaveMessage(client, message.id) : saveMessage(client, message.id))
-      .then(() => toast(saved ? t`Removed from saved messages.` : t`Saved. Only you see your saved messages.`))
-      .catch((err) => toast(describeError(err)));
+      .then(() => toast(saved ? t`Removed from saved messages.` : t`Saved. Only you see your saved messages.`, "success"))
+      .catch((err) => toast(describeError(err), "error"));
 
   const tile = (id: string, icon: IconName, label: string, onPress: () => void, danger?: boolean) => (
     <Pressable
@@ -169,8 +185,8 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
     const saveFile = async (f: SheetFile) => {
       if (!savesToPhotos(f)) return void (await shareFile(f.url, f.name));
       const result = await saveToPhotos(f.url, f.name);
-      if (result === "saved") toast(t`Saved to Photos.`);
-      else if (result === "failed") toast(t`Couldn't save. Try again.`);
+      if (result === "saved") toast(t`Saved to Photos.`, "success");
+      else if (result === "failed") toast(t`Couldn't save. Try again.`, "error");
     };
     fileRows.push({ id: "open-file", icon: "arrow-square-out", label: t`Open file`, onPress: close(() => void openExternal(file.previewUrl ?? file.url)) });
     fileRows.push({ id: "copy-file-link", icon: "link", label: t`Copy link to file`, onPress: close(copied(file.previewUrl ?? file.url)) });
@@ -179,11 +195,27 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
         id: "copy-file",
         icon: "copy",
         label: t`Copy image`,
-        onPress: close(() => void copyImage(file.url, file.name).then((ok) => toast(ok ? t`Image copied.` : t`Couldn't copy. Try again.`))),
+        onPress: close(() => void copyImage(file.url, file.name).then((ok) => (ok ? toast(t`Image copied.`, "success") : toast(t`Couldn't copy. Try again.`, "error")))),
       });
     fileRows.push({ id: "save-file", icon: "download-simple", label: t`Save file`, onPress: close(() => afterSheet(() => void saveFile(file))) });
     fileRows.push({ id: "share-file", icon: "upload-simple", label: t`Share file`, onPress: close(() => afterSheet(() => void shareFile(file.url, file.name))) });
   }
+  // a sticker the message carries: keep it among your own (web MessageStickerView's Save)
+  if (message.sticker)
+    fileRows.push({
+      id: "save-sticker",
+      icon: "sticker",
+      label: t`Save sticker`,
+      onPress: close(() => {
+        void saveStickerFromMessage(client, message.id)
+          .then(() => {
+            forgetOwnStickers(client);
+            haptics.success();
+            toast(t`Saved to your stickers`, "success");
+          })
+          .catch((err) => toast(errorType(err) === "TooManyStickers" ? t`All your sticker places are used.` : t`Couldn't save this sticker.`, "error"));
+      }),
+    });
   // every photo and video at once, when there is more than the one file above
   if (media.length && !(file && media.length === 1))
     fileRows.push({
@@ -197,8 +229,8 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
             result = await saveToPhotos(m.url, m.name);
             if (result !== "saved") break;
           }
-          if (result === "saved") toast(t`Saved to Photos.`);
-          else if (result === "failed") toast(t`Couldn't save. Try again.`);
+          if (result === "saved") toast(t`Saved to Photos.`, "success");
+          else if (result === "failed") toast(t`Couldn't save. Try again.`, "error");
         })();
       }),
     });
@@ -213,13 +245,13 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   // web editableByMe: your own, but not a forwarded copy or a poll (a picture alone can get words)
   if (own && !message.forwarded && !message.poll) manageRows.push({ id: "edit", icon: "pencil-simple", label: t`Edit message`, onPress: close(() => actions.onEdit(message)) });
   if (canManage)
-    manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin())) });
+    manageRows.push({ id: "pin", icon: "push-pin", label: message.pinned ? t`Unpin message` : t`Pin message`, onPress: close(() => void (message.pinned ? message.unpin() : message.pin()).catch((err: unknown) => toast(describeError(err), "error"))) });
   if (canManage && actions.onSelect) manageRows.push({ id: "select", icon: "check-square", label: t`Select messages`, onPress: close(() => actions.onSelect?.(message)) });
   if (canRemoveLinkPreviews(message))
     manageRows.push({ id: "remove-previews", icon: "x-circle", label: t`Remove link previews`, onPress: close(() => afterSheet(() => setPreviews(message))), danger: true });
   if (canEndThisPoll(message)) manageRows.push({ id: "end-poll", icon: "stop", label: t`End poll`, onPress: close(() => afterSheet(() => setEndPoll(message))), danger: true });
   if (canManage && (message.reactions?.size ?? 0) > 0)
-    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => void message.clearReactions()), danger: true });
+    reportRows.push({ id: "remove-reactions", icon: "smiley", label: t`Remove all reactions`, onPress: close(() => afterSheet(() => setClearAll(message))), danger: true });
   if (!own && !message.systemMessage)
     reportRows.push({
       id: "report",
@@ -277,7 +309,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
                 accessibilityLabel={emoji}
                 onPress={close(() => {
                   haptics.selection();
-                  void message.react(emoji);
+                  settleReaction(message.react(emoji));
                 })}
                 style={({ pressed }) => ({
                   width: 44,

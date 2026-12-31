@@ -10,7 +10,7 @@
  */
 import { useLingui } from "@lingui/react/macro";
 import { useEffect, useState } from "react";
-import { Pressable, View, useWindowDimensions } from "react-native";
+import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
@@ -20,7 +20,7 @@ import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { GALLERY_KINDS, type WallFilter } from "./gallery";
 import { useCommunity, useGalleryTiles, useKindLabels } from "./hooks";
 import { useVibeText } from "./labels";
-import { DesignsSky, Glow } from "./parts";
+import { DesignsSky } from "./parts";
 import { DesignsScreen } from "./Screen";
 import { Wall, WallEmpty, WallHolders } from "./Wall";
 
@@ -159,7 +159,6 @@ function FlockStage({
       accessibilityLabel={t`The flock`}
       style={{ height, backgroundColor: palette.frame }}
     >
-      <Glow height={height} />
       <DesignsSky lit={lit} />
       <View
         style={{
@@ -214,12 +213,13 @@ function Kinds({
   const { palette } = useTheme();
   const labels = useKindLabels();
   const vibeText = useVibeText();
-  return (
+  const row = (
     <View
       accessibilityLabel={t`Kinds of designs`}
       style={{
         flexDirection: "row",
-        flexWrap: "wrap",
+        // a phone keeps the kinds on one line that scrolls sideways, like other tab rows
+        flexWrap: wide ? "wrap" : "nowrap",
         alignItems: "center",
         columnGap: wide ? 24 : 16,
         marginTop: 8,
@@ -245,7 +245,7 @@ function Kinds({
             })}
           >
             <AText
-              variant={wide ? "heading" : "subheadingTight"}
+              variant="subheadingTight"
               weight="bold"
               color={on ? palette.fg : palette.muted}
             >
@@ -270,7 +270,7 @@ function Kinds({
           })}
         >
           <AText
-            variant={wide ? "heading" : "subheadingTight"}
+            variant="subheadingTight"
             weight="bold"
             color={palette.fg}
           >
@@ -281,6 +281,12 @@ function Kinds({
         </Pressable>
       ) : null}
     </View>
+  );
+  if (wide) return row;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16 }}>
+      {row}
+    </ScrollView>
   );
 }
 

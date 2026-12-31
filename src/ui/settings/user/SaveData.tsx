@@ -17,7 +17,7 @@ export function SaveDataPage() {
   const [prefs, setPrefs, ready] = useDevicePrefs(SAVE_DATA_KEY, SAVE_DATA_DEFAULTS);
   return (
     <SettingsPage title={t`Save data`} testID="user-save-data">
-      <SettingsSection title={t`Save data`} description={t`For weak or metered internet.`}>
+      <SettingsSection title="" description={t`For weak or metered internet.`}>
         <RowGroup>
           <ControlRow
             first

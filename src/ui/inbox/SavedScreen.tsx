@@ -18,7 +18,7 @@ import { usePullRefresh } from "@/ui/kit/PullRefresh";
 import { SkeletonRows } from "@/ui/kit/Skeleton";
 import { closeSwipeRows } from "@/ui/kit/SwipeRow";
 import { AText } from "@/ui/kit/Text";
-import { Toast, useToast } from "@/ui/settings/user/profile-parts";
+import { showToast } from "@/ui/kit/toast";
 
 import { EntryAction, InboxEntry } from "./InboxEntry";
 import { InboxPage, openMessage } from "./InboxPage";
@@ -59,7 +59,6 @@ export function SavedScreen() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [remind, setRemind] = useState<Message | null>(null);
   const [menu, setMenu] = useState<SavedEntry | null>(null);
-  const [toast, showToast] = useToast();
   /** each load gets a number; an older, slower one never wins */
   const latest = useRef(0);
 
@@ -93,7 +92,7 @@ export function SavedScreen() {
         else {
           // the list stays; say the next page didn't come
           haptics.error();
-          showToast(t`That didn't work. Try again in a moment.`);
+          showToast(t`That didn't work. Try again in a moment.`, "error");
         }
         setLoadingMore(false);
         return false;
@@ -128,7 +127,7 @@ export function SavedScreen() {
       setEntries((list) => list.filter((item) => item.message !== entry.message));
     } catch (err) {
       haptics.error();
-      showToast(describeError(err));
+      showToast(describeError(err), "error");
     }
   };
 
@@ -255,7 +254,6 @@ export function SavedScreen() {
         </RowGroup>
       </Sheet>
       {remind ? <RemindSheet message={remind} onClose={() => setRemind(null)} onToast={showToast} /> : null}
-      <Toast text={toast} testID="saved-toast" />
     </InboxPage>
   );
 }

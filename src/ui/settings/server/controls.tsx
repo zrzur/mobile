@@ -10,7 +10,7 @@ import { IconButton } from "@/ui/kit/IconButton";
 import { HoverPress } from "@/ui/kit/Press";
 import { AText } from "@/ui/kit/Text";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
-import { radius } from "@/theme/tokens";
+import { layout, radius } from "@/theme/tokens";
 
 /**
  * Small controls the server, channel and category settings share. They are
@@ -27,7 +27,7 @@ import { radius } from "@/theme/tokens";
 export function EmptyCard({ icon, title, text, children }: { icon: IconName; title: string; text?: string; children?: ReactNode }) {
   const { palette } = useTheme();
   return (
-    <View style={{ borderRadius: radius.lg, backgroundColor: palette.field }}>
+    <View style={{ borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden" }}>
       <View style={{ minHeight: 52, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ width: 24, alignItems: "center" }}>
           <Icon name={icon} size="lg" color={palette.iconNeutral} />
@@ -62,9 +62,9 @@ export function Notice({ icon, tone, strong, text, extra, testID }: { icon: Icon
     <View
       testID={testID}
       accessibilityRole="summary"
-      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.lg, backgroundColor: palette.field }}
+      style={{ flexDirection: "row", alignItems: "flex-start", gap: 12, padding: 12, paddingEnd: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: RADIUS, alignItems: "center", justifyContent: "center", backgroundColor: palette.tonal }}>
+      <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="lg" color={tone} />
       </View>
       <View style={{ flex: 1, gap: 4, paddingTop: 2 }}>
@@ -135,7 +135,7 @@ export function RowTool({ icon, label, onPress, danger, disabled, testID }: { ic
  * one rounded group each. The user settings list draws the same rows.
  */
 
-/** The whole list screen: frame background, 12 px gutters, 16 between blocks */
+/** The whole list screen: frame background, the 16 px page gutter, 16 between blocks */
 export function ListScreen({ children, testID, menu }: { children: ReactNode; testID?: string; menu?: boolean }) {
   const { palette } = useTheme();
   const insets = useSafeAreaInsets();
@@ -143,7 +143,7 @@ export function ListScreen({ children, testID, menu }: { children: ReactNode; te
   // both ways it ends at the bottom safe area (an iPad card: measured, see KeyboardSafeScreen)
   const list = (
     <KeyboardSafeScreen inset={insets.bottom}>
-      <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
+      <ScrollView testID={testID} contentContainerStyle={{ paddingHorizontal: layout.gutter, paddingTop: 12, paddingBottom: menu ? 24 : 48, gap: 16 }} {...keyboardScrollProps}>
         {children}
       </ScrollView>
     </KeyboardSafeScreen>
@@ -179,8 +179,10 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
         accessibilityRole="button"
         onPress={onBack}
         style={({ pressed }) => ({
+          // the arrow on the page gutter, as every settings Back (the press tint reaches 8 px past it)
           minHeight: 48,
-          paddingHorizontal: 12,
+          paddingHorizontal: 8,
+          marginHorizontal: -8,
           borderRadius: RADIUS,
           flexDirection: "row",
           alignItems: "center",
@@ -194,7 +196,7 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
           {t`Back`}
         </AText>
       </Pressable>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, padding: 8 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 8 }}>
         {leading}
         <View style={{ flex: 1, minWidth: 0 }}>
           <AText autoDir variant="labelTight" weight="semibold" color={palette.fg} numberOfLines={1}>
@@ -216,7 +218,7 @@ export function ListHead({ leading, name, sub, onBack, backTestID }: { leading: 
  */
 export const FlatSettingsMenu = createContext(false);
 
-/** A category: its title 13/20 600 muted, then its rows in one group (radius 14) */
+/** A category: its title 13/20 600 muted, then its rows in one box (radius 16, the 1 px card edge) */
 export function ListCategory({ title, children }: { title?: string; children: ReactNode }) {
   const { palette } = useTheme();
   const flat = useContext(FlatSettingsMenu);
@@ -234,11 +236,11 @@ export function ListCategory({ title, children }: { title?: string; children: Re
   return (
     <View style={{ gap: 12 }}>
       {title ? (
-        <AText variant="smallLoose" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 8 }}>
+        <AText variant="smallLoose" weight="semibold" color={palette.muted} numberOfLines={1} accessibilityRole="header" style={{ paddingHorizontal: 2 }}>
           {title}
         </AText>
       ) : null}
-      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>{children}</View>
+      <View style={{ borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden" }}>{children}</View>
     </View>
   );
 }

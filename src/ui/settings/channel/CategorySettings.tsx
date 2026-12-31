@@ -216,7 +216,7 @@ function CategoryPermissions({ server, data, onBack, onOverview }: { server: Ser
       {leaking.length ? (
         <RowGroup>
           <Pressable testID="category-leak-warning" accessibilityRole="button" onPress={onOverview} style={({ pressed }) => ({ flexDirection: "row", gap: 14, alignItems: "center", minHeight: 56, padding: 14, backgroundColor: pressed ? palette.navSelected : "transparent" })}>
-            <Icon name="warning" size="lg" color="#F5B84B" />
+            <Icon name="warning" size="lg" color={palette.warningText} />
             <View style={{ flex: 1, gap: 2 }}>
               <AText variant="bodyLarge" weight="medium" color={palette.fg}>
                 {t`Some channels here can be seen by people outside this category`}

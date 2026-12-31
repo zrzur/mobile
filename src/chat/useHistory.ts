@@ -8,9 +8,11 @@ import { type Emitter, useSdkEvent } from "@/sdk/bridge";
 import { readPrefs, SAVE_DATA_DEFAULTS, SAVE_DATA_KEY } from "@/ui/settings/user/userPrefs";
 import { clearMark, markEnter, markExit } from "@/ui/kit/useMotion";
 
+import { keptMessageIds } from "./keep";
 import { type RawPage, cachedPage, savePage } from "./messageCache";
 import { createArrivals, type MessageWithPictures, pictureUrlsOf, readyPictures } from "./messagePictures";
 import { addLive, addNewer, addOlder, catchUp, emptyWindow, fromLatest, fromNearby, type HistoryWindow, landingId, PAGE, removeId } from "./history";
+import { holdChannel } from "./release";
 
 type MessageEvents = {
   messageCreate: [message: Message];
@@ -294,6 +296,19 @@ export function useHistory(channel: Channel | undefined, around?: string) {
   // new messages in order; someone else's with pictures waits for them (web Messages onMessage)
   const [arrivals] = useState(createArrivals);
   useEffect(() => () => arrivals.clear(), [channel, arrivals]);
+
+  // the channel's messages leave the store a little after its last screen closes (D3, low RAM)
+  const channelId = channel?.id;
+  useEffect(() => {
+    if (!channelId) return;
+    return holdChannel(
+      {
+        messages: client.messages as never,
+        keep: (id) => new Set([client.channels.get(id)?.lastMessageId, ...keptMessageIds()].filter((x): x is string => !!x)),
+      },
+      channelId,
+    );
+  }, [client, channelId]);
 
   const events = client as unknown as Emitter<MessageEvents>;
   useSdkEvent(events, "messageCreate", (message) => {

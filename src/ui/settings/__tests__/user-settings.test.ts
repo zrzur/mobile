@@ -31,6 +31,7 @@ beforeAll(() => {
 describe("user settings list", () => {
   it("lists the phone pages in web order and hides tab-only pages", () => {
     const groups = userSectionGroups(userSections(i18n, { billing: false, video: true }));
+    // My data too: the phone is a full copy of the desktop (2026-12-31)
     expect(groups.map(([c]) => c)).toEqual(["User settings", "Help & safety", "Client settings"]);
     expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
   });
@@ -46,11 +47,13 @@ describe("user settings list", () => {
     expect(all.some((s) => s.id === "developers")).toBe(false);
   });
 
-  it("shows no subscriptions on the phone, even where billing is on", () => {
+  it("shows Zrzur Feather only where billing applies (K44, K45: bought through the stores)", () => {
     const on = userSections(i18n, { billing: true, video: true });
-    expect(userSectionAllowed(on, "plus")).toBe(false);
-    expect(userSectionAllowed(on, "subscriptions")).toBe(false);
-    expect(userSectionGroups(on).map(([c]) => c)).not.toContain("Subscriptions");
+    expect(userSectionAllowed(on, "plus")).toBe(true);
+    expect(userSectionGroups(on).map(([c]) => c)).toContain("Subscriptions");
+    const off = userSections(i18n, { billing: false, video: true });
+    expect(userSectionAllowed(off, "plus")).toBe(false);
+    expect(userSectionGroups(off).map(([c]) => c)).not.toContain("Subscriptions");
   });
 
 
@@ -67,9 +70,9 @@ describe("device preferences", () => {
     expect(readPrefs(null, VOICE_DEFAULTS)).toEqual(VOICE_DEFAULTS);
     expect(readPrefs("not json", SOUND_DEFAULTS)).toEqual(SOUND_DEFAULTS);
     expect(readPrefs("[1,2]", SOUND_DEFAULTS)).toEqual(SOUND_DEFAULTS);
-    const v = readPrefs(JSON.stringify({ inputVolume: 2.5, threshold: "loud", extra: 1 }), VOICE_DEFAULTS);
-    expect(v.inputVolume).toBe(2.5);
-    expect(v.threshold).toBe(-50);
+    const v = readPrefs(JSON.stringify({ outputVolume: 2.5, highQuality: "loud", extra: 1 }), VOICE_DEFAULTS);
+    expect(v.outputVolume).toBe(2.5);
+    expect(v.highQuality).toBe(false);
     expect("extra" in v).toBe(false);
     expect(readPrefs(JSON.stringify({ date: "YYYY-MM-DD" }), DATETIME_DEFAULTS)).toEqual({ date: "YYYY-MM-DD", time: "HH:mm" });
   });
@@ -142,7 +145,9 @@ describe("appearance presets", () => {
 
   it("recolours the other presets from their surfaces", () => {
     const amoled = presetPalette(PRESETS.find((p) => p.id === "amoled")!);
-    expect(amoled.frame).toBe("#000000");
+    // as the desktop: the app colour is the rail, the sidebar colour the page
+    expect(amoled.rail).toBe("#000000");
+    expect(amoled.frame).toBe("#070708");
     expect(amoled.dark).toBe(true);
     const paper = presetPalette(PRESETS.find((p) => p.id === "paper")!);
     expect(paper.dark).toBe(false);
@@ -154,7 +159,7 @@ describe("appearance presets", () => {
   it("falls back to the default of the chosen mode", () => {
     expect(resolvePalette({ preset: "graphite", mode: "light", accent: null }, true)).toBe(LIGHT);
     expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, true)).toBe(DARK);
-    expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, false).frame).toBe("#EDE6DA");
+    expect(resolvePalette({ preset: "paper", mode: "system", accent: null }, false).rail).toBe("#EDE6DA");
     expect(resolvePalette({ preset: "nope", mode: "dark", accent: null }, false)).toBe(DARK);
   });
 

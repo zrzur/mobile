@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useState } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
 
 import type { AccountRestriction } from "@/auth/flow";
@@ -17,10 +18,11 @@ const MONO = Platform.select({ ios: "Menlo", default: "monospace" });
 function untilText(locale: string, until?: string): string | undefined {
   const at = until ? new Date(until) : undefined;
   if (!at || Number.isNaN(at.getTime())) return undefined;
+  // one unit: the time never breaks away from its "AM" or "م" (web: no-break spaces)
   try {
-    return at.toLocaleString(locale, { dateStyle: "full", timeStyle: "short" });
+    return at.toLocaleString(locale, { dateStyle: "full", timeStyle: "short" }).replace(/ /g, " ");
   } catch {
-    return at.toLocaleString();
+    return at.toLocaleString().replace(/ /g, " ");
   }
 }
 
@@ -47,13 +49,54 @@ function MailLink({ href, children }: { href: string; children: string }) {
  * and how to appeal with the reference. It takes the whole sign-in card;
  * "Back to sign in" brings the form back.
  */
-export function FlowRestricted({ restriction, onBack }: { restriction?: AccountRestriction; onBack: () => void }) {
+export function FlowRestricted({
+  restriction,
+  onBack,
+  onKeep,
+}: {
+  restriction?: AccountRestriction;
+  onBack: () => void;
+  /** "Keep my account", for an account its owner asked to delete (Zrzur 26.5) */
+  onKeep?: () => Promise<unknown>;
+}) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const kind = restriction?.kind ?? "Disabled";
   const until = untilText(i18n.locale, restriction?.until);
   const reference = restriction?.reference;
   const formatUntil = () => until ?? "";
+  const [keeping, setKeeping] = useState(false);
+
+  // the person asked to delete this account: when, and a way to keep it (web FlowRestricted)
+  if (kind === "DeletionScheduled") {
+    const keep = async () => {
+      if (keeping || !onKeep) return;
+      setKeeping(true);
+      try {
+        await onKeep();
+      } finally {
+        setKeeping(false);
+      }
+    };
+    return (
+      <>
+        <FlowTitle
+          subtitle={
+            until
+              ? t`This account will be deleted on ${formatUntil()}. Keep it, and everything stays as it was.`
+              : t`You asked us to delete this account. Keep it, and everything stays as it was.`
+          }
+        >
+          {t`Your account is waiting to be deleted`}
+        </FlowTitle>
+        <FlowActions back={onBack} backLabel={t`Back to sign in`}>
+          <AuthButton status={keeping ? "submitting" : "ready"} onPress={() => void keep()} disabled={!onKeep} testID="restricted-keep">
+            {t`Keep my account`}
+          </AuthButton>
+        </FlowActions>
+      </>
+    );
+  }
 
   const mail = reference ? `mailto:${SUPPORT}?subject=${encodeURIComponent(`Appeal ${reference}`)}` : `mailto:${SUPPORT}`;
   const label = (text: string) => (

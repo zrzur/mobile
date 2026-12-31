@@ -69,3 +69,13 @@ export function monoFamily(): string {
   const chosen = monoFont();
   return chosen ? familyFor(chosen, "regular") : SYSTEM_MONO;
 }
+
+/**
+ * The line height text gets. IBM Plex Sans Arabic draws marks down to 0.6 of
+ * the size below the baseline (the dots under ي, ج), deeper than a line of
+ * 1.5 holds, and Android cuts what leaves the text's box: Arabic lines are at
+ * least 1.72 × the size (the font's own full height) and 2 px over the scale.
+ */
+export function lineHeightFor(locale: string, line: number, size: number): number {
+  return locale === "ar" ? Math.max(line + 2, Math.ceil(size * 1.72)) : line;
+}

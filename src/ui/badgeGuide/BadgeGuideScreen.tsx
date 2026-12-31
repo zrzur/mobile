@@ -59,7 +59,7 @@ export function BadgeGuideScreen() {
 
   const how = (value: BadgeHow) => ({ automatic: t`Automatic`, application: t`By application`, team: t`Given by the team`, none: t`Not obtainable` })[value];
   const sections = shownSections(guide.sections, catalogue, SUBSCRIPTIONS_ON_PHONE);
-  const box = { padding: 16, borderRadius: radius.lg, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.borderSubtle } as const;
+  const box = { padding: 16, borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder } as const;
 
   return (
     <SafeAreaView testID="badge-guide" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
@@ -69,10 +69,8 @@ export function BadgeGuideScreen() {
         </AText>
       </ScreenHeader>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 48, gap: 24 }}>
+        {/* the title is in the header bar already: only what the page is for */}
         <View style={{ gap: 8 }}>
-          <AText variant="title" weight="bold" color={palette.header} accessibilityRole="header">
-            {t`Zrzur badges`}
-          </AText>
           <AText variant="bodyLarge" color={palette.fg2}>
             {t`What each badge means and how it is earned.`}
           </AText>

@@ -15,7 +15,7 @@ import { Avatar } from "@/ui/Avatar";
 import { AText, Button, Icon, KeyboardFooter, PressableRow, ScreenHeader, TextField, Toggle, openExternal, useLeaveGuard } from "@/ui/kit";
 import { KeyboardScrollView } from "@/ui/kit/keyboard";
 
-import { FlowArt, type FlowArtName } from "./FlowArt";
+import { type IconName } from "@/ui/Icon";
 import { InviteCard } from "./InviteCard";
 import { parseInviteCode } from "./inviteLogic";
 import { importAvailability } from "./serverImport";
@@ -37,6 +37,7 @@ import {
   withTimeout,
 } from "./serverTemplates";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 const SERVER_RULES = "https://zrzur.com/legal/server-owner-rules";
 const WRITE_TIMEOUT = 20_000;
@@ -72,8 +73,19 @@ function useTemplateNames(): Record<string, string> {
   };
 }
 
-/** One choice on a step (web ServerFlowParts Row): picture, words, caret */
-function Row({ art, label, onPress, testID }: { art: FlowArtName; label: string; onPress: () => void; testID?: string }) {
+/** The line icon each choice shows (a plain icon in the row's 24 px slot, no tinted tile) */
+type RowArt = "scratch" | "gaming" | "friends" | "community" | "people" | "copy";
+const ROW_ICONS: Record<RowArt, IconName> = {
+  scratch: "sparkle",
+  gaming: "game-controller",
+  friends: "users",
+  community: "users-three",
+  people: "chats-circle",
+  copy: "copy",
+};
+
+/** One choice on a step (web ServerFlowParts Row): icon, words, caret */
+function Row({ art, label, onPress, testID }: { art: RowArt; label: string; onPress: () => void; testID?: string }) {
   const { palette } = useTheme();
   return (
     <PressableRow
@@ -97,7 +109,9 @@ function Row({ art, label, onPress, testID }: { art: FlowArtName; label: string;
         overflow: "hidden",
       }}
     >
-      <FlowArt name={art} />
+      <View style={{ width: 24, alignItems: "center", justifyContent: "center" }}>
+        <Icon name={ROW_ICONS[art]} size="lg" color={palette.iconNeutral} />
+      </View>
       <AText variant="body" weight="semibold" color={palette.fg} style={{ flex: 1 }}>
         {label}
       </AText>
@@ -334,9 +348,9 @@ export function AddServerFlow({ code }: { code?: string }) {
                   ))}
                 </View>
                 {/* web: "Copy a server setup" sits with the ready-made starts, when the server has it on */}
-                {importAvailability(client).open ? (
+                {ON_PHONE.copyServer && importAvailability(client).open ? (
                   <View style={{ marginTop: 8 }}>
-                    <Row art="community" label={t`Copy a server setup`} testID="create-copy" onPress={() => router.push("/copy-server")} />
+                    <Row art="copy" label={t`Copy a server setup`} testID="create-copy" onPress={() => router.push("/copy-server")} />
                   </View>
                 ) : null}
                 {/* phones: the page ends with the invite block */}
@@ -401,11 +415,6 @@ export function AddServerFlow({ code }: { code?: string }) {
                         <Icon name="image" size="xxl" color={palette.iconMuted} />
                       </View>
                     )}
-                    {!icon ? (
-                      <View style={{ position: "absolute", top: 0, start: 56, width: 24, height: 24, borderRadius: radius.full, backgroundColor: palette.accent, alignItems: "center", justifyContent: "center" }}>
-                        <Icon name="plus" size="sm" color={palette.onAccent} />
-                      </View>
-                    ) : null}
                   </Pressable>
                   {icon ? (
                     <Pressable

@@ -397,7 +397,7 @@ export function VoiceRecorder({
     >
       {holding ? <LockPill /> : null}
       {holding ? null : (
-      <IconButton testID="voice-discard" icon="trash" size="menu" shape="round" label={t`Discard recording`} onPress={discard} />
+      <IconButton testID="voice-discard" icon="trash" size="menu" label={t`Discard recording`} onPress={discard} />
       )}
 
       {active ? (
@@ -445,7 +445,7 @@ export function VoiceRecorder({
       {holding ? (
         // under the finger: the microphone, lit while it records
         <View style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-          <View style={{ width: 40, height: 40, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: palette.accent }}>
+          <View style={{ width: 40, height: 40, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.accent }}>
             <Icon name="microphone" size="menu" color={palette.onAccent} />
           </View>
         </View>
@@ -460,7 +460,7 @@ export function VoiceRecorder({
         style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", opacity: active ? 1 : 0.4 }}
       >
         {({ pressed }) => (
-          <View style={{ width: 32, height: 32, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent }}>
+          <View style={{ width: 32, height: 32, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: pressed ? palette.accentPressed : palette.accent }}>
             <Icon name="paper-plane-tilt" size="menu" color={palette.onAccent} />
           </View>
         )}

@@ -137,6 +137,8 @@ export const remindersChanged = () => emit({ changes: snapshot.changes + 1 });
 /** Messages known to be in the saved list (so the sheet can offer "Remove from saved") */
 const saved = new Set<string>();
 export const isKnownSaved = (id: string) => saved.has(id);
+/** Messages saved or of a reminder that came due: their screens read them from the store */
+export const keptMessageIds = (): string[] => [...saved, ...snapshot.arrived.map((r) => r.message)];
 let savedVersion = 0;
 const savedChanged = () => {
   savedVersion++;
@@ -148,8 +150,8 @@ const savedChanged = () => {
  * right after saving
  */
 export function useKnownSaved(id: string): boolean {
-  useSyncExternalStore(subscribe, () => savedVersion);
-  return saved.has(id);
+  const version = useSyncExternalStore(subscribe, () => savedVersion);
+  return version >= 0 && saved.has(id);
 }
 
 export async function fetchSaved(client: Client, options: { before?: number; query?: string; limit?: number } = {}): Promise<SavedPage> {

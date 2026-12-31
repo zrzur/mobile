@@ -90,23 +90,24 @@ export function tileTint(id: string): string {
 }
 
 /**
- * The call bar on a phone (web: phoneCall.css): one bar `width - 28` wide,
- * 12 px inside, 8 px between buttons; 52 px buttons and a 64 px hang up.
- * With more buttons than fit, they shrink together, never below 44 px.
+ * The call bar on a phone: one bar `width - 28` wide, 12 px inside, 8 px
+ * between buttons; the desktop's 48 px buttons and 64 px hang up. With more buttons than fit, they shrink together, never below 44 px.
  *
  * @param count Buttons in the bar, hang up included
  */
 export function barButtons(count: number, width: number): { size: number; hangUp: number } {
   const inner = Math.min(width, PHONE_MAX_WIDTH) - CALL_EDGE * 2 - 12 * 2;
   const gaps = 8 * Math.max(0, count - 1);
-  // the hang up is 12 px wider than the others
-  const fit = Math.floor((inner - gaps - 12) / Math.max(1, count));
-  const size = Math.max(44, Math.min(52, fit));
-  return { size, hangUp: size + 12 };
+  // the hang up is 16 px wider than the others
+  const fit = Math.floor((inner - gaps - 16) / Math.max(1, count));
+  const size = Math.max(44, Math.min(48, fit));
+  return { size, hangUp: size + 16 };
 }
 
-/** The DM call's bar on a phone (web dmCall.css, ControlButton sm): 48 px round buttons, a 64 px hang up */
-export const DM_BAR = { size: 48, hangUp: 64 } as const;
+/** A reaction over a tile: a quarter of its height, 22 to 56 px, closer to the corner of a small tile (desktop: reactions.rs) */
+export function reactionPlace(height: number): { size: number; edge: number } {
+  return { size: Math.round(Math.min(56, Math.max(22, height * 0.24))), edge: height < 110 ? 5 : 12 };
+}
 
 /**
  * What the call's speaker button in the top row shows (web CallTop): the

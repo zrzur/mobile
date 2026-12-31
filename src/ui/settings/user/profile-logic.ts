@@ -251,8 +251,20 @@ export function memberEdit(original: { nickname: string; pronouns: string }, dra
   return data;
 }
 
-/** A file size the way the web's humanFileSize writes it (KB / MB, base 1000) */
-export function humanSize(bytes: number): string {
+/**
+ * A file size the way the web's humanFileSize writes it (KB / MB, base 1000).
+ * With a locale the unit is the language's own (Arabic writes ميغابايت, after the number).
+ */
+export function humanSize(bytes: number, locale?: string): string {
+  if (locale) {
+    const unit = bytes >= 1_000_000 ? "megabyte" : bytes >= 1_000 ? "kilobyte" : "byte";
+    const value = unit === "megabyte" ? Math.round((bytes / 1_000_000) * 10) / 10 : unit === "kilobyte" ? Math.round(bytes / 1_000) : bytes;
+    try {
+      return new Intl.NumberFormat(locale === "zh-Hans" ? "zh-CN" : locale, { style: "unit", unit, unitDisplay: "short", maximumFractionDigits: 1, numberingSystem: "latn" }).format(value);
+    } catch {
+      // an engine without unit formatting: the plain form below
+    }
+  }
   if (bytes >= 1_000_000) return `${Math.round((bytes / 1_000_000) * 10) / 10} MB`;
   if (bytes >= 1_000) return `${Math.round(bytes / 1_000)} KB`;
   return `${bytes} B`;

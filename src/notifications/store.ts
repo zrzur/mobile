@@ -23,10 +23,17 @@ import {
   defaultOptions,
   muteActive,
   muteFor,
+  nextClockTick,
   parseOptions,
   withEntry,
 } from "./levels";
 import { type NotificationCache, SYNC_KEY, emptyCache, mergeDecision, readCache, remoteEntry } from "./sync";
+
+/** A message request in the Spam folder: the SDK reads `request_spam` and clears it on accept */
+function isSpamRequest(channel: Channel): boolean {
+  const c = channel as Channel & { requestSpam?: boolean; requestFor?: string };
+  return channel.type === "DirectMessage" && c.requestSpam === true && !!c.requestFor && channel.recipient?.relationship !== "Friend";
+}
 
 const CACHE_FILE = "notification-options.json";
 const SAVE_DELAY = 800;
@@ -80,13 +87,16 @@ type MuteOptions = {
 
 export class NotificationStore {
   readonly options: Accessor<NotificationOptions>;
-  /** the time, a minute at a time, so timed mutes run out on screen */
+  /**
+   * the time, moved when a timed mute ends and at midnight (nextClockTick),
+   * so mutes run out on screen without a wake every minute
+   */
   readonly now: Accessor<number>;
   #setOptions: (value: NotificationOptions) => void;
   #setNow: (value: number) => void;
   #client: Client;
   #cache: NotificationCache = emptyCache();
-  #tick: ReturnType<typeof setInterval> | undefined;
+  #tick: ReturnType<typeof setTimeout> | undefined;
   #saveTimer: ReturnType<typeof setTimeout> | undefined;
   #started = false;
 
@@ -96,7 +106,11 @@ export class NotificationStore {
     const [now, setNow] = createSignal(Date.now());
     this.options = options;
     this.now = now;
-    this.#setOptions = setOptions;
+    // a new mute (or one taken off) may end sooner than the clock's next move
+    this.#setOptions = (value) => {
+      setOptions(value);
+      if (this.#started) this.#schedule();
+    };
     this.#setNow = setNow;
   }
 
@@ -105,10 +119,12 @@ export class NotificationStore {
     if (this.#started) return;
     this.#started = true;
     const mutes = this.#client.options as unknown as MuteOptions;
-    // a direct message with someone ignored is quiet like a muted one (client/ignored)
-    mutes.channelIsMuted = (channel) => isIgnoredConversation(channel) || channelMuted(this.options(), channel.id, channel.serverId || undefined, this.now());
-    mutes.channelExclusiveMuted = (channel) => isIgnoredConversation(channel) || muteActive(this.options().channel_mutes[channel.id], this.now());
-    this.#tick = setInterval(() => this.#setNow(Date.now()), 60_000);
+    // a direct message with someone ignored is quiet like a muted one (client/ignored),
+    // and so is a request in the Spam folder (proposal 0026, web Controller)
+    const quiet = (channel: Channel) => isIgnoredConversation(channel) || isSpamRequest(channel);
+    mutes.channelIsMuted = (channel) => quiet(channel) || channelMuted(this.options(), channel.id, channel.serverId || undefined, this.now());
+    mutes.channelExclusiveMuted = (channel) => quiet(channel) || muteActive(this.options().channel_mutes[channel.id], this.now());
+    this.#schedule();
     (this.#client as unknown as SettingsEvents).on("userSettingsUpdate", this.#onRemote);
     void loadCache().then((cache) => {
       if (!this.#started) return;
@@ -121,9 +137,23 @@ export class NotificationStore {
     });
   }
 
+  /** Sleep until the clock next has to move, then move it and sleep again */
+  #schedule() {
+    if (this.#tick) clearTimeout(this.#tick);
+    const at = Date.now();
+    // a second late: the mute has surely ended when the time is read
+    this.#tick = setTimeout(() => {
+      this.#tick = undefined;
+      if (!this.#started) return;
+      this.#setNow(Date.now());
+      this.#schedule();
+    }, nextClockTick(this.options(), at) - at + 1000);
+  }
+
   stop() {
     this.#started = false;
-    if (this.#tick) clearInterval(this.#tick);
+    if (this.#tick) clearTimeout(this.#tick);
+    this.#tick = undefined;
     if (this.#saveTimer) clearTimeout(this.#saveTimer);
     (this.#client as unknown as SettingsEvents).off("userSettingsUpdate", this.#onRemote);
   }

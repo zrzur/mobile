@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { Server } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 
 import { describeError } from "@/auth/errorText";
 import { clock } from "@/chat/time";
@@ -43,11 +43,13 @@ import { ChipChoice } from "./controls";
 import { LoadError, Loading } from "@/ui/kit/States";
 import { PickerSheet, SelectPill } from "@/ui/kit/Select";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 type Hours = 0 | 1 | 6 | 12 | 24;
 
 /** Emergency (web: ServerEmergency): pauses, auto-saved */
 function Emergency({ server }: { server: Server }) {
+  const narrow = useWindowDimensions().width < 600;
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
   const s = useFields(server, (v) => ({ invites: v.invitesPausedUntil?.getTime() ?? 0, dms: v.dmsPausedUntil?.getTime() ?? 0, level: v.verificationLevel }));
@@ -88,9 +90,10 @@ function Emergency({ server }: { server: Server }) {
   const levelName = { None: t`None`, Low: t`Low`, Medium: t`Medium`, High: t`High` }[s.level as "None"] ?? s.level;
   return (
     <>
-      <SettingsSection title={t`Emergency`} description={t`Pause invites or messages during a raid.`}>
+      {/* the page says this sentence itself unless it carries the phone's wider line: never twice */}
+      <SettingsSection title={t`Emergency`} description={ON_PHONE.serverBuilders ? t`Pause invites or messages during a raid.` : undefined}>
         <View style={{ gap: 8 }}>
-          <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
             {t`Pauses`}
           </AText>
           <RowGroup>
@@ -107,11 +110,13 @@ function Emergency({ server }: { server: Server }) {
                   icon={r.icon}
                   title={r.title}
                   description={active ? t`Paused until ${time}.` : r.text}
+                  // a phone: the duration and the button under the text (long languages squeezed it to five lines)
+                  stack={!active && narrow}
                   control={
                     active ? (
                       <SmallButton label={t`End now`} accessibilityLabel={t`End now: ${label}`} disabled={!manage || pending} onPress={() => pause(r.kind, 0)} />
                     ) : (
-                      <View style={{ alignItems: "flex-end" }}>
+                      <View style={narrow ? { flexDirection: "row", alignItems: "center", gap: 8 } : { alignItems: "flex-end" }}>
                         <SelectPill label={t`Duration: ${label}`} value={duration} disabled={!manage || pending} onPress={() => setPicker(r.kind)} testID={`pause-${r.kind}-duration`} />
                         <SmallButton label={t`Pause`} accessibilityLabel={label} testID={`pause-${r.kind}`} disabled={!manage || pending} onPress={() => pause(r.kind, hours[r.kind])} />
                       </View>
@@ -122,7 +127,7 @@ function Emergency({ server }: { server: Server }) {
             })}
           </RowGroup>
           <InlineError message={error} />
-          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ marginTop: 8 }}>
+          <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ marginTop: 8, paddingHorizontal: 2 }}>
             {t`Lasting protection`}
           </AText>
           <RowGroup>
@@ -402,7 +407,7 @@ function Filters({ server }: { server: Server }) {
     <SettingsSection title={t`Filters`} description={t`Rules that stop spam, bad words and unwanted links.`}>
       <View style={{ gap: 8 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, paddingHorizontal: 2 }}>
             <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
               {t`Rules`}
             </AText>
@@ -625,9 +630,9 @@ function ShieldPresets({
 export function SafetyPage({ server }: { server: Server }) {
   const { t } = useLingui();
   return (
-    <SettingsPage title={t({ message: "Safety", context: "server-settings" })} description={t`Emergency tools, and filters against spam and unwanted links.`} testID="server-safety">
+    <SettingsPage title={t({ message: "Safety", context: "server-settings" })} description={ON_PHONE.serverBuilders ? t`Emergency tools, and filters against spam and unwanted links.` : t`Pause invites or messages during a raid.`} testID="server-safety">
       <Emergency server={server} />
-      <Filters server={server} />
+      {ON_PHONE.serverBuilders ? <Filters server={server} /> : null}
     </SettingsPage>
   );
 }

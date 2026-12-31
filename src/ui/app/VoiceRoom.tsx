@@ -10,7 +10,8 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { radius } from "@/theme/tokens";
 import { callStore } from "@/voice/call";
 import { occupancy } from "@/voice/logic";
-import { useStoreFields } from "@/voice/store";
+import { roomLive } from "@/voice/roomLive";
+import { useStore, useStoreFields } from "@/voice/store";
 
 import { UserAvatar } from "../Avatar";
 import { Icon } from "../Icon";
@@ -71,15 +72,22 @@ export function VoiceOccupancy({ channel }: { channel: Channel | undefined }) {
  * Who is in a voice channel, under its row (web VoiceChannelPreview): 24 px
  * round avatars and names, hanging under the channel name, with muted,
  * deafened, camera and screen marks at the end. Someone speaking (in the call
- * you are in) gets an accent ring.
+ * you are in) gets an accent ring. The room's status line stands above them.
  */
 export function VoicePeople({ channel }: { channel: Channel | undefined }) {
   const ids = useFields(channel, (c) => [...c.voiceParticipants.keys()]) ?? [];
   const { speaking, channelId } = useStoreFields(callStore, ["speaking", "channelId"] as const);
+  const status = useStore(roomLive, (l) => (channel ? l.status[channel.id] : undefined));
+  const { palette } = useTheme();
   if (!channel || !ids.length) return null;
   const live = channelId === channel.id ? speaking : [];
   return (
     <View testID={`voice-people-${channel.id}`} style={{ marginStart: 36, marginEnd: 16, marginBottom: 4 }}>
+      {status ? (
+        <AText testID={`voice-status-${channel.id}`} autoDir variant="small" color={palette.muted} numberOfLines={1} style={{ paddingHorizontal: 4, paddingBottom: 2 }}>
+          {status}
+        </AText>
+      ) : null}
       {ids.map((id) => (
         <VoicePerson key={id} channel={channel} userId={id} speaking={live.includes(id)} />
       ))}

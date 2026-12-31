@@ -35,6 +35,7 @@ import { Logo } from "../Logo";
 
 import { MentionDot, StateBar, UnreadDot, type VoiceMark, VoiceDot } from "./railMarks";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** The release this build belongs to (web CONFIGURATION.RELEASE_CHANNEL; read as Settings reads it) */
 const RELEASE_CHANNEL = resolveReleaseChannel(
@@ -219,7 +220,7 @@ export function Rail({ selected }: { selected?: string }) {
   return (
     <ChromeScale>
       <RailDragProvider value={drag}>
-        <View style={{ width: 72, height: "100%", backgroundColor: palette.frame }}>
+        <View style={{ width: 72, height: "100%", backgroundColor: palette.rail }}>
           <Animated.ScrollView
             ref={scroll}
             testID="rail"
@@ -267,7 +268,7 @@ export function Rail({ selected }: { selected?: string }) {
                       accessibilityLabel={t`Beta version: some things may still change.`}
                       style={{ position: "absolute", start: 0, end: 0, bottom: -6, alignItems: "center" }}
                     >
-                      <View style={{ height: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
+                      <View style={{ minHeight: 16, paddingHorizontal: 6, borderRadius: radius.full, borderWidth: 1, borderColor: palette.borderSoft, backgroundColor: palette.field, justifyContent: "center" }}>
                         <AText variant="micro" weight="semibold" color={palette.fg2} maxFontSizeMultiplier={1}>
                           {t`Beta`}
                         </AText>
@@ -313,7 +314,7 @@ export function Rail({ selected }: { selected?: string }) {
                 {({ hovered }) => <Icon name="plus" size="xxl" color={hovered ? palette.fg : palette.iconNeutral} />}
               </PressScale>
               {/* Zrzur's own Discover; phones reach it from the bottom bar (web ServerList, hidden on _phone) */}
-              {wide ? (
+              {wide && ON_PHONE.discover ? (
                 <PressScale
                   testID="tab-discover"
                   accessibilityRole="button"

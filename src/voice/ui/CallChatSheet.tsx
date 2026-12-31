@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { settleReaction } from "@/chat/reactions/settle";
 import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { Message } from "@zrzur/sdk/solid";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -9,7 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 
 import { Divider, Loading, NoteBox, SheetHeader } from "@/ui/kit";
-import { ChatToast } from "@/chat/ChatOverlays";
+import { hiddenCallLine } from "@/chat/callMessage";
 import { BlockedRow } from "@/chat/BlockedRow";
 import { IgnoredRow } from "@/chat/IgnoredRow";
 import { ComposerInfo, type ComposerMode, dismissComposerPanel } from "@/chat/Composer";
@@ -20,7 +21,7 @@ import { OutboxRow } from "@/chat/outbox/OutboxRow";
 import { extraRows, type ExtraRow } from "@/chat/outbox/rows";
 import { visibleEntries } from "@/chat/outbox/rules";
 import { useOutbox, useOutboxFlush } from "@/chat/outbox/store";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { RichComposer } from "@/chat/RichComposer";
 import { longDate } from "@/chat/time";
 import { buildRows, type ChatRow, type MessageMeta } from "@/chat/rows";
@@ -277,7 +278,7 @@ function CallChat({ channelId }: { channelId: string }) {
     const metas: MessageMeta[] = [];
     for (const mid of ids) {
       const m = client.messages.get(mid);
-      if (!m) continue;
+      if (!m || hiddenCallLine(m)) continue;
       metas.push({
         id: m.id,
         authorId: m.authorId,
@@ -349,7 +350,7 @@ function CallChat({ channelId }: { channelId: string }) {
                 if (item.kind === "start") {
                   return (
                     <View style={{ paddingVertical: 24, gap: 8 }}>
-                      <AText autoDir variant="title" weight="bold" color={palette.header}>
+                      <AText autoDir autoAlign={false} variant="title" weight="bold" color={palette.header}>
                         {head?.name ?? ""}
                       </AText>
                       <AText variant="label" color={palette.muted}>
@@ -386,7 +387,6 @@ function CallChat({ channelId }: { channelId: string }) {
               }}
             />
           )}
-          <ChatToast />
         </View>
       </VisibleRowsProvider>
       <ComposerInfo channel={channel} onToast={showToast} />
@@ -420,7 +420,7 @@ function CallChat({ channelId }: { channelId: string }) {
         onPick={(entry) => {
           const target = reactTo;
           setReactTo(null);
-          if (target) void target.react(entryReaction(entry));
+          if (target) settleReaction(target.react(entryReaction(entry)));
         }}
       />
     </View>

@@ -14,9 +14,12 @@ import { AText } from "@/ui/kit/Text";
 
 import { ControlRow, InlineError, SettingsSection, Toggle } from "../parts";
 import { FieldLabel } from "./controls";
+import { TicketRules } from "./TicketRules";
 import { PickerSheet, SelectField } from "@/ui/kit/Select";
 import { draftOf, MAX_TYPES, newTypeId, sameDraft, type TicketsDraft, type TicketsSettings, ticketsBody, toggleRole, typesReady } from "./ticketsLogic";
 import { radius } from "@/theme/tokens";
+import { LevelNote, PausedBadge } from "@/ui/server/LevelLock";
+import { lockedByLevel, perkLimit, usePerks } from "@/ui/server/perks";
 import { openChannel } from "@/ui/server/tickets/OpenTicketSheet";
 import { ticketBoard, ticketBoardLine } from "@/ui/server/tickets/ticketLogic";
 
@@ -33,6 +36,9 @@ export function TicketsSection({ server }: { server: Server }) {
   const { palette } = useTheme();
   const client = useClient();
   const manage = server.havePermission("ManageServer");
+  // proposal 0007: how many kinds this server's level allows (saved ones past it are paused)
+  const perks = usePerks(server.id);
+  const maxTypes = perkLimit(perks, "ticket_types", MAX_TYPES);
   const info = useFields(server, (s) => ({
     roles: s.orderedRoles.map((role) => ({ id: role.id, name: role.name, colour: role.colour })) as Role[],
     categories: (s.categories ?? []).map((category) => ({ id: category.id, title: category.title })),
@@ -72,7 +78,7 @@ export function TicketsSection({ server }: { server: Server }) {
     setPending(true);
     setError(undefined);
     try {
-      const tickets = ticketsBody(enabled, values);
+      const tickets = ticketsBody(enabled, values, stored);
       const answer = (await client.api.patch(`/servers/${server.id as ""}` as never, { tickets } as never)) as { tickets?: TicketsSettings | null } | undefined;
       const next = answer && "tickets" in answer ? (answer.tickets ?? null) : { ...tickets };
       setStored(next);
@@ -155,6 +161,7 @@ export function TicketsSection({ server }: { server: Server }) {
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <TextField label={t`Name`} maxLength={32} editable={manage} value={type.name} placeholder={t`Support`} onChangeText={(name) => setType(type.id, { name })} />
                     </View>
+                    {index >= maxTypes ? <PausedBadge testID={`tickets-type-${index}-paused`} /> : null}
                     <IconButton icon="trash" size="menu" danger disabled={!manage} label={t`Remove this kind`} onPress={() => setDraft((now) => ({ ...now, types: now.types.filter((one) => one.id !== type.id) }))} />
                   </View>
                   {info.roles.length ? (
@@ -167,7 +174,10 @@ export function TicketsSection({ server }: { server: Server }) {
                   ) : null}
                 </View>
               ))}
-              {draft.types.length < MAX_TYPES ? (
+              {draft.types.length >= maxTypes && maxTypes < MAX_TYPES && lockedByLevel(perks) ? (
+                <LevelNote testID="tickets-types-level" text={t`More kinds of ticket need a Level 3 server. Kinds past the limit stay saved and are paused.`} />
+              ) : null}
+              {draft.types.length < maxTypes ? (
                 <View style={{ alignItems: "flex-start" }}>
                   <Button
                     size="sm"
@@ -181,6 +191,8 @@ export function TicketsSection({ server }: { server: Server }) {
                 </View>
               ) : null}
             </View>
+
+            <TicketRules server={server} draft={draft} manage={manage} set={(change) => setDraft((now) => ({ ...now, ...change }))} />
 
             <View style={{ gap: 8 }}>
               <SubTitle title={t`Name of the entry`} text={t`What members see in the server's menu. Empty: "Open a ticket".`} />

@@ -27,6 +27,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelf } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { openMyEvents } from "@/ui/events/MyEventsScreen";
 import { startDesigns } from "@/ui/designs/hooks";
 import { eventsEnabled } from "@/ui/server/home";
@@ -40,7 +41,7 @@ import { glassInk } from "./glass";
 import { GroupRow, RowGroup } from "./parts";
 import { radius } from "@/theme/tokens";
 import { userHandle, userTag } from "@/ui/settings/accountLogic";
-import { haptics } from "@/ui/kit/haptics";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 const STATUSES = ["Online", "Idle", "Busy", "Invisible"] as const;
 
@@ -329,9 +330,10 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                 accessibilityState={{ checked: me?.presence === p }}
                 onPress={() => {
                   setStatusOpen(false);
-                  void self?.edit({ status: { ...(self.status ?? {}), presence: p } } as never).catch(() => haptics.error());
+                  // only the presence, as the web does: resending the cached text could fail (expired, emoji no longer usable) or undo a newer status
+                  void self?.edit({ status: { presence: p } } as never).catch(showError);
                 }}
-                // web inner rows: indented, the status dot in a 22 px slot, a plain check, no hairlines
+                // web inner rows: indented, the status dot in a 22 px slot, no hairlines
                 style={({ pressed }) => ({
                   minHeight: 48,
                   paddingStart: 28,
@@ -346,10 +348,10 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
                   {/* web UserStatus at 12 px: the same shapes as on an avatar */}
                   <PresenceMark presence={p} size={12} ring={palette.field} />
                 </View>
-                <AText variant="bodyTight" weight="medium" color={palette.fg} style={{ flex: 1 }}>
+                {/* the status in use: its name in the accent (no check mark) */}
+                <AText variant="bodyTight" weight={me?.presence === p ? "semibold" : "medium"} color={me?.presence === p ? palette.accentText : palette.fg} style={{ flex: 1 }}>
                   {label[p]}
                 </AText>
-                {me?.presence === p ? <Icon name="check" size="menu" color={palette.accentText} /> : null}
               </Pressable>
             ))
           : null}
@@ -357,7 +359,14 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
       </RowGroup>
 
       <RowGroup ink={rowInk}>
-        <GroupRow first icon="users" label={t`Friends`} value={friends ? String(friends) : undefined} chevron onPress={() => go("/friends")} testID="you-friends" />
+        <GroupRow first icon="users" label={t`Friends`} value={friends ? String(friends) : undefined} chevron
+          onPress={() => {
+            // Friends is a tab: switch to it, as its tab does (no second copy in the history)
+            onClose();
+            router.replace("/friends");
+          }}
+          testID="you-friends"
+        />
         {events ? (
           <GroupRow
             icon="calendar"
@@ -370,17 +379,19 @@ export function YouSheet({ visible, onClose }: { visible: boolean; onClose: () =
             }}
           />
         ) : null}
-        <GroupRow
-          icon="palette"
-          label={t`Designs`}
-          chevron
-          testID="you-designs"
-          onPress={() => {
-            // the wall's first page is asked for while the screen slides in
-            startDesigns(client);
-            go("/designs" as never);
-          }}
-        />
+        {ON_PHONE.designs ? (
+          <GroupRow
+            icon="palette"
+            label={t`Designs`}
+            chevron
+            testID="you-designs"
+            onPress={() => {
+              // the wall's first page is asked for while the screen slides in
+              startDesigns(client);
+              go("/designs" as never);
+            }}
+          />
+        ) : null}
         <GroupRow icon="notebook" label={t`Saved notes`} chevron onPress={() => go("/saved-notes")} testID="you-saved" />
         {lists ? <GroupRow icon="bookmark-simple" label={t`Saved messages`} chevron onPress={() => go("/saved")} testID="you-saved-messages" /> : null}
         {lists ? <GroupRow icon="clock" label={t`Reminders`} chevron onPress={() => go("/reminders")} testID="you-reminders" /> : null}

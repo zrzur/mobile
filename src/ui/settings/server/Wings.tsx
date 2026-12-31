@@ -16,22 +16,11 @@ import { Icon } from "@/ui/Icon";
 import { ControlRow, InlineError, SettingsPage, SettingsSection } from "../parts";
 import { type BillingPlans, kbps, megabytes, streamQuality, wingsProgress } from "../wings";
 import { Loading } from "@/ui/kit/States";
+import { useStore } from "../user/storeIap";
+import { ServerFeatherOffer, StoreFooter } from "../user/StoreParts";
 import { radius } from "@/theme/tokens";
-
-type ApiClient = ReturnType<typeof useClient>;
-
-// GET /billing/plans once per client; a failure is tried again next time
-const plansCache = new WeakMap<object, Promise<BillingPlans>>();
-
-export function fetchBillingPlans(client: ApiClient): Promise<BillingPlans> {
-  let pending = plansCache.get(client);
-  if (!pending) {
-    pending = (client.api.get("/billing/plans" as never) as Promise<BillingPlans>).then((p) => ({ ...p, levels: p?.levels ?? [] }));
-    pending.catch(() => plansCache.delete(client));
-    plansCache.set(client, pending);
-  }
-  return pending;
-}
+import { fetchBillingPlans } from "../plans";
+import { humanSize } from "@/ui/settings/user/profile-logic";
 
 /** The billing plans (`undefined` while loading), and the load error */
 export function useBillingPlans(): { plans?: BillingPlans; error?: string } {
@@ -49,11 +38,16 @@ export function useBillingPlans(): { plans?: BillingPlans; error?: string } {
   return state;
 }
 
-/** Wings (web: WingsSettings), read-only: giving Wings is not in the app yet */
+/**
+ * Feathers (web: WingsSettings): the server's level and its perks, and a
+ * Feather to give it, bought through the App Store or Google Play
+ */
 export function WingsPage({ server }: { server: Server }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
+  const client = useClient();
   const { plans, error } = useBillingPlans();
+  const shop = useStore(client, noop);
   const s = useFields(server, (v) => ({ count: v.supercharge?.count ?? 0, level: v.supercharge?.level ?? 0 }));
   if (!s) return null;
   const n = (value: number) => new Intl.NumberFormat(intlLocale(i18n.locale)).format(value);
@@ -72,7 +66,7 @@ export function WingsPage({ server }: { server: Server }) {
     return (
       <SettingsPage title={title} description={description} testID="server-wings">
         <RowGroup>
-          <ControlRow first icon="lightning" title={t`These settings aren't available yet.`} control={null} />
+          <ControlRow first icon="feather" title={t`These settings aren't available yet.`} control={null} />
         </RowGroup>
       </SettingsPage>
     );
@@ -91,7 +85,7 @@ export function WingsPage({ server }: { server: Server }) {
         <RowGroup>
           <ControlRow
             first
-            icon="lightning"
+            icon="feather"
             title={level ? t`Level ${level}` : t`No level yet`}
             description={next ? t`${count} Wings · ${moreWings} more to level ${nextLevel}` : t`${count} Wings · highest level reached`}
             control={null}
@@ -106,12 +100,14 @@ export function WingsPage({ server }: { server: Server }) {
         </RowGroup>
       </SettingsSection>
 
+      <ServerFeatherOffer shop={shop} server={server.id} />
+
       {levels.map((l) => {
         const unlocked = s.level >= l.level;
         const lv = l.level;
         const supercharges = n(l.supercharges);
         const slots = n(l.server_emoji);
-        const uploads = `${n(megabytes(l.attachments))} MB`;
+        const uploads = humanSize(megabytes(l.attachments) * 1_000_000, i18n.locale);
         const voice = n(kbps(l.voice_bitrate));
         const stream = streamQuality(l.video_resolution, l.video_framerate);
         const perks = [t`${slots} emoji slots`, t`${uploads} uploads for everyone`, t`${voice} kbps voice`, t`${stream} streams`, ...(l.vanity_invite ? [t`Custom invite link zrzur.cc/your-name`] : [])];
@@ -120,7 +116,13 @@ export function WingsPage({ server }: { server: Server }) {
             <Card testID={`wings-level-${l.level}`} style={{ opacity: unlocked ? 1 : 0.6 }}>
               {perks.map((p) => (
                 <View key={p} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <Icon name={unlocked ? "check-circle" : "lock-simple"} size="lg" color={unlocked ? palette.online : palette.iconMuted} />
+                  {unlocked ? (
+                    <View style={{ width: 20, alignItems: "center" }}>
+                      <View style={{ width: 8, height: 8, borderRadius: radius.full, backgroundColor: palette.online }} />
+                    </View>
+                  ) : (
+                    <Icon name="lock-simple" size="lg" color={palette.iconMuted} />
+                  )}
                   <AText variant="body" color={palette.fg} style={{ flex: 1 }}>
                     {p}
                   </AText>
@@ -130,6 +132,9 @@ export function WingsPage({ server }: { server: Server }) {
           </SettingsSection>
         );
       })}
+      <StoreFooter shop={shop} />
     </SettingsPage>
   );
 }
+
+const noop = () => {};

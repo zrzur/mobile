@@ -94,7 +94,7 @@ function applyDirection(locale: Locale): boolean {
     return false;
   }
   I18nManager.allowRTL(true);
-  // keep "left" and "right" in styles as written; we use start/end instead
+  // mirror "left"/"right" too in right-to-left; the app itself uses start/end
   I18nManager.swapLeftAndRightInRTL(true);
   if (I18nManager.isRTL !== rtl) {
     I18nManager.forceRTL(rtl);

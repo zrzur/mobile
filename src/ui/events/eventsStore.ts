@@ -248,13 +248,16 @@ export function useRsvp(id: string | undefined): Rsvp | null | undefined {
   return useStore(() => (id ? rsvps.get(id) : undefined));
 }
 
+function takingPart(version: number): Set<string> {
+  if (version < 0) return new Set();
+  return new Set([...rsvps].filter(([, r]) => !!r && r.answer !== "NotGoing").map(([id]) => id));
+}
+
 /** Ids of the events you answer Going or Maybe to */
 export function useTakingPart(): Set<string> {
   const v = useVersion();
-  return useMemo(() => {
-    void v;
-    return new Set([...rsvps].filter(([, r]) => !!r && r.answer !== "NotGoing").map(([id]) => id));
-  }, [v]);
+  // the version as an argument: the React Compiler drops a bare `void v` read
+  return useMemo(() => takingPart(v), [v]);
 }
 
 /** Whether you may run this event (known once fetched by itself) */

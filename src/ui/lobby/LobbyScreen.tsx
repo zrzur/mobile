@@ -7,7 +7,7 @@ import { router } from "expo-router";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, TextInput, type TextInputInstance, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Defs, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 
 import { inputDirStyle } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
@@ -126,12 +126,10 @@ function useLobbySnapshot(server: Server | undefined) {
 
 type Snap = NonNullable<ReturnType<typeof useLobbySnapshot>>;
 
-/** The tick on a done step: the web's fixed dark ink on the success fill */
-const DARK_INK = "#0D0E16";
 
 /**
- * No banner picture (web: BannerArt): a diagonal wash from the raised
- * surface into the accent, an accent glow at the top end and two thin rings.
+ * No banner picture: one flat deep raspberry from the accent (Maher
+ * 2026-12-11: no gradients, one flat colour) and two thin rings at the end side.
  */
 function BannerArt({ height, radius, accent }: { height: number; radius: number; accent: string }) {
   const { palette } = useTheme();
@@ -140,21 +138,9 @@ function BannerArt({ height, radius, accent }: { height: number; radius: number;
   // the rings sit at the end side (web: inset-inline-end -30 / 40, r 180)
   const ringX = (inset: number) => (rtl ? inset + 180 : width - inset - 180);
   return (
-    <View accessible={false} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height, borderRadius: radius, overflow: "hidden", backgroundColor: palette.field }}>
+    <View accessible={false} onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height, borderRadius: radius, overflow: "hidden", backgroundColor: mix(palette.frame, accent, 0.32) }}>
       {width ? (
         <Svg width={width} height={height}>
-          <Defs>
-            <LinearGradient id="wash" x1="0" y1="0" x2="1" y2="0.6">
-              <Stop offset="0" stopColor={palette.field} />
-              <Stop offset="1" stopColor={mix(accent, palette.frame, 0.28)} />
-            </LinearGradient>
-            <RadialGradient id="glow" cx={rtl ? "0.15" : "0.85"} cy="0.1" rx="0.65" ry="0.9">
-              <Stop offset="0" stopColor={accent} stopOpacity={0.65} />
-              <Stop offset="1" stopColor={accent} stopOpacity={0} />
-            </RadialGradient>
-          </Defs>
-          <Rect x={0} y={0} width={width} height={height} fill="url(#wash)" />
-          <Rect x={0} y={0} width={width} height={height} fill="url(#glow)" />
           <Circle cx={ringX(-30)} cy={-40} r={180} stroke={palette.mark} strokeOpacity={0.12} strokeWidth={1} fill="none" />
           <Circle cx={ringX(40)} cy={5} r={180} stroke={palette.mark} strokeOpacity={0.08} strokeWidth={1} fill="none" />
         </Svg>
@@ -273,7 +259,7 @@ export function LobbyScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="lobby" style={{ flex: 1, backgroundColor: look.page ?? palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="house" size="lg" color={palette.iconMuted} />
+        <Icon name="hand-waving" size="lg" color={palette.iconMuted} />
         <AText variant="bodyTight" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Lobby`}
         </AText>
@@ -399,8 +385,9 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
                 }}
                 style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 12, marginHorizontal: -8, borderRadius: radii.md, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? palette.navHover : "transparent" })}
               >
-                <View style={{ width: 22, height: 22, borderRadius: radii.full, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent", alignItems: "center", justifyContent: "center" }}>
-                  {step.done ? <Icon name="check" size="sm" color={DARK_INK} /> : null}
+                {/* a small dot, never a check mark (design rules): done = online colour, to do = a ring */}
+                <View style={{ width: 22, alignItems: "center", justifyContent: "center" }}>
+                  <View style={{ width: 10, height: 10, borderRadius: radii.full, borderWidth: step.done ? 0 : 2, borderColor: palette.borderStrong, backgroundColor: step.done ? palette.online : "transparent" }} />
                 </View>
                 <AText variant="bodyTight" weight={step.done ? "medium" : "semibold"} color={step.done ? ink.muted : ink.fg} style={{ flex: 1, textDecorationLine: step.done ? "line-through" : "none" }}>
                   {stepLabel(step.id, step.channel?.name)}
@@ -481,6 +468,7 @@ function Lobby({ server, snap, look }: { server: Server; snap: Snap; look: Lobby
           <CardTitle look={look}>{t`Questions and answers`}</CardTitle>
           {lobby.faq.length > 6 ? (
             <TextInput
+              disableFullscreenUI
               ref={faqField}
               value={faqQuery}
               onChangeText={setFaqQuery}

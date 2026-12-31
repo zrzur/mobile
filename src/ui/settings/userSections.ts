@@ -2,6 +2,7 @@ import type { I18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 import type { IconName } from "@/ui/Icon";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 /** User settings pages, grouped like the web (UserSettings.tsx) */
 export type UserSectionId =
@@ -49,10 +50,11 @@ export type UserSectionGates = {
 };
 
 /**
- * Subscriptions live on the website only (owner, 2026-12-02): the phone
- * shows no Feather, Wings or payment pages.
+ * Feathers and Zrzur Plus stay on the phone, bought through the stores
+ * (K44, K45, 2026-12-17): the row shows where billing applies, as the You
+ * sheet already does. (Before, 2026-12-02: website only.)
  */
-export const FEATHER_ON_PHONE = false;
+export const FEATHER_ON_PHONE = true;
 
 /**
  * Every user settings page in web order (UserSettings.tsx `list`). Left out
@@ -81,7 +83,7 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     // Activity (game and app detection) works only in the desktop app: not on the phone (owner, 2026-12-02)
     { id: "activity", title: i18n._(msg`Activity`), icon: "waveform", category: user, hidden: true },
     { id: "connected-apps", title: i18n._(msg`Connected apps`), icon: "key", category: user },
-    { id: "my-data", title: i18n._(msg`My data`), icon: "download-simple", category: user },
+    { id: "my-data", title: i18n._(msg`My data`), icon: "download-simple", category: user, hidden: !ON_PHONE.myDataExport },
   ];
   if (gates.billing && FEATHER_ON_PHONE) {
     out.push(

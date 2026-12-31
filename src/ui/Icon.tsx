@@ -1,9 +1,10 @@
-import { memo } from "react";
-import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react-native-svg";
+import { memo, useId } from "react";
+import Svg, { Circle, Ellipse, G, Line, Mask, Path, Polygon, Polyline, Rect } from "react-native-svg";
 
 import { ICON_FIXES } from "./iconFixes";
-import { ICONS, type IconName as LineIconName, type IconShape } from "./icons.generated";
+import { ICON_CUTS, ICONS, type IconName as LineIconName, type IconShape } from "./icons.generated";
 import { isRTL } from "./kit/direction";
+import { LOGO_B_PATH } from "./logoPath";
 import { type IconSizeToken, iconSize } from "@/theme/tokens";
 
 /** A line icon, or "rules": the one solid glyph (web RulesIcon) */
@@ -41,15 +42,16 @@ export const MIRRORED = new Set<string>([
 
 const n = (v: string | number | undefined) => (v === undefined ? undefined : Number(v));
 
-function Shape({ s, color }: { s: IconShape; color: string }) {
+function Shape({ s, color, cut }: { s: IconShape; color: string; /** the mask of the icon's cut */ cut?: string }) {
   const common = {
     stroke: s.stroke ?? color,
-    strokeWidth: 1.5,
+    strokeWidth: s.line ?? 1.5,
     strokeLinecap: s.cap,
     strokeLinejoin: s.join,
     fill: s.fill === "current" ? color : "none",
     fillRule: s.rule,
     clipRule: s.rule,
+    ...(cut && s.cut ? { mask: `url(#${cut})` } : undefined),
   } as const;
   switch (s.t) {
     case "path":
@@ -69,9 +71,23 @@ function Shape({ s, color }: { s: IconShape; color: string }) {
   }
 }
 
-/** The web app's icons (Hugeicons stroke rounded, 1.5 px) */
+/** What is cut out of the solid shapes: black on a white ground. The id is this icon's own, so two on a screen never share one. */
+function Cut({ id, shapes }: { id: string; shapes: readonly IconShape[] }) {
+  return (
+    <Mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={24} height={24}>
+      <Rect width={24} height={24} fill="#fff" />
+      {shapes.map((s, i) => (
+        <Shape key={i} s={s} color="#000" />
+      ))}
+    </Mask>
+  );
+}
+
+/** The web app's icons (Hugeicons stroke rounded, 1.5 px, and Zrzur's own) */
 export const Icon = memo(function Icon({ name, size: sizeProp = "lg", color, mirror }: { name: IconName; /** a step of iconSize (src/theme/tokens.ts); a number only for sizes computed from a layout */ size?: IconSizeToken | number; color: string; /** override the list (true = always flip in RTL) */ mirror?: boolean }) {
   const size = typeof sizeProp === "number" ? sizeProp : iconSize[sizeProp];
+  const id = `cut${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const cuts = name === "rules" ? undefined : ICON_CUTS[name];
   const flip = (mirror ?? MIRRORED.has(name)) && isRTL();
   return (
     <Svg
@@ -84,8 +100,18 @@ export const Icon = memo(function Icon({ name, size: sizeProp = "lg", color, mir
     >
       {name === "rules" ? (
         <Path d={RULES_PATH} fill={color} fillRule="evenodd" />
+      ) : name === "robot" ? (
+        // bots carry the Zrzur mark, never a robot (web and desktop BotIcon)
+        <G transform={`scale(${24 / 256})`}>
+          <Path d={LOGO_B_PATH} fill={color} fillRule="evenodd" />
+        </G>
       ) : (
-        ((ICON_FIXES[name] ?? ICONS[name]) as readonly IconShape[]).map((s, i) => <Shape key={i} s={s} color={color} />)
+        <>
+          {cuts ? <Cut id={id} shapes={cuts} /> : null}
+          {((ICON_FIXES[name] ?? ICONS[name]) as readonly IconShape[]).map((s, i) => (
+            <Shape key={i} s={s} color={color} cut={cuts && id} />
+          ))}
+        </>
       )}
     </Svg>
   );

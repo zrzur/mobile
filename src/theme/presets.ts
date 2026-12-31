@@ -30,7 +30,7 @@ export type Preset = {
 };
 
 export const PRESETS: Preset[] = [
-  { id: "signature-dark", mode: "dark", swatches: ["#0D0E16", "#171925", "#171925", "#242638"], dots: ["#FF5BA8", "#64A9FF"], accent: "#E0195F" },
+  { id: "signature-dark", mode: "dark", swatches: ["#0A0B12", "#11121C", "#11121C", "#191B2A"], dots: ["#FF7AA8", "#64A9FF"], accent: "#E0195F" },
   {
     id: "graphite",
     mode: "dark",
@@ -119,11 +119,16 @@ export function presetPalette(preset: Preset): Palette {
   const base = preset.mode === "dark" ? DARK : LIGHT;
   const c = preset.colours;
   if (!c) return base;
-  const step = (n: number) => mix(c.frame, c.fg, n);
+  // as the desktop app: the app colour is the rail, the sidebar colour the pages beside it
+  const page = preset.swatches[1];
+  const step = (n: number) => mix(page, c.fg, n);
   return withAccent(
     {
       ...base,
-      frame: c.frame,
+      rail: c.frame,
+      frame: page,
+      cardBorder: step(0.08),
+      input: step(0.08),
       field: step(0.05),
       floating: c.floating,
       fg: c.fg,

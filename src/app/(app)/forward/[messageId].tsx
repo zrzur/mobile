@@ -8,7 +8,7 @@ import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { describeError } from "@/auth/errorText";
 import { forwardTargets, type TargetLike } from "@/chat/forward";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useSolid } from "@/sdk/bridge";
 import type { Palette } from "@/theme/palette";
@@ -57,7 +57,7 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
       })}
     >
       {item.type === "TextChannel" || item.type === "SavedMessages" ? (
-        <View style={{ width: 32, height: 32, borderRadius: radius.row, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 32, height: 32, alignItems: "center", justifyContent: "center" }}>
           <Icon name={item.type === "SavedMessages" ? "notebook" : channelIcon(item.channel)} size="lg" color={mark} />
         </View>
       ) : (
@@ -73,7 +73,6 @@ const TargetRow = memo(function TargetRow({ item, on, palette, onSelect }: { ite
           </AText>
         ) : null}
       </View>
-      {on ? <Icon name="check" size="lg" color={palette.accent} /> : null}
     </Pressable>
   );
 });
@@ -169,7 +168,7 @@ export default function ForwardScreen() {
     setError(null);
     try {
       await message.forward(chosen.channel, note.trim() || undefined, key.current);
-      showToast(t`Forwarded to ${label(chosen.channel)}`);
+      showToast(t`Forwarded to ${label(chosen.channel)}`, "success");
       router.back();
     } catch (err) {
       // a refusal from the server: the next try is a new request

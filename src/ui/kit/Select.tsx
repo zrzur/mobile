@@ -47,7 +47,7 @@ export function PickerSheet<T extends string | number>({
         {title}
       </AText>
       {/* the settings row box (app/parts RowGroup), drawn here so the kit needs no screen code */}
-      <View style={{ borderRadius: radius.lg, backgroundColor: palette.field, overflow: "hidden" }}>
+      <View style={{ borderRadius: radius.box, backgroundColor: palette.field, borderWidth: 1, borderColor: palette.cardBorder, overflow: "hidden" }}>
         <View accessibilityRole="radiogroup">
           {options.map((o, i) => {
             const on = o.value === value;
@@ -74,7 +74,7 @@ export function PickerSheet<T extends string | number>({
                 })}
               >
                 <View style={{ flex: 1, gap: 2 }}>
-                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
+                  <AText variant="bodyLarge" weight={on ? "semibold" : "medium"} color={on ? palette.accentText : palette.fg} style={o.family ? { fontFamily: o.family } : undefined}>
                     {o.label}
                   </AText>
                   {o.hint ? (
@@ -83,7 +83,6 @@ export function PickerSheet<T extends string | number>({
                     </AText>
                   ) : null}
                 </View>
-                {on ? <Icon name="check-circle" size="lg" color={palette.accentText} /> : null}
               </Pressable>
             );
           })}
@@ -193,14 +192,15 @@ export function SelectField({
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 44,
-        borderRadius: radius.md,
+        // the desktop's field: 14 px frame at 44 px, the input fill
+        borderRadius: radius.lg,
         paddingStart: 12,
         paddingEnd: 10,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
         opacity: disabled ? 0.5 : 1,
-        backgroundColor: palette.field,
+        backgroundColor: palette.input,
         borderWidth: 1,
         borderColor: invalid ? palette.danger : pressed ? palette.fieldBorderHover : palette.fieldBorder,
       })}

@@ -3,9 +3,11 @@
  * for once (Discord shows every row's last line; the store only had the ones
  * opened lately). Two at a time, each conversation once per run, and only
  * the rows the list draws ask, so a long list costs a handful of small
- * requests.
+ * requests. The message itself is asked for by its ID: the newest one in the
+ * chat can be a server call line, which the server does not count as the last
+ * message (and the chat hides).
  */
-type Fetchable = { id: string; lastMessageId?: string; fetchMessages(params: { limit: number }): Promise<unknown> };
+type Fetchable = { id: string; lastMessageId?: string; fetchMessage(messageId: string): Promise<unknown> };
 
 const LIMIT = 2;
 const asked = new Set<string>();
@@ -17,7 +19,7 @@ function pump() {
     const channel = waiting.shift()!;
     running++;
     void channel
-      .fetchMessages({ limit: 1 })
+      .fetchMessage(channel.lastMessageId!)
       .catch(() => {
         // a later run may ask again
         asked.delete(channel.id);
@@ -37,7 +39,7 @@ export function requestPreview(channel: Fetchable) {
   pump();
 }
 
-/** Tests only */
+/** Forget what was asked (sign-out; tests) */
 export function resetPreviewQueue() {
   asked.clear();
   waiting.length = 0;

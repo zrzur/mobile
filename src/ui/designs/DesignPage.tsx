@@ -517,10 +517,13 @@ export function DesignPageScreen({ slug }: { slug: string }) {
                             backgroundColor: `${palette.online}24`,
                           }}
                         >
-                          <Icon
-                            name="check"
-                            size="menu"
-                            color={palette.onlineText}
+                          <View
+                            style={{
+                              width: 8,
+                              height: 8,
+                              borderRadius: radius.full,
+                              backgroundColor: palette.online,
+                            }}
                           />
                           <AText
                             variant="bodyTight"

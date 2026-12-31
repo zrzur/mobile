@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { Channel } from "@zrzur/sdk/solid";
 import { Image } from "expo-image";
@@ -71,7 +72,7 @@ function UserLimit({ value, onChange, disabled, label }: { value: number; onChan
         value={value}
         onClose={() => setPicking(false)}
         onPick={onChange}
-        options={Array.from({ length: USER_LIMIT_MAX + 1 }, (_, n) => ({ value: n, label: n === 0 ? t`No limit` : t`${n} users` }))}
+        options={Array.from({ length: USER_LIMIT_MAX + 1 }, (_, n) => ({ value: n, label: n === 0 ? t`No limit` : t`${plural(n, { one: "# user", other: "# users" })}` }))}
       />
     </View>
   );

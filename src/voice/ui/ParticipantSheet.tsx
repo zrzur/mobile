@@ -8,6 +8,7 @@ import { useFields, useSelfId } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
 import { GroupRow, RowGroup } from "@/ui/app/parts";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { Sheet } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/kit/Text";
 import { UserAvatar } from "@/ui/Avatar";
@@ -185,7 +186,20 @@ export function ParticipantSheet({ channel, userId, temporary, onClose }: { chan
                         </View>
                       )
                   : null}
-                <GroupRow danger icon="phone-disconnect" testID="voice-action-disconnect" label={t`Disconnect from voice`} onPress={() => !busy && void perform({ kind: "disconnect" })} />
+                <GroupRow danger icon="phone-disconnect" testID="voice-action-disconnect" label={t`Disconnect from voice`} onPress={() => {
+                    if (busy) return;
+                    // asks first, as the other moderation steps do
+                    const who = member?.displayName ?? user?.displayName ?? user?.username ?? "";
+                    showAppDialog({
+                      title: t`Disconnect ${who} from voice?`,
+                      text: t`They leave the call and can join again.`,
+                      confirm: t`Disconnect`,
+                      cancel: t`Cancel`,
+                      danger: true,
+                      onConfirm: () => void perform({ kind: "disconnect" }),
+                    });
+                  }}
+                />
               </>
             ) : null}
           </RowGroup>

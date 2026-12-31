@@ -53,3 +53,27 @@ describe("own links open in the app (web ownLink.ts, 11-28)", () => {
     expect(specialSystemPath("https://zrzur.cc/settings/sessions")).toBeUndefined();
   });
 });
+
+describe("QR sign-in links", () => {
+  const code = "AbCdEfGhIjKlMnOpQr_-1234";
+  it("never reach the approval screen: every form opens the scanner without its code", () => {
+    for (const link of [
+      `zrzur://qr-sign-in?code=${code}`,
+      `zrzur:///qr-sign-in?code=${code}`,
+      `zrzur://qr-sign-in/${code}`,
+      `zrzur://qr-sign-in/approve`,
+      `zrzur://qr-sign-in/approve?code=${code}`,
+      "zrzur://qr-sign-in",
+      `/qr-sign-in/${code}`,
+      `https://app.zrzur.com/qr-sign-in?code=${code}`,
+      `https://zrzur.com/qr-sign-in/${code}`,
+      `https://zrzur.cc/qr-sign-in?code=${code}`,
+    ]) {
+      expect(specialSystemPath(link)).toBe("/qr-sign-in");
+    }
+  });
+
+  it("open only the scanner from chat too", () => {
+    expect(ownLinkTarget(`https://app.zrzur.com/qr-sign-in?code=${code}`)).toEqual({ kind: "app", href: "/qr-sign-in" });
+  });
+});

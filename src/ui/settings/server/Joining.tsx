@@ -25,6 +25,7 @@ import { useWelcomeQuestions, WelcomeQuestions } from "./WelcomeQuestions";
 import { radius } from "@/theme/tokens";
 import { MessageContent } from "@/chat/MessageContent";
 import { channelLink, deadChannelNames, MEMBER, previewOf, SERVER } from "./onJoinText";
+import { ON_PHONE } from "@/ui/phoneScope";
 
 type Access = "Open" | "Approval" | "Locked";
 type Level = "None" | "Low" | "Medium" | "High";
@@ -446,7 +447,7 @@ export function JoiningPage({ server }: { server: Server }) {
             ]}
           />
           <View style={{ gap: 8 }}>
-            <AText variant="smallLoose" weight="semibold" color={palette.fg2}>
+            <AText variant="smallLoose" weight="semibold" color={palette.fg2} style={{ paddingHorizontal: 2 }}>
               {t`Invites`}
             </AText>
             <RowGroup>
@@ -521,23 +522,28 @@ export function JoiningPage({ server }: { server: Server }) {
         <OnJoinSection server={server} />
       </SettingsSection>
 
-      <SettingsSection title={t`Welcome questions`} description={t`Let new members pick their interests and get roles.`} readOnly={readOnly(t`Manage server`, manage)}>
-        <WelcomeQuestions server={server} state={questions} />
-      </SettingsSection>
+      {/* the welcome questions and the lobby designer */}
+      {ON_PHONE.serverBuilders ? (
+        <>
+          <SettingsSection title={t`Welcome questions`} description={t`Let new members pick their interests and get roles.`} readOnly={readOnly(t`Manage server`, manage)}>
+            <WelcomeQuestions server={server} state={questions} />
+          </SettingsSection>
 
-      <SettingsSection title={t({ message: "Lobby", context: "server-settings" })} description={t`What new members see first.`} readOnly={readOnly(t`Manage server`, manage)}>
-        <RowGroup>
-          <Pressable testID="open-lobby-design" accessibilityRole="button" onPress={() => setLobby(true)}>
-            <ControlRow
-              first
-              icon="house"
-              title={t`Lobby design`}
-              description={t`Colours, layout, welcome text, buttons and questions of the lobby.`}
-              control={<Icon name="caret-right" size="md" color={palette.iconMuted} />}
-            />
-          </Pressable>
-        </RowGroup>
-      </SettingsSection>
+          <SettingsSection title={t({ message: "Lobby", context: "server-settings" })} description={t`What new members see first.`} readOnly={readOnly(t`Manage server`, manage)}>
+            <RowGroup>
+              <Pressable testID="open-lobby-design" accessibilityRole="button" onPress={() => setLobby(true)}>
+                <ControlRow
+                  first
+                  icon="hand-waving"
+                  title={t`Lobby design`}
+                  description={t`Colours, layout, welcome text, buttons and questions of the lobby.`}
+                  control={<Icon name="caret-right" size="md" color={palette.iconMuted} />}
+                />
+              </Pressable>
+            </RowGroup>
+          </SettingsSection>
+        </>
+      ) : null}
 
       <ConfirmDialog
         visible={!!confirm}

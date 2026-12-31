@@ -53,8 +53,11 @@ export function screenMotion(kind: ScreenKind, { reduce, wide, os = Platform.OS 
 export const SCREEN_KINDS: Record<string, ScreenKind> = {
   home: "tab",
   discover: "tab",
-  // the web opens Notifications as a page with a close X over the current tab
-  notifications: "modal",
+  // a phone: Mentions is a tab like the other three (its tab bar stays);
+  // a tablet opens it beside the side menu, with a close X
+  notifications: "tab",
+  // a phone: Friends is the fourth tab (a tablet opens it in the page pane)
+  friends: "tab",
   "server/[id]": "tab",
   "add-server": "modal",
   "new-group": "modal",
@@ -63,9 +66,15 @@ export const SCREEN_KINDS: Record<string, ScreenKind> = {
   "invite-preview/[code]": "modal",
   "bot/[id]": "modal",
   "oauth2/authorize": "modal",
+  "qr-sign-in/index": "modal",
+  "qr-sign-in/approve": "modal",
   saved: "modal",
   reminders: "modal",
+  "team-new": "modal",
+  "team-edit/[id]": "modal",
   find: "modal",
+  "application-form/[serverId]": "modal",
+  "tournament-edit/[serverId]": "modal",
 };
 
 /**

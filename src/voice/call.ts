@@ -14,39 +14,47 @@ import type { LocalTrack, LocalVideoTrack, Participant, RemoteParticipant, Remot
 import { Dimensions, PermissionsAndroid, PixelRatio, Platform } from "react-native";
 import { createComputed, createRoot } from "solid-js";
 
-import { explainPermission, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
+import { explainForCall, type PermissionOutcome, permissionOutcome } from "@/lib/permissions";
 import { secureStorage } from "@/lib/secureStorage";
 import { playSound as playCue, type SoundKey } from "@/sounds";
 import { readPrefs, VOICE_DEFAULTS, VOICE_KEY, type VoicePrefs } from "@/ui/settings/user/userPrefs";
 import { followScreenShare } from "@/ui/settings/user/localPrefs";
+import { fetchBillingPlans } from "@/ui/settings/plans";
 
-import { screenScale, videoPixelLimit } from "./videoLimits";
+import { type ScreenQuality, screenMaxBitrateOf, screenQualityOf, screenScale, screenShareSpec, videoPixelLimit } from "./videoLimits";
 
 import {
   allowedVoiceUrl,
+  appleCallAudio,
   canRetryRejoin,
-  canSendVideo, canSpeak,
+  canSendVideo,
+  canSpeak,
   captureOptions,
   defaultRoute,
+  keepsTrying,
   livekitHealthUrl,
+  lostConnection,
   microphoneOpen,
   NOTICE_MS,
   type OutputRoute,
   outputRoutes,
   playbackVolume,
-  REJOIN_DELAYS,
+  rejoinDelay,
   routeDevice,
   sameList,
   soundGain,
   soundUrl,
   SpeakingThrottle,
   type VoiceErrorKind,
+  voiceBitrate,
   voiceErrorKind,
+  voicePublish,
 } from "./logic";
 import { voiceRuntime, type VoiceRuntime } from "./native";
 import { type ConnectionQualityName, GOOD_NETWORK, type NetworkLevel, type NetworkState, nextNetworkState, qualityWarn, rateQuality, remoteVideoFor } from "./network";
 import { type Carried, dropCarried, resumeShare, takeCarried, tracksToStop } from "./carryShare";
 import { clearOutgoingRing, restoreOutgoingRing, rings, startOutgoingRing } from "./ringing";
+import { probeRoomRoutes, WatchingReport } from "./roomLive";
 import { openScreenPicker } from "./screenPicker";
 import { createStore } from "./store";
 import { clampVolume, NO_VOLUMES, type PersonVolumes, personVolume, readVolumes, VOLUMES_KEY } from "./volumes";
@@ -99,6 +107,8 @@ export type CallSnapshot = {
   justConnected: boolean;
   /** How this phone's connection holds up (web: voice.network()) */
   network: NetworkLevel;
+  /** The room sends this listener sound only (a commentary room with too many watching) */
+  voiceOnly: boolean;
   /** Per-person and per-stream volume, kept on this device */
   volumes: PersonVolumes;
 };
@@ -123,6 +133,7 @@ const IDLE: CallSnapshot = {
   canVideo: true,
   justConnected: false,
   network: "good",
+  voiceOnly: false,
   volumes: NO_VOLUMES,
 };
 
@@ -141,7 +152,13 @@ function patch(change: Partial<CallSnapshot>) {
   callStore.set((s) => ({ ...s, ...change }));
 }
 
-type Auth = { url: string; token: string };
+/**
+ * A join answer. A tournament's commentary room adds `screen_quality` and
+ * `screen_max_bitrate` for a commentator, and `video: false` for a listener
+ * when too many watch (sound only; organisers, referees and commentators
+ * always get video).
+ */
+type Auth = { url: string; token: string; screen_quality?: unknown; screen_max_bitrate?: unknown; video?: unknown };
 
 /** Sounds of the server the call is in, for sounds others play */
 type SoundEntry = Pick<SoundboardSound, "_id" | "volume">;
@@ -153,11 +170,32 @@ class CallController {
   #channel: Channel | undefined;
   #attempt = 0;
   #prefs: VoicePrefs = { ...VOICE_DEFAULTS };
+  /** The voice settings were read at least once */
+  #prefsKnown = false;
+  /** Push to talk: the talk button is held */
+  #held = false;
+  /** Push to talk: the microphone choice from before it closed the microphone */
+  #micBefore: boolean | undefined;
+  /** When the connection dropped, while a rejoin is trying */
+  #droppedAt: number | undefined;
+  /** The room this call got into (a room that never opened is the join's own failure) */
+  #joined: Room | undefined;
+  /** The rate the microphone is sent at (voiceBitrate) */
+  #bitrate = voiceBitrate(undefined, undefined, false);
+  /** Whose shared screens are drawn now, by how many views */
+  #watched = new Map<string, number>();
+  #watching = new WatchingReport((ids) => this.#tellWatching(ids));
   #disposeWatch: (() => void) | undefined;
   #noticeTimer: ReturnType<typeof setTimeout> | undefined;
   #wake: (() => void) | undefined;
   #speaking = new SpeakingThrottle((ids) => patch({ speaking: ids }));
   #sounds = new Map<string, SoundEntry>();
+  /** Soundboard sounds still playing (stopped when the call ends) */
+  #players = new Set<{ remove(): void }>();
+  /** The microphone choice from before a refusal muted the call */
+  #micWanted: boolean | undefined;
+  /** A room maker's room is being made */
+  #makingRoom = false;
   #shown = { channel: "", muted: false, deafened: false };
   #network: NetworkState = GOOD_NETWORK;
   #networkTimer: ReturnType<typeof setInterval> | undefined;
@@ -178,7 +216,9 @@ class CallController {
         this.leave();
         return;
       }
-      void this.join(channel, { auth: { url: node.public_url, token: move.token } });
+      // a move keeps what the room's join gave: the screen cap and sound-only (the move's token carries no answer of its own)
+      const auth = { url: node.public_url, token: move.token, screen_quality: this.#screenQuality, screen_max_bitrate: this.#screenMaxBitrate, video: !this.#voiceOnly };
+      void this.join(channel, { auth, listenOnly: this.#listenOnly });
       this.onRoomMade?.(channel);
     };
     const onLeave = (channelId: string, userId: string) => {
@@ -226,10 +266,12 @@ class CallController {
    * @param options.auth Token already issued (a move)
    * @param options.roomMaker The channel hands out rooms: ask for one first
    * @param options.video Camera on once connected (accept with video)
+   * @param options.listenOnly Join only to listen (a tournament's commentary):
+   *   the microphone is never asked for, and a rejoin keeps it that way
    */
   async join(
     target: Channel,
-    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean } = {},
+    options: { auth?: Auth; previousSession?: string; retry?: number; roomMaker?: boolean; video?: boolean; listenOnly?: boolean } = {},
   ): Promise<void> {
     const client = this.#client;
     if (!client) return;
@@ -242,6 +284,9 @@ class CallController {
     }
 
     if (options.roomMaker && !options.auth && !options.previousSession) {
+      // a second tap while the room is being made would make a second room
+      if (this.#makingRoom) return;
+      this.#makingRoom = true;
       try {
         const room = (await client.api.post(`/channels/${channel.id as ""}/rooms` as never)) as { _id: string };
         channel = client.channels.getOrCreate(room._id, room as never);
@@ -249,6 +294,8 @@ class CallController {
       } catch (error) {
         patch({ error: voiceErrorKind(error) });
         return;
+      } finally {
+        this.#makingRoom = false;
       }
     }
 
@@ -277,29 +324,49 @@ class CallController {
       ...(rejoining ? {} : { stage: undefined }),
     });
 
-    this.#prefs = await secureStorage
+    if (rejoining) this.#droppedAt ??= Date.now();
+    else this.#droppedAt = undefined;
+    this.#held = false;
+
+    const prefs = await secureStorage
       .get(VOICE_KEY)
       .then((raw) => readPrefs(raw, VOICE_DEFAULTS))
-      .catch(() => ({ ...VOICE_DEFAULTS }));
+      .catch(() => undefined);
     const volumes = await secureStorage
       .get(VOLUMES_KEY)
       .then(readVolumes)
       .catch(() => NO_VOLUMES);
     if (attempt !== this.#attempt) return;
+    if (prefs) {
+      this.#prefs = prefs;
+      this.#prefsKnown = true;
+    }
     patch({ volumes });
     // push to talk: join silent, the talk button opens the microphone while held
-    if (this.#prefs.pushToTalk) patch({ pushToTalk: true, micOn: false });
-    else if (callStore.get().pushToTalk) patch({ pushToTalk: false, micOn: true });
+    if (this.#prefs.pushToTalk) {
+      this.#micBefore ??= callStore.get().micOn;
+      patch({ pushToTalk: true, micOn: false });
+    } else if (callStore.get().pushToTalk) {
+      patch({ pushToTalk: false, micOn: this.#micBefore ?? true });
+      this.#micBefore = undefined;
+    }
+    // the settings could not be read, so push to talk may be on: join muted
+    if (!this.#prefsKnown) patch({ micOn: false });
 
-    const micRefused = !(await this.#askMicrophone());
+    // a listener (commentary audience) is never asked for the microphone
+    if (!options.previousSession) this.#listenOnly = !!options.listenOnly;
+    const micRefused = this.#listenOnly ? true : !(await this.#askMicrophone());
     if (micRefused) {
-      // no microphone: join to listen, muted
+      // no microphone: join to listen, muted; the person's own choice comes
+      // back after the call, so allowing the microphone later is enough
+      this.#micWanted ??= callStore.get().micOn;
       patch({ micOn: false });
     }
     if (attempt !== this.#attempt) return;
 
     const authRequest = options.auth ? Promise.resolve(options.auth) : this.#requestAuth(channel, options.previousSession);
     authRequest.catch(() => undefined);
+    const bitrate = this.#findBitrate(channel);
 
     const dm = channel.type === "DirectMessage" || channel.type === "Group";
     const route = rejoining ? callStore.get().output : defaultRoute(dm);
@@ -309,7 +376,12 @@ class CallController {
     } catch (error) {
       console.warn("[voice] audio session not started", error);
     }
-    if (attempt !== this.#attempt) return;
+    if (attempt !== this.#attempt) {
+      // left while the audio was being set up: nothing else will stop it
+      // (a newer join would have set connecting before its own setup)
+      if (callStore.get().status === "idle") void rt.rn.AudioSession.stopAudioSession().catch(() => undefined);
+      return;
+    }
 
     const capture = captureOptions(this.#prefs);
     const room = new rt.lk.Room({
@@ -323,9 +395,7 @@ class CallController {
       publishDefaults: {
         videoEncoding: rt.lk.VideoPresets.h540.encoding,
         screenShareEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
-        audioPreset: this.#prefs.highQuality ? rt.lk.AudioPresets.musicHighQuality : rt.lk.AudioPresets.speech,
-        dtx: !this.#prefs.highQuality,
-        red: true,
+        ...voicePublish(this.#bitrate),
       },
     });
     this.#room = room;
@@ -339,14 +409,28 @@ class CallController {
       if (attempt !== this.#attempt) return;
       if (!auth.token || !auth.url) throw new Error("Missing voice connection token");
       if (!allowedVoiceUrl(auth.url, __DEV__)) throw new Error("Voice server address not allowed");
-      await room.connect(auth.url, auth.token, { autoSubscribe: true });
+      // a commentator's screen share is capped at what the server's level gives (none: as before)
+      this.#screenQuality = screenQualityOf(auth);
+      this.#screenMaxBitrate = screenMaxBitrateOf(auth);
+      // too many watching: sound only, no video is fetched at all
+      const voiceOnly = auth.video === false;
+      this.#voiceOnly = voiceOnly;
+      if (callStore.get().voiceOnly !== voiceOnly) patch({ voiceOnly });
+      await room.connect(auth.url, auth.token, { autoSubscribe: !voiceOnly });
+      if (voiceOnly) this.#subscribeSound(room);
       if (attempt !== this.#attempt) return;
+      this.#joined = room;
+      this.#droppedAt = undefined;
       this.#connected();
+      void probeRoomRoutes(client, channel.id);
+      this.#watching.set([...this.#watched.keys()]);
       // the microphone was refused: the line above the bar says how to allow it (web: the browser's NotAllowedError)
       if (micRefused) patch({ error: "deviceAccess" });
       if (rejoining) this.#notice({ kind: "reconnected" });
       else this.#cue("userJoinVoice");
       this.#watchNetwork(room);
+      this.#bitrate = await bitrate;
+      if (attempt !== this.#attempt) return;
       await this.#applyMicrophone();
       const carry = this.#carried;
       this.#carried = undefined;
@@ -360,17 +444,21 @@ class CallController {
       if (attempt !== this.#attempt) return;
       room.removeAllListeners();
       await room.disconnect().catch(() => undefined);
+      // left, or joined elsewhere, while the room was closing
+      if (attempt !== this.#attempt) return;
       const retry = options.retry ?? 0;
-      if (options.previousSession && retry < REJOIN_DELAYS.length && canRetryRejoin(error)) {
+      if (options.previousSession && keepsTrying(this.#droppedAt ?? 0, Date.now()) && canRetryRejoin(error)) {
         patch({ status: "reconnecting" });
+        let wake: (() => void) | undefined;
         await new Promise<void>((resolve) => {
-          const timer = setTimeout(resolve, REJOIN_DELAYS[retry]);
-          this.#wake = () => {
+          const timer = setTimeout(resolve, rejoinDelay(retry));
+          wake = () => {
             clearTimeout(timer);
             resolve();
           };
+          this.#wake = wake;
         });
-        this.#wake = undefined;
+        if (this.#wake === wake) this.#wake = undefined;
         if (attempt !== this.#attempt) return;
         return this.join(channel, { previousSession: options.previousSession, retry: retry + 1 });
       }
@@ -380,9 +468,9 @@ class CallController {
         patch({ channelId: channel.id, error: voiceErrorKind(error) });
         return;
       }
-      // the rejoin gave up: the kept screen is let go
-      dropCarried(this.#carried);
-      this.#carried = undefined;
+      // the rejoin gave up: the kept screen is let go, and the room, the
+      // audio session and the timers with it (Rejoin starts them again)
+      this.#teardown(true);
       patch({ status: "disconnected", canRejoin: canRetryRejoin(error), error: voiceErrorKind(error) });
     }
   }
@@ -396,13 +484,18 @@ class CallController {
   rejoin() {
     const channel = this.#channel;
     const s = callStore.get();
-    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel);
+    if (channel && s.status === "disconnected" && s.canRejoin) void this.join(channel, { listenOnly: this.#listenOnly });
   }
 
   /** Leave the call */
   leave() {
     if (callStore.get().status === "connected") this.#cue("userLeaveVoice");
+    const wanted = this.#micWanted;
+    const before = this.#micBefore;
     this.#teardown(false);
+    this.#droppedAt = undefined;
+    this.#held = false;
+    this.#micBefore = undefined;
     const keep = callStore.get();
     patch({
       ...IDLE,
@@ -411,8 +504,9 @@ class CallController {
       error: undefined,
       notice: undefined,
       stage: undefined,
-      // a push-to-talk call ends closed: the next call starts as the person chose before it
-      micOn: keep.pushToTalk ? true : keep.micOn,
+      // push to talk closed the microphone, not the person: their own choice from before it
+      // comes back, for a call without push to talk (a join with it always starts closed)
+      micOn: keep.pushToTalk ? (before ?? true) : (wanted ?? keep.micOn),
       deafen: keep.deafen,
       facing: keep.facing,
       output: keep.output,
@@ -431,6 +525,11 @@ class CallController {
    */
   #teardown(keepChannel: boolean, carried?: Carried<LocalTrack>) {
     ++this.#attempt;
+    // a rejoin waiting out its delay ends now (its attempt is over)
+    this.#wake?.();
+    this.#wake = undefined;
+    for (const player of this.#players) player.remove();
+    this.#players.clear();
     // a screen kept for a rejoin that did not happen is let go
     dropCarried(this.#carried);
     this.#carried = undefined;
@@ -446,6 +545,8 @@ class CallController {
     this.#disposeWatch = undefined;
     const room = this.#room;
     this.#room = undefined;
+    this.#joined = undefined;
+    this.#watching.reset();
     if (room) {
       room.removeAllListeners();
       if (carried?.share.length) {
@@ -463,7 +564,11 @@ class CallController {
       if (self) this.#channel?.voiceParticipants.delete(self);
       void this.#rt?.rn.AudioSession.stopAudioSession().catch(() => undefined);
     }
-    if (!keepChannel) this.#channel = undefined;
+    if (!keepChannel) {
+      this.#channel = undefined;
+      this.#sounds = new Map();
+      this.#micWanted = undefined;
+    }
     this.#shown = { channel: "", muted: false, deafened: false };
   }
 
@@ -472,12 +577,15 @@ class CallController {
   async toggleMute() {
     const s = callStore.get();
     if (s.deafen) {
-      // unmuting while deafened undeafens too (web)
-      patch({ deafen: false, micOn: true });
+      // unmuting while deafened undeafens too (web); with push to talk the
+      // microphone stays closed until the talk button is held
+      patch({ deafen: false, micOn: !s.pushToTalk });
       await this.#applyMicrophone();
       this.#applyVolume();
       return;
     }
+    // push to talk: only holding the talk button opens the microphone
+    if (s.pushToTalk) return;
     if (this.#room?.state !== "connected") {
       patch({ micOn: !s.micOn });
       return;
@@ -491,7 +599,13 @@ class CallController {
   /** Push to talk: the talk button is held (open) or let go (closed) */
   async holdToTalk(open: boolean) {
     const s = callStore.get();
-    if (!s.pushToTalk || !s.canSpeak || s.deafen || s.micOn === open) return;
+    if (!s.pushToTalk) return;
+    if (open) {
+      if (this.#held || !s.canSpeak || s.deafen) return;
+    } else if (!this.#held && !s.micOn) return;
+    // letting go always closes, also while deafened or without the permission
+    // to speak: else undeafening would open the microphone by itself
+    this.#held = open;
     patch({ micOn: open });
     await this.#applyMicrophone();
   }
@@ -523,13 +637,17 @@ class CallController {
   /** Front or back camera */
   async flipCamera() {
     const facing = callStore.get().facing === "user" ? "environment" : "user";
-    patch({ facing });
     const track = this.#room?.localParticipant.getTrackPublication("camera" as Track.Source)?.track as LocalVideoTrack | undefined;
-    if (!track) return;
+    if (!track) {
+      patch({ facing });
+      return;
+    }
     try {
       await track.restartTrack({ facingMode: facing });
+      // the side shown changes only once the camera did (the mirror follows it)
+      patch({ facing });
     } catch (error) {
-      console.warn("[voice] camera not switched", error);
+      this.#actionError(error);
     }
   }
 
@@ -551,7 +669,9 @@ class CallController {
     // streamer mode before the capture starts (web shareWithStreamerMode)
     if (!on) followScreenShare(true);
     try {
+      const capped = this.#screenSpec();
       if (!on && Platform.OS === "android") await this.#shareAndroidScreen(room);
+      else if (!on && capped) await room.localParticipant.setScreenShareEnabled(true, { resolution: capped.resolution }, { screenShareEncoding: capped.encoding });
       else await room.localParticipant.setScreenShareEnabled(!on);
       patch({ screenshare: room.localParticipant.isScreenShareEnabled });
       this.#rebuild();
@@ -576,7 +696,8 @@ class CallController {
     if (!rt) return;
     const screen = Dimensions.get("screen");
     const ratio = PixelRatio.get();
-    const limit = videoPixelLimit(this.#client?.configuration?.features);
+    const capped = this.#screenSpec();
+    const limit = capped ? capped.pixels : videoPixelLimit(this.#client?.configuration?.features);
     const scale = screenScale(screen.width * ratio, screen.height * ratio, limit);
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const webrtc = require("@livekit/react-native-webrtc") as {
@@ -589,7 +710,7 @@ class CallController {
     track.source = rt.lk.Track.Source.ScreenShare;
     await room.localParticipant.publishTrack(track, {
       source: rt.lk.Track.Source.ScreenShare,
-      videoEncoding: rt.lk.ScreenSharePresets.h720fps15.encoding,
+      videoEncoding: capped ? capped.encoding : rt.lk.ScreenSharePresets.h720fps15.encoding,
       simulcast: false,
     });
   }
@@ -604,7 +725,10 @@ class CallController {
   /** After a rejoin: the same screen, shared again in the new room */
   async #resumeShare(room: Room, carried: Carried<LocalTrack>) {
     try {
-      const shared = await resumeShare(carried, (track) => room.localParticipant.publishTrack(track, { source: track.source }));
+      const capped = this.#screenSpec();
+      const shared = await resumeShare(carried, (track) =>
+        room.localParticipant.publishTrack(track, capped && track.source === "screen_share" ? { source: track.source, videoEncoding: capped.encoding } : { source: track.source }),
+      );
       if (this.#room !== room) return;
       if (shared) {
         patch({ screenshare: room.localParticipant.isScreenShareEnabled });
@@ -630,7 +754,11 @@ class CallController {
     }
   }
 
-  /** The call's audio session (iOS playAndRecord / voiceChat, Android communication) */
+  /**
+   * The call's audio session (iOS playAndRecord, mixable; Android
+   * communication). Android keeps playing when another app takes the audio
+   * focus: LiveKit's focus listener does nothing on a loss.
+   */
   async #configureAudio(rt: VoiceRuntime, route: OutputRoute) {
     await rt.rn.AudioSession.configureAudio({
       android: {
@@ -639,6 +767,8 @@ class CallController {
       },
       ios: { defaultOutput: route === "earpiece" ? "earpiece" : "speaker" },
     });
+    // mixable, so another app's video or music never cuts the call off (logic appleCallAudio)
+    if (Platform.OS === "ios") await rt.rn.AudioSession.setAppleAudioConfiguration(appleCallAudio(route));
   }
 
   /**
@@ -686,6 +816,27 @@ class CallController {
     return publication.track as VideoTrack | undefined;
   }
 
+  /**
+   * A video's track with who sends it (LiveKit's TrackReference), for the
+   * views that need more than the track (iOS picture-in-picture)
+   */
+  videoTrackRef(id: string, source: "camera" | "screen") {
+    const room = this.#room;
+    if (!room) return;
+    const participant: Participant | undefined = room.localParticipant.identity === id ? room.localParticipant : room.remoteParticipants.get(id);
+    const kind = (source === "camera" ? "camera" : "screen_share") as Track.Source;
+    const publication = participant?.getTrackPublication(kind);
+    if (!participant || !publication || publication.isMuted || !publication.track) return;
+    return { participant, publication, source: kind };
+  }
+
+  /** A video's size as sent (its shape for picture-in-picture), when known */
+  videoSize(id: string, source: "camera" | "screen"): { width: number; height: number } | undefined {
+    const ref = this.videoTrackRef(id, source);
+    const size = (ref?.publication as { dimensions?: { width: number; height: number } } | undefined)?.dimensions;
+    return size && size.width > 0 && size.height > 0 ? { width: size.width, height: size.height } : undefined;
+  }
+
   /** Play a soundboard sound into this call (needs Use Soundboard and Speak) */
   async playSound(soundId: string) {
     const client = this.#client;
@@ -729,7 +880,47 @@ class CallController {
     void secureStorage.set(VOLUMES_KEY, JSON.stringify(volumes)).catch(() => undefined);
   }
 
+  /**
+   * A shared screen is drawn here (large, on a tile or on the whole screen):
+   * the person sharing sees who is watching. Returns the end of it.
+   */
+  watchScreen(id: string): () => void {
+    this.#watched.set(id, (this.#watched.get(id) ?? 0) + 1);
+    this.#tellWatched();
+    return () => {
+      const left = (this.#watched.get(id) ?? 1) - 1;
+      if (left > 0) this.#watched.set(id, left);
+      else this.#watched.delete(id);
+      this.#tellWatched();
+    };
+  }
+
   // --- internals ---------------------------------------------------------------
+
+  #tellWatched() {
+    if (this.#joined) this.#watching.set([...this.#watched.keys()]);
+  }
+
+  /** An older server ignores the list: nothing to show for it */
+  #tellWatching(ids: string[]) {
+    const channel = this.#channel;
+    const client = this.#client;
+    if (!channel || !client || !this.#joined) return;
+    const api = client.api as unknown as { patch(path: string, body: unknown): Promise<unknown> };
+    void api.patch(`/channels/${channel.id}/voice_state`, { watching: ids }).catch(() => undefined);
+  }
+
+  /** 64 kbps, or what the server's level gives; a slow answer never holds the call up */
+  async #findBitrate(channel: Channel): Promise<number> {
+    const level = channel.server?.supercharge?.level;
+    const music = this.#prefs.highQuality;
+    if (!level) return voiceBitrate(undefined, undefined, music);
+    const plans = await Promise.race([
+      fetchBillingPlans(this.#client!).catch(() => undefined),
+      new Promise<undefined>((resolve) => setTimeout(resolve, 2000, undefined)),
+    ]);
+    return voiceBitrate(level, plans?.levels, music);
+  }
 
   /** Connected (again): say so for 5 s */
   #connected() {
@@ -785,6 +976,37 @@ class CallController {
    * will not ask again. Android 12+ also asks for nearby devices, so
    * Bluetooth headsets can be listed and used.
    */
+  /** The call was joined only to listen (no microphone, also after a rejoin) */
+  #listenOnly = false;
+  /** the commentator's screen quality the join answered (undefined: not capped by a tournament) */
+  #screenQuality: ScreenQuality | undefined;
+  /** the commentator's screen bitrate cap the join answered (bps) */
+  #screenMaxBitrate: number | undefined;
+  /** the join answered `video: false`: subscribe to sound only */
+  #voiceOnly = false;
+
+  /** Sound only: subscribe to every voice already in the room, never to video */
+  #subscribeSound(room: Room) {
+    for (const participant of room.remoteParticipants.values()) {
+      for (const publication of participant.trackPublications.values()) this.#subscribeIfSound(publication);
+    }
+  }
+
+  #subscribeIfSound(publication: RemoteTrackPublication | undefined) {
+    if (!this.#voiceOnly || !publication) return;
+    try {
+      publication.setSubscribed(publication.kind === "audio");
+    } catch {
+      // a track that just ended
+    }
+  }
+
+  /** The capped screen share for this call (the commentary room's own size) */
+  #screenSpec() {
+    const quality = this.#screenQuality;
+    return quality ? screenShareSpec(quality, this.#screenMaxBitrate) : undefined;
+  }
+
   async #askMicrophone(): Promise<boolean> {
     let outcome: PermissionOutcome;
     try {
@@ -792,7 +1014,7 @@ class CallController {
     } catch {
       return false;
     }
-    if (outcome !== "granted") explainPermission("microphone-call", outcome);
+    if (outcome !== "granted") explainForCall("microphone-call", outcome);
     if (Platform.OS === "android" && Number(Platform.Version) >= 31) {
       await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT).catch(() => undefined);
     }
@@ -807,7 +1029,7 @@ class CallController {
     } catch {
       return false;
     }
-    if (outcome === "blocked") explainPermission("camera-call", outcome);
+    if (outcome === "blocked") explainForCall("camera-call", outcome);
     return outcome === "granted";
   }
 
@@ -839,8 +1061,9 @@ class CallController {
         previous_session: previousSession,
       } as never)) as Auth;
     } catch (error) {
-      const type = (error as { type?: string })?.type;
-      if (error instanceof TypeError || type === "RateLimited" || type === "AlreadyConnected") throw error;
+      const { type, status } = (error ?? {}) as { type?: string; status?: number };
+      // out of reach or restarting: tried again; anything else is a refusal
+      if (error instanceof TypeError || type === "RateLimited" || type === "AlreadyConnected" || (status !== undefined && status >= 500)) throw error;
       throw JSON.stringify({ type: "VoiceRejoinRefused" });
     }
   }
@@ -865,7 +1088,10 @@ class CallController {
     room.on(E.TrackUnsubscribed, rebuild);
     room.on(E.TrackMuted, rebuild);
     room.on(E.TrackUnmuted, rebuild);
-    room.on(E.TrackPublished, rebuild);
+    room.on(E.TrackPublished, (publication?: RemoteTrackPublication) => {
+      this.#subscribeIfSound(publication);
+      rebuild();
+    });
     room.on(E.TrackUnpublished, rebuild);
     room.on(E.LocalTrackPublished, rebuild);
     room.on(E.LocalTrackUnpublished, () => {
@@ -879,6 +1105,16 @@ class CallController {
         this.leave();
         return;
       }
+      // the room never opened: the join itself says so, or tries again
+      if (this.#joined !== room) return;
+      // the connection was lost without LiveKit trying again first: back in, as after a drop
+      if (lostConnection(reason) && room.localParticipant.sid) {
+        rejoin();
+        return;
+      }
+      // the call is over until Rejoin: let the room, the audio session and
+      // the timers go now, not when Leave is tapped
+      this.#teardown(true);
       patch({ status: "disconnected", canRejoin: reason !== rt.lk.DisconnectReason.DUPLICATE_IDENTITY });
     });
     // LiveKit's own resume reuses the first token: rejoin through join_call
@@ -977,9 +1213,9 @@ class CallController {
     const s = callStore.get();
     this.#reportState();
     if (!room || room.state !== "connected") return;
-    const open = microphoneOpen({ micOn: s.micOn, deafen: s.deafen, canSpeak: s.canSpeak });
+    const open = microphoneOpen({ micOn: s.micOn, deafen: s.deafen, canSpeak: s.canSpeak, pushToTalk: s.pushToTalk, held: this.#held });
     try {
-      await room.localParticipant.setMicrophoneEnabled(open, captureOptions(this.#prefs));
+      await room.localParticipant.setMicrophoneEnabled(open, captureOptions(this.#prefs), voicePublish(this.#bitrate));
     } catch (error) {
       if (open) {
         patch({ micOn: false });
@@ -1160,9 +1396,11 @@ class CallController {
     try {
       const player = createAudioPlayer(soundUrl(media, soundId));
       player.volume = soundGain(sound.volume ?? 100, this.#prefs.soundboardVolume);
+      this.#players.add(player);
       const sub = player.addListener("playbackStatusUpdate", (status) => {
         if (status.didJustFinish) {
           sub.remove();
+          this.#players.delete(player);
           player.remove();
         }
       });

@@ -1,0 +1,2778 @@
+{
+  "{0} (captain)": {
+    "ar": "{0} (القائد)",
+    "de": "{0} (Kapitän)",
+    "es": "{0} (capitán)",
+    "fr": "{0} (capitaine)",
+    "ru": "{0} (капитан)",
+    "zh-Hans": "{0}（队长）"
+  },
+  "{0} (invited)": {
+    "ar": "{0} (مدعو)",
+    "de": "{0} (eingeladen)",
+    "es": "{0} (invitado)",
+    "fr": "{0} (invité)",
+    "ru": "{0} (приглашён)",
+    "zh-Hans": "{0}（已邀请）"
+  },
+  "{0} groups, top {1} go on": {
+    "ar": "{0} مجموعات، ويتأهل أول {1}",
+    "de": "{0} Gruppen, die besten {1} kommen weiter",
+    "es": "{0} grupos, pasan los {1} primeros",
+    "fr": "{0} groupes, les {1} premiers se qualifient",
+    "ru": "Групп: {0}, дальше проходят {1} лучших",
+    "zh-Hans": "{0} 个小组，前 {1} 名晋级"
+  },
+  "{0} invited you to their team.": {
+    "ar": "دعاك {0} إلى فريقه.",
+    "de": "{0} hat dich in sein Team eingeladen.",
+    "es": "{0} te ha invitado a su equipo.",
+    "fr": "{0} vous a invité dans son équipe.",
+    "ru": "{0} приглашает вас в свою команду.",
+    "zh-Hans": "{0} 邀请你加入其队伍。"
+  },
+  "{0} minutes before the start": {
+    "ar": "قبل البداية بـ{0} دقيقة",
+    "de": "{0} Minuten vor Beginn",
+    "es": "{0} minutos antes del inicio",
+    "fr": "{0} minutes avant le début",
+    "ru": "За {0} мин до начала",
+    "zh-Hans": "开始前 {0} 分钟"
+  },
+  "{0} of {1} players": {
+    "ar": "{0} من {1} لاعب",
+    "de": "{0} von {1} Spielern",
+    "es": "{0} de {1} jugadores",
+    "fr": "{0} joueurs sur {1}",
+    "ru": "Игроков: {0} из {1}",
+    "zh-Hans": "{0}/{1} 名玩家"
+  },
+  "{0}, final: {1}": {
+    "ar": "{0}، النتيجة النهائية: {1}",
+    "de": "{0}, Endstand: {1}",
+    "es": "{0}, resultado final: {1}",
+    "fr": "{0}, score final : {1}",
+    "ru": "{0}, итог: {1}",
+    "zh-Hans": "{0}，最终比分：{1}"
+  },
+  "{0}. {1}: {2} wins, {3} losses, difference {4}": {
+    "ar": "{0}. {1}: {2} فوز، {3} خسارة، الفارق {4}",
+    "de": "{0}. {1}: {2} Siege, {3} Niederlagen, Differenz {4}",
+    "es": "{0}. {1}: {2} victorias, {3} derrotas, diferencia {4}",
+    "fr": "{0}. {1} : {2} victoires, {3} défaites, différence {4}",
+    "ru": "{0}. {1}: побед {2}, поражений {3}, разница {4}",
+    "zh-Hans": "{0}. {1}：{2} 胜，{3} 负，净胜 {4}"
+  },
+  "{champion} won {name}!": {
+    "ar": "فاز {champion} بـ{name}!",
+    "de": "{champion} hat {name} gewonnen!",
+    "es": "¡{champion} ha ganado {name}!",
+    "fr": "{champion} a remporté {name} !",
+    "ru": "{champion} побеждает в турнире {name}!",
+    "zh-Hans": "{champion} 赢得了 {name}！"
+  },
+  "{here} in {name} is ready. Say you are here on the match page.": {
+    "ar": "{here} في {name} جاهزة. أكّد حضورك من صفحة المباراة.",
+    "de": "{here} in {name} ist bereit. Bestätige auf der Matchseite, dass du da bist.",
+    "es": "{here} en {name} está lista. Confirma que estás aquí en la página de la partida.",
+    "fr": "{here} dans {name} est prêt. Indiquez que vous êtes là sur la page du match.",
+    "ru": "{here} в турнире {name} готов. Отметьтесь на странице матча.",
+    "zh-Hans": "{name} 中的 {here} 已就绪。请在对局页面确认你已到场。"
+  },
+  "{listeners} listening": {
+    "ar": "{listeners} يستمعون",
+    "de": "{listeners} hören zu",
+    "es": "{listeners} escuchando",
+    "fr": "{listeners} à l'écoute",
+    "ru": "Слушают: {listeners}",
+    "zh-Hans": "{listeners} 人在收听"
+  },
+  "{max, plural, one {This server already runs # tournament at once, the most it can.} other {This server already runs # tournaments at once, the most it can.}} Finish or cancel one first.": {
+    "ar": "{max, plural, one {يدير هذا السيرفر بطولة واحدة الآن، وهذا أقصى ما يمكنه.} two {يدير هذا السيرفر بطولتين الآن، وهذا أقصى ما يمكنه.} few {يدير هذا السيرفر # بطولات الآن، وهذا أقصى ما يمكنه.} many {يدير هذا السيرفر # بطولة الآن، وهذا أقصى ما يمكنه.} other {يدير هذا السيرفر # بطولة الآن، وهذا أقصى ما يمكنه.}} أنهِ إحداها أو ألغِها أولًا.",
+    "de": "{max, plural, one {Auf diesem Server läuft schon # Turnier gleichzeitig, mehr geht nicht.} other {Auf diesem Server laufen schon # Turniere gleichzeitig, mehr geht nicht.}} Beende oder brich zuerst eines ab.",
+    "es": "{max, plural, one {Este servidor ya tiene # torneo en marcha a la vez, el máximo posible.} other {Este servidor ya tiene # torneos en marcha a la vez, el máximo posible.}} Termina o cancela uno primero.",
+    "fr": "{max, plural, one {Ce serveur organise déjà # tournoi à la fois, le maximum possible.} other {Ce serveur organise déjà # tournois à la fois, le maximum possible.}} Terminez-en ou annulez-en un d'abord.",
+    "ru": "{max, plural, one {На этом сервере уже идёт # турнир одновременно — это максимум.} few {На этом сервере уже идут # турнира одновременно — это максимум.} many {На этом сервере уже идут # турниров одновременно — это максимум.} other {На этом сервере уже идут # турнира одновременно — это максимум.}} Сначала завершите или отмените один из них.",
+    "zh-Hans": "{max, plural, one {此服务器已同时进行 # 场锦标赛，已达上限。} other {此服务器已同时进行 # 场锦标赛，已达上限。}}请先结束或取消其中一场。"
+  },
+  "{name} has started. Good luck to everyone!": {
+    "ar": "انطلقت {name}. بالتوفيق للجميع!",
+    "de": "{name} hat begonnen. Viel Glück allen!",
+    "es": "{name} ha comenzado. ¡Suerte a todos!",
+    "fr": "{name} a commencé. Bonne chance à tous !",
+    "ru": "Турнир {name} начался. Всем удачи!",
+    "zh-Hans": "{name} 已开始。祝大家好运！"
+  },
+  "{open} tournaments are not over. Turning tournaments off cancels them for everyone.": {
+    "ar": "{open} بطولات لم تنتهِ بعد. إيقاف البطولات يلغيها للجميع.",
+    "de": "{open} Turniere sind noch nicht vorbei. Wenn du Turniere ausschaltest, werden sie für alle abgebrochen.",
+    "es": "{open} torneos no han terminado. Desactivar los torneos los cancela para todos.",
+    "fr": "{open} tournois ne sont pas terminés. Désactiver les tournois les annule pour tout le monde.",
+    "ru": "Незавершённых турниров: {open}. Если отключить турниры, они будут отменены для всех.",
+    "zh-Hans": "还有 {open} 场锦标赛未结束。关闭锦标赛功能会为所有人取消它们。"
+  },
+  "{sideName}, reported by {by}": {
+    "ar": "{sideName}، بحسب تقرير {by}",
+    "de": "{sideName}, gemeldet von {by}",
+    "es": "{sideName}, informado por {by}",
+    "fr": "{sideName}, déclaré par {by}",
+    "ru": "{sideName}, сообщил(а) {by}",
+    "zh-Hans": "{sideName}，由 {by} 上报"
+  },
+  "{taken} of {0} places": {
+    "ar": "{taken} من {0} مكان",
+    "de": "{taken} von {0} Plätzen",
+    "es": "{taken} de {0} plazas",
+    "fr": "{taken} places sur {0}",
+    "ru": "Мест занято: {taken} из {0}",
+    "zh-Hans": "已占 {taken}/{0} 个名额"
+  },
+  "{value} left": {
+    "ar": "متبقٍّ {value}",
+    "de": "noch {value}",
+    "es": "quedan {value}",
+    "fr": "encore {value}",
+    "ru": "осталось {value}",
+    "zh-Hans": "剩余 {value}"
+  },
+  "{winner} beat {loser} {score} in {name}.": {
+    "ar": "فاز {winner} على {loser} بنتيجة {score} في {name}.",
+    "de": "{winner} hat {loser} in {name} mit {score} geschlagen.",
+    "es": "{winner} venció a {loser} {score} en {name}.",
+    "fr": "{winner} a battu {loser} {score} dans {name}.",
+    "ru": "{winner} обыграл(а) {loser} со счётом {score} в турнире {name}.",
+    "zh-Hans": "{winner} 在 {name} 中以 {score} 击败了 {loser}。"
+  },
+  "0 = any account.": {
+    "ar": "0 = أي حساب.",
+    "de": "0 = jedes Konto.",
+    "es": "0 = cualquier cuenta.",
+    "fr": "0 = n'importe quel compte.",
+    "ru": "0 = любой аккаунт.",
+    "zh-Hans": "0 = 任何账号。"
+  },
+  "1 = solo. Up to {0}.": {
+    "ar": "1 = فردي. حتى {0}.",
+    "de": "1 = solo. Bis zu {0}.",
+    "es": "1 = individual. Hasta {0}.",
+    "fr": "1 = solo. Jusqu'à {0}.",
+    "ru": "1 = соло. До {0}.",
+    "zh-Hans": "1 = 单人。最多 {0}。"
+  },
+  "1 tournament is not over. Turning tournaments off cancels it for everyone.": {
+    "ar": "بطولة واحدة لم تنتهِ بعد. إيقاف البطولات يلغيها للجميع.",
+    "de": "1 Turnier ist noch nicht vorbei. Wenn du Turniere ausschaltest, wird es für alle abgebrochen.",
+    "es": "1 torneo no ha terminado. Desactivar los torneos lo cancela para todos.",
+    "fr": "1 tournoi n'est pas terminé. Désactiver les tournois l'annule pour tout le monde.",
+    "ru": "1 турнир не завершён. Если отключить турниры, он будет отменён для всех.",
+    "zh-Hans": "还有 1 场锦标赛未结束。关闭锦标赛功能会为所有人取消它。"
+  },
+  "A match has a winner: the scores can't be equal.": {
+    "ar": "لكل مباراة فائز: لا يمكن أن تتساوى النتيجتان.",
+    "de": "Ein Match hat einen Sieger: Die Ergebnisse dürfen nicht gleich sein.",
+    "es": "Una partida tiene un ganador: los marcadores no pueden ser iguales.",
+    "fr": "Un match a un vainqueur : les scores ne peuvent pas être égaux.",
+    "ru": "В матче есть победитель: счёт не может быть равным.",
+    "zh-Hans": "对局必须分出胜负：比分不能相同。"
+  },
+  "A referee looks at both reports and decides.": {
+    "ar": "يراجع حَكَم التقريرين ويقرّر.",
+    "de": "Ein Schiedsrichter prüft beide Meldungen und entscheidet.",
+    "es": "Un árbitro revisa ambos informes y decide.",
+    "fr": "Un arbitre examine les deux déclarations et tranche.",
+    "ru": "Судья сравнит оба отчёта и примет решение.",
+    "zh-Hans": "裁判会查看双方的上报并作出裁决。"
+  },
+  "A second chance in the losers' bracket, then one grand final.": {
+    "ar": "فرصة ثانية في شجرة الخاسرين، ثم نهائي كبير واحد.",
+    "de": "Eine zweite Chance im Loser-Bracket, dann ein großes Finale.",
+    "es": "Una segunda oportunidad en el cuadro de perdedores y luego una gran final.",
+    "fr": "Une seconde chance dans le tableau des perdants, puis une grande finale.",
+    "ru": "Второй шанс в нижней сетке, затем гранд-финал.",
+    "zh-Hans": "在败者组还有第二次机会，最后进行一场总决赛。"
+  },
+  "A side not ready this long after its match opens loses it.": {
+    "ar": "يخسر الطرف مباراته إن لم يكن جاهزًا بعد هذه المدة من فتحها.",
+    "de": "Wer so lange nach Öffnen des Matches nicht bereit ist, verliert es.",
+    "es": "El lado que no esté listo tras este tiempo desde que se abre su partida, la pierde.",
+    "fr": "Un camp qui n'est pas prêt passé ce délai après l'ouverture de son match le perd.",
+    "ru": "Сторона, не готовая спустя это время после открытия матча, проигрывает его.",
+    "zh-Hans": "对局开启后超过此时间仍未就绪的一方判负。"
+  },
+  "A tournament is live": {
+    "ar": "بطولة جارية الآن",
+    "de": "Ein Turnier läuft",
+    "es": "Hay un torneo en directo",
+    "fr": "Un tournoi est en cours",
+    "ru": "Идёт турнир",
+    "zh-Hans": "有锦标赛正在进行"
+  },
+  "A Tournaments entry shows beside the channels.": {
+    "ar": "يظهر عنصر «البطولات» بجانب القنوات.",
+    "de": "Neben den Kanälen erscheint ein Eintrag „Turniere“.",
+    "es": "Aparece una entrada «Torneos» junto a los canales.",
+    "fr": "Une entrée « Tournois » apparaît à côté des salons.",
+    "ru": "Рядом с каналами появится пункт «Турниры».",
+    "zh-Hans": "频道旁会显示“锦标赛”入口。"
+  },
+  "Accept the rules to enter.": {
+    "ar": "اقبل القواعد للمشاركة.",
+    "de": "Akzeptiere die Regeln, um teilzunehmen.",
+    "es": "Acepta las reglas para inscribirte.",
+    "fr": "Acceptez le règlement pour participer.",
+    "ru": "Примите правила, чтобы участвовать.",
+    "zh-Hans": "接受规则后即可报名。"
+  },
+  "Account age: from 0 to 3650 days.": {
+    "ar": "عمر الحساب: من 0 إلى 3650 يومًا.",
+    "de": "Kontoalter: 0 bis 3650 Tage.",
+    "es": "Antigüedad de la cuenta: de 0 a 3650 días.",
+    "fr": "Ancienneté du compte : de 0 à 3650 jours.",
+    "ru": "Возраст аккаунта: от 0 до 3650 дней.",
+    "zh-Hans": "账号注册时长：0 至 3650 天。"
+  },
+  "Accounts at least this many days old": {
+    "ar": "حسابات عمرها هذا العدد من الأيام على الأقل",
+    "de": "Konten, die mindestens so viele Tage alt sind",
+    "es": "Cuentas con al menos estos días de antigüedad",
+    "fr": "Comptes ayant au moins ce nombre de jours",
+    "ru": "Аккаунты не моложе указанного числа дней",
+    "zh-Hans": "账号注册至少满此天数"
+  },
+  "Accounts older than {0} days": {
+    "ar": "حسابات أقدم من {0} يومًا",
+    "de": "Konten älter als {0} Tage",
+    "es": "Cuentas con más de {0} días",
+    "fr": "Comptes de plus de {0} jours",
+    "ru": "Аккаунты старше {0} дн.",
+    "zh-Hans": "注册超过 {0} 天的账号"
+  },
+  "Add a commentator": {
+    "ar": "إضافة معلّق",
+    "de": "Kommentator hinzufügen",
+    "es": "Añadir comentarista",
+    "fr": "Ajouter un commentateur",
+    "ru": "Добавить комментатора",
+    "zh-Hans": "添加解说"
+  },
+  "Add a referee": {
+    "ar": "إضافة حَكَم",
+    "de": "Schiedsrichter hinzufügen",
+    "es": "Añadir árbitro",
+    "fr": "Ajouter un arbitre",
+    "ru": "Добавить судью",
+    "zh-Hans": "添加裁判"
+  },
+  "Add a screenshot (optional)": {
+    "ar": "إضافة لقطة شاشة (اختياري)",
+    "de": "Screenshot hinzufügen (optional)",
+    "es": "Añadir captura (opcional)",
+    "fr": "Ajouter une capture d'écran (facultatif)",
+    "ru": "Добавить скриншот (необязательно)",
+    "zh-Hans": "添加截图（可选）"
+  },
+  "Add a stream link": {
+    "ar": "إضافة رابط بث",
+    "de": "Stream-Link hinzufügen",
+    "es": "Añadir enlace del directo",
+    "fr": "Ajouter un lien de stream",
+    "ru": "Добавить ссылку на трансляцию",
+    "zh-Hans": "添加直播链接"
+  },
+  "All": {
+    "ar": "الكل",
+    "de": "Alle",
+    "es": "Todos",
+    "fr": "Tous",
+    "ru": "Все",
+    "zh-Hans": "全部"
+  },
+  "All places are taken: new entries join the waiting list.": {
+    "ar": "اكتملت كل الأماكن: ينضم المشاركون الجدد إلى قائمة الانتظار.",
+    "de": "Alle Plätze sind belegt: Neue Anmeldungen kommen auf die Warteliste.",
+    "es": "Todas las plazas están ocupadas: las nuevas inscripciones pasan a la lista de espera.",
+    "fr": "Toutes les places sont prises : les nouvelles inscriptions rejoignent la liste d'attente.",
+    "ru": "Все места заняты: новые заявки попадают в лист ожидания.",
+    "zh-Hans": "名额已满：新的报名将进入候补名单。"
+  },
+  "All regions": {
+    "ar": "كل المناطق",
+    "de": "Alle Regionen",
+    "es": "Todas las regiones",
+    "fr": "Toutes les régions",
+    "ru": "Все регионы",
+    "zh-Hans": "所有地区"
+  },
+  "Announcements": {
+    "ar": "الإعلانات",
+    "de": "Ankündigungen",
+    "es": "Anuncios",
+    "fr": "Annonces",
+    "ru": "Объявления",
+    "zh-Hans": "公告"
+  },
+  "Answer the organiser's questions.": {
+    "ar": "أجب عن أسئلة المنظِّم.",
+    "de": "Beantworte die Fragen des Veranstalters.",
+    "es": "Responde a las preguntas del organizador.",
+    "fr": "Répondez aux questions de l'organisateur.",
+    "ru": "Ответьте на вопросы организатора.",
+    "zh-Hans": "回答主办方的问题。"
+  },
+  "Anyone can find it in Discover › Tournaments.": {
+    "ar": "يمكن لأي شخص إيجادها في اكتشف › البطولات.",
+    "de": "Alle können es unter Entdecken › Turniere finden.",
+    "es": "Cualquiera puede encontrarlo en Discover › Torneos.",
+    "fr": "Tout le monde peut le trouver dans Découvrir › Tournois.",
+    "ru": "Его можно найти в разделе Обзор › Турниры.",
+    "zh-Hans": "任何人都可以在“发现 › 锦标赛”中找到它。"
+  },
+  "Anyone on Zrzur can find them and join the server to enter.": {
+    "ar": "يمكن لأي شخص على Zrzur إيجادها والانضمام إلى السيرفر للمشاركة.",
+    "de": "Alle auf Zrzur können sie finden und dem Server beitreten, um mitzumachen.",
+    "es": "Cualquiera en Zrzur puede encontrarlos y unirse al servidor para inscribirse.",
+    "fr": "Tout le monde sur Zrzur peut les trouver et rejoindre le serveur pour participer.",
+    "ru": "Любой пользователь Zrzur может найти их и вступить на сервер, чтобы участвовать.",
+    "zh-Hans": "Zrzur 上的任何人都能找到它们，并加入服务器参赛。"
+  },
+  "Anyone who can see it": {
+    "ar": "كل من يمكنه رؤيتها",
+    "de": "Alle, die es sehen können",
+    "es": "Cualquiera que pueda verlo",
+    "fr": "Toute personne qui peut le voir",
+    "ru": "Все, кто может его видеть",
+    "zh-Hans": "所有能看到它的人"
+  },
+  "Approve each entry": {
+    "ar": "الموافقة على كل مشاركة",
+    "de": "Jede Anmeldung freigeben",
+    "es": "Aprobar cada inscripción",
+    "fr": "Approuver chaque inscription",
+    "ru": "Одобрять каждую заявку",
+    "zh-Hans": "逐一审核报名"
+  },
+  "Basics": {
+    "ar": "الأساسيات",
+    "de": "Grundlagen",
+    "es": "Lo básico",
+    "fr": "Général",
+    "ru": "Основное",
+    "zh-Hans": "基本信息"
+  },
+  "Best of {n}": {
+    "ar": "أفضل من {n}",
+    "de": "Best of {n}",
+    "es": "Al mejor de {n}",
+    "fr": "Au meilleur des {n}",
+    "ru": "Best of {n}",
+    "zh-Hans": "BO{n}"
+  },
+  "Both captains report. The same score from both sides moves the winner on; different scores go to a referee.": {
+    "ar": "يُبلغ القائدان كلاهما بالنتيجة. إذا تطابقت النتيجتان يتقدّم الفائز، وإذا اختلفتا تُحال إلى حَكَم.",
+    "de": "Beide Kapitäne melden das Ergebnis. Stimmt es überein, kommt der Sieger weiter; weicht es ab, entscheidet ein Schiedsrichter.",
+    "es": "Ambos capitanes informan. Si los marcadores coinciden, el ganador avanza; si no, decide un árbitro.",
+    "fr": "Les deux capitaines déclarent le score. S'ils concordent, le vainqueur avance ; sinon, un arbitre tranche.",
+    "ru": "Оба капитана сообщают счёт. Если он совпадает, победитель проходит дальше; если нет — решает судья.",
+    "zh-Hans": "双方队长都要上报比分。比分一致则胜者晋级；不一致则交由裁判处理。"
+  },
+  "Both sides agreed": {
+    "ar": "اتفق الطرفان",
+    "de": "Beide Seiten einig",
+    "es": "Ambos lados coinciden",
+    "fr": "Les deux camps sont d'accord",
+    "ru": "Обе стороны согласны",
+    "zh-Hans": "双方一致"
+  },
+  "Bots can't enter tournaments.": {
+    "ar": "لا يمكن للبوتات المشاركة في البطولات.",
+    "de": "Bots können nicht an Turnieren teilnehmen.",
+    "es": "Los bots no pueden participar en torneos.",
+    "fr": "Les bots ne peuvent pas participer aux tournois.",
+    "ru": "Боты не могут участвовать в турнирах.",
+    "zh-Hans": "机器人不能参加锦标赛。"
+  },
+  "Bracket": {
+    "ar": "شجرة البطولة",
+    "de": "Turnierbaum",
+    "es": "Cuadro",
+    "fr": "Tableau",
+    "ru": "Сетка",
+    "zh-Hans": "对阵图"
+  },
+  "Bye": {
+    "ar": "تأهل مباشر",
+    "de": "Freilos",
+    "es": "Pase directo",
+    "fr": "Exempt",
+    "ru": "Автопроход",
+    "zh-Hans": "轮空"
+  },
+  "Cancel the tournament": {
+    "ar": "إلغاء البطولة",
+    "de": "Turnier abbrechen",
+    "es": "Cancelar el torneo",
+    "fr": "Annuler le tournoi",
+    "ru": "Отменить турнир",
+    "zh-Hans": "取消锦标赛"
+  },
+  "Cancel the tournament?": {
+    "ar": "إلغاء البطولة؟",
+    "de": "Turnier abbrechen?",
+    "es": "¿Cancelar el torneo?",
+    "fr": "Annuler le tournoi ?",
+    "ru": "Отменить турнир?",
+    "zh-Hans": "取消锦标赛？"
+  },
+  "Cancelled": {
+    "ar": "ملغاة",
+    "de": "Abgebrochen",
+    "es": "Cancelado",
+    "fr": "Annulé",
+    "ru": "Отменён",
+    "zh-Hans": "已取消"
+  },
+  "Champion": {
+    "ar": "البطل",
+    "de": "Champion",
+    "es": "Campeón",
+    "fr": "Champion",
+    "ru": "Чемпион",
+    "zh-Hans": "冠军"
+  },
+  "Champion of {0}": {
+    "ar": "بطل {0}",
+    "de": "Champion von {0}",
+    "es": "Campeón de {0}",
+    "fr": "Champion de {0}",
+    "ru": "Чемпион турнира {0}",
+    "zh-Hans": "{0} 冠军"
+  },
+  "Champion role": {
+    "ar": "دور البطل",
+    "de": "Champion-Rolle",
+    "es": "Rol de campeón",
+    "fr": "Rôle de champion",
+    "ru": "Роль чемпиона",
+    "zh-Hans": "冠军角色"
+  },
+  "Change your report": {
+    "ar": "تغيير تقريرك",
+    "de": "Meldung ändern",
+    "es": "Cambiar tu informe",
+    "fr": "Modifier votre déclaration",
+    "ru": "Изменить отчёт",
+    "zh-Hans": "修改你的上报"
+  },
+  "Check in": {
+    "ar": "سجّل حضورك",
+    "de": "Einchecken",
+    "es": "Hacer check-in",
+    "fr": "Faire le check-in",
+    "ru": "Отметиться",
+    "zh-Hans": "签到"
+  },
+  "Check-in": {
+    "ar": "تسجيل الحضور",
+    "de": "Check-in",
+    "es": "Check-in",
+    "fr": "Check-in",
+    "ru": "Чек-ин",
+    "zh-Hans": "签到"
+  },
+  "Check-in closes in": {
+    "ar": "يُغلق تسجيل الحضور خلال",
+    "de": "Check-in endet in",
+    "es": "El check-in cierra en",
+    "fr": "Le check-in ferme dans",
+    "ru": "Чек-ин закроется через",
+    "zh-Hans": "距签到截止还有"
+  },
+  "Check-in is not open.": {
+    "ar": "تسجيل الحضور غير مفتوح.",
+    "de": "Der Check-in ist nicht geöffnet.",
+    "es": "El check-in no está abierto.",
+    "fr": "Le check-in n'est pas ouvert.",
+    "ru": "Чек-ин сейчас закрыт.",
+    "zh-Hans": "签到未开放。"
+  },
+  "Check-in opens, minutes before the start": {
+    "ar": "فتح تسجيل الحضور، بالدقائق قبل البداية",
+    "de": "Check-in öffnet, Minuten vor Beginn",
+    "es": "Apertura del check-in, minutos antes del inicio",
+    "fr": "Ouverture du check-in, en minutes avant le début",
+    "ru": "Открытие чек-ина, минут до начала",
+    "zh-Hans": "签到开放时间（开始前分钟数）"
+  },
+  "Check-in: from 5 to 180 minutes before the start.": {
+    "ar": "تسجيل الحضور: من 5 إلى 180 دقيقة قبل البداية.",
+    "de": "Check-in: 5 bis 180 Minuten vor Beginn.",
+    "es": "Check-in: de 5 a 180 minutos antes del inicio.",
+    "fr": "Check-in : de 5 à 180 minutes avant le début.",
+    "ru": "Чек-ин: от 5 до 180 минут до начала.",
+    "zh-Hans": "签到：开始前 5 至 180 分钟。"
+  },
+  "Checked in": {
+    "ar": "سجّل حضوره",
+    "de": "Eingecheckt",
+    "es": "Check-in hecho",
+    "fr": "Check-in effectué",
+    "ru": "Отметился",
+    "zh-Hans": "已签到"
+  },
+  "Choose one or two commentators.": {
+    "ar": "اختر معلّقًا أو اثنين.",
+    "de": "Wähle einen oder zwei Kommentatoren.",
+    "es": "Elige uno o dos comentaristas.",
+    "fr": "Choisissez un ou deux commentateurs.",
+    "ru": "Выберите одного или двух комментаторов.",
+    "zh-Hans": "选择一到两名解说。"
+  },
+  "Commentary is off for this tournament.": {
+    "ar": "التعليق متوقف في هذه البطولة.",
+    "de": "Kommentare sind für dieses Turnier aus.",
+    "es": "Los comentarios están desactivados en este torneo.",
+    "fr": "Les commentaires sont désactivés pour ce tournoi.",
+    "ru": "Комментарий в этом турнире отключён.",
+    "zh-Hans": "此锦标赛已关闭解说。"
+  },
+  "Commentary room": {
+    "ar": "غرفة التعليق",
+    "de": "Kommentarraum",
+    "es": "Sala de comentarios",
+    "fr": "Salle de commentaire",
+    "ru": "Комната комментаторов",
+    "zh-Hans": "解说间"
+  },
+  "Commentate": {
+    "ar": "علِّق",
+    "de": "Kommentieren",
+    "es": "Comentar",
+    "fr": "Commenter",
+    "ru": "Комментировать",
+    "zh-Hans": "解说"
+  },
+  "Commentate this match": {
+    "ar": "علِّق على هذه المباراة",
+    "de": "Dieses Match kommentieren",
+    "es": "Comentar esta partida",
+    "fr": "Commenter ce match",
+    "ru": "Комментировать этот матч",
+    "zh-Hans": "解说本场对局"
+  },
+  "Commentators": {
+    "ar": "المعلّقون",
+    "de": "Kommentatoren",
+    "es": "Comentaristas",
+    "fr": "Commentateurs",
+    "ru": "Комментаторы",
+    "zh-Hans": "解说"
+  },
+  "Commentators talk in a voice room; everyone else listens and writes in its chat.": {
+    "ar": "يتحدث المعلّقون في غرفة صوتية، ويستمع الآخرون ويكتبون في دردشتها.",
+    "de": "Kommentatoren sprechen in einem Sprachraum, alle anderen hören zu und schreiben in dessen Chat.",
+    "es": "Los comentaristas hablan en una sala de voz; los demás escuchan y escriben en su chat.",
+    "fr": "Les commentateurs parlent dans un salon vocal ; les autres écoutent et écrivent dans son chat.",
+    "ru": "Комментаторы говорят в голосовой комнате, остальные слушают и пишут в её чат.",
+    "zh-Hans": "解说在语音房间中发言，其他人收听并在其聊天中发言。"
+  },
+  "Compare both reports and their screenshots below, then set the result.": {
+    "ar": "قارن التقريرين ولقطات الشاشة أدناه، ثم حدّد النتيجة.",
+    "de": "Vergleiche beide Meldungen und ihre Screenshots unten und lege dann das Ergebnis fest.",
+    "es": "Compara ambos informes y sus capturas abajo y luego fija el resultado.",
+    "fr": "Comparez les deux déclarations et leurs captures ci-dessous, puis fixez le résultat.",
+    "ru": "Сравните оба отчёта и скриншоты ниже, затем укажите результат.",
+    "zh-Hans": "比较下方双方的上报及截图，然后确定结果。"
+  },
+  "Couldn't load the tournaments.": {
+    "ar": "تعذّر تحميل البطولات.",
+    "de": "Die Turniere konnten nicht geladen werden.",
+    "es": "No se pudieron cargar los torneos.",
+    "fr": "Impossible de charger les tournois.",
+    "ru": "Не удалось загрузить турниры.",
+    "zh-Hans": "无法加载锦标赛。"
+  },
+  "Create, edit, run and cancel the server's tournaments": {
+    "ar": "إنشاء بطولات السيرفر وتعديلها وإدارتها وإلغاؤها",
+    "de": "Turniere des Servers erstellen, bearbeiten, leiten und abbrechen",
+    "es": "Crear, editar, dirigir y cancelar los torneos del servidor",
+    "fr": "Créer, modifier, gérer et annuler les tournois du serveur",
+    "ru": "Создавать, редактировать, проводить и отменять турниры сервера",
+    "zh-Hans": "创建、编辑、运行和取消服务器的锦标赛"
+  },
+  "Dates": {
+    "ar": "المواعيد",
+    "de": "Termine",
+    "es": "Fechas",
+    "fr": "Dates",
+    "ru": "Даты",
+    "zh-Hans": "日期"
+  },
+  "Disputed": {
+    "ar": "متنازع عليها",
+    "de": "Umstritten",
+    "es": "En disputa",
+    "fr": "Contesté",
+    "ru": "Оспаривается",
+    "zh-Hans": "有争议"
+  },
+  "Disqualification": {
+    "ar": "استبعاد",
+    "de": "Disqualifikation",
+    "es": "Descalificación",
+    "fr": "Disqualification",
+    "ru": "Дисквалификация",
+    "zh-Hans": "取消资格"
+  },
+  "Disqualified": {
+    "ar": "مُستبعَد",
+    "de": "Disqualifiziert",
+    "es": "Descalificado",
+    "fr": "Disqualifié",
+    "ru": "Дисквалифицирован",
+    "zh-Hans": "已取消资格"
+  },
+  "Disqualify": {
+    "ar": "استبعاد",
+    "de": "Disqualifizieren",
+    "es": "Descalificar",
+    "fr": "Disqualifier",
+    "ru": "Дисквалифицировать",
+    "zh-Hans": "取消资格"
+  },
+  "Disqualify…": {
+    "ar": "استبعاد…",
+    "de": "Disqualifizieren…",
+    "es": "Descalificar…",
+    "fr": "Disqualifier…",
+    "ru": "Дисквалифицировать…",
+    "zh-Hans": "取消资格…"
+  },
+  "Done": {
+    "ar": "انتهت",
+    "de": "Beendet",
+    "es": "Terminada",
+    "fr": "Terminé",
+    "ru": "Завершён",
+    "zh-Hans": "已结束"
+  },
+  "Double elimination": {
+    "ar": "إقصاء مزدوج",
+    "de": "Double Elimination",
+    "es": "Doble eliminación",
+    "fr": "Double élimination",
+    "ru": "Двойное выбывание",
+    "zh-Hans": "双败淘汰"
+  },
+  "Draft": {
+    "ar": "مسودة",
+    "de": "Entwurf",
+    "es": "Borrador",
+    "fr": "Brouillon",
+    "ru": "Черновик",
+    "zh-Hans": "草稿"
+  },
+  "Drag to set the order: seed 1 first. Top seeds meet late. Without an order, seeding is random.": {
+    "ar": "اسحب لتحديد الترتيب: المصنَّف الأول أولًا. يلتقي أصحاب التصنيف الأعلى في وقت متأخر. وبدون ترتيب يكون التصنيف عشوائيًا.",
+    "de": "Zum Sortieren ziehen: Setzplatz 1 zuerst. Die Top-Gesetzten treffen erst spät aufeinander. Ohne Reihenfolge wird zufällig gesetzt.",
+    "es": "Arrastra para ordenar: el cabeza de serie 1 primero. Los mejores cabezas de serie se cruzan tarde. Sin orden, el sorteo es aleatorio.",
+    "fr": "Faites glisser pour définir l'ordre : tête de série 1 en premier. Les meilleures têtes de série se rencontrent tard. Sans ordre, le placement est aléatoire.",
+    "ru": "Перетащите, чтобы задать порядок: посев 1 — первым. Сильнейшие по посеву встретятся позже. Без порядка посев случайный.",
+    "zh-Hans": "拖动以设置顺序：1 号种子在最前。高位种子会较晚相遇。不设置顺序则随机排定种子。"
+  },
+  "EA Sports FC, Valorant, chess…": {
+    "ar": "EA Sports FC، Valorant، الشطرنج…",
+    "de": "EA Sports FC, Valorant, Schach…",
+    "es": "EA Sports FC, Valorant, ajedrez…",
+    "fr": "EA Sports FC, Valorant, échecs…",
+    "ru": "EA Sports FC, Valorant, шахматы…",
+    "zh-Hans": "EA Sports FC、Valorant、国际象棋…"
+  },
+  "Edit tournament": {
+    "ar": "تعديل البطولة",
+    "de": "Turnier bearbeiten",
+    "es": "Editar torneo",
+    "fr": "Modifier le tournoi",
+    "ru": "Изменить турнир",
+    "zh-Hans": "编辑锦标赛"
+  },
+  "Egypt": {
+    "ar": "مصر",
+    "de": "Ägypten",
+    "es": "Egipto",
+    "fr": "Égypte",
+    "ru": "Египет",
+    "zh-Hans": "埃及"
+  },
+  "Eliminated": {
+    "ar": "مُقصى",
+    "de": "Ausgeschieden",
+    "es": "Eliminado",
+    "fr": "Éliminé",
+    "ru": "Выбыл",
+    "zh-Hans": "已淘汰"
+  },
+  "Enter both scores.": {
+    "ar": "أدخل النتيجتين.",
+    "de": "Gib beide Ergebnisse ein.",
+    "es": "Introduce ambos marcadores.",
+    "fr": "Saisissez les deux scores.",
+    "ru": "Введите счёт обеих сторон.",
+    "zh-Hans": "请输入双方比分。"
+  },
+  "Entries are approved by hand": {
+    "ar": "تتم الموافقة على المشاركات يدويًا",
+    "de": "Anmeldungen werden manuell freigegeben",
+    "es": "Las inscripciones se aprueban a mano",
+    "fr": "Les inscriptions sont approuvées manuellement",
+    "ru": "Заявки одобряются вручную",
+    "zh-Hans": "报名需人工审核"
+  },
+  "Entries show here as they come in.": {
+    "ar": "تظهر المشاركات هنا فور وصولها.",
+    "de": "Anmeldungen erscheinen hier, sobald sie eingehen.",
+    "es": "Las inscripciones aparecen aquí a medida que llegan.",
+    "fr": "Les inscriptions s'affichent ici à mesure qu'elles arrivent.",
+    "ru": "Заявки появятся здесь по мере поступления.",
+    "zh-Hans": "报名会在这里实时显示。"
+  },
+  "Entries wait until an organiser approves them.": {
+    "ar": "تنتظر المشاركات حتى يوافق عليها منظِّم.",
+    "de": "Anmeldungen warten, bis ein Veranstalter sie freigibt.",
+    "es": "Las inscripciones esperan hasta que un organizador las apruebe.",
+    "fr": "Les inscriptions attendent qu'un organisateur les approuve.",
+    "ru": "Заявки ждут одобрения организатора.",
+    "zh-Hans": "报名需等待主办方审核。"
+  },
+  "Every decision of organisers and referees is kept here.": {
+    "ar": "تُحفظ هنا كل قرارات المنظِّمين والحكّام.",
+    "de": "Jede Entscheidung von Veranstaltern und Schiedsrichtern wird hier festgehalten.",
+    "es": "Aquí se guarda cada decisión de organizadores y árbitros.",
+    "fr": "Chaque décision des organisateurs et des arbitres est conservée ici.",
+    "ru": "Здесь хранятся все решения организаторов и судей.",
+    "zh-Hans": "主办方和裁判的每项决定都会记录在此。"
+  },
+  "Every place is taken and the waiting list is full.": {
+    "ar": "اكتملت كل الأماكن وقائمة الانتظار ممتلئة.",
+    "de": "Alle Plätze sind belegt und die Warteliste ist voll.",
+    "es": "Todas las plazas están ocupadas y la lista de espera está llena.",
+    "fr": "Toutes les places sont prises et la liste d'attente est pleine.",
+    "ru": "Все места заняты, и лист ожидания заполнен.",
+    "zh-Hans": "名额已满，候补名单也已满。"
+  },
+  "Everyone plays everyone. The table decides.": {
+    "ar": "يلعب الجميع ضد الجميع، وجدول الترتيب يحسم.",
+    "de": "Jeder spielt gegen jeden. Die Tabelle entscheidet.",
+    "es": "Todos contra todos. Decide la clasificación.",
+    "fr": "Tout le monde affronte tout le monde. Le classement décide.",
+    "ru": "Каждый играет с каждым. Всё решает таблица.",
+    "zh-Hans": "所有人互相交手，按积分榜定胜负。"
+  },
+  "Everyone registered gets it while the tournament runs.": {
+    "ar": "يحصل عليه كل المسجّلين طوال البطولة.",
+    "de": "Alle Angemeldeten bekommen sie, solange das Turnier läuft.",
+    "es": "Todos los inscritos lo reciben mientras dure el torneo.",
+    "fr": "Tous les inscrits l'obtiennent pendant le tournoi.",
+    "ru": "Все зарегистрированные получают её на время турнира.",
+    "zh-Hans": "所有报名者在锦标赛期间都会获得此角色。"
+  },
+  "Everyone registered gets it.": {
+    "ar": "يحصل عليه كل المسجّلين.",
+    "de": "Alle Angemeldeten bekommen sie.",
+    "es": "Todos los inscritos lo reciben.",
+    "fr": "Tous les inscrits l'obtiennent.",
+    "ru": "Её получают все зарегистрированные.",
+    "zh-Hans": "所有报名者都会获得此角色。"
+  },
+  "Featured": {
+    "ar": "مميّزة",
+    "de": "Empfohlen",
+    "es": "Destacados",
+    "fr": "À la une",
+    "ru": "Рекомендуемые",
+    "zh-Hans": "精选"
+  },
+  "Final": {
+    "ar": "النهائي",
+    "de": "Finale",
+    "es": "Final",
+    "fr": "Finale",
+    "ru": "Финал",
+    "zh-Hans": "决赛"
+  },
+  "Finish": {
+    "ar": "إنهاء",
+    "de": "Beenden",
+    "es": "Finalizar",
+    "fr": "Terminer",
+    "ru": "Завершить",
+    "zh-Hans": "结束"
+  },
+  "Finish the tournament?": {
+    "ar": "إنهاء البطولة؟",
+    "de": "Turnier beenden?",
+    "es": "¿Finalizar el torneo?",
+    "fr": "Terminer le tournoi ?",
+    "ru": "Завершить турнир?",
+    "zh-Hans": "结束锦标赛？"
+  },
+  "Finished": {
+    "ar": "المنتهية",
+    "de": "Beendet",
+    "es": "Finalizados",
+    "fr": "Terminés",
+    "ru": "Завершённые",
+    "zh-Hans": "已结束"
+  },
+  "Format": {
+    "ar": "نظام البطولة",
+    "de": "Format",
+    "es": "Formato",
+    "fr": "Format",
+    "ru": "Формат",
+    "zh-Hans": "赛制"
+  },
+  "From 2 to {0}.": {
+    "ar": "من 2 إلى {0}.",
+    "de": "2 bis {0}.",
+    "es": "De 2 a {0}.",
+    "fr": "De 2 à {0}.",
+    "ru": "От 2 до {0}.",
+    "zh-Hans": "2 至 {0}。"
+  },
+  "From each group, 1 to 4 go on to the knockout.": {
+    "ar": "يتأهل من كل مجموعة من 1 إلى 4 إلى الأدوار الإقصائية.",
+    "de": "Aus jeder Gruppe kommen 1 bis 4 in die K.-o.-Runde.",
+    "es": "De cada grupo pasan de 1 a 4 a las eliminatorias.",
+    "fr": "De chaque groupe, 1 à 4 se qualifient pour la phase à élimination directe.",
+    "ru": "Из каждой группы в плей-офф проходят от 1 до 4.",
+    "zh-Hans": "每个小组有 1 至 4 名晋级淘汰赛。"
+  },
+  "Game, e.g. Valorant": {
+    "ar": "اللعبة، مثل Valorant",
+    "de": "Spiel, z. B. Valorant",
+    "es": "Juego, p. ej. Valorant",
+    "fr": "Jeu, p. ex. Valorant",
+    "ru": "Игра, например Valorant",
+    "zh-Hans": "游戏，例如 Valorant"
+  },
+  "Give the team a name (up to 32 characters).": {
+    "ar": "سمِّ الفريق (حتى 32 حرفًا).",
+    "de": "Gib dem Team einen Namen (bis zu 32 Zeichen).",
+    "es": "Ponle un nombre al equipo (hasta 32 caracteres).",
+    "fr": "Donnez un nom à l'équipe (32 caractères max.).",
+    "ru": "Назовите команду (до 32 символов).",
+    "zh-Hans": "为队伍取个名字（最多 32 个字符）。"
+  },
+  "Give the tournament a name (up to 64 characters).": {
+    "ar": "سمِّ البطولة (حتى 64 حرفًا).",
+    "de": "Gib dem Turnier einen Namen (bis zu 64 Zeichen).",
+    "es": "Ponle un nombre al torneo (hasta 64 caracteres).",
+    "fr": "Donnez un nom au tournoi (64 caractères max.).",
+    "ru": "Назовите турнир (до 64 символов).",
+    "zh-Hans": "为锦标赛取个名字（最多 64 个字符）。"
+  },
+  "Go on from each": {
+    "ar": "المتأهلون من كل مجموعة",
+    "de": "Weiter pro Gruppe",
+    "es": "Pasan por grupo",
+    "fr": "Qualifiés par groupe",
+    "ru": "Проходят из группы",
+    "zh-Hans": "每组晋级"
+  },
+  "Grand final": {
+    "ar": "النهائي الكبير",
+    "de": "Großes Finale",
+    "es": "Gran final",
+    "fr": "Grande finale",
+    "ru": "Гранд-финал",
+    "zh-Hans": "总决赛"
+  },
+  "Group {0}": {
+    "ar": "المجموعة {0}",
+    "de": "Gruppe {0}",
+    "es": "Grupo {0}",
+    "fr": "Groupe {0}",
+    "ru": "Группа {0}",
+    "zh-Hans": "{0} 组"
+  },
+  "Groups": {
+    "ar": "المجموعات",
+    "de": "Gruppen",
+    "es": "Grupos",
+    "fr": "Groupes",
+    "ru": "Группы",
+    "zh-Hans": "小组"
+  },
+  "Groups, then knockout": {
+    "ar": "مجموعات ثم أدوار إقصائية",
+    "de": "Gruppen, dann K.-o.-Runde",
+    "es": "Grupos y luego eliminatorias",
+    "fr": "Groupes, puis élimination directe",
+    "ru": "Группы, затем плей-офф",
+    "zh-Hans": "小组赛 + 淘汰赛"
+  },
+  "Groups: from 2 to 32.": {
+    "ar": "المجموعات: من 2 إلى 32.",
+    "de": "Gruppen: 2 bis 32.",
+    "es": "Grupos: de 2 a 32.",
+    "fr": "Groupes : de 2 à 32.",
+    "ru": "Группы: от 2 до 32.",
+    "zh-Hans": "小组：2 至 32 个。"
+  },
+  "Gulf": {
+    "ar": "الخليج",
+    "de": "Golfregion",
+    "es": "Golfo",
+    "fr": "Golfe",
+    "ru": "Страны Залива",
+    "zh-Hans": "海湾地区"
+  },
+  "In the server": {
+    "ar": "في السيرفر",
+    "de": "Im Server",
+    "es": "En el servidor",
+    "fr": "Sur le serveur",
+    "ru": "На сервере",
+    "zh-Hans": "在服务器中"
+  },
+  "Invite a player": {
+    "ar": "ادعُ لاعبًا",
+    "de": "Spieler einladen",
+    "es": "Invitar a un jugador",
+    "fr": "Inviter un joueur",
+    "ru": "Пригласить игрока",
+    "zh-Hans": "邀请玩家"
+  },
+  "It stops for everyone and can't be started again. This is logged.": {
+    "ar": "ستتوقف للجميع ولا يمكن بدؤها من جديد. يُسجَّل هذا الإجراء.",
+    "de": "Es endet für alle und kann nicht erneut gestartet werden. Das wird protokolliert.",
+    "es": "Se detiene para todos y no se puede volver a iniciar. Queda registrado.",
+    "fr": "Il s'arrête pour tout le monde et ne pourra pas être relancé. C'est consigné dans le journal.",
+    "ru": "Он остановится для всех, и запустить его снова будет нельзя. Это записывается в журнал.",
+    "zh-Hans": "将为所有人停止，且无法再次开始。此操作会被记录。"
+  },
+  "It's the other side's turn.": {
+    "ar": "الدور على الطرف الآخر.",
+    "de": "Die andere Seite ist dran.",
+    "es": "Le toca al otro lado.",
+    "fr": "C'est au tour de l'autre camp.",
+    "ru": "Сейчас ход другой стороны.",
+    "zh-Hans": "轮到对方了。"
+  },
+  "Join team": {
+    "ar": "انضم إلى الفريق",
+    "de": "Team beitreten",
+    "es": "Unirse al equipo",
+    "fr": "Rejoindre l'équipe",
+    "ru": "Вступить в команду",
+    "zh-Hans": "加入队伍"
+  },
+  "Join the server to enter this tournament.": {
+    "ar": "انضم إلى السيرفر للمشاركة في هذه البطولة.",
+    "de": "Tritt dem Server bei, um an diesem Turnier teilzunehmen.",
+    "es": "Únete al servidor para participar en este torneo.",
+    "fr": "Rejoins le serveur pour participer à ce tournoi.",
+    "ru": "Вступите на сервер, чтобы участвовать в этом турнире.",
+    "zh-Hans": "加入服务器即可参加此锦标赛。"
+  },
+  "Knockout": {
+    "ar": "خروج المغلوب",
+    "de": "K.-o.-System",
+    "es": "Eliminación directa",
+    "fr": "Élimination directe",
+    "ru": "Олимпийская система",
+    "zh-Hans": "淘汰赛"
+  },
+  "L": {
+    "ar": "خ",
+    "de": "N",
+    "es": "D",
+    "fr": "D",
+    "ru": "П",
+    "zh-Hans": "负"
+  },
+  "League (round robin)": {
+    "ar": "دوري (الكل ضد الكل)",
+    "de": "Liga (jeder gegen jeden)",
+    "es": "Liga (todos contra todos)",
+    "fr": "Championnat (toutes rondes)",
+    "ru": "Лига (круговая система)",
+    "zh-Hans": "联赛（循环赛）"
+  },
+  "Leave team": {
+    "ar": "غادر الفريق",
+    "de": "Team verlassen",
+    "es": "Salir del equipo",
+    "fr": "Quitter l'équipe",
+    "ru": "Покинуть команду",
+    "zh-Hans": "退出队伍"
+  },
+  "Leave the team?": {
+    "ar": "مغادرة الفريق؟",
+    "de": "Team verlassen?",
+    "es": "¿Salir del equipo?",
+    "fr": "Quitter l'équipe ?",
+    "ru": "Покинуть команду?",
+    "zh-Hans": "退出队伍？"
+  },
+  "Levant": {
+    "ar": "بلاد الشام",
+    "de": "Levante",
+    "es": "Levante",
+    "fr": "Levant",
+    "ru": "Левант",
+    "zh-Hans": "黎凡特"
+  },
+  "Like the others": {
+    "ar": "مثل باقي المباريات",
+    "de": "Wie die anderen Matches",
+    "es": "Igual que las demás",
+    "fr": "Comme les autres matchs",
+    "ru": "Как остальные матчи",
+    "zh-Hans": "与其他比赛相同"
+  },
+  "List new tournaments on Discover": {
+    "ar": "اعرض البطولات الجديدة في «اكتشف»",
+    "de": "Neue Turniere in Entdecken listen",
+    "es": "Mostrar los torneos nuevos en Descubrir",
+    "fr": "Lister les nouveaux tournois dans Découvrir",
+    "ru": "Показывать новые турниры в Обзоре",
+    "zh-Hans": "在发现中展示新锦标赛"
+  },
+  "List on Discover": {
+    "ar": "اعرض في «اكتشف»",
+    "de": "In Entdecken listen",
+    "es": "Mostrar en Descubrir",
+    "fr": "Lister dans Découvrir",
+    "ru": "Показывать в Обзоре",
+    "zh-Hans": "在发现中展示"
+  },
+  "Live": {
+    "ar": "مباشر",
+    "de": "Live",
+    "es": "En vivo",
+    "fr": "En direct",
+    "ru": "В эфире",
+    "zh-Hans": "进行中"
+  },
+  "Live commentary": {
+    "ar": "تعليق مباشر",
+    "de": "Live-Kommentar",
+    "es": "Comentario en vivo",
+    "fr": "Commentaire en direct",
+    "ru": "Прямой комментарий",
+    "zh-Hans": "现场解说"
+  },
+  "Log": {
+    "ar": "السجل",
+    "de": "Protokoll",
+    "es": "Registro",
+    "fr": "Journal",
+    "ru": "Журнал",
+    "zh-Hans": "日志"
+  },
+  "Lose once and you are out. Top seeds meet late.": {
+    "ar": "من يخسر مرة يخرج. المصنَّفون الأوائل يلتقون في الأدوار الأخيرة.",
+    "de": "Eine Niederlage und du bist raus. Die Topgesetzten treffen erst spät aufeinander.",
+    "es": "Si pierdes una vez, quedas fuera. Los primeros cabezas de serie se cruzan al final.",
+    "fr": "Une défaite et c'est fini. Les meilleures têtes de série se croisent tard.",
+    "ru": "Одно поражение — и вы выбываете. Сильнейшие по посеву встречаются в конце.",
+    "zh-Hans": "输一场即淘汰。头号种子在后期才会相遇。"
+  },
+  "Losers' bracket": {
+    "ar": "شجرة الخاسرين",
+    "de": "Verliererbracket",
+    "es": "Cuadro de perdedores",
+    "fr": "Tableau des perdants",
+    "ru": "Сетка проигравших",
+    "zh-Hans": "败者组"
+  },
+  "Losses": {
+    "ar": "الخسارات",
+    "de": "Niederlagen",
+    "es": "Derrotas",
+    "fr": "Défaites",
+    "ru": "Поражения",
+    "zh-Hans": "负场"
+  },
+  "Maghreb": {
+    "ar": "المغرب العربي",
+    "de": "Maghreb",
+    "es": "Magreb",
+    "fr": "Maghreb",
+    "ru": "Магриб",
+    "zh-Hans": "马格里布"
+  },
+  "Manage tournaments": {
+    "ar": "إدارة البطولات",
+    "de": "Turniere verwalten",
+    "es": "Gestionar torneos",
+    "fr": "Gérer les tournois",
+    "ru": "Управление турнирами",
+    "zh-Hans": "管理锦标赛"
+  },
+  "Markdown works here. {0}/{1}": {
+    "ar": "يمكنك استخدام Markdown هنا. {0}/{1}",
+    "de": "Markdown funktioniert hier. {0}/{1}",
+    "es": "Aquí puedes usar Markdown. {0}/{1}",
+    "fr": "Le Markdown fonctionne ici. {0}/{1}",
+    "ru": "Здесь работает Markdown. {0}/{1}",
+    "zh-Hans": "此处支持 Markdown。{0}/{1}"
+  },
+  "Marked as here. A side not here in {0} minutes loses the match.": {
+    "ar": "تم تأكيد حضورك. الطرف الذي لا يحضر خلال {0} دقيقة يخسر المباراة.",
+    "de": "Als anwesend markiert. Eine Seite, die nicht innerhalb von {0} Minuten da ist, verliert das Match.",
+    "es": "Marcado como presente. El lado que no esté en {0} minutos pierde la partida.",
+    "fr": "Marqué comme présent. Le camp absent dans {0} minutes perd le match.",
+    "ru": "Отмечено: на месте. Сторона, не явившаяся за {0} мин., проигрывает матч.",
+    "zh-Hans": "已标记为到场。{0} 分钟内未到场的一方判负。"
+  },
+  "Match": {
+    "ar": "المباراة",
+    "de": "Match",
+    "es": "Partida",
+    "fr": "Match",
+    "ru": "Матч",
+    "zh-Hans": "比赛"
+  },
+  "Match rooms": {
+    "ar": "غرف المباريات",
+    "de": "Match-Räume",
+    "es": "Salas de partida",
+    "fr": "Salons de match",
+    "ru": "Комнаты матчей",
+    "zh-Hans": "比赛房间"
+  },
+  "Matches": {
+    "ar": "المباريات",
+    "de": "Matches",
+    "es": "Partidas",
+    "fr": "Matchs",
+    "ru": "Матчи",
+    "zh-Hans": "比赛"
+  },
+  "Matches still open stay as they are. The champion is named from the results.": {
+    "ar": "المباريات غير المنتهية تبقى كما هي. يُعلَن البطل بناءً على النتائج.",
+    "de": "Noch offene Matches bleiben, wie sie sind. Der Champion ergibt sich aus den Ergebnissen.",
+    "es": "Las partidas abiertas se quedan como están. El campeón se decide según los resultados.",
+    "fr": "Les matchs en cours restent tels quels. Le champion est désigné d'après les résultats.",
+    "ru": "Незавершённые матчи останутся как есть. Чемпион определяется по результатам.",
+    "zh-Hans": "未结束的比赛保持原样。冠军将根据结果产生。"
+  },
+  "Members can enter at once. It is announced in the announcement channel.": {
+    "ar": "يمكن للأعضاء التسجيل فورًا. يُعلَن ذلك في قناة الإعلانات.",
+    "de": "Mitglieder können sich sofort anmelden. Das wird im Ankündigungskanal bekanntgegeben.",
+    "es": "Los miembros pueden inscribirse ya. Se anuncia en el canal de anuncios.",
+    "fr": "Les membres peuvent s'inscrire tout de suite. C'est annoncé dans le salon d'annonces.",
+    "ru": "Участники смогут сразу записаться. Об этом сообщат в канале объявлений.",
+    "zh-Hans": "成员可立即报名。将在公告频道中发布通知。"
+  },
+  "Members of this server": {
+    "ar": "أعضاء هذا السيرفر",
+    "de": "Mitglieder dieses Servers",
+    "es": "Miembros de este servidor",
+    "fr": "Membres de ce serveur",
+    "ru": "Участники этого сервера",
+    "zh-Hans": "此服务器的成员"
+  },
+  "Members of this server only": {
+    "ar": "أعضاء هذا السيرفر فقط",
+    "de": "Nur Mitglieder dieses Servers",
+    "es": "Solo miembros de este servidor",
+    "fr": "Membres de ce serveur uniquement",
+    "ru": "Только участники этого сервера",
+    "zh-Hans": "仅限此服务器的成员"
+  },
+  "More kinds of ticket need a Level 3 server. Kinds past the limit stay saved and are paused.": {
+    "ar": "المزيد من أنواع التذاكر يتطلب سيرفرًا من المستوى 3. الأنواع التي تتجاوز الحد تبقى محفوظة وتُوقَف مؤقتًا.",
+    "de": "Mehr Ticketarten brauchen einen Server auf Stufe 3. Arten über dem Limit bleiben gespeichert und werden pausiert.",
+    "es": "Más tipos de ticket requieren un servidor de nivel 3. Los tipos que superen el límite se guardan y quedan en pausa.",
+    "fr": "Plus de types de tickets nécessitent un serveur de niveau 3. Les types au-delà de la limite restent enregistrés et sont mis en pause.",
+    "ru": "Для большего числа типов тикетов нужен сервер уровня 3. Типы сверх лимита сохраняются и приостанавливаются.",
+    "zh-Hans": "更多工单类型需要等级 3 服务器。超出上限的类型会保留并暂停。"
+  },
+  "Move seed {0}": {
+    "ar": "نقل المصنَّف {0}",
+    "de": "Setzplatz {0} verschieben",
+    "es": "Mover cabeza de serie {0}",
+    "fr": "Déplacer la tête de série {0}",
+    "ru": "Переместить посев {0}",
+    "zh-Hans": "移动种子 {0}"
+  },
+  "Name": {
+    "ar": "الاسم",
+    "de": "Name",
+    "es": "Nombre",
+    "fr": "Nom",
+    "ru": "Имя",
+    "zh-Hans": "名称"
+  },
+  "Name 1 to {most} commentators, or turn the commentary off.": {
+    "ar": "عيّن من 1 إلى {most} معلّقين، أو أوقف التعليق.",
+    "de": "Lege 1 bis {most} Kommentatoren fest oder schalte den Kommentar aus.",
+    "es": "Elige de 1 a {most} comentaristas o desactiva los comentarios.",
+    "fr": "Désigne de 1 à {most} commentateurs, ou désactive le commentaire.",
+    "ru": "Назначьте от 1 до {most} комментаторов или отключите комментарии.",
+    "zh-Hans": "指定 1 至 {most} 名解说员，或关闭解说。"
+  },
+  "Name the game (up to 48 characters).": {
+    "ar": "اكتب اسم اللعبة (حتى 48 حرفًا).",
+    "de": "Gib das Spiel an (bis zu 48 Zeichen).",
+    "es": "Indica el juego (hasta 48 caracteres).",
+    "fr": "Indique le jeu (48 caractères max.).",
+    "ru": "Укажите игру (до 48 символов).",
+    "zh-Hans": "填写游戏名称（最多 48 个字符）。"
+  },
+  "Needs a Level {level} server": {
+    "ar": "يتطلب سيرفرًا من المستوى {level}",
+    "de": "Braucht einen Server auf Stufe {level}",
+    "es": "Requiere un servidor de nivel {level}",
+    "fr": "Nécessite un serveur de niveau {level}",
+    "ru": "Нужен сервер уровня {level}",
+    "zh-Hans": "需要等级 {level} 服务器"
+  },
+  "New tournament": {
+    "ar": "بطولة جديدة",
+    "de": "Neues Turnier",
+    "es": "Nuevo torneo",
+    "fr": "Nouveau tournoi",
+    "ru": "Новый турнир",
+    "zh-Hans": "新建锦标赛"
+  },
+  "New tournaments start with": {
+    "ar": "تبدأ البطولات الجديدة بـ",
+    "de": "Neue Turniere starten mit",
+    "es": "Los torneos nuevos empiezan con",
+    "fr": "Les nouveaux tournois commencent avec",
+    "ru": "Новые турниры начинаются с",
+    "zh-Hans": "新锦标赛的默认设置"
+  },
+  "No announcements": {
+    "ar": "بلا إعلانات",
+    "de": "Keine Ankündigungen",
+    "es": "Sin anuncios",
+    "fr": "Aucune annonce",
+    "ru": "Без объявлений",
+    "zh-Hans": "不发公告"
+  },
+  "No decisions yet.": {
+    "ar": "لا قرارات بعد.",
+    "de": "Noch keine Entscheidungen.",
+    "es": "Aún no hay decisiones.",
+    "fr": "Aucune décision pour l'instant.",
+    "ru": "Решений пока нет.",
+    "zh-Hans": "暂无裁决。"
+  },
+  "No finished tournaments yet": {
+    "ar": "لا بطولات منتهية بعد",
+    "de": "Noch keine beendeten Turniere",
+    "es": "Aún no hay torneos terminados",
+    "fr": "Aucun tournoi terminé pour l'instant",
+    "ru": "Завершённых турниров пока нет",
+    "zh-Hans": "暂无已结束的锦标赛"
+  },
+  "No public tournaments right now": {
+    "ar": "لا بطولات عامة حاليًا",
+    "de": "Gerade keine öffentlichen Turniere",
+    "es": "No hay torneos públicos ahora mismo",
+    "fr": "Aucun tournoi public pour le moment",
+    "ru": "Сейчас нет открытых турниров",
+    "zh-Hans": "目前没有公开锦标赛"
+  },
+  "No role": {
+    "ar": "بلا دور",
+    "de": "Keine Rolle",
+    "es": "Sin rol",
+    "fr": "Aucun rôle",
+    "ru": "Без роли",
+    "zh-Hans": "无角色"
+  },
+  "No tournaments match": {
+    "ar": "لا بطولات مطابقة",
+    "de": "Keine passenden Turniere",
+    "es": "Ningún torneo coincide",
+    "fr": "Aucun tournoi ne correspond",
+    "ru": "Подходящих турниров нет",
+    "zh-Hans": "没有匹配的锦标赛"
+  },
+  "No tournaments planned yet": {
+    "ar": "لا بطولات مخطط لها بعد",
+    "de": "Noch keine Turniere geplant",
+    "es": "Aún no hay torneos previstos",
+    "fr": "Aucun tournoi prévu pour l'instant",
+    "ru": "Запланированных турниров пока нет",
+    "zh-Hans": "暂无计划中的锦标赛"
+  },
+  "No-show": {
+    "ar": "لم يحضر",
+    "de": "Nicht erschienen",
+    "es": "No presentado",
+    "fr": "Absent",
+    "ru": "Неявка",
+    "zh-Hans": "缺席"
+  },
+  "No-show after (minutes)": {
+    "ar": "يُعدّ غائبًا بعد (دقائق)",
+    "de": "Nicht erschienen nach (Minuten)",
+    "es": "No presentado tras (minutos)",
+    "fr": "Absent après (minutes)",
+    "ru": "Неявка через (минут)",
+    "zh-Hans": "超时未到判定（分钟）"
+  },
+  "No-show time: from 5 to 60 minutes.": {
+    "ar": "مهلة الحضور: من 5 إلى 60 دقيقة.",
+    "de": "Wartezeit bis „nicht erschienen“: 5 bis 60 Minuten.",
+    "es": "Tiempo de no presentado: de 5 a 60 minutos.",
+    "fr": "Délai d'absence : de 5 à 60 minutes.",
+    "ru": "Время до неявки: от 5 до 60 минут.",
+    "zh-Hans": "缺席判定时间：5 至 60 分钟。"
+  },
+  "Nobody has entered yet": {
+    "ar": "لم يسجّل أحد بعد",
+    "de": "Noch niemand angemeldet",
+    "es": "Aún no se ha inscrito nadie",
+    "fr": "Personne ne s'est encore inscrit",
+    "ru": "Пока никто не записался",
+    "zh-Hans": "还没有人报名"
+  },
+  "Nothing is being played right now": {
+    "ar": "لا شيء يُلعب حاليًا",
+    "de": "Gerade wird nichts gespielt",
+    "es": "Ahora mismo no se juega nada",
+    "fr": "Rien n'est en cours pour le moment",
+    "ru": "Сейчас ничего не играется",
+    "zh-Hans": "目前没有进行中的比赛"
+  },
+  "Now:": {
+    "ar": "الآن:",
+    "de": "Jetzt:",
+    "es": "Ahora:",
+    "fr": "Actuellement :",
+    "ru": "Сейчас:",
+    "zh-Hans": "当前："
+  },
+  "Number {position} on the waiting list": {
+    "ar": "رقم {position} في قائمة الانتظار",
+    "de": "Platz {position} auf der Warteliste",
+    "es": "Número {position} en la lista de espera",
+    "fr": "N° {position} sur la liste d'attente",
+    "ru": "№ {position} в списке ожидания",
+    "zh-Hans": "候补名单第 {position} 位"
+  },
+  "Number {position} on the waiting list. You move in when a place frees up.": {
+    "ar": "رقم {position} في قائمة الانتظار. تدخل عندما يفرغ مكان.",
+    "de": "Platz {position} auf der Warteliste. Du rückst nach, sobald ein Platz frei wird.",
+    "es": "Número {position} en la lista de espera. Entras cuando quede una plaza libre.",
+    "fr": "N° {position} sur la liste d'attente. Tu entres dès qu'une place se libère.",
+    "ru": "№ {position} в списке ожидания. Вы попадёте в турнир, когда освободится место.",
+    "zh-Hans": "候补名单第 {position} 位。有空位时你将自动递补。"
+  },
+  "Off: nobody sees tournaments in this server.": {
+    "ar": "إيقاف: لا يرى أحد البطولات في هذا السيرفر.",
+    "de": "Aus: Niemand sieht Turniere in diesem Server.",
+    "es": "Desactivado: nadie ve torneos en este servidor.",
+    "fr": "Désactivé : personne ne voit de tournois sur ce serveur.",
+    "ru": "Выкл.: никто не видит турниры на этом сервере.",
+    "zh-Hans": "关闭：此服务器中没有人能看到锦标赛。"
+  },
+  "Once the tournament starts, the matches show here and update live.": {
+    "ar": "عند بدء البطولة تظهر المباريات هنا وتتحدّث مباشرةً.",
+    "de": "Sobald das Turnier startet, erscheinen die Matches hier und werden live aktualisiert.",
+    "es": "Cuando empiece el torneo, las partidas aparecerán aquí y se actualizarán en directo.",
+    "fr": "Dès que le tournoi commence, les matchs s'affichent ici et se mettent à jour en direct.",
+    "ru": "Когда турнир начнётся, матчи появятся здесь и будут обновляться в реальном времени.",
+    "zh-Hans": "锦标赛开始后，比赛会显示在这里并实时更新。"
+  },
+  "One game": {
+    "ar": "مباراة واحدة",
+    "de": "Ein Spiel",
+    "es": "Una partida",
+    "fr": "Une manche",
+    "ru": "Одна игра",
+    "zh-Hans": "单局"
+  },
+  "Only members of this server can enter.": {
+    "ar": "التسجيل لأعضاء هذا السيرفر فقط.",
+    "de": "Nur Mitglieder dieses Servers können teilnehmen.",
+    "es": "Solo pueden participar miembros de este servidor.",
+    "fr": "Seuls les membres de ce serveur peuvent s'inscrire.",
+    "ru": "Участвовать могут только участники этого сервера.",
+    "zh-Hans": "仅此服务器的成员可以报名。"
+  },
+  "Only the team's captain can do that.": {
+    "ar": "لا يستطيع ذلك إلا قائد الفريق.",
+    "de": "Das kann nur der Teamkapitän.",
+    "es": "Solo el capitán del equipo puede hacerlo.",
+    "fr": "Seul le capitaine de l'équipe peut faire ça.",
+    "ru": "Это может сделать только капитан команды.",
+    "zh-Hans": "只有队长可以执行此操作。"
+  },
+  "Open check-in": {
+    "ar": "افتح تأكيد الحضور",
+    "de": "Check-in öffnen",
+    "es": "Abrir el check-in",
+    "fr": "Ouvrir le check-in",
+    "ru": "Открыть подтверждение участия",
+    "zh-Hans": "开放签到"
+  },
+  "Open check-in now?": {
+    "ar": "فتح تأكيد الحضور الآن؟",
+    "de": "Check-in jetzt öffnen?",
+    "es": "¿Abrir el check-in ahora?",
+    "fr": "Ouvrir le check-in maintenant ?",
+    "ru": "Открыть подтверждение участия сейчас?",
+    "zh-Hans": "现在开放签到？"
+  },
+  "Open registration": {
+    "ar": "افتح التسجيل",
+    "de": "Anmeldung öffnen",
+    "es": "Abrir inscripciones",
+    "fr": "Ouvrir les inscriptions",
+    "ru": "Открыть регистрацию",
+    "zh-Hans": "开放报名"
+  },
+  "Open registration now?": {
+    "ar": "فتح التسجيل الآن؟",
+    "de": "Anmeldung jetzt öffnen?",
+    "es": "¿Abrir inscripciones ahora?",
+    "fr": "Ouvrir les inscriptions maintenant ?",
+    "ru": "Открыть регистрацию сейчас?",
+    "zh-Hans": "现在开放报名？"
+  },
+  "Open the screenshot": {
+    "ar": "افتح لقطة الشاشة",
+    "de": "Screenshot öffnen",
+    "es": "Abrir la captura",
+    "fr": "Ouvrir la capture d'écran",
+    "ru": "Открыть скриншот",
+    "zh-Hans": "打开截图"
+  },
+  "Open to enter": {
+    "ar": "التسجيل مفتوح",
+    "de": "Anmeldung offen",
+    "es": "Inscripciones abiertas",
+    "fr": "Inscriptions ouvertes",
+    "ru": "Регистрация открыта",
+    "zh-Hans": "开放报名中"
+  },
+  "Organise": {
+    "ar": "التنظيم",
+    "de": "Organisieren",
+    "es": "Organizar",
+    "fr": "Organiser",
+    "ru": "Организация",
+    "zh-Hans": "组织"
+  },
+  "Organisers can change each of these per tournament.": {
+    "ar": "يمكن للمنظِّمين تغيير كل منها لكل بطولة.",
+    "de": "Organisatoren können alles davon pro Turnier ändern.",
+    "es": "Los organizadores pueden cambiar cada opción en cada torneo.",
+    "fr": "Les organisateurs peuvent modifier chacun de ces réglages par tournoi.",
+    "ru": "Организаторы могут менять каждый из этих параметров для отдельного турнира.",
+    "zh-Hans": "组织者可以针对每场锦标赛单独修改这些设置。"
+  },
+  "Overview": {
+    "ar": "نظرة عامة",
+    "de": "Übersicht",
+    "es": "Resumen",
+    "fr": "Aperçu",
+    "ru": "Обзор",
+    "zh-Hans": "概况"
+  },
+  "P": {
+    "ar": "ل",
+    "de": "Sp",
+    "es": "PJ",
+    "fr": "J",
+    "ru": "И",
+    "zh-Hans": "场"
+  },
+  "Participant role": {
+    "ar": "دور المشاركين",
+    "de": "Teilnehmerrolle",
+    "es": "Rol de participante",
+    "fr": "Rôle des participants",
+    "ru": "Роль участника",
+    "zh-Hans": "参赛者角色"
+  },
+  "Paste a link that starts with https://": {
+    "ar": "الصق رابطًا يبدأ بـ https://",
+    "de": "Füge einen Link ein, der mit https:// beginnt",
+    "es": "Pega un enlace que empiece por https://",
+    "fr": "Colle un lien qui commence par https://",
+    "ru": "Вставьте ссылку, начинающуюся с https://",
+    "zh-Hans": "粘贴以 https:// 开头的链接"
+  },
+  "Paused": {
+    "ar": "متوقف مؤقتًا",
+    "de": "Pausiert",
+    "es": "En pausa",
+    "fr": "En pause",
+    "ru": "Приостановлено",
+    "zh-Hans": "已暂停"
+  },
+  "People have already entered: this can't be changed any more.": {
+    "ar": "سجّل أشخاص بالفعل: لم يعد بالإمكان تغيير هذا.",
+    "de": "Es haben sich schon Leute angemeldet: Das lässt sich nicht mehr ändern.",
+    "es": "Ya se ha inscrito gente: esto ya no se puede cambiar.",
+    "fr": "Des personnes sont déjà inscrites : ce réglage ne peut plus être modifié.",
+    "ru": "Уже есть записавшиеся: это больше нельзя изменить.",
+    "zh-Hans": "已有人报名：此项无法再更改。"
+  },
+  "Places": {
+    "ar": "الأماكن",
+    "de": "Plätze",
+    "es": "Plazas",
+    "fr": "Places",
+    "ru": "Места",
+    "zh-Hans": "名额"
+  },
+  "Places: from 2 to {max}.": {
+    "ar": "الأماكن: من 2 إلى {max}.",
+    "de": "Plätze: 2 bis {max}.",
+    "es": "Plazas: de 2 a {max}.",
+    "fr": "Places : de 2 à {max}.",
+    "ru": "Мест: от 2 до {max}.",
+    "zh-Hans": "名额：2 至 {max}。"
+  },
+  "Played": {
+    "ar": "لُعبت",
+    "de": "Gespielt",
+    "es": "Jugados",
+    "fr": "Joués",
+    "ru": "Сыграно",
+    "zh-Hans": "已赛"
+  },
+  "Players": {
+    "ar": "اللاعبون",
+    "de": "Spieler",
+    "es": "Jugadores",
+    "fr": "Joueurs",
+    "ru": "Игроки",
+    "zh-Hans": "玩家"
+  },
+  "Players confirm they are here before the start; those who don't lose their place.": {
+    "ar": "يؤكد اللاعبون حضورهم قبل البدء، ومن لا يؤكد يفقد مكانه.",
+    "de": "Spieler bestätigen vor dem Start, dass sie da sind; wer das nicht tut, verliert seinen Platz.",
+    "es": "Los jugadores confirman que están antes del inicio; quien no lo haga pierde su plaza.",
+    "fr": "Les joueurs confirment leur présence avant le début ; ceux qui ne le font pas perdent leur place.",
+    "ru": "Игроки подтверждают участие до начала; кто не подтвердил, теряет место.",
+    "zh-Hans": "玩家需在开始前确认到场；未确认者将失去名额。"
+  },
+  "Players confirm they are here. Those who don't before the start lose their place.": {
+    "ar": "يؤكد اللاعبون حضورهم. من لا يؤكد قبل البدء يفقد مكانه.",
+    "de": "Spieler bestätigen, dass sie da sind. Wer das bis zum Start nicht tut, verliert seinen Platz.",
+    "es": "Los jugadores confirman que están. Quien no lo haga antes del inicio pierde su plaza.",
+    "fr": "Les joueurs confirment leur présence. Ceux qui ne l'ont pas fait avant le début perdent leur place.",
+    "ru": "Игроки подтверждают участие. Кто не подтвердит до начала, теряет место.",
+    "zh-Hans": "玩家确认到场。开始前未确认者将失去名额。"
+  },
+  "Players per team": {
+    "ar": "اللاعبون في كل فريق",
+    "de": "Spieler pro Team",
+    "es": "Jugadores por equipo",
+    "fr": "Joueurs par équipe",
+    "ru": "Игроков в команде",
+    "zh-Hans": "每队人数"
+  },
+  "Players per team: from 1 to {team}.": {
+    "ar": "اللاعبون في كل فريق: من 1 إلى {team}.",
+    "de": "Spieler pro Team: 1 bis {team}.",
+    "es": "Jugadores por equipo: de 1 a {team}.",
+    "fr": "Joueurs par équipe : de 1 à {team}.",
+    "ru": "Игроков в команде: от 1 до {team}.",
+    "zh-Hans": "每队人数：1 至 {team}。"
+  },
+  "Playing": {
+    "ar": "قيد اللعب",
+    "de": "Läuft",
+    "es": "En juego",
+    "fr": "En cours",
+    "ru": "Идёт",
+    "zh-Hans": "进行中"
+  },
+  "Prize": {
+    "ar": "الجائزة",
+    "de": "Preis",
+    "es": "Premio",
+    "fr": "Récompense",
+    "ru": "Приз",
+    "zh-Hans": "奖品"
+  },
+  "Prize (optional)": {
+    "ar": "الجائزة (اختياري)",
+    "de": "Preis (optional)",
+    "es": "Premio (opcional)",
+    "fr": "Récompense (facultatif)",
+    "ru": "Приз (необязательно)",
+    "zh-Hans": "奖品（可选）"
+  },
+  "Public tournaments of Zrzur's communities. Join the server to enter.": {
+    "ar": "بطولات عامة من مجتمعات Zrzur. انضم إلى السيرفر للمشاركة.",
+    "de": "Öffentliche Turniere der Zrzur-Communitys. Tritt dem Server bei, um mitzumachen.",
+    "es": "Torneos públicos de las comunidades de Zrzur. Únete al servidor para participar.",
+    "fr": "Tournois publics des communautés Zrzur. Rejoins le serveur pour participer.",
+    "ru": "Открытые турниры сообществ Zrzur. Вступите на сервер, чтобы участвовать.",
+    "zh-Hans": "Zrzur 社区的公开锦标赛。加入服务器即可参加。"
+  },
+  "Quarter-finals": {
+    "ar": "ربع النهائي",
+    "de": "Viertelfinale",
+    "es": "Cuartos de final",
+    "fr": "Quarts de finale",
+    "ru": "Четвертьфинал",
+    "zh-Hans": "四分之一决赛"
+  },
+  "Ready": {
+    "ar": "جاهزة",
+    "de": "Bereit",
+    "es": "Lista",
+    "fr": "Prêt",
+    "ru": "Готов",
+    "zh-Hans": "就绪"
+  },
+  "Reason (everyone in the tournament sees it)": {
+    "ar": "السبب (يراه كل من في البطولة)",
+    "de": "Grund (alle im Turnier sehen ihn)",
+    "es": "Motivo (lo ve todo el torneo)",
+    "fr": "Raison (visible par tout le tournoi)",
+    "ru": "Причина (её увидят все в турнире)",
+    "zh-Hans": "原因（锦标赛中的所有人都能看到）"
+  },
+  "Referees": {
+    "ar": "الحكّام",
+    "de": "Schiedsrichter",
+    "es": "Árbitros",
+    "fr": "Arbitres",
+    "ru": "Судьи",
+    "zh-Hans": "裁判"
+  },
+  "Refuse": {
+    "ar": "رفض",
+    "de": "Ablehnen",
+    "es": "Rechazar",
+    "fr": "Refuser",
+    "ru": "Отклонить",
+    "zh-Hans": "拒绝"
+  },
+  "Region": {
+    "ar": "المنطقة",
+    "de": "Region",
+    "es": "Región",
+    "fr": "Région",
+    "ru": "Регион",
+    "zh-Hans": "地区"
+  },
+  "Register": {
+    "ar": "سجّل",
+    "de": "Anmelden",
+    "es": "Inscribirse",
+    "fr": "S'inscrire",
+    "ru": "Записаться",
+    "zh-Hans": "报名"
+  },
+  "Register team": {
+    "ar": "سجّل الفريق",
+    "de": "Team anmelden",
+    "es": "Inscribir equipo",
+    "fr": "Inscrire l'équipe",
+    "ru": "Записать команду",
+    "zh-Hans": "报名队伍"
+  },
+  "Registered": {
+    "ar": "مسجَّل",
+    "de": "Angemeldet",
+    "es": "Inscrito",
+    "fr": "Inscrit",
+    "ru": "Записан",
+    "zh-Hans": "已报名"
+  },
+  "Registration": {
+    "ar": "التسجيل",
+    "de": "Anmeldung",
+    "es": "Inscripción",
+    "fr": "Inscriptions",
+    "ru": "Регистрация",
+    "zh-Hans": "报名"
+  },
+  "Registration closes": {
+    "ar": "يُغلق التسجيل",
+    "de": "Anmeldeschluss",
+    "es": "Cierre de inscripciones",
+    "fr": "Fin des inscriptions",
+    "ru": "Регистрация закрывается",
+    "zh-Hans": "报名截止"
+  },
+  "Registration for {name} is open.": {
+    "ar": "التسجيل في {name} مفتوح.",
+    "de": "Die Anmeldung für {name} ist offen.",
+    "es": "Las inscripciones para {name} están abiertas.",
+    "fr": "Les inscriptions pour {name} sont ouvertes.",
+    "ru": "Регистрация на {name} открыта.",
+    "zh-Hans": "{name} 已开放报名。"
+  },
+  "Registration has not opened yet.": {
+    "ar": "لم يُفتح التسجيل بعد.",
+    "de": "Die Anmeldung ist noch nicht offen.",
+    "es": "Las inscripciones aún no están abiertas.",
+    "fr": "Les inscriptions ne sont pas encore ouvertes.",
+    "ru": "Регистрация ещё не открыта.",
+    "zh-Hans": "报名尚未开放。"
+  },
+  "Registration has to open before it closes, and close before the start.": {
+    "ar": "يجب أن يُفتح التسجيل قبل إغلاقه، وأن يُغلق قبل البدء.",
+    "de": "Die Anmeldung muss vor dem Anmeldeschluss öffnen und vor dem Start enden.",
+    "es": "Las inscripciones deben abrirse antes de cerrarse y cerrarse antes del inicio.",
+    "fr": "Les inscriptions doivent ouvrir avant de fermer, et fermer avant le début.",
+    "ru": "Регистрация должна открыться раньше, чем закроется, и закрыться до начала.",
+    "zh-Hans": "报名开放时间必须早于截止时间，且截止时间必须早于开始时间。"
+  },
+  "Registration is closed.": {
+    "ar": "التسجيل مغلق.",
+    "de": "Die Anmeldung ist geschlossen.",
+    "es": "Las inscripciones están cerradas.",
+    "fr": "Les inscriptions sont fermées.",
+    "ru": "Регистрация закрыта.",
+    "zh-Hans": "报名已截止。"
+  },
+  "Registration open": {
+    "ar": "التسجيل مفتوح",
+    "de": "Anmeldung offen",
+    "es": "Inscripciones abiertas",
+    "fr": "Inscriptions ouvertes",
+    "ru": "Регистрация открыта",
+    "zh-Hans": "报名中"
+  },
+  "Registration opens": {
+    "ar": "يُفتح التسجيل",
+    "de": "Anmeldestart",
+    "es": "Apertura de inscripciones",
+    "fr": "Ouverture des inscriptions",
+    "ru": "Регистрация открывается",
+    "zh-Hans": "报名开始"
+  },
+  "Registration opens {0}.": {
+    "ar": "يُفتح التسجيل {0}.",
+    "de": "Die Anmeldung öffnet {0}.",
+    "es": "Las inscripciones abren {0}.",
+    "fr": "Les inscriptions ouvrent {0}.",
+    "ru": "Регистрация откроется {0}.",
+    "zh-Hans": "报名将于 {0} 开放。"
+  },
+  "Registration, the start, results and the champion are posted here.": {
+    "ar": "يُنشر هنا التسجيل والبدء والنتائج والبطل.",
+    "de": "Anmeldung, Start, Ergebnisse und der Champion werden hier gepostet.",
+    "es": "Aquí se publican las inscripciones, el inicio, los resultados y el campeón.",
+    "fr": "Les inscriptions, le début, les résultats et le champion sont publiés ici.",
+    "ru": "Здесь публикуются регистрация, старт, результаты и чемпион.",
+    "zh-Hans": "报名、开赛、结果和冠军都会在这里发布。"
+  },
+  "Remove screenshot": {
+    "ar": "أزل لقطة الشاشة",
+    "de": "Screenshot entfernen",
+    "es": "Quitar captura",
+    "fr": "Retirer la capture d'écran",
+    "ru": "Убрать скриншот",
+    "zh-Hans": "移除截图"
+  },
+  "Report the score": {
+    "ar": "أرسل النتيجة",
+    "de": "Ergebnis melden",
+    "es": "Enviar el resultado",
+    "fr": "Déclarer le score",
+    "ru": "Сообщить счёт",
+    "zh-Hans": "上报比分"
+  },
+  "Reports": {
+    "ar": "النتائج المُرسلة",
+    "de": "Meldungen",
+    "es": "Resultados enviados",
+    "fr": "Scores déclarés",
+    "ru": "Отправленные результаты",
+    "zh-Hans": "已上报比分"
+  },
+  "Room full": {
+    "ar": "الغرفة ممتلئة",
+    "de": "Raum voll",
+    "es": "Sala llena",
+    "fr": "Salon plein",
+    "ru": "Комната заполнена",
+    "zh-Hans": "房间已满"
+  },
+  "Round {0}": {
+    "ar": "الجولة {0}",
+    "de": "Runde {0}",
+    "es": "Ronda {0}",
+    "fr": "Tour {0}",
+    "ru": "Раунд {0}",
+    "zh-Hans": "第 {0} 轮"
+  },
+  "Rules (optional)": {
+    "ar": "القواعد (اختياري)",
+    "de": "Regeln (optional)",
+    "es": "Reglas (opcional)",
+    "fr": "Règles (facultatif)",
+    "ru": "Правила (необязательно)",
+    "zh-Hans": "规则（可选）"
+  },
+  "Run a cup for your community: registration, check-in, bracket and results, all in Zrzur.": {
+    "ar": "نظّم كأسًا لمجتمعك: التسجيل وتأكيد الحضور والشجرة والنتائج، كلها في Zrzur.",
+    "de": "Veranstalte einen Cup für deine Community: Anmeldung, Check-in, Bracket und Ergebnisse, alles in Zrzur.",
+    "es": "Organiza una copa para tu comunidad: inscripciones, check-in, cuadro y resultados, todo en Zrzur.",
+    "fr": "Organise une coupe pour ta communauté : inscriptions, check-in, tableau et résultats, tout dans Zrzur.",
+    "ru": "Проведите кубок для своего сообщества: регистрация, подтверждение участия, сетка и результаты — всё в Zrzur.",
+    "zh-Hans": "为你的社区举办杯赛：报名、签到、对阵图和结果，全部在 Zrzur 中完成。"
+  },
+  "Run game tournaments in this server: registration, check-in, brackets, match rooms and a champion.": {
+    "ar": "نظّم بطولات ألعاب في هذا السيرفر: التسجيل وتأكيد الحضور والشجرات وغرف المباريات وبطل.",
+    "de": "Veranstalte Spielturniere in diesem Server: Anmeldung, Check-in, Brackets, Match-Räume und ein Champion.",
+    "es": "Organiza torneos de juegos en este servidor: inscripciones, check-in, cuadros, salas de partida y un campeón.",
+    "fr": "Organise des tournois de jeux sur ce serveur : inscriptions, check-in, tableaux, salons de match et un champion.",
+    "ru": "Проводите игровые турниры на этом сервере: регистрация, подтверждение участия, сетки, комнаты матчей и чемпион.",
+    "zh-Hans": "在此服务器中举办游戏锦标赛：报名、签到、对阵图、比赛房间和冠军。"
+  },
+  "Run it": {
+    "ar": "إدارة البطولة",
+    "de": "Turnier leiten",
+    "es": "Dirigir el torneo",
+    "fr": "Diriger le tournoi",
+    "ru": "Ведение турнира",
+    "zh-Hans": "主持赛事"
+  },
+  "Save referees": {
+    "ar": "احفظ الحكّام",
+    "de": "Schiedsrichter speichern",
+    "es": "Guardar árbitros",
+    "fr": "Enregistrer les arbitres",
+    "ru": "Сохранить судей",
+    "zh-Hans": "保存裁判"
+  },
+  "Save seeding": {
+    "ar": "حفظ التصنيف",
+    "de": "Setzliste speichern",
+    "es": "Guardar cabezas de serie",
+    "fr": "Enregistrer les têtes de série",
+    "ru": "Сохранить посев",
+    "zh-Hans": "保存种子排位"
+  },
+  "Score difference": {
+    "ar": "فارق النقاط",
+    "de": "Punktedifferenz",
+    "es": "Diferencia de puntos",
+    "fr": "Différence de points",
+    "ru": "Разница очков",
+    "zh-Hans": "净胜分"
+  },
+  "See the bracket": {
+    "ar": "عرض شجرة البطولة",
+    "de": "Turnierbaum ansehen",
+    "es": "Ver el cuadro",
+    "fr": "Voir l'arbre",
+    "ru": "Открыть сетку",
+    "zh-Hans": "查看对阵图"
+  },
+  "See the server": {
+    "ar": "عرض السيرفر",
+    "de": "Server ansehen",
+    "es": "Ver el servidor",
+    "fr": "Voir le serveur",
+    "ru": "Открыть сервер",
+    "zh-Hans": "查看服务器"
+  },
+  "Seed {0}": {
+    "ar": "التصنيف {0}",
+    "de": "Setzplatz {0}",
+    "es": "Cabeza de serie {0}",
+    "fr": "Tête de série {0}",
+    "ru": "Посев {0}",
+    "zh-Hans": "{0} 号种子"
+  },
+  "Seeding": {
+    "ar": "التصنيف",
+    "de": "Setzliste",
+    "es": "Cabezas de serie",
+    "fr": "Têtes de série",
+    "ru": "Посев",
+    "zh-Hans": "种子排位"
+  },
+  "Semi-finals": {
+    "ar": "نصف النهائي",
+    "de": "Halbfinale",
+    "es": "Semifinales",
+    "fr": "Demi-finales",
+    "ru": "Полуфиналы",
+    "zh-Hans": "半决赛"
+  },
+  "Send the score": {
+    "ar": "إرسال النتيجة",
+    "de": "Ergebnis senden",
+    "es": "Enviar el resultado",
+    "fr": "Envoyer le score",
+    "ru": "Отправить счёт",
+    "zh-Hans": "提交比分"
+  },
+  "Set by a referee": {
+    "ar": "حدّده حكم",
+    "de": "Von einem Schiedsrichter festgelegt",
+    "es": "Fijado por un árbitro",
+    "fr": "Fixé par un arbitre",
+    "ru": "Установлено судьёй",
+    "zh-Hans": "由裁判判定"
+  },
+  "Set the result": {
+    "ar": "تحديد النتيجة",
+    "de": "Ergebnis festlegen",
+    "es": "Fijar el resultado",
+    "fr": "Fixer le résultat",
+    "ru": "Указать результат",
+    "zh-Hans": "设定结果"
+  },
+  "Set the result as referee": {
+    "ar": "تحديد النتيجة بصفتك حكماً",
+    "de": "Ergebnis als Schiedsrichter festlegen",
+    "es": "Fijar el resultado como árbitro",
+    "fr": "Fixer le résultat en tant qu'arbitre",
+    "ru": "Указать результат как судья",
+    "zh-Hans": "以裁判身份设定结果"
+  },
+  "Show the log": {
+    "ar": "عرض السجل",
+    "de": "Protokoll anzeigen",
+    "es": "Mostrar el registro",
+    "fr": "Afficher le journal",
+    "ru": "Показать журнал",
+    "zh-Hans": "查看日志"
+  },
+  "Single elimination": {
+    "ar": "خروج المغلوب",
+    "de": "K.-o.-System",
+    "es": "Eliminación simple",
+    "fr": "Élimination simple",
+    "ru": "Олимпийская система",
+    "zh-Hans": "单败淘汰"
+  },
+  "Small leagues first, then the best of each group play knockout.": {
+    "ar": "دوريات صغيرة أولاً، ثم يلعب الأفضل من كل مجموعة بنظام خروج المغلوب.",
+    "de": "Erst kleine Ligen, dann spielen die Besten jeder Gruppe im K.-o.-System.",
+    "es": "Primero ligas pequeñas; después, los mejores de cada grupo juegan eliminatorias.",
+    "fr": "D'abord de petites ligues, puis les meilleurs de chaque groupe jouent l'élimination directe.",
+    "ru": "Сначала небольшие лиги, затем лучшие из каждой группы играют на выбывание.",
+    "zh-Hans": "先进行小组循环赛，再由各组优胜者进入淘汰赛。"
+  },
+  "Solo": {
+    "ar": "فردي",
+    "de": "Solo",
+    "es": "Individual",
+    "fr": "Solo",
+    "ru": "Соло",
+    "zh-Hans": "单人"
+  },
+  "Some matches are still open. Settle them first.": {
+    "ar": "بعض المباريات لم تُحسم بعد. احسمها أولاً.",
+    "de": "Einige Matches sind noch offen. Entscheide sie zuerst.",
+    "es": "Aún hay partidas abiertas. Resuélvelas primero.",
+    "fr": "Certains matchs sont encore ouverts. Réglez-les d'abord.",
+    "ru": "Некоторые матчи ещё не завершены. Сначала завершите их.",
+    "zh-Hans": "还有比赛未结束，请先处理。"
+  },
+  "Someone changed this at the same moment. Try again.": {
+    "ar": "غيّر شخص آخر هذا في اللحظة نفسها. حاول مرة أخرى.",
+    "de": "Jemand hat das im selben Moment geändert. Versuch es noch einmal.",
+    "es": "Alguien lo cambió al mismo tiempo. Prueba otra vez.",
+    "fr": "Quelqu'un l'a modifié au même moment. Réessayez.",
+    "ru": "Кто-то изменил это в тот же момент. Попробуйте ещё раз.",
+    "zh-Hans": "有人同时修改了此内容，请重试。"
+  },
+  "Something in the form isn't right. Check the fields and try again.": {
+    "ar": "في النموذج خطأ ما. راجع الحقول وحاول مرة أخرى.",
+    "de": "Im Formular stimmt etwas nicht. Prüf die Felder und versuch es noch einmal.",
+    "es": "Algo en el formulario no está bien. Revisa los campos y prueba otra vez.",
+    "fr": "Quelque chose ne va pas dans le formulaire. Vérifiez les champs et réessayez.",
+    "ru": "В форме что-то не так. Проверьте поля и попробуйте ещё раз.",
+    "zh-Hans": "表单有误，请检查各字段后重试。"
+  },
+  "Start now?": {
+    "ar": "البدء الآن؟",
+    "de": "Jetzt starten?",
+    "es": "¿Empezar ahora?",
+    "fr": "Commencer maintenant ?",
+    "ru": "Начать сейчас?",
+    "zh-Hans": "现在开始？"
+  },
+  "Start the tournament": {
+    "ar": "بدء البطولة",
+    "de": "Turnier starten",
+    "es": "Empezar el torneo",
+    "fr": "Lancer le tournoi",
+    "ru": "Начать турнир",
+    "zh-Hans": "开始锦标赛"
+  },
+  "Starting today": {
+    "ar": "تبدأ اليوم",
+    "de": "Startet heute",
+    "es": "Empiezan hoy",
+    "fr": "Commencent aujourd'hui",
+    "ru": "Начинаются сегодня",
+    "zh-Hans": "今天开始"
+  },
+  "Starts in": {
+    "ar": "تبدأ خلال",
+    "de": "Beginnt in",
+    "es": "Empieza en",
+    "fr": "Commence dans",
+    "ru": "Начнётся через",
+    "zh-Hans": "距离开始"
+  },
+  "Stream": {
+    "ar": "البث",
+    "de": "Stream",
+    "es": "Stream",
+    "fr": "Stream",
+    "ru": "Трансляция",
+    "zh-Hans": "直播"
+  },
+  "Stream link": {
+    "ar": "رابط البث",
+    "de": "Stream-Link",
+    "es": "Enlace del stream",
+    "fr": "Lien du stream",
+    "ru": "Ссылка на трансляцию",
+    "zh-Hans": "直播链接"
+  },
+  "Table": {
+    "ar": "جدول الترتيب",
+    "de": "Tabelle",
+    "es": "Clasificación",
+    "fr": "Classement",
+    "ru": "Таблица",
+    "zh-Hans": "积分榜"
+  },
+  "Take part": {
+    "ar": "شارك",
+    "de": "Mitmachen",
+    "es": "Participar",
+    "fr": "Participer",
+    "ru": "Участвовать",
+    "zh-Hans": "参加"
+  },
+  "Team name": {
+    "ar": "اسم الفريق",
+    "de": "Teamname",
+    "es": "Nombre del equipo",
+    "fr": "Nom de l'équipe",
+    "ru": "Название команды",
+    "zh-Hans": "队伍名称"
+  },
+  "Teams": {
+    "ar": "فرق",
+    "de": "Teams",
+    "es": "Equipos",
+    "fr": "Équipes",
+    "ru": "Команды",
+    "zh-Hans": "队伍"
+  },
+  "Teams of {n}": {
+    "ar": "فرق من {n} لاعبين",
+    "de": "Teams zu {n}",
+    "es": "Equipos de {n}",
+    "fr": "Équipes de {n}",
+    "ru": "Команды по {n}",
+    "zh-Hans": "{n} 人队伍"
+  },
+  "Text only: a title, a role, bragging rights. No money.": {
+    "ar": "نص فقط: لقب أو دور أو حق التفاخر. بلا مال.",
+    "de": "Nur Text: ein Titel, eine Rolle, Ruhm und Ehre. Kein Geld.",
+    "es": "Solo texto: un título, un rol, derecho a presumir. Nada de dinero.",
+    "fr": "Texte uniquement : un titre, un rôle, le droit de frimer. Pas d'argent.",
+    "ru": "Только текст: звание, роль, право похвастаться. Без денег.",
+    "zh-Hans": "仅限文字：头衔、角色、炫耀资格。不涉及金钱。"
+  },
+  "That can't be done at this stage of the tournament.": {
+    "ar": "لا يمكن فعل ذلك في هذه المرحلة من البطولة.",
+    "de": "Das geht in dieser Phase des Turniers nicht.",
+    "es": "Eso no se puede hacer en esta fase del torneo.",
+    "fr": "Impossible à ce stade du tournoi.",
+    "ru": "Это нельзя сделать на этом этапе турнира.",
+    "zh-Hans": "锦标赛当前阶段无法执行此操作。"
+  },
+  "That can't be done right now. The tournament may have moved on in the meantime.": {
+    "ar": "لا يمكن فعل ذلك الآن. ربما تقدّمت البطولة في هذه الأثناء.",
+    "de": "Das geht gerade nicht. Das Turnier ist inzwischen vielleicht schon weiter.",
+    "es": "Eso no se puede hacer ahora. Puede que el torneo haya avanzado mientras tanto.",
+    "fr": "Impossible pour le moment. Le tournoi a peut-être avancé entre-temps.",
+    "ru": "Сейчас это сделать нельзя. Возможно, турнир уже продвинулся дальше.",
+    "zh-Hans": "目前无法执行此操作，锦标赛可能已进入下一阶段。"
+  },
+  "That person is not a member of this server.": {
+    "ar": "هذا الشخص ليس عضواً في هذا السيرفر.",
+    "de": "Diese Person ist kein Mitglied dieses Servers.",
+    "es": "Esa persona no es miembro de este servidor.",
+    "fr": "Cette personne n'est pas membre de ce serveur.",
+    "ru": "Этот человек не состоит в этом сервере.",
+    "zh-Hans": "此人不是该服务器的成员。"
+  },
+  "That score can't end this match.": {
+    "ar": "هذه النتيجة لا يمكن أن تُنهي المباراة.",
+    "de": "Mit diesem Ergebnis kann das Match nicht enden.",
+    "es": "Ese resultado no puede cerrar esta partida.",
+    "fr": "Ce score ne peut pas conclure ce match.",
+    "ru": "Этот счёт не может завершить матч.",
+    "zh-Hans": "该比分无法结束此场比赛。"
+  },
+  "The bracket is drawn at the start": {
+    "ar": "تُرسم شجرة البطولة عند البدء",
+    "de": "Der Turnierbaum wird beim Start ausgelost",
+    "es": "El cuadro se sortea al empezar",
+    "fr": "L'arbre est tiré au sort au début",
+    "ru": "Сетка формируется при старте",
+    "zh-Hans": "对阵图在开赛时生成"
+  },
+  "The captain can invite you again.": {
+    "ar": "يمكن للقائد أن يدعوك مجدداً.",
+    "de": "Der Kapitän kann dich wieder einladen.",
+    "es": "El capitán puede volver a invitarte.",
+    "fr": "Le capitaine peut vous réinviter.",
+    "ru": "Капитан может пригласить вас снова.",
+    "zh-Hans": "队长可以再次邀请你。"
+  },
+  "The captain can't leave the team. Withdraw the team instead.": {
+    "ar": "لا يمكن للقائد مغادرة الفريق. اسحب الفريق بدلاً من ذلك.",
+    "de": "Der Kapitän kann das Team nicht verlassen. Zieh stattdessen das Team zurück.",
+    "es": "El capitán no puede dejar el equipo. Retira el equipo en su lugar.",
+    "fr": "Le capitaine ne peut pas quitter l'équipe. Retirez plutôt l'équipe.",
+    "ru": "Капитан не может покинуть команду. Вместо этого снимите команду с турнира.",
+    "zh-Hans": "队长不能退出队伍，请改为让队伍退赛。"
+  },
+  "The commentary room is full ({max} listeners). Try again in a moment.": {
+    "ar": "غرفة التعليق ممتلئة (الحد {max} مستمع). حاول مرة أخرى بعد قليل.",
+    "de": "Der Kommentarraum ist voll ({max} Zuhörende). Versuch es gleich noch einmal.",
+    "es": "La sala de comentarios está llena ({max} oyentes). Prueba otra vez en un momento.",
+    "fr": "Le salon de commentaires est plein ({max} auditeurs). Réessayez dans un instant.",
+    "ru": "Комната комментариев заполнена (слушателей: {max}). Попробуйте чуть позже.",
+    "zh-Hans": "解说房间已满（{max} 名听众）。请稍后再试。"
+  },
+  "The commentary room is full. Try again in a moment.": {
+    "ar": "غرفة التعليق ممتلئة. حاول مرة أخرى بعد قليل.",
+    "de": "Der Kommentarraum ist voll. Versuch es gleich noch einmal.",
+    "es": "La sala de comentarios está llena. Prueba otra vez en un momento.",
+    "fr": "Le salon de commentaires est plein. Réessayez dans un instant.",
+    "ru": "Комната комментариев заполнена. Попробуйте чуть позже.",
+    "zh-Hans": "解说房间已满。请稍后再试。"
+  },
+  "The final": {
+    "ar": "النهائي",
+    "de": "Das Finale",
+    "es": "La final",
+    "fr": "La finale",
+    "ru": "Финал",
+    "zh-Hans": "决赛"
+  },
+  "The map choice is already over.": {
+    "ar": "انتهى اختيار الخريطة بالفعل.",
+    "de": "Die Kartenwahl ist schon vorbei.",
+    "es": "La elección de mapa ya terminó.",
+    "fr": "Le choix de la carte est déjà terminé.",
+    "ru": "Выбор карты уже завершён.",
+    "zh-Hans": "地图选择已经结束。"
+  },
+  "The prize can be up to 200 characters.": {
+    "ar": "يمكن أن تصل الجائزة إلى 200 حرف.",
+    "de": "Der Preis darf bis zu 200 Zeichen lang sein.",
+    "es": "El premio puede tener hasta 200 caracteres.",
+    "fr": "Le prix peut faire jusqu'à 200 caractères.",
+    "ru": "Приз — не более 200 символов.",
+    "zh-Hans": "奖品最多 200 个字符。"
+  },
+  "The reports do not match": {
+    "ar": "النتائج المُبلَّغ عنها غير متطابقة",
+    "de": "Die Meldungen stimmen nicht überein",
+    "es": "Los resultados enviados no coinciden",
+    "fr": "Les résultats déclarés ne correspondent pas",
+    "ru": "Отчёты не совпадают",
+    "zh-Hans": "双方上报结果不一致"
+  },
+  "The room is full ({max} listeners). Try again in a moment.": {
+    "ar": "الغرفة ممتلئة (الحد {max} مستمع). حاول مرة أخرى بعد قليل.",
+    "de": "Der Raum ist voll ({max} Zuhörende). Versuch es gleich noch einmal.",
+    "es": "La sala está llena ({max} oyentes). Prueba otra vez en un momento.",
+    "fr": "Le salon est plein ({max} auditeurs). Réessayez dans un instant.",
+    "ru": "Комната заполнена (слушателей: {max}). Попробуйте чуть позже.",
+    "zh-Hans": "房间已满（{max} 名听众）。请稍后再试。"
+  },
+  "The rules can be up to 4000 characters.": {
+    "ar": "يمكن أن تصل القواعد إلى 4000 حرف.",
+    "de": "Die Regeln dürfen bis zu 4000 Zeichen lang sein.",
+    "es": "Las reglas pueden tener hasta 4000 caracteres.",
+    "fr": "Les règles peuvent faire jusqu'à 4000 caractères.",
+    "ru": "Правила — не более 4000 символов.",
+    "zh-Hans": "规则最多 4000 个字符。"
+  },
+  "The start has to be in the future.": {
+    "ar": "يجب أن يكون موعد البدء في المستقبل.",
+    "de": "Der Start muss in der Zukunft liegen.",
+    "es": "El inicio tiene que ser en el futuro.",
+    "fr": "Le début doit être dans le futur.",
+    "ru": "Начало должно быть в будущем.",
+    "zh-Hans": "开始时间必须晚于现在。"
+  },
+  "The start must be in the future, at most a year ahead.": {
+    "ar": "يجب أن يكون موعد البدء في المستقبل، وخلال سنة على الأكثر.",
+    "de": "Der Start muss in der Zukunft liegen, höchstens ein Jahr voraus.",
+    "es": "El inicio debe ser en el futuro, como mucho dentro de un año.",
+    "fr": "Le début doit être dans le futur, au plus tard dans un an.",
+    "ru": "Начало должно быть в будущем, но не позже чем через год.",
+    "zh-Hans": "开始时间必须晚于现在，且不超过一年。"
+  },
+  "The winner can't have the lower score.": {
+    "ar": "لا يمكن أن تكون نتيجة الفائز هي الأقل.",
+    "de": "Der Gewinner kann nicht die niedrigere Punktzahl haben.",
+    "es": "El ganador no puede tener la puntuación más baja.",
+    "fr": "Le gagnant ne peut pas avoir le score le plus bas.",
+    "ru": "У победителя не может быть меньший счёт.",
+    "zh-Hans": "获胜方的比分不能更低。"
+  },
+  "The winner gets it.": {
+    "ar": "يحصل عليها الفائز.",
+    "de": "Der Gewinner bekommt ihn.",
+    "es": "Se lo lleva el ganador.",
+    "fr": "Le gagnant le remporte.",
+    "ru": "Его получает победитель.",
+    "zh-Hans": "由获胜者获得。"
+  },
+  "The winner must be one of the two sides.": {
+    "ar": "يجب أن يكون الفائز أحد الطرفين.",
+    "de": "Der Gewinner muss eine der beiden Seiten sein.",
+    "es": "El ganador debe ser uno de los dos lados.",
+    "fr": "Le gagnant doit être l'un des deux camps.",
+    "ru": "Победителем должна быть одна из двух сторон.",
+    "zh-Hans": "获胜方必须是对阵双方之一。"
+  },
+  "The winner needs more games in best of {bestOf}.": {
+    "ar": "يحتاج الفائز إلى عدد أكبر من الأشواط في نظام أفضل من {bestOf}.",
+    "de": "Der Gewinner braucht mehr Spiele bei Best of {bestOf}.",
+    "es": "El ganador necesita más partidas en un BO{bestOf}.",
+    "fr": "Le gagnant a besoin de plus de manches en BO{bestOf}.",
+    "ru": "Победителю нужно больше игр в формате best of {bestOf}.",
+    "zh-Hans": "在 BO{bestOf} 中，获胜方需要赢得更多局。"
+  },
+  "The winners get it.": {
+    "ar": "يحصل عليها الفائزون.",
+    "de": "Die Gewinner bekommen ihn.",
+    "es": "Se lo llevan los ganadores.",
+    "fr": "Les gagnants le remportent.",
+    "ru": "Его получают победители.",
+    "zh-Hans": "由获胜队伍获得。"
+  },
+  "There are not enough entries to start yet.": {
+    "ar": "لا توجد مشاركات كافية للبدء بعد.",
+    "de": "Noch nicht genug Anmeldungen für den Start.",
+    "es": "Aún no hay suficientes inscripciones para empezar.",
+    "fr": "Il n'y a pas encore assez d'inscriptions pour commencer.",
+    "ru": "Пока недостаточно заявок для старта.",
+    "zh-Hans": "报名人数尚不足以开赛。"
+  },
+  "These steps also happen on their own at the times set in the tournament.": {
+    "ar": "تحدث هذه الخطوات تلقائياً أيضاً في المواعيد المحددة في البطولة.",
+    "de": "Diese Schritte passieren auch von selbst zu den im Turnier festgelegten Zeiten.",
+    "es": "Estos pasos también ocurren solos a las horas fijadas en el torneo.",
+    "fr": "Ces étapes ont aussi lieu automatiquement aux heures fixées dans le tournoi.",
+    "ru": "Эти шаги также выполняются автоматически в заданное в турнире время.",
+    "zh-Hans": "这些步骤也会在锦标赛设定的时间自动进行。"
+  },
+  "They settle disputes, set results and can disqualify. Up to {maxRefs}.": {
+    "ar": "يحسمون النزاعات ويحددون النتائج ويمكنهم الاستبعاد. حتى {maxRefs}.",
+    "de": "Sie klären Streitfälle, legen Ergebnisse fest und können disqualifizieren. Bis zu {maxRefs}.",
+    "es": "Resuelven disputas, fijan resultados y pueden descalificar. Hasta {maxRefs}.",
+    "fr": "Ils règlent les litiges, fixent les résultats et peuvent disqualifier. Jusqu'à {maxRefs}.",
+    "ru": "Они решают споры, устанавливают результаты и могут дисквалифицировать. До {maxRefs}.",
+    "zh-Hans": "裁判负责处理争议、判定结果，并可取消参赛资格。最多 {maxRefs} 名。"
+  },
+  "This format needs a Level 3 server. Pick another one.": {
+    "ar": "هذا النظام يتطلب سيرفراً من المستوى 3. اختر نظاماً آخر.",
+    "de": "Dieses Format braucht einen Level-3-Server. Wähl ein anderes.",
+    "es": "Este formato requiere un servidor de nivel 3. Elige otro.",
+    "fr": "Ce format nécessite un serveur de niveau 3. Choisissez-en un autre.",
+    "ru": "Для этого формата нужен сервер 3-го уровня. Выберите другой.",
+    "zh-Hans": "此赛制需要 3 级服务器。请选择其他赛制。"
+  },
+  "This invitation is no longer open.": {
+    "ar": "هذه الدعوة لم تعد متاحة.",
+    "de": "Diese Einladung ist nicht mehr offen.",
+    "es": "Esta invitación ya no está abierta.",
+    "fr": "Cette invitation n'est plus valable.",
+    "ru": "Это приглашение больше не действует.",
+    "zh-Hans": "此邀请已失效。"
+  },
+  "This match has no map choice.": {
+    "ar": "لا يوجد اختيار خريطة في هذه المباراة.",
+    "de": "Bei diesem Match gibt es keine Kartenwahl.",
+    "es": "Esta partida no tiene elección de mapa.",
+    "fr": "Ce match n'a pas de choix de carte.",
+    "ru": "В этом матче нет выбора карты.",
+    "zh-Hans": "此场比赛无需选择地图。"
+  },
+  "This match is already decided.": {
+    "ar": "حُسمت هذه المباراة بالفعل.",
+    "de": "Dieses Match ist schon entschieden.",
+    "es": "Esta partida ya está decidida.",
+    "fr": "Ce match est déjà tranché.",
+    "ru": "Этот матч уже решён.",
+    "zh-Hans": "此场比赛已有结果。"
+  },
+  "This needs a Level {level} server. Wings on the website unlock it; everything saved stays as it is.": {
+    "ar": "يتطلب هذا سيرفراً من المستوى {level}. تفتحه الأجنحة على الموقع، وكل ما حُفظ يبقى كما هو.",
+    "de": "Dafür braucht es einen Level-{level}-Server. Flügel auf der Website schalten das frei; alles Gespeicherte bleibt, wie es ist.",
+    "es": "Esto requiere un servidor de nivel {level}. Las Alas en el sitio web lo desbloquean; todo lo guardado se mantiene igual.",
+    "fr": "Il faut un serveur de niveau {level}. Les Ailes sur le site web le débloquent ; tout ce qui est enregistré reste intact.",
+    "ru": "Для этого нужен сервер уровня {level}. Его открывают Крылья на сайте; всё сохранённое останется как есть.",
+    "zh-Hans": "此功能需要 {level} 级服务器。可在网站上通过翅膀解锁；已保存的内容保持不变。"
+  },
+  "This server already runs as many tournaments as it can.": {
+    "ar": "يدير هذا السيرفر بالفعل أقصى عدد ممكن من البطولات.",
+    "de": "Auf diesem Server laufen schon so viele Turniere wie möglich.",
+    "es": "Este servidor ya tiene el máximo de torneos posible.",
+    "fr": "Ce serveur a déjà atteint son nombre maximal de tournois.",
+    "ru": "На этом сервере уже идёт максимум турниров.",
+    "zh-Hans": "该服务器正在进行的锦标赛已达上限。"
+  },
+  "This server can run {maxActive} tournaments at once. Level 3 runs more; finished and cancelled ones do not count.": {
+    "ar": "يمكن لهذا السيرفر تشغيل {maxActive} من البطولات في وقت واحد. المستوى 3 يتيح المزيد، ولا تُحتسب البطولات المنتهية والملغاة.",
+    "de": "Dieser Server kann {maxActive} Turniere gleichzeitig ausrichten. Level 3 schafft mehr; beendete und abgesagte zählen nicht.",
+    "es": "Este servidor puede tener {maxActive} torneos a la vez. El nivel 3 permite más; los terminados y cancelados no cuentan.",
+    "fr": "Ce serveur peut organiser {maxActive} tournois à la fois. Le niveau 3 en permet plus ; les tournois terminés et annulés ne comptent pas.",
+    "ru": "На этом сервере одновременно может идти турниров: {maxActive}. На 3-м уровне — больше; завершённые и отменённые не учитываются.",
+    "zh-Hans": "该服务器可同时进行 {maxActive} 场锦标赛。3 级服务器可进行更多；已结束和已取消的不计入。"
+  },
+  "This server runs as many tournaments at once as it can ({maxActive}). Finished and cancelled ones do not count.": {
+    "ar": "يدير هذا السيرفر أقصى عدد من البطولات المتزامنة ({maxActive}). لا تُحتسب البطولات المنتهية والملغاة.",
+    "de": "Auf diesem Server laufen schon so viele Turniere gleichzeitig wie möglich ({maxActive}). Beendete und abgesagte zählen nicht.",
+    "es": "Este servidor ya tiene el máximo de torneos a la vez ({maxActive}). Los terminados y cancelados no cuentan.",
+    "fr": "Ce serveur a atteint son maximum de tournois simultanés ({maxActive}). Les tournois terminés et annulés ne comptent pas.",
+    "ru": "На этом сервере уже идёт максимум турниров одновременно ({maxActive}). Завершённые и отменённые не учитываются.",
+    "zh-Hans": "该服务器同时进行的锦标赛已达上限（{maxActive}）。已结束和已取消的不计入。"
+  },
+  "This team is already full.": {
+    "ar": "هذا الفريق مكتمل بالفعل.",
+    "de": "Dieses Team ist schon voll.",
+    "es": "Este equipo ya está completo.",
+    "fr": "Cette équipe est déjà complète.",
+    "ru": "Эта команда уже укомплектована.",
+    "zh-Hans": "该队伍已满员。"
+  },
+  "This tournament is not there any more, or you can't see it.": {
+    "ar": "هذه البطولة لم تعد موجودة، أو لا يمكنك رؤيتها.",
+    "de": "Dieses Turnier gibt es nicht mehr, oder du kannst es nicht sehen.",
+    "es": "Este torneo ya no existe o no puedes verlo.",
+    "fr": "Ce tournoi n'existe plus, ou vous ne pouvez pas le voir.",
+    "ru": "Этого турнира больше нет, или у вас нет к нему доступа.",
+    "zh-Hans": "该锦标赛已不存在，或你无权查看。"
+  },
+  "This tournament was cancelled.": {
+    "ar": "أُلغيت هذه البطولة.",
+    "de": "Dieses Turnier wurde abgesagt.",
+    "es": "Este torneo se canceló.",
+    "fr": "Ce tournoi a été annulé.",
+    "ru": "Этот турнир отменён.",
+    "zh-Hans": "该锦标赛已取消。"
+  },
+  "To be decided": {
+    "ar": "يُحدَّد لاحقاً",
+    "de": "Steht noch aus",
+    "es": "Por decidir",
+    "fr": "À déterminer",
+    "ru": "Будет определено",
+    "zh-Hans": "待定"
+  },
+  "Too many games for best of {bestOf}.": {
+    "ar": "عدد الأشواط أكبر مما يسمح به نظام أفضل من {bestOf}.",
+    "de": "Zu viele Spiele für Best of {bestOf}.",
+    "es": "Demasiadas partidas para un BO{bestOf}.",
+    "fr": "Trop de manches pour un BO{bestOf}.",
+    "ru": "Слишком много игр для best of {bestOf}.",
+    "zh-Hans": "局数超出 BO{bestOf} 的上限。"
+  },
+  "Too many groups for the places: each group needs more players than it sends on.": {
+    "ar": "عدد المجموعات كبير جداً بالنسبة للمقاعد: تحتاج كل مجموعة إلى لاعبين أكثر ممن تؤهلهم.",
+    "de": "Zu viele Gruppen für die Plätze: Jede Gruppe braucht mehr Spieler, als sie weiterschickt.",
+    "es": "Demasiados grupos para las plazas: cada grupo necesita más jugadores de los que clasifica.",
+    "fr": "Trop de groupes pour le nombre de places : chaque groupe doit avoir plus de joueurs qu'il n'en qualifie.",
+    "ru": "Слишком много групп для такого числа мест: в каждой группе должно быть больше игроков, чем из неё проходит дальше.",
+    "zh-Hans": "小组数量过多：每个小组的人数必须多于其晋级名额。"
+  },
+  "Too many referees for this server's level.": {
+    "ar": "عدد الحكام أكبر مما يسمح به مستوى هذا السيرفر.",
+    "de": "Zu viele Schiedsrichter für das Level dieses Servers.",
+    "es": "Demasiados árbitros para el nivel de este servidor.",
+    "fr": "Trop d'arbitres pour le niveau de ce serveur.",
+    "ru": "Слишком много судей для уровня этого сервера.",
+    "zh-Hans": "裁判人数超出该服务器等级的上限。"
+  },
+  "Tournaments": {
+    "ar": "البطولات",
+    "de": "Turniere",
+    "es": "Torneos",
+    "fr": "Tournois",
+    "ru": "Турниры",
+    "zh-Hans": "锦标赛"
+  },
+  "Tournaments are not available on this Zrzur server.": {
+    "ar": "البطولات غير متاحة على سيرفر Zrzur هذا.",
+    "de": "Turniere sind auf diesem Zrzur-Server nicht verfügbar.",
+    "es": "Los torneos no están disponibles en este servidor de Zrzur.",
+    "fr": "Les tournois ne sont pas disponibles sur ce serveur Zrzur.",
+    "ru": "Турниры недоступны на этом сервере Zrzur.",
+    "zh-Hans": "此 Zrzur 服务器不提供锦标赛功能。"
+  },
+  "Tournaments are off in this server.": {
+    "ar": "البطولات معطّلة في هذا السيرفر.",
+    "de": "Turniere sind auf diesem Server ausgeschaltet.",
+    "es": "Los torneos están desactivados en este servidor.",
+    "fr": "Les tournois sont désactivés sur ce serveur.",
+    "ru": "Турниры на этом сервере отключены.",
+    "zh-Hans": "该服务器已关闭锦标赛功能。"
+  },
+  "Tournaments are off in this server. Someone with Manage server can turn them on in Server settings.": {
+    "ar": "البطولات معطّلة في هذا السيرفر. يمكن لمن لديه صلاحية «إدارة السيرفر» تفعيلها من إعدادات السيرفر.",
+    "de": "Turniere sind auf diesem Server ausgeschaltet. Jemand mit „Server verwalten“ kann sie in den Servereinstellungen einschalten.",
+    "es": "Los torneos están desactivados en este servidor. Alguien con «Gestionar servidor» puede activarlos en Ajustes del servidor.",
+    "fr": "Les tournois sont désactivés sur ce serveur. Une personne ayant « Gérer le serveur » peut les activer dans Paramètres du serveur.",
+    "ru": "Турниры на этом сервере отключены. Тот, у кого есть право «Управление сервером», может включить их в настройках сервера.",
+    "zh-Hans": "该服务器已关闭锦标赛功能。拥有“管理服务器”权限的人可以在服务器设置中开启。"
+  },
+  "Trophies": {
+    "ar": "الكؤوس",
+    "de": "Trophäen",
+    "es": "Trofeos",
+    "fr": "Trophées",
+    "ru": "Трофеи",
+    "zh-Hans": "奖杯"
+  },
+  "Try another game, region or status.": {
+    "ar": "جرّب لعبة أو منطقة أو حالة أخرى.",
+    "de": "Probier ein anderes Spiel, eine andere Region oder einen anderen Status.",
+    "es": "Prueba otro juego, región o estado.",
+    "fr": "Essayez un autre jeu, une autre région ou un autre statut.",
+    "ru": "Попробуйте другую игру, регион или статус.",
+    "zh-Hans": "试试其他游戏、地区或状态。"
+  },
+  "Turn off and cancel": {
+    "ar": "إيقاف وإلغاء",
+    "de": "Ausschalten und absagen",
+    "es": "Desactivar y cancelar",
+    "fr": "Désactiver et annuler",
+    "ru": "Отключить и отменить",
+    "zh-Hans": "关闭并取消"
+  },
+  "Turn tournaments off?": {
+    "ar": "إيقاف البطولات؟",
+    "de": "Turniere ausschalten?",
+    "es": "¿Desactivar los torneos?",
+    "fr": "Désactiver les tournois ?",
+    "ru": "Отключить турниры?",
+    "zh-Hans": "关闭锦标赛功能？"
+  },
+  "Unchecked entries are dropped, the waiting list fills free places, the bracket is drawn and the first matches open.": {
+    "ar": "تُستبعد المشاركات التي لم تؤكد حضورها، وتملأ قائمة الانتظار المقاعد الشاغرة، وتُرسم شجرة البطولة وتبدأ المباريات الأولى.",
+    "de": "Nicht eingecheckte Anmeldungen fallen raus, die Warteliste füllt freie Plätze, der Turnierbaum wird ausgelost und die ersten Matches starten.",
+    "es": "Las inscripciones sin check-in se eliminan, la lista de espera ocupa las plazas libres, se sortea el cuadro y se abren las primeras partidas.",
+    "fr": "Les inscriptions sans check-in sont retirées, la liste d'attente comble les places libres, l'arbre est tiré et les premiers matchs s'ouvrent.",
+    "ru": "Заявки без чек-ина снимаются, свободные места занимает список ожидания, формируется сетка и открываются первые матчи.",
+    "zh-Hans": "未签到的报名将被移除，候补名单补足空位，生成对阵图并开启首轮比赛。"
+  },
+  "Up to {0}.": {
+    "ar": "حتى {0}.",
+    "de": "Bis zu {0}.",
+    "es": "Hasta {0}.",
+    "fr": "Jusqu'à {0}.",
+    "ru": "До {0}.",
+    "zh-Hans": "最多 {0}。"
+  },
+  "Upcoming": {
+    "ar": "القادمة",
+    "de": "Demnächst",
+    "es": "Próximos",
+    "fr": "À venir",
+    "ru": "Предстоящие",
+    "zh-Hans": "即将开始"
+  },
+  "Use an https:// link.": {
+    "ar": "استخدم رابطاً يبدأ بـ https://",
+    "de": "Nutze einen https://-Link.",
+    "es": "Usa un enlace https://.",
+    "fr": "Utilisez un lien https://.",
+    "ru": "Используйте ссылку https://.",
+    "zh-Hans": "请使用 https:// 链接。"
+  },
+  "W": {
+    "ar": "ف",
+    "de": "S",
+    "es": "G",
+    "fr": "V",
+    "ru": "В",
+    "zh-Hans": "胜"
+  },
+  "Waiting": {
+    "ar": "بالانتظار",
+    "de": "Wartet",
+    "es": "En espera",
+    "fr": "En attente",
+    "ru": "Ожидание",
+    "zh-Hans": "等待中"
+  },
+  "Watch the stream": {
+    "ar": "شاهد البث",
+    "de": "Stream ansehen",
+    "es": "Ver el stream",
+    "fr": "Regarder le stream",
+    "ru": "Смотреть трансляцию",
+    "zh-Hans": "观看直播"
+  },
+  "We're here": {
+    "ar": "نحن هنا",
+    "de": "Wir sind da",
+    "es": "Estamos aquí",
+    "fr": "Nous sommes là",
+    "ru": "Мы на месте",
+    "zh-Hans": "我们已就位"
+  },
+  "When a community lists a tournament, it shows here.": {
+    "ar": "عندما يعرض مجتمعٌ ما بطولة، ستظهر هنا.",
+    "de": "Wenn eine Community ein Turnier listet, erscheint es hier.",
+    "es": "Cuando una comunidad publique un torneo, aparecerá aquí.",
+    "fr": "Quand une communauté publie un tournoi, il apparaît ici.",
+    "ru": "Когда сообщество опубликует турнир, он появится здесь.",
+    "zh-Hans": "社区发布锦标赛后会显示在这里。"
+  },
+  "When the organisers plan one, it shows up here.": {
+    "ar": "عندما يخطط المنظمون لبطولة، ستظهر هنا.",
+    "de": "Sobald die Organisatoren eins planen, erscheint es hier.",
+    "es": "Cuando los organizadores preparen uno, aparecerá aquí.",
+    "fr": "Quand les organisateurs en prévoient un, il apparaît ici.",
+    "ru": "Когда организаторы запланируют турнир, он появится здесь.",
+    "zh-Hans": "组织者安排后会显示在这里。"
+  },
+  "Which tournaments": {
+    "ar": "أي البطولات",
+    "de": "Welche Turniere",
+    "es": "Qué torneos",
+    "fr": "Quels tournois",
+    "ru": "Какие турниры",
+    "zh-Hans": "哪些锦标赛"
+  },
+  "Who can enter": {
+    "ar": "من يمكنه المشاركة",
+    "de": "Wer teilnehmen kann",
+    "es": "Quién puede participar",
+    "fr": "Qui peut participer",
+    "ru": "Кто может участвовать",
+    "zh-Hans": "参赛资格"
+  },
+  "Who referees": {
+    "ar": "من يحكّم",
+    "de": "Wer Schiedsrichter ist",
+    "es": "Quién arbitra",
+    "fr": "Qui arbitre",
+    "ru": "Кто судит",
+    "zh-Hans": "裁判人员"
+  },
+  "Who runs tournaments: the owner and roles with \"Manage tournaments\" (Roles › Permissions).": {
+    "ar": "من يدير البطولات: المالك والأدوار التي لديها «إدارة البطولات» (الأدوار › الصلاحيات).",
+    "de": "Wer Turniere leitet: der Besitzer und Rollen mit „Turniere verwalten“ (Rollen › Berechtigungen).",
+    "es": "Quién gestiona torneos: el propietario y los roles con «Gestionar torneos» (Roles › Permisos).",
+    "fr": "Qui gère les tournois : le propriétaire et les rôles ayant « Gérer les tournois » (Rôles › Permissions).",
+    "ru": "Кто проводит турниры: владелец и роли с правом «Управление турнирами» (Роли › Права).",
+    "zh-Hans": "谁可以管理锦标赛：所有者及拥有“管理锦标赛”权限的角色（角色 › 权限）。"
+  },
+  "Winner": {
+    "ar": "الفائز",
+    "de": "Gewinner",
+    "es": "Ganador",
+    "fr": "Gagnant",
+    "ru": "Победитель",
+    "zh-Hans": "获胜方"
+  },
+  "Winners' bracket": {
+    "ar": "شجرة الفائزين",
+    "de": "Winner Bracket",
+    "es": "Cuadro de ganadores",
+    "fr": "Tableau des gagnants",
+    "ru": "Верхняя сетка",
+    "zh-Hans": "胜者组"
+  },
+  "Wins": {
+    "ar": "الانتصارات",
+    "de": "Siege",
+    "es": "Victorias",
+    "fr": "Victoires",
+    "ru": "Победы",
+    "zh-Hans": "胜场"
+  },
+  "With {0} · {listeners} listening": {
+    "ar": "مع {0} · {listeners} يستمعون",
+    "de": "Mit {0} · {listeners} hören zu",
+    "es": "Con {0} · {listeners} escuchando",
+    "fr": "Avec {0} · {listeners} à l'écoute",
+    "ru": "С {0} · слушают: {listeners}",
+    "zh-Hans": "解说：{0} · {listeners} 人在听"
+  },
+  "Withdraw from the tournament?": {
+    "ar": "الانسحاب من البطولة؟",
+    "de": "Vom Turnier zurückziehen?",
+    "es": "¿Retirarte del torneo?",
+    "fr": "Se retirer du tournoi ?",
+    "ru": "Выйти из турнира?",
+    "zh-Hans": "退出锦标赛？"
+  },
+  "Withdraw the team": {
+    "ar": "سحب الفريق",
+    "de": "Team zurückziehen",
+    "es": "Retirar el equipo",
+    "fr": "Retirer l'équipe",
+    "ru": "Снять команду",
+    "zh-Hans": "队伍退赛"
+  },
+  "Withdraw the team?": {
+    "ar": "سحب الفريق؟",
+    "de": "Team zurückziehen?",
+    "es": "¿Retirar el equipo?",
+    "fr": "Retirer l'équipe ?",
+    "ru": "Снять команду?",
+    "zh-Hans": "让队伍退赛？"
+  },
+  "Write a reason.": {
+    "ar": "اكتب سبباً.",
+    "de": "Gib einen Grund an.",
+    "es": "Escribe un motivo.",
+    "fr": "Indiquez une raison.",
+    "ru": "Укажите причину.",
+    "zh-Hans": "请填写原因。"
+  },
+  "Write why: it is kept in the tournament's log.": {
+    "ar": "اكتب السبب: سيُحفظ في سجل البطولة.",
+    "de": "Schreib, warum: Es wird im Turnierprotokoll gespeichert.",
+    "es": "Escribe el motivo: queda guardado en el registro del torneo.",
+    "fr": "Indiquez pourquoi : ce sera conservé dans le journal du tournoi.",
+    "ru": "Укажите причину: она сохранится в журнале турнира.",
+    "zh-Hans": "请写明原因：将记录在锦标赛日志中。"
+  },
+  "You are already in this tournament.": {
+    "ar": "أنت مشارك في هذه البطولة بالفعل.",
+    "de": "Du bist schon in diesem Turnier.",
+    "es": "Ya estás en este torneo.",
+    "fr": "Vous participez déjà à ce tournoi.",
+    "ru": "Вы уже участвуете в этом турнире.",
+    "zh-Hans": "你已在该锦标赛中。"
+  },
+  "You are checked in. Good luck!": {
+    "ar": "تم تأكيد حضورك. بالتوفيق!",
+    "de": "Du bist eingecheckt. Viel Glück!",
+    "es": "Ya hiciste check-in. ¡Suerte!",
+    "fr": "Votre check-in est fait. Bonne chance !",
+    "ru": "Вы прошли чек-ин. Удачи!",
+    "zh-Hans": "你已签到。祝你好运！"
+  },
+  "You are not in this tournament.": {
+    "ar": "أنت لست مشاركاً في هذه البطولة.",
+    "de": "Du bist nicht in diesem Turnier.",
+    "es": "No estás en este torneo.",
+    "fr": "Vous ne participez pas à ce tournoi.",
+    "ru": "Вы не участвуете в этом турнире.",
+    "zh-Hans": "你不在该锦标赛中。"
+  },
+  "You become the captain and invite the others ({0} per team).": {
+    "ar": "تصبح القائد وتدعو الآخرين ({0} لكل فريق).",
+    "de": "Du wirst Kapitän und lädst die anderen ein ({0} pro Team).",
+    "es": "Serás el capitán e invitarás a los demás ({0} por equipo).",
+    "fr": "Vous devenez capitaine et invitez les autres ({0} par équipe).",
+    "ru": "Вы становитесь капитаном и приглашаете остальных ({0} в команде).",
+    "zh-Hans": "你将成为队长并邀请其他人（每队 {0} 人）。"
+  },
+  "You can't enter this tournament.": {
+    "ar": "لا يمكنك المشاركة في هذه البطولة.",
+    "de": "Du kannst an diesem Turnier nicht teilnehmen.",
+    "es": "No puedes participar en este torneo.",
+    "fr": "Vous ne pouvez pas participer à ce tournoi.",
+    "ru": "Вы не можете участвовать в этом турнире.",
+    "zh-Hans": "你无法参加该锦标赛。"
+  },
+  "You can't run tournaments in this server.": {
+    "ar": "لا يمكنك إدارة البطولات في هذا السيرفر.",
+    "de": "Du kannst auf diesem Server keine Turniere leiten.",
+    "es": "No puedes gestionar torneos en este servidor.",
+    "fr": "Vous ne pouvez pas gérer de tournois sur ce serveur.",
+    "ru": "Вы не можете проводить турниры на этом сервере.",
+    "zh-Hans": "你无法在该服务器管理锦标赛。"
+  },
+  "Your account is too new to enter this tournament.": {
+    "ar": "حسابك جديد جداً للمشاركة في هذه البطولة.",
+    "de": "Dein Konto ist zu neu für dieses Turnier.",
+    "es": "Tu cuenta es demasiado nueva para participar en este torneo.",
+    "fr": "Votre compte est trop récent pour participer à ce tournoi.",
+    "ru": "Ваш аккаунт слишком новый для участия в этом турнире.",
+    "zh-Hans": "你的账号注册时间太短，无法参加该锦标赛。"
+  },
+  "Your captain checks the team in.": {
+    "ar": "يؤكد قائدك حضور الفريق.",
+    "de": "Dein Kapitän checkt das Team ein.",
+    "es": "Tu capitán hace el check-in del equipo.",
+    "fr": "Votre capitaine fait le check-in de l'équipe.",
+    "ru": "Чек-ин за команду проходит капитан.",
+    "zh-Hans": "由队长为队伍签到。"
+  },
+  "Your decision replaces both reports and is logged. Use it for disputes, no-shows and mistakes.": {
+    "ar": "قرارك يحل محل ما أبلغ عنه الطرفان ويُسجَّل. استخدمه للنزاعات والغياب والأخطاء.",
+    "de": "Deine Entscheidung ersetzt beide Meldungen und wird protokolliert. Nutze sie bei Streitfällen, Nichterscheinen und Fehlern.",
+    "es": "Tu decisión sustituye ambos resultados enviados y queda registrada. Úsala para disputas, ausencias y errores.",
+    "fr": "Votre décision remplace les deux déclarations et est consignée. Utilisez-la pour les litiges, les absences et les erreurs.",
+    "ru": "Ваше решение заменяет оба отчёта и записывается в журнал. Используйте его при спорах, неявках и ошибках.",
+    "zh-Hans": "你的裁决将取代双方上报的结果并记入日志。适用于争议、缺席和失误。"
+  },
+  "Your entry": {
+    "ar": "مشاركتك",
+    "de": "Deine Anmeldung",
+    "es": "Tu inscripción",
+    "fr": "Votre inscription",
+    "ru": "Ваша заявка",
+    "zh-Hans": "你的报名"
+  },
+  "Your match": {
+    "ar": "مباراتك",
+    "de": "Dein Match",
+    "es": "Tu partida",
+    "fr": "Votre match",
+    "ru": "Ваш матч",
+    "zh-Hans": "你的比赛"
+  },
+  "Your match in {name} is ready. Say you are here on the match page.": {
+    "ar": "مباراتك في {name} جاهزة. أكّد وجودك من صفحة المباراة.",
+    "de": "Dein Match in {name} ist bereit. Sag auf der Match-Seite, dass du da bist.",
+    "es": "Tu partida en {name} está lista. Confirma que estás aquí en la página de la partida.",
+    "fr": "Votre match dans {name} est prêt. Indiquez que vous êtes là sur la page du match.",
+    "ru": "Ваш матч в {name} готов. Отметьтесь на странице матча.",
+    "zh-Hans": "你在 {name} 的比赛已就绪。请在比赛页面确认到场。"
+  },
+  "Your next match": {
+    "ar": "مباراتك التالية",
+    "de": "Dein nächstes Match",
+    "es": "Tu próxima partida",
+    "fr": "Votre prochain match",
+    "ru": "Ваш следующий матч",
+    "zh-Hans": "你的下一场比赛"
+  },
+  "Your place goes to the next on the waiting list. You can register again while registration is open.": {
+    "ar": "يذهب مكانك إلى التالي في قائمة الانتظار. يمكنك التسجيل مجدداً ما دام التسجيل مفتوحاً.",
+    "de": "Dein Platz geht an den Nächsten auf der Warteliste. Solange die Anmeldung offen ist, kannst du dich erneut anmelden.",
+    "es": "Tu plaza pasa al siguiente de la lista de espera. Puedes volver a inscribirte mientras la inscripción esté abierta.",
+    "fr": "Votre place revient au suivant sur la liste d'attente. Vous pouvez vous réinscrire tant que les inscriptions sont ouvertes.",
+    "ru": "Ваше место перейдёт следующему в списке ожидания. Вы можете снова зарегистрироваться, пока регистрация открыта.",
+    "zh-Hans": "你的名额将让给候补名单中的下一位。报名开放期间你可以重新报名。"
+  },
+  "Your team": {
+    "ar": "فريقك",
+    "de": "Dein Team",
+    "es": "Tu equipo",
+    "fr": "Votre équipe",
+    "ru": "Ваша команда",
+    "zh-Hans": "你的队伍"
+  }
+}

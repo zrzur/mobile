@@ -26,11 +26,13 @@ import { Platform } from "react-native";
 import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { isIgnored } from "@/client/ignored";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
-import { attachShield, isRequestNow } from "@/ui/shield/store";
+import { attachShield, isRequestNow, isSpamNow, useShieldTick } from "@/ui/shield/store";
 
 import { badgeCount } from "./badge";
-import { ANDROID_CHANNELS, messageBody, messageTitle } from "./content";
-import { type ChannelType, effectiveSuppress, mentionsForNotification, shouldNotify } from "./levels";
+import { ANDROID_CHANNELS, messageBody, messageTitle, tournamentPushText } from "./content";
+import { decideNotify } from "./decide";
+import { type ChannelType, effectiveSuppress, mentionsForNotification } from "./levels";
+import { rawSystem } from "@/sdk/rawSystem";
 import { pushTarget } from "./links";
 import { setInsideApp, takeLink } from "./pending";
 import { appPresence } from "./presence";
@@ -211,7 +213,8 @@ export function NotificationsController() {
       suppressEveryone: serverId ? effectiveSuppress(options.suppress_everyone[channel.id], options.suppress_everyone[serverId]) : false,
       suppressRoles: serverId ? effectiveSuppress(options.suppress_roles[channel.id], options.suppress_roles[serverId]) : false,
     });
-    const notify = shouldNotify({
+    // the shared Rust core decides when this build has it (same rules as levels.shouldNotify)
+    const notify = decideNotify({
       selfId: us?.id,
       authorId: message.authorId,
       authorBlocked: message.author?.relationship === "Blocked",
@@ -235,7 +238,8 @@ export function NotificationsController() {
       systemAuthor: message.authorId === SYSTEM_USER,
     });
     if (!title) return;
-    const body = messageBody(i18n, { content: message.content ? message.contentPlain : undefined, attachments: message.attachments?.length ?? 0 });
+    // a tournament announcement says what happened (proposal 0006); other messages their text
+    const body = tournamentPushText(i18n, rawSystem(message.systemMessage)) ?? messageBody(i18n, { content: message.content ? message.contentPlain : undefined, attachments: message.attachments?.length ?? 0 });
     void Notifications.scheduleNotificationAsync({
       identifier: `channel-${channel.id}`,
       content: {
@@ -247,13 +251,14 @@ export function NotificationsController() {
     }).catch(() => {});
   });
 
-  // the number on the app icon
+  // the number on the app icon (nothing in the Spam folder counts)
+  const shieldTick = useShieldTick();
   const badge = useSolid(
     useCallback(
       () =>
-        client.ready()
+        shieldTick >= 0 && client.ready()
           ? badgeCount(
-              client.channels.toList().map((c) => ({
+              client.channels.toList().filter((c) => !isSpamNow(client, c)).map((c) => ({
                 type: c.type,
                 unread: c.unread,
                 muted: c.muted,
@@ -261,7 +266,7 @@ export function NotificationsController() {
               })),
             )
           : 0,
-      [client],
+      [client, shieldTick],
     ),
   );
   useEffect(() => {

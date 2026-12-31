@@ -1,5 +1,16 @@
 package cc.zrzur.callservice
 
+import android.app.Activity
+import android.app.Application
+import android.os.Bundle
+import android.app.PictureInPictureParams
+import android.content.pm.PackageManager
+import android.os.Build
+import android.util.Rational
+import androidx.core.app.OnPictureInPictureModeChangedProvider
+import androidx.core.app.PictureInPictureModeChangedInfo
+import androidx.core.util.Consumer
+import com.facebook.react.ReactApplication
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.ReactContext
 import com.facebook.react.bridge.UiThreadUtil
@@ -7,6 +18,7 @@ import com.facebook.react.jstasks.HeadlessJsTaskConfig
 import com.facebook.react.jstasks.HeadlessJsTaskContext
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.lang.ref.WeakReference
 
 /**
  * Keeps a voice call going while the app is in the background (Android).
@@ -25,10 +37,80 @@ import expo.modules.kotlin.modules.ModuleDefinition
 class CallServiceModule : Module() {
   private var taskId: Int? = null
 
+  // picture-in-picture for a screen share being watched (like a video app):
+  // wanted while someone else shares in the call; the window keeps its shape
+  private var pipWanted = false
+  private var pipWidth = 16
+  private var pipHeight = 9
+  private var pipListening: WeakReference<Activity>? = null
+  private val pipListener = Consumer<PictureInPictureModeChangedInfo> { info ->
+    val activity = pipListening?.get()
+    if (activity != null) {
+      if (info.isInPictureInPictureMode) keepDrawing(activity) else if (!activity.hasWindowFocus()) stopDrawing(activity)
+    }
+    sendEvent("onPictureInPicture", mapOf("active" to info.isInPictureInPictureMode))
+  }
+
+  // Android pauses the activity while it is the small window, and React
+  // Native stops drawing while its host is paused: the window would freeze on
+  // the last frame of the full screen. While small, the host is resumed again
+  // after each pause (as video apps do); it pauses when the window closes.
+  private val pauseWatch = object : Application.ActivityLifecycleCallbacks {
+    override fun onActivityPaused(activity: Activity) {
+      if (activity === pipListening?.get() && inPip(activity)) keepDrawing(activity)
+    }
+    override fun onActivityCreated(activity: Activity, state: Bundle?) {}
+    override fun onActivityStarted(activity: Activity) {}
+    override fun onActivityResumed(activity: Activity) {}
+    override fun onActivityStopped(activity: Activity) {}
+    override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) {}
+    override fun onActivityDestroyed(activity: Activity) {}
+  }
+
   override fun definition() = ModuleDefinition {
     Name("ZrzurCallService")
 
-    Events("onLeave")
+    Events("onLeave", "onPictureInPicture")
+
+    /**
+     * Picture-in-picture while a shared screen is watched: on (with the
+     * video's shape) or off. Android 12+ enters it by itself when the app is
+     * left; older versions on the user's leave (below). False where the phone
+     * has no picture-in-picture.
+     */
+    Function("setPictureInPicture") { enabled: Boolean, width: Int, height: Int ->
+      pipWanted = enabled
+      if (width > 0 && height > 0) {
+        pipWidth = width
+        pipHeight = height
+      }
+      val activity = appContext.currentActivity ?: return@Function false
+      if (!pipSupported(activity)) return@Function false
+      listenForPip(activity)
+      UiThreadUtil.runOnUiThread {
+        try {
+          activity.setPictureInPictureParams(pipParams(enabled))
+        } catch (_: Exception) {}
+      }
+      true
+    }
+
+    /** Whether the app shows as the small window now */
+    Function("isInPictureInPicture") {
+      val activity = appContext.currentActivity ?: return@Function false
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode
+    }
+
+    // Android 8 to 11 have no auto-enter: the small window opens when the
+    // user leaves the app (Home, Recents) while a share is watched
+    OnUserLeavesActivity {
+      if (!pipWanted || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return@OnUserLeavesActivity
+      val activity = appContext.currentActivity ?: return@OnUserLeavesActivity
+      if (!pipSupported(activity)) return@OnUserLeavesActivity
+      try {
+        activity.enterPictureInPictureMode(pipParams(true))
+      } catch (_: Exception) {}
+    }
 
     OnCreate { instance = this@CallServiceModule }
 
@@ -50,6 +132,58 @@ class CallServiceModule : Module() {
       CallService.stop(context)
       (context as? ReactContext)?.let { releaseTimers(it) }
       true
+    }
+  }
+
+  private fun pipSupported(activity: Activity) =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+      activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+
+  /** The small window's shape, kept inside what Android allows (1:2.39 to 2.39:1) */
+  private fun pipParams(autoEnter: Boolean): PictureInPictureParams {
+    val ratio = (pipWidth.toDouble() / pipHeight.toDouble()).coerceIn(1 / 2.39 + 0.01, 2.39 - 0.01)
+    val builder = PictureInPictureParams.Builder().setAspectRatio(Rational((ratio * 1000).toInt(), 1000))
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      builder.setAutoEnterEnabled(autoEnter)
+      builder.setSeamlessResizeEnabled(true)
+    }
+    return builder.build()
+  }
+
+  /** Tell JS when the small window opens and closes (once per activity) */
+  private fun listenForPip(activity: Activity) {
+    if (pipListening?.get() === activity) return
+    val provider = activity as? OnPictureInPictureModeChangedProvider ?: return
+    UiThreadUtil.runOnUiThread {
+      provider.addOnPictureInPictureModeChangedListener(pipListener)
+      activity.application.unregisterActivityLifecycleCallbacks(pauseWatch)
+      activity.application.registerActivityLifecycleCallbacks(pauseWatch)
+    }
+    pipListening = WeakReference(activity)
+  }
+
+  private fun inPip(activity: Activity) =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInPictureInPictureMode
+
+  /** Resume React Native's host after the pause that comes with the small window */
+  private fun keepDrawing(activity: Activity) {
+    val host = (activity.application as? ReactApplication)?.reactHost ?: return
+    UiThreadUtil.runOnUiThread {
+      if (inPip(activity)) {
+        try {
+          host.onHostResume(activity)
+        } catch (_: Exception) {}
+      }
+    }
+  }
+
+  /** The small window closed without the app coming back: pause as Android would */
+  private fun stopDrawing(activity: Activity) {
+    val host = (activity.application as? ReactApplication)?.reactHost ?: return
+    UiThreadUtil.runOnUiThread {
+      try {
+        host.onHostPause(activity)
+      } catch (_: Exception) {}
     }
   }
 

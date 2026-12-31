@@ -16,10 +16,14 @@ import { AText } from "@/ui/kit/Text";
 
 import { greetingKind } from "./greeting";
 import { radius } from "@/theme/tokens";
+import { ON_PHONE } from "@/ui/phoneScope";
+import { isolate } from "@/ui/kit/bidi";
 
 /** The words at the top, by the time of day (web: useGreeting; the variable name is part of the msgid) */
-export function useGreeting(name: string) {
+export function useGreeting(raw: string) {
   const { t } = useLingui();
+  // the name isolated: a Latin name no longer moves the Arabic question mark to the wrong side
+  const name = isolate(raw);
   switch (greetingKind(new Date().getHours())) {
     case "late":
       return t`Up late, ${name}?`;
@@ -43,7 +47,7 @@ function Way({ icon, title, line, onPress, testID }: { icon: IconName; title: st
       onPress={onPress}
       style={{ minHeight: 60, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 }}
     >
-      <View style={{ width: 36, height: 36, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.navSelected }}>
+      <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} size="lg" color={palette.iconNeutral} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -97,8 +101,12 @@ export function FirstScreen({ onAddFriend }: { onAddFriend: () => void }) {
       <RowGroup>
         <Way testID="home-join-invite" icon="link" title={t`Join with an invite`} line={t`A friend sent you a link? Paste it here.`} onPress={() => router.push("/add-server")} />
         <Divider />
-        <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />
-        <Divider />
+        {ON_PHONE.discover ? (
+          <>
+            <Way testID="home-find-community" icon="compass" title={t`Find a community`} line={t`Browse servers by what you enjoy.`} onPress={() => router.replace("/discover")} />
+            <Divider />
+          </>
+        ) : null}
         <Way testID="home-add-friend" icon="user-plus" title={t`Add a friend`} line={t`Send a request by username.`} onPress={onAddFriend} />
       </RowGroup>
     </View>

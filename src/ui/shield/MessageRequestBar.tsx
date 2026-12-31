@@ -5,7 +5,8 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { describeError } from "@/auth/errorText";
-import { showToast } from "@/chat/overlays";
+import { showToast } from "@/ui/kit/toast";
+import { showAppDialog } from "@/ui/kit/appDialog";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -16,6 +17,7 @@ import { openExternal } from "@/ui/kit/openLink";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 
 import { acceptRequest, useUnder18 } from "./store";
+import { isolateWithin } from "@/ui/kit/bidi";
 
 /** Where Zrzur Shield's safety tips are (the Community Guidelines) */
 export const SAFETY_TIPS_URL = "https://zrzur.com/legal/community-guidelines";
@@ -47,7 +49,8 @@ export function MessageRequestBanner({
 }) {
   const { t } = useLingui();
   const { palette } = useTheme();
-  const title = minor ? t`Zrzur Shield: you haven't talked with this person before` : t`Zrzur Shield: message request`;
+  // the product name isolated, so an Arabic heading reads from the right though it starts with Latin letters
+  const title = isolateWithin(minor ? t`Zrzur Shield: you haven't talked with this person before` : t`Zrzur Shield: message request`, "Zrzur Shield");
   const text = minor
     ? t`Be careful with links and never share personal information or photos.`
     : t`You and ${name} aren't friends. Accept to move this conversation to your direct messages.`;
@@ -89,6 +92,7 @@ export function MessageRequestBanner({
 
 /** The banner for a conversation: what each button does (web MessageRequestBar) */
 export function MessageRequestBar({ channel }: { channel: Channel }) {
+  const { t } = useLingui();
   const client = useClient();
   const minor = useUnder18();
   const [busy, setBusy] = useState<"accept" | "block" | "ignore">();
@@ -102,7 +106,7 @@ export function MessageRequestBar({ channel }: { channel: Channel }) {
       return true;
     } catch (err) {
       haptics.error();
-      showToast(describeError(err));
+      showToast(describeError(err), "error");
       return false;
     } finally {
       setBusy(undefined);
@@ -115,7 +119,18 @@ export function MessageRequestBar({ channel }: { channel: Channel }) {
         minor={minor}
         busy={busy}
         onAccept={() => void run("accept", () => acceptRequest(client, channel.id))}
-        onBlock={() => void run("block", async () => channel.recipient?.blockUser())}
+        onBlock={() => {
+          // asks first, as Block in the profile menu does
+          const who = person?.name ?? "";
+          showAppDialog({
+            title: t`Block ${who}?`,
+            text: t`They won't be able to message you or send you friend requests, and their messages will be hidden. You can unblock them later.`,
+            confirm: t`Block`,
+            cancel: t`Cancel`,
+            danger: true,
+            onConfirm: () => void run("block", async () => channel.recipient?.blockUser()),
+          });
+        }}
         onReport={() => person?.id && setReport({ kind: "User", id: person.id, label: person.name })}
         onIgnore={() =>
           void run("ignore", () => channel.delete()).then((done) => {

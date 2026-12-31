@@ -25,6 +25,7 @@ import { EmptyCard, RowTool } from "./controls";
 import { copyToClipboard } from "@/ui/kit/share";
 import { radius } from "@/theme/tokens";
 import { ViewAsRoleRow } from "@/ui/server/ViewAsBanner";
+import { LinkedRoleRow } from "@/ui/server/LinkedRoles";
 
 /** Colours offered for a role; any hex can be typed too */
 const SWATCHES = ["#E0195F", "#FF7AA8", "#C2337A", "#F27488", "#F5B84B", "#55DCC8", "#3FB37F", "#64A9FF", "#8E8CF8", "#B5B6BD"];
@@ -166,9 +167,7 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
                   const on = colour.toUpperCase() === c;
                   return (
                     <Pressable key={c} accessibilityRole="radio" accessibilityLabel={c} accessibilityState={{ checked: on }} aria-checked={on} onPress={() => setColour(c)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}>
-                      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent", alignItems: "center", justifyContent: "center" }}>
-                        {on ? <Icon name="check" size="md" color={palette.knob} /> : null}
-                      </View>
+                      <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c, borderWidth: 2, borderColor: on ? palette.fg : "transparent" }} />
                     </Pressable>
                   );
                 })}
@@ -235,6 +234,10 @@ function RoleEditor({ server, role, locked, onBack }: { server: Server; role: Se
               control={<Toggle label={t`Show members separately`} value={hoist} onChange={setHoist} />}
             />
           </RowGroup>
+        </SettingsSection>
+
+        <SettingsSection title={t`Linked role`}>
+          <LinkedRoleRow serverId={server.id} roleId={role.id} />
         </SettingsSection>
 
         <PermissionList

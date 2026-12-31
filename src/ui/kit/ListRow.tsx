@@ -15,7 +15,7 @@
  * one place.
  */
 import type { ReactNode } from "react";
-import { type AccessibilityRole, type AccessibilityState, View } from "react-native";
+import { type AccessibilityRole, type AccessibilityState, useWindowDimensions, View } from "react-native";
 
 import { useTheme } from "@/theme/ThemeProvider";
 import { border, layout } from "@/theme/tokens";
@@ -62,6 +62,14 @@ export type ListRowProps = {
   quiet?: boolean;
   /** the end slot drops under the text on a narrow screen instead of squeezing it */
   wrap?: boolean;
+  /**
+   * with `wrap`: on a narrow phone (under 380 pt) the end control always takes
+   * its own line under the words, so a button or a value never squeezes the
+   * title into a column of syllables (German and Russian at 320 pt)
+   */
+  stackNarrow?: boolean;
+  /** the end goes under the text at any width (a wide control, e.g. a choice and a button) */
+  stackAlways?: boolean;
   /** top-aligned (a long note), not centred */
   alignTop?: boolean;
   disabled?: boolean;
@@ -71,6 +79,14 @@ export type ListRowProps = {
   accessibilityState?: AccessibilityState;
   testID?: string;
 };
+
+/** Narrower than this (in points), a wide end control takes its own line under the words */
+export const STACK_UNDER = 380;
+
+/** Whether a wrapping row puts its end control on a line of its own (German and Russian at 320 pt) */
+export function stacksUnder(windowWidth: number, row: { wrap?: boolean; stackNarrow?: boolean; hasEnd: boolean }): boolean {
+  return !!row.wrap && !!row.stackNarrow && row.hasEnd && windowWidth < STACK_UNDER;
+}
 
 export function ListRow({
   icon,
@@ -90,6 +106,8 @@ export function ListRow({
   size = "md",
   quiet,
   wrap,
+  stackNarrow,
+  stackAlways,
   alignTop,
   disabled,
   accessibilityRole,
@@ -99,6 +117,8 @@ export function ListRow({
   testID,
 }: ListRowProps) {
   const { palette } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
+  const stacked = (!!stackAlways && !!end) || stacksUnder(windowWidth, { wrap, stackNarrow, hasEnd: !!end });
   const large = size === "lg";
   const ink = danger ? palette.danger : (titleColor ?? (quiet ? palette.fg2 : palette.fg));
   const chevronIcon: IconName | undefined =
@@ -111,7 +131,7 @@ export function ListRow({
       </View>
     ) : null;
   const text = (
-    <View style={wrap ? { flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 } : { flex: 1, minWidth: 0, gap: 2 }}>
+    <View style={stacked ? { flex: 1, minWidth: 0, gap: 2 } : wrap ? { flexGrow: 1, flexShrink: 1, flexBasis: 160, gap: 2 } : { flex: 1, minWidth: 0, gap: 2 }}>
       <View style={titleEnd ? { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8, rowGap: 4 } : undefined}>
         <AText autoDir={autoDir} variant={large ? "bodyLarge" : "label"} weight={quiet ? "regular" : "medium"} color={ink} numberOfLines={titleLines}>
           {title}
@@ -129,9 +149,10 @@ export function ListRow({
     </View>
   );
   const style = {
-    flexDirection: "row" as const,
-    flexWrap: wrap ? ("wrap" as const) : undefined,
-    alignItems: alignTop ? ("flex-start" as const) : ("center" as const),
+    // stacked: two lines drawn as such (a wrapping row let the words shrink instead of breaking the line)
+    flexDirection: stacked ? ("column" as const) : ("row" as const),
+    flexWrap: wrap && !stacked ? ("wrap" as const) : undefined,
+    alignItems: stacked ? ("stretch" as const) : alignTop ? ("flex-start" as const) : ("center" as const),
     columnGap: 12,
     rowGap: 8,
     minHeight: large ? 56 : 52,
@@ -142,10 +163,24 @@ export function ListRow({
   const content = (
     <>
       {first ? null : <RowDivider />}
-      {start}
-      {text}
-      {end}
-      {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+      {stacked ? (
+        <>
+          <View style={{ flexDirection: "row", alignItems: alignTop ? "flex-start" : "center", columnGap: 12, alignSelf: "stretch" }}>
+            {start}
+            {text}
+            {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+          </View>
+          {/* under the words, lined up with them (past the 24 px icon slot and its 12 px gap) */}
+          <View style={{ alignSelf: "stretch", alignItems: "flex-start", paddingStart: start ? 36 : 0 }}>{end}</View>
+        </>
+      ) : (
+        <>
+          {start}
+          {text}
+          {end}
+          {chevronIcon ? <Icon name={chevronIcon} size="md" color={palette.iconMuted} /> : null}
+        </>
+      )}
     </>
   );
   if (!onPress) {

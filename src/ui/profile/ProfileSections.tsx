@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import type { ServerMember, User } from "@zrzur/sdk/solid";
 import { router } from "expo-router";
@@ -14,7 +15,7 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields, useSelfId } from "@/client/hooks";
 import { secureStorage } from "@/lib/secureStorage";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/kit/Text";
 import { Avatar } from "@/ui/Avatar";
@@ -24,15 +25,18 @@ import { Logo } from "@/ui/Logo";
 import type { FullProfile, ProfileConnection, ProfileGames } from "./data";
 import { type Mutual, interestsAt, linkDomain, linkName, mutualFor, safeProfileLinks, serviceUrl, visibleSections } from "./logic";
 import { Chip, ChipText, ProfileButton, Section, useInk } from "./parts";
+import { ProfileTournaments, useProfileTournaments } from "@/ui/tournaments/ProfileTournaments";
 import { BotAbout, BotCommands } from "./BotSections";
 import { CommunityCreations, ProfileWearing } from "./ProfileTiles";
 import { ProfileActivity, useActivities } from "./ProfileActivity";
+import { ProfileTeams, useProfileTeams } from "@/ui/teams/ProfileTeams";
 import { AchievementStrip, SteamGamesSheet, SteamTile } from "./SteamGames";
 import { ACHIEVEMENTS_SHOWN, serviceImage, splitBattleTag, steamProfileUrl } from "./steam";
 import { useFormScope } from "@/ui/kit/keyboard";
 import { IconButton } from "@/ui/kit/IconButton";
 import { copyToClipboard } from "@/ui/kit/share";
 import { openLayer, openProfile } from "./store";
+import { MAX_NOTE, loadNote, localNoteKey, saveNote, writeLocalNote } from "./noteSync";
 import { inputDirStyle, isolate, paragraphDirStyle } from "@/ui/kit/bidi";
 import { radius } from "@/theme/tokens";
 
@@ -199,7 +203,7 @@ function Bio({ content, first }: { content?: string; first: boolean }) {
   const [open, setOpen] = useState(false);
   const [long, setLong] = useState(false);
   if (!content) return null;
-  const line = 20 + (i18n.locale === "ar" ? 2 : 0);
+  const line = lineHeightFor(i18n.locale, 20, 13);
   return (
     <Section first={first} title={t`About me`}>
       <View testID="profile-bio">
@@ -252,7 +256,16 @@ function Links({ links, first }: { links: string[]; first: boolean }) {
   );
 }
 
-const SERVICE_NAMES: Record<string, string> = { twitch: "Twitch", github: "GitHub", battlenet: "Battle.net", steam: "Steam" };
+const SERVICE_NAMES: Record<string, string> = {
+  twitch: "Twitch",
+  github: "GitHub",
+  battlenet: "Battle.net",
+  steam: "Steam",
+  spotify: "Spotify",
+  xbox: "Xbox",
+  playstation: "PlayStation",
+  bluesky: "Bluesky",
+};
 
 /** A linked account as the profile sends it (web linkedServices ProfileConnection) */
 type Connection = ProfileConnection & { avatar_url?: string; real_name?: string; bio?: string };
@@ -425,17 +438,16 @@ function LiveMark() {
 }
 
 /**
- * A linked Twitch, GitHub or Battle.net account, built like the Games
+ * A linked Twitch, GitHub, Battle.net, Spotify, Xbox, PlayStation or Bluesky account, built like the Games
  * panel (web ProfileConnectionPanel): picture, name that opens the service,
  * facts ending in its source, View, then its rows.
  */
 function ServicePanel({ connection }: { connection: Connection }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const client = useClient();
   const ink = useInk();
   const [all, setAll] = useState(false);
   const [copied, setCopied] = useState(false);
-  const number = (n: number) => new Intl.NumberFormat(i18n.locale).format(n);
   const service = connection.service;
   const name = SERVICE_NAMES[service] ?? service;
   const url = serviceUrl(service, connection.profile_url);
@@ -451,7 +463,7 @@ function ServicePanel({ connection }: { connection: Connection }) {
       <Panel testID="profile-battlenet">
         <PanelHead
           leading={
-            <View style={{ width: 36, height: 36, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+            <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
               <Icon name="identification-badge" size="lg" color={ink.ink} />
             </View>
           }
@@ -481,8 +493,11 @@ function ServicePanel({ connection }: { connection: Connection }) {
 
   const facts =
     service === "github"
-      ? [connection.followers !== undefined ? t`${number(connection.followers)} followers` : "", connection.public_repos !== undefined ? t`${number(connection.public_repos)} repositories` : "", t`From GitHub`]
-      : [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`];
+      ? [connection.followers !== undefined ? t`${plural(connection.followers, { one: "# follower", other: "# followers" })}` : "", connection.public_repos !== undefined ? t`${plural(connection.public_repos, { one: "# repository", other: "# repositories" })}` : "", t`From GitHub`]
+      : service === "twitch"
+        ? [connection.kind === "partner" ? t`Partner` : connection.kind === "affiliate" ? t`Affiliate` : "", t`From Twitch`]
+        : // Spotify, Xbox, PlayStation, Bluesky: the name and where it is from (web ServiceHead)
+          [t`From ${name}`];
   const repos = connection.repos ?? [];
   const shown = all ? repos : repos.slice(0, FIRST_ROWS);
   return (
@@ -532,13 +547,13 @@ function ServicePanel({ connection }: { connection: Connection }) {
               key={r.id}
               mono
               leading={
-                <View style={{ width: 24, height: 24, borderRadius: radius.xs, alignItems: "center", justifyContent: "center", backgroundColor: ink.chipPressed }}>
+                <View style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}>
                   <Icon name="code" size="xs" color={ink.ink2} />
                 </View>
               }
               name={r.name}
               href={serviceUrl("github", r.url)}
-              end={[r.language, t`${number(r.stars)} stars`].filter(Boolean).join(" · ")}
+              end={[r.language, t`${plural(r.stars, { one: "# star", other: "# stars" })}`].filter(Boolean).join(" · ")}
             />
           ))}
         </View>
@@ -750,42 +765,76 @@ function Mutuals({ user, onLeave, first }: { user: User; onLeave: () => void; fi
   );
 }
 
-const MAX_NOTE = 256;
+/** Pause in typing before the note is saved, in ms (web ProfileNote) */
+const SAVE_AFTER_MS = 700;
 
-/** A note about someone for your eyes only, kept on this device */
+/**
+ * A note about someone for your eyes only, kept with the account so it is the
+ * same on every device (Zrzur 26.5, `noteSync`); on a server without notes it
+ * stays on this phone, as the line under the field then says.
+ */
 function Note({ userId, first }: { userId: string; first: boolean }) {
   const { t, i18n } = useLingui();
   const ink = useInk();
   const { palette } = useTheme();
+  const client = useClient();
   const selfId = useSelfId();
-  const key = `zrzur.note.${selfId ?? "me"}.${userId}`;
+  const key = localNoteKey(selfId, userId);
   const [value, setValue] = useState<{ key: string; text: string } | null>(null);
+  const [synced, setSynced] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [focused, setFocused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** what the account has, to skip saving the same text twice */
+  const saved = useRef("");
+  /** the text waiting to be saved, for the save on close */
+  const pending = useRef<{ userId: string; text: string } | null>(null);
   // the profile sheet's scroll view (KeyboardScrollView) brings the field above the keyboard
   const field = useRef<TextInputInstance | null>(null);
   const reveal = useFormScope()?.reveal;
   useEffect(() => {
     let alive = true;
-    secureStorage
-      .get(key)
-      .then((text) => alive && setValue({ key, text: text ?? "" }))
-      .catch(() => alive && setValue({ key, text: "" }));
+    void loadNote(client.api, secureStorage, selfId, userId).then((answer) => {
+      if (!alive) return;
+      saved.current = answer.note;
+      setSynced(answer.synced);
+      setFailed(false);
+      setValue({ key, text: answer.note });
+    });
     return () => {
       alive = false;
     };
-  }, [key]);
+  }, [client, selfId, userId, key]);
+  const flush = useCallback(async () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const next = pending.current;
+    pending.current = null;
+    if (!next || next.text.trim() === saved.current.trim()) return;
+    try {
+      saved.current = await saveNote(client.api, next.userId, next.text);
+      setFailed(false);
+    } catch {
+      setFailed(true);
+    }
+  }, [client]);
+  // closing the profile saves what was typed last
+  useEffect(() => () => void (pending.current ? flush() : undefined), [flush]);
   const write = (text: string) => {
     setValue({ key, text });
+    if (!synced) {
+      void writeLocalNote(secureStorage, key, text);
+      return;
+    }
+    pending.current = { userId, text };
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      void (text.trim() ? secureStorage.set(key, text) : secureStorage.remove(key)).catch(() => {});
-    }, 400);
+    timer.current = setTimeout(() => void flush(), SAVE_AFTER_MS);
   };
   const text = value?.key === key ? value.text : "";
   return (
     <Section first={first} title={t`Note`}>
       <TextInput
+        disableFullscreenUI
         ref={field}
         testID="profile-note"
         multiline
@@ -801,7 +850,10 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           setFocused(true);
           reveal?.(field);
         }}
-        onBlur={() => setFocused(false)}
+        onBlur={() => {
+          setFocused(false);
+          void flush();
+        }}
         style={{
           minHeight: 64,
           paddingVertical: 8,
@@ -818,8 +870,12 @@ function Note({ userId, first }: { userId: string; first: boolean }) {
           ...inputDirStyle(text),
         }}
       />
-      <AText variant="caption" color={ink.muted}>
-        {t`Only you can see this. It stays on this device.`}
+      <AText variant="caption" color={failed ? palette.danger : ink.muted} accessibilityRole={failed ? "alert" : undefined}>
+        {failed
+          ? t`The note could not be saved. Try again in a moment.`
+          : synced
+            ? t`Only you can see this. It is kept with your account, on all your devices.`
+            : t`Only you can see this. It stays on this device.`}
       </AText>
     </Section>
   );
@@ -871,6 +927,10 @@ export function ProfileBody({
   const { t } = useLingui();
   const ink = useInk();
   const activities = useActivities(user);
+  // proposal 0008: the teams they are in (people only; the server keeps to their privacy)
+  const teams = useProfileTeams(user.id, !user.bot && state === "ready");
+  // proposal 0006: trophies and tournaments played (the full profile, people only)
+  const tournaments = useProfileTournaments(user.id, !card && !user.bot && state === "ready");
   if (state === "loading") return <ProfileSkeleton />;
   const sections = visibleSections(profile?.sections);
   const interests = interestsAt(sections);
@@ -905,8 +965,10 @@ export function ProfileBody({
     else if (id === "wearing" && profile?.creator) parts.push({ key: id, draw: (first) => <ProfileWearing user={user} banner={profile.bannerURL} first={first} onLeave={onLeave} /> });
     else if (id === interests && profile && (profile.games || profile.connections.length)) parts.push({ key: "interests", draw: (first) => <Interests profile={profile} first={first} /> });
   }
+  if (tournaments) parts.push({ key: "tournaments", draw: (first) => <ProfileTournaments data={tournaments} first={first} /> });
   if (user.bot) parts.push({ key: "commands", draw: (first) => <BotCommands user={user} first={first} /> });
   if (member) parts.push({ key: "roles", draw: (first) => <Roles member={member} first={first} card={card} /> });
+  if (teams) parts.push({ key: "teams", draw: (first) => <ProfileTeams data={teams} first={first} onLeave={onLeave} /> });
   if (!self) parts.push({ key: "mutual", draw: (first) => <Mutuals user={user} onLeave={onLeave} first={first} /> });
   // the facts about the account: what a bot is and who made it, then since when they are here
   if (user.bot) parts.push({ key: "bot", draw: (first) => <BotAbout user={user} first={first} /> });

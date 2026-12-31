@@ -7,6 +7,7 @@ import { Pressable, View } from "react-native";
 import { SheetHeader } from "@/ui/kit/Layout";
 import { CheckBox } from "@/ui/kit/Checkbox";
 import { describeError } from "@/auth/errorText";
+import { showError } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { toggleIgnore, useIgnored } from "@/client/ignored";
 import { useFields } from "@/client/hooks";
@@ -58,6 +59,7 @@ function useMenuFacts(user: User, member: ServerMember | undefined, serverId: st
         kick: server.havePermission("KickMembers"),
         ban: server.havePermission("BanMembers"),
         identityOwn: server.havePermission("ChangeNickname") || server.havePermission("ChangeAvatar"),
+        identityOthers: server.havePermission("ManageNicknames") || server.havePermission("RemoveAvatars"),
         memberKnown: !!client.serverMembers.getByKey({ server: server.id, user: user.id }),
         timedOut: !!(m?.timeout && m.timeout.getTime() > Date.now()),
       });
@@ -90,7 +92,6 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
   const { u, mod } = useMenuFacts(user, member, serverId);
   const chat = useChatFacts(channelId, user.id);
   const client = useClient();
-  const [error, setError] = useState<string>();
   const ignored = useIgnored(user.id);
   if (!u) return null;
   const can = moderationActions({
@@ -101,10 +102,9 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
     perms: { assignRoles: !!mod?.assignRoles, timeout: !!mod?.timeout, kick: !!mod?.kick, ban: !!mod?.ban, memberKnown: !!mod?.memberKnown },
   });
   const run = (action: () => Promise<unknown>, close = false) => {
-    setError(undefined);
     action()
       .then(() => close && leaveLayer())
-      .catch((err) => setError(describeError(err)));
+      .catch(showError);
   };
   const openDm = () =>
     run(async () => {
@@ -134,6 +134,8 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
 
   const identity = [];
   if (member && u.self && !fromProfile && mod?.identityOwn) identity.push({ key: "identity", icon: "user-edit", label: t`Edit your identity`, onPress: go("identity") });
+  // web canEditIdentity: someone below you, with Manage nicknames or Remove avatars
+  if (member && !u.self && mod?.inferior && mod.identityOthers) identity.push({ key: "identity", icon: "user-edit", label: t`Edit identity`, onPress: go("identity") });
   if (can.roles) identity.push({ key: "roles", icon: "identification-badge", label: t`Edit roles`, onPress: go("roles") });
   groups.push({ key: "identity", rows: identity });
 
@@ -247,7 +249,6 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
             ))}
           </View>
         ))}
-      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
     </View>
   );
 }

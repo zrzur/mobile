@@ -1,0 +1,10 @@
+# built from the Rust core by `npm run ubrn:android` / `ubrn:ios`: never committed
+android/src/main/jniLibs/
+android/build/
+android/.cxx/
+ios/build/
+build/
+*.a
+*.so
+*.xcframework/
+rust_modules/

@@ -464,10 +464,9 @@ export function EventEditor({ serverId, event: existing, onClose }: { serverId: 
                       style={({ pressed }) => ({ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 10, borderTopWidth: i ? 1 : 0, borderTopColor: palette.divider, backgroundColor: pressed ? palette.navSelected : "transparent" })}
                     >
                       <Icon name={kind === "Voice" ? "speaker-high" : "hash"} size="menu" color={palette.iconNeutral} />
-                      <AText autoDir variant="bodyLarge" color={palette.fg} numberOfLines={1} style={{ flex: 1 }}>
+                      <AText autoDir variant="bodyLarge" weight={chosenChannel === c.id ? "semibold" : "regular"} color={chosenChannel === c.id ? palette.accentText : palette.fg} numberOfLines={1} style={{ flex: 1 }}>
                         {c.name}
                       </AText>
-                      {chosenChannel === c.id ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
                     </Pressable>
                   ))}
                 </RowGroup>

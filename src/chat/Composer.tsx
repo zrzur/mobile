@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import type { Channel, Message } from "@zrzur/sdk/solid";
 import * as Clipboard from "expo-clipboard";
@@ -17,7 +18,7 @@ import { useClient, useLiveStatus } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { explainPermission, permissionOutcome } from "@/lib/permissions";
 import { useSolid } from "@/sdk/bridge";
-import { fontFamily } from "@/theme/fonts";
+import { fontFamily, lineHeightFor } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
 import { Avatar } from "@/ui/Avatar";
 import { EmojiPicker, entryText, type EmojiEntry } from "@/ui/emoji/EmojiPicker";
@@ -49,6 +50,11 @@ import { writeLongMessageFile } from "./longMessage/file";
 import { canBecomeFile, type LongMessageRules, messageLength, pastedLongText } from "./longMessage/longMessage";
 import type { OutboxFile } from "./outbox/rules";
 import { sendMessage as queueMessage } from "./outbox/store";
+import { canSchedule, forChannel } from "./scheduled/model";
+import { ScheduledListSheet } from "./scheduled/ScheduledListSheet";
+import { ScheduleSheet } from "./scheduled/ScheduleSheet";
+import { takeSilentPrefix } from "./scheduled/silent";
+import { loadScheduledOnce, useScheduled } from "./scheduled/store";
 import { digitalTime, splitDuration, useSlowmode } from "./slowmode";
 import { type Suggestion, Suggestions, suggestionsFor } from "./Suggestions";
 import type { ChatPin } from "./keyboardPin";
@@ -153,6 +159,8 @@ export type ComposerTools = {
   insertText: (text: string) => void;
   /** Send a message right away (e.g. a picked GIF) */
   sendNow: (content: string) => Promise<void>;
+  /** Send a sticker (yours, or one of the channel's server) as its own message, with the reply (Zrzur 26.5) */
+  sendSticker: (stickerId: string) => Promise<void>;
   /** Send a file with the text in the box and the reply (e.g. a voice note), as the web does */
   sendFile: (file: PickedFile) => void;
   /** Close the "+" panel */
@@ -413,7 +421,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     </View>
                   )}
                   {video ? (
-                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.full, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
+                    <View style={{ position: "absolute", width: 34, height: 34, borderRadius: radius.sm, backgroundColor: palette.overlayScrim, alignItems: "center", justifyContent: "center" }}>
                       <Icon name="play" size="sm" color={palette.onOverlay} />
                     </View>
                   ) : null}
@@ -431,7 +439,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                         icon={f.spoiler ? "eye" : "eye-slash"}
                         size="sm"
                         tone="overlay"
-                        shape="round"
+                       
                         box={28}
                         active={!!f.spoiler}
                         label={f.spoiler ? t`Remove spoiler` : t`Mark as spoiler`}
@@ -440,7 +448,7 @@ function FileStrip({ files, max, onRemove, onSpoiler, onAdd }: { files: DraftFil
                     </View>
                   ) : null}
                   <View style={{ position: "absolute", top: 0, end: 0 }}>
-                    <IconButton testID={`composer-file-remove-${i}`} icon="x" size="sm" tone="overlay" shape="round" box={28} label={t`Remove ${f.name}`} onPress={() => onRemove(f.id)} />
+                    <IconButton testID={`composer-file-remove-${i}`} icon="x" size="sm" tone="overlay" box={28} label={t`Remove ${f.name}`} onPress={() => onRemove(f.id)} />
                   </View>
                 </View>
                 <AText autoDir variant="small" weight="semibold" color={palette.fg} numberOfLines={1} style={{ paddingHorizontal: 2 }}>
@@ -536,6 +544,7 @@ export function Composer({
   onTools,
   onEditLast,
   pin,
+  onToast,
 }: {
   channel: Channel;
   placeholder: string;
@@ -554,6 +563,8 @@ export function Composer({
   onEditLast?: () => void;
   /** the chat list's pin (chat/keyboardPin): it follows the space under the box frame by frame */
   pin?: ChatPin;
+  /** a short note over the chat (e.g. "Message scheduled for…") */
+  onToast?: (text: string) => void;
 }) {
   const { t, i18n } = useLingui();
   const { palette } = useTheme();
@@ -592,6 +603,15 @@ export function Composer({
   const [emoji, setEmoji] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // "Send silently": for the next message only (web draft.silent); `@silent` at the start does the same
+  const [silent, setSilent] = useState(false);
+  // "Schedule message": the sheet over the box, with the text it schedules
+  const [scheduling, setScheduling] = useState<{ content: string; replies?: { id: string; mention: boolean }[] } | null>(null);
+  const [scheduledOpen, setScheduledOpen] = useState(false);
+  const scheduled = useScheduled();
+  const scheduledHere = forChannel(scheduled.list, channel.id);
+  const scheduledFailed = scheduledHere.filter((m) => m.state === "Failed").length;
+  useEffect(() => loadScheduledOnce(client), [client]);
   const [selection, setSelection] = useState({ start: text.length, end: text.length });
   const [command, setCommand] = useState<ApplicationCommand | null>(null);
   // what was typed after a command's name (`/play game:chess`): its form starts with it
@@ -614,6 +634,7 @@ export function Composer({
     timeoutUntil: c.server?.member?.timeout?.getTime() ?? 0,
     thread: c.type === "TextChannel" && !c.isThread && !c.isVoice && startAccess(c) === "allowed",
     nsfw: c.mature,
+    schedule: canSchedule(c, !!client.user?.bot),
     // a DM with a bot: its commands one tap away in the row (web: composer-commands, features.bot_dms)
     botDm: c.type === "DirectMessage" && !!c.recipient?.bot && (client.configuration?.features as { bot_dms?: boolean } | undefined)?.bot_dms === true,
     shape: { id: c.id, type: c.type, serverId: c.serverId || undefined, parentId: c.parentId, recipient: c.recipient ? { id: c.recipient.id, bot: c.recipient.bot } : undefined },
@@ -911,7 +932,10 @@ export function Composer({
         setError(t`"${file.name}" is ${fileSize}. You can send files up to ${maxSizeFormatted}. Make it smaller or share a link to it instead.`);
       } else {
         const rejectedFiles = tooLarge;
-        setError(t`${rejectedFiles.length} files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`);
+        setError(t`${plural(rejectedFiles.length, {
+            one: `# file is larger than ${maxSizeFormatted} and was not added. Make it smaller or share a link to it instead.`,
+            other: `# files are larger than ${maxSizeFormatted} and were not added. Make them smaller or share links to them instead.`,
+          })}`);
       }
     } else setError(null);
     setFiles((list) => [...list, ...ok.filter((x) => !list.some((y) => y.uri === x.uri)).map((f) => ({ ...f, id: `${f.uri}#${Math.random().toString(36).slice(2)}` }))]);
@@ -1091,6 +1115,10 @@ export function Composer({
     const all: OutboxFile[] = [...files, ...extra].slice(0, maxFiles).map((f) => ({ uri: f.uri, name: f.name, type: f.type, size: f.size, spoiler: (f as DraftFile).spoiler }));
     const content = own || wire(text).trim();
     const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
+    // `@silent` at the start (taken off) or "Send silently": no push or desktop notification
+    const prefix = takeSilentPrefix(content);
+    const quiet = silent || prefix.silent;
+    setSilent(false);
     // the box empties at once; the message shows in the chat as "Sending…"
     setText("");
     setDraft(channel.id, "");
@@ -1099,7 +1127,7 @@ export function Composer({
     onClearMode();
     onSent();
     haptics.light();
-    void queueMessage(client, channel, { content, replies, files: all }, status === "connected");
+    void queueMessage(client, channel, { content: prefix.content, replies, files: all, silent: quiet }, status === "connected");
   }
 
   function onChangeText(value: string) {
@@ -1205,6 +1233,19 @@ export function Composer({
       onSent();
       await queueMessage(client, channel, { content }, status === "connected");
     },
+    sendSticker: async (stickerId) => {
+      // like the web's sendSticker: the reply goes with it, the text in the box stays
+      const replies = mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined;
+      onClearMode();
+      onSent();
+      haptics.light();
+      try {
+        await channel.sendMessage({ sticker: stickerId, ...(replies ? { replies } : {}) });
+      } catch (err) {
+        haptics.error();
+        setError(describeError(err));
+      }
+    },
     sendFile: (file) => void send([file]),
     closePanel: () => closePanel(),
     holdSpace,
@@ -1261,6 +1302,19 @@ export function Composer({
         return startThread(channel.id);
       case "commands":
         return openCommands();
+      case "silent":
+        haptics.selection();
+        return setSilent((on) => !on);
+      case "schedule": {
+        const content = wire(text).trim();
+        if (!content) {
+          haptics.error();
+          return setError(t`Write a message first.`);
+        }
+        closePanel();
+        setError(null);
+        return setScheduling({ content, replies: mode?.kind === "reply" ? [{ id: mode.message.id, mention: mode.mention }] : undefined });
+      }
       default:
         return actions?.find((a) => a.id === id)?.onPress(tools);
     }
@@ -1277,6 +1331,13 @@ export function Composer({
       : []),
     ...(actions ?? []).map((a) => ({ id: a.id, icon: a.icon, label: a.label })),
     ...(rules?.thread ? [{ id: "thread", icon: "chats-circle" as IconName, label: t`New thread` }] : []),
+    // scheduling and silent sending: text messages where one may write (web canSchedule)
+    ...(rules?.schedule && !editing
+      ? [
+          { id: "schedule", icon: "clock" as IconName, label: t`Schedule message` },
+          { id: "silent", icon: (silent ? "bell" : "bell-slash") as IconName, label: silent ? t`Send with notifications` : t`Send silently` },
+        ]
+      : []),
     { id: "commands", icon: "lightning", label: t`Commands` },
   ];
 
@@ -1284,6 +1345,8 @@ export function Composer({
   const crowded = files.length > 0 || mode?.kind === "reply";
   const visible = window.height - insets.top - (keyboardHeight || (adding ? panelH + bottomInset : 0));
   const maxInput = Math.max(44, Math.floor(visible * (crowded ? 0.2 : 0.4)) - 16);
+  /** one line of the draft: 20 px, Arabic 28 (its marks below the line need the room) */
+  const inputLine = lineHeightFor(i18n.locale, 20, 16);
   const sendOn = ready;
   // nothing typed or attached: the microphone beside the emoji instead of Send (web draftEmpty),
   // on phones too (owner, 2026-12-01: recording sits with the box's other icons); Send comes back
@@ -1388,6 +1451,7 @@ export function Composer({
               testID="composer-paste-image"
               accessibilityRole="button"
               onPress={() => void pasteImage()}
+              hitSlop={{ top: 4, bottom: 4 }}
               style={({ pressed }) => ({ minHeight: 36, paddingHorizontal: 12, borderRadius: radius.full, flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: pressed ? palette.navSelected : palette.tonal })}
             >
               <Icon name="image" size="md" color={palette.fg} />
@@ -1414,6 +1478,19 @@ export function Composer({
             ) : null}
           </NoteBox>
         ) : null}
+        {silent && !editing ? (
+          <Pressable
+            testID="composer-silent-on"
+            accessibilityRole="button"
+            accessibilityLabel={t`The next message is sent silently. Tap to send it with notifications.`}
+            onPress={() => setSilent(false)}
+            style={{ flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start" }}
+          >
+            <Icon name="bell-slash" size="sm" color={palette.muted} />
+            <AText variant="small" color={palette.muted}>{t`Sends silently`}</AText>
+            <Icon name="x" size="xs" color={palette.muted} />
+          </Pressable>
+        ) : null}
         {slashNote || error ? (
           <AText variant="small" color={error ? palette.danger : palette.muted} numberOfLines={3} accessibilityLiveRegion="polite">
             {error ?? slashNote}
@@ -1432,8 +1509,8 @@ export function Composer({
               paddingHorizontal: 5,
               borderRadius: radius.card,
               borderWidth: 1,
-              borderColor: focused ? palette.accent : palette.borderSoft,
-              backgroundColor: palette.field,
+              borderColor: focused ? palette.accent : palette.dockBorder,
+              backgroundColor: palette.barFill,
               flexDirection: "row",
               alignItems: "flex-end",
               gap: 2,
@@ -1482,6 +1559,7 @@ export function Composer({
                   <View style={{ width: 8 }} />
                 )}
                 <TextInput
+                  disableFullscreenUI
                   ref={input}
                   testID="composer-input"
                   value={text}
@@ -1511,11 +1589,13 @@ export function Composer({
                     flex: 1,
                     maxHeight: maxInput,
                     minHeight: 44,
-                    paddingTop: 12,
-                    paddingBottom: 12,
+                    // Arabic takes its taller line (the placeholder sat high in a 20 px line); the
+                    // padding gives back the difference, so one line is still 44 px
+                    paddingTop: (44 - inputLine) / 2,
+                    paddingBottom: (44 - inputLine) / 2,
                     paddingHorizontal: 4,
                     fontSize: 16,
-                    lineHeight: 20,
+                    lineHeight: inputLine,
                     color: palette.fg,
                     fontFamily: fontFamily(i18n.locale),
                     // the draft takes its own direction, like dir="auto" on the web (Arabic starts on the right)
@@ -1534,6 +1614,30 @@ export function Composer({
                       openCommands();
                     }}
                   />
+                ) : null}
+                {scheduledHere.length && !editing ? (
+                  <View>
+                    <IconButton
+                      testID="composer-scheduled"
+                      icon="clock"
+                      size="xl"
+                      color={scheduledFailed ? palette.danger : undefined}
+                      label={
+                        scheduledFailed
+                          ? t`${plural(scheduledFailed, { one: "# scheduled message could not be sent", other: "# scheduled messages could not be sent" })}`
+                          : t`${plural(scheduledHere.length, { one: "# scheduled message", other: "# scheduled messages" })}`
+                      }
+                      onPress={() => {
+                        haptics.selection();
+                        setScheduledOpen(true);
+                      }}
+                    />
+                    <View pointerEvents="none" style={{ position: "absolute", top: 4, end: 2, minWidth: 16, height: 16, paddingHorizontal: 4, borderRadius: radius.full, backgroundColor: scheduledFailed ? palette.dangerFill : palette.accent, alignItems: "center", justifyContent: "center" }}>
+                      <AText variant="micro" weight="bold" color={palette.onAccent}>
+                        {String(scheduledHere.length)}
+                      </AText>
+                    </View>
+                  </View>
                 ) : null}
                 <IconButton
                   testID="composer-emoji"
@@ -1580,6 +1684,24 @@ export function Composer({
           </ScrollView>
         ) : null}
       </Animated.View>
+      {scheduling ? (
+        <ScheduleSheet
+          channel={channel}
+          content={takeSilentPrefix(scheduling.content).content.trim()}
+          replies={scheduling.replies}
+          silent={silent || takeSilentPrefix(scheduling.content).silent}
+          onScheduled={(note) => {
+            // scheduled: the box empties, as after sending (web onScheduled)
+            setText("");
+            setDraft(channel.id, "");
+            setSilent(false);
+            onClearMode();
+            onToast?.(note);
+          }}
+          onClose={() => setScheduling(null)}
+        />
+      ) : null}
+      {scheduledOpen ? <ScheduledListSheet channel={channel} onToast={(note) => onToast?.(note)} onClose={() => setScheduledOpen(false)} /> : null}
       <EmojiPicker
         visible={emoji}
         onClose={() => {

@@ -9,7 +9,6 @@ import { foldSearch } from "@/ui/app/ConversationList";
 import { RowGroup, SearchField } from "@/ui/app/parts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { AText } from "@/ui/kit/Text";
-import { Icon } from "@/ui/Icon";
 
 import { ControlRow, SettingsPage, SettingsSection } from "../parts";
 import { PickerSheet } from "@/ui/kit/Select";
@@ -150,7 +149,7 @@ export function LanguagePage() {
                           aria-checked={on}
                           disabled={!!busy}
                           onPress={() => choose(locale)}
-                          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 8, borderRadius: radius.md, backgroundColor: pressed || on ? palette.navSelected : "transparent" })}
+                          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingHorizontal: 8, borderRadius: radius.md, borderWidth: 1, borderColor: on ? palette.accent : "transparent", backgroundColor: pressed || on ? palette.navSelected : "transparent" })}
                         >
                           {badge(locale)}
                           <View style={{ flex: 1 }}>
@@ -163,7 +162,8 @@ export function LanguagePage() {
                               </AText>
                             ) : null}
                           </View>
-                          {busy === locale ? <ActivityIndicator size="small" color={palette.muted} /> : on ? <Icon name="check-circle" size="menu" color={palette.accentText} /> : null}
+                          {/* the one in use: its accent border, no check mark (design rules) */}
+                          {busy === locale ? <ActivityIndicator size="small" color={palette.muted} /> : null}
                         </Pressable>
                       );
                     })}

@@ -107,7 +107,6 @@ export function Button({
         justifyContent: "center",
         alignSelf: fill ? "stretch" : "auto",
         ...(grow ? { flex: 1, minWidth: 0 } : null),
-        opacity: disabled ? 0.5 : 1,
       }}
     >
       {({ pressed }) => (
@@ -124,6 +123,8 @@ export function Button({
               alignItems: "center",
               justifyContent: "center",
               gap: 8,
+              // here, not on PressScale: its press animation sets the outer opacity (1) over any given there
+              opacity: disabled ? 0.5 : 1,
             }}
           >
             {status === "submitting" ? (

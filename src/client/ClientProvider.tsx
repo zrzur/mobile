@@ -8,13 +8,16 @@ import type { Session } from "@/auth/session";
 import { type Emitter, useSdkEvent, useSolid } from "@/sdk/bridge";
 // before any message is built: keeps the API's system objects (call `missed`)
 import "@/sdk/rawSystem";
-import { callStore } from "@/voice/call";
+import { call, callStore } from "@/voice/call";
 
 import { cachedConfig, saveConfig } from "./configCache";
 import { attachIgnored, forgetIgnored } from "./ignored";
 import { attachStartSnapshot } from "./startSnapshot";
 import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground, networkCameBack } from "./connection";
 import { attachActivities } from "@/ui/profile/activity";
+import { attachServerTags } from "@/ui/tags/serverTags";
+import { attachTeams } from "@/ui/teams/store";
+import { attachRoomLive } from "@/voice/roomLive";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
 
@@ -48,9 +51,15 @@ function newClient(session: Session): Client {
   client.useExistingSession({ _id: session.id, token: session.token, user_id: session.userId });
   // current activities come only in raw gateway events: listen before the first Ready
   attachActivities(client);
+  // the team tag beside names (shown_team) and the team events, proposal 0008
+  attachTeams(client);
   // the people this account ignores: none of the last account's, read on every Ready
   forgetIgnored();
   attachIgnored(client);
+  // the server tag each person wears: the SDK drops `server_tag`, so it is read on the way in
+  attachServerTags(client);
+  // room status lines, call reactions and who watches: the SDK drops them
+  attachRoomLive(client);
   // last start's servers, channels and people, drawn before the live Ready (startSnapshot.ts)
   attachStartSnapshot(client, session.userId);
   return client;
@@ -167,7 +176,10 @@ export function ClientProvider({ session, children }: { session: Session; childr
       const back = networkCameBack(wasOnline, state);
       wasOnline = state.isConnected !== false && state.isInternetReachable !== false;
       // in the background only for a call going on there (it needs its events)
-      if (!back || (AppState.currentState !== "active" && mayCloseInBackground(callStore.get().status))) return;
+      if (!back) return;
+      // a call waiting to rejoin tries now instead of after its delay
+      call.networkBack();
+      if (AppState.currentState !== "active" && mayCloseInBackground(callStore.get().status)) return;
       if (!client.configured()) {
         attempt.current = 0;
         retryConfig();

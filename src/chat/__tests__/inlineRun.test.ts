@@ -3,22 +3,25 @@ import { createElement, Fragment } from "react";
 import { glueEnd, isolate, lineDescent, lineFor, middleDrop, NBSP } from "../inlineRun";
 
 describe("inline pieces in a line of text", () => {
-  it("Arabic lines are 2 px taller", () => {
-    expect(lineFor("en", 24)).toBe(24);
-    expect(lineFor("ar", 24)).toBe(26);
+  it("Arabic lines hold the font's deep marks", () => {
+    expect(lineFor("en", 24, 16)).toBe(24);
+    // 16 x 1.72 = 27.52 -> 28, more than 24 + 2
+    expect(lineFor("ar", 24, 16)).toBe(28);
+    // a loose step already tall enough keeps its 2 px
+    expect(lineFor("ar", 40, 16)).toBe(42);
   });
 
   it("a one-line pill moves down to the line's bottom (16 px text, line 24)", () => {
     // Latin: 12 + (0.275 - 1.025) * 8 = 6
     expect(lineDescent("en", 16, 24)).toBe(6);
-    // Arabic font, line 26: 13 + (0.415 - 1.085) * 8 = 7.64 -> 7.5
-    expect(lineDescent("ar", 16, 24)).toBe(7.5);
+    // Arabic font, line 28: 14 + (0.415 - 1.085) * 8 = 8.64 -> 8.5
+    expect(lineDescent("ar", 16, 24)).toBe(8.5);
     expect(lineDescent("de", 16, 24)).toBe(6);
   });
 
   it("a pill moved down stays inside its line", () => {
     for (const locale of ["en", "ar"]) {
-      const l = lineFor(locale, 24);
+      const l = lineFor(locale, 24, 16);
       const drop = lineDescent(locale, 16, 24);
       expect(drop).toBeGreaterThan(0);
       expect(drop).toBeLessThan(l / 2);

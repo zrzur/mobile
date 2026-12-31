@@ -12,7 +12,9 @@ import { RowGroup } from "@/ui/app/parts";
 import { useMfaTicket } from "../MfaFlow";
 import { ControlRow, InlineError, SettingsPage, SmallButton } from "../parts";
 import { type DataExportInfo, DATA_EXPORT_PATH, canRequest, contactOf, waitParts } from "./mydata-logic";
-import { OutlinedButton, Pill, Toast, useLoad, useToast } from "./profile-parts";
+import { showToast } from "@/ui/kit/toast";
+
+import { OutlinedButton, Pill, useLoad } from "./profile-parts";
 
 const FILE_NAME = "zrzur-data.zip";
 
@@ -48,7 +50,6 @@ export function MyDataPage() {
   const { t, i18n } = useLingui();
   const client = useClient();
   const mfa = useMfaTicket();
-  const [toast, showToast] = useToast();
   const fetchInfo = useCallback(() => client.api.raw<DataExportInfo>("get", DATA_EXPORT_PATH), [client]);
   const loaded = useLoad(fetchInfo);
   const info = loaded.data ?? null;
@@ -99,7 +100,7 @@ export function MyDataPage() {
     try {
       await saveCopy(client);
     } catch {
-      showToast(t`We couldn't download your copy. Please try again.`);
+      showToast(t`We couldn't download your copy. Please try again.`, "error");
     } finally {
       setDownloading(false);
     }
@@ -121,7 +122,7 @@ export function MyDataPage() {
     : "";
 
   return (
-    <SettingsPage title={t`My data`} testID="settings-my-data" footer={<Toast text={toast} testID="my-data-toast" />}>
+    <SettingsPage title={t`My data`} testID="settings-my-data">
       {/* the page's own title says "My data" (web: a section without a heading) */}
       <View style={{ gap: 8 }}>
         <RowGroup>

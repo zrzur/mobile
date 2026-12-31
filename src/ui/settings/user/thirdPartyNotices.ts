@@ -31,10 +31,12 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "@shopify/flash-list", license: "MIT" },
   { name: "@solid-primitives/map", license: "MIT" },
   { name: "@solid-primitives/set", license: "MIT" },
+  { name: "@ubjs/core", license: "MPL-2.0" },
   { name: "@zrzur/sdk", license: "MIT" },
   { name: "expo", license: "MIT" },
   { name: "expo-asset", license: "MIT" },
   { name: "expo-audio", license: "MIT" },
+  { name: "expo-camera", license: "MIT" },
   { name: "expo-clipboard", license: "MIT" },
   { name: "expo-constants", license: "MIT" },
   { name: "expo-crypto", license: "MIT" },
@@ -45,6 +47,7 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "expo-font", license: "MIT" },
   { name: "expo-glass-effect", license: "MIT" },
   { name: "expo-haptics", license: "MIT" },
+  { name: "expo-iap", license: "MIT" },
   { name: "expo-image", license: "MIT" },
   { name: "expo-image-picker", license: "MIT" },
   { name: "expo-linking", license: "MIT" },
@@ -79,7 +82,10 @@ export const PACKAGE_LICENSES: readonly { name: string; license: string }[] = [
   { name: "react-native-webview", license: "MIT" },
   { name: "react-native-worklets", license: "MIT" },
   { name: "solid-js", license: "MIT" },
+  { name: "sonner-native", license: "MIT" },
   { name: "tailwindcss", license: "MIT" },
+  { name: "uniffi-bindgen-react-native", license: "MPL-2.0" },
+  { name: "zrzur-core", license: "AGPL-3.0-only" },
 ];
 
 /**

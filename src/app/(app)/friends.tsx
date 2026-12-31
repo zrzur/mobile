@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { FlashList } from "@shopify/flash-list";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
 import type { User } from "@zrzur/sdk/solid";
 import { router, useLocalSearchParams } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { SvgXml } from "react-native-svg";
@@ -12,8 +12,13 @@ import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useSolid } from "@/sdk/bridge";
 import { useTheme } from "@/theme/ThemeProvider";
+import { showError } from "@/ui/kit/toast";
 import { usePullRefresh } from "@/ui/kit/PullRefresh";
-import { CountBadge, ScreenHeader, SearchField, ToolButton } from "@/ui/app/parts";
+import { CountBadge, ScreenHeader, SearchField } from "@/ui/app/parts";
+import { PhoneTabs } from "@/ui/app/PhoneTabs";
+import { useWide } from "@/ui/app/useWide";
+import { YouSheet } from "@/ui/app/YouSheet";
+import { useScrollToTop } from "@/ui/kit/scrollToTop";
 import { Sheet } from "@/ui/kit/Sheet";
 import { TextField } from "@/ui/auth/parts";
 import { AText } from "@/ui/kit/Text";
@@ -33,9 +38,13 @@ import { nameFontStyle } from "@/ui/settings/user/profile-look";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { customStatusEmoji, StatusText } from "@/ui/profile/StatusText";
 import { radius } from "@/theme/tokens";
+import { useSpamFriendsKey } from "@/ui/shield/store";
 
 type Kind = "friend" | "incoming" | "outgoing" | "blocked";
-type Row = { type: "heading"; key: string; title: string; count: number; first: boolean } | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean };
+type Row =
+  | { type: "heading"; key: string; title: string; count: number; first: boolean }
+  | { type: "person"; key: string; id: string; kind: Kind; first: boolean; last: boolean }
+  | { type: "spam"; key: string; count: number; open: boolean };
 
 /**
  * One person with the actions of their kind (web Friends Person, phone): a
@@ -46,6 +55,7 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
   const { t } = useLingui();
   const { palette } = useTheme();
   const [down, setDown] = useState(false);
+  const [busy, setBusy] = useState(false);
   const f = useFields(user, (u) => ({
     name: u.displayName,
     avatar: u.animatedAvatarURL,
@@ -72,7 +82,14 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
     const dm = await user.openDM();
     router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
   };
-  const run = (action: () => Promise<unknown>) => void action().catch(() => {});
+  // one answer at a time: a double tap sends nothing twice; a failure says why
+  const run = (action: () => Promise<unknown>) => {
+    if (busy) return;
+    setBusy(true);
+    void action()
+      .catch(showError)
+      .finally(() => setBusy(false));
+  };
   // a picked name colour only where it reads on the group
   const nameColour = f.colour && HEX.test(f.colour) && HEX.test(palette.field) && contrast(f.colour, palette.field) >= 4.5 ? f.colour : palette.fg;
   return (
@@ -116,16 +133,16 @@ const Person = memo(function Person({ user, kind, first, last }: { user: User; k
         </View>
       </Pressable>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {kind === "friend" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => void message().catch(() => {})} /> : null}
+        {kind === "friend" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-message" icon="chat-circle" label={t`Message`} onPress={() => run(message)} disabled={busy} /> : null}
         {kind === "incoming" ? (
           <>
-            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} onPress={() => run(() => user.addFriend())} />
-            <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} onPress={() => run(() => user.removeFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-accept" icon="check" label={t`Accept`} disabled={busy} onPress={() => run(() => user.addFriend())} />
+            <IconButton size="menu" color={palette.iconNeutral} testID="friend-ignore" icon="x" label={t`Ignore`} disabled={busy} onPress={() => run(() => user.removeFriend())} />
           </>
         ) : null}
-        {kind === "outgoing" ? <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} onPress={() => run(() => user.removeFriend())} /> : null}
-        {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} onPress={() => run(() => user.unblockUser())} /> : null}
-        <IconButton shape="round" size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
+        {kind === "outgoing" ? <IconButton size="menu" color={palette.iconNeutral} testID="friend-cancel" icon="x" label={t`Cancel request`} disabled={busy} onPress={() => run(() => user.removeFriend())} /> : null}
+        {kind === "blocked" ? <Button testID="friend-unblock" size="sm" variant="tonal" label={t`Unblock`} disabled={busy} onPress={() => run(() => user.unblockUser())} /> : null}
+        <IconButton size="menu" color={palette.iconNeutral} testID="friend-more" icon="dots-three-vertical" label={t`More`} onPress={() => openUserMenu(user.id)} />
       </View>
     </View>
   );
@@ -196,8 +213,10 @@ function AddFriendSheet({ visible, onClose }: { visible: boolean; onClose: () =>
 /** Calm empty state (kit EmptyState): the mood, one line of context, one action */
 function Empty({ mood, title, description, action, onAction }: { mood: Mood; title: string; description?: string; action?: string; onAction?: () => void }) {
   const { palette } = useTheme();
+  const wide = useWide();
   return (
-    <View style={{ flexGrow: 1, justifyContent: "center" }}>
+    // a phone on its side is short: the note scrolls and its button ends above the floating tab bar
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingBottom: wide ? 0 : 72 }}>
       <EmptyState
         testID="friends-empty"
         art={
@@ -209,7 +228,7 @@ function Empty({ mood, title, description, action, onAction }: { mood: Mood; tit
         text={description}
         action={action && onAction ? <Button testID="friends-empty-action" size="sm" variant="tonal" label={action} onPress={onAction} /> : undefined}
       />
-    </View>
+    </ScrollView>
   );
 }
 
@@ -224,6 +243,11 @@ export default function Friends() {
   const [query, setQuery] = useState("");
   const [adding, setAdding] = useState(add === "1");
   const [linkError, setLinkError] = useState(false);
+  // a phone: Friends is a tab (its bar stays, no back arrow); a tablet opens it in the page pane
+  const wide = useWide();
+  const [you, setYou] = useState(false);
+  const list = useRef<FlashListRef<Row>>(null);
+  useScrollToTop("friends", list);
 
   // `/friends?profile=<id>`, the link of a friend-request notification
   useEffect(() => {
@@ -246,9 +270,18 @@ export default function Friends() {
       [client],
     ),
   );
-  const people = useMemo(() => JSON.parse(snapshot) as FriendPerson[], [snapshot]);
+  const everyone = useMemo(() => JSON.parse(snapshot) as FriendPerson[], [snapshot]);
+  // friend requests in the Spam folder (proposal 0026): shown on request, never counted
+  const spamKey = useSpamFriendsKey();
+  const [showSpam, setShowSpam] = useState(false);
+  const [people, spamPeople] = useMemo(() => {
+    const spam = new Set(spamKey ? spamKey.split(",") : []);
+    const isSpam = (p: FriendPerson) => p.relationship === "Incoming" && spam.has(p.id);
+    return [everyone.filter((p) => !isSpam(p)), everyone.filter(isSpam)];
+  }, [everyone, spamKey]);
   const pending = people.filter((p) => p.relationship === "Incoming").length;
   const groups = friendGroups(people, tab, query);
+  const spamIds = friendGroups(spamPeople, "pending", query).find((g) => g.kind === "incoming")?.ids ?? [];
   const titles: Record<Kind, string> = {
     friend: tab === "online" ? t`Online` : t`All friends`,
     incoming: t`Incoming`,
@@ -260,6 +293,11 @@ export default function Friends() {
     if (!g.ids.length) continue;
     rows.push({ type: "heading", key: `h:${g.kind}`, title: titles[g.kind], count: g.ids.length, first: rows.length === 0 });
     g.ids.forEach((id, i) => rows.push({ type: "person", key: `${g.kind}:${id}`, id, kind: g.kind, first: i === 0, last: i === g.ids.length - 1 }));
+  }
+  if (tab === "pending" && spamIds.length) {
+    rows.push({ type: "spam", key: "spam", count: spamIds.length, open: showSpam });
+    if (showSpam)
+      spamIds.forEach((id, i) => rows.push({ type: "person", key: `spam:${id}`, id, kind: "incoming", first: i === 0, last: i === spamIds.length - 1 }));
   }
   // pull to refresh: the people listed here again (names, pictures, status)
   const pull = usePullRefresh(async () => {
@@ -288,12 +326,23 @@ export default function Friends() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
-      <ScreenHeader back>
-        <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
-          {t`Friends`}
-        </AText>
-        <ToolButton icon="user-plus" label={t`Add friend`} onPress={openAdd} primary testID="friends-add" />
-      </ScreenHeader>
+      {wide ? (
+        <ScreenHeader back>
+          <AText variant="bodyLargeTight" weight="semibold" color={palette.header} style={{ flex: 1 }} accessibilityRole="header">
+            {t`Friends`}
+          </AText>
+          {/* the action in words, not an icon in a coloured square */}
+          <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
+        </ScreenHeader>
+      ) : (
+        // a tab's title, as Notifications and Messages
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 12, paddingEnd: 16, paddingStart: 16 }}>
+          <AText variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" numberOfLines={1} style={{ flex: 1 }}>
+            {t`Friends`}
+          </AText>
+          <Button label={t`Add friend`} icon="user-plus" variant="tonal" size="sm" onPress={openAdd} testID="friends-add" />
+        </View>
+      )}
       {/* phones: the filters and the search take their own rows under the title */}
       <View style={{ gap: 8, paddingTop: 8, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: palette.borderSubtle }}>
         <ScrollView
@@ -321,6 +370,7 @@ export default function Friends() {
       <KeyboardSafeScreen inset={insets.bottom}>
       {rows.length ? (
         <FlashList<Row>
+          ref={list}
           data={rows}
           refreshControl={pull.control}
           onScroll={pull.onScroll}
@@ -329,7 +379,23 @@ export default function Friends() {
           keyExtractor={(r) => r.key}
           getItemType={(r) => r.type}
           renderItem={({ item }) =>
-            item.type === "heading" ? (
+            item.type === "spam" ? (
+              <View style={{ paddingTop: 20, paddingBottom: 8, paddingHorizontal: 16, alignItems: "flex-start" }}>
+                <Button
+                  label={item.open ? t`Hide spam requests` : t`Show spam requests (${item.count})`}
+                  icon="warning-octagon"
+                  variant="ghost"
+                  size="sm"
+                  onPress={() => setShowSpam((value) => !value)}
+                  testID="friends-spam-toggle"
+                />
+                {item.open ? (
+                  <AText variant="caption" color={palette.fg2} style={{ marginTop: 4, marginHorizontal: 4 }}>
+                    {t`Requests from accounts that look like mass senders. They don't notify you. Accept one to move it to your conversations.`}
+                  </AText>
+                ) : null}
+              </View>
+            ) : item.type === "heading" ? (
               <View style={{ paddingTop: item.first ? 16 : 24, paddingBottom: 8, paddingHorizontal: 20 }}>
                 <AText variant="caption" weight="semibold" color={palette.muted} accessibilityRole="header">
                   {`${item.title} — ${item.count}`}
@@ -339,13 +405,16 @@ export default function Friends() {
               <PersonById id={item.id} kind={item.kind} first={item.first} last={item.last} />
             )
           }
-          contentContainerStyle={{ paddingBottom: 24 }}
+          // a phone: the last row ends above the floating tab bar
+          contentContainerStyle={{ paddingBottom: wide ? 24 : 96 }}
         />
       ) : (
         empty
       )}
       </KeyboardSafeScreen>
       <AddFriendSheet visible={adding} onClose={() => setAdding(false)} />
+      {wide ? null : <PhoneTabs current="friends" onYou={() => setYou(true)} />}
+      {wide ? null : <YouSheet visible={you} onClose={() => setYou(false)} />}
     </SafeAreaView>
   );
 }

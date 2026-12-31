@@ -7,13 +7,12 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/kit/Text";
 
 import { ConfirmDialog } from "@/ui/settings/parts";
-import { Toast } from "@/ui/settings/user/profile-parts";
 import { AttachmentViewer } from "@/ui/viewer/AttachmentViewer";
 import { openExternal } from "@/ui/kit/openLink";
 
 import { canTrust, insecure, isOpenable, lookalike, needsConsent, parseUrl, scrutiny } from "./links";
 import { Checkbox } from "@/ui/kit/Checkbox";
-import { closeOverlay, trust, useOverlay, useOverlayHost, useToastText } from "./overlays";
+import { closeOverlay, trust, useOverlay, useOverlayHost } from "./overlays";
 
 /** A tick row inside a dialog: the kit Checkbox, compact */
 export function Tick({ checked, onChange, children, testID }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode; testID?: string }) {
@@ -117,8 +116,3 @@ export function ChatOverlays() {
   return <AttachmentViewer items={overlay.items} index={overlay.index} onClose={closeOverlay} />;
 }
 
-/** The chat's short note (web snackbar), see showToast */
-export function ChatToast({ bottomInset = 0 }: { bottomInset?: number } = {}) {
-  const text = useToastText();
-  return <Toast text={text} testID="chat-toast" bottomInset={bottomInset} />;
-}
