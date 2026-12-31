@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Message, MessageEmbed, TextEmbed, WebsiteEmbed } from "@zrzur/sdk/solid";
+import type { Message, MessageEmbed } from "@zrzur/sdk/solid";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
