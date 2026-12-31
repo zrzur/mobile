@@ -5,7 +5,7 @@ import { Pressable, ScrollView, View } from "react-native";
 
 import { SheetHeader } from "@/ui/kit";
 import { ConfirmDialog } from "@/ui/settings/parts";
-import { describeError } from "@/auth/errorText";
+import { showError } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { useFields } from "@/client/hooks";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -37,7 +37,6 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
   const openProfile = useOpenProfile();
   const [tab, setTab] = useState(emoji);
   const [busy, setBusy] = useState<string>();
-  const [error, setError] = useState<string>();
   const groups = useFields(message, (m) => reactionGroups([...m.reactions.entries()], selfId), [selfId]) ?? [];
   const manage = useFields(message, (m) => !!m.channel?.havePermission("ManageMessages")) ?? false;
   const group = pickGroup(groups, tab);
@@ -67,13 +66,12 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
   const remove = async (userId: string) => {
     if (!group) return;
     setBusy(userId);
-    setError(undefined);
     try {
       if (userId === selfId) await message.unreact(group.emoji);
       else await client.api.delete(reactionPath(message.channelId, message.id, group.emoji) as never, { user_id: userId } as never);
       haptics.light();
     } catch (err) {
-      setError(describeError(err));
+      showError(err);
     } finally {
       setBusy(undefined);
     }
@@ -165,11 +163,6 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
             </View>
           ))}
         </ScrollView>
-        {error ? (
-          <RText variant="small" color={palette.danger} accessibilityRole="alert">
-            {error}
-          </RText>
-        ) : null}
         <View style={{ flexDirection: "row", gap: 8 }}>
           {manage ? <SheetButton testID="who-reacted-remove-all" label={t`Remove all reactions`} disabled={!!busy} onPress={() => setConfirmAll(true)} /> : null}
           <SheetButton label={t`Close`} onPress={onClose} />
@@ -182,8 +175,7 @@ export function WhoReactedSheet({ visible = true, message, emoji, selfId, server
           text={t`Everyone's reactions on this message go away. This can't be undone.`}
           confirm={t`Remove all`}
           onConfirm={async () => {
-            await message.clearReactions();
-            onClose();
+            await message.clearReactions().then(onClose, showError);
           }}
           onClose={() => setConfirmAll(false)}
         />

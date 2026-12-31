@@ -140,7 +140,7 @@ export function TournamentsSettingsPage({ server }: { server: Server }) {
           <RowGroup>
             <ControlRow
               first
-              icon="game-controller"
+              icon="trophy"
               title={t`Tournaments`}
               description={on ? t`A Tournaments entry shows beside the channels.` : t`Off: nobody sees tournaments in this server.`}
               control={<Toggle label={t`Tournaments`} value={on} disabled={!manage || saving} onChange={flip} testID="tournaments-switch" />}

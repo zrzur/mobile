@@ -7,6 +7,7 @@ import { Pressable, View } from "react-native";
 import { SheetHeader } from "@/ui/kit/Layout";
 import { CheckBox } from "@/ui/kit/Checkbox";
 import { describeError } from "@/auth/errorText";
+import { showError } from "@/ui/kit/toast";
 import { useClient } from "@/client/ClientProvider";
 import { toggleIgnore, useIgnored } from "@/client/ignored";
 import { useFields } from "@/client/hooks";
@@ -91,7 +92,6 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
   const { u, mod } = useMenuFacts(user, member, serverId);
   const chat = useChatFacts(channelId, user.id);
   const client = useClient();
-  const [error, setError] = useState<string>();
   const ignored = useIgnored(user.id);
   if (!u) return null;
   const can = moderationActions({
@@ -102,10 +102,9 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
     perms: { assignRoles: !!mod?.assignRoles, timeout: !!mod?.timeout, kick: !!mod?.kick, ban: !!mod?.ban, memberKnown: !!mod?.memberKnown },
   });
   const run = (action: () => Promise<unknown>, close = false) => {
-    setError(undefined);
     action()
       .then(() => close && leaveLayer())
-      .catch((err) => setError(describeError(err)));
+      .catch(showError);
   };
   const openDm = () =>
     run(async () => {
@@ -250,7 +249,6 @@ export function UserMenu({ user, member, serverId, channelId, fromProfile }: { u
             ))}
           </View>
         ))}
-      {error ? <NoteBox tone="danger">{error}</NoteBox> : null}
     </View>
   );
 }

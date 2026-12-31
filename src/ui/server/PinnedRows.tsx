@@ -113,7 +113,7 @@ export function PinnedRows({ serverId }: { serverId: string }) {
         </>
       ) : null}
       {tournaments ? <TournamentsRow serverId={serverId} Row={PinnedRow} /> : null}
-      {f.lobby ? <PinnedRow testID="lobby-link" icon="house" label={t`Lobby`} onPress={() => router.push({ pathname: "/lobby/[id]", params: { id: serverId } })} /> : null}
+      {f.lobby ? <PinnedRow testID="lobby-link" icon="hand-waving" label={t`Lobby`} onPress={() => router.push({ pathname: "/lobby/[id]", params: { id: serverId } })} /> : null}
     </View>
   );
 }

@@ -20,7 +20,7 @@ import { usePaneWidth } from "@/ui/kit/usePaneWidth";
 import { GALLERY_KINDS, type WallFilter } from "./gallery";
 import { useCommunity, useGalleryTiles, useKindLabels } from "./hooks";
 import { useVibeText } from "./labels";
-import { DesignsSky, Glow } from "./parts";
+import { DesignsSky } from "./parts";
 import { DesignsScreen } from "./Screen";
 import { Wall, WallEmpty, WallHolders } from "./Wall";
 
@@ -159,7 +159,6 @@ function FlockStage({
       accessibilityLabel={t`The flock`}
       style={{ height, backgroundColor: palette.frame }}
     >
-      <Glow height={height} />
       <DesignsSky lit={lit} />
       <View
         style={{

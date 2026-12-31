@@ -9,14 +9,14 @@ import { AText } from "@/ui/kit/Text";
 import { Avatar, UserAvatar } from "@/ui/Avatar";
 import { Icon } from "@/ui/Icon";
 import { Button } from "@/ui/kit/Button";
-import { IconButton } from "@/ui/kit/IconButton";
 
 import { call, callStore } from "../call";
 import { occupancy, type RoomInfo } from "../logic";
 import { joinRefusal, type RoomChannel } from "../roomAccess";
 import { hasNativeVoice } from "../native";
 import { useStoreFields } from "../store";
-import { BigButton } from "./parts";
+import { BigButton, ControlButton } from "./parts";
+import { RoomStatusLine } from "./LiveParts";
 import { useVoiceText } from "./text";
 
 /**
@@ -93,6 +93,7 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
         <AText autoDir variant="titleTight" weight="bold" color={palette.header} accessibilityRole="header" style={{ alignSelf: "stretch", textAlign: "center" }}>
           {fields.name}
         </AText>
+        {fields.dm ? null : <RoomStatusLine channel={channel} centred />}
         {hint ? (
           <AText testID="voice-lobby-hint" variant="label" color={palette.muted} style={{ alignSelf: "center", width: "100%", maxWidth: 320, textAlign: "center" }}>
             {hint}
@@ -130,21 +131,19 @@ export function Lobby({ channel, room, roomLoading }: { channel: Channel; room?:
             )}
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, alignSelf: "stretch" }}>
               {/* mute before joining: the choice is kept for the call */}
-              {elsewhere ? null : <IconButton
+              {elsewhere ? null : <ControlButton
                 testID="voice-join-mic"
-                icon={micOn ? "microphone" : "microphone-slash"}
-                size="lg"
-                tone="field"
-                box={52}
-                active={!micOn}
-                danger={!micOn}
+                icon={micOn ? "call-mic" : "call-mic-off"}
+                size={52}
+                tone={micOn ? "neutral" : "off"}
+                pressed={!micOn}
                 label={micOn ? t`Join muted` : t`Join with microphone on`}
                 onPress={() => void call.toggleMute()}
               />}
-              {fields.dm ? <IconButton testID="voice-join-video" icon="video-camera" size="lg" tone="field" box={52} disabled={joining || !available} label={t`Start a video call`} onPress={() => join(true)} /> : null}
+              {fields.dm ? <ControlButton testID="voice-join-video" icon="call-camera" size={52} disabled={joining || !available} label={t`Start a video call`} onPress={() => join(true)} /> : null}
               <BigButton
                 testID="voice-join"
-                icon="phone"
+                icon="call-answer"
                 label={fields.dm && !count ? t`Start a call` : t`Join call`}
                 busy={joining || (available && !fields.dm && roomLoading)}
                 disabled={!available}

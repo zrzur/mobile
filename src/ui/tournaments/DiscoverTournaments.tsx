@@ -161,7 +161,7 @@ export function DiscoverTournaments() {
         </RowGroup>
       ) : !error ? (
         <EmptyState
-          icon="game-controller"
+          icon="trophy"
           title={filtered ? t`No tournaments match` : t`No public tournaments right now`}
           text={filtered ? t`Try another game, region or status.` : t`When a community lists a tournament, it shows here.`}
           testID="discover-tournaments-empty"

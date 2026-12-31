@@ -25,7 +25,7 @@ import { saveMessage, savedRemindersEnabled, unsaveMessage, useKnownSaved } from
 import { canEndThisPoll, canRemoveLinkPreviews, EndPollDialog, RemovePreviewsDialog } from "./rich";
 import { haptics } from "@/ui/kit/haptics";
 import { copyImage, saveToPhotos, shareFile, shareText } from "@/ui/kit/share";
-import type { ToastKind } from "@/ui/kit/toast";
+import { showError, showToast, type ToastKind } from "@/ui/kit/toast";
 import { openExternal } from "@/ui/kit/openLink";
 import { pickSheetFile, savesToPhotos, type SheetFile } from "@/media/pressedFile";
 
@@ -96,7 +96,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
           title={t`Remove all reactions?`}
           text={t`Everyone's reactions on this message go away. This can't be undone.`}
           confirm={t`Remove all`}
-          onConfirm={() => clearAll.clearReactions()}
+          onConfirm={() => clearAll.clearReactions().catch(showError)}
           onClose={() => setClearAll(null)}
         />
       ) : null}
@@ -125,7 +125,7 @@ export function MessageSheet({ message, selfId, onClose, ...actions }: { message
   const text = message.content ?? "";
   const canForward = !!actions.onForward && forwardingEnabled(client) && canForwardMessage(message);
   const keep = savedRemindersEnabled(client) && !message.systemMessage;
-  const toast = actions.onToast ?? (() => {});
+  const toast = actions.onToast ?? showToast;
   const saved = savedNow;
 
   const close = (fn: () => void) => () => {

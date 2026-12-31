@@ -7,10 +7,13 @@ const ratio = (a: string, b: string) => {
 };
 
 describe("Night Raspberry on the phone (the default dark palette)", () => {
-  it("uses the desktop app's surfaces: pages on a darker rail, boxes in the dock colour", () => {
+  it("uses the desktop app's surfaces: pages on a darker rail, boxes in its card colour, the dock its own", () => {
     expect(DARK.rail).toBe("#0A0B12");
     expect(DARK.frame).toBe("#11121C");
-    expect(DARK.field).toBe("#161826");
+    expect(DARK.field).toBe("#141522");
+    expect(DARK.barFill).toBe("#161826");
+    expect(LIGHT.frame).toBe("#FFFFFF");
+    expect(LIGHT.field).toBe("#EEF0F7");
     expect(DARK.navSelected).toBe("#1D1F31");
     expect(DARK.fg2).toBe("#A1A5B8");
     expect(DARK.muted).toBe("#979BB1");

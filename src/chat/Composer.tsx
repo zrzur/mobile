@@ -1510,7 +1510,7 @@ export function Composer({
               borderRadius: radius.card,
               borderWidth: 1,
               borderColor: focused ? palette.accent : palette.dockBorder,
-              backgroundColor: palette.field,
+              backgroundColor: palette.barFill,
               flexDirection: "row",
               alignItems: "flex-end",
               gap: 2,

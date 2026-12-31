@@ -105,7 +105,7 @@ export function ProfileTournaments({ data, first }: { data: ProfileData; first: 
               onPress={() => openTournament(e.tournament.server, e.tournament._id)}
               style={({ pressed }) => ({ minHeight: 44, borderRadius: radius.row, paddingHorizontal: 8, marginHorizontal: -8, flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: pressed ? ink.chipPressed : "transparent" })}
             >
-              <Icon name="game-controller" size="md" color={ink.ink2} />
+              <Icon name="trophy" size="md" color={ink.ink2} />
               <View style={{ flex: 1, minWidth: 0 }}>
                 <AText autoDir variant="label" weight="semibold" color={ink.ink} numberOfLines={1}>
                   {e.tournament.name}

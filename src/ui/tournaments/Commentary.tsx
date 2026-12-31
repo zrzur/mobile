@@ -199,7 +199,7 @@ function LiveCommentary({ tournament: t, match, testID = "commentary-card" }: { 
   return (
     <View style={{ gap: 8 }}>
       <View testID={testID} accessibilityRole="summary" style={{ padding: 12, borderRadius: radius.lg, backgroundColor: palette.field, flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 36, height: 36, borderRadius: radius.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 36, height: 36, alignItems: "center", justifyContent: "center" }}>
           <Icon name="microphone" size="menu" color={palette.danger} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>

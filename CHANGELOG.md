@@ -8,6 +8,8 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 
 ### Added
 
+- Everything the desktop app has a screen for is on the phone: Discover, Designs, copying a server's setup, your data export, and the server builders (lobby, welcome questions, tickets, insights, audit log, apps, emoji, soundboard, safety filters).
+- Calls: a room's status line (under its name, in the channel list, and "Set room status" in the call and the channel's menu), reactions over people's tiles, and who is watching a shared screen. A server that does not know them leaves them out.
 - Stickers: send them from the emoji panel, see them in chat, and manage a server's stickers (the "Manage stickers" permission). Up to ten attachments per message, as the server allows.
 - Silent messages (no notification) and scheduled messages, with a list of the ones waiting to be sent.
 - Pinned chats and channels at the top of their list.
@@ -21,12 +23,19 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 
 ### Changed
 
+- Calls sound better: 64 kbps, or more by the server's level, always sending (the first sound of a word is no longer cut), with redundant packets against loss. Music mode sends at 128 kbps without any voice processing, as it says.
+- A dropped call tries to come back for ten minutes, with growing pauses, also when the room closed without warning.
+- The output volume and a person's volume really go up to 300 %.
+- The desktop app's icons: solid ones in calls, a house with a door, bars for Insights and polls, a waving hand for the lobby, a trophy for tournaments, a feather for Feathers, and the Zrzur mark for bots. Every call button has one shape and size.
+- Colours as on the desktop: boxes take its card colour, light pages are white. Icons no longer sit on discs or tiles, and Designs and Discover lost their glow.
+- A failed action (pin, unpin, react, remove reactions, add a friend, unblock) says why in the same short note everywhere.
 - Profile notes are kept with your account, the same on every device; a note from this phone moves to the account once. A server without notes keeps it on the phone.
 - An end-to-end encrypted chat says "Encrypted message" (in the chat and in the list) instead of showing nothing. Phones can't read or write them yet.
 - Server channels no longer show "started a call" lines.
 
 ### Fixed
 
+- Push to talk: the microphone could open by itself after undeafening, when the talk button had been let go while deafened, and the mute buttons outside the call bar opened it. Now only holding the talk button does. If the voice settings can't be read, a call starts muted.
 - Message requests did not show up, and some counts and switches (server tags, saved messages, profile activity, events) did not update until the screen was opened again.
 - The conversation list kept an empty second line after signing out and in again, or when the newest message was a call line.
 - Gift and other errors say what happened (a used gift link, all Wings given, an action that can't be done right now) instead of a general error.
@@ -34,6 +43,10 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 ### Changed
 
 - The repository's front page is shorter and its README says what is where: how to contribute and the security policy are in `.github/`, the publication policy and the licence of the Expo template in `docs/`.
+
+### Removed
+
+- The input volume and input sensitivity settings: they never changed anything on a phone.
 
 ## [26.4.0] - 2026-12-09
 ### Added

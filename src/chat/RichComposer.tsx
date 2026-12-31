@@ -85,7 +85,7 @@ export function RichComposer(props: Props) {
   if (rules?.poll && !timedOut && !rules.announcementOnly && !editing) {
     actions.push({
       id: "poll",
-      icon: "list-checks",
+      icon: "poll",
       label: t`Create poll`,
       onPress: (tools) => {
         tools.holdSpace();

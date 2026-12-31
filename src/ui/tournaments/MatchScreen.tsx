@@ -75,7 +75,7 @@ export function MatchScreen({ serverId, tournamentId, matchId }: { serverId: str
   return (
     <SafeAreaView testID="match-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="game-controller" size="lg" color={palette.fg2} />
+        <Icon name="trophy" size="lg" color={palette.fg2} />
         <AText variant="bodyLargeTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {t({ message: "Match", context: "tournament" })}
         </AText>

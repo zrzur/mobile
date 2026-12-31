@@ -201,8 +201,7 @@ export function useMentionsBadge() {
 
 /**
  * The floating tab bar (web: PhoneTabs): the round "You" picture, then a
- * capsule with Servers, Messages, Friends and Mentions (Discover only where
- * the phone has it, K44). The open tab is a
+ * capsule with Servers, Messages, Friends, Discover and Mentions. The open tab is a
  * pill with its name. Steps aside while the keyboard is open.
  */
 export function PhoneTabs({ current, onYou }: { current: Tab; onYou: () => void }) {

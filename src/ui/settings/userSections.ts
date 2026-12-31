@@ -83,7 +83,6 @@ export function userSections(i18n: I18n, gates: UserSectionGates): UserSection[]
     // Activity (game and app detection) works only in the desktop app: not on the phone (owner, 2026-12-02)
     { id: "activity", title: i18n._(msg`Activity`), icon: "waveform", category: user, hidden: true },
     { id: "connected-apps", title: i18n._(msg`Connected apps`), icon: "key", category: user },
-    // a data export is a big download, for a computer (K44)
     { id: "my-data", title: i18n._(msg`My data`), icon: "download-simple", category: user, hidden: !ON_PHONE.myDataExport },
   ];
   if (gates.billing && FEATHER_ON_PHONE) {

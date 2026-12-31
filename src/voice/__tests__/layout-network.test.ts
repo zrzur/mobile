@@ -1,4 +1,4 @@
-import { barButtons, DM_BAR, dmCallStatus, hearingButton, oklchToHex, phoneTiles, tileHue, tileTint } from "../layout";
+import { barButtons, dmCallStatus, hearingButton, oklchToHex, phoneTiles, reactionPlace, tileHue, tileTint } from "../layout";
 import { GOOD_NETWORK, nextNetworkState, qualityWarn, rateQuality, remoteVideoFor } from "../network";
 import { clampVolume, personVolume, readVolumes, volumePercent } from "../volumes";
 
@@ -53,14 +53,14 @@ describe("tile tint", () => {
 });
 
 describe("call bar", () => {
-  it("52 px buttons and a 64 px hang up when they fit", () => {
-    expect(barButtons(5, 375)).toEqual({ size: 52, hangUp: 64 });
+  it("48 px buttons and a 64 px hang up when they fit", () => {
+    expect(barButtons(5, 375)).toEqual({ size: 48, hangUp: 64 });
   });
   it("shrinks together when there are more, never below 44 px", () => {
     const six = barButtons(6, 375);
-    expect(six.size).toBeLessThan(52);
+    expect(six.size).toBeLessThan(48);
     expect(six.size).toBeGreaterThanOrEqual(44);
-    expect(six.hangUp).toBe(six.size + 12);
+    expect(six.hangUp).toBe(six.size + 16);
     expect(barButtons(9, 320).size).toBe(44);
   });
   it("six buttons fit a 375 px phone", () => {
@@ -159,11 +159,12 @@ describe("call top row and DM bar (web CallTop, DmCallRoom)", () => {
     expect(dmCallStatus({ status: "", ringing: false, timer: "00:42" })).toBe("time");
     expect(dmCallStatus({ status: "", ringing: false, timer: undefined })).toBeUndefined();
   });
-  it("the DM bar: 48 px round buttons and a 64 px hang up (five fit a 375 px phone)", () => {
-    expect(DM_BAR).toEqual({ size: 48, hangUp: 64 });
-    expect(DM_BAR.size * 4 + DM_BAR.hangUp + 8 * 4 + 16 + 2 + 32).toBeLessThanOrEqual(375);
+  it("a reaction is a quarter of its tile, 22 to 56 px", () => {
+    expect(reactionPlace(60)).toEqual({ size: 22, edge: 5 });
+    expect(reactionPlace(150)).toEqual({ size: 36, edge: 12 });
+    expect(reactionPlace(600)).toEqual({ size: 56, edge: 12 });
   });
-  it("a server bar with camera, mic, share, soundboard and hang up keeps 52 px on a 375 px phone", () => {
-    expect(barButtons(5, 375)).toEqual({ size: 52, hangUp: 64 });
+  it("a server bar with camera, mic, share, soundboard and hang up keeps 48 px on a 375 px phone", () => {
+    expect(barButtons(5, 375)).toEqual({ size: 48, hangUp: 64 });
   });
 });

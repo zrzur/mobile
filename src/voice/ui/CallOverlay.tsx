@@ -375,9 +375,9 @@ function IncomingCall() {
         </AText>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-evenly", alignSelf: "stretch" }}>
-        <RingButton testID="ring-decline" label={t`Decline`} icon="phone-disconnect" fill={palette.dangerFill} color={palette.onAccent} onPress={decline} />
-        <RingButton testID="ring-video" label={t`Accept with video`} icon="video-camera" fill={palette.tonal} color={palette.fg} onPress={() => accept(true)} />
-        <RingButton testID="ring-accept" label={t`Accept`} icon="phone" fill={palette.online} color={palette.onSuccess} onPress={() => accept()} />
+        <RingButton testID="ring-decline" label={t`Decline`} icon="call-end" fill={palette.dangerFill} color={palette.onAccent} onPress={decline} />
+        <RingButton testID="ring-video" label={t`Accept with video`} icon="call-camera" fill={palette.tonal} color={palette.fg} onPress={() => accept(true)} />
+        <RingButton testID="ring-accept" label={t`Accept`} icon="call-answer" fill={palette.online} color={palette.onSuccess} onPress={() => accept()} />
       </View>
     </View>
     </GestureRoot>
@@ -396,7 +396,7 @@ function OutgoingRingtone() {
   return null;
 }
 
-function RingButton({ label, icon, fill, color, onPress, testID }: { label: string; icon: "phone" | "phone-disconnect" | "video-camera"; fill: string; color: string; onPress: () => void; testID: string }) {
+function RingButton({ label, icon, fill, color, onPress, testID }: { label: string; icon: "call-answer" | "call-end" | "call-camera"; fill: string; color: string; onPress: () => void; testID: string }) {
   const { palette } = useTheme();
   return (
     <View style={{ alignItems: "center", gap: 8, width: 96 }}>
@@ -405,7 +405,7 @@ function RingButton({ label, icon, fill, color, onPress, testID }: { label: stri
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={onPress}
-        style={({ pressed }) => ({ width: 68, height: 68, borderRadius: radius.full, alignItems: "center", justifyContent: "center", backgroundColor: fill, transform: [{ scale: pressed ? 0.94 : 1 }] })}
+        style={({ pressed }) => ({ width: 68, height: 68, borderRadius: radius.xl, alignItems: "center", justifyContent: "center", backgroundColor: fill, transform: [{ scale: pressed ? 0.94 : 1 }] })}
       >
         <Icon name={icon} size="hero" color={color} />
       </Pressable>

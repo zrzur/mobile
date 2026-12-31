@@ -31,14 +31,14 @@ beforeAll(() => {
 describe("user settings list", () => {
   it("lists the phone pages in web order and hides tab-only pages", () => {
     const groups = userSectionGroups(userSections(i18n, { billing: false, video: true }));
-    // My data (a big export) is for a computer: off on the phone (K44)
+    // My data too: the phone is a full copy of the desktop (2026-12-31)
     expect(groups.map(([c]) => c)).toEqual(["User settings", "Help & safety", "Client settings"]);
-    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
+    expect(groups.flatMap(([, l]) => l.map((s) => s.id))).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data", "support", "feedback", "voice", "appearance", "notifications", "data", "language"]);
   });
 
   it("leaves Activity out: game detection is the desktop app's", () => {
     const on = userSectionGroups(userSections(i18n, { billing: false, video: true, activity: true }));
-    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps"]);
+    expect(on[0][1].map((s) => s.id)).toEqual(["profile", "privacy", "sessions", "connections", "connected-apps", "my-data"]);
     // the last card's pages open, but are no group rows
     const all = userSections(i18n, { billing: false, video: true });
     for (const id of ["notices", "advanced"]) expect(userSectionAllowed(all, id)).toBe(true);
@@ -70,9 +70,9 @@ describe("device preferences", () => {
     expect(readPrefs(null, VOICE_DEFAULTS)).toEqual(VOICE_DEFAULTS);
     expect(readPrefs("not json", SOUND_DEFAULTS)).toEqual(SOUND_DEFAULTS);
     expect(readPrefs("[1,2]", SOUND_DEFAULTS)).toEqual(SOUND_DEFAULTS);
-    const v = readPrefs(JSON.stringify({ inputVolume: 2.5, threshold: "loud", extra: 1 }), VOICE_DEFAULTS);
-    expect(v.inputVolume).toBe(2.5);
-    expect(v.threshold).toBe(-50);
+    const v = readPrefs(JSON.stringify({ outputVolume: 2.5, highQuality: "loud", extra: 1 }), VOICE_DEFAULTS);
+    expect(v.outputVolume).toBe(2.5);
+    expect(v.highQuality).toBe(false);
     expect("extra" in v).toBe(false);
     expect(readPrefs(JSON.stringify({ date: "YYYY-MM-DD" }), DATETIME_DEFAULTS)).toEqual({ date: "YYYY-MM-DD", time: "HH:mm" });
   });

@@ -140,6 +140,11 @@ const OVERLAY = {
  * crates/zrzur-design tokens.rs, the web's zrzurTheme.ts): pages #11121C on
  * a #0A0B12 rail, boxes the dock colour #161826 with a card edge, blue-slate
  * secondary text and lines. Raspberry stays the one brand colour.
+ *
+ * 2026-12-31: boxes and cards take the desktop's card colour (dark #141522,
+ * light #EEF0F7 on white pages); the dock colour stays on the tab bar and
+ * the composer. Light keeps darker muted, link, warning and online text than
+ * the desktop: on a phone they are read small and outdoors (palette.test).
  */
 export const DARK: Palette = {
   dark: true,
@@ -148,7 +153,7 @@ export const DARK: Palette = {
   dockBorder: "rgba(240,241,248,0.09)",
   input: "#1D1F31",
   frame: "#11121C",
-  field: "#161826",
+  field: "#141522",
   floating: "#191B2A",
   fg: "#F0F1F8",
   header: "#F7F8FC",
@@ -217,9 +222,9 @@ export const LIGHT: Palette = {
   cardBorder: "rgba(23,25,37,0.08)",
   dockBorder: "rgba(23,25,37,0.09)",
   input: "#E8EAF3",
-  frame: "#F3F4FA",
-  field: "#FFFFFF",
-  floating: "#EEF0F7",
+  frame: "#FFFFFF",
+  field: "#EEF0F7",
+  floating: "#FFFFFF",
   fg: "#171925",
   header: "#171925",
   fg2: "#454A62",
@@ -256,23 +261,23 @@ export const LIGHT: Palette = {
   tonal: "#E7E8F2",
   tonalHover: "#DADCEA",
   tonalBorder: "rgba(23,25,37,0.10)",
-  scrim: "rgba(6,8,12,0.7)",
+  scrim: "rgba(28,23,36,0.45)",
   mark: "#191B27",
   barFill: "#EFF0F7",
-  pill: "#C9CBD6",
+  pill: "#DADCEA",
   mentionBadge: "#B03C73",
-  mentionBg: "rgba(176,60,115,0.10)",
+  mentionBg: "rgba(255,91,168,0.08)",
   mentionBar: "#B03C73",
   unread: "#171925",
-  borderSubtle: "rgba(0,0,0,0.06)",
-  divider: "#CFD1DC",
-  iconNeutral: "#4C4E5A",
+  borderSubtle: "rgba(28,23,36,0.09)",
+  divider: "#DADCEA",
+  iconNeutral: "#454A62",
   iconHover: "#171925",
   idle: "#926400",
   busy: "#B4233B",
   focusPresence: "#2F5A8F",
   offline: "#5E6379",
-  sheetScrim: "rgba(6,8,12,0.45)",
+  sheetScrim: "rgba(28,23,36,0.45)",
   knob: "#FFFFFF",
   toggleBorder: "rgba(23,25,37,0.12)",
   mentionPill: "rgba(255,91,168,0.16)",

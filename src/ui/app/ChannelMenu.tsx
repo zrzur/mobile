@@ -20,6 +20,8 @@ import { PINS_MAX, togglePin, usePins } from "./pins";
 import { useClient } from "@/client/ClientProvider";
 import { describeError } from "@/auth/errorText";
 import { NoteBox } from "@/ui/kit";
+import { showError } from "@/ui/kit/toast";
+import { RoomStatusDialog, useRoomStatus } from "@/voice/ui/LiveParts";
 import { Sheet } from "@/ui/kit/Sheet";
 import { BotMenuRows, useDmBot } from "@/ui/botdm/BotStart";
 
@@ -56,6 +58,8 @@ export function ChannelMenu({
   const [reportStep, setReportStep] = useState<ReportStep>("reason");
   const [confirming, setConfirming] = useState(startPage === "close");
   const [blocking, setBlocking] = useState(false);
+  const [statusOpen, setStatusOpen] = useState(false);
+  const roomStatus = useRoomStatus(visible ? channel : undefined);
   const client = useClient();
   const pins = usePins();
   const pinned = pins.includes(channelId);
@@ -90,6 +94,7 @@ export function ChannelMenu({
     setReportStep("reason");
     setConfirming(startPage === "close");
     setPinNote(undefined);
+    setStatusOpen(false);
     close();
   };
   // web PinContextMenuButton: pins are an account setting, so they follow the person to every device
@@ -104,8 +109,7 @@ export function ChannelMenu({
       haptics.selection();
       onClose();
     } catch (err) {
-      haptics.error();
-      setPinNote(describeError(err));
+      showError(err);
     }
   };
   const group = fields.type === "Group";
@@ -167,6 +171,8 @@ export function ChannelMenu({
     );
   }
 
+  if (statusOpen) return <RoomStatusDialog channel={channel} visible={visible} onClose={onClose} />;
+
   // block the person in this DM: asked first (it cannot be undone with a tap)
   if (blocking) {
     const who = fields.recipientName;
@@ -225,10 +231,11 @@ export function ChannelMenu({
             testID="channel-mark-read"
             onPress={() => {
               onClose();
-              void channel.ack();
+              void Promise.resolve(channel.ack()).catch(showError);
             }}
           />
         ) : null}
+        {roomStatus.maySet ? <GroupRow icon="pencil-simple" label={t`Set room status`} testID="channel-room-status" onPress={() => setStatusOpen(true)} /> : null}
         {fields.invite && fields.serverId ? (
           <GroupRow
             icon="user-plus"
@@ -364,7 +371,7 @@ export function ChannelMenu({
               testID="channel-unblock"
               onPress={() => {
                 onClose();
-                void channel.recipient?.unblockUser().then(() => haptics.success());
+                void channel.recipient?.unblockUser().then(() => haptics.success(), showError);
               }}
             />
           ) : (

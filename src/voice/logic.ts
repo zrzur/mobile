@@ -106,8 +106,34 @@ export function canRetryRejoin(error: unknown): boolean {
   return type !== "AlreadyConnected" && type !== "VoiceRejoinRefused";
 }
 
-/** Waits between rejoin attempts after a network drop (about a minute in total) */
-export const REJOIN_DELAYS = [1000, 2000, 4000, 8000, 15000, 15000, 15000];
+/** Waits between the first rejoin attempts after a drop (desktop: rejoin.rs) */
+export const REJOIN_DELAYS = [1000, 2000, 4000, 8000, 15000];
+/** The wait between later attempts */
+export const REJOIN_EVERY = 15000;
+/** How long a dropped call keeps trying before it shows Rejoin instead */
+export const REJOIN_GIVE_UP = 10 * 60 * 1000;
+
+/** The wait after failed attempt `retry` (0 is the first) */
+export function rejoinDelay(retry: number): number {
+  return REJOIN_DELAYS[retry] ?? REJOIN_EVERY;
+}
+
+/** Whether a dropped call still tries, `since` the drop */
+export function keepsTrying(since: number, now: number): boolean {
+  return now - since < REJOIN_GIVE_UP;
+}
+
+/**
+ * Whether a room that ended with LiveKit's reason ended because the
+ * connection was lost, not because you left, were removed or joined
+ * somewhere else (desktop: lost_connection). No reason is a lost connection
+ * too. The numbers are the protocol's DisconnectReason: 0 unknown, 3 server
+ * shutdown, 6 state mismatch, 7 join failure, 8 migration, 9 signal close,
+ * 14 connection timeout, 15 media failure.
+ */
+export function lostConnection(reason: number | undefined): boolean {
+  return reason === undefined || [0, 3, 6, 7, 8, 9, 14, 15].includes(reason);
+}
 
 /** How long a short notice next to the call status stays */
 export const NOTICE_MS = 6000;
@@ -262,10 +288,11 @@ export function deafenLabel(s: { serverDeafened: boolean; canListen: boolean; de
 
 /**
  * Whether the microphone is open: the saved choice, minus deafen, minus
- * moderation and a stage seat (web: Voice.microphone)
+ * moderation and a stage seat (web: Voice.microphone). With push to talk
+ * only while the talk button is `held`, whatever else changes.
  */
-export function microphoneOpen(s: { micOn: boolean; deafen: boolean; canSpeak: boolean }): boolean {
-  return s.micOn && !s.deafen && s.canSpeak;
+export function microphoneOpen(s: { micOn: boolean; deafen: boolean; canSpeak: boolean; pushToTalk?: boolean; held?: boolean }): boolean {
+  return s.micOn && !s.deafen && s.canSpeak && (!s.pushToTalk || !!s.held);
 }
 
 /**
@@ -287,19 +314,43 @@ export function canSendVideo(s: { videoPermission: boolean; videoOn: boolean; se
 
 // --- audio ------------------------------------------------------------------
 
-/** The capture constraints the voice settings ask for */
-export function captureOptions(prefs: { noiseSuppression: boolean; echoCancellation: boolean; autoGain: boolean }) {
+/** The capture constraints the voice settings ask for; music mode takes the sound as it is */
+export function captureOptions(prefs: { noiseSuppression: boolean; echoCancellation: boolean; autoGain: boolean; highQuality?: boolean }) {
+  const voice = !prefs.highQuality;
   return {
-    noiseSuppression: prefs.noiseSuppression,
-    echoCancellation: prefs.echoCancellation,
-    autoGainControl: prefs.autoGain,
+    noiseSuppression: voice && prefs.noiseSuppression,
+    echoCancellation: voice && prefs.echoCancellation,
+    autoGainControl: voice && prefs.autoGain,
   };
 }
 
-/** The playback volume of the call's voices: 0 when deafened */
+/** What a voice sends at without a server level (desktop: voice.rs voice_bitrate) */
+export const BASE_BITRATE = 64_000;
+/** Music mode */
+export const MUSIC_BITRATE = 128_000;
+
+/**
+ * The rate this phone's voice sends at: 64 kbps, more by the server's level
+ * (`voice_bitrate` of GET /billing/plans), at least 128 in music mode
+ */
+export function voiceBitrate(level: number | undefined, levels: readonly { level: number; voice_bitrate: number }[] | undefined, music: boolean): number {
+  const perk = level ? levels?.find((l) => l.level === level)?.voice_bitrate : undefined;
+  const voice = perk && perk > BASE_BITRATE ? perk : BASE_BITRATE;
+  return music ? Math.max(voice, MUSIC_BITRATE) : voice;
+}
+
+/**
+ * How the microphone is published: always sending (no DTX: it cut the first
+ * sound of a word) and with redundant packets, as the desktop app does
+ */
+export function voicePublish(bitrate: number) {
+  return { audioPreset: { maxBitrate: bitrate }, dtx: false, red: true } as const;
+}
+
+/** The playback volume of the call's voices, 0 to 3 (300 %): 0 when deafened */
 export function playbackVolume(outputVolume: number, deafened: boolean): number {
   if (deafened) return 0;
-  return Math.min(1, Math.max(0, Number.isFinite(outputVolume) ? outputVolume : 1));
+  return Math.min(3, Math.max(0, Number.isFinite(outputVolume) ? outputVolume : 1));
 }
 
 /** A soundboard sound's file (web: soundUrl) */

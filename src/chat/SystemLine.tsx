@@ -195,14 +195,14 @@ export function systemMark(type: string, server: boolean, missed = false): { ico
     case "raid_alert":
       return { icon: "warning-circle", tone: "warning" };
     case "poll_ended":
-      return { icon: "list-checks", tone: "accent" };
+      return { icon: "poll", tone: "accent" };
     case "automod_alert":
       return { icon: "shield-check", tone: "warning" };
     case "tournament_registration_open":
-      return { icon: "game-controller", tone: "accent" };
+      return { icon: "trophy", tone: "accent" };
     case "tournament_started":
     case "tournament_match_ready":
-      return { icon: "game-controller", tone: "live" };
+      return { icon: "trophy", tone: "live" };
     case "tournament_match_result":
       return { icon: "flag", tone: "accent" };
     case "tournament_champion":

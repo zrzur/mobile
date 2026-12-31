@@ -23,6 +23,7 @@ import { useScreenInsets } from "@/ui/kit/screenInsets";
 
 import { pipActiveStore, useTellShownLarge } from "../pip";
 import { pipShape } from "../pipLogic";
+import { TileReaction, useWatching, Watchers } from "./LiveParts";
 
 /** A face in the strip under a shared screen (web dmCall.css: 64 px squares, 8 apart) */
 export const STRIP_FACE = 64;
@@ -89,16 +90,16 @@ export function ScreenStage({
         style={{ flex: 1, minHeight: 0, borderRadius: radius.lg, overflow: "hidden", backgroundColor: DARK.field }}
       >
         <SharedScreen id={focus} pip />
-        <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 64, flexDirection: "row" }}>
+        <View pointerEvents="none" style={{ position: "absolute", start: 10, bottom: 10, end: 10, flexDirection: "row" }}>
           <View style={{ flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.row, backgroundColor: palette.overlayScrim }}>
             <Icon name="monitor-arrow-up" size="md" color={palette.onOverlay} />
             <AText autoDir variant="small" weight="semibold" color={palette.onOverlay} numberOfLines={1} style={{ flexShrink: 1 }}>
               {name}
             </AText>
+            <Watchers sharer={focus} names />
+            {/* the whole picture opens it: the mark belongs to the plate, not to a tile of its own */}
+            <Icon name="arrows-out" size="md" color={palette.onOverlay} />
           </View>
-        </View>
-        <View pointerEvents="none" style={{ position: "absolute", end: 6, bottom: 6, width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center", backgroundColor: palette.overlayScrim }}>
-          <Icon name="arrows-out" size="lg" color={palette.onOverlay} />
         </View>
       </PressScale>
 
@@ -129,6 +130,7 @@ function SharedScreen({ id, pip }: { id: string; pip?: boolean }) {
   // the tile list changes when the share's track arrives or goes
   useStore(callStore, (s) => s.tiles);
   const track = call.videoTrack(id, "screen");
+  useWatching(id, !!VideoView && !!track);
   if (!VideoView || !track) return null;
   // iOS: this view goes on as a small window when the app is left (LiveKit's iosPIP)
   const ref = pip && Platform.OS === "ios" ? call.videoTrackRef(id, "screen") : undefined;
@@ -187,6 +189,7 @@ const StripFace = memo(function StripFace({ tile, onPress }: { tile: Tile; onPre
       ) : (
         <UserAvatar user={user} size={STRIP_AVATAR} />
       )}
+      <TileReaction id={tile.id} height={STRIP_FACE} />
       {speaking ? <View pointerEvents="none" style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, borderRadius: radius.tile, borderWidth: 2, borderColor: palette.online }} /> : null}
       {tile.screen ? (
         <View pointerEvents="none" style={{ position: "absolute", top: 3, end: 3, padding: 2, borderRadius: radius.xs, backgroundColor: palette.overlayScrim }}>

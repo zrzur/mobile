@@ -17,6 +17,7 @@ import { BACKGROUND_GRACE_MS, configRetryDelay, mayCloseInBackground, networkCam
 import { attachActivities } from "@/ui/profile/activity";
 import { attachServerTags } from "@/ui/tags/serverTags";
 import { attachTeams } from "@/ui/teams/store";
+import { attachRoomLive } from "@/voice/roomLive";
 
 export type LiveStatus = "connecting" | "connected" | "offline";
 
@@ -57,6 +58,8 @@ function newClient(session: Session): Client {
   attachIgnored(client);
   // the server tag each person wears: the SDK drops `server_tag`, so it is read on the way in
   attachServerTags(client);
+  // room status lines, call reactions and who watches: the SDK drops them
+  attachRoomLive(client);
   // last start's servers, channels and people, drawn before the live Ready (startSnapshot.ts)
   attachStartSnapshot(client, session.userId);
   return client;

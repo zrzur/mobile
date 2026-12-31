@@ -522,7 +522,7 @@ export function JoiningPage({ server }: { server: Server }) {
         <OnJoinSection server={server} />
       </SettingsSection>
 
-      {/* the welcome questions and the lobby designer are built on the desktop (K44) */}
+      {/* the welcome questions and the lobby designer */}
       {ON_PHONE.serverBuilders ? (
         <>
           <SettingsSection title={t`Welcome questions`} description={t`Let new members pick their interests and get roles.`} readOnly={readOnly(t`Manage server`, manage)}>
@@ -534,7 +534,7 @@ export function JoiningPage({ server }: { server: Server }) {
               <Pressable testID="open-lobby-design" accessibilityRole="button" onPress={() => setLobby(true)}>
                 <ControlRow
                   first
-                  icon="house"
+                  icon="hand-waving"
                   title={t`Lobby design`}
                   description={t`Colours, layout, welcome text, buttons and questions of the lobby.`}
                   control={<Icon name="caret-right" size="md" color={palette.iconMuted} />}

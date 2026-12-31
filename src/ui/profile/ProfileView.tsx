@@ -8,6 +8,7 @@ import { ActivityIndicator, Pressable, TextInput, useWindowDimensions, View } fr
 import { useWide } from "@/ui/app/useWide";
 import { inputDirStyle, isolateWithin } from "@/ui/kit/bidi";
 import { describeError } from "@/auth/errorText";
+import { showError } from "@/ui/kit/toast";
 import { useFields } from "@/client/hooks";
 import { fontFamily } from "@/theme/fonts";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -105,12 +106,10 @@ function Actions({ user, f, room, onLeave, onMore, onEdit }: { user: User; f: Fa
   const { t } = useLingui();
   const { palette } = useTheme();
   const ink = useInk();
-  const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [natural, setNatural] = useState(0);
   const run = (action: () => Promise<unknown>) => {
-    setError(undefined);
-    action().catch((err) => setError(describeError(err)));
+    action().catch(showError);
   };
   const openDm = async () => {
     setBusy(true);
@@ -119,7 +118,7 @@ function Actions({ user, f, room, onLeave, onMore, onEdit }: { user: User; f: Fa
       onLeave();
       router.push({ pathname: "/channel/[id]", params: { id: dm.id } });
     } catch (err) {
-      setError(describeError(err));
+      showError(err);
     } finally {
       setBusy(false);
     }
@@ -178,11 +177,6 @@ function Actions({ user, f, room, onLeave, onMore, onEdit }: { user: User; f: Fa
         {addFriend ? <EdgeButton testID="profile-add-friend" icon="user-plus" label={t`Add friend`} onPress={() => run(() => user.addFriend())} /> : null}
         {f.self ? null : <EdgeButton testID="profile-more" icon="dots-three" label={t`More`} onPress={onMore} />}
       </View>
-      {error ? (
-        <AText variant="caption" color={ink.themed ? ink.ink : palette.danger} accessibilityLiveRegion="polite">
-          {error}
-        </AText>
-      ) : null}
     </View>
   );
 }

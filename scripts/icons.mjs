@@ -1,57 +1,119 @@
 #!/usr/bin/env node
 // Build src/ui/icons.generated.ts from the web app's icon table
-// (packages/client/components/ui/icons/drawings.ts: Hugeicons, MIT), so the
-// phone draws exactly the same icons.
-//   node scripts/icons.mjs <path to drawings.ts>
+// (packages/client/components/ui/icons/drawings.ts: Hugeicons, MIT, and
+// Zrzur's own drawings), so the phone draws exactly the same icons.
+//   node scripts/icons.mjs <path to drawings.ts> [<desktop svg> ...]
+// The svg files are drawings only the desktop app has (chart-bar, poll:
+// ../native/apps/desktop/assets/hugeicons), under their file names.
 // Get the file with:
-//   git -C ../web show origin/beta:packages/client/components/ui/icons/drawings.ts > drawings.ts
+//   git -C ../web show origin/main:packages/client/components/ui/icons/drawings.ts > drawings.ts
+//
+// Everything a drawing says is kept: line widths of its own, solid shapes
+// without a line, groups (what a <g> sets goes to the shapes in it) and the
+// slash cut out of a solid icon (a <mask>: its black shapes, in ICON_CUTS).
 import { readFileSync, writeFileSync } from "node:fs";
+import { basename } from "node:path";
 
 const source = readFileSync(process.argv[2], "utf8");
 const table = {};
-const entry = /^\s+("?[a-z0-9-]+"?):\s*\n?\s*'([^']*)'/gm;
+const entry = /^\s+("?[a-z0-9-]+"?):\s*(?:'([^']*)'|"((?:[^"\\]|\\.)*)"|`([^`]*)`)/gm;
 let m;
-while ((m = entry.exec(source))) table[m[1].replace(/"/g, "")] = m[2];
+while ((m = entry.exec(source))) table[m[1].replace(/"/g, "")] = m[2] ?? m[3] ?? m[4];
 
-const ATTRS = new Set([
-  "d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points",
-  "stroke-linecap", "stroke-linejoin", "fill", "stroke", "class", "fill-rule", "clip-rule", "transform",
-]);
+for (const file of process.argv.slice(3)) table[basename(file, ".svg")] ??= readFileSync(file, "utf8").replace(/<\/?svg[^>]*>/g, "").trim();
+
+const GEOMETRY = new Set(["d", "cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "x1", "y1", "x2", "y2", "points", "transform"]);
+const PAINT = { "stroke-linecap": "cap", "stroke-linejoin": "join", "stroke-width": "line", "fill-rule": "rule", "clip-rule": "rule" };
+const KNOWN = new Set([...GEOMETRY, ...Object.keys(PAINT), "fill", "stroke", "class", "mask", "id", "maskUnits"]);
+
+function attributes(text, name) {
+  const out = {};
+  const attr = /([a-zA-Z-]+)=(?:"([^"]*)"|([^\s/>]+))/g;
+  let a;
+  while ((a = attr.exec(text))) {
+    if (!KNOWN.has(a[1])) throw new Error(`${name}: the drawing uses ${a[1]}, which the phone would drop`);
+    out[a[1]] = a[2] ?? a[3];
+  }
+  return out;
+}
+
 const out = {};
+const cuts = {};
 for (const [name, markup] of Object.entries(table)) {
   const shapes = [];
-  const tag = /<(path|circle|rect|line|ellipse|polyline|polygon)\b([^>]*?)\/?>/g;
+  const tag = /<(\/?)([a-z]+)\b([^>]*?)(\/?)>/g;
+  const groups = [];
+  let mask = false;
   let t;
   while ((t = tag.exec(markup))) {
-    const attrs = {};
-    const attr = /([a-z-]+)=(?:"([^"]*)"|([^\s/>]+))/g;
-    let a;
-    while ((a = attr.exec(t[2]))) {
-      if (!ATTRS.has(a[1])) continue;
-      attrs[a[1]] = a[2] ?? a[3];
+    const [, close, kind, text] = t;
+    if (kind === "mask") {
+      mask = !close;
+      continue;
     }
-    const shape = { t: t[1] };
+    if (kind === "g") {
+      if (close) groups.pop();
+      else groups.push(attributes(text, name));
+      continue;
+    }
+    if (close) continue;
+    const attrs = Object.assign({}, ...groups, attributes(text, name));
+    if (mask) {
+      // the white ground of the mask shows everything; its black shapes are cut out
+      if (attrs.fill === "#fff") continue;
+      if (attrs.stroke !== "#000" || attrs.fill) throw new Error(`${name}: a mask the phone can't draw`);
+      delete attrs.stroke;
+    }
+    const shape = { t: kind };
     for (const [k, v] of Object.entries(attrs)) {
-      if (k === "stroke") {
-        if (v !== "currentColor") shape.stroke = v;
-      } else if (k === "fill") {
-        if (v === "currentColor") shape.fill = "current";
-      } else if (k === "class") {
-        if (v.includes("z-shape")) shape.shape = 1;
-      } else if (k === "stroke-linecap") shape.cap = v;
-      else if (k === "stroke-linejoin") shape.join = v;
-      else if (k === "fill-rule" || k === "clip-rule") shape.rule = v;
-      else shape[k] = v;
+      if (GEOMETRY.has(k)) shape[k] = v;
+      else if (PAINT[k]) shape[PAINT[k]] = k === "stroke-width" ? Number(v) : v;
+      else if (k === "stroke" && v !== "currentColor") shape.stroke = v;
+      else if (k === "fill" && v === "currentColor") shape.fill = "current";
+      else if (k === "class" && v.includes("z-shape")) shape.shape = 1;
+      else if (k === "mask") shape.cut = 1;
     }
-    shapes.push(shape);
+    // a solid shape has no line, or it would grow by half a line's width
+    if (shape.fill && !attrs.stroke) shape.stroke = "none";
+    if (mask) (cuts[name] ??= []).push(shape);
+    else shapes.push(shape);
   }
   out[name] = shapes;
 }
 
-const names = Object.keys(out).sort();
-const body = names.map((n) => `  ${JSON.stringify(n)}: ${JSON.stringify(out[n])},`).join("\n");
+const lines = (map) =>
+  Object.keys(map)
+    .sort()
+    .map((n) => `  ${JSON.stringify(n)}: ${JSON.stringify(map[n])},`)
+    .join("\n");
 writeFileSync(
   "src/ui/icons.generated.ts",
-  `// Generated by scripts/icons.mjs from the web app's icon table (Hugeicons, MIT). Do not edit.\nexport type IconShape = {\n  t: "path" | "circle" | "rect" | "line" | "ellipse" | "polyline" | "polygon";\n  shape?: 1;\n  fill?: "current";\n  stroke?: string;\n  cap?: "round" | "square" | "butt";\n  join?: "round" | "bevel" | "miter";\n  rule?: "evenodd" | "nonzero";\n  [attr: string]: string | number | undefined;\n};\n\nexport const ICONS = {\n${body}\n} as const satisfies Record<string, readonly IconShape[]>;\n\nexport type IconName = keyof typeof ICONS;\n`,
+  `// Generated by scripts/icons.mjs from the web app's icon table (Hugeicons, MIT, and Zrzur's own). Do not edit.
+export type IconShape = {
+  t: "path" | "circle" | "rect" | "line" | "ellipse" | "polyline" | "polygon";
+  shape?: 1;
+  fill?: "current";
+  stroke?: string;
+  /** its own line width; 1.5 when left out */
+  line?: number;
+  /** the icon's cut (ICON_CUTS) goes through this shape */
+  cut?: 1;
+  cap?: "round" | "square" | "butt";
+  join?: "round" | "bevel" | "miter";
+  rule?: "evenodd" | "nonzero";
+  [attr: string]: string | number | undefined;
+};
+
+export const ICONS = {
+${lines(out)}
+} as const satisfies Record<string, readonly IconShape[]>;
+
+export type IconName = keyof typeof ICONS;
+
+/** What is cut out of an icon's solid shapes: the slash of the "off" icons, the arrow of the shared screen */
+export const ICON_CUTS: Partial<Record<IconName, readonly IconShape[]>> = {
+${lines(cuts)}
+};
+`,
 );
-console.log(`${names.length} icons`);
+console.log(`${Object.keys(out).length} icons, ${Object.keys(cuts).length} with a cut`);

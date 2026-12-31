@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ActivityIndicator, View } from "react-native";
 
+import { mixHex } from "@/client/connection";
 import { useTheme } from "@/theme/ThemeProvider";
 import { AText } from "@/ui/kit/Text";
 import { Icon, type IconName } from "@/ui/Icon";
@@ -11,10 +12,10 @@ import { type IconSizeToken, radius } from "@/theme/tokens";
 export type Tone = "neutral" | "off" | "on" | "danger";
 
 /**
- * A call control (web: VoiceCallCardActions ControlButton). In the phone
- * bar a 52 px rounded square (radius 18) and a wider hang up; in the
- * floating card a round 44 px button. "off" is the danger colour on its
- * muted surface, "on" the accent, hang up filled red.
+ * A call control (desktop: call.rs `control`): a rounded square with a solid
+ * icon, 48 px in the bar and 34 px in the floating pill; the hang up is
+ * wider. "off" is the danger colour on its muted surface, "on" the accent,
+ * hang up filled red.
  */
 export function ControlButton({
   icon,
@@ -26,9 +27,8 @@ export function ControlButton({
   onPressIn,
   onPressOut,
   testID,
-  size = 52,
+  size = 48,
   width,
-  radius,
   iconSize,
 }: {
   icon: IconName;
@@ -45,13 +45,11 @@ export function ControlButton({
   size?: number;
   /** wider than tall (the bar's hang up) */
   width?: number;
-  /** corner radius; round when left out */
-  radius?: number;
-  /** the icon's size; 22 from 48 px up, else 20 */
+  /** the icon's size; half the button when left out (24 at 48 px) */
   iconSize?: IconSizeToken;
 }) {
   const { palette } = useTheme();
-  const fill = tone === "danger" ? palette.dangerFill : tone === "off" ? dangerMuted(palette.danger) : tone === "on" ? palette.accent : palette.tonal;
+  const fill = tone === "danger" ? palette.dangerFill : tone === "off" ? dangerMuted(palette.danger) : tone === "on" ? palette.accent : mixHex(palette.fg, palette.barFill, 10);
   const color = tone === "danger" || tone === "on" ? palette.onAccent : tone === "off" ? palette.danger : palette.fg;
   return (
     <PressScale
@@ -72,14 +70,14 @@ export function ControlButton({
         style={{
           width: width ?? size,
           height: size,
-          borderRadius: radius ?? size / 2,
+          borderRadius: size >= 44 ? radius.lg : radius.md,
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: fill,
           opacity: disabled ? 0.4 : 1,
         }}
       >
-        <Icon name={icon} size={iconSize ?? (size >= 48 ? "xl" : "lg")} color={color} />
+        <Icon name={icon} size={iconSize ?? "xxl"} color={color} />
       </View>
     </PressScale>
   );

@@ -259,7 +259,7 @@ export function LobbyScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="lobby" style={{ flex: 1, backgroundColor: look.page ?? palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="house" size="lg" color={palette.iconMuted} />
+        <Icon name="hand-waving" size="lg" color={palette.iconMuted} />
         <AText variant="bodyTight" weight="bold" color={palette.header} accessibilityRole="header">
           {t`Lobby`}
         </AText>

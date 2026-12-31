@@ -37,7 +37,7 @@ export function TournamentsRow({ serverId, Row }: { serverId: string; Row: Compo
   return (
     <Row
       testID="tournaments-link"
-      icon="game-controller"
+      icon="trophy"
       label={t`Tournaments`}
       onPress={() => router.push({ pathname: "/tournaments/[serverId]", params: { serverId } })}
       aside={

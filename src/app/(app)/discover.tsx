@@ -26,7 +26,7 @@ import { CATEGORIES, type DiscoverKind, type DiscoverQuery, type Listing, PAGE_S
 import { type IconName } from "@/ui/Icon";
 import { useCdn } from "@/ui/invite/media";
 import { AText, Button, Chip, HeaderButton, Icon, SearchField, openExternal, usePullRefresh, useScrollToTop } from "@/ui/kit";
-import { DesignsSky, Glow } from "@/ui/designs/parts";
+import { DesignsSky } from "@/ui/designs/parts";
 import { ReportSheet, type ReportSpec } from "@/ui/profile/ReportFlow";
 import { KeyboardSafeScreen, keyboardScrollProps } from "@/ui/kit/keyboard";
 import { radius } from "@/theme/tokens";
@@ -349,7 +349,7 @@ export default function Discover() {
             { id: "bots", icon: "robot", label: t`Bots`, selected: !sideTab && kind === "bots", onPress: () => switchTab("bots"), testID: "discover-menu-bots" },
             ...(teamsHere ? [{ id: "teams", icon: "users" as IconName, label: t`Teams`, selected: extra === "teams", onPress: () => setExtra("teams"), testID: "discover-menu-teams" }] : []),
             ...(tournamentsHere
-              ? [{ id: "tournaments", icon: "game-controller" as IconName, label: t`Tournaments`, selected: extra === "tournaments", onPress: () => setExtra("tournaments"), testID: "discover-menu-tournaments" }]
+              ? [{ id: "tournaments", icon: "trophy" as IconName, label: t`Tournaments`, selected: extra === "tournaments", onPress: () => setExtra("tournaments"), testID: "discover-menu-tournaments" }]
               : []),
           ],
         },
@@ -376,7 +376,7 @@ export default function Discover() {
     { id: "servers", icon: "users-three", label: t`Servers` },
     { id: "bots", icon: "robot", label: t`Bots` },
     ...(teamsHere ? [{ id: "teams" as const, icon: "users" as IconName, label: t`Teams` }] : []),
-    ...(tournamentsHere ? [{ id: "tournaments" as const, icon: "game-controller" as IconName, label: t`Tournaments` }] : []),
+    ...(tournamentsHere ? [{ id: "tournaments" as const, icon: "trophy" as IconName, label: t`Tournaments` }] : []),
   ];
   const hero = !showResults && !sideTab;
 
@@ -385,10 +385,10 @@ export default function Discover() {
   const header = (
     <View testID="discover-top" style={{ marginHorizontal: -gutter, paddingHorizontal: gutter, paddingTop: 8, minHeight: hero ? heroHeight : undefined }}>
       {hero ? (
-        <>
-          <Glow height={heroHeight} />
+        // under the tabs, so no bird crosses their words
+        <View pointerEvents="none" style={{ position: "absolute", top: 56, bottom: 0, start: 0, end: 0, overflow: "hidden" }}>
           <DesignsSky lit={popular.length + featured.length} />
-        </>
+        </View>
       ) : null}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 44 }}>
         {/* three tabs do not fit a narrow phone (320–375 pt): the row scrolls, like Friends' filters */}

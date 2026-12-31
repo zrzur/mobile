@@ -577,9 +577,9 @@ function EffectStill({ tile }: { tile: Tile }) {
         height: "100%",
         alignItems: "center",
         justifyContent: "center",
+        backgroundColor: ART.ground,
       }}
     >
-      <Gradient from={ART.ground} to="#242638" />
       <Icon name="sparkle" size="art" color={ART.inkMuted} />
     </View>
   );

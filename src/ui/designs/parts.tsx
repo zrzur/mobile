@@ -896,39 +896,6 @@ export const DesignsSky = memo(function DesignsSky({
   );
 });
 
-/** The soft light at the top of a Designs page: the action colour, kept deep (web --z-designs-glow) */
-export function Glow({ height }: { height: number }) {
-  const { palette } = useTheme();
-  return (
-    <View
-      pointerEvents="none"
-      style={{ position: "absolute", top: 0, start: 0, end: 0, height }}
-    >
-      <Svg
-        width="100%"
-        height="100%"
-        preserveAspectRatio="none"
-        viewBox="0 0 100 100"
-      >
-        <Defs>
-          <RadialGradient
-            id="dz-glow"
-            cx="50"
-            cy="-20"
-            rx="90"
-            ry="90"
-            gradientUnits="userSpaceOnUse"
-          >
-            <Stop offset="0" stopColor={palette.accent} stopOpacity={0.16} />
-            <Stop offset="0.7" stopColor={palette.accent} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100" height="100" fill="url(#dz-glow)" />
-      </Svg>
-    </View>
-  );
-}
-
 /** Empty, error and "nothing found": real designs or one icon, one sentence, at most one action (web Notice) */
 export function Notice({
   icon,
@@ -1044,27 +1011,6 @@ export function ShowMore({
           opacity: loading ? 0.75 : 1,
         }}
       >
-        <Svg
-          pointerEvents="none"
-          style={StyleSheet.absoluteFill}
-          preserveAspectRatio="none"
-          viewBox="0 0 100 100"
-        >
-          <Defs>
-            <RadialGradient
-              id="dz-more"
-              cx="50"
-              cy="125"
-              rx="75"
-              ry="90"
-              gradientUnits="userSpaceOnUse"
-            >
-              <Stop offset="0" stopColor={palette.accent} stopOpacity={0.26} />
-              <Stop offset="0.72" stopColor={palette.accent} stopOpacity={0} />
-            </RadialGradient>
-          </Defs>
-          <Rect x="0" y="0" width="100" height="100" fill="url(#dz-more)" />
-        </Svg>
         <AText variant="bodyTight" weight="semibold" color={palette.fg}>
           {loading ? t`Loading…` : t`Show more`}
         </AText>

@@ -50,20 +50,20 @@ export function serverSections(i18n: I18n, server: Server, selfId?: string, extr
   const out: Section[] = [];
   if (any) {
     out.push({ id: "overview", title: i18n._(msg`Overview`), icon: "identification-card", category: general });
-    if (manage && ON_PHONE.serverBuilders) out.push({ id: "insights", title: i18n._(msg({ message: "Insights", context: "server insights" })), icon: "waveform", category: general });
+    if (manage && ON_PHONE.serverBuilders) out.push({ id: "insights", title: i18n._(msg({ message: "Insights", context: "server insights" })), icon: "chart-bar", category: general });
     out.push({ id: "channels", title: i18n._(msg`Channels`), icon: "hash", category: general });
     out.push({ id: "joining", title: i18n._(msg`Joining`), icon: "sign-in", category: community });
     if (ON_PHONE.serverBuilders) out.push({ id: "emoji", title: i18n._(msg`Emoji`), icon: "smiley", category: community });
     if (ON_PHONE.serverBuilders) out.push({ id: "soundboard", title: i18n._(msg`Soundboard`), icon: "music-note", category: community });
   }
   // proposal 0006: Manage server turns tournaments on and sets their defaults
-  if (manage && extras.tournaments) out.push({ id: "tournaments", title: i18n._(msg`Tournaments`), icon: "game-controller", category: community });
-  if (manage) out.push({ id: "safety", title: i18n._(msg({ message: "Safety", context: "server-settings" })), icon: "shield-check", category: safety });
+  if (manage && extras.tournaments) out.push({ id: "tournaments", title: i18n._(msg`Tournaments`), icon: "trophy", category: community });
+  if (manage) out.push({ id: "safety", title: i18n._(msg({ message: "Safety", context: "server-settings" })), icon: "warning-octagon", category: safety });
   if (ON_PHONE.serverBuilders && server.havePermission("ViewAuditLogs")) out.push({ id: "log", title: i18n._(msg`Audit log`), icon: "clock-counter-clockwise", category: safety });
   if (any && (server.orPermission(...SEE_MEMBERS) || manage)) out.push({ id: "members", title: members, icon: "users", category: members });
   if (any) out.push({ id: "roles", title: i18n._(msg`Roles`), icon: "key", category: members });
   if (server.havePermission("BanMembers")) out.push({ id: "bans", title: i18n._(msg`Bans`), icon: "gavel", category: members });
   if (ON_PHONE.serverBuilders && (manage || server.orPermission("KickMembers", "ManageWebhooks"))) out.push({ id: "apps", title: i18n._(msg`Apps`), icon: "robot", category: i18n._(msg`Apps`) });
-  if (manage && WINGS_ON_PHONE) out.push({ id: "wings", title: i18n._(msg({ message: "Wings", context: "server-settings" })), icon: "lightning", category: i18n._(msg`Extras`) });
+  if (manage && WINGS_ON_PHONE) out.push({ id: "wings", title: i18n._(msg({ message: "Wings", context: "server-settings" })), icon: "feather", category: i18n._(msg`Extras`) });
   return out;
 }

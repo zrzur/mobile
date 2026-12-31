@@ -105,7 +105,7 @@ export function ServerFeatherOffer({ shop, server }: { shop: Store; server: stri
           label={t`Give a Feather for ${price} a month`}
           variant="primary"
           size="sm"
-          icon="lightning"
+          icon="feather"
           status={busy === "feathers" ? "submitting" : "ready"}
           disabled={!!busy}
           onPress={() => void shop.buy("feathers", server)}

@@ -122,7 +122,7 @@ export function TournamentsScreen({ serverId }: { serverId: string }) {
           </RowGroup>
         ) : (
           <EmptyState
-            icon="game-controller"
+            icon="trophy"
             title={tab === "live" ? t`Nothing is being played right now` : tab === "finished" ? t`No finished tournaments yet` : t`No tournaments planned yet`}
             text={manage ? t`Run a cup for your community: registration, check-in, bracket and results, all in Zrzur.` : t`When the organisers plan one, it shows up here.`}
             action={manage && tab === "upcoming" && !full ? <Button label={t`New tournament`} onPress={create} testID="tournaments-empty-create" /> : undefined}
@@ -135,7 +135,7 @@ export function TournamentsScreen({ serverId }: { serverId: string }) {
   return (
     <SafeAreaView testID="tournaments-page" style={{ flex: 1, backgroundColor: palette.frame }} edges={["top", "left", "right", "bottom"]}>
       <ScreenHeader back>
-        <Icon name="game-controller" size="lg" color={palette.fg2} />
+        <Icon name="trophy" size="lg" color={palette.fg2} />
         <AText variant="subheadingTight" weight="semibold" color={palette.header} numberOfLines={1} style={{ flex: 1 }} accessibilityRole="header">
           {t`Tournaments`}
         </AText>

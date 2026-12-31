@@ -822,7 +822,7 @@ export function FeaturesSection({ server }: { server: Server }) {
     { stat: "Members", icon: "users", title: t`Members` },
     { stat: "Channels", icon: "hash", title: t`Channels` },
     { stat: "Roles", icon: "shield", title: t`Roles` },
-    ...(SUBSCRIPTIONS_ON_PHONE && plans?.available ? [{ stat: "Wings" as Stat, icon: "lightning" as IconName, title: t({ message: "Wings", context: "server-settings" }) }] : []),
+    ...(SUBSCRIPTIONS_ON_PHONE && plans?.available ? [{ stat: "Wings" as Stat, icon: "feather" as IconName, title: t({ message: "Wings", context: "server-settings" }) }] : []),
   ];
   const pickerTitle = picker ? rows.find((r) => r.key === picker)?.title ?? "" : "";
 

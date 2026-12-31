@@ -131,14 +131,14 @@ export function FeatherPage() {
     <SettingsSection title={t`Wings`} description={t`Each Wing counts towards a server's level. Move them any time; they leave a server with you.`}>
       <RowGroup>
         {feathers.length === 0 ? (
-          <ControlRow first icon="lightning" title={t`No Wings yet`} control={null} />
+          <ControlRow first icon="feather" title={t`No Wings yet`} control={null} />
         ) : (
           feathers.map((item, i) => {
             const server = item.server_id ? client.servers.get(item.server_id) : undefined;
             return (
               <View key={item._id} testID={`feather-${item._id}`} style={{ paddingVertical: 12, paddingHorizontal: 16, gap: 8, borderTopWidth: i ? 1 : 0, borderTopColor: palette.borderSubtle }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="lightning" size="lg" color={palette.iconNeutral} />}
+                  {server ? <Avatar url={server.iconURL} name={server.name} size={28} square /> : <Icon name="feather" size="lg" color={palette.iconNeutral} />}
                   <View style={{ flex: 1, gap: 2 }}>
                     <AText autoDir variant="label" weight="medium" color={palette.fg} numberOfLines={1}>
                       {server ? server.name : t`Not on a server yet`}
@@ -178,7 +178,7 @@ export function FeatherPage() {
             label={t`Get a Feather for ${featherPrice} a month`}
             variant="tonal"
             size="sm"
-            icon="lightning"
+            icon="feather"
             status={shop.busy === "feathers" ? "submitting" : "ready"}
             disabled={!!shop.busy}
             onPress={() => setBuying(true)}

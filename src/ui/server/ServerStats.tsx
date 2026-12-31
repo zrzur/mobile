@@ -16,7 +16,7 @@ import { radius } from "@/theme/tokens";
 
 type Stat = Server["stats"][number];
 
-const ICONS: Record<string, IconName> = { Members: "users", Channels: "hash", Roles: "shield", Wings: "lightning" };
+const ICONS: Record<string, IconName> = { Members: "users", Channels: "hash", Roles: "shield", Wings: "feather" };
 
 /** The number behind one counter (web: ServerStats value) */
 export function statValue(stat: string, s: { members: number; channels: number; roles: number; wings: number }): number {

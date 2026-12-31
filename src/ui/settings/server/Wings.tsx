@@ -19,22 +19,8 @@ import { Loading } from "@/ui/kit/States";
 import { useStore } from "../user/storeIap";
 import { ServerFeatherOffer, StoreFooter } from "../user/StoreParts";
 import { radius } from "@/theme/tokens";
+import { fetchBillingPlans } from "../plans";
 import { humanSize } from "@/ui/settings/user/profile-logic";
-
-type ApiClient = ReturnType<typeof useClient>;
-
-// GET /billing/plans once per client; a failure is tried again next time
-const plansCache = new WeakMap<object, Promise<BillingPlans>>();
-
-export function fetchBillingPlans(client: ApiClient): Promise<BillingPlans> {
-  let pending = plansCache.get(client);
-  if (!pending) {
-    pending = (client.api.get("/billing/plans" as never) as Promise<BillingPlans>).then((p) => ({ ...p, levels: p?.levels ?? [] }));
-    pending.catch(() => plansCache.delete(client));
-    plansCache.set(client, pending);
-  }
-  return pending;
-}
 
 /** The billing plans (`undefined` while loading), and the load error */
 export function useBillingPlans(): { plans?: BillingPlans; error?: string } {
@@ -80,7 +66,7 @@ export function WingsPage({ server }: { server: Server }) {
     return (
       <SettingsPage title={title} description={description} testID="server-wings">
         <RowGroup>
-          <ControlRow first icon="lightning" title={t`These settings aren't available yet.`} control={null} />
+          <ControlRow first icon="feather" title={t`These settings aren't available yet.`} control={null} />
         </RowGroup>
       </SettingsPage>
     );
@@ -99,7 +85,7 @@ export function WingsPage({ server }: { server: Server }) {
         <RowGroup>
           <ControlRow
             first
-            icon="lightning"
+            icon="feather"
             title={level ? t`Level ${level}` : t`No level yet`}
             description={next ? t`${count} Wings · ${moreWings} more to level ${nextLevel}` : t`${count} Wings · highest level reached`}
             control={null}

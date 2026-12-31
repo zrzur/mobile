@@ -171,7 +171,7 @@ function AccountControls() {
   const { palette } = useTheme();
   const { t } = useLingui();
   const client = useClient();
-  const voice = useStoreFields(callStore, ["status", "micOn", "deafen", "canSpeak", "canListen"] as const);
+  const voice = useStoreFields(callStore, ["status", "micOn", "deafen", "canSpeak", "canListen", "pushToTalk"] as const);
   const mentions = useSolid(
     useCallback(() => {
       let count = 0;
@@ -215,7 +215,8 @@ function AccountControls() {
       {button("at", mentions ? t`Mentions, ${mentions} unread` : t`Mentions`, () => router.push("/notifications"), "tab-mentions", { badge: mentions })}
       {button(micOff ? "microphone-slash" : "microphone", offCall || !micOff ? t`Mute` : t`Unmute`, () => void call.toggleMute(), "dock-mute", {
         danger: micOff,
-        disabled: !offCall && !voice.canSpeak,
+        // push to talk: only the call's own talk button opens the microphone
+        disabled: !offCall && (!voice.canSpeak || (voice.pushToTalk && !voice.deafen)),
       })}
       {button(deaf ? "headphones-slash" : "headphones", deaf ? t`Undeafen` : t`Deafen`, () => void call.toggleDeafen(), "dock-deafen", {
         danger: deaf,

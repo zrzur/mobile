@@ -36,11 +36,11 @@ export function StatusPill({ status, testID }: { status: Tournament["status"]; t
   return <Pill label={s.label} tone={s.tone} testID={testID} />;
 }
 
-/** The game's mark at the start of a row: a controller in a rounded box */
+/** The game's mark at the start of a row: a controller, on no tile of its own */
 export function GameMark({ size = 40 }: { size?: number }) {
   const { palette } = useTheme();
   return (
-    <View style={{ width: size, height: size, borderRadius: radius.md, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+    <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
       <Icon name="game-controller" size="lg" color={palette.fg2} />
     </View>
   );

@@ -111,7 +111,7 @@ export function CallHero({ channel, phase, error }: { channel: Channel; phase: C
       {phase === "unavailable" ? (
         // the join this build cannot do, so it is clear what is missing
         <View style={{ alignSelf: "stretch", flexDirection: "row", justifyContent: "center", marginTop: 8 }}>
-          <BigButton testID="voice-join" icon="phone" label={t`Start a call`} disabled onPress={() => undefined} />
+          <BigButton testID="voice-join" icon="call-answer" label={t`Start a call`} disabled onPress={() => undefined} />
         </View>
       ) : phase === "failed" ? (
         <View style={{ alignSelf: "stretch", flexDirection: "row", justifyContent: "center", marginTop: 8 }}>

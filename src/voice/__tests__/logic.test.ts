@@ -17,6 +17,10 @@ import {
   occupancy,
   outputRoutes,
   playbackVolume,
+  keepsTrying,
+  lostConnection,
+  rejoinDelay,
+  voiceBitrate,
   roomInfoOf,
   routeDevice,
   sameList,
@@ -65,6 +69,40 @@ describe("voice errors", () => {
     expect(canRetryRejoin({ type: "AlreadyConnected" })).toBe(false);
     expect(canRetryRejoin(JSON.stringify({ type: "VoiceRejoinRefused" }))).toBe(false);
     expect(canRetryRejoin(new TypeError("offline"))).toBe(true);
+  });
+});
+
+describe("rejoining after a drop (desktop: rejoin.rs)", () => {
+  it("waits longer each time, then every 15 s, for ten minutes", () => {
+    expect([0, 1, 2, 3, 4, 5, 40].map(rejoinDelay)).toEqual([1000, 2000, 4000, 8000, 15000, 15000, 15000]);
+    expect(keepsTrying(1000, 1000 + 599_000)).toBe(true);
+    expect(keepsTrying(1000, 1000 + 600_000)).toBe(false);
+  });
+
+  it("knows a lost connection from leaving, being removed or another device", () => {
+    for (const reason of [undefined, 0, 3, 9, 14, 15]) expect(lostConnection(reason)).toBe(true);
+    for (const reason of [1, 2, 4, 5, 10]) expect(lostConnection(reason)).toBe(false);
+  });
+});
+
+describe("what the microphone sends at", () => {
+  const levels = [
+    { level: 1, voice_bitrate: 128_000 },
+    { level: 2, voice_bitrate: 256_000 },
+    { level: 3, voice_bitrate: 32_000 },
+  ];
+  it("is 64 kbps, or the server level's rate, never less", () => {
+    expect(voiceBitrate(undefined, undefined, false)).toBe(64_000);
+    expect(voiceBitrate(0, levels, false)).toBe(64_000);
+    expect(voiceBitrate(2, levels, false)).toBe(256_000);
+    expect(voiceBitrate(3, levels, false)).toBe(64_000);
+    // the plans did not come in time
+    expect(voiceBitrate(2, undefined, false)).toBe(64_000);
+  });
+  it("is at least 128 kbps in music mode, without voice processing", () => {
+    expect(voiceBitrate(undefined, undefined, true)).toBe(128_000);
+    expect(voiceBitrate(2, levels, true)).toBe(256_000);
+    expect(captureOptions({ noiseSuppression: true, echoCancellation: true, autoGain: true, highQuality: true })).toEqual({ noiseSuppression: false, echoCancellation: false, autoGainControl: false });
   });
 });
 
@@ -171,6 +209,9 @@ describe("controls", () => {
     expect(microphoneOpen({ micOn: true, deafen: true, canSpeak: true })).toBe(false);
     expect(microphoneOpen({ micOn: true, deafen: false, canSpeak: false })).toBe(false);
     expect(microphoneOpen({ micOn: false, deafen: false, canSpeak: true })).toBe(false);
+    // push to talk: only while the button is held, whatever the saved choice
+    expect(microphoneOpen({ micOn: true, deafen: false, canSpeak: true, pushToTalk: true })).toBe(false);
+    expect(microphoneOpen({ micOn: true, deafen: false, canSpeak: true, pushToTalk: true, held: true })).toBe(true);
   });
   it("lets only stage speakers talk on a stage", () => {
     expect(canSpeak({ speakPermission: true, serverMuted: false, stage: false, stageSpeaker: false })).toBe(true);
@@ -188,7 +229,9 @@ describe("audio", () => {
   it("plays nothing while deafened and clamps the volume", () => {
     expect(playbackVolume(0.5, true)).toBe(0);
     expect(playbackVolume(0.5, false)).toBe(0.5);
-    expect(playbackVolume(3, false)).toBe(1);
+    // over 100 % is really louder, up to 300 %
+    expect(playbackVolume(3, false)).toBe(3);
+    expect(playbackVolume(9, false)).toBe(3);
     expect(playbackVolume(Number.NaN, false)).toBe(1);
   });
   it("builds sound urls and gains like the web", () => {

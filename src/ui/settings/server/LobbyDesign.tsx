@@ -214,7 +214,7 @@ export function LobbyDesignPage({ server, onBack }: { server: Server; onBack: ()
           <RowGroup>
             <ControlRow
               first
-              icon="house"
+              icon="hand-waving"
               title={t`Show the lobby`}
               description={t`On: everyone sees a Lobby row and the server opens on it. Off: nobody sees it; you can still edit and preview it here.`}
               control={<Toggle label={t`Show the lobby`} value={base.enabled} disabled={enabling || !manage} onChange={(on) => void toggleEnabled(on)} testID="lobby-enabled" />}

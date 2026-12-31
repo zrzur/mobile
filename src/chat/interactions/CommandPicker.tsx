@@ -168,7 +168,7 @@ export const CommandPicker = memo(function CommandPicker({
               contentContainerStyle={{ paddingHorizontal: 8, paddingVertical: 4, gap: 4, alignItems: "center" }}
             >
               <StripButton label={frequent.length ? t`Frequently used` : t`All apps`} on={!app} onPress={() => setApp(undefined)} testID="command-app-frequent">
-                <View style={{ width: STRIP_AVATAR, height: STRIP_AVATAR, borderRadius: radius.full, backgroundColor: palette.tonal, alignItems: "center", justifyContent: "center" }}>
+                <View style={{ width: STRIP_AVATAR, height: STRIP_AVATAR, alignItems: "center", justifyContent: "center" }}>
                   <Icon name="clock" size="lg" color={!app ? palette.fg : palette.iconMuted} />
                 </View>
               </StripButton>

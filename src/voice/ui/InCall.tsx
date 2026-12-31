@@ -33,6 +33,7 @@ import { CallControls } from "./CallControls";
 import { CallHero } from "./CallHero";
 import { DmTiles } from "./DmTiles";
 import { CallMoreSheet } from "./CallMoreSheet";
+import { RoomStatusLine } from "./LiveParts";
 import { OutputSheet } from "./OutputSheet";
 import { ParticipantGrid } from "./ParticipantGrid";
 import { ParticipantSheet } from "./ParticipantSheet";
@@ -264,6 +265,11 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {fields.chat ? <TopButton icon="chat-circle" label={t`Room chat`} testID="call-chat" onPress={() => setCallChat(!chat)} /> : null}
             </View>
           )}
+          {fields.server ? (
+            <View style={{ paddingHorizontal: CALL_EDGE + 12, paddingBottom: 6 }}>
+              <RoomStatusLine channel={channel} />
+            </View>
+          ) : null}
 
           {hero ? (
             <CallHero channel={channel} phase={phase} error={s.error} />
@@ -284,7 +290,7 @@ export function InCall({ channel, room, onRoomChanged, mode = "page" }: { channe
               {phase === "alone" && waiting.length === 0 ? <CallAlone channel={channel} selfId={selfId} /> : null}
               {mine && room ? (
                 <View style={{ alignItems: "center", paddingTop: 8, paddingBottom: 8 }}>
-                  <PillButton icon={room.locked ? "lock-simple" : "lock-simple-open"} label={t`Room controls`} testID="voice-room-controls" onPress={() => setSheet("room")} />
+                  <PillButton icon={room.locked ? "call-lock" : "call-lock-open"} label={t`Room controls`} testID="voice-room-controls" onPress={() => setSheet("room")} />
                 </View>
               ) : null}
               <CallStatus />
