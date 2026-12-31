@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import type { Message, MessageEmbed, TextEmbed, WebsiteEmbed } from "@zrzur/sdk/solid";
+import type { Message, MessageEmbed } from "@zrzur/sdk/solid";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
@@ -9,7 +9,7 @@ import { IconButton } from "@/ui/kit";
 import { type EmbedWithPictures, pictureUrlsOf } from "../messagePictures";
 import { useSettled } from "../useSettled";
 import { EmbedView, type EmbedActions } from "./Embed";
-import { cardDirection, embedKey } from "./embeds";
+import { embedKey } from "./embeds";
 import { useRoom } from "./parts";
 
 /**
@@ -33,15 +33,10 @@ export function RemovePreviewsDialog({ message, visible, onClose }: { message: M
 
 /** One preview with its X: a press on the card shows the X, a second press hides it */
 function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room: number; onAsk: () => void; actions: EmbedActions }) {
-  const { t, i18n } = useLingui();
+  const { t } = useLingui();
   const [open, setOpen] = useState(false);
-  // the X goes to the card's own end: a card in the other direction puts it first
-  const card = embed as WebsiteEmbed | TextEmbed;
-  const dir = cardDirection([card.title, card.description]);
-  const appRtl = i18n.locale === "ar";
-  const flipped = !!dir && (dir === "rtl") !== appRtl;
   return (
-    <View testID="link-preview" style={{ flexDirection: flipped ? "row-reverse" : "row", alignItems: "flex-start", maxWidth: "100%" }}>
+    <View testID="link-preview" style={{ flexDirection: "row", alignItems: "flex-start", maxWidth: "100%" }}>
       <Pressable
         onPress={() => setOpen(!open)}
         onLongPress={actions.onLongPress}
@@ -55,7 +50,7 @@ function Removable({ embed, room, onAsk, actions }: { embed: MessageEmbed; room:
         pointerEvents={open ? "auto" : "none"}
         accessibilityElementsHidden={!open}
         importantForAccessibility={open ? "auto" : "no-hide-descendants"}
-        style={{ zIndex: 1, marginTop: 6, marginStart: flipped ? 0 : -50, marginEnd: flipped ? -50 : 0, opacity: open ? 1 : 0 }}
+        style={{ zIndex: 1, marginTop: 6, marginStart: -50, opacity: open ? 1 : 0 }}
       >
         <IconButton
           testID="remove-previews"

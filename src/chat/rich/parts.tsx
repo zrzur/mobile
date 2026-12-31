@@ -1,6 +1,6 @@
 
 import type { ReactNode } from "react";
-import {type StyleProp, type TextProps, type TextStyle} from "react-native";
+import { type StyleProp, type TextProps, type TextStyle, View } from "react-native";
 
 import { type Weight } from "@/theme/fonts";
 
@@ -20,6 +20,18 @@ export function withAlpha(hex: string, alpha: number): string {
 
 /** The phone's box (web `--z-box-*` at ≤600 px): sheet-group fill, no frame, radius 14 */
 export const BOX_RADIUS = radius.lg;
+
+/** Width of the coloured stripe at a card's start (Discord's: 4) */
+export const STRIPE = 4;
+
+/**
+ * The coloured stripe of an embed or a bot's card, on the side the app's
+ * language starts from. Its own box, straight inside: a thick border thins
+ * out along the corner. The card cuts it (`overflow: "hidden"`).
+ */
+export function StartStripe({ colour }: { colour: string }) {
+  return <View testID="start-stripe" pointerEvents="none" style={{ position: "absolute", start: 0, top: 0, bottom: 0, width: STRIPE, backgroundColor: colour }} />;
+}
 /** `--z-radius-sm` */
 export const RADIUS_SM = radius.row;
 

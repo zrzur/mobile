@@ -287,3 +287,11 @@ export function embedKey(messageId: string, embed: { type: string; url?: string 
 export function fieldsPerRow(width: number): number {
   return Math.max(1, Math.min(3, Math.floor((width + 16) / (76 + 16))));
 }
+
+/**
+ * A colour a bot or a website gave, when it is a plain colour (`#RGB` to
+ * `#RRGGBBAA`, `rgb(…)` or a name); anything else would stop the drawing
+ */
+export function embedColour(colour?: string | null) {
+  return colour && /^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]{3,24}|rgba?\([\d, .]+\))$/i.test(colour) ? colour : undefined;
+}

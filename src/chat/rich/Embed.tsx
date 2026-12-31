@@ -10,10 +10,10 @@ import { useTheme } from "@/theme/ThemeProvider";
 import { Icon } from "@/ui/Icon";
 import { autoDirStyle } from "@/ui/kit/bidi";
 
-import { FOLD_AT, cardDirection, fieldRows, fieldsPerRow, isGif, isOpenableUrl, isPlayerEmbed } from "./embeds";
+import { FOLD_AT, cardDirection, embedColour, fieldRows, fieldsPerRow, isGif, isOpenableUrl, isPlayerEmbed } from "./embeds";
 import { messagePictureUrl, type PictureFile } from "../messagePictures";
 import { FreeImage, LazyVideo, SizedImage, Thumb } from "./media";
-import { BOX_RADIUS, RText } from "./parts";
+import { BOX_RADIUS, RText, STRIPE, StartStripe } from "./parts";
 import { SpecialEmbed } from "./SpecialEmbed";
 import { radius } from "@/theme/tokens";
 
@@ -77,9 +77,9 @@ function LongDescription({ text }: { text: string }) {
 
 /**
  * Website previews and bots' Text embeds (web TextEmbed): one filled box,
- * an optional colour rule at its start, author, site, title, description,
+ * a coloured stripe at its start (grey without a colour), author, site, title, description,
  * fields (three inline per row), picture, footer and a thumbnail at the end.
- * The card takes its direction from its own words.
+ * The card starts on the side of the app's language; each text runs in its own.
  */
 export const TextEmbedCard = memo(function TextEmbedCard({
   embed,
@@ -94,7 +94,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
   const site = embed.type === "Website" ? (embed as WebsiteEmbed) : undefined;
   const dir = cardDirection([embed.title, ...(rich?.fields ?? []).map((f) => f.name), rich?.footer?.text, embed.description]);
   const maxWidth = Math.min(room, rich?.fields?.length ? 520 : 420);
-  const contentWidth = maxWidth - 24;
+  const contentWidth = maxWidth - STRIPE - 24;
   const open = (url?: string) => isOpenableUrl(url) && onOpenLink(url);
   const openImage = (image: { url: string; width?: number; height?: number }) => (onOpenImage ? onOpenImage(image) : open(image.url));
 
@@ -152,7 +152,7 @@ export const TextEmbedCard = memo(function TextEmbedCard({
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               {rich?.proxiedFooterIconURL ? <SmallIcon uri={rich.proxiedFooterIconURL} size={20} /> : null}
               <RText variant="caption" color={palette.muted} dir={dir} style={{ flexShrink: 1 }}>
-                {[footer, at ? messageTime(i18n, at) : undefined].filter(Boolean).join(" · ")}
+                {[footer, at ? messageTime(i18n, at) : undefined].filter(Boolean).join(" • ")}
               </RText>
             </View>
           ) : null}
@@ -163,19 +163,20 @@ export const TextEmbedCard = memo(function TextEmbedCard({
     <View
       testID="embed-card"
       style={{
-        direction: dir,
         // a set width, not only a cap: the words' column is flex 1, and in a card that sizes to
         // its content Android measured it 0 wide (a link card became a tall empty strip)
         width: maxWidth,
         alignSelf: "flex-start",
         gap: 8,
-        padding: 12,
+        paddingVertical: 12,
+        paddingEnd: 12,
+        paddingStart: STRIPE + 12,
         borderRadius: BOX_RADIUS,
+        overflow: "hidden",
         backgroundColor: palette.field,
-        borderStartWidth: embed.colour ? 2 : 0,
-        borderStartColor: embed.colour ?? "transparent",
       }}
     >
+      <StartStripe colour={embedColour(embed.colour) ?? palette.borderStrong} />
       {/* the words beside the thumbnail; on a narrow card (a phone) only the top part sits beside it */}
       <View style={{ flexDirection: "row", gap: 12 }}>
         <View style={{ flex: 1, flexShrink: 1, minWidth: 0, gap: 8 }}>

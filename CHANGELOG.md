@@ -23,6 +23,7 @@ Zrzur 26.5 on phones. Needs a server on 26.5; an older server leaves these parts
 
 ### Changed
 
+- Embeds, bots' cards and event links look as on the desktop: a coloured stripe that is straight inside and cut only by the card's corner, on the side the app's language starts from. An event link shows its picture, when it is, how many are interested and the server, and Interested answers in place.
 - Encrypted chats: the phone remembers which chats are encrypted (until you sign out). It cannot encrypt yet, so nothing is sent or forwarded there and their calls are not joined; the app says to use Zrzur on the web or on a computer.
 - Calls sound better: 64 kbps, or more by the server's level, always sending (the first sound of a word is no longer cut), with redundant packets against loss. Music mode sends at 128 kbps without any voice processing, as it says.
 - A dropped call tries to come back for ten minutes, with growing pauses, also when the room closed without warning.
