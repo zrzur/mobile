@@ -9,7 +9,7 @@ import { describeError } from "@/auth/errorText";
 import type { OwnLink } from "@/chat/rich/ownLink";
 import { useClient } from "@/client/ClientProvider";
 import { useTheme } from "@/theme/ThemeProvider";
-import { radius } from "@/theme/tokens";
+import { iconSize, radius } from "@/theme/tokens";
 import { Avatar } from "@/ui/Avatar";
 import { Button, Card, Icon, NoteBox } from "@/ui/kit";
 import { AText } from "@/ui/kit/Text";
@@ -45,7 +45,7 @@ function PlaceLine({ place }: { place: ServerEvent["place"] }) {
   if (!name) return null;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-      <Icon name={icon} size={12} color={palette.muted} />
+      <Icon name={icon} size={iconSize.xs} color={palette.muted} />
       <AText autoDir variant="caption" color={palette.muted} numberOfLines={1} style={{ flexShrink: 1 }}>
         {name}
       </AText>
@@ -163,7 +163,7 @@ export const EventLinkCard = memo(function EventLinkCard({ link }: { link: Event
         {shown.cover ? <Image source={{ uri: shown.cover }} style={{ width: "100%", height: 164 }} contentFit="cover" cachePolicy="memory-disk" /> : null}
         <View style={{ padding: 16, gap: 12 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Icon name="calendar" size={18} color={over ? palette.muted : palette.accentText} />
+            <Icon name="calendar" size={iconSize.menu} color={over ? palette.muted : palette.accentText} />
             <AText variant="label" weight="semibold" color={over ? palette.muted : shown.status === "Active" ? palette.onlineText : palette.fg} style={{ flex: 1 }}>
               {shown.status === "Active"
                 ? t`Happening now`
@@ -175,7 +175,7 @@ export const EventLinkCard = memo(function EventLinkCard({ link }: { link: Event
             </AText>
             {shown.interested ? (
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4, height: 20, paddingHorizontal: 8, borderRadius: radius.sm, backgroundColor: palette.tonal }}>
-                <Icon name="users" size={12} color={palette.fg2} />
+                <Icon name="users" size={iconSize.xs} color={palette.fg2} />
                 <AText variant="caption" weight="semibold" color={palette.fg}>
                   {new Intl.NumberFormat(i18n.locale, { numberingSystem: "latn" }).format(shown.interested)}
                 </AText>
