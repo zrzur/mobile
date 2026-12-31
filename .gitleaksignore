@@ -1,0 +1,2 @@
+# An invented purchase reference in a test (a UUID), not a key
+b7e92293f72983818b94fae73b9bffbf3c4d1129:src/ui/settings/user/__tests__/store.test.ts:generic-api-key:5
