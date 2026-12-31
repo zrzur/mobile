@@ -2206,8 +2206,8 @@
     },
     {
       "path": "src/chat/rich/MessageEmbeds.tsx",
-      "sha256": "87a8f84c0f5e7bf68f2d4edb4712d52397ff95868a362bdd8105462f54bcd34e",
-      "bytes": 3821,
+      "sha256": "f748533349d0abd76b82f49fbed180519f704785553c25b79323b169f8f212c4",
+      "bytes": 3796,
       "category": "product-source-or-build-manifest"
     },
     {
